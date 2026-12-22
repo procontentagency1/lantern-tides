@@ -25,7 +25,7 @@
 | Mode sandbox (`?sandbox`): lompat ke momen, tempat, dan jam mana pun | ✅ Selesai |
 | Setelan baju kedua, lalu template orang dan bangunan | Pindah ke babak 3. Rencananya di bawah, "Sistem aset yang saling terhubung" |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
-| **Rilis 1b: turun ke darat** | 📝 Lembarnya ditulis, menunggu persetujuan Ardy |
+| **Rilis 1b: turun ke darat** | 🔨 Lembarnya disetujui 22 Desember 2026. 1b1 sedang dikerjakan |
 | Naik ke GitHub | ✅ Sebagai Lantern Tides |
 
 ## Urutan babak
@@ -35,7 +35,7 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 | Babak | Rilis | Lulus kalau |
 |---|---|---|
 | **1. Tujuh hari** | **1a** suara, rasa kena, dan Pip · **1a2** langit dan laut hidup *(dibangun)* · **1a3** kapal dilukis ulang *(dibangun)* · **1b** turun ke darat sebagai layar sendiri, lalu tas, sabuk, kapak, Gullrest · **1c** cerita hari 1–7, papan permintaan, enam kejutan, kolam Shell Islet, pasar purnama | Setelah hari 7, Ardy membuka hari 8 tanpa disuruh |
-| **2. Suar pertama** | **2a** memancing, Pell, lomba · **2b** hati, dua belas kisah, keahlian · **2c** rakit, ladang, Puffhen, pengaduk · **2d** kucing dan adopsi, Flower Festival, suar, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
+| **2. Suar pertama** | **2a** memancing, Pell, lomba · **2b** hati, dua belas kisah, keahlian, bensin dan Turbo · **2c** rakit, ladang, Puffhen, pengaduk · **2d** kucing dan adopsi, Flower Festival, suar dan jalurnya yang gratis bensin, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
 | **3. Rumahku** | Cat, motif, lukisan · Tinker dan mesin · kambing · ruangan tambahan dan palka · baju | Kapalmu berbeda dari kapal orang lain |
 | **4. Di bawah tebing** | Gua 10 lantai, dua senjata, pandai besi, alat Tembaga, Refit pertama | "Satu lantai lagi" |
 | **5. Musim panas dan Fernwick** | Musim berganti, delapan tanaman, suar kedua, dua festival, penumpang Nell | Pergantian musim ditunggu |
@@ -203,7 +203,7 @@ Diukur di komputer kerja, saat tes lain juga berjalan; tanpa itu angka live sedi
 
 ## Lembar rilis 1b: turun ke darat
 
-**Status: usulan, 22 Desember 2026. Menunggu persetujuan Ardy. Belum ada yang dibangun.**
+**Status: disetujui Ardy 22 Desember 2026, dengan ketiga saran di akhir lembar ini. 1b1 sedang dikerjakan.**
 
 **Tujuannya:** kota dan pulau terasa seperti tempat yang kamu datangi, bukan latar di belakang kapal. Lalu ada satu pekerjaan baru yang enak di tangan: menebang.
 
@@ -260,7 +260,9 @@ Diukur di komputer kerja, saat tes lain juga berjalan; tanpa itu angka live sedi
 
 **Urutan mengerjakan:** titian dan layar darat · lukisan Lantern Harbor · Ardy menilai · Gullrest · kapak dan pohon · tas dan sabuk · Ardy menilai.
 
-### Yang perlu diputuskan Ardy
+### Yang diputuskan Ardy
+
+Semua saran disetujui.
 
 | Pertanyaan | Saran |
 |---|---|
@@ -456,7 +458,7 @@ Musik, stiker Bas, setengah peta, cahaya dari laut, trik, hewan lain, tas dan al
 |---|---|---|
 | 1. Bagian belakang badan digambar dari angka: rambut, leher, lengan, tali | ✅ 1B | Ardy menilai belakangnya setara dengan depannya |
 | 2. Satu setelan kedua untuk karakter utama | Babak 3 | Semua gerakan jalan tanpa kode gerak baru |
-| 3. Satu orang baru dari satu baris, Tobi | Rilis 2b, diusulkan maju ke 1c | Di bawah satu jam, dan lolos pemeriksa |
+| 3. Satu orang baru dari satu baris, Tobi | Rilis 1c, dimajukan dari 2b | Di bawah satu jam, dan lolos pemeriksa |
 | 4. Satu bangunan baru dari satu baris, warung Shell Islet | Rilis 1c | Bersebelahan dengan Marisol's tanpa terlihat beda gaya |
 | 5. Ruangan kapal dari luar dilukis ulang dengan kit | ✅ Rilis 1a3 | Dinding dan atap bisa dicat, dan Ardy menganggapnya setara yang sekarang |
 | 6. Baju untuk pemain: didapat, dijahit, dicat | Babak 3 | Punya lemari, dan ingin mengisi satu setelan lagi |
@@ -483,7 +485,7 @@ Musik, stiker Bas, setengah peta, cahaya dari laut, trik, hewan lain, tas dan al
 
 Nilai 1 sampai 10 adalah penilaian yang mengerjakan, bukan ukuran.
 
-**Usulan: empat perbaikan, menempel pada rilis yang memang membutuhkannya.** Tidak ada proyek sistem yang berdiri sendiri, karena template yang dibuat sebelum ada pemakainya biasanya salah bentuk.
+**Empat perbaikan, menempel pada rilis yang memang membutuhkannya.** Tidak ada proyek sistem yang berdiri sendiri, karena template yang dibuat sebelum ada pemakainya biasanya salah bentuk.
 
 | Perbaikan | Kapan | Isinya | Terbukti kalau |
 |---|---|---|---|
@@ -501,7 +503,7 @@ Nilai 1 sampai 10 adalah penilaian yang mengerjakan, bukan ukuran.
 
 **Risiko terbesar: orang.** 27 tokoh bergantung pada langkah 3, dan itu belum terbukti sama sekali. Karena itu dimajukan. Kalau hasilnya kalah dari gambar asli, orang tetap dibuat dari potret satu per satu, dan jumlah tokohnya yang ditinjau.
 
-**Status:** usulan, menunggu Ardy bersama lembar 1b.
+**Status:** disetujui Ardy 22 Desember 2026, bersama lembar 1b.
 
 ### Biaya yang terukur
 

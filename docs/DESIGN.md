@@ -418,7 +418,7 @@ Pet tidak memberi bonus angka. Gunanya kasih sayang, hadiah kecil, dan trik.
 **Keadaan jujurnya sekarang:** tas hanya daftar 17 jenis barang tanpa batas. Belum ada alat sebagai benda, belum ada tebang, cangkul, atau pancing, dan belum bisa mencoba barang ke sesuatu. Bagian ini **belum seseru Stardew**.
 
 **Tas** 🔨
-- **Sabuk delapan slot** di layar, sisanya dibuka dengan satu ketukan.
+- **Sabuk delapan slot** muncul saat tas diketuk, sisanya dibuka dengan satu ketukan lagi. Yang dipilih terlihat di tangan.
 - Tas mulai 16 slot, lalu 24 dan 32 dari Ondo. Satu slot memuat 99 barang sejenis.
 - Tas penuh tidak pernah menghilangkan barang. Barangnya menunggu di tempat.
 - Satu tombol merapikan, dan satu tombol "simpan yang sudah ada di peti".
