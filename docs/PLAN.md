@@ -25,6 +25,7 @@
 | Mode sandbox (`?sandbox`): lompat ke momen, tempat, dan jam mana pun | ✅ Selesai |
 | Setelan baju kedua, lalu template orang dan bangunan | Pindah ke babak 3. Rencananya di bawah, "Sistem aset yang saling terhubung" |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
+| **Rilis 1b: turun ke darat** | 📝 Lembarnya ditulis, menunggu persetujuan Ardy |
 | Naik ke GitHub | ✅ Sebagai Lantern Tides |
 
 ## Urutan babak
@@ -200,9 +201,76 @@ Diukur di komputer kerja, saat tes lain juga berjalan; tanpa itu angka live sedi
 
 **Lulus kalau** penghitung di HP dan laptop Ardy menunjukkan sekitar 60 dengan `wait` di bawah 34, dan tidak ada yang terlihat berbeda.
 
+## Lembar rilis 1b: turun ke darat
+
+**Status: usulan, 22 Desember 2026. Menunggu persetujuan Ardy. Belum ada yang dibangun.**
+
+**Tujuannya:** kota dan pulau terasa seperti tempat yang kamu datangi, bukan latar di belakang kapal. Lalu ada satu pekerjaan baru yang enak di tangan: menebang.
+
+**Temuan sebelum menulis lembar ini.** Kapal disembunyikan dan kamera didekatkan untuk mencoba. Hasilnya jelas: gambar kota yang sekarang tidak cukup kalau memenuhi layar. Tengah Lantern Harbor adalah semak tambalan dengan sambungan yang terlihat, pohon besarnya terpotong lurus, dan Gullrest hanya tembok batu dengan semak. Karena itu rilis ini **dibagi dua**, dan masing-masing selesai dan live sendiri.
+
+### 1b1. Turun, dan Lantern Harbor yang utuh
+
+| Hal | Isinya |
+|---|---|
+| **Papan titian** | Terpasang sendiri saat kapal merapat dan berhenti. Ketuk papannya: **Go ashore**. Ia berjalan menyeberang, layar meredup sebentar, kurang dari satu detik |
+| **Di darat** | Kapal tidak digambar. Kota sekitar satu setengah kali lebih besar, air tinggal satu garis di bawah |
+| **Kembali** | Papan titian yang sama, dan tombol kapal di bawah tas yang hanya muncul di darat: **Back aboard** |
+| **Berlaku untuk** | Semua kota dan pulau. Pip ikut kalau sedang mengikuti |
+| **Yang hilang** | Mengait barang hanyut dari dermaga. Itu jadi kegiatan kapal |
+| **Lantern Harbor dilukis ulang** | Satu kota utuh, gaya yang sama dengan kapal: Marisol's, alun-alun kecil di tengah, Beacon Guild, gazebo, warung Salma. Orang-orangnya tetap di tempatnya |
+
+**Isi alun-alun.** Tidak ada yang cuma pajangan:
+
+| Benda | Saat diketuk |
+|---|---|
+| Pompa air | Air mengucur. Minum sekali sehari: energi +5 |
+| Bangku di bawah pohon | Duduk, energi pulih pelan, seperti kursi di kapal |
+| Papan pengumuman | Kosong, dengan satu kalimat. Permintaan warga mengisinya di 1c |
+| Rumah Mira | Tirainya bergerak, pintunya belum dibuka. Isinya di 1c |
+| Merpati | Terbang, lalu kembali |
+
+**Tempat lain** memakai gambar lama dengan sambungan yang dirapikan. Dilukis ulang saat gilirannya: Gullrest di 1b2, Shell Islet di 1c, Breakwater di 2a, Fernwick di babak 5.
+
+### 1b2. Gullrest, kapak, dan tas
+
+| Hal | Isinya |
+|---|---|
+| **Gullrest dilukis ulang** | Pulau berpasir dan berhutan. Kiri: pantai dan gubuk Kakek yang masih terkunci (isinya di 1c). Kanan: hutan, di seberang jembatan yang rusak |
+| **Kapak** | Menancap di tunggul depan gubuk. Ketuk, tarik tiga kali, lalu jadi milikmu |
+| **Menebang** | Ketuk pohon, ia mengeluarkan kapaknya sendiri. 3 sampai 5 ayunan: serpihan terbang, batang retak, pohon condong, tumbang, gelondong meloncat ke tas. Memakai rasa kena dari 1a. Satu pohon 4 energi |
+| **Pohon tumbuh lagi** | Tunggul, tunas, pohon muda, pohon: empat hari. Benih yang jatuh bisa ditanam di tempat kosong |
+| **Kayunya untuk apa** | 6 gelondong memperbaiki jembatan ke hutan. Sesudahnya tiga kerajinan baru: bangku panjang, rak dinding, kotak burung yang didatangi camar |
+| **Kejutan kecil** | Sarang di pohon, jamur di balik batang, sesekali burung pelatuk. Tidak tiap hari |
+| **Tas** | 16 kotak, satu kotak memuat 99 barang sejenis. Tas penuh tidak pernah menghilangkan barang: barangnya menunggu di tempat. Barang di simpanan lama tetap aman, walaupun lebih dari 16 jenis |
+| **Sabuk** | Ketuk tas: delapan kotak pertama muncul di bawah layar. Pilih satu, sabuk menutup, dan **barangnya terlihat di tangannya**. Ketuk lagi untuk membuka seluruh tas |
+| **Mencoba barang** | Barang di tangan bisa ditunjukkan kepada Marisol, Tobi, Salma, dan Pip. Masing-masing punya jawaban. Selebihnya di 1c |
+
+**Yang tidak termasuk:** misi, cerita gubuk, papan permintaan, dan musik (1c) · cangkul, sabit, dan joran (babak 2) · tingkat alat (babak 4) · tas yang lebih besar · masuk ke rumah orang.
+
+### Dites
+
+- Turun dan kembali di kelima tempat, di empat ukuran layar, dengan ketukan dan papan ketik. Pip tidak tertinggal.
+- Simpanan lama terbuka, termasuk yang tersimpan saat berdiri di dermaga dan yang barangnya banyak.
+- Menebang: tiap tahap, energi habis, tas penuh, tumbuh lagi setelah tidur.
+- Kelancaran tidak turun: `node tests/card.js` sebelum dan sesudah.
+- Sandbox: "Ashore at Lantern Harbor", "The axe in the stump", "The mended bridge".
+
+**Lulus kalau** Ardy turun ke kota tanpa bertanya caranya, dan menebang satu pohon lagi padahal kayunya sudah cukup.
+
+**Urutan mengerjakan:** titian dan layar darat · lukisan Lantern Harbor · Ardy menilai · Gullrest · kapak dan pohon · tas dan sabuk · Ardy menilai.
+
+### Yang perlu diputuskan Ardy
+
+| Pertanyaan | Saran |
+|---|---|
+| Dibagi dua, 1b1 lalu 1b2? | Ya. Kamu bisa menilai layar darat dulu sebelum hutan dibangun di atasnya |
+| Sabuk selalu terlihat seperti Stardew, atau muncul saat tas diketuk? | Muncul saat diketuk. Layar HP tetap tenang, dan alat keluar sendiri tanpa dipilih. Di rancangan lama sabuk selalu terlihat |
+| Bensin, yang belum punya babak | Tangki, isi ulang, dan Turbo di 2b. Jalur suar gratis di 2d. Membuat bensin dari kelp bersama pemeras minyak |
+
 ## Turun ke darat: layar sendiri
 
-**Permintaan Ardy, 22 Desember 2026:** turun ke kota atau pulau lewat langkah keluar kapal yang terpisah, supaya tempatnya memenuhi layar. Rincian di bawah ini usulan, disetujui bersama lembar 1b.
+**Permintaan Ardy, 22 Desember 2026:** turun ke kota atau pulau lewat langkah keluar kapal yang terpisah, supaya tempatnya memenuhi layar. Usulan awalnya di bawah ini. Yang berlaku adalah lembar 1b di atas.
 
 **Kenapa perlu.** Kapal menutupi bagian tengah kota, separuh layar HP berisi air, dan karakter yang berdiri di dermaga di belakang kapal terlihat seperti berada di dalam kapal.
 

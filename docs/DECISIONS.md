@@ -8,6 +8,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 |---|---|
 | Kapal versi baru disetujui dan naik ke situs: "udah jauh lebih indah" | Rilis 1a3 dinilai Ardy dari gambarnya |
 | Game harus jauh lebih ringan **tanpa mengurangi keindahan**. Efek diakali, tidak dibuang | Tampilan seindah mungkin tidak boleh membebani HP |
+| Dikerjakan bertahap oleh satu agent dulu. Kalau nanti dibantu: paling banyak satu pembantu, di branch sendiri, dengan daftar file yang boleh disentuh; dokumen bersama hanya diubah agent utama | Isi permainan hampir selalu menyentuh file yang sama, dan yang menentukan kecepatan juga waktu Ardy untuk menilai |
 | Kartu grafis melukis seluruh gambar sendiri lewat WebGL, dengan cara lama sebagai cadangan *(dipilih saat membangun)*. Menggantikan "WebGL tidak dipakai" di baris berikut | Di perangkat dengan kartu grafis, tiap lembar yang diserahkan membuat game menunggu. Kalau dibuka dengan klik dua kali atau tanpa kartu grafis, game memakai lembar-lembar seperti sebelumnya |
 | Dengan kartu grafis, semua yang bergerak dilukis di tiap gambar, tidak lagi 8 sampai 20 kali sedetik. Game meminta kartu yang kuat, dan Settings menyebut namanya | Pertanyaan Ardy: laptop kuat sama patahnya dengan HP. Batas itu memang berlaku sama di semua perangkat |
 | Penghitung kecepatan kecil di layar, menyala dari awal, bisa dimatikan di **Settings** | Permintaan Ardy. Menunjukkan juga jeda terlama dan kerja game, supaya satu screenshot sudah menjelaskan sebabnya. Dimatikan dari awal sebelum rilis umum |

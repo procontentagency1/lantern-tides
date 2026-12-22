@@ -17,11 +17,12 @@
 
 ## Next
 
-1. **Ardy judges 1a:** the sounds in `/lab/sound.html` (no AI here can hear them: good, change, or drop, one by one), Pip in the sandbox ("Under the old pot", "A gift from Pip"), and whether harvesting a row feels good.
-2. **Ardy judges 1a2 on the phone:** sail for a while without a goal, look at Settings for the pictures a second, and in the sandbox play "Morning mist", "Dolphins", "A falling star". Ardy also reviews the six lines of the falling star (`HOPES` in `js/sky.js`).
-3. **Speed: judged good.** No numbers from the devices yet; a screenshot of the speed meter would give them (`docs/UI.md`, "The speed meter"). Look again if a new effect brings hitches back. `?gl=off` shows the old way, for comparing.
-4. **Ardy judges 1a3:** rearrange the boat in Arrange. Does every arrangement look like a house? In the sandbox: "Lights at home" and "A taller house". Then 1b, going ashore: its sheet comes first.
-5. **On Ardy's phone,** when there is time: the new interface (are the icons understood?), the hero from behind, doors, watering, the habits, and `/lab/paint.html` (milliseconds for one painted bed: under 12 is good, above 40 the plan in `docs/CUSTOMIZE.md` must change).
+1. **Ardy approves the sheet of release 1b** (`docs/PLAN.md`): going ashore with Lantern Harbor painted again (1b1), then Gullrest, the axe, and the bag (1b2). It ends with three questions. Build nothing of it before the yes.
+2. **Ardy judges 1a:** the sounds in `/lab/sound.html` (no AI here can hear them: good, change, or drop, one by one), Pip in the sandbox ("Under the old pot", "A gift from Pip"), and whether harvesting a row feels good.
+3. **Ardy judges 1a2 on the phone:** sail for a while without a goal, look at Settings for the pictures a second, and in the sandbox play "Morning mist", "Dolphins", "A falling star". Ardy also reviews the six lines of the falling star (`HOPES` in `js/sky.js`).
+4. **Speed: judged good.** No numbers from the devices yet; a screenshot of the speed meter would give them (`docs/UI.md`, "The speed meter"). Look again if a new effect brings hitches back. `?gl=off` shows the old way, for comparing.
+5. **Ardy judges 1a3:** rearrange the boat in Arrange. Does every arrangement look like a house? In the sandbox: "Lights at home" and "A taller house".
+6. **On Ardy's phone,** when there is time: the new interface (are the icons understood?), the hero from behind, doors, watering, the habits, and `/lab/paint.html` (milliseconds for one painted bed: under 12 is good, above 40 the plan in `docs/CUSTOMIZE.md` must change).
 
 The seven design questions were answered on 22 December 2026, all yes (`docs/DECISIONS.md`). The second outfit moved to stage 3.
 
@@ -55,6 +56,7 @@ Prompts Ardy can paste into any AI:
 | Question | Blocks |
 |---|---|
 | Which sounds are good, which must change? | Nothing, but nobody else can answer it |
+| The three questions at the end of the sheet of 1b: two parts, the belt, and when fuel comes | Release 1b |
 | Do storm and lightning wait for the weather of stage 5? | Nothing now |
 | After three days of play, do you want a fourth? | Everything after release 1. Tests cannot answer it |
 
