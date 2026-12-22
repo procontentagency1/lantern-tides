@@ -7,6 +7,9 @@ pack.py refuses two buildings that share more than half of what the eye notices 
 
 import sys
 
+import numpy as np
+from PIL import Image
+
 from buildings import *
 
 GROUND = 579  # world y where the houses stand; people walk in front of them at 591
@@ -592,7 +595,39 @@ def for_game():
         if n not in APART:
             L.append(['town_' + n, QUAY[0] if n == 'quay' else x0, y0, x1 - x0, y1 - y0, *([QUAY[1]] if n == 'quay' else [])])
     lamps, windows = lights()
-    return dict(ends=[-790, 2240], order=L, arm=TOWN['pumparm'][0], lamps=lamps, windows=windows)
+    return dict(ends=[-790, 2240], order=L, arm=TOWN['pumparm'][0], doors=doors(), lamps=lamps, windows=windows)
+
+
+# ---------- doors that open ----------
+def doors():
+    """[house, x of the left edge, width, height, height of the step, arch?] in the order of img/town_doors.webp. Every door has its hinge at the left; a gate has two leaves"""
+    L = []
+    for n, q in HARBOR.items():
+        L += [[n[2:], q['x'] + o[1], o[2], o[5] if len(o) > 5 else 104, 3, 0] for o in q['open'] if o[0] == 'door']
+        L += [[n[2:], q['x'] + a[1] - 31, 62, 106, 2, 74] for a in q.get('add', ()) if a[0] == 'gate']
+    return L
+
+
+def paint_door(n, k=2):
+    """two pictures side by side, k pixels a unit: the leaf by itself, and what hangs or grows before it (an awning, a vine, a pot), which stays when it opens"""
+    q = HARBOR['h_' + n]
+    _, x, w, h, step, arch = next(d for d in doors() if d[0] == n)
+    x0, y0, x1, y1 = TOWN['h_' + n][0]
+    box = (x0, y0 - GROUND, x1, y1 - GROUND)
+    L = Board(*box, sum(map(ord, 'h_' + n)))
+    with at(L, q['x'], 0):
+        building(L, {**q, 'add': [a for a in q.get('add', ()) if a[0] == 'gate']} if arch else {**q, 'add': []})
+        dice = L.r.bit_generator.state
+        F = Board(*box, 1)
+        F.r.bit_generator.state = dice
+        with at(F, q['x'], 0):
+            for a in q.get('add', ()):
+                if a[0] != 'gate':
+                    PARTS[a[0]](F, *a[1:])
+    leaf, over = L.done(), F.done()
+    W, H = (x1 - x0) * k, (y1 - y0) * k
+    cut = lambda z: np.array(Image.fromarray(z).resize((round(W), round(H)), Image.LANCZOS))[round((GROUND - h - y0) * k) : round((GROUND - step - y0) * k), round((x - x0) * k) : round((x + w - x0) * k)]
+    return cut(leaf), cut(over)
 
 
 def lights():
@@ -621,8 +656,6 @@ def paint_one(n):
 def whole(out, names, x0=-780, x1=2220, k=1.0):
     """the town as it stands, k pixels a unit"""
     from concurrent.futures import ProcessPoolExecutor
-
-    from PIL import Image
 
     with ProcessPoolExecutor(4) as E:
         P = dict(E.map(paint_one, names))

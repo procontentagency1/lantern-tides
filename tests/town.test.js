@@ -27,7 +27,7 @@ test(
     ok(P.length === 8, 'eight people stand on the quay');
     ok(await E(() => PEOPLE.lives.every(q => FOLK_ART[q.f.look])), 'and everyone has a row of his own');
     ok(
-      await E(() => new Set(Object.values(FOLK_ART).map(q => [q.look.size, q.look.wear.leg, q.look.wear.girth, q.look.wear.broad].join())).size === 8), // prettier-ignore
+      await E(() => new Set(Object.values(FOLK_ART).map(q => [q.look.size, q.look.wear.leg, q.look.wear.girth, q.look.wear.broad].join())).size === Object.keys(FOLK_ART).length), // prettier-ignore
       'no two of them are built alike',
     );
     for (const [look, x] of P) {

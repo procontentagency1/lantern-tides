@@ -23,7 +23,7 @@ from inside import STYLES, empty_room
 from items import ORDER
 from outside import CLOUDS
 from people import everyone
-from town import HARBOR, SHARP, TOWN, for_game
+from town import HARBOR, SHARP, TOWN, doors, for_game, paint_door
 from wild import WILD
 from style import MATERIALS
 from signs import ORDER as SIGNS, PANELS
@@ -63,6 +63,8 @@ def paint(n):
         return n, BOAT[n[2:]][1](), []
     if n.startswith('inside_'):
         return n, empty_room(n[7:]), []
+    if n.startswith('door_'):
+        return n, paint_door(n[5:]), []
     if n.startswith('t_'):
         z = TOWN[n[2:]][1]()
         return n, z if n in guard.APART else guard.sweep(z), []
@@ -149,12 +151,21 @@ def town(P):
     for n, ((x0, y0, x1, y1), _) in TOWN.items():
         k = SHARP.get(n, 2)
         save(np.array(Image.fromarray(P['t_' + n]).resize((round((x1 - x0) * k), round((y1 - y0) * k)), Image.LANCZOS)), 'town_' + n, 86)
+    D = [P[f'door_{d[0]}'] for d in doors()]  # leaves above, what stays before them below
+    sheet = np.zeros((2 * max(a.shape[0] for a, _ in D), sum(a.shape[1] for a, _ in D), 4), np.uint8)
+    x = 0
+    for a, b in D:
+        h, w = a.shape[:2]
+        sheet[:h, x : x + w] = a
+        sheet[len(sheet) // 2 :][:h, x : x + w] = b
+        x += w
+    save(sheet, 'town_doors', 90)
     sheet, folk = everyone()
     save(sheet, 'people', 92)
     with open(os.path.join(ROOT, 'js', 'town-art.js'), 'w') as f:
         f.write(
             '/* made by art/kit/pack.py. For every town: order is what is painted from back to front: [picture, x, y, width, height in the world, how often it repeats];\n'
-            '   lamps and windows shine at night. FOLK_ART: one row for every person, his colours and what he wears, and where his parts start on img/people.webp */\n'
+            '   doors: [house, x, width, height, step, height of the straight side if it is a gate with two leaves], their pictures on img/town_doors.webp. lamps and windows shine at night. FOLK_ART: one row for every person, his colours and what he wears, and where his parts start on img/people.webp */\n'
             f'const TOWN_ART = {{ harbour: {json.dumps(for_game())} }};\nconst FOLK_ART = {json.dumps(folk)};\n'
         )
 
@@ -164,6 +175,7 @@ def names():
         *THINGS,
         *('t_hill', 't_oldtree'),  # the longest first
         *('t_' + t for t in TOWN if t not in ('hill', 'oldtree')),
+        *('door_' + d[0] for d in doors()),
         *('b_' + b for b in BOAT),
         *('inside_' + s for s in STYLES),
         *(g + '_night' for g in GLASS),
@@ -176,6 +188,7 @@ def main():
     with ProcessPoolExecutor(os.cpu_count()) as E:
         R = list(E.map(paint, names()))
     P = {n: z for n, z, _ in R}
+    leaves = {n: P.pop(n) for n in list(P) if n.startswith('door_')}  # cut from houses that are already looked at
     wrong = [f'{n}: {", ".join(s)}' for n, _, s in R if s]
     wrong += [f'{n}: a part floats at {q[0][0]},{q[0][1]}' for n in P for q in [guard.floats(n, P[n])] if q]
     for n, (w, h, _) in THINGS.items():
@@ -208,7 +221,7 @@ def main():
         z = frame(P['o_' + n])  # the painted sky has one pixel per unit
         save(np.array(Image.fromarray(z).resize((z.shape[1] // PIXELS, z.shape[0] // PIXELS), Image.LANCZOS)), n)
     boat(P)
-    town(P)
+    town(P | leaves)
     guard.write(P)
     book.main(P)
     [j.result() for j in JOBS]  # an error while writing shows here

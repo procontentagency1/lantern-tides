@@ -156,7 +156,7 @@ Things to make at a workbench or toolbox: `CRAFT`. What stands in a new room: `S
 ## Sailing
 
 - **By herself:** `VOYAGE.go(port)` in `voyage.js`; the sea map calls it ("Sail here"). `update` sets the lever each step so that she brakes in time and stops at `portX(port)`. Any call of `steer` takes the helm back. Arranging and decorating hold her; asleep under way, he wakes at the quay (`landfall`). Chosen on land, he goes aboard first.
-- **By hand:** full speed is 330, she alone sails at 0.8 of it. `VOYAGE.stopAt()` is where she would come to rest; a float with a pennant stands there, and the anchor shines when `ASHORE.reaches` finds a quay from that spot. Stopped up to 240 short of a quay, she drifts to it (`moor`).
+- **By hand:** full speed is 330, she alone sails at 0.8 of it. `VOYAGE.stopAt()` is where she would come to rest; a lantern buoy floats there (`buoy` in `art/kit/wild.py`), and its lamp burns and the anchor shines when `ASHORE.reaches` finds a quay from that spot. Stopped up to 240 short of a quay, she drifts to it (`moor`).
 - `tests/voyage.test.js` sails to every place.
 
 ## The boat from outside

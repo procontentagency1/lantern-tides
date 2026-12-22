@@ -4,7 +4,7 @@
 const WILD = (() => {
   const BOX = [120, 70, 3], // one picture on img/wild.webp: width, height, pixels per unit
     PICS =
-      'gull_up gull_mid gull_down gull_sit fish dolphin turtle sail leaf_a leaf_b pigeon pigeon_peck pigeon_up pigeon_down'.split(
+      'gull_up gull_mid gull_down gull_sit fish dolphin turtle sail leaf_a leaf_b pigeon pigeon_peck pigeon_up pigeon_down buoy buoy_lit'.split(
         ' ',
       );
   const pic = (c, n, x, y, size = 1, dir = 1, turn = 0) => {

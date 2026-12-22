@@ -521,11 +521,11 @@ button[aria-expanded='false'] > .slip:not(#info) {
   box-shadow: 0 0 0 3px #ffd76a66;
 }
 /* stop now, and she lies at the quay */
-#stop.now {
+#stop.lands {
   filter: drop-shadow(0 0 7px #ffd76a) drop-shadow(0 0 3px #ffd76a);
-  animation: now 0.8s ease-in-out infinite alternate;
+  animation: lands 0.8s ease-in-out infinite alternate;
 }
-@keyframes now {
+@keyframes lands {
   to {
     scale: 1.12;
   }

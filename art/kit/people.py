@@ -66,6 +66,10 @@ PEOPLE = {
         size=0.7, leg=0.84, back=0.92, girth=1.0, broad=0.9, limb=0.94, head=1.26, face=1.04, skin='brown', hair='dark', cut='mop', mood=1, top='white',
         stripes='navy', scarf='red', legs='slate', shoes='red', hold='boat', habits=['glance'],
     ),
+    'twin': dict(  # his sister, older by four minutes: skirt, braid, and never still
+        size=0.73, leg=0.88, back=0.92, girth=0.94, broad=0.86, limb=0.9, calf=0.7, head=1.24, face=1.02, skin='brown', hair='dark', cut='braid', mood=1,
+        top='red', skirt=('mustard', 18), scarf='teal', legs='white', shoes='teal', lashes=1, freckles=1, stand='hips', habits=['glance', 'stretch', 'glance'],
+    ),
     'clerk': dict(  # a beanpole behind a ledger
         size=1.0, leg=1.14, back=1.06, girth=0.82, broad=0.84, limb=0.84, calf=0.86, head=0.92, face=0.94, skin='fair', hair='brown', cut='side', glasses=1,
         mood=-0.3, top='teal', long=1, coat=('teal', 19), under='white', bow='mustard', legs='slate', shoes='ink', hold='book',

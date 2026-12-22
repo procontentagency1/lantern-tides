@@ -51,45 +51,60 @@ const VOYAGE = (() => {
   }
   /* sailing by hand: would she lie at a quay if he stopped now? */
   const wouldLand = () => Math.abs(ship.v) > 20 && !!ASHORE.reaches(stopAt() + ship.v * 0.25); // a finger needs a quarter of a second
-  /* a float on the water shows where her bow will be */
+  /* a lantern buoy on the water shows where her bow will be. Its lamp burns when that is at a quay */
+  let lit = 0;
+  const SIZE = 0.92;
   const floatX = () => (to || !atHelm() || Math.abs(ship.v) < 20 ? null : stopAt() + (ship.v > 0 ? bowX() : sternX));
   const box = V => {
     const x = floatX();
-    return x == null || x < V.L - 30 || x > V.L + V.w + 30
+    return x == null || x < V.L - 60 || x > V.L + V.w + 60
       ? null
-      : { x0: x - 26, y0: KEEL - 64, x1: x + 34, y1: KEEL + 24, dx: 0, dy: 0 };
+      : { x0: x - 52, y0: KEEL - 92, x1: x + 52, y1: KEEL + 24, dx: 0, dy: 0 };
   };
   function draw(c, L, R, t) {
-    const x = floatX(),
-      y = KEEL + 6 + (calm ? 0 : Math.sin(t * 2) * 2);
-    if (x == null || x < L - 30 || x > R + 30) return;
-    const gold = wouldLand();
+    const x = floatX();
+    if (x == null || x < L - 60 || x > R + 60) return;
+    if (!DAY.state.seen.buoy) {
+      DAY.state.seen.buoy = 1;
+      toast('When the lamp on the buoy burns, touch the anchor to land.', 6);
+    }
+    lit += ((wouldLand() ? 1 : 0) - lit) * 0.14;
+    const y = KEEL + 12,
+      wave = calm ? 0 : Math.sin(t * 1.9),
+      ring = (rx, ry, a) => {
+        c.globalAlpha = a;
+        c.beginPath();
+        c.ellipse(x, y, rx, ry, 0, 0, 7);
+        c.fill();
+      };
+    c.fillStyle = '#123f5c'; // the water around it: shade below, a ring of foam before it
+    ring(22, 5, 0.3);
+    c.globalAlpha = 1;
+    /* it leans over its own foot, so the water holds it */
     c.save();
-    c.translate(x, y);
-    c.lineWidth = 2.5;
-    c.strokeStyle = '#3a2415';
-    c.lineJoin = 'round';
-    c.beginPath(); // a pole with a pennant
-    c.moveTo(0, -8);
-    c.lineTo(0, -44);
-    c.stroke();
-    c.fillStyle = gold ? '#ffd76a' : '#fff4d3';
-    c.beginPath();
-    c.moveTo(1, -44);
-    c.lineTo(20, -37);
-    c.lineTo(1, -30);
-    c.closePath();
-    c.fill();
-    c.stroke();
-    c.fillStyle = '#d2503c'; // the float
-    c.beginPath();
-    c.ellipse(0, -4, 11, 9, 0, 0, 7);
-    c.fill();
-    c.stroke();
-    c.fillStyle = '#fff4d3';
-    c.fillRect(-10, -6, 20, 4);
+    c.translate(x, y + wave * 1.4);
+    c.rotate(calm ? 0 : Math.sin(t * 1.3) * 0.07);
+    WILD.pic(c, lit > 0.5 ? 'buoy_lit' : 'buoy', 0, -28 * SIZE, SIZE);
     c.restore();
-    if (gold) DAY.glint(c, x + 6, y - 50, t);
+    c.fillStyle = '#e8f7fb';
+    for (const [dx, w, a] of [
+      [-10, 9, 0.75],
+      [9, 10, 0.75],
+      [0, 15, 0.5],
+    ]) {
+      // prettier-ignore
+      c.globalAlpha = a;
+      c.beginPath();
+      c.ellipse(x + dx + wave * 1.5, y + 1.5 + Math.abs(dx) * -0.08, w, 1.5, 0, 0, 7);
+      c.fill();
+    }
+    c.globalAlpha = 1;
+    if (lit > 0.02) {
+      const r = 34 + (calm ? 0 : Math.sin(t * 5) * 1.5);
+      c.globalAlpha = lit;
+      c.drawImage(lampHalo, x - r, y - 43 * SIZE - r, 2 * r, 2 * r);
+      c.globalAlpha = 1;
+    }
   }
   return {
     go,

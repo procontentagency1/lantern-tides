@@ -1,9 +1,10 @@
 """WILD: what lives in the sky and the sea. Every picture is a box of 120 x 70 units and looks to the right.
 WILD is their order on img/wild.webp and must match KINDS in js/wild.js."""
 
+from house import lantern_hanging
 from things import *
 
-WILD = 'gull_up gull_mid gull_down gull_sit fish dolphin turtle sail leaf_a leaf_b pigeon pigeon_peck pigeon_up pigeon_down'.split()
+WILD = 'gull_up gull_mid gull_down gull_sit fish dolphin turtle sail leaf_a leaf_b pigeon pigeon_peck pigeon_up pigeon_down buoy buoy_lit'.split()
 
 
 def wild(n):
@@ -138,3 +139,31 @@ for n, m, v in (('leaf_a', 'leaf_green', 0.66), ('leaf_b', 'orange', 0.6)):
         L.glow('M40 28Q62 20 84 26Q66 28 40 34Z', 3, 0.4)
 
     wild(n)(_)
+
+
+# ---------- the lantern buoy: where the boat will come to rest. Its lamp burns when that is at a quay ----------
+def buoy(L, lit):
+    x = 60
+    for q in (-1, 1):  # three iron legs carry the lamp
+        bent(L, f'M{x + q * 10} 45Q{x + q * 7} 36 {x + q * 5.4} 27', 'iron', 2, 0.5)
+    bent(L, f'M{x - 7.4} 36H{x + 7.4}', 'iron', 1.5, 0.55)
+    bent(L, f'M{x} 7Q{x - 4} 3 {x} 1.600Q{x + 4} 3 {x} 7', 'iron', 1.3, 0.55)
+    lantern_hanging(L, x, 19)
+    if not lit:  # empty glass: the sky shows in it
+        L.shape(f'M{x - 5.6} 12.600H{x + 5.6}Q{x + 7.4} 20.500 {x + 4} 27H{x - 4}Q{x - 7.4} 20.500 {x - 5.6} 12.600Z', 'steel', 0.86, form='dome', line=0)
+        L.glow(oval(x + 2.4, 17.4, 1.4, 3.6), 0.8, 0.7, '#ffffff')
+        for q in (-3, 3):
+            L.stroke(f'M{x + q} 12Q{x + q * 1.4} 21 {x + q * 0.8} 28', 'ink', 0.3, 0.8, 1, False)
+    if lit:
+        L.shape(f'M{x - 4.6} 13H{x + 4.6}Q{x + 6} 20 {x + 3.2} 26H{x - 3.2}Q{x - 6} 20 {x - 4.6} 13Z', 'yellow', 0.95, form='dome', line=0)
+        L.glow(oval(x, 20, 3, 5), 1.4, 0.95, '#fffbe6')
+    d = f'M{x - 15} 47Q{x - 15} 43.500 {x - 11} 43.500H{x + 11}Q{x + 15} 43.500 {x + 15} 47L{x + 11} 63Q{x} 69 {x - 11} 63Z'
+    L.shape(d, 'red_cloth', 0.6, form='column', line=0.8)
+    k = L.mask(d)
+    L.shape(f'M{x - 16} 50Q{x} 54 {x + 16} 50V56.500Q{x} 60.500 {x - 16} 56.500Z', 'cloud', 0.86, form='column', line=0.45, clip=k)
+    L.glow(f'M{x + 6} 45H{x + 10}L{x + 7.6} 62H{x + 4.4}Z', 1.2, 0.35, clip=k)
+    plank(L, x - 13, 42, 26, 4, 'oak', 0.62, veins=False, line=0.6)
+
+
+wild('buoy')(lambda L: buoy(L, False))
+wild('buoy_lit')(lambda L: buoy(L, True))

@@ -61,12 +61,12 @@ const HELP_TEXT = touch
 <dt>Hold</dt><dd>Follow your finger. Farther away is faster. Point up at a ladder to climb.</dd>
 <dt>Swipe up</dt><dd>Jump. Again in the air: jump higher.</dd>
 <dt>Pinch</dt><dd>Zoom.</dd>
-<dt>Helm</dt><dd>Slide the lever left or right. The anchor stops the boat, the boots let go of the helm.</dd>
+<dt>Helm</dt><dd>Slide the lever left or right. The anchor stops the boat, the boots let go of the helm. She comes to rest where the lantern buoy floats. When its lamp burns, stop, and you are at the quay.</dd>
 <dt>Watch</dt><dd>The sun shows the time. Your energy and coins stand beside it. Tap it for the hour and the day.</dd></dl>`
   : `<h2>How to play</h2><dl>
 <dt>Click</dt><dd>Go there, or use it. Click a door to enter a room.</dd>
 <dt>A / D</dt><dd>Walk, or move the lever at the helm. Hold Shift to jog.</dd>
-<dt>W / S</dt><dd>Climb. W at a door enters, S at the helm stops the boat.</dd>
+<dt>W / S</dt><dd>Climb. W at a door enters, S at the helm stops the boat. She comes to rest where the lantern buoy floats. When its lamp burns, stop, and you are at the quay.</dd>
 <dt>Space</dt><dd>Jump. Again in the air: jump higher.</dd>
 <dt>E</dt><dd>Use what is near.</dd>
 <dt>I / J / M</dt><dd>Bag, logbook, sea map.</dd>
@@ -407,7 +407,7 @@ function updateHud() {
   drawHere();
   $('voyage').hidden = !atHelm();
   const to = VOYAGE.to;
-  $('stop').classList.toggle('now', !to && atHelm() && VOYAGE.wouldLand());
+  $('stop').classList.toggle('lands', !to && atHelm() && VOYAGE.wouldLand());
   $('under').hidden = !to || atHelm();
   if (to) {
     const s = String(Math.max(1, Math.round(Math.abs(portX(to) - ship.x) / 100)));

@@ -4,6 +4,8 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **A painted lantern buoy** on the water instead of the plain flag: she comes to rest where it floats, and its lamp burns when stopping now lands her at a quay. The first time, the game says so, and Help explains it.
+- Fixed: the shining anchor slid to the left edge of its sign. Two rules of the style sheet had the same name (`now`).
 - **Sail here.** Pick a place on the sea map and the boat sails there by herself and lies down at the quay, while you cook, garden, or sleep. A sign counts the miles. Touch the lever and you have the helm again.
 - At the helm a small float shows where the boat will come to rest, and the anchor shines when stopping now brings her to a quay. A little short of it, she drifts in.
 - **More gestures redone:** the hook is thrown and hauled in hand over hand on a real rope; what lies on the ground is picked up on one knee; he yawns behind his hand with his eyes shut; seated, his hands rest on his legs. The last plant of a row is lifted and looked at before it goes into the bag.

@@ -113,12 +113,20 @@ test('voyage', async t => {
       let early = VOYAGE.wouldLand();
       for (let i = 0; i < 3000 && !VOYAGE.wouldLand(); i++) update(1 / 60);
       updateHud();
-      const now = $('stop').classList.contains('now');
+      const now = $('stop').classList.contains('lands');
+      const [disc, mark] = [$('stop'), $('stop').firstElementChild].map(q => q.getBoundingClientRect());
       sail(0.3);
       $('stop').click();
       sail(9);
-      return { early, now, at: ASHORE.plank()?.port.name, x: ship.x };
+      return {
+        early,
+        now,
+        off: Math.abs(disc.x + disc.width / 2 - mark.x - mark.width / 2),
+        at: ASHORE.plank()?.port.name,
+        x: ship.x,
+      };
     }, v);
+    ok(r.off < 1, `the shining anchor stays in the middle of its sign (${r.off.toFixed(1)} beside it)`);
     ok(!r.early && r.now && r.at === 'Shell Islet', `stopping when the anchor shines, at speed ${v}: ${r.at}`);
   }
   await t.shot('voyage');
