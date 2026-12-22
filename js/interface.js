@@ -121,6 +121,25 @@ $('bMap').onclick = pickMenu(() => openMap());
 $('bBag').onclick = pickMenu(() => DAY.bag());
 $('bBuild').onclick = pickMenu(() => setArrange(true));
 $('bDeco').onclick = pickMenu(() => setDecorate(player.room || 'deck'));
+/* one sign that changes with the place, for what is worth a single touch there. A new place: a row here. No row: no sign */
+const HERE = {
+  helm: { icon: 'map', name: 'Sea map', f: () => openMap() },
+  boat: { icon: 'chair', name: 'Decorate', f: () => setDecorate(player.room || 'deck') },
+};
+const placeNow = () => (atHelm() ? 'helm' : player.on === 'ship' ? 'boat' : '');
+let hereShown = '';
+function drawHere() {
+  const k = placeNow(),
+    b = $('bHere');
+  if (k === hereShown) return;
+  hereShown = k;
+  b.hidden = !k;
+  if (!k) return;
+  b.firstElementChild.className = 'sg ' + HERE[k].icon;
+  b.title = HERE[k].name;
+  b.setAttribute('aria-label', HERE[k].name);
+}
+$('bHere').onclick = pickMenu(() => HERE[placeNow()]?.f());
 const toggleArrange = () => (arranging ? setArrange(false) : player.room ? setDecorate(player.room) : setArrange(true));
 {
   const f = $('bFull'),
@@ -363,6 +382,7 @@ function updateHud() {
     shown = { n: S.n, coins: S.coins, e, G };
   }
   document.body.classList.toggle('inside', !!player.room);
+  drawHere();
   $('voyage').hidden = !atHelm();
   $('helm').hidden = !atHelm();
   document.body.classList.toggle('helming', atHelm());

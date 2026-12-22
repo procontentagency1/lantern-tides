@@ -48,7 +48,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 - Friendship only, no romance. Grandpa Wren is the grandfather; his letters are real, and no ghosts appear.
 - No alcohol, pork, gambling, amulets, or worshipped creatures. **Ardy reviews every line that touches faith.**
 - Names, creatures, and art are original. Other games are references for feeling only.
-- **The screen stays quiet:** four round signs, energy, and coins; nothing else without a reason (`docs/UI.md`). One main goal on screen. A new system may not make the first day harder to understand.
+- **The screen stays quiet:** four round signs, one that follows the place, energy, and coins; nothing else without a reason (`docs/UI.md`). One main goal on screen. A new system may not make the first day harder to understand.
 - The design continues from Ardy's earlier game, Halcyon Drift. Its decisions hold unless `DESIGN.md` says otherwise. That is a separate repository: do not change it from here.
 
 ## How it is built

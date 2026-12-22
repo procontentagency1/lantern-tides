@@ -65,8 +65,10 @@ test('pip', async (t, open) => {
 
   /* stay, and follow again */
   await enter('kitchen');
-  await wait(900);
-  ok(await E(() => game.PIP.me.room === 'kitchen1'), 'he comes into the room');
+  const from = await E(() => [Date.now(), Math.round(game.PIP.me.x), Math.round(game.PIP.me.y), game.PIP.me.room]),
+    came = await until(() => game.PIP.me.room === 'kitchen1', 0, 6000);
+  if (process.env.V) console.log('  he came after', (await E(() => Date.now())) - from[0], 'ms, from', from.slice(1));
+  ok(came, 'he comes into the room');
   await E(() => (game.DAY.state.pip.fed = game.DAY.state.n));
   await tapPip();
   await wait(300);

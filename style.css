@@ -402,6 +402,10 @@ button[aria-expanded='false'] > .slip:not(#info) {
   display: flex;
   gap: 8px;
 }
+/* the sign of this place steps aside for the open menu */
+#bMenu[aria-expanded='true'] ~ #bHere {
+  visibility: hidden;
+}
 #menu {
   position: fixed;
   right: var(--right);
@@ -1227,6 +1231,17 @@ body.building :is(#hud, #btns, #menu, #helm, #voyage, #toast) {
 
 /* ---------- a phone upright ---------- */
 @media (max-width: 560px) {
+  /* the goal ends before the sign on its right */
+  #goal .slip {
+    width: max-content;
+    max-width: calc(100vw - var(--left) - var(--right) - var(--disc) * 1.5 - 8px);
+  }
+  /* no room beside the coins: it hangs below the menu */
+  #bHere {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+  }
   /* the words have a line of their own, always as high, so nothing moves when they change */
   .tools {
     padding-bottom: 46px;

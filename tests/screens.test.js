@@ -23,7 +23,7 @@ test(
                 i === 'toast'
                   ? document.getElementById(i).classList.contains('on')
                   : !document.querySelector(`[aria-expanded=false] #${i}`);
-              const B = ['voyage', 'status', 'info', 'btns', 'menu', 'goal', 'goalS', 'helm', 'toast']
+              const B = ['voyage', 'status', 'info', 'btns', 'bHere', 'menu', 'goal', 'goalS', 'helm', 'toast']
                   .map(i => [i, document.getElementById(i).getBoundingClientRect()])
                   .filter(b => b[1].width && shown(b[0])),
                 hits = [];
@@ -33,6 +33,7 @@ test(
                     a < b &&
                     !(a === 'info' && b === 'status') &&
                     !(a === 'goal' && b === 'goalS') &&
+                    !(a === 'bHere' && (b === 'btns' || b === 'menu')) && // inside its row; away while the menu is open
                     p.left < q.right - 1 &&
                     q.left < p.right - 1 &&
                     p.top < q.bottom - 1 &&

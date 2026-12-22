@@ -335,6 +335,7 @@ Ada di [PLAN.md](PLAN.md): babak, lembar rilis, dan cara kerja.
 
 - Gerakan mengunci pintu saat malam badai.
 - Tas di kanan bawah, dekat jempol.
+- Tombol menurut tempat, lanjutan: **Eat** saat energi hampir habis dan ada makanan di tas · **kembali ke kapal** saat di darat (sudah di lembar 1b) · **alat yang dipegang** di dekat ladang atau pohon (sabuk, 1b).
 
 
 ## 11. Keputusan Ardy, 22 Desember 2026

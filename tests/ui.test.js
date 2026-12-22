@@ -32,7 +32,7 @@ test(
         for (let y = 4; y < innerHeight; y += 8) (n++, (hit += document.elementFromPoint(x, y)?.id !== 'game'));
       return hit / n;
     });
-    ok(share < 0.08, `signs cover ${(share * 100).toFixed(1)} % of the screen`);
+    ok(share < 0.09, `signs cover ${(share * 100).toFixed(1)} % of the screen`);
 
     await t.click('#status');
     ok(await open('status'), 'the watch opens');
@@ -60,6 +60,47 @@ test(
         Math.abs((await run(() => game.player.x)) - x) < 2,
       'a tap beside it puts it away, and he stays where he is',
     );
+
+    /* the sign that changes with the place */
+    const here = () =>
+      run(() => {
+        updateHud();
+        const b = document.getElementById('bHere');
+        return b.hidden ? '' : b.getAttribute('aria-label');
+      });
+    ok((await here()) === 'Decorate', 'on deck: Decorate');
+    await run(() => {
+      const r = ship.rooms.find(r => r.t === 'bedroom');
+      Object.assign(player, { room: r, x: roomX(r) + 120 });
+      landOn(roomY(r));
+    });
+    await t.settle();
+    await t.click('#bHere');
+    ok(
+      await run(() => decorZone === player.room && decorZone.t === 'bedroom'),
+      'in a room: one touch and that room can be decorated',
+    );
+    await t.click('#dDone');
+    await run(() => {
+      player.room = null;
+      player.st = 'helm';
+      player.x = helmX() - 20;
+      landOn(DECK);
+    });
+    await t.settle();
+    ok((await here()) === 'Sea map', 'at the helm: the sea map');
+    await t.click('#bHere');
+    ok(/Sea map/.test(await t.panel()), 'and it opens');
+    await t.click('#mClose');
+    const back = await run(() => {
+      player.st = 'walk';
+      player.on = 'land';
+      updateHud();
+      const gone = document.getElementById('bHere').hidden;
+      player.on = 'ship';
+      return gone;
+    });
+    ok(back, 'on land there is nothing to decorate, so it is away');
 
     /* every page: the way out is in sight, nothing sticks out sideways, and what can be pressed is big enough for a thumb */
     const pages = {

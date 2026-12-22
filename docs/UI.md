@@ -21,7 +21,7 @@ Ardy's words: too many signs, crowded, confusing, nothing hideable, everything a
 
 ## Rules
 
-1. **Quiet by default.** A walk on deck shows four round signs, and energy and coins beside the watch. Nothing else. Under 8 % of the smallest screen, about 5 % of Ardy's (`tests/ui.test.js` measures it).
+1. **Quiet by default.** A walk on deck shows four round signs, the one sign of this place (below), and energy and coins beside the watch. Nothing else. Under 9 % of the smallest screen, about 5 % of Ardy's (`tests/ui.test.js` measures it).
 2. **News shows itself, then leaves.** The day and the goal slide out when they change and fold away. A tap brings them back. The watch stays open for who wants it, remembered on the device (`lantern-tides-view`).
 3. **Only when it is useful.** The lever and the route at the helm, Turn and Put away when a thing is chosen, Undo when there is something to undo.
 4. **Three weights.**
@@ -38,6 +38,18 @@ Ardy's words: too many signs, crowded, confusing, nothing hideable, everything a
 8. **A thumb is 44 px wide.** Nothing to press is smaller than 36, round signs are 46 or more.
 9. A button that cannot work now is pale, and the card says why. Numbers stand on the button: "Sell · 32".
 10. Warm technology only: wood, brass, paper, glass. No digital screens.
+
+## The sign of this place
+
+Ardy, 22 December 2026: not everything belongs behind the menu; what matters here should be here. So there is **one** sign, `#bHere`, whose meaning follows the place. The rows are in `HERE` in `js/interface.js`.
+
+| Place | Sign | Why it earns its place |
+|---|---|---|
+| On deck, on a roof, in a room | **Decorate**, for exactly this room or the deck | The boat is the home of the game, and changing it should cost one touch |
+| At the helm | **Sea map** | Steering asks "where to?" |
+| On land | None | The way back to the boat comes with release 1b |
+
+Never a second one: a new use is a new row, and a place has one row. The menu still holds all of them, so nothing is ever lost. The limit of rule 1 went from 8 to 9 % for it.
 
 ## Sound in the menu
 

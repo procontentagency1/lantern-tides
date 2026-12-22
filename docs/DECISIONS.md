@@ -6,6 +6,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| Satu tombol yang berubah menurut tempat, di bawah menu: Decorate di kapal, Sea map di kemudi. Menggantikan "semua ada di menu" | Permintaan Ardy: yang penting di suatu tempat harus muncul di tempat itu. Hanya satu, supaya layar tetap tenang |
 | Lembar rilis 1a disetujui: suara, rasa kena, Pip | Membuat pekerjaan harian terasa enak sebelum isinya ditambah |
 | Temuan pertama Pip pasti, sesudahnya 40% *(dipilih saat membangun, belum dinilai Ardy)* | Sekali melihat hubungannya, pemain memberi makan karena ingin |
 | Mode sandbox lewat `?sandbox`, dengan simpanan terpisah. Tiap rilis menambahkan isinya ke sana | Ardy mencoba fitur tanpa bermain dari awal, dan permainan aslinya aman |

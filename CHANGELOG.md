@@ -5,6 +5,7 @@ Newest first. Add an entry in the same commit as the change: what the player not
 ## Unreleased
 
 - **Pip.** After the first harvest something scratches under the old pot in the greenhouse. Lift it, find him something to eat, and his lantern comes back. He follows you over decks and ladders, or stays where you ask. Feed him kelp, and some mornings something lies by the bed. A voyage from before hears him on its next visit to the greenhouse.
+- **Decorate is one touch away** wherever you are on the boat; at the helm the same sign opens the sea map.
 - **Sound.** Steps on wood, stone, and sand, doors, drawers, tools, water, coins, the sea, gulls by day and crickets by night. All made by code, nothing to download. **Sound** in the menu: full, soft, off.
 - **Work feels like work.** Hooking, watering, harvesting, sowing, gathering, and pulling the tarp: his hand rests a blink where it meets the thing, soil or leaves or water fly, the plant sways, and the find leaps into the bag. Harvesting a row plays a rising tune.
 - `lab/sound.html`: every sound under its own button, to judge them one by one.
