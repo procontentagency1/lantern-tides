@@ -3,7 +3,7 @@
    A thing is { i, x, y, ... }: x = left edge inside its room (or ship-local x on the deck), y = height of its foot above the floor line. */
 'use strict';
 const DECOR = (() => {
-  const { pad: PAD, k: K, G, at: ART } = DECOR_ART;
+  const { k: K, G, at: ART } = DECOR_ART;
   /* t: floor, rug, wall, ceil, top (stands on a surface or the floor). do: what a touch does. top: things can stand on it */
   const T = (n, t, act, o) => ({ n, t, do: act, ...o });
   const THINGS = {
@@ -11,15 +11,17 @@ const DECOR = (() => {
     hood: T('Stove hood', 'wall', 'light', { glow: [38, 34, 60] }),
     pans: T('Copper pans', 'wall', 'cook'),
     counter: T('Counter', 'floor', 'put', { top: 1 }),
-    winK: T('Kitchen window', 'wall', 'window', { pane: [9, 8, 46, 36] }),
-    winB: T('Curtained window', 'wall', 'window', { pane: [34, 15, 48, 40] }),
-    window: T('Window', 'wall', 'window', { pane: [8, 4, 42, 34] }),
+    winK: T('Kitchen window', 'wall', 'window'),
+    winB: T('Curtained window', 'wall', 'window'),
+    window: T('Window', 'wall', 'window'),
     jars: T('Spice shelf', 'wall', 'spice'),
     jarshelf: T('Jar shelf', 'wall', 'spice'),
     rack: T('Pantry rack', 'floor', 'spice'),
     crock: T('Spoon crock', 'top', 'spice'),
     bread: T('Fresh bread', 'top', 'snack', { eat: 6 }),
     fruit: T('Fruit bowl', 'top', 'snack', { eat: 8 }),
+    kettle: T('Kettle', 'top', 'snack', { eat: 5, say: 'Have a cup of tea' }),
+    herbs: T('Drying herbs', 'wall', 'spice'),
     table: T('Table', 'floor', 'put', { top: 1, meal: 1 }),
     chair: T('Chair', 'floor', 'sit', { seat: 24 }),
     stool: T('Stool', 'floor', 'sit', { seat: 24 }),
@@ -41,6 +43,7 @@ const DECOR = (() => {
     hanglamp: T('Hanging lamp', 'ceil', 'light', { off: 1, glow: [11.5, 31, 120] }),
     floorlamp: T('Floor lamp', 'floor', 'light', { off: 1, glow: [18, 18, 110] }),
     tablelamp: T('Table lamp', 'top', 'light', { off: 1, glow: [14, 11, 74] }),
+    candle: T('Candle', 'top', 'light', { off: 1, glow: [6.5, 4, 62] }),
     lantern: T('Lantern post', 'floor', 'light', { off: 1, glow: [15, 15, 92] }),
     workbench: T('Workbench', 'floor', 'craft', { top: 1, keep: 1 }),
     toolboard: T('Tool board', 'wall', 'craft'),
@@ -48,6 +51,8 @@ const DECOR = (() => {
     blueprint: T('Blueprint', 'top', 'arrange'),
     bigcrate: T('Storage crate', 'floor', 'chest', { top: 1 }),
     smallcrate: T('Small crate', 'top', 'chest', { top: 1 }),
+    basket: T('Basket', 'top', 'chest'),
+    telescope: T('Telescope', 'floor', 'window'),
     barrel: T('Rain barrel', 'floor', 'barrel', { top: 1 }),
     ring: T('Life ring', 'wall', 'ring'),
     trough: T('Planting trough', 'floor', 'grow', { keep: 1 }),
@@ -56,6 +61,7 @@ const DECOR = (() => {
     bigplant: T('Potted bush', 'floor', 'plant'),
     smallplant: T('Potted plant', 'top', 'plant'),
     tree: T('Potted tree', 'floor', 'plant'),
+    vase: T('Vase of flowers', 'top', 'plant'),
     flowerbox: T('Flower box', 'top', 'plant'),
   };
   const ROOM = {
@@ -72,7 +78,7 @@ const DECOR = (() => {
     TALL = 184; // width and door of each room from inside
   const START = {
     kitchen:
-      'stove 12,hood 16 114,pans 103 116,counter 99,winK 143 80,bread 108 60,fruit 170 60,chair 203,table 244,crock 280 60,jars 238 96,hanglamp 221 150',
+      'stove 12,hood 16 114,pans 103 116,counter 99,winK 143 80,bread 108 60,fruit 170 60,chair 203,table 244,crock 280 60,vase 308 60,kettle 141 60,herbs 268 130,jars 238 96,hanglamp 221 150',
     library:
       'bookcase 100,bookcase 171,hanglamp 246 150,map 260 92,desk 262,globe 270 60,openbook 304 60,rugT 296,armchair 352,clock 368 100',
     bedroom:
@@ -80,8 +86,9 @@ const DECOR = (() => {
     greenhouse:
       'can 98,trough 134,hanglamp 194 150,plank 290 92,smallplant 292 120,smallplant 334 120,bigplant 286,tree 362',
     workshop:
-      'toolboard 24 62,workbench 18,blueprint 36 60,toolbox 112 60,window 166 84,bigcrate 160,smallcrate 164 60,rack 214,stool 266,hanglamp 246 150',
-    storeroom: 'jarshelf 12 104,bigcrate 12,smallcrate 16 60,barrel 62,ring 118 84,rack 108,hanglamp 192 150',
+      'toolboard 24 62,workbench 18,blueprint 36 60,toolbox 112 60,candle 95 60 off,window 166 84,bigcrate 160,smallcrate 164 60,rack 214,stool 266,hanglamp 246 150',
+    storeroom:
+      'jarshelf 12 104,bigcrate 12,smallcrate 16 60,barrel 62,ring 118 84,rack 108,basket 162,hanglamp 192 150',
     deck: '',
   };
   const CRAFT = {
@@ -95,12 +102,16 @@ const DECOR = (() => {
     flowerbox: { wood: 2, s_radish: 1 },
     barrel: { wood: 3, scrap: 1 },
     tablelamp: { wood: 1, glass: 1 },
+    candle: { glass: 1, kelp: 1 },
+    vase: { glass: 2, wood: 1 },
+    basket: { kelp: 4 },
+    telescope: { wood: 3, scrap: 2, glass: 2 },
     lantern: { wood: 2, scrap: 1, glass: 1 },
     clock: { wood: 1, scrap: 2 },
     rugT: { kelp: 5 },
     bookcase: { wood: 6 },
   };
-  const GIFTS = { toolbox: 1, deckchair: 1, lantern: 1, flowerbox: 1, stool: 1, smallplant: 1, hanglamp: 1 };
+  const GIFTS = ['toolbox', 'deckchair', 'lantern', 'flowerbox', 'stool', 'smallplant', 'hanglamp', 'telescope'];
   const BOOKS = [
     'Tides for Beginners: “What the sea takes from one quay it leaves by another. Look again every morning.”',
     'The Patient Gardener: “A radish wants four wet nights, a lettuce five, a potato six. None of them minds waiting a day.”',
@@ -118,7 +129,7 @@ const DECOR = (() => {
 
   let host = null,
     zones = {},
-    stash = {};
+    stash = []; // things in store, whole: { i, ... } without a place. What a thing remembers stays with it
   const D = o => THINGS[o.i],
     w = o => ART[o.i][4],
     h = o => ART[o.i][5],
@@ -138,9 +149,10 @@ const DECOR = (() => {
       zones[k] = [];
       const Z = zone(r);
       for (const s of (START[r === 'deck' ? 'deck' : r.t] || '').split(',').filter(Boolean)) {
-        const [i, x, y] = s.split(' '),
+        const [i, x, y, off] = s.split(' '),
           o = { i, x: +x, y: +y || 0 };
         o.y = rest(Z, o);
+        if (off) o.off = 1;
         zones[k].push(o);
       }
     }
@@ -212,12 +224,22 @@ const DECOR = (() => {
       delete o.b;
     }
   };
+  const stock = i => stash.filter(o => o.i === i).length;
+  const put = o => {
+    const { x, y, f, n, ...rest } = o; // its place and which way it faced do not matter in store
+    stash.push(rest);
+  };
+  /* the oldest one of a kind comes out first */
+  const take = i => {
+    const n = stash.findIndex(o => o.i === i);
+    return n < 0 ? null : stash.splice(n, 1)[0];
+  };
   function store(Z, o) {
     const L = zones[Z.k];
     for (const q of [o, ...riders(Z, o)]) {
       keepGoods(q);
       L.splice(L.indexOf(q), 1);
-      stash[q.i] = (stash[q.i] || 0) + 1;
+      put(q);
     }
   }
   function clearDeck() {
@@ -236,12 +258,21 @@ const DECOR = (() => {
     const q = ART[n],
       W = q[2] / K,
       H = q[3] / K;
-    if (!flip) return c.drawImage(host.images.decor, q[0], q[1], q[2], q[3], x - PAD, y - PAD, W, H);
+    if (!flip) return c.drawImage(host.images.decor, q[0], q[1], q[2], q[3], x + q[6], y + q[7], W, H);
     c.save();
-    c.translate(x + q[4] + PAD, y - PAD);
+    c.translate(x + q[4] - q[6], y + q[7]);
     c.scale(-1, 1);
     c.drawImage(host.images.decor, q[0], q[1], q[2], q[3], 0, 0, W, H);
     c.restore();
+  };
+  /* after dark, the view through a window */
+  const dark = (c, n, x, y, flip) => {
+    const a = c.globalAlpha,
+      k = host.night();
+    if (!ART[n] || k < 0.02) return;
+    c.globalAlpha = a * k;
+    spr(c, n, x, y, flip);
+    c.globalAlpha = a;
   };
   const RANK = { rug: 0, wall: 1, ceil: 2, floor: 3, top: 4 };
   const order = L => [...L].sort((a, b) => RANK[D(a).t] - RANK[D(b).t] || a.y - b.y);
@@ -249,6 +280,7 @@ const DECOR = (() => {
     const x = Z.x0 + o.x,
       y = Z.y0 - o.y - h(o);
     spr(c, o.off && D(o).off ? o.i + '_off' : o.i, x, y, o.f);
+    dark(c, o.i + '_night', x, y, o.f);
     if (o.i === 'trough') host.beds(c, x, y, G);
     if (o.i === 'clock') {
       const t = host.world.hour,
@@ -292,6 +324,7 @@ const DECOR = (() => {
     c.rect(cx, cy, cw, ch);
     c.clip();
     c.drawImage(host.images['inside_' + r.t], Z.x0, y0, W, RH);
+    dark(c, `room_${r.t}_night`, Z.x0, y0);
     draw(c, r);
     if (r.t === 'kitchen' && host.broken()) {
       const s = list(r).find(o => o.i === 'stove');
@@ -320,15 +353,6 @@ const DECOR = (() => {
       .map(o => {
         const g = D(o).glow;
         return [Z.x0 + o.x + g[0], Z.y0 - o.y - h(o) + g[1], g[2]];
-      });
-  };
-  const panes = r => {
-    const Z = zone(r);
-    return list(r)
-      .filter(o => D(o).pane)
-      .map(o => {
-        const q = D(o).pane.map(v => v * G);
-        return [Z.x0 + o.x + q[0], Z.y0 - o.y - h(o) + q[1], q[2], q[3]];
       });
   };
 
@@ -420,7 +444,7 @@ const DECOR = (() => {
       },
     }),
     snack: (r, o) => ({
-      s: 'Have a bite',
+      s: D(o).say || 'Have a bite',
       act: 'reach',
       f: () => {
         const u = today(),
@@ -472,7 +496,7 @@ const DECOR = (() => {
       },
     }),
     chest: (r, o) => ({
-      s: 'Open ' + (o.i === 'nightstand' ? 'the drawer' : 'the crate'),
+      s: 'Open ' + ({ nightstand: 'the drawer', basket: 'the basket' }[o.i] || 'the crate'),
       act: 'reach',
       f: () => {
         const go = () => {
@@ -547,12 +571,12 @@ const DECOR = (() => {
       `<h2>Make something</h2><p>Finished things go into your Decorate list.</p>${Object.entries(CRAFT)
         .map(
           ([i, need]) =>
-            `<div class="row">${thumb(i, 46)}<div><b>${THINGS[i].n}${stash[i] ? ` <small>×${stash[i]}</small>` : ''}</b><small>${HINT[THINGS[i].do] || ''}</small><div>${host.parts(need)}</div></div><span>${host.btn(i, 'Make', !host.all(need), true)}</span></div>`,
+            `<div class="row">${thumb(i, 46)}<div><b>${THINGS[i].n}${stock(i) ? ` <small>×${stock(i)}</small>` : ''}</b><small>${HINT[THINGS[i].do] || ''}</small><div>${host.parts(need)}</div></div><span>${host.btn(i, 'Make', !host.all(need), true)}</span></div>`,
         )
         .join('')}`,
       i => {
         for (const [k, n] of Object.entries(CRAFT[i])) host.take(k, n);
-        stash[i] = (stash[i] || 0) + 1;
+        put({ i });
         host.save();
         host.toast(`${THINGS[i].n} made. Place it with Decorate.`);
         craft();
@@ -572,8 +596,8 @@ const DECOR = (() => {
   };
   const thumb = (i, z) => {
     const q = ART[i],
-      s = Math.min(z / q[4], z / q[5]) / K;
-    return `<i class="th" style="width:${z}px;height:${z}px"><i style="width:${q[4] * K}px;height:${q[5] * K}px;background-position:${-q[0] - PAD * K}px ${-q[1] - PAD * K}px;transform:translate(-50%,-50%) scale(${s})"></i></i>`;
+      s = Math.min(z / q[2], z / q[3]);
+    return `<i class="th" style="width:${z}px;height:${z}px"><i style="width:${q[2]}px;height:${q[3]}px;background-position:${-q[0]}px ${-q[1]}px;transform:translate(-50%,-50%) scale(${s})"></i></i>`;
   };
   function doing(r, o) {
     const q = DO[D(o).do](r, o),
@@ -618,11 +642,14 @@ const DECOR = (() => {
   }
   const load = d => {
     zones = {};
-    stash = { ...GIFTS };
+    stash = GIFTS.map(i => ({ i }));
     if (d && d.z) {
       for (const k in d.z) zones[k] = d.z[k].filter(o => THINGS[o.i] && Number.isFinite(o.x) && Number.isFinite(o.y));
-      stash = {};
-      for (const i in d.s) if (THINGS[i] && d.s[i] > 0) stash[i] = d.s[i];
+      // before release 1 the store only counted: { stool: 2 }
+      const L = Array.isArray(d.s)
+        ? d.s
+        : Object.entries(d.s || {}).flatMap(([i, n]) => Array.from({ length: Math.min(99, n) || 0 }, () => ({ i })));
+      stash = L.filter(o => o && THINGS[o.i]);
     }
   };
   return {
@@ -640,13 +667,14 @@ const DECOR = (() => {
     blocked,
     riders,
     store,
+    stock,
+    take,
     clearDeck,
     draw,
     one,
     inside,
     frame,
     lights,
-    panes,
     find,
     doing,
     near,

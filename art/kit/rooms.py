@@ -1,8 +1,10 @@
-"""ROOMS: walls and floors as rows of numbers. To restyle a room, change its row and paint it again.
+"""ROOMS: walls and floors as rows of numbers. To restyle a room, change its row and paint it again. inside.py puts them together.
+kind     'paper': wallpaper;  'boards': wooden wall (light: how light);  'glass': the greenhouse
 wall     material of the wall;  stripe: (material, strength) or None
 motif    a pattern from MOTIFS, or None;  colors: main and accent material;  size: 1 is about 10 units
 gap      distance between motifs: across, down;  strength: how clearly the pattern shows (walls stay quiet, people stand out)
-panel    material of the boards below, or None;  floor: material of the floor boards"""
+panel    material of the boards below, or None;  floor: material of the floor boards
+door     x of its middle, material, and glass: 'arch' or 'round'. x and width are ROOM in js/decor.js and must match it"""
 
 from shapes import *
 
@@ -80,6 +82,7 @@ MOTIFS = dict(sprig=sprig, star=star, anchor=anchor, branch=branch, diamond=diam
 
 STYLES = {
     'bedroom': dict(
+        kind='paper',
         wall='plaster',
         stripe=('cream', 0.3),
         motif='sprig',
@@ -89,6 +92,55 @@ STYLES = {
         strength=0.5,
         panel='panelling',
         floor='floorboards',
+        width=440,
+        door=(380, 'oak', 'arch'),
+        seed=9,
+    ),
+    'kitchen': dict(
+        kind='paper',
+        wall='cream',
+        stripe=None,
+        motif='diamond',
+        colors=('orange', 'red_cloth'),
+        size=0.62,
+        gap=(20, 26),
+        strength=0.46,
+        panel='teal',
+        floor='floorboards',
+        width=440,
+        door=(380, 'oak', 'arch'),
+        seed=4,
+    ),
+    'library': dict(
+        kind='paper',
+        wall='sage',
+        stripe=('green', 0.12),
+        motif='branch',
+        colors=('cream', 'yellow'),
+        size=0.85,
+        gap=(28, 38),
+        strength=0.46,
+        panel='walnut',
+        floor='floorboards',
+        width=440,
+        door=(60, 'teal', 'round'),
+        seed=6,
+    ),
+    'greenhouse': dict(
+        kind='glass', wall=None, panel='panelling', floor='floorboards', width=440, door=(60, 'green', 'round'), seed=3
+    ),
+    'workshop': dict(
+        kind='boards',
+        wall='oak_light',
+        light=0.56,
+        panel='walnut',
+        floor='oak',
+        width=440,
+        door=(380, 'red_cloth', 'arch'),
+        seed=5,
+    ),
+    'storeroom': dict(
+        kind='boards', wall='oak', light=0.52, panel='walnut', floor='oak', width=300, door=(250, 'oak', 'arch'), seed=7
     ),
 }
 

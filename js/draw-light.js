@@ -21,6 +21,8 @@ function skyLight() {
     t = (h - a[0]) / (b[0] - a[0]);
   return [1, 2, 3].map(j => lerp(a[j], b[j], t));
 }
+/* how dark it is outside: 0 by day, 1 at night */
+const nightNow = (day = skyLight()) => clamp((255 - day[0] * 0.5 - day[1] * 0.5) / 160, 0, 1);
 /* Night is one small picture of light, laid over the scene by multiplying. A lamp paints its warm colour into it, over the blue of the night,
    so the brightest a thing can get is its own daytime colour: no wall or face can burn out, however many lamps overlap.
    Only the bulb itself gets a little real glow on top */

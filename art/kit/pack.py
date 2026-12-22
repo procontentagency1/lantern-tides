@@ -1,0 +1,154 @@
+"""PACK: paints everything with the kit and puts it into the game: python3 art/kit/pack.py [check]
+
+Writes img/decor.webp with js/decor-art.js, img/items.webp, img/plants.webp, img/inside_*.webp, and the pictures of outside.py.
+Every painting must pass the style check, and every thing must keep the size it has in people's saved rooms (SIZES).
+With "check" it only checks. About half a minute."""
+
+import json, os, sys, time
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+
+import numpy as np
+from PIL import Image
+
+from catalogue import THINGS, MARGIN, PIXELS
+from check import FLAT_ART, MIXED, judge
+from crops import CROPS
+from inside import STYLES, empty_room
+from items import ORDER
+from outside import CLOUDS
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+IMG = os.path.join(ROOT, 'img', '')
+WIDE = 2048  # width of the furniture sheet; phones take pictures up to 4096
+# width and height of every thing in the world. Saved rooms are built on these numbers: add rows, never change one
+SIZES = {
+    n: tuple(float(x) for x in s.split('x'))
+    for n, s in (
+        q.split()
+        for q in """bookcase 70.1x120.7,winB 133.4x119.6,floorlamp 36.8x112.7,tree 66.7x105.8,lantern 29.9x105.8,rack 43.7x101.2,stove 85.1x82.8
+bed 138x75.9,bigplant 71.3x75.9,armchair 71.3x69,ring 69x66.7,chair 39.1x64.4,winK 73.6x62.1,toolboard 101.2x56.3,window 66.7x55.2
+deckchair 59.8x55.2,wreck 144.9x52.9,cobweb 57.5x52.9,counter 101.2x51.7,smallplant 43.7x50.6,bench 96.6x48.3,table 89.7x46,map 75.9x46
+barrel 36.8x46,nightstand 57.5x43.7,bigcrate 46x40.3,flowerbox 62.1x39.1,hanglamp 23x39.1,clock 39.1x39.1,desk 78.2x37.9,workbench 123x37.9
+trough 143.8x36.8,tablelamp 27.6x32.2,jarshelf 85.1x32.2,hood 75.9x29.9,pans 34.5x29.9,stool 34.5x29.9,painting 36.8x29.9,crock 23x28.7
+jars 96.6x27.6,smallcrate 34.5x26.4,globe 23x25.3,can 32.2x23,fruit 27.6x20.7,toolbox 23x19.5,books 18.4x14.9,rugR 105.8x13.8,rugT 119.6x13.8
+blueprint 55.2x12.6,plank 85.1x12.6,openbook 29.9x11.5,bread 29.9x10.3
+kettle 26x25,herbs 38x27,candle 15x20,vase 20x33,basket 44x33,telescope 52x76""".replace(
+            '\n', ','
+        ).split(
+            ','
+        )
+    )
+}
+
+
+GLASS = ('window', 'winK', 'winB')  # things with a view: they get a second picture for the night, laid over their glass
+
+
+def paint(n):
+    if n.endswith('_night'):
+        b = n[:-6]
+        return n, empty_room(b[5:], night=True) if b.startswith('room_') else THINGS[b][2](night=True), []
+    if n.startswith('inside_'):
+        return n, empty_room(n[7:]), []
+    z = THINGS[n][2]()
+    return n, z, [] if n[:2] in ('o_', 'p_') else judge(z, n in FLAT_ART, n in MIXED)[0]
+
+
+def frame(z):
+    """without the margin: exactly the size of the thing"""
+    m = MARGIN * PIXELS
+    return z[m:-m, m:-m]
+
+
+JOBS = []
+WRITER = ThreadPoolExecutor(4)
+
+
+def save(a, name, q=90):
+    """in the background; main waits for all of them at the end"""
+    JOBS.append(WRITER.submit(Image.fromarray(a.copy()).save, IMG + name + '.webp', quality=q, method=5, alpha_quality=100))
+
+
+def furniture(P):
+    names = [n for n in P if n[:2] not in ('o_', 'p_', 'i_') and not n.startswith('inside_')]
+    cut = {}
+    for n in names:
+        z = P[n]
+        m = 0 if n.startswith('room_') else MARGIN
+        ys, xs = np.nonzero(z[..., 3] > 2)
+        y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+        cut[n] = (z[y0:y1, x0:x1], x0 / PIXELS - m, y0 / PIXELS - m)
+    at, x, y, row = {}, 0, 0, 0
+    for n in sorted(names, key=lambda n: -cut[n][0].shape[0]):
+        h, w = cut[n][0].shape[:2]
+        if x + w > WIDE:
+            x, y, row = 0, y + row + 2, 0
+        b = n.removesuffix('_off').removesuffix('_night')
+        W, H = SIZES.get(b) or (STYLES[b[5:]]['width'], 210)
+        at[n] = [
+            x,
+            y,
+            w,
+            h,
+            W,
+            H,
+            round(float(cut[n][1]), 2),
+            round(float(cut[n][2]) + H - (THINGS[b][1] if b in THINGS else H), 2),
+        ]  # feet stay on the floor
+        x, row = x + w + 2, max(row, h)
+    sheet = np.zeros((y + row, WIDE, 4), np.uint8)
+    for n, (x, y, w, h, *_) in at.items():
+        sheet[y : y + h, x : x + w] = cut[n][0]
+    save(sheet, 'decor')
+    with open(os.path.join(ROOT, 'js', 'decor-art.js'), 'w') as f:
+        f.write(
+            '/* made by art/kit/pack.py. at: [x, y, width, height on the sheet, width, height in the world, where the picture starts beside and above the thing];\n'
+            '   name_off is a lamp put out, name_night the view through its glass after dark; k: pixels per unit; G: scale of the numbers inside THINGS (js/decor.js) */\n'
+            f'const DECOR_ART = {{ k: {PIXELS}, G: 1.15, at: {json.dumps(at)} }};\n'
+        )
+    print(f'furniture: {len(names)} pictures on {WIDE} x {len(sheet)}')
+
+
+def main():
+    t = time.time()
+    names = [*THINGS, *('inside_' + s for s in STYLES), *(g + '_night' for g in GLASS), *(f'room_{s}_night' for s in STYLES)]
+    with ProcessPoolExecutor(os.cpu_count()) as E:
+        R = list(E.map(paint, names))
+    wrong = [f'{n}: {", ".join(s)}' for n, _, s in R if s]
+    for n, (w, h, _) in THINGS.items():
+        if n[:2] in ('o_', 'p_', 'i_'):
+            continue
+        s = SIZES.get(n.removesuffix('_off'))
+        if not s:
+            wrong.append(f'{n}: add its size to SIZES')
+        elif max(abs(w - s[0]), abs(h - s[1])) > 0.7:
+            wrong.append(f'{n}: painted {w} x {h}, but saved rooms expect {s[0]} x {s[1]}')
+    if wrong:
+        sys.exit('\n'.join(['NOT PACKED', *wrong]))
+    print(f'{len(names)} paintings pass, {time.time() - t:.0f} s')
+    if 'check' in sys.argv:
+        return
+    P = {n: z for n, z, _ in R}
+    furniture(P)
+    save(np.hstack([frame(P['i_' + n]) for n in ORDER]), 'items')
+    save(np.vstack([np.hstack([frame(P[f'p_{c}_{s}']) for s in range(4)]) for c in CROPS]), 'plants')
+    for s in STYLES:
+        save(P['inside_' + s], 'inside_' + s, 88)
+    for n in ('crate', 'tarp', 'stall_open', 'stall_shut'):
+        save(frame(P['o_' + n]), n)
+    for n in CLOUDS:
+        z = frame(P['o_' + n])  # the painted sky has one pixel per unit
+        save(np.array(Image.fromarray(z).resize((z.shape[1] // PIXELS, z.shape[0] // PIXELS), Image.LANCZOS)), n)
+    front = Image.open(IMG + 'front_kitchen.webp').convert('RGBA')  # from the boat picture, art/cutouts/ship.py
+    front = front.resize((front.width * 2, front.height * 2), Image.LANCZOS)
+    over = Image.fromarray(frame(P['o_boards'])).resize(front.size, Image.LANCZOS)
+    inside = np.array(over)
+    inside[..., 3] = np.minimum(inside[..., 3], np.array(front)[..., 3])
+    front.alpha_composite(Image.fromarray(inside))
+    front.save(IMG + 'front_kitchen_broken.webp', quality=92, method=6)
+    [j.result() for j in JOBS]  # an error while writing shows here
+    print(f'done, {time.time() - t:.0f} s')
+
+
+if __name__ == '__main__':
+    main()

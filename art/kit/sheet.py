@@ -1,16 +1,34 @@
 """CONTACT SHEET: paintings side by side, to look at. python3 sheet.py out.png name name ..."""
 
 import sys
-from items import *
+from concurrent.futures import ProcessPoolExecutor
 
-A = [THINGS[n][2]() for n in sys.argv[2:]]
-H = max(a.shape[0] for a in A)
-o = np.full((H, sum(a.shape[1] for a in A), 3), (183, 228, 248), np.float32)
-x = 0
-for a in A:
-    t = a[..., 3:].astype(np.float32) / 255
-    y = H - a.shape[0]
-    q = o[y:, x : x + a.shape[1]]
-    q += (a[..., [2, 1, 0]] - q) * t
-    x += a.shape[1]
-cv2.imwrite(sys.argv[1], o)
+from catalogue import *
+
+WIDE = 1700  # pixels before the next row starts
+
+
+def one(n):
+    return THINGS[n][2]()
+
+
+if __name__ == '__main__':
+    with ProcessPoolExecutor(4) as E:
+        A = list(E.map(one, sys.argv[2:]))
+    rows = [[]]
+    for a in A:
+        if rows[-1] and sum(b.shape[1] for b in rows[-1]) + a.shape[1] > WIDE:
+            rows.append([])
+        rows[-1].append(a)
+    out = []
+    for R in rows:
+        H = max(a.shape[0] for a in R)
+        o = np.full((H, WIDE, 3), (168, 205, 226), np.float32)
+        x = 0
+        for a in R:
+            t = a[..., 3:].astype(np.float32) / 255
+            q = o[H - a.shape[0] :, x : x + a.shape[1]]
+            q += (a[..., [2, 1, 0]][:, : q.shape[1]] - q) * t[:, : q.shape[1]]
+            x += a.shape[1]
+        out.append(o)
+    cv2.imwrite(sys.argv[1], np.vstack(out))

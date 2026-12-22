@@ -53,6 +53,12 @@ def cloud(box, name, kill=None, floor=0):
     al *= np.minimum(1, (np.arange(y1 - y0)[::-1] / (70.0 if name == 'bank' else 28.0)))[:, None] if floor else 1
     e = np.minimum(1, np.minimum(np.arange(x1 - x0), np.arange(x1 - x0)[::-1] + (999 if x1 == 1600 else 0)) / 24.0)
     al *= e[None] if floor else 1
+    if not floor:  # crumbs of the next cloud, cut off by the frame
+        lab, n = ndi.label(al > 0.05)
+        for i in range(1, n + 1):
+            ys, xs = np.nonzero(lab == i)
+            if len(ys) < 500 and (xs.min() == 0 or ys.min() == 0 or len(ys) < 12):
+                al[lab == i] = 0
     o = np.dstack([np.full(al.shape, 250.0), np.full(al.shape, 252.0), np.full(al.shape, 250.0), al * 255])
     im = Image.fromarray(o.astype('uint8'), 'RGBA')
     save(im, name)
@@ -70,12 +76,6 @@ kill = hm | poly([(915, 176), (1060, 150), (1060, 240), (1000, 240), (915, 222)]
 kill = ndi.binary_dilation(kill, iterations=3)
 kill[45:130, 808:915] = 1
 c = cloud((808, 0, 1600, 250), 'bank', kill, 1)
-k2 = np.zeros((H, W), bool)
-k2[:, 372:] = 1
-vx = foliage = None
-k2 = (G > B + 5) | (L < 120) | (R > B + 10)
-k2 = ndi.binary_dilation(comps(k2, 20), iterations=3)
-cloud((236, 212, 450, 350), 'cl4', k2, 1)
 # ---- HILL block from right side; Guild etc. in front stays baked ----
 box = (1016, 60, 1600, 665)
 R_ = S.copy()

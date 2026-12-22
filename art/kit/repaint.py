@@ -1,4 +1,5 @@
 """REPAINT: split one painting so the game can give it any colour. python3 repaint.py bed red_cloth
+python3 repaint.py lab writes the test page's picture (lab/paint.html).
 
 A pixel is a mix of the shadow, middle, and light tone of its material, so one painting becomes a base and three weights:
     picture = base + a * shadow + b * middle + c * light
@@ -8,7 +9,7 @@ import sys
 
 import numpy as np
 from brush import MATERIALS, rgb
-from items import THINGS
+from catalogue import THINGS
 
 BLACK, WHITE = '#000000', '#ffffff'
 
@@ -36,7 +37,29 @@ def repaint(base, weights, material):
     return out
 
 
+def lab(name='bed', material='red_cloth'):
+    """the picture and the paints for lab/paint.html. Five tiles: base, the three weights as transparency, and the outline"""
+    import json, os
+    from PIL import Image
+
+    base, weights = layers(name, material)
+    solid = base[..., :3] * (base[..., 3:] > 0)
+    tiles = [np.dstack([solid, np.full(base.shape[:2], 255, np.float32)])]
+    tiles += [np.dstack([np.full(solid.shape, 255, np.float32), w * 255]) for w in weights]
+    tiles += [np.dstack([np.full(solid.shape, 255, np.float32), base[..., 3]])]
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lab', '')
+    sheet = np.clip(np.hstack(tiles) + 0.5, 0, 255).astype(np.uint8)
+    Image.fromarray(sheet).save(here + 'bed.webp', quality=94, method=6, exact=True)
+    paints = 'red_cloth orange yellow cream linen green leaf_green teal blue plum radish walnut ink'.split()
+    with open(here + 'paints.js', 'w') as f:
+        f.write('/* made by art/kit/repaint.py lab */\n')
+        f.write(f'const PAINTS = {json.dumps({p: MATERIALS[p] for p in paints})};\n')
+
+
 if __name__ == '__main__':
+    if sys.argv[1:] == ['lab']:
+        lab()
+        sys.exit()
     name, material = sys.argv[1:3]
     base, weights = layers(name, material)
     for other in ('blue', 'green', 'yellow', 'walnut'):

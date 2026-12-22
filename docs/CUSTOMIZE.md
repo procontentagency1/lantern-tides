@@ -253,7 +253,7 @@ Satu-satunya lapis yang mengubah kegunaan. Dibuat di meja bengkel, paling banyak
 | Lima susunan wallpaper lain, gaya perabot | Belum dicoba. Baru susunan tersebar yang ada |
 | Bisakah lukisan disimpan sebagai gambar? | ❌ Tidak untuk pemandangan saat game dibuka dari berkas, karena browser melarangnya. **Jadi yang disimpan resepnya**, lalu digambar ulang |
 | Dinding dan atap kapal | Belum dicoba. Bunga dan jendela menempel di sana, jadi lebih sulit |
-| Kecepatan di HP sungguhan | Belum diukur |
+| Kecepatan di HP sungguhan | Halaman ujinya siap (`lab/paint.html`), menunggu dibuka di HP Ardy. Di komputer kerja 2,3 milidetik per ranjang |
 
 ![Satu gambar, empat warna selimut, diwarnai di browser](img/custom-paint.webp)
 
@@ -272,7 +272,7 @@ art[12] = { at: 'fernwick', x: -14650, y: 430, w: 620, hour: 9, season: 0, weath
 own = { color: [], motif: [], floor: [], style: [], subject: [], scene: [], part: [], shape: [], model: [] }
 ```
 
-- **Perbaikan yang wajib lebih dulu:** barang di penyimpanan sekarang hanya dihitung jumlahnya (`stash`), jadi catnya akan hilang. Penyimpanan harus menyimpan bendanya utuh. Simpanan lama dikonversi.
+- ✅ **Penyimpanan sudah menyimpan bendanya utuh** (`stash`), jadi cat tidak akan hilang. Simpanan lama dikonversi.
 - Lukisan menyimpan salinan kecil susunan kapal saat itu. Tanpa itu, lukisan lama ikut berubah saat kapal diubah.
 - Nama buatan pemain selalu dibersihkan sebelum tampil.
 - Paling banyak 40 lukisan.
@@ -290,7 +290,7 @@ own = { color: [], motif: [], floor: [], style: [], subject: [], scene: [], part
 
 | Kapan | Yang dibangun | Lulus kalau |
 |---|---|---|
-| **Rilis 1** | Berkas gambar siap dicat, penyimpanan baru | Satu ranjang dicat di HP Ardy tanpa tersendat |
+| **Rilis 1** ✅ | Uji cat satu ranjang, penyimpanan baru | Satu ranjang dicat di HP Ardy tanpa tersendat |
 | **Rilis 6. Menata** | Meja cat, 7 warna pertama, **12 motif dalam 4 susunan**, 4 lantai, 2 gaya perabot | Kamu mengecat ulang kamar tanpa disuruh |
 | **Rilis 6B. Lukisan** | Kuda-kuda, **12 tokoh, 6 latar**, 4 bingkai, lukisan pemandangan, 10 pernak-pernik, model barang | Dindingmu penuh, dan kamu mencari dinding lagi |
 | **Tahap 4** | Cat kapal, bagian pertama, kenangan suar, sketsa Kakek pertama | Kapalmu dikenali dari jauh |

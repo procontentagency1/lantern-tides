@@ -40,7 +40,7 @@ test(
           rooms: game.ship.rooms.map(r => r.k).join(),
           ext: game.ship.ext,
           coins: game.DAY.state.coins,
-          stool: game.DECOR.stash.stool,
+          stool: game.DECOR.stock('stool'),
           bedroom: game.DECOR.list(game.ship.rooms.find(r => r.t === 'bedroom'))
             .map(o => o.i + o.x)
             .join(),
@@ -57,6 +57,16 @@ test(
     await t.page.reload();
     await t.until(() => window.game && document.getElementById('load').classList.contains('off'));
     ok(JSON.stringify(await all()) === JSON.stringify(a), 'and opens the same');
+    const kept = await t.eval(() => {
+      const D = game.DECOR,
+        r = game.ship.rooms.find(r => r.t === 'bedroom'),
+        lamp = D.list(r).find(o => o.i === 'floorlamp');
+      Object.assign(lamp, { off: 1, f: 1, paint: 'blue' });
+      D.store(D.zone(r), lamp);
+      D.load(JSON.parse(JSON.stringify(D.pack())));
+      return JSON.stringify(D.take('floorlamp')) + D.stock('floorlamp') + D.stock('stool');
+    });
+    ok(kept === '{"i":"floorlamp","off":1,"paint":"blue"}02', 'the store remembers the whole thing: ' + kept);
     const o = await open('phone', BEFORE_DAYS);
     ok(
       (await o.eval(() => game.ship.rooms.map(r => r.t).join())) === 'kitchen,library',

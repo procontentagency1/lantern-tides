@@ -42,13 +42,12 @@ const rememberDecor = () => {
   if (decorUndo.length > 30) decorUndo.shift();
 };
 function fillShelf() {
-  const S = DECOR.stash,
-    L = Object.keys(S);
+  const L = [...new Set(DECOR.stash.map(o => o.i))];
   $('dlist').innerHTML = L.length ? '' : '<p>Nothing in store. Make more at a toolbox or workbench.</p>';
   for (const i of L) {
     const b = document.createElement('button');
     b.className = 'card';
-    b.innerHTML = `${DECOR.thumb(i, 54)}<small>${DECOR.THINGS[i].n}${S[i] > 1 ? ` (${S[i]})` : ''}</small>`;
+    b.innerHTML = `${DECOR.thumb(i, 54)}<small>${DECOR.THINGS[i].n}${DECOR.stock(i) > 1 ? ` (${DECOR.stock(i)})` : ''}</small>`;
     $('dlist').append(b);
     b.onclick = () => takeOut(i);
   }
@@ -84,8 +83,8 @@ function takeOut(i) {
       true,
     );
   }
+  best = { ...DECOR.take(i), ...best };
   L.push(best);
-  if (--DECOR.stash[i] < 1) delete DECOR.stash[i];
   selectedThing = best;
   shipDirty = true;
   decorMessage(`${thingName(best)} is out. Drag it where you like.`);

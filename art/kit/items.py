@@ -1,97 +1,286 @@
-"""ITEMS: icons of 32 x 32 units (96 px), painted with the same brush as the furniture."""
+"""ITEMS: icons of 32 x 32 units (96 px), with the same brush as the furniture and stronger colours, because they are seen small.
+Bowls, seed packets, and leafy bunches are families: one row each. ORDER is the order on the sheet and must match ICONS in js/day.js.
+"""
 
-from bedroom import thing, THINGS
-from shapes import *
+from things import *
+
+ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star'.split()
 
 
-@thing('i_mushroom', 32, 32, (16, 30, 8, 1.6), False)
+def item(n, floor=None, seed=3):
+    return thing('i_' + n, 32, 32, floor, False, seed, 1.22)
+
+
+# ---------- the harvest: drawn small on packets too, so these are plain functions ----------
+def at(d, x, y, k):
+    """a path made for the 32 x 32 icon, moved and scaled"""
+    n = [0]
+
+    def f(m):
+        n[0] += 1
+        return f'{float(m[0]) * k + (x if n[0] % 2 else y):.3f}'
+
+    return re.sub(r'-?\d*\.?\d+', f, d)
+
+
+def radish(L, x=0, y=0, k=1.0):
+    for a, l, v in ((-34, 13, 0.42), (30, 13, 0.4), (-3, 15, 0.6)):
+        leaf(L, x + 16 * k, y + 16 * k, l * k, a, 'leaf_green', v, 0.46)
+    line = LINE if k > 0.7 else 0.35
+    L.shape(
+        at('M16 14.5C24 14 26 19 23.5 23.5C21.5 27 18 27.5 16.5 31.5C15 27.5 10.5 27 8.5 23.5C6 19 8 14 16 14.5Z', x, y, k),
+        'radish',
+        0.56,
+        form='dome',
+        grain=12,
+        line=line,
+    )
+    L.stroke(at('M19 17.5Q22 17.6 22.6 20.6', x, y, k), 'radish', 1, 1.2 * k, 0.8)
+    if k > 0.7:
+        L.stroke('M10 22Q12 22.5 13 21.5M14 25Q16 25.5 17 24.8', 'radish', 0.1, 0.35, 0.5)
+
+
+def lettuce(L, x=0, y=0, k=1.0):
+    line = LINE if k > 0.7 else 0.35
+    for d, v in (
+        ('M15 28Q3 29 1.4 20Q1.6 14 6 15Q7 10 12 13Q15 20 15 28Z', 0.34),
+        ('M17 28Q29 29 30.6 20Q30.4 14 26 15Q25 10 20 13Q17 20 17 28Z', 0.5),
+    ):
+        L.shape(at(d, x, y, k), 'leaf_green', v, line=line, grain=60)
+    for d, v in (
+        ('M16 29Q4 28 5 16Q6 9 11 9Q13 5 17 7Q18 18 16 29Z', 0.42),
+        ('M16 29Q28 28 27 16Q26 9 21 9Q19 5 15 7Q14 18 16 29Z', 0.56),
+    ):
+        L.shape(at(d, x, y, k), 'lettuce', v, line=line, grain=80)
+    L.shape(
+        at('M16 29.4Q8.6 28 9 18Q10 9 16 8.6Q22 9 23 18Q23.4 28 16 29.4Z', x, y, k),
+        'lettuce',
+        0.66,
+        form='dome',
+        line=line,
+        grain=85,
+    )
+    L.stroke(at('M16 28.6Q15.6 20 16 13', x, y, k), 'lettuce', 1, 1 * k, 0.9)
+    for d in ('M16 23Q12.6 21 11.4 17', 'M16 23Q19.6 21 20.8 17', 'M16 18Q14 16.4 13.4 13.6', 'M16 18Q18 16.4 18.8 13.6'):
+        L.stroke(at(d, x, y, k), 'lettuce', 1, 0.6 * k, 0.75)
+
+
+def potato(L, x=0, y=0, k=1.0):
+    line = LINE if k > 0.7 else 0.35
+    for d, v in (
+        ('M2 17Q2 8 11 7.6Q20 7 20.6 15Q20 24 11 24.6Q3 25 2 17Z', 0.5),
+        ('M13 21Q13 13 21 12.6Q30 12.6 30.6 20Q30 28.4 21.6 28.8Q13.6 28.6 13 21Z', 0.58),
+    ):
+        L.shape(at(d, x, y, k), 'potato', v, form='dome', line=line, grain=20, mottle=0.09)
+    for a, b in ((7, 14), (12, 19), (19, 20), (25, 17), (23, 24)):
+        L.stroke(at(f'M{a} {b}Q{a + 1} {b + 1} {a + 2.4} {b + 0.4}', x, y, k), 'potato', 0.08, 0.7 * k, 0.75)
+
+
+item('radish', (16, 30.5, 6, 1.2))(radish)
+item('lettuce', (16, 29.4, 13, 1.6))(lettuce)
+item('potato', (17, 28, 13, 1.6))(potato)
+
+# ---------- seed packets ----------
+PACKETS = {'s_radish': ('red_cloth', radish), 's_lettuce': ('leaf_green', lettuce), 's_potato': ('yellow', potato)}
+
+
+def packet(L, band, what):
+    teeth = 'M6 4' + ''.join(f'L{6 + i * 1.25 + 0.6:.2f} 2.6L{6 + (i + 1) * 1.25:.2f} 4' for i in range(16)) + 'V30.6H6Z'
+    L.shape(teeth, 'paper', 0.5, grain=90)
+    L.shape(rect(6, 4.4, 20, 5), band, 0.58, line=0.3, grain=0)
+    L.stroke('M9 6.9H23', 'cream', 0.9, 0.9, 0.85)
+    L.shape(oval(16, 19.6, 8, 8), 'cream', 0.8, line=0.35)
+    what(L, 8.2, 11.6, 0.49)
+    L.stroke('M7 5V29.6', 'paper', 0.2, 0.5, 0.5, False)
+
+
+for n, (band, what) in PACKETS.items():
+    item(n, (16, 30.4, 10, 1.2))(lambda L, band=band, what=what: packet(L, band, what))
+
+# ---------- bowls of soup ----------
+# soup: the material of what is in the bowl;  bits: (x, y, size, material);  leaves: (x, y, turn)
+BOWLS = {
+    'broth': dict(
+        bowl='teal',
+        soup='lettuce',
+        bits=[(21, 13.6, 1.8, 'cream'), (10, 13.4, 1.6, 'cream')],
+        leaves=[(12, 15.6, 70), (17, 13.4, -66), (20, 16, 60)],
+    ),
+    'soup': dict(
+        bowl='blue',
+        soup='orange',
+        bits=[(9.6, 13.8, 2.1, 'radish'), (15.6, 15.8, 2.2, 'radish'), (21, 13.4, 2.1, 'radish')],
+        leaves=[(13, 13.4, 60), (18, 13.6, -50)],
+    ),
+    'stew': dict(
+        bowl='blue',
+        soup='copper',
+        bits=[(10, 13.6, 2.2, 'cream'), (16, 15.6, 2.2, 'red_cloth'), (21.6, 13.6, 2.2, 'potato')],
+        leaves=[(13.4, 16, 60), (18.4, 13, -60)],
+    ),
+    'chowder': dict(
+        bowl='plum', soup='cream', bits=[(20.6, 13.8, 2, 'potato'), (16, 16, 2, 'potato')], leaves=[(23, 15.8, -60)], shell=True
+    ),
+}
+
+
+def bowl(L, bowl, soup, bits, leaves, shell=False):
+    L.shape('M2 14Q3 28 12 28.6H20Q29 28 30 14Z', bowl, 0.5, form='dome', grain=6)
+    L.shape('M10.4 28H21.6L20.6 30.4H11.4Z', bowl, 0.4, line=0.4)
+    L.stroke('M3.8 19.6Q16 25 28.2 19.6', 'cream', 0.9, 1.2, 0.9)
+    L.shape(oval(16, 14, 14, 4.8), 'glaze', 0.78, line=0.4)
+    L.shape(oval(16, 14.4, 12, 3.6), soup, 0.56, line=0.2, grain=0)
+    for x, y, a in leaves:
+        leaf(L, x, y, 4.4, a, 'leaf_green', 0.56, 0.4)
+    for x, y, r, b in bits:
+        L.shape(oval(x, y, r, r * 0.6), b, 0.66, form='dome', line=0.22)
+    if shell:
+        L.shape(
+            'M9 15Q5 12.6 6.6 9.6Q9 6.4 12.6 8Q16 9.6 14 13.4Q12.4 15.6 9 15Z',
+            'shell',
+            0.6,
+            form='dome',
+            line=0.35,
+            folds=[('M10.6 14.4L8 9.4M10.8 14.4L11 8.6M11 14.4L13.6 10.6', 0.6, -0.24)],
+        )
+    for d in ('M11 8Q9 5.6 11.5 3.8T11 0.6', 'M17 7.6Q15 5 17.5 3T17 0.4', 'M22.4 8.4Q21 6 22.8 4.4'):
+        L.stroke(d, 'cloud', 1, 1, 0.65)
+
+
+for n, q in BOWLS.items():
+    item(n, (16, 30.4, 9, 1.4))(lambda L, q=q: bowl(L, **q))
+
+
+@item('salad', (16, 30.4, 9, 1.4))
+def _(L):
+    for i, a in enumerate((-66, 62, -40, 38, -16, 14)):
+        leaf(L, 16 + a * 0.09, 18, 13.6 - abs(a) * 0.02, a, 'leaf_green' if i % 2 else 'lettuce', 0.42 + i * 0.05, 0.46)
+    for x, y in ((9.4, 13.4), (22, 12.6), (16, 10.8)):
+        L.shape(oval(x, y, 2.8, 2.5), 'radish', 0.6, form='dome', line=0.35)
+        L.shape(oval(x + 0.3, y - 0.2, 1.8, 1.5), 'linen', 0.7, line=0)
+    L.shape('M2 16H30Q29 28 20 29H12Q3 28 2 16Z', 'oak', 0.52, form='dome', grain=4)
+    L.shape('M10.4 28.6H21.6L20.6 30.6H11.4Z', 'oak', 0.42, line=0.4)
+    plank(L, 1.4, 14.6, 29.2, 3.2, 'oak_light', 0.64, veins=False)
+
+
+# ---------- finds ----------
+@item('wood', (16, 28, 13, 1.8))
+def _(L):
+    for d, c, v in (
+        ('M9 12L28 22Q30.6 24 29 26.600Q27.400 28.800 25 27.600L6 17.600Z', (7, 14.8, 3.1, 3.4), 0.42),
+        ('M4 21L25 9Q29 8 30 12Q30.5 15 28 16.5L8 27Q3 27 4 21Z', (6.6, 23.8, 3.4, 3.8), 0.52),
+    ):
+        L.shape(d, 'oak', v, form='roll', grain=-28 if v > 0.5 else 28, reach=12)
+        x, y, a, b = c
+        L.shape(oval(x, y, a, b), 'oak_light', 0.72, line=0.35)
+        L.stroke(oval(x, y, a * 0.55, b * 0.55), 'oak', 0.3, 0.45, 0.75, False)
+    [L.stroke(d, 'oak', 0.06, 0.45, 0.65) for d in ('M10 21L20 15.5', 'M13 23.4L25 16.6', 'M19 18L23 20')]
+    L.stroke('M20.6 12.4Q20 10.6 21 8.6', 'oak', 0.3, 1.4, 1)
+    leaf(L, 21, 9, 6.6, 34, 'leaf_green', 0.62, 0.42)
+
+
+@item('kelp', (16, 30.6, 9, 1.4))
+def _(L):
+    for x, a, b, m, v in ((10, 4, 6, 'leaf_dark', 0.4), (22, 27, 4, 'leaf_dark', 0.46), (16, 17, 1.4, 'kelp', 0.56)):
+        p0, p1, p2 = (x, 30.4), (x + (x - 16) * 0.5 + (5 if m == 'kelp' else 0), 18), (a, b)
+        stem(L, p0, p1, p2, 2.4, m, v)
+        for k in range(7):
+            t = 0.12 + k * 0.13
+            px, py, q = curve(p0, p1, p2, t)
+            leaf(L, px, py, 7.4 - t * 2.4, q + (46 if k % 2 else -46), m, v + 0.05 * (k % 3), 0.32, 'long')
+        px, py, q = curve(p0, p1, p2, 1)
+        leaf(L, px, py + 1, 5, q, m, v + 0.12, 0.3, 'long')
+    for x, y in ((13.6, 17), (19.4, 22), (18.8, 11)):
+        L.shape(oval(x, y, 1.6, 1.6), 'yellow', 0.52, form='dome', line=0.3)
+
+
+@item('scrap', (16, 28.6, 12, 1.6))
+def _(L):
+    L.shape('M2 13L13 3L23 11.600L12 23Z', 'steel', 0.6, grain=40, reach=12)
+    [L.shape(oval(x, y, 0.9, 0.9), 'iron', 0.5, line=0.2) for x, y in ((5, 13), (13, 6), (12, 19.6))]
+    X, Y, P = 20, 19.6, []
+    for i in range(32):
+        a = i / 32 * 6.2832
+        r = 9.8 if i % 4 < 2 else 7.4
+        P.append((X + math.sin(a) * r, Y - math.cos(a) * r))
+    L.shade([f'M{X - 9} {Y}H{X + 7}V{Y + 9}H{X - 9}Z'][0], 2, 0.35)
+    L.shape('M' + 'L'.join(f'{x:.2f} {y:.2f}' for x, y in P) + 'Z', 'copper', 0.54, form='dome')
+    L.stroke(oval(X, Y, 5.4, 5.4), 'copper', 0.12, 0.6, 0.7, False)
+    L.shape(oval(X, Y, 3, 3), 'ink', 0.3, line=0.35)
+
+
+@item('glass', (16, 29.4, 9, 1.4))
+def _(L):
+    L.shape('M8 9L19 2.6L26.6 11L23.6 27L11 29.4L5.4 19Z', 'gem', 0.5, line=0.5)
+    for d, v in (
+        ('M8 9L19 2.6L17 13Z', 0.72),
+        ('M19 2.6L26.6 11L17 13Z', 0.9),
+        ('M26.6 11L23.6 27L17 13Z', 0.56),
+        ('M17 13L23.6 27L11 29.4Z', 0.36),
+        ('M8 9L17 13L11 29.4L5.4 19Z', 0.48),
+    ):
+        L.shape(d, 'gem', v, line=0.2, g=0.1)
+    L.stroke('M20.6 6L24 10', 'cloud', 1, 1.1, 0.9)
+
+
+@item('mushroom', (16, 30, 8, 1.6))
 def _(L):
     L.shape(
-        'M12.500 17Q13.500 24 11 28Q11 31 16 31T21.500 28Q18.500 24 20 17Z',
+        'M12.5 17Q13.5 24 11 28Q11 31 16 31T21.5 28Q18.5 24 20 17Z',
         'linen',
         0.56,
         form='column',
         grain=86,
-        folds=[('M15 20Q15 26 14.500 30', 1, -0.14)],
+        folds=[('M15 20Q15 26 14.5 30', 1, -0.14)],
     )
     L.shade('M8 16Q16 22 25 16V20H8Z', 1.4, 0.5)
-    k = L.mask('M2 17Q2 4 16 3Q30 4 30.500 17Q24 21 16 21T2 17Z')
-    L.shape('M2 17Q2 4 16 3Q30 4 30.500 17Q24 21 16 21T2 17Z', 'red_cloth', 0.6, form='dome', grain=10)
-    [
+    cap = 'M2 17Q2 4 16 3Q30 4 30.5 17Q24 21 16 21T2 17Z'
+    k = L.mask(cap)
+    L.shape(cap, 'red_cloth', 0.6, form='dome', grain=10)
+    for x, y, a, b in (
+        (10, 9.5, 2.6, 2),
+        (19, 6.5, 2, 1.4),
+        (22, 13, 2.8, 2.2),
+        (6, 15.5, 1.8, 1.5),
+        (14.5, 16, 2, 1.5),
+        (28, 15, 1.4, 1.6),
+    ):
         L.shape(oval(x, y, a, b), 'cream', 0.75, line=0.2, clip=k)
-        for x, y, a, b in (
-            (10, 9.500, 2.6, 2),
-            (19, 6.500, 2, 1.4),
-            (22, 13, 2.8, 2.2),
-            (6, 15.500, 1.8, 1.5),
-            (14.500, 16, 2, 1.500),
-            (28, 15, 1.4, 1.6),
-        )
-    ]
 
 
-@thing('i_clam', 32, 32, (16, 28, 12, 1.6), False)
+@item('clam', (16, 28, 12, 1.6))
 def _(L):
-    F = [(f'M16 27Q{16 + q * .7} 18 {16 + q} {7 + abs(q) * .32}', 1.3, -0.24) for q in (-10, -6, -2, 2, 6, 10)]
+    F = [(f'M16 27Q{16 + q * 0.7} 18 {16 + q} {7 + abs(q) * 0.32}', 1.3, -0.24) for q in (-10, -6, -2, 2, 6, 10)]
     L.shape(
-        'M12.500 27C4 25 0.500 17 4 11Q6 7 9 8Q11 4.500 14 6Q16 3.500 18 6Q21 4.500 23 8Q27 7 28.500 11C31.500 17 28 25 19.500 27Q16 30 12.500 27Z',
+        'M12.5 27C4 25 0.5 17 4 11Q6 7 9 8Q11 4.5 14 6Q16 3.5 18 6Q21 4.5 23 8Q27 7 28.5 11C31.5 17 28 25 19.5 27Q16 30 12.5 27Z',
         'shell',
         0.58,
         form='dome',
         grain=90,
         folds=F,
     )
-    L.stroke('M4.500 14Q16 7.500 27.500 14', 'shell', 0.98, 0.8, 0.5)
+    L.stroke('M4.5 14Q16 7.5 27.5 14', 'shell', 0.98, 0.8, 0.5)
 
 
-@thing('i_radish', 32, 32, (16, 30.500, 6, 1.2), False)
+@item('coin', (16, 30, 10, 1.4))
 def _(L):
-    for a, l, v in ((-34, 13, 0.42), (30, 13, 0.4), (-3, 15, 0.6)):
-        leaf(L, 16, 16, l, a, 'leaf_green', v, 0.46)
-    L.shape(
-        'M16 14.500C24 14 26 19 23.500 23.500C21.500 27 18 27.500 16.500 31.500C15 27.500 10.500 27 8.500 23.500C6 19 8 14 16 14.500Z',
-        'radish',
-        0.56,
-        form='dome',
-        grain=12,
-    )
-    L.stroke('M11 18.500Q12 16.800 14 16.600', 'radish', 1, 1.2, 0.8)
-    L.stroke('M20 21Q22 21.500 23 20.500M18 24Q20 24.500 21 23.800', 'radish', 0.1, 0.35, 0.5)
+    L.shape(oval(15.4, 16.8, 13.4, 13.4), 'gold', 0.3)
+    L.shape(oval(16.6, 15.6, 13.4, 13.4), 'gold', 0.58, form='dome', grain=20)
+    L.stroke(oval(16.6, 15.6, 10.4, 10.4), 'gold', 0.14, 0.8, 0.8, False)
+    for d in ('M16.6 9.6V22', 'M13 12.4H20.2', 'M10.4 17.4Q11 21.8 16.6 22Q22.2 21.8 22.8 17.4'):  # an anchor
+        L.stroke(d, 'gold', 0.08, 1.7, 0.95, False)
+        L.stroke(shift(d, 0.4, -0.4), 'gold', 1, 0.5, 0.6, False)
+    L.stroke('M20 4.600Q26 6.600 27.600 12.400', 'gold', 1, 1.2, 0.9)
 
 
-@thing('i_wood', 32, 32, (16, 27, 13, 1.8), False)
+@item('star')
 def _(L):
-    L.shape(
-        'M4 21L25 9Q29 8 30 12Q30.500 15 28 16.500L8 27Q3 27 4 21Z',
-        'oak',
-        0.5,
-        form='roll',
-        grain=-28,
-        reach=12,
-        folds=[('M8 22L26 12', 1, -0.14)],
-    )
-    [L.stroke(d, 'oak', 0.06, 0.4, 0.6) for d in ('M10 21L20 15.500', 'M13 23L25 16')]
-    L.shape('M15 14Q13 9 16 6L19 7Q17.500 10 19.500 13Z', 'oak', 0.48, grain=90)
-    L.shape(oval(6.6, 23.8, 3.4, 3.8), 'oak_light', 0.7, line=0.35)
-    L.stroke('M4.800 24Q5 21.600 7 21.800T8.500 24.500T6 25.800', 'oak', 0.3, 0.4, 0.7)
-    leaf(L, 16, 6.500, 6, 38, 'leaf_green', 0.6, 0.5)
-
-
-@thing('i_stew', 32, 32, (16, 29, 11, 1.8), False)
-def _(L):
-    L.shape('M2 14Q3 28 16 29T30 14Z', 'blue', 0.46, form='dome', grain=6)
-    L.stroke('M4.500 20Q16 25 27.500 20', 'cream', 0.85, 1, 0.8)
-    L.shape(oval(16, 14, 14, 4.8), 'glaze', 0.72, line=0.4)
-    L.shape(oval(16, 14.400, 12, 3.6), 'terracotta', 0.46, line=0.2, grain=0)
-    for x, y, b in (
-        (10, 13.6, 'cream'),
-        (16, 15.4, 'radish'),
-        (21, 13.4, 'cream'),
-        (13.500, 15.800, 'leaf_green'),
-        (18.500, 12.800, 'leaf_green'),
-    ):
-        L.shape(oval(x, y, 2.1, 1.2), b, 0.68, form='dome', line=0.22)
-    [
-        L.stroke(d, 'cloud', 1, 0.9, 0.5)
-        for d in ('M11 9Q9 6 11.500 4T11 0', 'M17 8Q15 5 17.500 3T17 0', 'M22 9Q20.500 6 22.500 4.500')
+    P = [
+        (16 + math.sin(i * 0.6283) * (15 if i % 2 == 0 else 7), 17 - math.cos(i * 0.6283) * (15 if i % 2 == 0 else 7))
+        for i in range(10)
     ]
+    L.shape('M' + 'L'.join(f'{x:.2f} {y:.2f}' for x, y in P) + 'Z', 'gold', 0.66, form='dome', line=0.6)
+    for i in range(0, 10, 2):
+        L.stroke(f'M16 17L{16 + (P[i][0] - 16) * 0.8:.2f} {17 + (P[i][1] - 17) * 0.8:.2f}', 'gold', 1, 0.7, 0.6)
+        j = i + 1
+        L.stroke(f'M16 17L{16 + (P[j][0] - 16) * 0.8:.2f} {17 + (P[j][1] - 17) * 0.8:.2f}', 'gold', 0.12, 0.45, 0.5)

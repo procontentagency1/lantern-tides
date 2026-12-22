@@ -735,11 +735,13 @@ const DAY = (() => {
     c.scale(G, G);
     state.beds.forEach((b, i) => {
       const q = 15 + i * 19;
-      c.fillStyle = b && b.w ? '#3a2114' : '#8a5a38';
-      c.fillRect(q - 8, 2, 16, 3);
+      c.fillStyle = b && b.w ? '#2c1c26' : '#8b6448';
+      c.beginPath();
+      c.ellipse(q, 3.6, 7.6, 1.7, 0, 0, 7);
+      c.fill();
       if (!b) return;
       const s = ripe(b) ? 3 : b.d >= CROPS[b.c] - 1 ? 2 : b.d > 0 ? 1 : 0;
-      c.drawImage(host.images.plants, s * 48, Object.keys(CROPS).indexOf(b.c) * 88, 48, 88, q - 12, -39.5, 24, 44);
+      c.drawImage(host.images.plants, s * 72, Object.keys(CROPS).indexOf(b.c) * 132, 72, 132, q - 12, -39.5, 24, 44);
     });
     c.restore();
   }
@@ -753,7 +755,7 @@ const DAY = (() => {
       const k = 1 - tarp,
         h = 158 * (1 - k * 0.8);
       c.globalAlpha = Math.min(1, tarp * 2.2);
-      c.drawImage(host.images.tarp, 0, 40, 548, 276, x + 6 * k, y - h + 20 * k, 274, h - 20 * k);
+      c.drawImage(host.images.tarp, 0, 60, 825, 414, x + 6 * k, y - h + 20 * k, 274, h - 20 * k);
       c.globalAlpha = 1;
     }
   }

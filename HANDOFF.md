@@ -5,14 +5,15 @@
 ## Now
 
 - **Playable prototype**, about three days of content: sail, walk through every room, arrange rooms and furniture, grow three crops, hook drift, gather on two islets and two far quays, repair the kitchen, cook five dishes, trade, and finish one logbook page.
-- **The code was just tidied.** Split by topic, English names, tests and documents in the repository. The game itself did not change: old and new were compared frame by frame.
-- **The painting kit works, but the game does not show it yet.** A sample bedroom exists (`docs/img/style-bedroom.webp`). Ardy finds it much better than the old rooms.
+- **Release 1, one style, is done.** Rooms, furniture, icons, crops, stall, and tarp come from the painting kit (`npm run art:pack`) and match the hero. The hero, townspeople, boat from outside, and world are still cut from the original picture.
 - **On GitHub since 22 December 2026**, under its new name. The working title was Rumah Perahu; saves still use the key `rumah-perahu-1`, on purpose.
 
 ## Next
 
-1. Ardy tries the Pages address on a real phone. Checked so far on 22 December 2026, in Chromium that imitates a phone and a PC: it starts in about 2 seconds, nothing is missing, and a save survives a reload.
-2. **Release 1, one style:** first paint one bed in the game and try it on Ardy's phone (`docs/PLAN.md`), then the packer, the recipe families, then every room, thing, and icon. Order and rules are in `docs/PLAN.md`.
+1. **On Ardy's phone:** the game, and `/lab/paint.html` (says how many milliseconds one painted bed takes). Under 12 is good; above 40 the plan in `docs/CUSTOMIZE.md` must change.
+2. **Release 1B, body and clothes** (`docs/PLAN.md`), which starts with the two points below and ends with a second outfit as proof that clothes can be a template.
+3. **The hero seen from behind** (Ardy, 22 December 2026): opening a door and everything else done with the back turned looks wrong. Hands, head, and above all hair and neck. Audit frame by frame, then fix them all together.
+4. **Small movements while standing still** (same message): now and then fold the arms, move a hand, turn the head. Natural, rare, and gone the moment the hero walks.
 
 ## Start a new conversation
 
@@ -51,10 +52,8 @@ Prompts Ardy can paste into any AI:
 - iPhone Safari has not been tried.
 - No sound at all until release 2.
 - The end of the content: after the first page the goal reads "Breakwater beacon · page 1 of 3 done", and there is no page 2.
+- Seen up close, the boat from outside and the townspeople are softer than the rooms: they come from the original picture at its own size.
 - Workshop and Storeroom are free in Arrange. In the design they are earned.
-- The rooms and icons in the game are the old style, plainly weaker than the hero.
-- One cloud near Marisol's shop ends in a straight vertical edge.
-- Things in store are only counted (`stash`), so they could not remember a colour. Must change before paint exists.
 - Townspeople share a few painted looks. Only Tobi, Marisol, and Salma have something to say beyond one line.
 - The big picture sources in `art/sources/` belong to Ardy's reference. Check the rights before any commercial use.
 

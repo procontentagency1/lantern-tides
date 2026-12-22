@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lantern Tides: paint test</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 12px 16px;
+        font:
+          16px/1.4 Georgia,
+          serif;
+        color: #3a2415;
+        background: #f3dfb4;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 20px;
+      }
+      p {
+        margin: 4px 0;
+      }
+      canvas {
+        display: block;
+        width: min(100%, 486px);
+        margin: 0 auto;
+      }
+      #paints {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+      }
+      button {
+        width: 46px;
+        height: 46px;
+        border: 3px solid #5a3720;
+        border-radius: 8px;
+      }
+      button.on {
+        outline: 4px solid #2f8a86;
+      }
+      b {
+        font-size: 19px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Paint test: one bed, one picture, every colour</h1>
+    <canvas id="bed"></canvas>
+    <div id="paints"></div>
+    <p>Tap a colour. <b id="result">Measuring…</b></p>
+    <p id="device"></p>
+    <script src="paints.js"></script>
+    <script>
+      /* The game will paint like this: base + a * shadow + b * middle + c * light, cut to its outline. No pixel is read, so it also works from a file. */
+      const sheet = new Image(),
+        out = document.getElementById('bed'),
+        work = document.createElement('canvas'),
+        layer = document.createElement('canvas');
+      function paint(tones, target) {
+        const w = sheet.width / 5,
+          h = sheet.height,
+          c = work.getContext('2d'),
+          l = layer.getContext('2d');
+        work.width = layer.width = w;
+        work.height = layer.height = h;
+        c.drawImage(sheet, 0, 0, w, h, 0, 0, w, h);
+        c.globalCompositeOperation = 'lighter';
+        tones.forEach((tone, i) => {
+          l.globalCompositeOperation = 'copy';
+          l.drawImage(sheet, (i + 1) * w, 0, w, h, 0, 0, w, h);
+          l.globalCompositeOperation = 'source-in';
+          l.fillStyle = tone;
+          l.fillRect(0, 0, w, h);
+          c.drawImage(layer, 0, 0);
+        });
+        c.globalCompositeOperation = 'destination-in';
+        c.drawImage(sheet, 4 * w, 0, w, h, 0, 0, w, h);
+        c.globalCompositeOperation = 'source-over';
+        if (target) {
+          target.width = w;
+          target.height = h;
+          target.getContext('2d').drawImage(work, 0, 0);
+        }
+      }
+      function measure() {
+        const L = Object.values(PAINTS),
+          scrap = document.createElement('canvas'),
+          t = performance.now();
+        for (let i = 0; i < 40; i++) paint(L[i % L.length], scrap);
+        try {
+          scrap.getContext('2d').getImageData(0, 0, 1, 1); // waits until the painting is really done
+        } catch {
+          return NaN; // opened as a file: the browser forbids reading
+        }
+        return (performance.now() - t) / 40;
+      }
+      function choose(name, button) {
+        document.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === button));
+        paint(PAINTS[name], out);
+      }
+      sheet.onload = () => {
+        for (const name in PAINTS) {
+          const b = document.createElement('button');
+          b.style.background = PAINTS[name][1];
+          b.ariaLabel = name.replace('_', ' ');
+          b.onclick = () => choose(name, b);
+          document.getElementById('paints').append(b);
+        }
+        choose('red_cloth', document.querySelector('button'));
+        setTimeout(() => {
+          const ms = measure();
+          if (isNaN(ms))
+            return (document.getElementById('result').textContent = 'Open this page over the web to measure.');
+          document.getElementById('result').textContent =
+            `${ms.toFixed(1)} ms per bed: ${ms < 12 ? 'fast enough' : ms < 40 ? 'fine, painted once' : 'slow, tell Claude'}.`;
+          document.getElementById('device').textContent =
+            `${innerWidth} x ${innerHeight}, ${devicePixelRatio} px per dot, ${navigator.hardwareConcurrency} cores`;
+        }, 400);
+      };
+      sheet.src = 'bed.webp';
+    </script>
+  </body>
+</html>

@@ -4,10 +4,16 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Release 1, one style.** All six rooms, every piece of furniture, all icons, the crops, Salma's stall, the tarp, and the broken kitchen are painted again, so they match the hero.
+- **Six new things:** a kettle, hanging herbs, a candle, a vase, a basket, and a telescope. All of them do something.
+- At night the windows show a dark sea and stars, not a sunny afternoon.
+- Things in store remember their state, and later their paint. Before, the store only counted them. Old voyages open as before.
+- Fixed: stars shone inside rooms on the third floor; a stray light hung on the kitchen wall; one cloud ended in a straight edge; icons were drawn blocky on purpose (`image-rendering: pixelated`).
+- `lab/paint.html`: one bed in thirteen colours, to measure painting on a real phone.
 - **The game is now called Lantern Tides.** Voyages from before keep working.
 - **Code tidied, game unchanged.** One dense file became 21 files by topic, all names are English, and tests, art tools, and documents live in the repository. Frame by frame, the picture and the state are the same as before.
 - Voyages saved before 22 December 2026 name rooms in Indonesian (`dapur`, `kamar`). They still open, and the next save uses the new names.
-- **Painting kit** for one visual style (`art/kit/`): 27 materials, one light, one brush, a style check, and plants, walls, and floors described by numbers. Any thing can be painted in other materials. A sample bedroom is in `docs/img/`. The game does not use these paintings yet.
+- **Painting kit** for one visual style (`art/kit/`): shared materials, one light, one brush, a style check, and plants, walls, and floors described by numbers. Any thing can be painted in other materials.
 
 ## Prototype 3 · December 2026
 

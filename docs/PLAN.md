@@ -9,10 +9,14 @@
 | Kode dirapikan, dipecah per topik, satu bahasa | ✅ Selesai. Perilaku dan gambarnya sama dengan versi sebelumnya |
 | Dokumentasi, tes, dan alat gambar masuk repo | ✅ Selesai |
 | Kit lukis: aturan gaya, kuas, pemeriksa, resep tanaman | ✅ Selesai |
-| Resep angka: tanaman, wallpaper dan lantai, ganti bahan | ✅ Jalan di kit, belum di game |
+| **Rilis 1. Satu gaya:** enam ruangan, semua perabot, ikon, sayur, warung, terpal, dapur rusak | ✅ **Di game.** Satu perintah melukis, memeriksa, dan membungkus (15 detik) |
+| Enam barang baru: ceret, rempah gantung, lilin, vas, keranjang, teropong | ✅ Di game, semuanya berfungsi |
+| Jendela yang menjadi malam, tanpa bintang di dalam ruangan | ✅ Di game |
+| Penyimpanan mengingat bendanya utuh | ✅ Di game, simpanan lama tetap terbuka |
+| Uji cat di HP | ✅ Halamannya siap: `/lab/paint.html` di alamat game. Menunggu dicoba Ardy |
 | Lukisan kartun, dan satu gambar untuk semua warna | ✅ Terbukti di kit, belum di game |
-| Kamar tidur dengan gaya baru | Baru contoh, di [img/style-bedroom.webp](img/style-bedroom.webp). **Belum masuk game** |
-| Lima ruangan lain, sisa dari 50 perabot, 14 ikon lain, tanaman kebun | Belum |
+| Pose membelakangi (pintu, tangga, memasak) dan gerakan kecil saat diam | 🔨 **Berikutnya** |
+| Template baju, orang, dan bangunan | Rencananya di bawah, "Sistem aset yang saling terhubung" |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
 | Naik ke GitHub | ✅ Sebagai Lantern Tides |
 
@@ -22,7 +26,8 @@ Tiap rilis kecil, bisa langsung dimainkan, dan membuat satu tempat jadi berbeda.
 
 | Rilis | Isi | Tempat yang jadi hidup | Lulus kalau |
 |---|---|---|---|
-| **1. Satu gaya** | Semua ruangan, perabot, ikon, dan tanaman dilukis ulang dengan kit, lalu masuk game sekaligus | – | Karakter dan ruangan terlihat dari satu film |
+| **1. Satu gaya** ✅ | Semua ruangan, perabot, ikon, dan tanaman dilukis ulang dengan kit, lalu masuk game sekaligus | – | Karakter dan ruangan terlihat dari satu film |
+| **1B. Badan dan baju** | Pose membelakangi diperbaiki, gerakan kecil saat diam, lalu satu setelan baju kedua sebagai bukti template | – | Dilihat dari belakang pun tetap terasa manusia |
 | **2. Suara dan rasa kena** | Suara langkah, pintu, air, kayu, koin. Jeda, goyang, dan serpihan di semua kegiatan yang sudah ada | **Shell Islet** jadi pantai: kolam pasang surut | Memungut kerang saja sudah enak |
 | **3. Tas dan sabuk** | Tas 16 slot, sabuk 8 slot, barang terlihat di tangan, tombol simpan cepat ke peti | **Lantern Harbor**: Bas dan Kiki menukar barang temuan | Kamu tahu isi tas tanpa berpikir |
 | **4. Kapak dan hutan** | Pohon retak lalu tumbang, tunggul, tumbuh lagi, cangkul | **Gullrest** jadi hutan sungguhan, sekitar empat kali lebih lebar | Kamu menebang walau tidak butuh kayunya |
@@ -30,15 +35,6 @@ Tiap rilis kecil, bisa langsung dimainkan, dan membuat satu tempat jadi berbeda.
 | **6. Menata** | Barang dipasang di dermaga rumah, dan kemah kecil di pulau. Meja cat, wallpaper, dan lantai | **Fernwick**: teras teh dan hutan bambu | Dermagamu berbeda dari dermaga orang lain |
 | **6B. Lukisan** | Lukisan kartun yang disusun sendiri, lukisan pemandangan, pernak-pernik, model barang pertama | Semua tempat, karena bisa dilukis | Dindingmu penuh, dan kamu mencari dinding lagi |
 | **7. Memancing** | Membuka tahap 4, lalu cerita suar pertama | Ikan berbeda di tiap tempat | Kamu bilang "satu lemparan lagi" |
-
-## Isi rilis 1, berurutan
-
-1. **Cat di HP dulu:** satu ranjang diwarnai oleh game (cara di `art/kit/repaint.py`), dicoba di HP Ardy. Lalu pembungkus: hasil kit masuk ke `img/decor.webp`, `img/items.webp`, `img/plants.webp`, dan `img/inside_*.webp`. Satu perintah melukis, memeriksa gaya, dan membungkus.
-2. Keluarga resep perabot, barang, dan pernak-pernik (bagian berikut).
-3. Kamar, lalu dapur, perpustakaan, rumah kaca, bengkel, gudang. Tiap ruangan diperiksa di samping karakter, siang dan malam.
-4. Ikon barang dibuat lebih pekat, dan ruangan diisi lebih banyak benda kecil. Tiap benda tetap punya fungsi.
-5. Penyimpanan barang mengingat bendanya utuh, bukan hanya jumlahnya. Tepi awan yang terpotong lurus di pelabuhan diperbaiki.
-6. Semua masuk game bersamaan, supaya tidak ada dua gaya bercampur. Artifact diperbarui saat itu.
 
 ## Sistem aset: murah, konsisten, mudah diubah
 
@@ -50,7 +46,7 @@ Tiap rilis kecil, bisa langsung dimainkan, dan membuat satu tempat jadi berbeda.
 
 | Lapis | Isinya | Kalau diubah |
 |---|---|---|
-| **1. Aturan** (`style.py`) | 27 bahan, arah cahaya, tebal garis, bayangan | Semua aset ikut berubah |
+| **1. Aturan** (`style.py`) | 43 bahan, arah cahaya, tebal garis, bayangan | Semua aset ikut berubah |
 | **2. Keluarga** (satu fungsi) | Cara menggambar satu jenis: tanaman, dinding, rak | Semua anggota keluarga ikut berubah |
 | **3. Baris** (angka) | Satu aset: ukuran, jumlah, motif, bahan | Hanya aset itu |
 
@@ -58,18 +54,19 @@ Tiap rilis kecil, bisa langsung dimainkan, dan membuat satu tempat jadi berbeda.
 
 | Keluarga | Yang bisa diatur | Contoh hasil | Status |
 |---|---|---|---|
-| **Tanaman** | Batang, daun, bentuk helai, lebar, bunga, warna | Semak, tanaman berbunga, rumput tinggi | ✅ Kit |
-| **Dinding dan lantai** | Motif, jarak, ukuran, garis, warna, papan bawah, lantai | Ranting, jangkar, bintang, belah ketupat, lengkung | ✅ Kit |
+| **Tanaman** | Batang, daun, bentuk helai, lebar, bunga, warna | Semak, tanaman berbunga, rumput tinggi | ✅ Game |
+| **Dinding dan lantai** | Motif, jarak, ukuran, garis, warna, papan bawah, lantai | Ranting, jangkar, bintang, belah ketupat, lengkung | ✅ Game |
 | **Ganti bahan** | Tukar bahan apa pun di benda apa pun | Ranjang merah, hijau, biru. Kayu muda atau tua | ✅ Kit |
-| **Perabot kotak** | Ukuran, laci, pintu, rak, kaki, isi | Lemari, meja, rak buku, peti, laci | 🔨 Rilis 1 |
-| **Barang dan makanan** | Wadah, isi, potongan, uap | Semua sup, benih, botol, sayur | 🔨 Rilis 1 |
+| **Perabot kotak** | Ukuran, laci, pintu, rak, kaki, isi | Lemari, meja, rak buku, peti, laci | ✅ Game |
+| **Barang dan makanan** | Wadah, isi, potongan, uap | Semua sup, benih, botol, sayur | ✅ Game |
 | **Lukisan** | Tokoh, latar, bingkai, cat | Kucing, paus, mercusuar, gadis bertopi | ✅ Kit |
-| **Pernak-pernik** | Bingkai dan isinya, tali dan gantungannya | Foto, peta, kartu pos, untaian bendera, bunga kering, jam | 🔨 Rilis 1 |
-| **Kain** | Motif yang sama dengan dinding, lipatan | Karpet, tirai, selimut, taplak | 🔨 Rilis 1 |
-| **Sayur kebun** | Empat tahap tumbuh dari satu baris | Semua tanaman tiap musim | 🔨 Rilis 1 |
+| **Pernak-pernik** | Bingkai dan isinya, tali dan gantungannya | Foto, peta, kartu pos, untaian bendera, bunga kering, jam | 🔨 Sebagian di game, sisanya rilis 6B |
+| **Kain** | Motif yang sama dengan dinding, lipatan | Karpet, tirai, selimut, taplak | Karpet ✅ · motif bersama dinding 🔨 rilis 6 |
+| **Sayur kebun** | Empat tahap tumbuh dari satu baris | Semua tanaman tiap musim | ✅ Game |
 | **Pohon** | Batang bercabang, tajuk, retak, tunggul | Hutan Gullrest | 🔨 Rilis 4 |
 | **Bangunan dan dermaga** | Dinding, atap, jendela, papan nama | Rumah dan warung di tiap pelabuhan | 🔨 Rilis 6 |
-| **Orang** | Kerangka dan gerakan bersama, potongan gambar per orang | 27 tokoh | ✅ Kerangka · 🔨 orang baru |
+| **Baju** | Potongan, bahan, motif, depan dan belakang | Topi, kemeja, celana, sepatu, jas hujan | 🔨 Rilis 1B |
+| **Orang** | Ukuran badan, warna kulit, rambut, setelan baju | 27 tokoh | ✅ Kerangka · 🔨 orang baru |
 
 **Tetap dilukis khusus:** wajah tokoh, makhluk, benda pusaka cerita, dan satu benda andalan di tiap tempat.
 
@@ -82,9 +79,53 @@ Tiap rilis kecil, bisa langsung dimainkan, dan membuat satu tempat jadi berbeda.
 5. Lolos pemeriksa gaya, **lalu dilihat di samping karakter**. Pemeriksa tidak tahu gambar yang jelek.
 6. Banyak pilihan bukan banyak kejutan: tiap barang baru tetap punya fungsi dan cara mendapatkannya sendiri.
 
+### Sistem aset yang saling terhubung
+
+**Permintaan Ardy, 22 Desember 2026:** interior, eksterior, dan baju juga pakai template, bisa diganti-ganti. Produksi orang dan bangunan baru harus makin murah, cepat, dan konsisten. Template saling meminjam.
+
+**Intinya: satu rak bahan, dipakai semua keluarga.** Yang dibuat untuk satu keluarga langsung tersedia untuk yang lain.
+
+| Rak bersama | Dipakai ruangan | Dipakai bangunan dan kapal | Dipakai orang |
+|---|---|---|---|
+| **Bahan** (`style.py`) | Kain selimut, kayu meja | Tenda warung, papan dinding | Kemeja, celana, topi jerami |
+| **Motif** (`rooms.py`) | Wallpaper, tirai, karpet | Tenda, bendera | Kemeja bunga, syal, rok |
+| **Bagian** (`shapes.py`) | Pintu, jendela, laci, papan | Pintu dan jendela yang sama, dari luar | Kancing, gesper, saku |
+| **Tanaman** (`plants.py`) | Pot | Kotak bunga, rambatan dinding | Bunga di topi |
+| **Pewarna** (`repaint.py`) | Perabot | Lambung, dinding, atap | Semua baju |
+| **Pemeriksa** (`check.py`) | ✅ | 🔨 | 🔨 |
+
+**Keadaan sekarang, jujur:** ruangan sudah penuh di sistem ini. Karakter dan bagian luar kapal **belum**: keduanya masih potongan dari gambar asli, jadi belum bisa diganti bahan atau bentuknya. Warna polos baju sudah bisa diganti (`ART.look`).
+
+**Orang = satu baris.** Kerangka dan semua gerakan sudah dipakai bersama. Yang ditambahkan:
+
+```python
+'tobi': dict(size=1.12, skin='tan', hair=('short', 'walnut'), hat=None, top=('shirt', 'blue', None), over=('apron', 'canvas'), legs=('trousers', 'ink'), feet=('boots', 'walnut'))
+```
+
+- **Delapan tempat:** topi, rambut, atasan, lapisan luar, celana atau rok, sepatu, leher, dan yang dibawa.
+- **Pola jahit:** satu baju dilukis datar sekali untuk badan standar, depan dan belakang, dengan titik sendi yang sama. Karena sendinya sama, semua gerakan langsung jalan, dan semua orang bisa memakainya.
+- **Wajah tetap dilukis khusus** untuk tokoh penting.
+
+**Bangunan = satu baris.** Dinding, atap, lantai, jendela, pintu, teras, papan nama, tanaman. Ruangan kapal, rumah pelabuhan, dan warung memakai fungsi yang sama. Pintu di dalam dan di luar berasal dari baris yang sama, jadi tidak mungkin berbeda.
+
+**Urutannya, dari yang paling murah untuk dibuktikan:**
+
+| Langkah | Kapan | Lulus kalau |
+|---|---|---|
+| 1. Bagian belakang badan dilukis dengan kit: rambut, leher, kemeja | 1B, bersama perbaikan pose | Tidak bisa dibedakan dari potongan depannya |
+| 2. Satu setelan kedua untuk karakter utama | 1B | Semua gerakan jalan tanpa kode gerak baru |
+| 3. Satu orang baru dari satu baris, Tobi | Rilis 2 atau 3 | Di bawah satu jam, dan lolos pemeriksa |
+| 4. Satu bangunan baru dari satu baris, warung Shell Islet | Rilis 2 | Bersebelahan dengan Marisol's tanpa terlihat beda gaya |
+| 5. Ruangan kapal dari luar dilukis ulang dengan kit | Rilis 6 | Dinding dan atap bisa dicat, dan Ardy menganggapnya setara yang sekarang |
+| 6. Baju untuk pemain: didapat, dijahit, dicat | Rilis 6 | Punya lemari, dan ingin mengisi satu setelan lagi |
+
+**Berhenti dan tinjau** kalau langkah 1 atau 2 terlihat lebih jelek daripada gambar aslinya. Gambar asli tetap dipakai sampai penggantinya setara.
+
+**Supaya sistemnya terus membaik,** tiap rilis: satu hal yang dibuat dua kali dijadikan bagian bersama, satu kesalahan yang ditemukan mata dijadikan pemeriksaan otomatis kalau bisa, dan waktu bungkus dicatat di sini.
+
 ### Biaya yang terukur
 
-Diukur di komputer kerja, 22 Desember 2026: satu ruangan kosong sekitar 2 detik dan 50 KB, satu tanaman seperempat detik dan 22 KB. Varian baru hanya satu baris. Yang tetap memakan waktu adalah melukis **bentuk pertama** tiap keluarga dan memeriksanya dengan mata.
+Diukur di komputer kerja, 22 Desember 2026: **seluruh 115 lukisan 15 detik**, satu ruangan kosong sekitar 2 detik dan 50 KB, satu tanaman seperempat detik dan 22 KB. Varian baru hanya satu baris. Yang tetap memakan waktu adalah melukis **bentuk pertama** tiap keluarga dan memeriksanya dengan mata.
 
 ### Supaya tetap ringan di HP
 

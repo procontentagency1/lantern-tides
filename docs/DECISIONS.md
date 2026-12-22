@@ -14,6 +14,8 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Pemandangan yang terlihat juga bisa dilukis | Jadi kenangan, dan tidak butuh gambar baru |
 | Lima sketsa Kakek yang belum selesai masuk cerita, satu tiap wilayah | Memberi alasan mendatangi tempat pada jam tertentu |
 | Contoh warna pilihan, bukan pemilih warna bebas | Hasilnya selalu serasi, dan mudah di HP |
+| Baju, orang, bangunan, dan ruangan luar juga memakai template, dan semuanya berbagi bahan, motif, dan bagian | Produksi baru harus makin murah, cepat, dan konsisten, tanpa menurunkan mutu |
+| Gambar asli karakter dan kapal tetap dipakai sampai pengganti dari kit terlihat setara | Mutu lebih penting daripada sistem yang rapi |
 | GitHub dulu, baru rilis 1 | Tempat kerja AI sementara, jadi proyeknya butuh rumah tetap |
 | Lukisan bergaya kartun: orang, hewan, atau pemandangan yang sederhana dan enak dilihat | Tidak perlu rinci, yang penting bagus dipandang |
 | Variasi harus dalam: banyak warna, motif, dan bentuk. Direncanakan sekarang, dibangun bertahap | Bisa diubah saja tidak cukup kalau pilihannya sedikit atau mirip |

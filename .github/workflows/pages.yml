@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node tests/run.js structure # a missing file or picture stops here
-      - run: mkdir _site && cp -r index.html style.css js img _site/ # only the game, not the tools or documents
+      - run: mkdir _site && cp -r index.html style.css js img lab _site/ # only the game and its phone tests, not the tools or documents
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
       - id: deploy

@@ -2,7 +2,7 @@
 
 One style for people, rooms, and the world. The style is numbers in one file, so it cannot drift, and changing a detail later is cheap.
 
-![The sample bedroom](img/style-bedroom.webp)
+![Four rooms as they are in the game](img/rooms.webp)
 
 ## The rules
 
@@ -13,7 +13,7 @@ One style for people, rooms, and the world. The style is numbers in one file, so
 - **Nothing floats.** A leaf grows from a stalk, the stalk from a stem, the stem from soil. Every part visibly rests on, hangs from, or is fixed to something.
 - **Nothing is only decoration.** A thing that does nothing is not drawn.
 
-The numbers live in `art/kit/style.py`: 27 materials, the light, line, and shadows. One change there changes every painting.
+The numbers live in `art/kit/style.py`: 43 materials, the light, line, and shadows. One change there changes every painting.
 
 ## The painting kit (`art/kit/`)
 
@@ -22,16 +22,30 @@ The numbers live in `art/kit/style.py`: 27 materials, the light, line, and shado
 | `style.py` | The rules as numbers |
 | `brush.py` | The brush: grain, mottling, soft steps between tones, line, shadow on the wall |
 | `shapes.py` | Ready-made parts: `plank`, `drawer`, `knob`, `leaf`, `stem`, `bush`, `trailing` |
-| `plants.py`, `rooms.py` | Every plant, wall, and floor as one row of numbers |
-| `bedroom.py`, `items.py` | Recipes: one function paints one thing |
+| `things.py` | `@thing` and `@lamp`: how a recipe joins the list `THINGS` |
+| `furniture.py` | Families that rooms share: cupboards, tables, shelves, crates, rugs, windows |
+| `plants.py`, `rooms.py`, `crops.py` | Every plant, wall, floor, and crop as one row of numbers |
+| `seats.py`, `kitchen.py`, `library.py`, `bedroom.py`, `garden.py`, `workshop.py`, `items.py` | Recipes by place, and the icons of the bag |
+| `inside.py`, `outside.py` | The empty rooms; stall, tarp, crate, boards, clouds |
+| `catalogue.py` | Loads all recipes |
+| `pack.py` | **Paints everything and puts it into the game** |
 | `pictures.py` | Small paintings to hang: a scene, a subject, a frame |
 | `repaint.py` | Splits one painting so the game can give it any colour, and checks the result |
 | `check.py` | The style check: light, line, colour, edges |
-| `sheet.py`, `sample.py` | Look at paintings side by side, or placed in the bedroom with the hero |
+| `sheet.py` | Look at paintings side by side. In the game: `node tests/look.js`, every room with the hero, by day and by night |
 
 Setup once: `pip install -r art/requirements.txt`.
 
-**The game does not use these paintings yet.** Still to build: a packer that puts them into `img/decor.webp`, `img/items.webp`, `img/plants.webp`, and `img/inside_*.webp` (release 1 in [PLAN.md](PLAN.md)). Until then the pictures come from `art/cutouts/`.
+### Put it into the game
+
+```
+npm run art:pack      paints, checks, and writes (about 15 seconds)
+npm run look          pictures of every room with the hero, in tests/out/
+```
+
+`pack.py` stops when a painting breaks the style, or when a thing no longer has the size in `SIZES`. Saved rooms are built on those sizes: add rows, never change one.
+
+It writes the furniture sheet (`img/decor.webp`, `js/decor-art.js`), icons, crops, `img/inside_*.webp`, stall, tarp, crate, and the broken kitchen. A lamp gets a second picture put out (`name_off`). Glass gets a second picture for the night (`name_night`): a recipe says where the glass is with `L.glass(outline)`, and the game fades the night in over it.
 
 ### Change a plant
 
@@ -57,7 +71,7 @@ Change its row in `plants.py` and paint again. Nothing else moves.
 
 ![Six walls and three beds](img/room-variants.webp)
 
-Change or add a row in `STYLES` (`rooms.py`), then `empty_room(style='name')`.
+Change or add a row in `STYLES` (`rooms.py`), then `empty_room('name')` (`inside.py`).
 
 ```python
 'workshop': dict(wall='paper', stripe=None, motif='anchor', colors=('blue', 'red_cloth'), size=1, gap=(30, 34), strength=0.6, panel='walnut', floor='floorboards')
@@ -85,19 +99,20 @@ When a similar thing is needed for the **third** time, make one function that re
    ```
 2. `python3 art/kit/check.py`. It must say PASS.
 3. `python3 art/kit/sheet.py out.png name`, and **look at it**, next to the hero. The check finds a style that drifts, not a bad drawing.
-4. Add a row to `THINGS` in `js/decor.js`, with what it does.
+4. Its size in `SIZES` (`pack.py`), then `npm run art:pack`.
+5. Add a row to `THINGS` in `js/decor.js`, with what it does.
 
 Pictures from elsewhere, painted by a person or generated, must pass the same check: transparent background, light from the upper right.
 
-## The pictures in the game now (`art/cutouts/`)
+## The boat, the people, and the world (`art/cutouts/`)
 
-Cut and rebuilt from the two pictures in `art/sources/`. `npm run art:build` makes all of `img/` again, pixel for pixel, in about a minute. It overwrites the pictures it makes.
+Cut and rebuilt from the two pictures in `art/sources/`. `npm run art:build` makes all of `img/` again, pixel for pixel, in about a minute, the painting kit last.
 
 | Script | Makes |
 |---|---|
 | `world.py`, `town.py` | Sky and far shore, harbour, islands, the big tree |
 | `ship.py` | Room fronts, hull, rails, flag, helm |
-| `extras.py`, `interior.js` | The two islets; rooms inside, furniture, items, plants, stall, tarp |
+| `extras.py` | The two islets |
 | `hero.py` | The hero's parts and joints: `img/hero.webp`, `js/hero-art.js` |
 
 ## People

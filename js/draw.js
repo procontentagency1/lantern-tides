@@ -13,7 +13,7 @@ function draw() {
     R = L + viewW,
     B = U + viewH,
     day = skyLight(),
-    night = clamp((255 - day[0] * 0.5 - day[1] * 0.5) / 160, 0, 1);
+    night = nightNow(day);
   const world = () => ctx.setTransform(scale, 0, 0, scale, -L * scale, -U * scale);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'medium';
@@ -224,13 +224,14 @@ function draw() {
       for (const [q, v] of m.lamps) lamp(x + q, y + v, 74, n);
     }
     for (const [x, y, r] of DECOR.lights('deck')) lamp(bx + x, by + y, r, n);
+    lamp(bx + 399, 493 + by, 70, n); // by the stairs at the stern
     for (const r of ship.rooms)
       if (r.a < 1) {
         const q = DECOR.frame(r);
         for (const b of bulbs)
           if (b[0] > bx + q.x - 6 && b[0] < bx + q.x + q.w + 6 && b[1] > q.y && b[1] < q.y + q.h) b[2] *= r.a;
       } // lamps behind the open room stay behind it
-    /* the open room: its own lamps light it, and its windows show the hour outside */
+    /* the open room: its own lamps light it */
     for (const r of ship.rooms) {
       const a = 1 - r.a;
       if (a < 0.01) continue;
@@ -258,16 +259,13 @@ function draw() {
         lightCtx.fillStyle = '#fff4e2';
         lightCtx.fillRect(bx + q.x, q.y + by, q.w, q.h);
       }
-      lightCtx.fillStyle = `rgb(${day.map(Math.round)})`;
       lightCtx.globalAlpha = a;
-      for (const [x, y, w, h] of DECOR.panes(r)) lightCtx.fillRect(bx + x, by + y, w, h);
       for (const [x, y, R0] of N) {
         pool(bx + x, by + y + 10, R0 * 1.5, R0 * 1.25, a * n * 0.95);
         bulbs.push([bx + x, by + y, a * n]);
       }
       lightCtx.restore();
     }
-    lamp(bx + 399, 493 + by, 70, n);
     for (const [x, y] of PORT_LAMPS) lamp(x, y, 72, n);
     if (DAY.stallOpen()) for (const d of [-46, 0, 46]) lamp(DAY.STALL.x + d, DECK - 95, 70, n);
     lightCtx.setTransform(1, 0, 0, 1, 0, 0);
@@ -278,11 +276,14 @@ function draw() {
     ctx.globalCompositeOperation = 'lighter';
     world();
     if (night > 0.55) {
+      const rooms = ship.rooms.filter(r => r.a < 1).map(r => DECOR.frame(r)); // no stars indoors
       ctx.fillStyle = '#cfe0ff';
       for (const [a, b, c] of STARS) {
         ctx.globalAlpha = (night - 0.55) * 1.4 * (calm ? 0.7 : 0.5 + 0.5 * Math.sin(time * 1.5 + c * 40));
         const y = U + b * Math.min(260, 260 - U);
-        if (y < 200) ctx.fillRect(L + a * viewW, y, 2, 2);
+        const x = L + a * viewW,
+          indoors = q => x > bx + q.x - 6 && x < bx + q.x + q.w + 6 && y > by + q.y - 6 && y < by + q.y + q.h + 6;
+        if (y < 200 && !rooms.some(indoors)) ctx.fillRect(x, y, 2, 2);
       }
     }
     for (const [x, y, a] of bulbs) {

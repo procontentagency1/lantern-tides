@@ -118,9 +118,10 @@ def bush(
     colors=('leaf_dark', 'leaf_green', 'leaf_green'),
     blossom=None,
     blossoms=0,
+    gather=0.14,
 ):
     """Foliage that grows: stems rise from (x, y), every leaf sits on its stem by a short stalk, and flowers sit on the tips.
-    w and h: size of the crown. Dark and cool behind, light and warm in front, brightest on the lit side.
+    w and h: size of the crown. gather: how far apart the stems leave the soil, as a share of w. Dark and cool behind, light and warm in front, brightest on the lit side.
     Every number is a choice: a plant is a row in plants.py, not new code."""
     r = L.r
     R = lambda a, b: float(r.uniform(a, b))
@@ -132,7 +133,7 @@ def bush(
         side = (i - (stems - 1) / 2) / max(1, (stems - 1) / 2)  # -1 far left, 1 far right
         depth = n / max(1, stems - 1)  # 0 at the back, 1 in front
         high = h * (1 - 0.42 * abs(side) ** 1.6) * (1.05 - 0.3 * depth * R(0.6, 1.2))
-        root = (x + side * w * 0.14 + R(-0.8, 0.8), y)
+        root = (x + side * w * gather + R(-0.8, 0.8) * min(1, gather / 0.14), y)
         tip = (x + side * w * 0.5 + R(-2.5, 2.5), y - high * R(0.9, 1.06))
         bend = (x + side * w * R(0.1, 0.3) + R(-3, 3), y - high * R(0.5, 0.7))
         material = colors[min(2, int(depth * 3))]
@@ -181,3 +182,136 @@ def trailing(L, x, y, way, drop, length=8, leaves=4, kind='round', plump=0.34, m
             plump,
             kind,
         )
+
+
+def panel(L, x, y, w, h, material='oak', v=0.52, inset=3):
+    """a framed board: door, drawer front, chest side. The inner field lies deeper, so its upper right edge is dark and its lower left is lit"""
+    plank(L, x, y, w, h, material, v, veins=False)
+    a, b, c, d = x + inset, y + inset, w - 2 * inset, h - 2 * inset
+    plank(L, a, b, c, d, material, v + 0.04, line=0.28)
+    L.shade(f'M{a} {b}H{a + c}V{b + d}H{a + c - 1.2}V{b + 1.4}H{a}Z', 0.8, 0.5)
+    L.stroke(f'M{a + 1} {b + d + 0.5}H{a + c - 0.5}', material, 0.95, 0.5, 0.5)
+
+
+def door(L, x, y, w, h, material='oak', v=0.52, handle=1):
+    """a cupboard door; handle: 1 at the right edge, -1 at the left"""
+    panel(L, x, y, w, h, material, v)
+    knob(L, x + (w - 3 if handle > 0 else 3), y + h * 0.42, 1.4)
+
+
+def jar(L, x, y, w, h, material, cloth=None):
+    """a glass jar standing on y: contents, glass, and a wooden lid or a cloth cap"""
+    L.shape(
+        f'M{x + 0.8} {y - h + 3}Q{x} {y - h + 4} {x} {y - h + 6}V{y - 1.4}Q{x} {y} {x + 1.4} {y}H{x + w - 1.4}Q{x + w} {y} {x + w} {y - 1.4}V{y - h + 6}Q{x + w} {y - h + 4} {x + w - 0.8} {y - h + 3}Z',
+        material,
+        0.54,
+        form='column',
+        grain=80,
+        mottle=0.1,
+        line=0.4,
+    )
+    L.shape(rect(x + 0.7, y - h + 3.2, w - 1.4, 2.2), 'glaze', 0.8, line=0, a=0.55)
+    L.stroke(f'M{x + w * 0.78} {y - h + 5}V{y - 2.4}', 'cloud', 1, 0.8, 0.75)
+    L.shape(rect(x + w * 0.16, y - h * 0.42, w * 0.56, h * 0.24), 'paper', 0.7, line=0.2, a=0.92)
+    if cloth:
+        L.shape(
+            f'M{x - 0.8} {y - h + 4.4}Q{x + 0.6} {y - h + 1.8} {x + 0.8} {y - h + 0.6}Q{x + w / 2} {y - h - 0.6} {x + w - 0.8} {y - h + 0.6}Q{x + w - 0.6} {y - h + 1.8} {x + w + 0.8} {y - h + 4.4}Q{x + w / 2} {y - h + 2.8} {x - 0.8} {y - h + 4.4}Z',
+            cloth,
+            0.62,
+            line=0.35,
+        )
+    else:
+        plank(L, x + 0.4, y - h, w - 0.8, 3.4, 'oak_light', 0.6, veins=False, line=0.35)
+
+
+BOOKS = ('red_cloth', 'blue', 'yellow', 'green', 'plum', 'linen', 'teal', 'orange')
+
+
+def book_row(L, x, y, w, h, fill=1.0):
+    """books standing on y, some leaning, between x and x + w. fill: share of the shelf that is taken"""
+    r = L.r
+    end, last = x + w * fill, None
+    while True:
+        t = float(r.uniform(3, 5.2))
+        if x + t > end:
+            return
+        k = h * float(r.uniform(0.7, 0.96))
+        b = BOOKS[int(r.integers(len(BOOKS)))]
+        b = b if b != last else BOOKS[(BOOKS.index(b) + 3) % len(BOOKS)]
+        last = b
+        lean = 0
+        if r.random() < 0.13 and x + t + 4 < end:
+            lean = float(r.uniform(9, 14))
+            x += 0.6
+        turn = (-lean, x, y) if lean else None
+        L.shape(rect(x, y - k, t, k), b, 0.5, form='column', grain=90, line=0.35, turn=turn)
+        if not lean:
+            for q in (0.2, 0.74):
+                L.stroke(f'M{x + 0.5} {y - k * (1 - q)}H{x + t - 0.5}', 'brass', 0.8, 0.45, 0.75, False)
+        else:
+            x += k * math.sin(math.radians(lean)) * 0.2 + 1.5
+        x += t + 0.15
+
+
+def view(L, x, y, w, h):
+    """what is seen through a window: sky, clouds, far hills, sea"""
+    k = L.mask(rect(x, y, w, h))
+    L.shape(rect(x, y, w, h), 'sky', 0.55, g=-0.3, line=0.3)
+    X, Y = lambda t: x + w * t, lambda t: y + h * t
+    L.shape(
+        f'M{X(0.06)} {Y(0.4)}Q{X(0.12)} {Y(0.2)} {X(0.27)} {Y(0.22)}Q{X(0.35)} {Y(0.02)} {X(0.5)} {Y(0.12)}Q{X(0.66)} {Y(0.05)} {X(0.68)} {Y(0.24)}Q{X(0.84)} {Y(0.22)} {X(0.88)} {Y(0.4)}Q{X(0.5)} {Y(0.46)} {X(0.06)} {Y(0.4)}Z',
+        'cloud',
+        0.78,
+        line=0,
+        clip=k,
+        steps=0.7,
+    )
+    L.shape(
+        f'M{X(-0.02)} {Y(0.74)}Q{X(0.14)} {Y(0.5)} {X(0.34)} {Y(0.62)}Q{X(0.56)} {Y(0.44)} {X(0.74)} {Y(0.6)}Q{X(0.9)} {Y(0.52)} {X(1.04)} {Y(0.64)}V{Y(0.9)}H{X(-0.02)}Z',
+        'hills',
+        0.52,
+        line=0,
+        clip=k,
+    )
+    L.shape(rect(x - 1, Y(0.73), w + 2, h * 0.3), 'sea', 0.45, line=0, clip=k, grain=0, reach=14, texture=0.14)
+    for a, b, c in ((0.12, 0.81, 0.16), (0.5, 0.87, 0.22), (0.24, 0.93, 0.14), (0.7, 0.8, 0.14)):
+        L.stroke(f'M{X(a)} {Y(b)}H{X(a + c)}', 'sea', 0.98, 0.5, 0.7)
+    L.shade(f'M{x} {y}H{X(1)}V{Y(1)}H{X(1) - 3}V{y + 3}H{x}Z', 2, 0.5, clip=k)
+    L.glass(rect(x, y, w, h))
+
+
+def casement(L, x, y, w, h, bars=(1, 1), frame='oak_light', rim=5, sill=5):
+    """a window: frame, view, glazing bars (upright, level), and a sill. x, y, w, h: the glass"""
+    plank(L, x - rim, y - rim, w + 2 * rim, h + 2 * rim, frame, 0.5)
+    view(L, x, y, w, h)
+    for i in range(bars[0]):
+        plank(L, x + w * (i + 1) / (bars[0] + 1) - 1.5, y, 3, h, frame, 0.56, veins=False)
+    for i in range(bars[1]):
+        plank(L, x, y + h * (i + 1) / (bars[1] + 1) - 1.4, w, 2.8, frame, 0.6, veins=False)
+    if sill:
+        b = y + h + rim - 1
+        L.shape(
+            f'M{x - rim - sill * 0.6} {b}H{x + w + rim + sill * 0.6}L{x + w + rim + sill} {b + 3}H{x - rim - sill}Z',
+            frame,
+            0.82,
+            line=0.35,
+        )
+        plank(L, x - rim - sill, b + 2.7, w + 2 * rim + 2 * sill, 4, 'oak', 0.56, veins=False)
+
+
+def bent(L, d, material, width, v=0.5):
+    """a round bar along a path: dark outline, colour, light on the upper right"""
+    L.stroke(d, 'ink', 0.3, width + 0.9, 0.95, False)
+    L.stroke(d, material, v, width, 1, False)
+    L.stroke(shift(d, 0.22 * width, -0.22 * width), material, 0.95, width * 0.3, 0.6, False)
+
+
+def shift(d, dx, dy):
+    """move a path made of M, L, C, Q, and T"""
+    n = [0]
+
+    def f(m):
+        n[0] += 1
+        return f'{float(m[0]) + (dx if n[0] % 2 else dy):.3f}'
+
+    return re.sub(r'-?\d*\.?\d+', f, d)

@@ -83,7 +83,7 @@ test(
     await wait(700);
     await use('deck', 'toolbox');
     await click('button[data-a=stool]');
-    ok(await E(() => game.DECOR.stash.stool === 2 && game.DAY.state.inv.wood === 3), 'make a stool');
+    ok(await E(() => game.DECOR.stock('stool') === 2 && game.DAY.state.inv.wood === 3), 'make a stool');
     await click('#mClose');
     await use('deck', 'deckchair');
     ok((await E(() => HERO.doing)) === 'sit', 'sit on deck');

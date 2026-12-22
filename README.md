@@ -3,7 +3,7 @@
 A cozy 2D houseboat game for phone and PC. Sail between harbours, walk through every room of your boat, grow
 vegetables, cook, trade, and arrange rooms and furniture the way you like. No game over, no fail state.
 
-![The hero in the bedroom, a sample of the style to come](docs/img/style-bedroom.webp)
+![Four rooms of the boat, by day and by night](docs/img/rooms.webp)
 
 A personal project by Ardy. This is an early prototype: about three days of story content.
 

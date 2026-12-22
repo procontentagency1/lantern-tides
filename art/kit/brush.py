@@ -89,6 +89,7 @@ class Painting:
         s.W, s.H = int((w + 2 * margin) * S), int((h + 2 * margin) * S)
         s.c = np.zeros((s.H, s.W, 3), np.float32)
         s.a = np.zeros((s.H, s.W), np.float32)
+        s.g = np.zeros((s.H, s.W), np.float32)  # where the world outside is seen through glass
         s.r = np.random.default_rng(seed)
         s.swap = {}  # paint with other materials: {'red_cloth': 'blue'}
 
@@ -211,6 +212,7 @@ class Painting:
         o = m + k * (1 - m)
         s.c[y0:y1, x0:x1] = (col * m[..., None] + c * (k * (1 - m))[..., None]) / np.maximum(o, 1e-5)[..., None]
         s.a[y0:y1, x0:x1] = o
+        s.g[y0:y1, x0:x1] *= 1 - m  # what is painted over glass hides the view
 
     def mask(s, d):
         z = np.zeros((s.H, s.W), np.uint8)
@@ -275,6 +277,40 @@ class Painting:
                     4,
                 )
         s._over(x0, y0, x1, y1, np.broadcast_to(col, (*z.shape, 3)), z.astype(np.float32) / 255 * a)
+
+    def write(s, text, x, y, size, material, v=0.2):
+        """painted letters, centred on x, standing on y; size: their height in units"""
+        font = cv2.FONT_HERSHEY_SCRIPT_COMPLEX
+        k, t = size * S / 21, max(1, int(size * S / 9))
+        w = cv2.getTextSize(text, font, k, t)[0][0]
+        z = np.zeros((s.H, s.W), np.uint8)
+        cv2.putText(z, text, (int((x + s.p) * S - w / 2), int((y + s.p) * S)), font, k, 255, t, cv2.LINE_AA)
+        A, B, C = (rgb(q) for q in MATERIALS[s.swap.get(material, material)])
+        s._over(0, 0, s.W, s.H, np.broadcast_to(A + (B - A) * min(1, v * 2), (*z.shape, 3)), z.astype(np.float32) / 255 * 0.92)
+
+    def glass(s, d):
+        """call this after painting a view: the shape d is glass, and shows the night when it is dark outside"""
+        s.g = np.maximum(s.g, s.mask(d))
+
+    def night(s):
+        """the same view at night, only where there is glass; the game lays it over the picture. 8-bit RGBA"""
+        c = s.c @ np.array([0.3, 0.59, 0.11], np.float32)
+        out = (0.25 + 0.75 * s.c / np.maximum(c[..., None], 0.05)) * (c**1.5)[..., None] * rgb('#3c5c9c') + rgb('#0b1430')
+        r = np.random.default_rng(5)
+        ys, xs = np.nonzero(s.g > 0.9)
+        z = np.zeros((s.H, s.W), np.uint8)
+        if len(ys):
+            sky = s.c[ys, xs, 2] > s.c[ys, xs, 1] * 1.03  # blue, and high up: no stars on hills
+            low = np.array([ys[xs == x].min() for x in np.unique(xs)]).min()
+            sky &= ys < low + (ys.max() - low) * 0.5
+            ys, xs = ys[sky], xs[sky]
+            for i in r.integers(0, len(ys), max(5, len(ys) // 9000)) if len(ys) else ():
+                cv2.circle(z, (int(xs[i]), int(ys[i])), int(r.integers(1, 4)), int(r.integers(130, 255)), -1, cv2.LINE_AA)
+        out = out + (1 - out) * (z.astype(np.float32) / 255)[..., None] * rgb('#fff3cf')
+        z = np.dstack([out * s.g[..., None], s.g])
+        z = cv2.resize(z, (s.W // OVERSAMPLE, s.H // OVERSAMPLE), interpolation=cv2.INTER_AREA)
+        z[..., :3] /= np.maximum(z[..., 3:], 1e-5)
+        return (np.clip(z, 0, 1) * 255 + 0.5).astype(np.uint8)
 
     def finish(s, shadow=True, floor=None):
         """reduce, add the shadow on the wall and the contact shadow on the floor. Returns 8-bit RGBA"""

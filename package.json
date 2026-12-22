@@ -8,6 +8,8 @@
     "test": "node tests/run.js",
     "format": "prettier --write js tests art index.html style.css",
     "art:check": "python3 art/kit/check.py",
+    "art:pack": "python3 art/kit/pack.py",
+    "look": "node tests/look.js",
     "art:build": "python3 art/cutouts/build.py"
   },
   "devDependencies": {

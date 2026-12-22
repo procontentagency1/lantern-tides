@@ -50,7 +50,7 @@ For whoever changes the game. `AGENTS.md` has the rules; this file has the shape
 | `seen` | First times: `letter`, `harvest`, `water`, `salma` |
 | `day` | Only today: finds, earnings, and `u`, what was used once today |
 
-`DECOR` keeps a list per zone (`k` of a room, or `deck`) of `{ i: thing, x, y }`, with `off` for a lamp that is out, `h` for food on a table, `b` for goods in a crate, and `stash` for things in store.
+`DECOR` keeps a list per zone (`k` of a room, or `deck`) of `{ i: thing, x, y }`, with `off` for a lamp that is out, `h` for food on a table, `b` for goods in a crate, and `stash` for things in store: a list of the same objects without a place, so a thing keeps what it remembers. `stock(i)` counts, `take(i)` takes one out, `store(zone, thing)` puts one away.
 
 ## The save
 
@@ -76,7 +76,7 @@ All in the tables at the top of `day.js`.
 A row in `THINGS`: `id: T(name, place, action, options)`.
 
 - **Place:** `floor`, `rug`, `wall`, `ceil`, or `top` (stands on a surface, or on the floor).
-- **Options:** `top` others can stand on it, `keep` the room needs it, `seat` height of a seat, `glow` where a lamp shines, `pane` where a window shows the sea, `eat` energy.
+- **Options:** `top` others can stand on it, `keep` the room needs it, `seat` height of a seat, `glow` where a lamp shines, `eat` energy.
 - **Actions** (`doing` and the table above it in `decor.js`):
 
 | Action | What happens |

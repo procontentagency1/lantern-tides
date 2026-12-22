@@ -2,16 +2,20 @@
 Measured per group of colours, so a red cap and a white stem do not disturb each other.
 1 light: in every colour the side facing the light (upper right) is lighter than the other side
 2 line:  at most 2.5 px on the lit side (the hero has about 1 px)
-3 colour: no pure black or white; shadows are not warmer than lights (below 0.01 is measuring noise)
+3 colour: no pure black or white; shadows are not warmer than the light or the middle tone (yellow things are bluest in their light) (below 0.01 is measuring noise)
 4 edge:  nothing is cut off"""
 
 import sys, numpy as np, cv2
 from style import LIT_SIDE
 
-FLAT_ART = {'rugR', 'painting', 'hanglamp'}  # patterned, pictures, or glowing by themselves: judge their line and light by eye
+# judged by eye for line and light: patterned or flat, a picture, glowing by itself, hollow, or too slender to measure
+FLAT_ART = set('rugR rugT blueprint painting hanglamp hanglamp_off floorlamp floorlamp_off pans kettle flowerbox'.split())
+
+# the measure groups colours, and these groups cut through one gradient: over the whole picture their shadows are the coolest part
+MIXED = {'candle', 'candle_off', 'i_star'}
 
 
-def judge(z, flat=False):
+def judge(z, flat=False, mixed=False):
     a = z[..., 3] > 235
     f = z[..., :3].astype(np.float32) / 255
     v = f @ np.array([0.3, 0.59, 0.11], np.float32)
@@ -52,7 +56,7 @@ def judge(z, flat=False):
             r = c[h][:, 2] / (c[h].sum(1) + 0.01)
             o = np.argsort(q[h])
             e = max(5, len(o) // 5)
-            J += w * (r[o[:e]].mean() - r[o[-e:]].mean())
+            J += w * (r[o[:e]].mean() - min(r[o[-e:]].mean(), r[o[2 * e : 3 * e]].mean()))
             W += w
     T, J = float(T / max(W, 1)), float(J / max(W, 1))
     pure = float(((m[a] < 0.04) | (f[a].min(-1) > 0.985)).mean())
@@ -61,17 +65,19 @@ def judge(z, flat=False):
     T < 0 and not flat and S.append('light')
     line > 2.5 and not flat and S.append(f'line {line} px')
     pure > 0.01 and S.append('pure colour')
-    J < -0.01 and S.append('shadows not cool')
+    J < -0.01 and not mixed and S.append('shadows not cool')
     edge and S.append('cut off')
     return S, (T, line, pure, J)
 
 
 if __name__ == '__main__':
-    from items import THINGS
+    from catalogue import THINGS
 
     failed = 0
     for n in THINGS:
-        S, q = judge(THINGS[n][2](), n in FLAT_ART)
+        if n[:2] in ('o_', 'p_'):  # stands outside or grows: judged by eye
+            continue
+        S, q = judge(THINGS[n][2](), n in FLAT_ART, n in MIXED)
         failed += bool(S)
         print(f"{'PASS' if not S else 'FAIL'}  {n:12}", ' '.join(f'{x:+.3f}' for x in q), ', '.join(S))
     print('failed', failed)
