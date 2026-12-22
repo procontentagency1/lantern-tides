@@ -25,7 +25,8 @@
 | Mode sandbox (`?sandbox`): lompat ke momen, tempat, dan jam mana pun | ✅ Selesai |
 | Setelan baju kedua, lalu template orang dan bangunan | Pindah ke babak 3. Rencananya di bawah, "Sistem aset yang saling terhubung" |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
-| **Rilis 1b: turun ke darat** | 🔨 1b1 **live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP. Lalu 1b2 |
+| **Rilis 1b: turun ke darat** | 🔨 1b1 **live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP. Lalu 1b1b, lalu 1b2 |
+| **Rilis 1b1b: gerakan dan Sail here** | Berikutnya. Arahnya disetujui Ardy, 22 Desember 2026 |
 | Naik ke GitHub | ✅ Sebagai Lantern Tides |
 
 ## Urutan babak
@@ -241,6 +242,23 @@ Diukur di komputer kerja, saat tes lain juga berjalan; tanpa itu angka live sedi
 - **Delapan warga sempat membuat pelabuhan empat kali lebih berat** (kerja game 3 → 11 ms per gambar dengan kartu tiruan). Sekarang mereka dilukis bergiliran: sekitar 5 ms. Di laut tetap sama.
 - **Diperbaiki sambil jalan:** leher lebih gelap dari pipi kalau dilihat dari belakang, lampu kota yang menembus kapal, dan garis tipis di batas laut pada perangkat tanpa kartu grafis.
 - **Sambungan di Fernwick, Shell Islet, dan Breakwater belum dirapikan.** Ketiganya masih gambar lama.
+
+### 1b1b. Sisa gerakan, dan Sail here
+
+Rilis kecil sebelum 1b2. Kotak ide berlayar disetujui Ardy, 22 Desember 2026.
+
+| Hal | Isinya |
+|---|---|
+| **Sisa audit gerakan** | Berjongkok memetik, menarik kait, duduk, menguap |
+| **Sail here** | Di peta, pilih tujuan lalu ketuk **Sail here**. Kapal berlayar sendiri sementara pemain memasak atau berkebun. Menyentuh tuas mengambil alih kemudi |
+| **Merapat sendiri** | Kapal melambat dan berhenti tepat di dermaga tujuan |
+| **Titik berhenti** | Saat mengemudi sendiri, terlihat di mana kapal akan berhenti |
+
+**Ditaruh di rilis lain:** persinggahan pilihan di 1c, bersama enam kejutan · garis angin, meluncur di ombak, dan peluit di 2b, bersama bensin dan Turbo.
+
+**Aturan:** otomatis selalu cukup, kemudi sendiri lebih cepat dan lebih kaya. Tidak ada hukuman.
+
+**Lulus kalau** Ardy sampai di pelabuhan lain sambil mengerjakan hal lain, tanpa kelewatan dermaga.
 
 ### 1b2. Gullrest, kapak, dan tas
 

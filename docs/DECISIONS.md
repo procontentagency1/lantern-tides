@@ -6,6 +6,8 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| Berlayar: **Sail here** dan merapat sendiri dulu (1b1b), persinggahan di 1c, angin, ombak, dan peluit di 2b. Otomatis selalu cukup, kemudi sendiri lebih kaya | Permintaan Ardy: lebih intuitif, tetap seru dan interaktif. Semua usulan disetujui |
+| Berlari tetap gratis, energi hanya turun karena bekerja | Menjelajah tidak boleh terasa dihukum. Disetujui Ardy |
 | Warga memakai badan dan gerakan karakter utama, dikerjakan sekarang, bukan di 1c. Warga dari kit lukis dibuang | Ardy: jauh di bawah karakter utama, kaku, lekukan badannya tidak sama |
 | Badan, wajah, dan gaya baju tiap warga berbeda, bukan hanya warnanya. Dua warga yang sama posturnya ditolak otomatis | Permintaan Ardy |
 | Papan titian menampilkan **Go ashore** sampai pertama kali dipakai *(dipilih saat membangun)* | Syarat lulusnya: Ardy turun tanpa bertanya caranya |

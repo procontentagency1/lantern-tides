@@ -19,7 +19,7 @@
 
 ## Next
 
-1. **Ardy judges 1b1 on the phone:** is the harbour as smooth as before? Does he go ashore without asking how? Do the people stand beside the hero as equals? In the sandbox: "Lantern Harbor". Then **1b2** (Gullrest, axe, trees, bag, belt; sheet in `docs/PLAN.md`).
+1. **Ardy judges 1b1 on the phone:** is the harbour as smooth as before? Does he go ashore without asking how? Do the people stand beside the hero as equals? In the sandbox: "Lantern Harbor". Then **1b1b** (the last gestures, "Sail here"; approved, not begun), then **1b2** (Gullrest, axe, trees, bag, belt; sheet in `docs/PLAN.md`).
 2. **Ardy judges 1a:** the sounds in `/lab/sound.html` (no AI here can hear them: good, change, or drop, one by one), Pip in the sandbox ("Under the old pot", "A gift from Pip"), and whether harvesting a row feels good.
 3. **Ardy judges 1a2 on the phone:** sail for a while without a goal, look at Settings for the pictures a second, and in the sandbox play "Morning mist", "Dolphins", "A falling star". Ardy also reviews the six lines of the falling star (`HOPES` in `js/sky.js`).
 4. **Speed: judged good.** No numbers from the devices yet; a screenshot of the speed meter would give them (`docs/UI.md`, "The speed meter"). Look again if a new effect brings hitches back. `?gl=off` shows the old way, for comparing.
