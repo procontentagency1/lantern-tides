@@ -1,7 +1,9 @@
 /* Not a test: the hero's movements as strips of pictures, big enough to judge a hand or a neck.
    node tests/frames.js door stir          eight moments of each move
    node tests/frames.js turn               the standing body seen from all round
+   node tests/frames.js climb              up a ladder
    node tests/frames.js door -1            the same, facing left
+   node tests/frames.js head turn          only the upper half, larger
    The strip is tests/out/frames.png */
 'use strict';
 const { chromium } = require('playwright'),
@@ -9,7 +11,8 @@ const { chromium } = require('playwright'),
   ROOT = path.join(__dirname, '..');
 const words = process.argv.slice(2),
   dir = words.includes('-1') ? -1 : 1,
-  moves = words.filter(w => w !== '-1');
+  close = words.includes('head'),
+  moves = words.filter(w => w !== '-1' && w !== 'head');
 (async () => {
   const b = await chromium.launch(),
     p = await b.newPage({ viewport: { width: 1720, height: 400 } });
@@ -19,12 +22,12 @@ const words = process.argv.slice(2),
   await p.addScriptTag({ path: path.join(ROOT, 'js', 'hero-art.js') });
   await p.addScriptTag({ path: path.join(ROOT, 'js', 'hero.js') });
   await p.evaluate(
-    async ({ moves, dir, src }) => {
+    async ({ moves, dir, src, close }) => {
       const img = new Image();
       img.src = src;
       await img.decode();
       HERO.setArt(img);
-      const Z = 3.3,
+      const Z = close ? 5.6 : 3.3,
         W = 215,
         H = 400,
         c = document.getElementById('c');
@@ -45,7 +48,7 @@ const words = process.argv.slice(2),
           x.beginPath();
           x.rect(i * W, r * H, W, H);
           x.clip();
-          x.translate((i + 0.5) * W, r * H + H - 28);
+          x.translate((i + 0.5) * W, r * H + H - (close ? -200 : 28));
           x.scale(Z, Z);
           HERO.draw(x);
           x.restore();
@@ -57,21 +60,36 @@ const words = process.argv.slice(2),
         HERO.cancel();
         run(1);
         for (let i = 0; i < 8; i++) {
-          if (m === 'turn') {
+          if (m === 'climb') {
+            hero.st = 'climb';
+            env.ladder = 1; // the foot of the ladder
+            for (let n = 0; n < (i ? 5 : 40); n++) {
+              hero.y -= 1;
+              hero.vy = -60;
+              run(1 / 60);
+            }
+            shot(i, r, `climb ${i}`);
+          } else if (m === 'turn') {
             HERO.ACTS.turn = { d: 99, at: 2, yaw: i * 25.7143, f() {} };
             HERO.act('turn');
             run(1);
             shot(i, r, `${Math.round(i * 25.7)} degrees`);
           } else {
-            if (!i) HERO.act(m, () => {});
+            const habit = HERO.ACTS[m].at >= 2; // starts by itself after standing a while
+            if (!i && habit) {
+              run(1.5);
+              HERO.s.look = 0;
+              HERO.s.fidget = { A: HERO.ACTS[m], t: 0 };
+            } else if (!i) HERO.act(m, () => {});
             else run(Math.min(HERO.ACTS[m].d, 6) / 8);
             shot(i, r, `${m} ${i}/8`);
           }
         }
         delete HERO.ACTS.turn;
+        Object.assign(hero, { st: 'walk', y: 0, vy: 0 });
       });
     },
-    { moves, dir, src: 'file://' + path.join(ROOT, 'img', 'hero.webp') },
+    { moves, dir, close, src: 'file://' + path.join(ROOT, 'img', 'hero.webp') },
   );
   await p.waitForTimeout(100);
   await p.locator('#c').screenshot({ path: path.join(__dirname, 'out', 'frames.png') });

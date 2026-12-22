@@ -15,8 +15,8 @@
 | Penyimpanan mengingat bendanya utuh | ✅ Di game, simpanan lama tetap terbuka |
 | Uji cat di HP | ✅ Halamannya siap: `/lab/paint.html` di alamat game. Menunggu dicoba Ardy |
 | Lukisan kartun, dan satu gambar untuk semua warna | ✅ Terbukti di kit, belum di game |
-| Pose membelakangi (pintu, tangga, memasak) dan gerakan kecil saat diam | 🔨 **Berikutnya** |
-| Template baju, orang, dan bangunan | Rencananya di bawah, "Sistem aset yang saling terhubung" |
+| Pose membelakangi (pintu, tangga, memasak) dan gerakan kecil saat diam | ✅ Di game, menunggu penilaian Ardy |
+| Setelan baju kedua, lalu template orang dan bangunan | 🔨 **Berikutnya.** Rencananya di bawah, "Sistem aset yang saling terhubung" |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
 | Naik ke GitHub | ✅ Sebagai Lantern Tides |
 
@@ -112,7 +112,7 @@ Tiap rilis kecil, bisa langsung dimainkan, dan membuat satu tempat jadi berbeda.
 
 | Langkah | Kapan | Lulus kalau |
 |---|---|---|
-| 1. Bagian belakang badan dilukis dengan kit: rambut, leher, kemeja | 1B, bersama perbaikan pose | Tidak bisa dibedakan dari potongan depannya |
+| 1. Bagian belakang badan digambar dari angka: rambut, leher, lengan, tali | ✅ 1B | Ardy menilai belakangnya setara dengan depannya |
 | 2. Satu setelan kedua untuk karakter utama | 1B | Semua gerakan jalan tanpa kode gerak baru |
 | 3. Satu orang baru dari satu baris, Tobi | Rilis 2 atau 3 | Di bawah satu jam, dan lolos pemeriksa |
 | 4. Satu bangunan baru dari satu baris, warung Shell Islet | Rilis 2 | Bersebelahan dengan Marisol's tanpa terlihat beda gaya |

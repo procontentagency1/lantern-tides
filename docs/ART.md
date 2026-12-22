@@ -125,7 +125,7 @@ One skeleton moves everyone. Only the cut-out parts differ.
 | Cut-out parts and joints | `art/cutouts/hero.py` | Made again for each person |
 | Plain colours and size | `ART.look`, for example `{ JEAN: '#6e3a35', size: 0.86 }` | Set per person |
 
-This gives: standing, walking, running, starting, braking, turning, jumping, landing, climbing, steering, opening a door, cooking, watering, picking, waving, yawning, fixing the hat, and stretching.
+This gives: standing, walking, running, starting, braking, turning, jumping, landing, climbing, steering, opening a door, cooking, watering, picking, waving, yawning, hands behind the back, folded arms, thumbs in the braces, a hand on the hip, looking around, fixing the hat, and stretching.
 
 To add a person:
 
@@ -149,7 +149,10 @@ The skeleton is built for a child in trousers with rolled sleeves. Skirts, long 
 - **Turning:** head, then chest, then hips. The outer foot stays planted.
 - **Ladders:** hands hold the rails, not the rungs.
 - **Jumping:** push, fold, open, reach for the floor, then the knees take the weight.
-- From behind, arms are drawn over the shirt, with round shoulders. Behind the body they look flat.
+- **From behind:** hanging arms lie over the shirt. A hand that reaches forward is hidden by the body, so only the sleeve lies over the shirt (`ahead` in `draw`). A move done with the back turned should reach sideways, or its hand is never seen.
+- **Hair from the side and behind** is a shell round the head (`hairShell`). Each lock has its own place round the head, so the hair turns with him. Leave some neck between hair and collar.
+- **Habits** (`fold`, `braces`, `hip`, `glance`, `hat`, `stretch` in `ACTS`) start by themselves after about five seconds of standing, never twice in a row, and end at the first step. A habit nobody can read at phone size is worse than none: rubbing the neck was tried and thrown away.
+- Judge any move with `node tests/frames.js door`: eight moments in a row, larger than on a phone. `turn` shows him from all round, `head` comes closer, `-1` faces left.
 
 ## Light at night
 

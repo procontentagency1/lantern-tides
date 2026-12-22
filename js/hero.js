@@ -536,12 +536,15 @@ const makeFigure = ART => {
       yaw: 180,
       f(o, t) {
         const e = sm(t / 0.4) * (1 - sm((t - 0.7) / 0.3));
-        o.h1f = mix(o.h1f, 17, e);
-        o.h1l = mix(o.h1l, 8, e);
-        o.h1u = mix(o.h1u, 56, e);
-        o.lean += 0.08 * e;
-        o.twist = -11 * e;
-        o.neck = 0.1 * e;
+        // to the knob beside him, so the hand stays in sight; the other arm hangs
+        o.h0f = mix(o.h0f, 8, e);
+        o.h0l = mix(o.h0l, -24, e);
+        o.h0u = mix(o.h0u, 51, e);
+        o.g0 = mix(o.g0, 0.8, e);
+        o.lean += 0.06 * e;
+        o.roll -= 0.03 * e;
+        o.twist = 7 * e;
+        o.neck = 0.05 * e;
       },
     },
     leave: {
@@ -682,9 +685,11 @@ const makeFigure = ART => {
       yaw: 148,
       f(o, t) {
         const e = sm(t / 0.35) * (1 - sm((t - 0.6) / 0.4));
-        o.h1f = mix(o.h1f, 17, e);
-        o.h1l = mix(o.h1l, 7, e);
-        o.h1u = mix(o.h1u, 62, e);
+        // the arm on the side he turns to, so it is seen past the body
+        const i = s.yaw < 0 ? 1 : 0;
+        o[`h${i}f`] = mix(o[`h${i}f`], 17, e);
+        o[`h${i}l`] = mix(o[`h${i}l`], i ? 19 : -19, e);
+        o[`h${i}u`] = mix(o[`h${i}u`], 59, e);
         o.lean += 0.1 * e;
         o.neck += 0.06 * e;
         o.nod += 0.05 * e;
@@ -737,15 +742,17 @@ const makeFigure = ART => {
       at: 0.55,
       yaw: 168,
       f(o, t) {
+        // hands folded behind the back, the way a child studies a painting
         const e = sm(t / 0.25) * (1 - sm((t - 0.78) / 0.22));
-        o.h1f = mix(o.h1f, 12, e);
-        o.h1l = mix(o.h1l, 4, e);
-        o.h1u = mix(o.h1u, 68, e);
-        o.h0f = mix(o.h0f, 9, e);
-        o.h0l = mix(o.h0l, 2, e);
-        o.h0u = mix(o.h0u, 55, e);
-        o.nod += 0.1 * e;
-        o.roll += 0.04 * e;
+        for (const i of [0, 1]) {
+          o[`h${i}f`] = mix(o[`h${i}f`], -8, e);
+          o[`h${i}l`] = mix(o[`h${i}l`], i ? 1.5 : -1.5, e);
+          o[`h${i}u`] = mix(o[`h${i}u`], i ? 47 : 49, e);
+          o[`g${i}`] = mix(o[`g${i}`], 0.55, e);
+        }
+        o.neck += 0.06 * e;
+        o.lean += 0.04 * e;
+        o.roll += 0.04 * bell(t);
       },
     },
     yawn: {
@@ -767,6 +774,75 @@ const makeFigure = ART => {
         o.a1u += 1.5 * e;
         o.a0p -= 0.22 * e;
         o.a1p -= 0.22 * e;
+      },
+    },
+    /* habits while standing still. They start by themselves, seldom, and end when he moves. gaze turns the head */
+    fold: {
+      d: 5.2,
+      at: 2,
+      gaze: t => 26 * bell((t - 0.35) / 0.35),
+      f(o, t) {
+        const e = sm(t / 0.12) * (1 - sm((t - 0.86) / 0.14)),
+          b = sin(s.t * 1.9) * 0.3;
+        // the arm further from us goes under
+        const i = s.yaw < 0 ? 1 : 0,
+          j = 1 - i,
+          q = i ? -1 : 1;
+        o[`h${i}f`] = mix(o[`h${i}f`], 11, e);
+        o[`h${i}l`] = mix(o[`h${i}l`], 5 * q, e);
+        o[`h${i}u`] = mix(o[`h${i}u`], 57 + b, e);
+        o[`h${j}f`] = mix(o[`h${j}f`], 12.5, e);
+        o[`h${j}l`] = mix(o[`h${j}l`], -5 * q, e);
+        o[`h${j}u`] = mix(o[`h${j}u`], 54.5 + b, e);
+        o.g0 = o.g1 = mix(0.3, 0.6, e);
+        o.lean -= 0.03 * e;
+        o.hl += 0.7 * e;
+        o.roll += 0.02 * e;
+      },
+    },
+    braces: {
+      d: 4.4,
+      at: 2,
+      gaze: t => -22 * bell((t - 0.3) / 0.4),
+      f(o, t) {
+        const e = sm(t / 0.14) * (1 - sm((t - 0.84) / 0.16)),
+          up = bell((t - 0.4) / 0.25);
+        for (const i of [0, 1]) {
+          const q = i ? 1 : -1;
+          o[`h${i}f`] = mix(o[`h${i}f`], 9, e);
+          o[`h${i}l`] = mix(o[`h${i}l`], q * 7, e);
+          o[`h${i}u`] = mix(o[`h${i}u`], 57 + up, e);
+          o[`g${i}`] = mix(0.3, 0.9, e);
+          o[`a${i}p`] -= 0.16 * up * e; // up on the toes for a moment
+          o[`a${i}u`] += 1.2 * up * e;
+        }
+        o.hu += 1.3 * up * e;
+        o.lean -= 0.02 * e;
+      },
+    },
+    hip: {
+      d: 4.1,
+      at: 2,
+      gaze: t => 30 * bell((t - 0.2) / 0.5),
+      f(o, t) {
+        const e = sm(t / 0.14) * (1 - sm((t - 0.84) / 0.16));
+        o.h1f = mix(o.h1f, 1, e);
+        o.h1l = mix(o.h1l, 9.5, e);
+        o.h1u = mix(o.h1u, 48.5, e);
+        o.g1 = mix(0.3, 0.7, e);
+        o.hl -= 1.3 * e;
+        o.roll -= 0.045 * e;
+      },
+    },
+    glance: {
+      d: 3.1,
+      at: 2,
+      gaze: t => 46 * bell(t / 0.45) * (t < 0.45 ? 1 : 0) - 44 * bell((t - 0.5) / 0.5) * (t > 0.5 ? 1 : 0),
+      f(o, t) {
+        const e = bell(t);
+        o.nod -= 0.07 * e;
+        o.twist += 6 * sin(t * 6.3) * e;
+        o.hy += 0.3 * e;
       },
     },
     hat: {
@@ -947,10 +1023,13 @@ const makeFigure = ART => {
     if (kind !== 'wIdle') s.look = s.shift = 0;
     sway.to(calm ? 0 : s.shift || 0, dt);
     if (s.still > s.nextFidget && !s.fidget) {
-      s.fidget = { A: ACTS[Math.random() < 0.55 ? 'hat' : 'stretch'], t: 0 };
-      s.nextFidget = s.still + 8 + Math.random() * 9;
+      // never the same one twice in a row
+      const L = ['fold', 'glance', 'braces', 'hip', 'glance', 'hat', 'stretch'].filter(n => n !== s.habit);
+      s.habit = L[floor(Math.random() * L.length)];
+      s.fidget = { A: ACTS[s.habit], t: 0 };
+      s.nextFidget = s.still + s.fidget.A.d + 5 + Math.random() * 8;
     }
-    if (!s.still) s.nextFidget = 6 + Math.random() * 5;
+    if (!s.still) s.nextFidget = 5 + Math.random() * 4;
     if (s.fidget && (s.fidget.t += dt / s.fidget.A.d) >= 1) s.fidget = null;
     /* which way the body and the head want to face */
     const ac = cur || s.fidget,
@@ -974,6 +1053,7 @@ const makeFigure = ART => {
         : kind === 'wIdle'
           ? want * 0.8 + (env.gaze != null && !cur ? env.gaze * 62 - want * 0.8 : s.look)
           : want * 0.8;
+    if (ac && ac.A.gaze && env.gaze == null) hw = want * 0.8 + ac.A.gaze(cl(ac.t, 0, 1)) * dir;
     if (kind === 'wClimb') hw = sign(want) * 172;
     ease('head', cl(hw, s.yaw - 75, s.yaw + 75), kind === 'wIdle' && !cur ? 12 : 27);
     /* one pose at a time. When the move changes, the gap to the old pose, and the speed of each joint, is carried over and
@@ -1230,13 +1310,16 @@ const makeFigure = ART => {
           );
       };
     if (away) back();
+    /* seen from behind, a hand that reaches forward is hidden by the body: only the sleeve lies over the shirt */
+    const ahead = q => rear && s.wClimb < 0.5 && q.h[2] < -3;
+    for (const q of A) if (ahead(q)) arm(c, q, false, S, C, 'hand');
     c.save();
     hatPose(c, hd, tn);
     hatSway(c);
     spr(c, 'hatBack');
     c.restore();
     if (!away) back();
-    for (const q of front) shoulderCap(c, q, S, C);
+    for (const q of front) if (!ahead(q)) shoulderCap(c, q, S, C);
     legs(c, G, S, C, o.lean);
     const hang = A.map(q => cl((q.e[1] - q.a[1]) / 9, 0, 1));
     if (C < -0.15) hang.reverse();
@@ -1254,7 +1337,7 @@ const makeFigure = ART => {
       o.bend + o.lean * 0.5,
     );
     const low = front.filter(q => rear || (q.h[1] < nk[1] - 6 && q.h[2] < 3));
-    for (const q of low) arm(c, q, false, S, C);
+    for (const q of low) arm(c, q, false, S, C, ahead(q) ? 'sleeve' : '');
     head(c, hd, yh, tn, o);
     for (const q of front) if (!low.includes(q)) arm(c, q, false, S, C);
     if (s.prop && !away)
@@ -1318,6 +1401,28 @@ const makeFigure = ART => {
       c.fillStyle = fade;
       poly(c, [m0, u0, u1, m1]);
       c.fill();
+      c.fillStyle = tone;
+    }
+    /* from behind: the seam down the seat, and the legs part in a point instead of a square */
+    if (C < -0.9 && r > 0.34 && s.wClimb < 0.5) {
+      const k = sm((-C - 0.9) / 0.07),
+        w = mid2(a, b, 0.5),
+        z = mid2(T[0].at(r), T[1].at(r), 0.5);
+      c.globalAlpha = k;
+      c.fillStyle = JEAN2;
+      c.beginPath();
+      c.moveTo(z[0], z[1] - 5);
+      c.quadraticCurveTo(z[0] - 0.5, z[1] - 1.5, z[0] - 1.5, z[1] + 1.5);
+      c.lineTo(z[0] + 1.5, z[1] + 1.5);
+      c.quadraticCurveTo(z[0] + 0.5, z[1] - 1.5, z[0], z[1] - 5);
+      c.fill();
+      c.strokeStyle = LINE;
+      c.lineWidth = 0.35;
+      c.beginPath();
+      c.moveTo(w[0], w[1] + 1);
+      c.quadraticCurveTo(w[0] - 0.4, (w[1] + z[1]) / 2, z[0], z[1] - 4);
+      c.stroke();
+      c.globalAlpha = 1;
       c.fillStyle = tone;
     }
     /* and no line runs up between them past the crotch */
@@ -1580,7 +1685,7 @@ const makeFigure = ART => {
     armKey = (i, C) => ((i ? 1 : -1) * (C < -0.15 ? -1 : 1) > 0 ? 'R' : 'L');
   function armShape(q, S, C) {
     const { a, e, i } = q,
-      h = C < -0.5 ? [mix(q.h[0], e[0], 0.5), q.h[1] - 5] : q.h,
+      h = C < -0.5 ? [mix(q.h[0], e[0], 0.5 * s.wClimb), q.h[1] - 5 * s.wClimb] : q.h, // on a ladder the hands point up the rails
       m = hypot(h[0] - e[0], h[1] - e[1]) || 1,
       d = [(h[0] - e[0]) / m, (h[1] - e[1]) / m],
       k = C < -0.5 ? 1 : sm(abs(S) * 1.25 - 0.15),
@@ -1825,7 +1930,7 @@ const makeFigure = ART => {
     c.strokeStyle = skin;
     c.stroke();
   }
-  function arm(c, q, far, S, C) {
+  function arm(c, q, far, S, C, only) {
     const g = armShape(q, S, C),
       { L, R, N, n: k } = g,
       { a, e } = q,
@@ -1839,6 +1944,54 @@ const makeFigure = ART => {
       spr(c, n + kh, far);
       c.restore();
     };
+    if (only === 'hand') return wrist();
+    if (only === 'sleeve') {
+      /* the upper arm from behind: round at the shoulder, round at the elbow, and the forearm goes on behind it */
+      const w = g.r0 - 0.1,
+        r = 3.5,
+        l = hypot(e[0] - a[0], e[1] - a[1]) || 0.01,
+        m = e,
+        d = atan2(e[1] - a[1], e[0] - a[0]),
+        n = [-sin(d), cos(d)],
+        bulge = 0.35 * sm(l / 9),
+        line = () => {
+          c.beginPath();
+          c.moveTo(a[0] + n[0] * w, a[1] + n[1] * w);
+          c.quadraticCurveTo(
+            (a[0] + e[0]) / 2 + n[0] * (3.7 + bulge),
+            (a[1] + e[1]) / 2 + n[1] * (3.7 + bulge),
+            e[0] + n[0] * r,
+            e[1] + n[1] * r,
+          );
+          c.arc(e[0], e[1], r, d + PI / 2, d - PI / 2, true);
+          c.quadraticCurveTo(
+            (a[0] + e[0]) / 2 - n[0] * 3.8,
+            (a[1] + e[1]) / 2 - n[1] * 3.8,
+            a[0] - n[0] * w,
+            a[1] - n[1] * w,
+          );
+        };
+      c.fillStyle = SHIRT;
+      c.beginPath();
+      c.arc(a[0], a[1], g.r0 - 0.1, 0, 7);
+      c.fill();
+      line();
+      c.fill();
+      c.save();
+      line();
+      c.clip();
+      c.fillStyle = SHIRT2;
+      c.globalAlpha = 0.5;
+      c.beginPath();
+      c.arc(m[0] - 2, m[1] + 3.4, 4, 0, 7);
+      c.fill();
+      c.restore();
+      line();
+      c.strokeStyle = LINE;
+      c.lineWidth = LW * 0.5;
+      c.stroke();
+      return;
+    }
     const body = () => {
       c.beginPath();
       L.forEach((v, n) => (n ? c.lineTo(...v) : c.moveTo(...v)));
@@ -1915,7 +2068,7 @@ const makeFigure = ART => {
       c.lineWidth = LW * 0.44;
       c.stroke();
     }
-    const folded = hypot(q.h[0] - a[0], q.h[1] - a[1]) < 13;
+    const folded = hypot(q.h[0] - a[0], q.h[1] - a[1]) < 8;
     c.strokeStyle = LINE;
     for (const E of [L, R]) {
       const outer = (E === L) === (k === 'L');
@@ -1929,28 +2082,31 @@ const makeFigure = ART => {
         c.stroke();
       }
     }
+    if (only !== 'sleeve') wrist();
     /* the wrist: the hand trails the forearm, turning inside the cuff */
-    const rear = C < -0.5,
-      th = rear ? (e[0] < 0 ? -1 : 1) : 0.85 * S - (q.i ? 0.6 : -0.6) * C,
-      m = (th < 0 ? -1 : 1) * cl(abs(th) * 1.5, 0.72, 1),
-      flat = rear ? 0 : g.up ? 1 : sm((0.8 - abs(S)) / 0.14) * sm(s.wIdle * 1.1);
-    if (flat < 0.98) {
-      c.save();
-      c.translate(e[0], e[1]);
-      c.rotate(g.f - PI / 2);
-      c.translate(0, 4);
-      c.rotate(cl(q.w, -0.5, 0.5));
-      c.translate(0, -4);
-      c.scale(1.1 * m, 1.04);
-      hand(c, q.curl, far, far && !rear && th * S > 0);
-      c.restore();
+    function wrist() {
+      const rear = C < -0.5,
+        th = rear ? (e[0] < 0 ? 1 : -1) : 0.85 * S - (q.i ? 0.6 : -0.6) * C,
+        m = (th < 0 ? -1 : 1) * cl(abs(th) * 1.5, 0.72, 1),
+        flat = rear ? 0 : g.up ? 1 : sm((0.8 - abs(S)) / 0.14) * sm(s.wIdle * 1.1);
+      if (flat < 0.98) {
+        c.save();
+        c.translate(e[0], e[1]);
+        c.rotate(g.f - PI / 2);
+        c.translate(0, 4);
+        c.rotate(cl(q.w, -0.5, 0.5));
+        c.translate(0, -4);
+        c.scale(1.1 * m, 1.04);
+        hand(c, q.curl, far, far && !rear && th * S > 0);
+        c.restore();
+      }
+      if (flat > 0.02) {
+        c.globalAlpha = flat;
+        ride('hand');
+        c.globalAlpha = 1;
+      }
+      ride('cuff');
     }
-    if (flat > 0.02) {
-      c.globalAlpha = flat;
-      ride('hand');
-      c.globalAlpha = 1;
-    }
-    ride('cuff');
   }
   /* the shirt: outlines for a front and a side view, blended as the body turns, on a spine that bends instead of tipping like a board */
   const FRONTL = [
@@ -2031,7 +2187,7 @@ const makeFigure = ART => {
     c.globalAlpha = 1;
     c.strokeStyle = LINE;
     c.lineWidth = 0.32;
-    if (abs(C) > 0.3) {
+    if (C > 0.3 || C < -0.8) {
       const x = X(C > 0 ? 0 : PI, 0);
       c.beginPath();
       c.moveTo(x, -1.6);
@@ -2119,16 +2275,18 @@ const makeFigure = ART => {
     }
     /* braces cross at the back */
     const strap = (t1, t2) => {
-      const v = (cos(yaw + t1) + cos(yaw0 + t2)) / 2;
-      if (v < 0.05) return;
-      const q = mix(0.6, 1, v),
+      /* only the part that lies on our side of the body */
+      const seen = [];
+      for (let i = 0; i <= 16; i++) {
+        const t = i / 16,
+          th = mix(t2, t1, t);
+        if (cos(turn(t) + th) > -0.05) seen.push([X(th, t), Y(t * 1.05)]);
+      }
+      if (seen.length < 3) return;
+      const q = mix(0.6, 1, max(0, (cos(yaw + t1) + cos(yaw0 + t2)) / 2)),
         line = () => {
           c.beginPath();
-          for (let i = 0; i <= 8; i++) {
-            const t = i / 8,
-              z = [X(mix(t2, t1, t), t), Y(t * 1.05)];
-            i ? c.lineTo(...z) : c.moveTo(...z);
-          }
+          seen.forEach((z, i) => (i ? c.lineTo(...z) : c.moveTo(...z)));
         };
       c.lineCap = 'butt';
       line();
@@ -2264,6 +2422,106 @@ const makeFigure = ART => {
     c.rotate(-s.wind * 0.045);
     c.translate(0, 6.5);
   };
+  /* the hair from the side and from behind: a shell on the head, cut round the ear and short at the nape. Everything on it has its own place
+     round the head (th, 0 = face, PI = back), so locks and hairline turn with him */
+  const TIPS = [1.5, 2.3, 1.2, 2.7, 1.7, 2.4, 1.3, 2.5, 1.6];
+  function hairShell(c, yaw, flow, up) {
+    const edge = y => (y < 3 ? mix(0.72, 1.36, sm((y + 7) / 6)) : mix(1.36, 1.95, sm((y - 3) / 1.6))),
+      deep = th => 9.7 + 2.5 * max(0, -cos(th)) ** 1.4,
+      slim = y => 1 - 0.36 * sm((y + 2.5) / 10) - 0.03 * sm((-y - 5) / 6),
+      nape = th => mix(4.7, 6, sm((-cos(th) - 0.2) / 0.7)),
+      X = (th, y) => deep(th) * slim(y) * sin(yaw + th),
+      span = y => {
+        // the part of the hair we can see at this height
+        let l = 99,
+          r = -99,
+          tl = 0,
+          tr = 0;
+        for (let i = 0, a = edge(y); i <= 40; i++) {
+          const th = mix(a, 2 * PI - a, i / 40);
+          if (cos(yaw + th) < -0.02) continue;
+          const x = X(th, y);
+          if (x < l) ((l = x), (tl = th));
+          if (x > r) ((r = x), (tr = th));
+        }
+        return { l, r, tl, tr };
+      },
+      rows = [-11, -8, -5, -2.5, 0, 1.6, 3, 4, 4.9].map(y => ({ y, ...span(y) })).filter(q => q.l < q.r),
+      last = rows[rows.length - 1],
+      turn = th => ((((yaw + th + PI) % (2 * PI)) + 2 * PI) % (2 * PI)) - PI,
+      locks = [];
+    for (let i = 0; i < 18; i++) {
+      const th = (i / 18) * 2 * PI,
+        a = turn(th);
+      if (th > 1.95 && th < 2 * PI - 1.95 && abs(a) < 1.5) locks.push({ a, th, x: X(th, 5.4), n: TIPS[i % 9] });
+    }
+    locks.sort((p, q) => q.a - p.a);
+    const path = () => {
+      c.beginPath();
+      c.moveTo(rows[0].r, rows[0].y);
+      for (let i = 1; i < rows.length - 1; i++)
+        c.quadraticCurveTo(rows[i].r, rows[i].y, ...mid2([rows[i].r, rows[i].y], [rows[i + 1].r, rows[i + 1].y], 0.5));
+      c.lineTo(last.r, last.y);
+      locks.forEach((q, i) => {
+        const x = cl(q.x, last.l + 0.5, last.r - 0.5),
+          y = nape(q.th),
+          to = i < locks.length - 1 ? (x + cl(locks[i + 1].x, last.l + 0.5, last.r - 0.5)) / 2 : last.l,
+          tip = [x - 0.5 + flow * 0.3 - x * 0.05, y + q.n - up * 1.6];
+        c.quadraticCurveTo(x + 0.7, y + 0.6, ...tip);
+        c.quadraticCurveTo(mix(x, to, 0.4), y + 0.9, to, i < locks.length - 1 ? y + 0.15 : last.y);
+      });
+      for (let i = rows.length - 2; i > 0; i--)
+        c.quadraticCurveTo(rows[i].l, rows[i].y, ...mid2([rows[i].l, rows[i].y], [rows[i - 1].l, rows[i - 1].y], 0.5));
+      c.lineTo(rows[0].l, rows[0].y);
+      c.closePath();
+    };
+    path();
+    c.strokeStyle = LINE;
+    c.lineWidth = LW;
+    c.stroke();
+    c.fillStyle = HAIR;
+    c.fill();
+    c.save();
+    path();
+    c.clip();
+    /* away from the light, and in the shade of the brim */
+    c.fillStyle = '#211813';
+    c.beginPath();
+    c.moveTo(-16, -11);
+    c.lineTo(-5.6, -11);
+    c.bezierCurveTo(-8.6, -4, -8, 3, -4.6, 9);
+    c.lineTo(-16, 9);
+    c.fill();
+    c.beginPath();
+    c.moveTo(-16, -11);
+    c.lineTo(16, -11);
+    c.lineTo(16, -6.2);
+    c.quadraticCurveTo(0, -3.4, -16, -6.2);
+    c.fill();
+    /* locks: a parting line with a lit strand beside it */
+    for (let i = 0; i < 18; i++) {
+      const th = ((i + 0.5) / 18) * 2 * PI,
+        a = turn(th),
+        k = cos(a);
+      if (th < 1.5 || th > 2 * PI - 1.5 || k < 0.12) continue;
+      const top = -4.6 + TIPS[(i * 4) % 9] * 0.9,
+        end = nape(th) + 0.2,
+        bow = sin(a) * 0.8;
+      const strand = (d, w, col, y0, y1) => {
+        c.beginPath();
+        c.moveTo(X(th + d, y0) * 0.97, y0);
+        c.quadraticCurveTo(X(th + d, (y0 + y1) / 2) + bow, (y0 + y1) / 2, X(th + d, y1) + flow * 0.15, y1);
+        c.lineWidth = w;
+        c.strokeStyle = col;
+        c.stroke();
+      };
+      c.globalAlpha = sm(k * 1.6);
+      strand(0, 0.42, '#130d0b', top, end);
+      if (sin(a) > -0.35 && i % 2) strand(0.09, 0.5, '#4d392d', top + 1.4, end - 2.2);
+      c.globalAlpha = 1;
+    }
+    c.restore();
+  }
   function head(c, at, yaw, tn, o) {
     const S = sin(yaw),
       C = cos(yaw),
@@ -2281,46 +2539,34 @@ const makeFigure = ART => {
     c.save();
     hatPose(c, at, tn);
     c.lineJoin = c.lineCap = 'round';
+    const shell = C < 0.24; // from the side on, the hair is a shell in front of the face instead of a shape behind it
     /* hair behind, ragged at the nape */
-    c.beginPath();
-    c.moveTo(bx - R, -11);
-    c.bezierCurveTo(bx - R - 0.9, -3, bx - R, ny - 2, bx - R * 0.78, ny);
-    c.lineTo(bx - R * 0.74 + flow * 0.3, ny + 2.2 - up * 1.9);
-    c.lineTo(bx - R * 0.5, ny + 1);
-    c.lineTo(bx - R * 0.36 + flow * 0.3, ny + 2.9 - up * 1.9);
-    c.lineTo(bx - R * 0.12, ny + 1.1);
-    c.lineTo(bx + R * 0.1 + flow * 0.3, ny + 2.7 - up * 1.9);
-    c.lineTo(bx + R * 0.34, ny + 1);
-    c.lineTo(bx + R * 0.56 + flow * 0.3, ny + 2.3 - up * 1.9);
-    c.lineTo(bx + R * 0.78, ny);
-    c.bezierCurveTo(bx + R, ny - 2, bx + R + 0.9, -3, bx + R, -11);
-    c.closePath();
-    c.strokeStyle = LINE;
-    c.lineWidth = LW;
-    c.stroke();
-    c.fillStyle = HAIR;
-    c.fill();
-    if (back > 0.7) {
-      c.fillStyle = '#201813';
+    if (!shell) {
       c.beginPath();
-      c.moveTo(bx - 11, -10);
-      c.lineTo(bx + 11, -10);
-      c.lineTo(bx + R, -5);
-      c.quadraticCurveTo(bx, -1.5, bx - R, -5);
+      c.moveTo(bx - R, -11);
+      c.bezierCurveTo(bx - R - 0.9, -3, bx - R, ny - 2, bx - R * 0.78, ny);
+      c.lineTo(bx - R * 0.74 + flow * 0.3, ny + 2.2 - up * 1.9);
+      c.lineTo(bx - R * 0.5, ny + 1);
+      c.lineTo(bx - R * 0.36 + flow * 0.3, ny + 2.9 - up * 1.9);
+      c.lineTo(bx - R * 0.12, ny + 1.1);
+      c.lineTo(bx + R * 0.1 + flow * 0.3, ny + 2.7 - up * 1.9);
+      c.lineTo(bx + R * 0.34, ny + 1);
+      c.lineTo(bx + R * 0.56 + flow * 0.3, ny + 2.3 - up * 1.9);
+      c.lineTo(bx + R * 0.78, ny);
+      c.bezierCurveTo(bx + R, ny - 2, bx + R + 0.9, -3, bx + R, -11);
+      c.closePath();
+      c.strokeStyle = LINE;
+      c.lineWidth = LW;
+      c.stroke();
+      c.fillStyle = HAIR;
       c.fill();
-      c.strokeStyle = '#15100e';
-      c.lineWidth = 0.4;
-      for (const q of [-0.6, -0.25, 0.15, 0.55]) {
-        c.beginPath();
-        c.moveTo(bx + q * 8, -3);
-        c.quadraticCurveTo(bx + q * 11, 1, bx + q * 9.6 + flow * 0.2, ny + 0.6);
-        c.stroke();
-      }
     }
-    const lim = 1.5,
+    /* turned away, the jaw runs up under the hair behind the ear, and is gone before we look straight at his back */
+    const lim = shell ? 2 : 1.5,
+      lift = mix(1, 0.62, sm((abs(yaw) - 2.15) / 0.5)),
       tL = max(-PI / 2, yaw - lim) - yaw,
       tR = min(PI / 2, yaw + lim) - yaw,
-      seen = tL < tR - 0.02 && abs(yaw) < 2.5;
+      seen = tL < tR - 0.02 && abs(yaw) < 2.8;
     const ear = q => {
       const v = cos(yaw + (q * PI) / 2);
       c.save();
@@ -2336,7 +2582,7 @@ const makeFigure = ART => {
           const q = [];
           for (let i = 0; i <= 24; i++) {
             const y = i < 8 ? mix(-11, 0, i / 8) : CHIN * sin((((i - 8) / 16) * PI) / 2);
-            q.push([X(t, y), y]);
+            q.push([X(t, y), y > 0 ? y * lift : y]);
           }
           return q;
         },
@@ -2435,10 +2681,16 @@ const makeFigure = ART => {
       });
       c.restore();
     }
-    for (const q of [-1, 1]) {
-      const v = cos(yaw + (q * PI) / 2);
-      if ((v > 0.12 || (v >= -0.12 && C > 0.9)) && C > -0.86) ear(q);
-    }
+    if (shell) {
+      const far = q => cos(yaw + (q * PI) / 2);
+      for (const q of [-1, 1]) if (abs(far(q)) < 0.3 && C < -0.8) ear(q);
+      hairShell(c, yaw, flow, up);
+      for (const q of [-1, 1]) if (far(q) >= 0.3) ear(q);
+    } else
+      for (const q of [-1, 1]) {
+        const v = cos(yaw + (q * PI) / 2);
+        if ((v > 0.12 || (v >= -0.12 && C > 0.9)) && C > -0.86) ear(q);
+      }
     hatSway(c);
     spr(c, 'hatFront');
     c.restore();

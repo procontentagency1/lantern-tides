@@ -11,9 +11,8 @@
 ## Next
 
 1. **On Ardy's phone:** the game, and `/lab/paint.html` (says how many milliseconds one painted bed takes). Under 12 is good; above 40 the plan in `docs/CUSTOMIZE.md` must change.
-2. **Release 1B, body and clothes** (`docs/PLAN.md`), which starts with the two points below and ends with a second outfit as proof that clothes can be a template.
-3. **The hero seen from behind** (Ardy, 22 December 2026): opening a door and everything else done with the back turned looks wrong. Hands, head, and above all hair and neck. Audit frame by frame, then fix them all together.
-4. **Small movements while standing still** (same message): now and then fold the arms, move a hand, turn the head. Natural, rare, and gone the moment the hero walks.
+2. **Release 1B, body and clothes** (`docs/PLAN.md`), the rest of it: a second outfit for the hero, as proof that clothes can be a template. The first half is done: the hero from behind, and small habits while standing still.
+3. Ardy judges the hero from behind and the habits on a phone. Seen only in strips of frames so far, not in motion on a phone.
 
 ## Start a new conversation
 

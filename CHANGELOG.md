@@ -4,6 +4,8 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **The hero seen from behind** is drawn anew: hair that follows the head, a neck, braces that cross properly, trousers with a seam. When he opens a door or a drawer, the arm goes to the handle instead of lying on his own back. He looks at windows, maps, and paintings with his hands behind his back.
+- **Small habits while standing still:** he folds his arms, hooks his thumbs in his braces, puts a hand on his hip, or looks around.
 - **Release 1, one style.** All six rooms, every piece of furniture, all icons, the crops, Salma's stall, the tarp, and the broken kitchen are painted again, so they match the hero.
 - **Six new things:** a kettle, hanging herbs, a candle, a vase, a basket, and a telescope. All of them do something.
 - At night the windows show a dark sea and stars, not a sunny afternoon.
