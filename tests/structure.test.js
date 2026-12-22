@@ -76,7 +76,7 @@ const words = new Set(
   exists = f => fs.existsSync(path.join(ROOT, f));
 for (const d of docs) {
   const text = read(d).replace(/```[\s\S]*?```/g, '');
-  for (const m of text.replace(/`[^`\n]*`/g, '').matchAll(/\]\(([^)#:]+)[^)]*\)/g))
+  for (const m of text.replace(/`[^`\n]*`/g, '').matchAll(/\]\((?!https?:)([^)#]+)[^)]*\)/g))
     no(!exists(path.join(path.dirname(d), m[1])), `${d} links to ${m[1]}, which is gone`);
   for (const m of text.matchAll(/`([^`\n]+)`/g)) {
     const s = m[1];

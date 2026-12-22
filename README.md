@@ -1,4 +1,4 @@
-# Rumah Perahu
+# Lantern Tides
 
 A cozy 2D houseboat game for phone and PC. Sail between harbours, walk through every room of your boat, grow
 vegetables, cook, trade, and arrange rooms and furniture the way you like. No game over, no fail state.
@@ -9,7 +9,9 @@ A personal project by Ardy. This is an early prototype: about three days of stor
 
 ## Play
 
-Open `index.html`, or serve the folder:
+**[Play in the browser](https://procontentagency1.github.io/lantern-tides/)**, on a phone or a PC.
+
+On your own computer: open `index.html`, or serve the folder:
 
 ```
 python3 -m http.server

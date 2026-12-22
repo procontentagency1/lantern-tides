@@ -1,4 +1,4 @@
-# Handoff: Rumah Perahu
+# Handoff: Lantern Tides
 
 **Last updated: 22 December 2026.** Update the date, "Now", "Next", and the lists below at the end of every session.
 
@@ -7,12 +7,11 @@
 - **Playable prototype**, about three days of content: sail, walk through every room, arrange rooms and furniture, grow three crops, hook drift, gather on two islets and two far quays, repair the kitchen, cook five dishes, trade, and finish one logbook page.
 - **The code was just tidied.** Split by topic, English names, tests and documents in the repository. The game itself did not change: old and new were compared frame by frame.
 - **The painting kit works, but the game does not show it yet.** A sample bedroom exists (`docs/img/style-bedroom.webp`). Ardy finds it much better than the old rooms.
-- **Not on GitHub yet.** Ardy creates the repository; nothing is pushed without a yes.
-- **Artifact:** the private preview on claude.ai is one version behind in code, and plays the same.
+- **On GitHub since 22 December 2026**, under its new name. The working title was Rumah Perahu; saves still use the key `rumah-perahu-1`, on purpose.
 
 ## Next
 
-1. Put the repository on GitHub, when Ardy says so ([steps](#publishing-the-first-time)).
+1. Open the Pages address on Ardy's phone: the game starts, a save survives a reload, nothing is missing. If the address does not work: repository Settings, Pages, Source: **GitHub Actions**.
 2. **Release 1, one style:** first paint one bed in the game and try it on Ardy's phone (`docs/PLAN.md`), then the packer, the recipe families, then every room, thing, and icon. Order and rules are in `docs/PLAN.md`.
 
 ## Start a new conversation
@@ -25,7 +24,7 @@
 
 Prompts Ardy can paste into any AI:
 
-> Lanjutkan game Rumah Perahu dari repo ini. Baca AGENTS.md dan HANDOFF.md dulu, lalu bagian lain hanya sesuai kebutuhan. Ringkas status, langkah berikutnya, dan rencanamu dalam bahasa Indonesia sebelum mengubah apa pun.
+> Lanjutkan game Lantern Tides dari repo ini. Baca AGENTS.md dan HANDOFF.md dulu, lalu bagian lain hanya sesuai kebutuhan. Ringkas status, langkah berikutnya, dan rencanamu dalam bahasa Indonesia sebelum mengubah apa pun.
 
 > Kerjakan rilis berikutnya sesuai docs/PLAN.md. Baca AGENTS.md dan HANDOFF.md dulu, jelaskan rencananya singkat dalam bahasa Indonesia, dan tunggu persetujuan saya.
 
@@ -45,7 +44,6 @@ Prompts Ardy can paste into any AI:
 | Question | Blocks |
 |---|---|
 | After three days of play, do you want a fourth? | Everything after release 1. Tests cannot answer it |
-| Repository public or private? Public is needed for free GitHub Pages, and shows the design, the story, and the reference pictures | Publishing |
 
 ## Known limits
 
@@ -60,13 +58,15 @@ Prompts Ardy can paste into any AI:
 - Townspeople share a few painted looks. Only Tobi, Marisol, and Salma have something to say beyond one line.
 - The big picture sources in `art/sources/` belong to Ardy's reference. Check the rights before any commercial use.
 
-## Publishing the first time
+## Where it lives
 
-1. Ardy creates an empty repository on GitHub and says public or private.
-2. Commit, add the remote, push `main`.
-3. In the repository: Settings, Pages, Source: **GitHub Actions**. `.github/workflows/pages.yml` publishes after every push to `main`.
-4. Open the Pages address on a phone. Check that the game starts, a save survives a reload, and nothing is missing.
-5. Write the address here and in `README.md`. From then on GitHub is the only home, and the artifact is retired.
+| What | Where |
+|---|---|
+| Code, documents, tests | https://github.com/procontentagency1/lantern-tides (public) |
+| The game | https://procontentagency1.github.io/lantern-tides/, published from `main` by GitHub Actions |
+| Old preview | A private Claude artifact. Not updated any more once the Pages address works |
+
+The repository is **public**: never put saves, personal details, or keys in it.
 
 A voyage does not move from the artifact to GitHub Pages by itself: a browser keeps saves per address.
 

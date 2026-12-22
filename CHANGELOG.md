@@ -4,6 +4,7 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **The game is now called Lantern Tides.** Voyages from before keep working.
 - **Code tidied, game unchanged.** One dense file became 21 files by topic, all names are English, and tests, art tools, and documents live in the repository. Frame by frame, the picture and the state are the same as before.
 - Voyages saved before 22 December 2026 name rooms in Indonesian (`dapur`, `kamar`). They still open, and the next save uses the new names.
 - **Painting kit** for one visual style (`art/kit/`): 27 materials, one light, one brush, a style check, and plants, walls, and floors described by numbers. Any thing can be painted in other materials. A sample bedroom is in `docs/img/`. The game does not use these paintings yet.

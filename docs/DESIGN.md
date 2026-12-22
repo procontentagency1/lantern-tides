@@ -1,4 +1,4 @@
-# Rancangan Rumah Perahu · versi 8
+# Rancangan Lantern Tides · versi 8
 
 22 Desember 2026. Versi 8 menambah **mengecat, melukis, dan mengubah gaya kapal** (bagian 7.7). Versi 7 menetapkan **lima suar**, 20 halaman Logbook, enam alat, dan **satu gaya visual** untuk karakter, ruangan, dan dunia. Urutan kerja terdekat ada di [PLAN.md](PLAN.md).
 
@@ -14,7 +14,7 @@
 
 **Pengikatnya Logbook Wren** (bagian 8). Semua kegiatan mengisi halamannya, dan halaman yang selesai memulihkan sesuatu di dunia.
 
-**Isi Halcyon yang seru dipertahankan.** Rumah Perahu menjadi penerusnya, dan Halcyon dibiarkan apa adanya.
+**Isi Halcyon yang seru dipertahankan.** Lantern Tides menjadi penerusnya, dan Halcyon dibiarkan apa adanya.
 
 **Aturan benda, dari kamu: tidak ada yang cuma pajangan.** Setiap benda yang terlihat bisa dipakai atau memberi tanggapan, sekecil apa pun. Benda yang belum punya fungsi tidak ditaruh dulu.
 
@@ -603,7 +603,7 @@ Tiap tahap harus sudah seru sendiri sebelum lanjut.
 | **7. Rakit ternak dan pet** | Ternak, olahan, adopsi dari Mira, trik pet, rakit yang disusun sendiri | Pagi hari paling menyenangkan |
 | **8. Suar 2 sampai akhir** | Fernwick, Saltmarrow, menyelam, Teacup, gua lantai 11–30, teman laut, desa Tidefolk, Moonwell. Dibagi jadi beberapa rilis | Tamat, lalu tetap bisa main |
 
-**GitHub sebaiknya masuk sekarang**, supaya setiap langkah punya cadangan.
+**GitHub sudah jadi rumah game ini**, supaya setiap langkah punya cadangan.
 
 ### Gaya visual
 
@@ -654,7 +654,7 @@ Tiap tahap harus sudah seru sendiri sebelum lanjut.
 
 ## 12. Keputusan
 
-**Sudah diputuskan:** isi Halcyon dipakai dan Rumah Perahu jadi penerusnya · penumpang tetap ada · kerusakan lambung dihapus · bensin ringan · teks game berbahasa Inggris · gua lantai 1–20 jalan kaki dan 21–30 dengan Teacup · 13 nama tokoh dan nama tempat Halcyon · semua usulan audit versi 5 · tidak ada benda yang cuma pajangan · lima suar.
+**Sudah diputuskan:** isi Halcyon dipakai dan Lantern Tides jadi penerusnya · penumpang tetap ada · kerusakan lambung dihapus · bensin ringan · teks game berbahasa Inggris · gua lantai 1–20 jalan kaki dan 21–30 dengan Teacup · 13 nama tokoh dan nama tempat Halcyon · semua usulan audit versi 5 · tidak ada benda yang cuma pajangan · lima suar.
 
 **Arah gaya:** [contoh kamar](img/style-bedroom.webp) sudah dinilai jauh lebih bagus. Semua ruangan mengikutinya di rilis 1. Catatan lengkap dengan alasannya di [DECISIONS.md](DECISIONS.md).
 

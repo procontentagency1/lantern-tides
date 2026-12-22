@@ -14,7 +14,7 @@
 | Kamar tidur dengan gaya baru | Baru contoh, di [img/style-bedroom.webp](img/style-bedroom.webp). **Belum masuk game** |
 | Lima ruangan lain, sisa dari 50 perabot, 14 ikon lain, tanaman kebun | Belum |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
-| Naik ke GitHub | Menunggu Ardy |
+| Naik ke GitHub | ✅ Sebagai Lantern Tides |
 
 ## Urutan rilis
 

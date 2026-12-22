@@ -1,4 +1,4 @@
-# AGENTS.md: working on Rumah Perahu
+# AGENTS.md: working on Lantern Tides
 
 **Start here, whichever AI or tool you are.** Read this file and `HANDOFF.md` to the end, then only what the task needs.
 
@@ -87,7 +87,7 @@ Shapes, names, and step-by-step recipes are in `docs/CODE.md`. Good to know:
 
 ### Saves
 
-One voyage, in the browser, under `rumah-perahu-1`. **Old saves must open for ever.** When the shape changes, convert it in `save.js` and add an old example to `tests/saves.test.js`. Never rename a room type or a thing without converting it.
+One voyage, in the browser, under `rumah-perahu-1` (the working title; changing it would lose every voyage). **Old saves must open for ever.** When the shape changes, convert it in `save.js` and add an old example to `tests/saves.test.js`. Never rename a room type or a thing without converting it.
 
 ### Speed
 
@@ -113,7 +113,7 @@ V=1 node tests/run.js doors    print passed checks too
 - `main` is what players get: GitHub Pages publishes it after each push (`.github/workflows/pages.yml`), only `index.html`, `style.css`, `js/`, and `img/`. Finished, tested work only.
 - **Push only when Ardy says so.** Short English subject lines, one subject per commit, `CHANGELOG.md` in the same commit.
 - Never commit saves, personal details, keys, or `tests/out/`.
-- Once the game is on GitHub, that is its home. The Claude artifact is only a preview.
+- GitHub is the home of the game. The repository is public. The Claude artifact was only a preview.
 
 ## At the end of a session
 

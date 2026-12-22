@@ -6,6 +6,8 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| Nama gamenya **Lantern Tides**. Sebelumnya Rumah Perahu | Dua kata Inggris, mudah diucapkan, dan cocok dengan cerita menyalakan suar sambil berlayar |
+| Repo publik di GitHub | Supaya GitHub Pages gratis dan bisa langsung dimainkan di HP |
 | Barang, perabot, dan kapal bisa dicat dan diubah, termasuk bentuk kapal. Semuanya dibuka lewat kemajuan | Seperti di Stardew, dan memberi alasan mengejar hal berikutnya |
 | Lukisan juga bisa dibuat sendiri. Seluruh sistem mengubah dikonsep dulu, tidak spontan | Supaya sistematis. Konsepnya di [CUSTOMIZE.md](CUSTOMIZE.md) |
 | Bentuk kapal hanya rupa, tanpa bonus | Supaya dipilih karena disukai, bukan karena kuat |
@@ -36,7 +38,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Kerusakan lambung dihapus | Menghukum, tidak menambah seru |
 | Bensin tetap ada, dibuat ringan | Memberi arti pada jarak tanpa membuat kesal |
 | Penumpang, gua, senjata, ternak, musim, memancing, menyelam, dan pet dipertahankan | Bagian paling seru. Halcyon jangan asal dipangkas |
-| Rumah Perahu jadi penerus Halcyon Drift. Halcyon dibiarkan apa adanya | Isi yang matang dipakai, kodenya tidak dicampur |
+| Lantern Tides jadi penerus Halcyon Drift. Halcyon dibiarkan apa adanya | Isi yang matang dipakai, kodenya tidak dicampur |
 | Kapal modular dengan aturan susunan | Bebas ditata, tapi tidak berantakan |
 | Kontrol sentuh: ketuk, tahan, usap. Tidak ada tombol arah di layar | Lebih alami di HP |
 | Karakter jadi kerangka bersendi, bukan lembar gambar | Gerakan halus, dan bisa dipakai semua tokoh |
