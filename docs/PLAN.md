@@ -2,8 +2,6 @@
 
 22 Desember 2026. Rancangan lengkapnya di [DESIGN.md](DESIGN.md). Berkas ini ditulis dalam bahasa Indonesia karena Ardy yang membaca dan menyetujuinya.
 
-> **Usulan urutan baru menunggu Ardy:** disusun per waktu bermain, bukan per teknik. Lihat bagian 10 di [SYSTEMS.md](SYSTEMS.md). Kalau disetujui, tabel "Urutan rilis" di bawah diganti. Sampai itu diputuskan, jangan mulai rilis baru.
-
 ## Status
 
 | Bagian | Status |
@@ -19,25 +17,116 @@
 | Lukisan kartun, dan satu gambar untuk semua warna | ✅ Terbukti di kit, belum di game |
 | Pose membelakangi digambar ulang mengikuti contoh Ardy, tangan mengenai bendanya, pintu terbuka, siraman tepat, dan gerakan kecil saat diam | ✅ Selesai, menunggu penilaian Ardy di HP |
 | UI dirombak: layar tenang, ikon lukisan, satu bentuk halaman, peta laut ([UI.md](UI.md)) | ✅ Selesai, menunggu penilaian Ardy di HP |
-| Setelan baju kedua, lalu template orang dan bangunan | 🔨 **Berikutnya.** Rencananya di bawah, "Sistem aset yang saling terhubung" |
+| **Rilis 1a.** Suara, rasa kena, dan Pip | 🔨 **Berikutnya.** Lembarnya di bawah, menunggu persetujuan |
+| Setelan baju kedua, lalu template orang dan bangunan | Pindah ke babak 3. Rencananya di bawah, "Sistem aset yang saling terhubung" |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
 | Naik ke GitHub | ✅ Sebagai Lantern Tides |
 
-## Urutan rilis
+## Urutan babak
 
-Tiap rilis kecil, bisa langsung dimainkan, dan membuat satu tempat jadi berbeda.
+Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa dimainkan dari awal sampai akhir. Isi tiap sistem ada di [SYSTEMS.md](SYSTEMS.md).
 
-| Rilis | Isi | Tempat yang jadi hidup | Lulus kalau |
-|---|---|---|---|
-| **1. Satu gaya** ✅ | Semua ruangan, perabot, ikon, dan tanaman dilukis ulang dengan kit, lalu masuk game sekaligus | – | Karakter dan ruangan terlihat dari satu film |
-| **1B. Badan dan baju** | Pose membelakangi diperbaiki, gerakan kecil saat diam, lalu satu setelan baju kedua sebagai bukti template | – | Dilihat dari belakang pun tetap terasa manusia |
-| **2. Suara dan rasa kena** | Suara langkah, pintu, air, kayu, koin. Jeda, goyang, dan serpihan di semua kegiatan yang sudah ada | **Shell Islet** jadi pantai: kolam pasang surut | Memungut kerang saja sudah enak |
-| **3. Tas dan sabuk** | Tas 16 slot, sabuk 8 slot, barang terlihat di tangan, tombol simpan cepat ke peti | **Lantern Harbor**: Bas dan Kiki menukar barang temuan | Kamu tahu isi tas tanpa berpikir |
-| **4. Kapak dan hutan** | Pohon retak lalu tumbang, tunggul, tumbuh lagi, cangkul | **Gullrest** jadi hutan sungguhan, sekitar empat kali lebih lebar | Kamu menebang walau tidak butuh kayunya |
-| **5. Coba apa saja** | Barang apa pun ke benda atau orang apa pun, sekitar 96 tanggapan dan 15 penemuan khusus. Perpustakaan dan gudang diperdalam | **The Breakwater**: tebing angin | Kamu iseng mencoba, lalu kaget |
-| **6. Menata** | Barang dipasang di dermaga rumah, dan kemah kecil di pulau. Meja cat, wallpaper, dan lantai | **Fernwick**: teras teh dan hutan bambu | Dermagamu berbeda dari dermaga orang lain |
-| **6B. Lukisan** | Lukisan kartun yang disusun sendiri, lukisan pemandangan, pernak-pernik, model barang pertama | Semua tempat, karena bisa dilukis | Dindingmu penuh, dan kamu mencari dinding lagi |
-| **7. Memancing** | Membuka tahap 4, lalu cerita suar pertama | Ikan berbeda di tiap tempat | Kamu bilang "satu lemparan lagi" |
+| Babak | Rilis | Lulus kalau |
+|---|---|---|
+| **1. Tujuh hari** | **1a** suara, rasa kena, dan Pip · **1b** tas, sabuk, kapak, Gullrest · **1c** cerita hari 1–7, papan permintaan, enam kejutan, kolam Shell Islet, pasar purnama | Setelah hari 7, Ardy membuka hari 8 tanpa disuruh |
+| **2. Suar pertama** | **2a** memancing, Pell, lomba · **2b** hati, dua belas kisah, keahlian · **2c** rakit, ladang, Puffhen, pengaduk · **2d** kucing dan adopsi, Flower Festival, suar, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
+| **3. Rumahku** | Cat, motif, lukisan · Tinker dan mesin · kambing · ruangan tambahan dan palka · baju | Kapalmu berbeda dari kapal orang lain |
+| **4. Di bawah tebing** | Gua 10 lantai, dua senjata, pandai besi, alat Tembaga, Refit pertama | "Satu lantai lagi" |
+| **5. Musim panas dan Fernwick** | Musim berganti, delapan tanaman, suar kedua, dua festival, penumpang Nell | Pergantian musim ditunggu |
+| **6–8** | Satu wilayah dan satu musim tiap babak: Saltmarrow, Kelp Cathedral, lalu akhir cerita | Tamat, lalu tetap bisa main |
+
+**Titik tinjau terbesar: akhir babak 2.** Kalau satu musim belum nagih, babak 3 sampai 8 berhenti dulu.
+
+**Dari urutan lama:** rilis 2 → 1a dan 1c · rilis 3 dan 4 → 1b · rilis 5 → 1c dan babak 3 · rilis 6 dan 6B → babak 3 · rilis 7 → 2a · setelan baju kedua → babak 3.
+
+### Cara kerja
+
+1. **Lembar rilis dulu,** seperti 1a di bawah. Ardy setuju, baru dibangun.
+2. Satu rilis pada satu waktu. Isinya dikunci setelah disetujui.
+3. Ide baru masuk "Kotak ide" di [SYSTEMS.md](SYSTEMS.md), dipilih saat rilis berikutnya disusun. Pengecualian: bug, dan yang membuat game tidak enak dimainkan.
+4. Rinci hanya untuk babak yang dekat.
+5. Selesai artinya: tes lolos, dokumen diperbarui, live, dan **Ardy sudah memainkannya di HP**.
+6. Poles gambar paling banyak seperlima dari satu rilis.
+
+## Lembar rilis 1a: suara, rasa kena, dan Pip
+
+**Status: menunggu persetujuan Ardy. Belum ada kode.**
+
+**Tujuannya:** memungut, menyiram, dan memanen terasa enak dengan sendirinya, dan di hari pertama ada seseorang yang menunggumu di kapal.
+
+### 1. Suara
+
+Semua dibuat dengan kode, tanpa berkas suara, jadi unduhannya tidak bertambah.
+
+| Kelompok | Isinya |
+|---|---|
+| **Langkah** | Kayu di kapal, batu di dermaga, pasir di pulau, anak tangga |
+| **Pekerjaan** | Kait dilempar, tersangkut, ditarik · air siraman · cabut sayur · tanam · pungut · aduk · terpal |
+| **Rumah** | Pintu buka dan tutup, laci, lampu, kursi, ranjang |
+| **Kabar baik** | Koin, barang masuk tas, masakan jadi, tujuan selesai, pagi hari |
+| **Suasana** | Ombak, camar saat siang, jangkrik saat malam, mesin kapal saat berlayar. Di dalam ruangan laut terdengar teredam |
+| **Pip** | Langkah kecil, bunyi klik senang, lentera menyala |
+
+- Tiap suara punya sedikit variasi, supaya tidak terdengar seperti mesin.
+- Tombol **Sound** di menu: penuh, pelan, mati. Diingat di perangkat. Mati juga saat tab ditinggalkan.
+- **Tanpa musik dulu.** Musik butuh perhatian sendiri dan masuk 1c.
+- Satu halaman uji baru di folder `lab/` memutar tiap suara satu per satu, supaya kamu bisa menilai: bagus, ganti, atau buang.
+
+### 2. Rasa kena
+
+Untuk **enam kegiatan yang sudah ada**: mengait, menyiram, memanen, menanam, memungut, menarik terpal.
+
+1. Ancang-ancang singkat, lalu **jeda 0,06 detik saat kena**.
+2. Bendanya bergoyang, serpihan yang sesuai beterbangan: tanah, daun, air, pasir.
+3. Barangnya **meloncat lalu tersedot ke tombol tas**, dan tasnya memantul.
+4. Bunyi yang berbeda untuk tiap bahan.
+5. Panen beruntun makin tinggi nadanya. Bak yang penuh jadi terasa seperti lagu pendek.
+
+Layar bergetar paling banyak 2 piksel, dan mati kalau HP memakai "kurangi gerakan".
+
+### 3. Pip
+
+**Pertemuannya.** Usulan awal menaruh Pip di gudang, tetapi kapal awal tidak punya gudang. Gantinya **pot terbalik di rumah kaca**, tepat di tempat surat Kakek menyuruhmu pergi.
+
+1. Selesai memanen lobak pertama, terdengar garukan. Pot terbaliknya bergerak.
+2. Ketuk. Dua mata, lalu seekor kepiting kecil dengan lentera padam di cangkangnya.
+3. ★ berubah: *Find something for him to eat*. Kelp hanyut di dekat kapal, jadi sekaligus belajar mengait.
+4. Diberi kelp, **lenteranya menyala**. Halaman pertama Logbook punya gambar cakarnya.
+
+**Sesudahnya:**
+- Tinggal di kapal, berjalan di lantai, tidur malam hari. Ketuk untuk mengelus, memberi makan, atau **Follow me / Stay**.
+- Sarapan kelp. Esok paginya kadang ada temuan di dekat ranjang, peluang 40%, dan **pasti setelah tiga sarapan tanpa temuan**.
+- Berkedip kalau ada barang hanyut yang sedang kamu butuhkan di dekat kapal.
+- Belum makan hanya membuatnya cemberut. Tidak ada akibat lain.
+- Menerangi ruangan sedikit saat malam.
+
+**Kalimatnya** (Pip tidak bicara, ini narasinya):
+
+| Saat | Teks |
+|---|---|
+| Garukan | *Something is scratching under the old pot.* |
+| Terbuka | *A crab, with a lantern on his back. It has gone out.* |
+| Diberi makan | *He eats it all. Then, slowly, the lantern comes back.* |
+| Nama | *Scratched inside the pot, in Grandpa's hand: "Pip's. Knock first."* |
+| Dielus | *Click click.* · *He leans into your hand.* · *He pretends not to like it.* |
+| Belum makan | *Pip looks at you, then at the sea, then at you.* |
+| Temuan | *Pip left something by the bed.* |
+
+**Simpanan lama:** pemain yang sudah melewati hari pertama mendengar garukan itu saat masuk rumah kaca berikutnya.
+
+### Yang tidak dikerjakan di 1a
+
+Musik, stiker Bas, setengah peta, cahaya dari laut, trik, hewan lain, tas dan alat baru, dan perbaikan gambar di luar Pip dan potnya.
+
+### Urutan dan cara mengujinya
+
+| Langkah | Diuji dengan |
+|---|---|
+| 1. Suara dan halaman lab | Tes: tidak ada error tanpa izin suara, tombol diingat, tidak ada yang terlalu keras. **Saya tidak bisa mendengar**, jadi bagus atau tidaknya kamu yang menilai |
+| 2. Rasa kena | Foto berurutan tiap kegiatan, dan jumlah barang tetap benar |
+| 3. Pip | Dimainkan dari awal sampai temuan pertama di empat ukuran layar, dengan simpanan baru dan lama. Gambarnya dilihat di samping karakter |
+
+**Lulus kalau** kamu memanen satu bak lagi hanya karena enak, dan kamu memberi makan Pip di hari kedua tanpa diingatkan.
 
 ## Sistem aset: murah, konsisten, mudah diubah
 
@@ -63,12 +152,12 @@ Tiap rilis kecil, bisa langsung dimainkan, dan membuat satu tempat jadi berbeda.
 | **Perabot kotak** | Ukuran, laci, pintu, rak, kaki, isi | Lemari, meja, rak buku, peti, laci | ✅ Game |
 | **Barang dan makanan** | Wadah, isi, potongan, uap | Semua sup, benih, botol, sayur | ✅ Game |
 | **Lukisan** | Tokoh, latar, bingkai, cat | Kucing, paus, mercusuar, gadis bertopi | ✅ Kit |
-| **Pernak-pernik** | Bingkai dan isinya, tali dan gantungannya | Foto, peta, kartu pos, untaian bendera, bunga kering, jam | 🔨 Sebagian di game, sisanya rilis 6B |
-| **Kain** | Motif yang sama dengan dinding, lipatan | Karpet, tirai, selimut, taplak | Karpet ✅ · motif bersama dinding 🔨 rilis 6 |
+| **Pernak-pernik** | Bingkai dan isinya, tali dan gantungannya | Foto, peta, kartu pos, untaian bendera, bunga kering, jam | 🔨 Sebagian di game, sisanya babak 3 |
+| **Kain** | Motif yang sama dengan dinding, lipatan | Karpet, tirai, selimut, taplak | Karpet ✅ · motif bersama dinding 🔨 babak 3 |
 | **Sayur kebun** | Empat tahap tumbuh dari satu baris | Semua tanaman tiap musim | ✅ Game |
-| **Pohon** | Batang bercabang, tajuk, retak, tunggul | Hutan Gullrest | 🔨 Rilis 4 |
-| **Bangunan dan dermaga** | Dinding, atap, jendela, papan nama | Rumah dan warung di tiap pelabuhan | 🔨 Rilis 6 |
-| **Baju** | Potongan, bahan, motif, depan dan belakang | Topi, kemeja, celana, sepatu, jas hujan | 🔨 Rilis 1B |
+| **Pohon** | Batang bercabang, tajuk, retak, tunggul | Hutan Gullrest | 🔨 Rilis 1b |
+| **Bangunan dan dermaga** | Dinding, atap, jendela, papan nama | Rumah dan warung di tiap pelabuhan | 🔨 Babak 3 |
+| **Baju** | Potongan, bahan, motif, depan dan belakang | Topi, kemeja, celana, sepatu, jas hujan | 🔨 Babak 3 |
 | **Orang** | Ukuran badan, warna kulit, rambut, setelan baju | 27 tokoh | ✅ Kerangka · 🔨 orang baru |
 
 **Tetap dilukis khusus:** wajah tokoh, makhluk, benda pusaka cerita, dan satu benda andalan di tiap tempat.
@@ -116,11 +205,11 @@ Tiap rilis kecil, bisa langsung dimainkan, dan membuat satu tempat jadi berbeda.
 | Langkah | Kapan | Lulus kalau |
 |---|---|---|
 | 1. Bagian belakang badan digambar dari angka: rambut, leher, lengan, tali | ✅ 1B | Ardy menilai belakangnya setara dengan depannya |
-| 2. Satu setelan kedua untuk karakter utama | 1B | Semua gerakan jalan tanpa kode gerak baru |
-| 3. Satu orang baru dari satu baris, Tobi | Rilis 2 atau 3 | Di bawah satu jam, dan lolos pemeriksa |
-| 4. Satu bangunan baru dari satu baris, warung Shell Islet | Rilis 2 | Bersebelahan dengan Marisol's tanpa terlihat beda gaya |
-| 5. Ruangan kapal dari luar dilukis ulang dengan kit | Rilis 6 | Dinding dan atap bisa dicat, dan Ardy menganggapnya setara yang sekarang |
-| 6. Baju untuk pemain: didapat, dijahit, dicat | Rilis 6 | Punya lemari, dan ingin mengisi satu setelan lagi |
+| 2. Satu setelan kedua untuk karakter utama | Babak 3 | Semua gerakan jalan tanpa kode gerak baru |
+| 3. Satu orang baru dari satu baris, Tobi | Rilis 2b | Di bawah satu jam, dan lolos pemeriksa |
+| 4. Satu bangunan baru dari satu baris, warung Shell Islet | Rilis 1c | Bersebelahan dengan Marisol's tanpa terlihat beda gaya |
+| 5. Ruangan kapal dari luar dilukis ulang dengan kit | Babak 3 | Dinding dan atap bisa dicat, dan Ardy menganggapnya setara yang sekarang |
+| 6. Baju untuk pemain: didapat, dijahit, dicat | Babak 3 | Punya lemari, dan ingin mengisi satu setelan lagi |
 
 **Berhenti dan tinjau** kalau langkah 1 atau 2 terlihat lebih jelek daripada gambar aslinya. Gambar asli tetap dipakai sampai penggantinya setara.
 
@@ -134,7 +223,7 @@ Diukur di komputer kerja, 22 Desember 2026: **seluruh 115 lukisan 15 detik**, sa
 
 - **Wallpaper disimpan sebagai potongan motif kecil yang diulang,** bukan satu gambar penuh. Kalau penuh, 40 wallpaper memakan sekitar 2 MB. Seluruh `img/` sekarang 3 MB.
 - **Satu gambar untuk semua warna.** ✅ Terbukti di kit dan di browser, belum di HP. Berkasnya 4–5 kali gambar biasa, jadi hanya dipakai untuk benda yang memang bisa dicat.
-- Batas: `img/` paling banyak 6 MB sampai rilis 7. Diperiksa tes.
+- Batas: `img/` paling banyak 6 MB sampai babak 3 selesai. Diperiksa tes.
 
 ### Untuk pemain
 
@@ -152,14 +241,14 @@ Cat, motif, lukisan, model, dan gaya kapal punya konsep sendiri di [CUSTOMIZE.md
 | Yang ditanyakan | Rencananya | Rilis |
 |---|---|---|
 | Interior belum setara karakter | Kit lukis dan pemeriksa gaya | 1 |
-| Menebang, menyangkul, yang terasa memuaskan | Rasa kena, lalu kapak dan cangkul | 2, 4 |
-| Tas, barang, dan alat belum seseru Stardew | Tas, sabuk, enam alat | 3, 4 |
-| Bereksperimen dengan barang | Coba apa saja | 5 |
-| Fungsi tiap bangunan kurang dalam | Koleksi di perpustakaan, gudang yang tersambung ke dapur dan bengkel | 5 |
-| Menaruh barang di luar ruangan | Geladak ✅, dermaga dan pulau | 6 |
-| Tempat kurang bervariasi | Satu tempat hidup tiap rilis, masing-masing dengan kegiatan sendiri | 2–6 |
-| Mengecat, melukis, dan mengubah barang serta bentuk kapal | [CUSTOMIZE.md](CUSTOMIZE.md) | 6, 6B, tahap 4 dan 5 |
-| Tujuan game membingungkan | Satu ★ ✅, lalu 20 halaman Logbook | 7 dan seterusnya |
+| Menebang, menyangkul, yang terasa memuaskan | Rasa kena, lalu kapak dan cangkul | 1a, 1b |
+| Tas, barang, dan alat belum seseru Stardew | Tas, sabuk, enam alat | 1b |
+| Bereksperimen dengan barang | Coba apa saja | 1c, babak 3 |
+| Fungsi tiap bangunan kurang dalam | Koleksi di perpustakaan, gudang yang tersambung ke dapur dan bengkel | Babak 3 |
+| Menaruh barang di luar ruangan | Geladak ✅, dermaga dan pulau | Babak 3 |
+| Tempat kurang bervariasi | Satu tempat hidup demi satu, masing-masing dengan kegiatan sendiri | 1b dan seterusnya |
+| Mengecat, melukis, dan mengubah barang serta bentuk kapal | [CUSTOMIZE.md](CUSTOMIZE.md) | Babak 3 |
+| Tujuan game membingungkan | Satu ★ ✅, lalu 20 halaman Logbook | Babak 2 dan seterusnya |
 
 ## Angka awal untuk rasa kena
 

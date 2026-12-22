@@ -1,6 +1,6 @@
 # Rancangan Lantern Tides · versi 8
 
-22 Desember 2026. Versi 8 menambah **mengecat, melukis, dan mengubah gaya kapal** (bagian 7.7). Versi 7 menetapkan **lima suar**, 20 halaman Logbook, enam alat, dan **satu gaya visual** untuk karakter, ruangan, dan dunia. Urutan kerja terdekat ada di [PLAN.md](PLAN.md). Rincian isi tiap sistem, masih usulan, ada di [SYSTEMS.md](SYSTEMS.md).
+22 Desember 2026. Versi 8 menambah **mengecat, melukis, dan mengubah gaya kapal** (bagian 7.7). Versi 7 menetapkan **lima suar**, 20 halaman Logbook, enam alat, dan **satu gaya visual** untuk karakter, ruangan, dan dunia. Urutan kerja terdekat ada di [PLAN.md](PLAN.md). Rincian isi tiap sistem ada di [SYSTEMS.md](SYSTEMS.md); kalau berbeda, SYSTEMS.md yang benar.
 
 **Tanda status:** ✅ sudah ada di game · 🔨 dirancang, belum dibangun · ❓ menunggu keputusanmu. Bagian tanpa tanda belum dibangun.
 
@@ -116,8 +116,8 @@
 ### Musim, cuaca, dan festival
 - **Empat musim, masing-masing 21 hari.** Satu tahun sekitar 17 jam main.
 - Hujan menyiram kebun, badai membawa kayu, kabut membawa botol.
-- **Delapan festival setahun**, dua per musim. Empat sudah ditentukan: Flower Festival (hari 14 musim semi), lomba perahu hias (musim panas), pameran panen dan ikan (musim gugur), dan Lantern Festival di akhir tahun. Empat lainnya dirancang di tahap 6.
-- **Tiap minggu:** Moon Market saat purnama dan lomba memancing saat bulan baru. **Sharing Moon** tiap musim gugur.
+- **Delapan festival setahun**, dua per musim. Empat sudah ditentukan: Flower Festival (hari 14 musim semi), lomba perahu hias (musim panas), pameran panen dan ikan (musim gugur), dan Lantern Festival di akhir tahun. Nama dan permainannya di SYSTEMS.md, bagian 9.
+- **Tiap minggu:** Moon Market saat purnama. Lomba memancing sekali semusim. **Sharing Moon** tiap musim gugur.
 - **Tiap kota yang bangun** menambah hari festivalnya sendiri, misalnya pekan tanam Fernwick dan pasar barang karam Saltmarrow.
 - Festival punya permainan kecil, toko khusus, dan dekorasi kapal sebagai hadiah.
 
@@ -137,10 +137,10 @@ Menebang pohon di Stardew terasa enak karena satu ketukan memberi banyak tanggap
 | Duduk, membaca, menyalakan lampu, melihat jendela, mengusap tanaman, membuka laci, mencicipi, menunggu di jam dinding | ✅ |
 | Memungut, mengait barang hanyut, menyiram, memanen, memasak | ✅ gerakannya, tanpa suara |
 | Mengobrol dan memberi hadiah | ✅ sederhana |
-| Menebang pohon, mencangkul, memecah karang, memancing | 🔨 tahap 3B dan 4 |
-| Duduk bersama teman, melempar kerikil ke laut, membuat jejak di pasir, mengelus hewan | 🔨 tahap 4 |
+| Menebang pohon, mencangkul, memecah karang, memancing | 🔨 babak 1 dan 2 |
+| Duduk bersama teman, melempar kerikil ke laut, membuat jejak di pasir, mengelus hewan | 🔨 babak 2 |
 
-**Kekurangan terbesarnya sekarang: game ini belum punya suara sama sekali.** Itu perbaikan paling murah dengan pengaruh paling besar, jadi masuk pertama di tahap 3B.
+**Kekurangan terbesarnya sekarang: game ini belum punya suara sama sekali.** Itu perbaikan paling murah dengan pengaruh paling besar, jadi masuk pertama di rilis 1a.
 
 **Mencoba-coba barang.** Pilih satu barang dari sabuk, lalu ketuk apa saja: orang, hewan, tanaman, kompor, laut. **Setiap pasangan punya tanggapan**, walaupun hanya satu kalimat lucu, dan sebagian membuka hal baru:
 
@@ -191,7 +191,7 @@ Ditambah Grandpa Wren lewat tulisannya, Pip, Penny si camar pos, Rusty, dan kuci
 - Hati 0–10, hadiah kesukaan, jadwal harian, dan ulang tahun. Hanya persahabatan, tanpa pacaran.
 - Bentuk, usia, pakaian, warna, dan benda bawaan berbeda, sampai bisa dikenali dari siluetnya.
 
-**Datang bertahap**, 3 sampai 6 orang per tahap. Penumpang yang saya sarankan: Tobi, Nell, Anwen, Juno, Trill, dan Vale.
+**Datang bertahap**, 3 sampai 6 orang per babak. Penumpang yang saya sarankan: Tobi, Nell, Anwen, Juno, Trill, dan Vale.
 
 ## 7. Upgrade dan modifikasi
 
@@ -392,8 +392,8 @@ Bagian ini terlewat di versi 1 sampai 4. Semuanya dari Halcyon.
 |---|---|---|
 | Fishing | Memancing | Umpan, perangkap, ikan kecil langsung tertangkap |
 | Farming | Kebun dan ternak | Kompos, penyiram otomatis, mesin olahan |
-| Sailing | Berlayar | Turbo |
-| Diving | Gua, menyelam, Teacup | Menyelam lebih dalam, senjata, cincin |
+| Voyaging | Berlayar, mengait, menebang, memungut | Turbo |
+| Exploring | Gua, menyelam, Teacup | Menyelam lebih dalam, senjata, cincin |
 | Crafting | Memasak dan membuat barang | Resep dan perabot |
 
 - **Di tingkat 5 dan 10 kamu memilih satu dari dua jalan.** Misalnya Farming: harga panen lebih tinggi, atau hasil ternak lebih mahal. Bisa diubah nanti di tempat Pell.
@@ -588,20 +588,9 @@ Kamu membesarkan anak paus yang dititipkan Kakek Wren, dan menyalakan suar yang 
 - **Sepuluh legenda** yang dikira dongeng lalu terbukti benar, misalnya paus kaca dan taman terapung.
 - **Iman dan kebaikan:** nilai Islam hadir lewat perbuatan, tanpa ceramah atau tombol ibadah. Ada musala dan kapel. Proyek berbagi, kebaikan diam-diam, dan Sharing Moon tetap ada. Setiap kalimat tentang agama kamu periksa dulu.
 
-## 9. Tahap kerja
+## 9. Urutan kerja
 
-Tiap tahap harus sudah seru sendiri sebelum lanjut.
-
-| Tahap | Isi | Selesai kalau |
-|---|---|---|
-| **3. Satu hari yang nagih** ✅ | Jam, energi, koin, peti kirim, satu ★, menanam, mengait, memungut, jual beli, masak, memperbaiki dapur, halaman The Galley, layar akhir hari. Ditambah interior baru, ruangan luas, dan menata barang | **Belum terbukti.** Kamu yang mengujinya: setelah tiga hari, ingin main hari keempat? |
-| **3B. Enak dipegang** | Enam rilis kecil: satu gaya visual, suara, tas dan sabuk, kapak dan hutan, coba apa saja, menata luar. Rinciannya di [PLAN.md](PLAN.md) | Kamu menebang pohon walau tidak butuh kayunya |
-| **4. Kapal tumbuh dan suar pertama** | Memancing, ruangan didapat, palka dikeringkan, bensin dan Turbo, hati dan hadiah, Tobi, Pell, kucing dan Pip, anak paus, **satu ladang rakit dan satu Puffhen** | Cerita suar pertama utuh |
-| **4B. Poles visual** | Interior dan ikon dimajukan ke rilis pertama 3B. Sisanya: pelabuhan dan pulau dilukis dengan kit yang sama, warga punya wajah sendiri | Tiap tempat dikenali dari siluetnya |
-| **5. Gua dan senjata** | 10 lantai pertama, 2 senjata, 4 makhluk, 1 bos, pandai besi, alat bertingkat | Kamu ingin turun satu lantai lagi |
-| **6. Musim dan festival** | Empat musim, 24 tanaman, cuaca, festival, ikan musiman | Pergantian musim ditunggu |
-| **7. Rakit ternak dan pet** | Ternak, olahan, adopsi dari Mira, trik pet, rakit yang disusun sendiri | Pagi hari paling menyenangkan |
-| **8. Suar 2 sampai akhir** | Fernwick, Saltmarrow, menyelam, Teacup, gua lantai 11–30, teman laut, desa Tidefolk, Moonwell. Dibagi jadi beberapa rilis | Tamat, lalu tetap bisa main |
+Babak, rilis, dan syarat lulusnya ada di [PLAN.md](PLAN.md). Angka babak di bagian lain mengikuti daftar itu.
 
 **GitHub sudah jadi rumah game ini**, supaya setiap langkah punya cadangan.
 
@@ -619,9 +608,9 @@ Tiap tahap harus sudah seru sendiri sebelum lanjut.
 
 **Saya kembalikan ke keputusan Halcyon**, karena versi 2 mengubahnya tanpa alasan kuat:
 - Satu hari **12 menit**, bukan 10.
-- Laut berbentuk **cincin**. Lantern Harbor, Breakwater, dan Fernwick dulu, lalu Saltmarrow menyambung kedua ujungnya di tahap 8.
+- Laut berbentuk **cincin**. Lantern Harbor, Breakwater, dan Fernwick dulu, lalu Saltmarrow menyambung kedua ujungnya di babak 6.
 - Empat tempat upgrade, satu Refit per logam, pekerjaan yang jadi keesokan paginya, dan 13 mesin olahan.
-- Pasar Bulan saat purnama dan lomba memancing saat bulan baru.
+- Pasar Bulan saat purnama.
 
 **Diubah, dengan buktinya:**
 
@@ -648,9 +637,9 @@ Tiap tahap harus sudah seru sendiri sebelum lanjut.
 - **Gambar tokoh.** Kerangka gerak bisa dipakai ulang, tapi 27 tokoh butuh 27 tampilan. Mulai dari Tobi.
 - **Gambar musim.** Pemandangan kita lukisan, bukan kode. Mengubah warna daun kemungkinan bisa lewat skrip, sedangkan salju perlu gambar tambahan. Keduanya belum saya coba.
 - **Gua butuh pertarungan yang enak di layar sentuh.** Karena itu dibuat 10 lantai dulu, lalu kamu coba.
-- **Keseimbangan uang.** Hitungan di 7.8 masih kasar. Simulasi lengkap dibuat di tahap 3.
+- **Keseimbangan uang.** Hitungan di 7.8 masih kasar. Simulasi lengkap dibuat sebelum babak 2 selesai.
 - **Pilihan bisa menumpuk.** Karena itu bonus dibagi tiga wilayah (7.10) dan sisipan alat menunggu musim kedua.
-- **Yang seru belum terbukti.** Tahap 3 baru lolos tes teknis. Hanya kamu yang bisa bilang apakah nagih.
+- **Yang seru belum terbukti.** Isi yang sekarang baru lolos tes teknis. Hanya kamu yang bisa bilang apakah nagih.
 
 ## 12. Keputusan
 
@@ -662,29 +651,29 @@ Tiap tahap harus sudah seru sendiri sebelum lanjut.
 
 Dibuat supaya tidak ada lagi yang hilang tanpa sadar.
 
-| Sistem | Status | Tahap |
+| Sistem | Status | Babak |
 |---|---|---|
-| Kebun, benih, kompos, kualitas | Tetap | 3, lengkap di 6 |
-| Mengambil bahan dengan kait, sabit, dan pemecah karang | Tetap | 3 |
-| Memasak dan bereksperimen resep | Tetap | 3 |
-| Lima keahlian dan cabang pilihan | **Dikembalikan** | 3 mulai dihitung, cabang di 5 |
-| Peti kirim: Penny menjual isinya saat fajar | **Dikembalikan** | 3 |
-| Memancing, umpan, alat pancing | Tetap | 4 |
-| Hati, hadiah, adegan, ulang tahun | Tetap | 4 |
-| Permintaan harian dan pesanan besar | **Dikembalikan** | 4 |
-| Surat Penny, kejutan harian, cuaca | Tetap | 4 dan 6 |
-| Kenyamanan ruangan dan perabot | Tetap | 4 |
-| Palka bawah laut | **Dibuat satu lantai penuh** | 4, diperluas di 7 |
-| Pip, kucing, anjing, penyu, adopsi | Tetap | 4 dan 7 |
-| Gua, senjata, cincin, pandai besi | Tetap | 5 |
-| Empat musim, festival, kalender, Moon Market | Tetap | 6 |
-| Jurnal empat tab, koleksi, museum | **Dikembalikan** | 6 |
-| Rakit, ternak, mesin olahan, kolam bawah air | Tetap, ukuran disesuaikan | 7 |
-| Menyelam, Teacup, teman laut | Tetap | 8 |
-| Halaman logbook, catatan rahasia, sepuluh legenda | Tetap | 4 sampai 8 |
-| Suar kilat untuk pulang cepat | **Dikembalikan** | 8 |
-| Halaman Memories dan proyek berbagi | Tetap | 6 dan 8 |
-| Album foto kapal tiap musim | **Dikembalikan** | 6 |
+| Kebun, benih, kompos, kualitas | Tetap | 1, lengkap di 5 |
+| Mengambil bahan dengan kait, sabit, dan pemecah karang | Tetap | 1 dan 2 |
+| Memasak dan bereksperimen resep | Tetap | 1, eksperimen 3 |
+| Lima keahlian dan cabang pilihan | **Dikembalikan** | 2 |
+| Peti kirim: Penny menjual isinya saat fajar | **Dikembalikan** | 1 |
+| Memancing, umpan, alat pancing | Tetap | 2 |
+| Hati, hadiah, adegan, ulang tahun | Tetap | 2 |
+| Permintaan harian dan pesanan besar | **Dikembalikan** | 1 dan 2 |
+| Surat Penny, kejutan harian, cuaca | Tetap | 1 dan 5 |
+| Kenyamanan ruangan dan perabot | Tetap | 3 |
+| Palka bawah laut | **Dibuat satu lantai penuh** | 3 |
+| Pip, kucing, anjing, penyu, adopsi | Tetap | 1 dan 2 |
+| Gua, senjata, cincin, pandai besi | Tetap | 4 |
+| Empat musim, festival, kalender, Moon Market | Tetap | Pasar 1, festival pertama 2, lengkap 5 |
+| Jurnal empat tab, koleksi, museum | **Dikembalikan** | 5 |
+| Rakit, ternak, mesin olahan, kolam bawah air | Tetap, ukuran disesuaikan | 2 dan 3 |
+| Menyelam, Teacup, teman laut | Tetap | 6–8 |
+| Halaman logbook, catatan rahasia, sepuluh legenda | Tetap | 1 sampai 8 |
+| Suar kilat untuk pulang cepat | **Dikembalikan** | 6–8 |
+| Halaman Memories dan proyek berbagi | Tetap | 5 dan 8 |
+| Album foto kapal tiap musim | **Dikembalikan** | 5 |
 | Lanjutan setelah tamat: laut terdalam, tantangan penjaga suar, tahun kedua | **Dikembalikan** | Setelah 8 |
 | Kerusakan lambung | Dihapus, keputusanmu | – |
 | Main bersama online | Ditunda | Setelah tamat |

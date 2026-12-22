@@ -78,7 +78,7 @@ Enam motif dan enam pasang warna menghasilkan 36 wallpaper dalam 3 detik. Setela
 
 - **Warna mengubah suasana.** Tiap kolom terasa seperti ruangan lain.
 - **Motifnya terasa mirip,** karena semuanya gambar kecil yang disebar. Menambah 30 gambar kecil tidak akan menolong. **Yang menolong adalah susunan yang berbeda.**
-- **Hijau di atas hijau hampir hilang.** Beda terangnya hanya 9, sedangkan pasangan lain 35 ke atas. Aturannya: **minimal 30**. Pemeriksa otomatisnya dibuat di rilis 6.
+- **Hijau di atas hijau hampir hilang.** Beda terangnya hanya 9, sedangkan pasangan lain 35 ke atas. Aturannya: **minimal 30**. Pemeriksa otomatisnya dibuat di babak 3.
 
 ### Enam susunan wallpaper
 
@@ -291,17 +291,17 @@ own = { color: [], motif: [], floor: [], style: [], subject: [], scene: [], part
 | Kapan | Yang dibangun | Lulus kalau |
 |---|---|---|
 | **Rilis 1** ✅ | Uji cat satu ranjang, penyimpanan baru | Satu ranjang dicat di HP Ardy tanpa tersendat |
-| **Rilis 6. Menata** | Meja cat, 7 warna pertama, **12 motif dalam 4 susunan**, 4 lantai, 2 gaya perabot | Kamu mengecat ulang kamar tanpa disuruh |
-| **Rilis 6B. Lukisan** | Kuda-kuda, **12 tokoh, 6 latar**, 4 bingkai, lukisan pemandangan, 10 pernak-pernik, model barang | Dindingmu penuh, dan kamu mencari dinding lagi |
-| **Tahap 4** | Cat kapal, bagian pertama, kenangan suar, sketsa Kakek pertama | Kapalmu dikenali dari jauh |
-| **Tahap 5** | Bentuk kapal, warna Tembaga | Kamu mengincar bentuk berikutnya |
-| **Tahap 6–8** | Satu gelombang isi tiap rilis: warna musim, gaya perabot, motif wilayah, tokoh lukisan | Tiap gelombang lolos aturan di bagian 5 |
+| **Babak 3, menata** | Meja cat, 7 warna pertama, **12 motif dalam 4 susunan**, 4 lantai, 2 gaya perabot | Kamu mengecat ulang kamar tanpa disuruh |
+| **Babak 3, lukisan** | Kuda-kuda, **12 tokoh, 6 latar**, 4 bingkai, lukisan pemandangan, 10 pernak-pernik, model barang | Dindingmu penuh, dan kamu mencari dinding lagi |
+| **Babak 3, kapal** | Cat kapal, bagian pertama, kenangan suar, sketsa Kakek pertama | Kapalmu dikenali dari jauh |
+| **Babak 4** | Bentuk kapal, warna Tembaga | Kamu mengincar bentuk berikutnya |
+| **Babak 5–8** | Satu gelombang isi tiap rilis: warna musim, gaya perabot, motif wilayah, tokoh lukisan | Tiap gelombang lolos aturan di bagian 5 |
 
-**Kenapa cat tidak dimajukan ke rilis 2.** Hadiahnya datang dari tempat dan orang, yang baru hidup di rilis 2–5. Kalau terlalu cepat, menunya hanya berisi beberapa warna lalu habis.
+**Kenapa cat tidak dimajukan ke babak 1.** Hadiahnya datang dari tempat dan orang, yang baru hidup di babak 1 dan 2. Kalau terlalu cepat, menunya hanya berisi beberapa warna lalu habis.
 
 **Ritmenya.** Kalau semuanya selesai, ada sekitar 228 hadiah: 20 warna, 38 motif, 10 lantai, 5 gaya perabot, 40 tokoh, 12 latar, 8 bingkai, 18 bagian kapal, 4 bentuk kapal, 7 model, 5 sketsa, 1 buku pola, 60 pernak-pernik. Setahun di game 84 hari, jadi rata-rata satu hadiah tiap hari selama lebih dari dua setengah tahun. Tidak semuanya harus ada di tamat pertama.
 
-**Yang tidak dikerjakan sebelum terbukti:** kalau rilis 6 tidak membuatmu ingin mengecat lagi, 6B dan seterusnya ditinjau ulang, bukan langsung dilanjutkan.
+**Yang tidak dikerjakan sebelum terbukti:** kalau menata tidak membuatmu ingin mengecat lagi, lukisan dan seterusnya ditinjau ulang, bukan langsung dilanjutkan.
 
 ## 12. Risiko dan keputusan
 

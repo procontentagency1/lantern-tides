@@ -1,8 +1,8 @@
-# Isi tiap sistem · usulan untuk disetujui
+# Isi tiap sistem
 
 22 Desember 2026. [DESIGN.md](DESIGN.md) menjelaskan **arah** game. Berkas ini mengisi **rincian yang belum ada di sana**: misi, keahlian, kerajinan, kebun, ternak, pet, kejutan, acara, dan urutan kerja.
 
-**Status: usulan. Belum ada yang dibangun, dan belum ada yang disetujui Ardy.** Bagian yang memakai keputusan lama ditandai *(tetap)*. Yang mengubah keputusan lama ada di bagian 11. Setelah disetujui, berkas ini jadi pemilik rincian isi, dan DESIGN.md tetap pemilik arahnya.
+**Status: disetujui Ardy, 22 Desember 2026. Belum ada yang dibangun.** Bagian yang memakai keputusan lama ditandai *(tetap)*. Berkas ini pemilik **rincian isi**, DESIGN.md pemilik **arah**, dan [PLAN.md](PLAN.md) pemilik **urutan kerja**. Kalau DESIGN.md berbeda soal isi, berkas ini yang benar.
 
 ## 1. Penilaian jujur
 
@@ -26,9 +26,9 @@ Nilai 0–10 dibanding Stardew. Ini penilaian saya dari membaca rancangan dan ko
 
 **Yang bertabrakan di dokumen lama:**
 
-| Tabrakan | Usulan |
+| Tabrakan | Keputusan |
 |---|---|
-| Urutan kerja ada dua: "tahap 3–8" di DESIGN dan "rilis 1–7" di PLAN | Satu urutan saja, bagian 10 |
+| Urutan kerja ada dua: "tahap 3–8" di DESIGN dan "rilis 1–7" di PLAN | Satu urutan saja, di PLAN.md |
 | Suar pertama butuh ikan, teman, dan kebun, tetapi memancing baru rilis ke-7 | Memancing dimajukan |
 | Festival hari ke-14 ada di musim pertama, tetapi festival baru tahap 6 | Satu festival ikut musim pertama |
 | Pip "sudah ada sejak hari pertama", tetapi baru tahap 4 | Pip masuk paling awal |
@@ -40,7 +40,7 @@ Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah ada
 
 | Hari | Yang terjadi | Pertanyaan yang tertinggal |
 |---|---|---|
-| **1** | Surat Kakek. Suara garukan dari peti di gudang: **Pip**, lenteranya padam. Beri kelp, lenteranya menyala. Saat pertama berlayar, bayangan besar lewat di bawah kapal | Apa itu tadi? |
+| **1** | Surat Kakek. Suara garukan dari pot terbalik di rumah kaca: **Pip**, lenteranya padam. Beri kelp, lenteranya menyala. Saat pertama berlayar, bayangan besar lewat di bawah kapal | Apa itu tadi? |
 | **2** | Penny mengantar surat pertama. Tobi bersedia memperbaiki dapur, tetapi tidak mau naik ke kapal | Kenapa Tobi tidak mau naik? |
 | **3** | Terpal dapur ditarik. Pip pulang membawa **setengah peta** yang sobek | Di mana setengahnya lagi? |
 | **4** | Gubuk Kakek di Gullrest. Kapaknya masih menancap di tunggul | Untuk siapa Kakek menebang kayu sebanyak itu? |
@@ -93,7 +93,7 @@ Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah ada
 
 ## 4. Keahlian: lima, masing-masing sepuluh tingkat
 
-**Masalah yang ditemukan:** di pembagian lama (Fishing, Farming, Sailing, Diving, Crafting), menebang, mengait, dan memungut tidak menaikkan apa pun, sedangkan Sailing naik hanya karena memegang tuas. **Usulan:** dua di antaranya diperluas dan diberi nama baru.
+**Masalah yang ditemukan:** di pembagian lama (Fishing, Farming, Sailing, Diving, Crafting), menebang, mengait, dan memungut tidak menaikkan apa pun, sedangkan Sailing naik hanya karena memegang tuas. **Keputusan:** dua di antaranya diperluas dan diberi nama baru.
 
 - **Voyaging** (dulu Sailing): berlayar ke tempat baru, mengait, menebang, memungut.
 - **Exploring** (dulu Diving): gua, menyelam, Teacup.
@@ -224,7 +224,7 @@ Pip **bukan pet yang dibeli**. Pip anggota keluarga, dan tidak memakai tempat pe
 
 | Peran | Caranya |
 |---|---|
-| **Teman hari pertama** | Ditemukan di gudang dengan lentera padam. Memberinya kelp jadi pelajaran pertama soal memberi |
+| **Teman hari pertama** | Ditemukan di bawah pot rumah kaca dengan lentera padam. Memberinya kelp jadi pelajaran pertama soal memberi |
 | **Pembawa petunjuk** | Temuannya kerang, kayu, kaca, dan **potongan catatan rahasia** |
 | **Lentera hidup** | Terang saat senang. Berkedip dekat barang tersembunyi, tanpa tulisan |
 | **Kunci cerita** | Berkedip membalas cahaya dari laut. Di suar keempat ketahuan ia dulu berlayar bersama Tidefolk |
@@ -327,49 +327,18 @@ Tahun kedua, tiap festival menambah satu hal baru.
 
 **Seimbang?** Kira-kira, di atas kertas. Acara ada di 23% hari, dan 29% hari tetap tenang tanpa kejutan maupun acara, supaya kebun dan rencanamu sendiri tidak terus terpotong. Pembagian penghasilannya belum dihitung dan butuh simulator sebelum babak 2 selesai.
 
-## 10. Urutan kerja yang baru
+## 10. Urutan kerja
 
-**Kritiknya benar.** Beberapa minggu ini urutannya mengikuti apa yang sedang terlihat jelek: gerakan, ruangan, UI. Hasilnya bagus, tetapi gamenya masih tiga hari. Rilis lama juga disusun per **teknik** (suara, tas, kapak), jadi tidak ada satu pun yang menghasilkan game yang utuh.
-
-**Usulan: disusun per waktu bermain.** Tiap babak bisa dimainkan dari awal sampai akhir, dan punya satu pertanyaan kelulusan.
-
-| Babak | Isi | Lulus kalau |
-|---|---|---|
-| **1. Tujuh hari** | **1a** suara, rasa kena, dan Pip · **1b** tas, sabuk, kapak, Gullrest · **1c** cerita hari 1–7, papan permintaan, enam kejutan, kolam Shell Islet, pasar purnama | Setelah hari 7, Ardy membuka hari 8 tanpa disuruh |
-| **2. Suar pertama** | **2a** memancing, Pell, lomba · **2b** hati, dua belas kisah, keahlian · **2c** rakit, ladang, Puffhen, pengaduk · **2d** kucing dan adopsi, Flower Festival, suar, anak paus | Satu musim utuh. Bisa diberikan ke orang lain dan mereka menamatkannya |
-| **3. Rumahku** | Cat, motif, lukisan · Tinker dan mesin · kambing · ruangan tambahan dan palka · baju | Kapalmu berbeda dari kapal orang lain |
-| **4. Di bawah tebing** | Gua 10 lantai, dua senjata, pandai besi, alat Tembaga, Refit pertama | "Satu lantai lagi" |
-| **5. Musim panas dan Fernwick** | Musim berganti, delapan tanaman, suar kedua, dua festival, penumpang Nell | Pergantian musim ditunggu |
-| **6–8** | Satu wilayah dan satu musim tiap babak: Saltmarrow, Kelp Cathedral, lalu akhir cerita | Tamat, lalu tetap bisa main |
-
-**Yang lama pindah ke mana:** rilis 2 → 1a dan 1c · rilis 3 dan 4 → 1b · rilis 5 → 1c dan 3 · rilis 6 dan 6B → 3 · rilis 7 → 2a · setelan baju kedua → 3. Tidak ada yang dihapus.
-
-**Titik tinjau terbesar ada di akhir babak 2.** Kalau satu musim belum nagih, babak 3 sampai 8 berhenti dulu dan musim pertamanya diperbaiki.
-
-### Cara kerja supaya tidak impulsif lagi
-
-1. **Lembar rilis dulu.** Setengah halaman sebelum kode: tujuan, isi, yang *tidak* dikerjakan, daftar barang dan kalimat, cara mengujinya. Ardy setuju, baru dibangun.
-2. **Satu rilis pada satu waktu.** Isinya dikunci setelah disetujui.
-3. **Ide baru masuk "Kotak ide"** di bawah, lalu dipilih saat rilis berikutnya disusun. Pengecualian: bug, dan yang membuat game tidak enak dimainkan.
-4. **Rinci hanya untuk babak yang dekat.** Babak 1 dan 2 lengkap, sisanya garis besar, karena hasil main akan mengubahnya.
-5. **Selesai artinya:** tes lolos, dokumen diperbarui, live, dan **Ardy sudah memainkannya di HP**.
-6. **Poles gambar paling banyak seperlima dari satu rilis.**
+Ada di [PLAN.md](PLAN.md): babak, lembar rilis, dan cara kerja.
 
 ### Kotak ide
 
 - Gerakan mengunci pintu saat malam badai.
 - Tas di kanan bawah, dekat jempol.
 
-## 11. Yang perlu diputuskan Ardy
 
-| No. | Pertanyaan | Saran | Mengubah keputusan lama? |
-|---|---|---|---|
-| 1 | Urutan kerja per waktu bermain, bagian 10? | **Ya** | Ya, menggantikan urutan rilis di PLAN |
-| 2 | Pip masuk paling awal, sebagai pembuka cerita? | **Ya.** Murah dan langsung memberi alasan main | Memajukan |
-| 3 | Sailing jadi Voyaging, Diving jadi Exploring? | **Ya**, supaya menebang dan mengait dihitung | Ya, dari Halcyon |
-| 4 | Lomba mancing sekali semusim, bukan tiap minggu? | **Ya.** Kalau mingguan, acara terlalu padat dan jadi kewajiban | Ya, dari Halcyon |
-| 5 | Festival baru: Kite Day, Lanternfish Night, Story Night? | **Ya** | Mengisi yang kosong |
-| 6 | Kerajinan dengan mode Tinker? | **Ya**, di babak 3 | Tambahan |
-| 7 | Siput, berang-berang, dan manatee datang lewat kejadian, bukan dibeli? | **Ya** | Tambahan |
+## 11. Keputusan Ardy, 22 Desember 2026
 
-**Belum bisa diputuskan sekarang,** dan tidak menghambat babak 1: harga hewan musim panas ke atas, cabang keahlian tingkat 10, isi suar 2–5, dan pembagian penghasilan.
+Ketujuh usulan disetujui: urutan per waktu bermain · Pip paling awal · Voyaging dan Exploring · lomba mancing sekali semusim · Kite Day, Lanternfish Night, dan Story Night · Tinker · siput, berang-berang, dan manatee datang lewat kejadian. Alasannya di [DECISIONS.md](DECISIONS.md).
+
+**Belum diputuskan,** dan tidak menghambat babak 1: harga hewan musim panas ke atas, cabang keahlian tingkat 10, isi suar 2–5, dan pembagian penghasilan.

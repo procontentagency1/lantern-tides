@@ -87,5 +87,5 @@ The sheets are `tests/out/ui_<device>.png`. Look at all three after any change h
 
 ## Not decided yet
 
-- The belt with eight places (release 3) has to fit these rules: small, at the bottom, and away when nothing in it can be used.
+- The belt with eight places (release 1b) has to fit these rules: small, at the bottom, and away when nothing in it can be used.
 - Whether the bag should sit at the bottom right, nearer to the thumb. It would lie where people tap to walk, so it is at the top for now.

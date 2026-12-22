@@ -11,11 +11,10 @@
 
 ## Next
 
-0. **Ardy decides the seven questions at the end of `docs/SYSTEMS.md`** (order of work, Pip first, skills, festivals, crafting, animals). Start no new release before that. After a yes: put the order into `docs/PLAN.md`, the decisions into `docs/DECISIONS.md`, and write the release sheet for 1a.
-1. **On Ardy's phone:** the game, and `/lab/paint.html` (says how many milliseconds one painted bed takes). Under 12 is good; above 40 the plan in `docs/CUSTOMIZE.md` must change.
-2. **Release 1B, body and clothes** (`docs/PLAN.md`), the rest of it: a second outfit for the hero, as proof that clothes can be a template. The first half is done: the hero from behind, and small habits while standing still.
-3. Ardy judges the hero from behind (redrawn after the example Ardy sent), opening doors, watering, and the habits on a phone. Seen only in strips of frames so far, not in motion on a phone.
-4. Ardy judges the new interface on a phone: can the time be read from the watch alone, are the icons understood without words, is anything missed that used to be always there?
+1. **Ardy approves the sheet of release 1a** in `docs/PLAN.md`: sound, the feel of work, and Pip. No code for it before that. Then build it in the three steps of the sheet.
+2. **On Ardy's phone,** when there is time: the new interface (are the icons understood?), the hero from behind, doors, watering, the habits, and `/lab/paint.html` (milliseconds for one painted bed: under 12 is good, above 40 the plan in `docs/CUSTOMIZE.md` must change).
+
+The seven design questions were answered on 22 December 2026, all yes (`docs/DECISIONS.md`). The second outfit moved to stage 3.
 
 ## Start a new conversation
 
@@ -46,14 +45,14 @@ Prompts Ardy can paste into any AI:
 
 | Question | Blocks |
 |---|---|
-| The seven questions in `docs/SYSTEMS.md` | The next release |
+| Is the sheet of release 1a right? | Building it |
 | After three days of play, do you want a fourth? | Everything after release 1. Tests cannot answer it |
 
 ## Known limits
 
 - Tested in Chromium that imitates phones. **Not measured on a real phone:** frame rate, heat, battery.
 - iPhone Safari has not been tried. The interface leans on newer CSS (parent selectors, dynamic screen height), so it needs Safari 16.4 or newer, or Chrome 111.
-- No sound at all until release 2.
+- No sound at all until release 1a.
 - Gestures without an aim yet: picking a plant, stirring, the boat hook. They look right where he stands now, but nothing measures it.
 - The end of the content: after the first page the goal reads "Breakwater beacon · page 1 of 3 done", and there is no page 2.
 - Seen up close, the boat from outside and the townspeople are softer than the rooms: they come from the original picture at its own size.

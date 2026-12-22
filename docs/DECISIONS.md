@@ -6,6 +6,14 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| Urutan kerja per waktu bermain: tujuh hari, satu musim, lalu seterusnya. Tiap rilis punya lembar yang disetujui dulu. Menggantikan "rilis 1–7" dan "tahap 3–8" | Kerja sebelumnya mengejar yang sedang terlihat jelek. Gambarnya maju, isinya tetap tiga hari |
+| Pip masuk paling awal, sebagai pembuka cerita | Murah, dan memberi alasan main sejak hari pertama |
+| Sailing jadi **Voyaging** (berlayar, mengait, menebang, memungut), Diving jadi **Exploring** (gua, menyelam). Mengganti keputusan Halcyon | Menebang dan mengait tidak menaikkan keahlian apa pun |
+| Lomba mancing sekali semusim. Di Halcyon tiap bulan baru | Kalau tiap minggu, acara terlalu padat dan terasa wajib |
+| Festival baru: Kite Day, Lanternfish Night, Story Night | Mengisi yang kosong dari delapan festival |
+| Kerajinan bisa coba-coba bahan (Tinker) | Resep yang ditemukan sendiri lebih berkesan |
+| Siput laut, berang-berang, dan manatee datang lewat kejadian, bukan dibeli | Mendapat hewan terasa seperti peristiwa |
+| Energi dan koin selalu terlihat di samping jam saku | Ardy mencarinya. Yang ditimbang sebelum tiap tindakan tidak boleh disembunyikan |
 | UI dirombak: layar tenang, hanya jam saku, bintang, tas, dan menu. Informasi muncul saat berubah, lalu melipat sendiri | UI lama terlalu ramai, membingungkan, dan menutupi gambar. Aturannya di [UI.md](UI.md) |
 | Tombol memakai ikon lukisan, bukan tulisan. Ikon dan bingkai dibuat dengan kit yang sama seperti perabot | Lebih cepat dikenali, dan UI terasa bagian dari dunia game |
 | Tas, toko, masak, peti, dan kerajinan memakai satu bentuk halaman | Sekali paham, semua halaman terasa sama |

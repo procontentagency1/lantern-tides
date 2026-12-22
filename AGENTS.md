@@ -12,9 +12,9 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 |---|---|---|
 | Where the project stands, next step, open questions, known limits, prompts | `HANDOFF.md` | At the end of every session |
 | Rules, structure, tests, publishing | `AGENTS.md` | A rule or the structure changes |
-| Releases, their order, and how each is judged | `docs/PLAN.md` (Indonesian) | A release is done or changes |
+| Stages, releases, **the sheet of the next release**, and how each is judged | `docs/PLAN.md` (Indonesian) | A release is done or changes |
 | How the game should be: systems, people, story, numbers | `docs/DESIGN.md` (Indonesian, long: read only your section) | Ardy decides something |
-| The contents of each system: missions, skills, recipes, crops, animals, pets, surprises, festivals, and the proposed order of work | `docs/SYSTEMS.md` (Indonesian, **a proposal until Ardy agrees**) | Ardy decides something, or a stage teaches us better |
+| The contents of each system: missions, skills, recipes, crops, animals, pets, surprises, festivals | `docs/SYSTEMS.md` (Indonesian) | Ardy decides something, or a stage teaches us better |
 | Paint, patterns, paintings, models, the look of the boat | `docs/CUSTOMIZE.md` (Indonesian) | Any of that is decided or built |
 | Every decision, with its reason | `docs/DECISIONS.md` (Indonesian) | Ardy decides something |
 | Shapes, names, recipes, past mistakes in the code | `docs/CODE.md` | The code's shapes change |
@@ -35,6 +35,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 - The owner is **Ardy**. Chat in **Indonesian**, casual and short. **All text in the game and all code is English.** `PLAN.md`, `DESIGN.md`, `SYSTEMS.md`, `CUSTOMIZE.md`, and `DECISIONS.md` are Indonesian because Ardy reads and approves them.
 - The goal, in Ardy's words: a game as fun and as hard to put down as Stardew Valley, but cozy. Test every idea with: does this make someone want to play one more day?
 - Ardy plays on an **Android phone in landscape**. Phone and PC count equally, and the phone is checked first.
+- **No release without its sheet.** Write it in `docs/PLAN.md` (goal, contents, what is left out, texts, tests), Ardy agrees, then build only that. New ideas go to "Kotak ide" in `docs/SYSTEMS.md`. Exceptions: bugs, and what makes the game unpleasant to play.
 - "Rencanain dulu" means plan only: change nothing until Ardy agrees.
 - Say plainly what was tested and what was not. A browser that imitates a phone is not a phone.
 - Movement and pictures are judged by eye. Look at real frames beside the hero before you call them good.
