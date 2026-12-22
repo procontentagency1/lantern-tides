@@ -5,6 +5,7 @@
 ## Now
 
 - **Release 1a is built** (sound, the feel of work, Pip), tested, live since 22 December 2026. After Ardy heard it, every sound was made again, softer (second version), and the Eat sign was added. Not judged yet. The sheet with what turned out differently is in `docs/PLAN.md`.
+- **Release 1a2 is built** (sky and sea come alive, and Settings), tested, not yet on the site unless `git log origin/main` shows it. Ardy saw pictures while it was made and had the waves painted again. Not judged on a phone.
 - **Playable prototype**, about three days of content: sail, walk through every room, arrange rooms and furniture, grow three crops, hook drift, gather on two islets and two far quays, repair the kitchen, cook five dishes, trade, and finish one logbook page.
 - **Release 1, one style, is done.** Rooms, furniture, icons, crops, stall, and tarp come from the painting kit (`npm run art:pack`) and match the hero. The hero, townspeople, boat from outside, and world are still cut from the original picture.
 - **The interface is redone** (`docs/UI.md`): four round signs and one that follows the place (Decorate, Sea map, or Eat when energy is low), painted icons and frames, one kind of page for bag, shops, cooking, crates, and crafting, a painted sea map. Live since 22 December 2026. Tested in browsers that imitate phones, not on a phone.
@@ -14,7 +15,7 @@
 ## Next
 
 1. **Ardy judges 1a:** the sounds in `/lab/sound.html` (no AI here can hear them: good, change, or drop, one by one), Pip in the sandbox ("Under the old pot", "A gift from Pip"), and whether harvesting a row feels good.
-2. **Sky and sea come alive:** a sheet of its own in `docs/PLAN.md` (1a2), also waiting for a yes. After it the boat from outside is painted again (1a3): audited, with one trial picture from `art/kit/boat.py`.
+2. **Ardy judges 1a2 on the phone:** sail for a while without a goal, look at Settings for the pictures a second, and in the sandbox play "Morning mist", "Dolphins", "A falling star". Ardy also reviews the six lines of the falling star (`HOPES` in `js/sky.js`). After it the boat from outside is painted again (1a3): audited, with one trial picture from `art/kit/boat.py`.
 3. **On Ardy's phone,** when there is time: the new interface (are the icons understood?), the hero from behind, doors, watering, the habits, and `/lab/paint.html` (milliseconds for one painted bed: under 12 is good, above 40 the plan in `docs/CUSTOMIZE.md` must change).
 
 The seven design questions were answered on 22 December 2026, all yes (`docs/DECISIONS.md`). The second outfit moved to stage 3.
@@ -49,8 +50,8 @@ Prompts Ardy can paste into any AI:
 | Question | Blocks |
 |---|---|
 | Which sounds are good, which must change? | Nothing, but nobody else can answer it |
-| The boat (1a3) before the sky and sea (1a2)? They can swap | Which is built next |
-| Are the sheets of 1a2 and 1a3 right? | Building them |
+| Is the sheet of 1a3 right? | Building it |
+| Do storm and lightning wait for the weather of stage 5? | Nothing now |
 | After three days of play, do you want a fourth? | Everything after release 1. Tests cannot answer it |
 
 ## Known limits

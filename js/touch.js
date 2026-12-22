@@ -72,6 +72,7 @@ function tapAt(cx, cy) {
   const finger = clamp((9 * screenW) / innerWidth / scale, 5, 14);
   if (player.st !== 'helm' && PIP.at(wx, y, finger)) return PIP.call();
   if (player.st !== 'helm' && PIP.tapGift(x, y)) return;
+  if (!player.room && (WILD.tap(wx, y, finger) || AIR.tap(wx, y) || TIDE.tap(wx, y))) return;
   const helm = Math.abs(x - helmX()) < 34 && y > DECK - 90 && y < DECK + 14;
   if (player.st === 'helm') {
     if (helm || (Math.abs(x - player.x) < 24 && y > DECK - 115 && y < DECK)) {

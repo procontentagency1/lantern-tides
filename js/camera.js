@@ -8,7 +8,7 @@ let screenW = 1,
   viewH = 1;
 function resizeCanvas() {
   const d = Math.min(devicePixelRatio || 1, 2),
-    k = Math.min(1, (touch ? 1700 : 2000) / (Math.max(innerWidth, innerHeight) * d));
+    k = Math.min(1, (touch ? 1700 : 2000) / (Math.max(innerWidth, innerHeight) * d)) * sharpness;
   screenW = canvas.width = Math.round(innerWidth * d * k);
   screenH = canvas.height = Math.round(innerHeight * d * k);
 }

@@ -877,10 +877,10 @@ const DAY = (() => {
         g.stroke();
       } else {
         g.globalAlpha = 0.55;
-        g.fillStyle = '#e9fbff';
-        g.fillRect(o.x - 24, o.y + 12, 48, 2);
-        g.fillRect(o.x - 16, o.y + 17, 32, 2);
+        host.glint(g, 'white', o.x, o.y + 13, 74, 6);
+        host.glint(g, 'white', o.x + 4, o.y + 18, 48, 5);
         g.globalAlpha = 1;
+        g.imageSmoothingQuality = 'medium';
       }
       pic(g, o.k, o.x, o.y + b, 44);
       if (!o.st) {

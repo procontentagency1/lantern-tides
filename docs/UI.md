@@ -54,6 +54,10 @@ What Eat offers is chosen by `snack` in `day.js`: the cheapest food for what it 
 
 Never a second one: a new use is a new row, and a place has one row. The menu still holds all of them, so nothing is ever lost. The limit of rule 1 went from 8 to 9 % for it.
 
+## Settings
+
+A page behind the gear in the menu: Sound (the same as the bell), Sharpness (High, Medium, Low), Effects (All, Some, Few), and the number of pictures a second, measured live. A row is a line in `SETTINGS` in `js/settings.js`. Ardy, 22 December 2026: nothing gets coarser by itself; the player chooses.
+
 ## Sound in the menu
 
 One entry, three states: Sound, Soft, Muted, with the bell drawn for each. A touch goes to the next and the menu stays open. Remembered on the device beside the watch (`lantern-tides-view`).
@@ -90,7 +94,7 @@ panel(
 
 **An icon.** A function in `signs.py` with `@sign('name')`, its name at the end of `ORDER`, `npm run art:pack`, a line `.sg.name { --n: number }` in `style.css`, and the number of pictures in `.sg` (23) goes up by one. A thing is a painted object, an action is one bold glyph.
 
-**Something in the menu.** A button in `#menu`, and `pickMenu(...)` in `interface.js`. Eight fit: three in a row upright, four on a phone on its side; it holds seven. Ask first whether it can live in a page that exists.
+**Something in the menu.** A button in `#menu`, and `pickMenu(...)` in `interface.js`. Eight fit: three in a row upright, four on a phone on its side; it holds eight, so it is **full**. Ask first whether it can live in a page that exists.
 
 **Something always on screen.** Do not. If it must be, something else leaves.
 

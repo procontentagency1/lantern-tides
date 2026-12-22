@@ -18,7 +18,7 @@
 | Pose membelakangi digambar ulang mengikuti contoh Ardy, tangan mengenai bendanya, pintu terbuka, siraman tepat, dan gerakan kecil saat diam | ✅ Selesai, menunggu penilaian Ardy di HP |
 | UI dirombak: layar tenang, ikon lukisan, satu bentuk halaman, peta laut ([UI.md](UI.md)) | ✅ Selesai, menunggu penilaian Ardy di HP |
 | **Rilis 1a.** Suara, rasa kena, dan Pip | ✅ Selesai dibangun, menunggu penilaian Ardy di HP |
-| **Rilis 1a2.** Langit dan laut hidup | **Berikutnya.** Usulan, lembarnya di bawah |
+| **Rilis 1a2.** Langit dan laut hidup | **Dibangun 22 Desember 2026**, belum dinilai Ardy di HP. Lembarnya di bawah |
 | **Rilis 1a3.** Kapal dilukis ulang | Usulan, contohnya sudah ada, lembarnya di bawah |
 | Mode sandbox (`?sandbox`): lompat ke momen, tempat, dan jam mana pun | ✅ Selesai |
 | Setelan baju kedua, lalu template orang dan bangunan | Pindah ke babak 3. Rencananya di bawah, "Sistem aset yang saling terhubung" |
@@ -31,7 +31,7 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 
 | Babak | Rilis | Lulus kalau |
 |---|---|---|
-| **1. Tujuh hari** | **1a** suara, rasa kena, dan Pip · **1a2** langit dan laut hidup *(usulan)* · **1a3** kapal dilukis ulang *(usulan)* · **1b** turun ke darat sebagai layar sendiri, lalu tas, sabuk, kapak, Gullrest · **1c** cerita hari 1–7, papan permintaan, enam kejutan, kolam Shell Islet, pasar purnama | Setelah hari 7, Ardy membuka hari 8 tanpa disuruh |
+| **1. Tujuh hari** | **1a** suara, rasa kena, dan Pip · **1a2** langit dan laut hidup *(dibangun)* · **1a3** kapal dilukis ulang *(usulan)* · **1b** turun ke darat sebagai layar sendiri, lalu tas, sabuk, kapak, Gullrest · **1c** cerita hari 1–7, papan permintaan, enam kejutan, kolam Shell Islet, pasar purnama | Setelah hari 7, Ardy membuka hari 8 tanpa disuruh |
 | **2. Suar pertama** | **2a** memancing, Pell, lomba · **2b** hati, dua belas kisah, keahlian · **2c** rakit, ladang, Puffhen, pengaduk · **2d** kucing dan adopsi, Flower Festival, suar, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
 | **3. Rumahku** | Cat, motif, lukisan · Tinker dan mesin · kambing · ruangan tambahan dan palka · baju | Kapalmu berbeda dari kapal orang lain |
 | **4. Di bawah tebing** | Gua 10 lantai, dua senjata, pandai besi, alat Tembaga, Refit pertama | "Satu lantai lagi" |
@@ -53,7 +53,13 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 
 ## Lembar rilis 1a2: langit dan laut hidup
 
-**Status: usulan, menunggu persetujuan Ardy. Belum ada kode.**
+**Status: disetujui dan dibangun 22 Desember 2026. Belum dinilai Ardy di HP.**
+
+**Yang bertambah dari lembar ini, atas permintaan Ardy saat dibangun:** bulan besar, awan bergumpal di atas bukit, kawanan burung jauh, tanaman air di tepi pelabuhan dan pulau, daun yang mengambang, pantulan kapal dan kota yang lebih dalam, pilar cahaya lampu di air, kabut tipis saat fajar, dan halaman **Settings** (Sound, Sharpness, Effects). Contohnya Halcyon Drift dan gambar-gambar Ardy.
+
+**Yang berubah saat dibangun:** baris ombak bergaris diganti sapuan riak yang meruncing, karena Ardy menilainya kasar. Resolusi yang turun sendiri dibuang; pemain yang memilih.
+
+**Waktu menggambar** (tanpa kartu grafis, 720 x 290, dibanding versi sebelumnya; ukurannya naik turun sekitar 10%): di pelabuhan setara, saat berlayar sekitar 30 sampai 45% lebih lama. Dengan Effects "Some" dan Sharpness "Medium" sekitar 30% lebih lama saat berlayar menyamping dan setara versi lama saat layar tegak; dengan "Few" dan "Low" lebih ringan dari versi lama. Di HP sungguhan belum diukur; angkanya terlihat di Settings.
 
 **Kata Ardy:** langit dan laut terlalu sepi, statis, kurang seru, dan kurang indah.
 
@@ -68,7 +74,7 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 
 **Aturannya:** langit kosong tetap boleh ada. Paling banyak dua hal menarik terlihat bersamaan, supaya tetap tenang. Kalau HP memakai "kurangi gerakan", ombak dan awannya melambat.
 
-**Tidak termasuk:** hujan, badai, kabut, dan musim. Itu babak 5, kecuali hujan sebentar sebagai kejutan di 1c.
+**Tidak termasuk:** hujan, badai, petir, kabut tebal, dan musim. Itu babak 5, saat cuaca juga memengaruhi permainan, kecuali hujan sebentar sebagai kejutan di 1c.
 
 **Kenapa setelah 1a:** suara ombak dan camar datang di 1a, jadi gambarnya menyusul tepat sesudahnya. **Kenapa sebelum 1b:** langit dan laut terlihat di setiap menit permainan, dan layar kota memakai langit yang sama.
 

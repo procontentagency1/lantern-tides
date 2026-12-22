@@ -66,6 +66,8 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `feel.js` | `FEEL`: what happens when a hand meets a thing, and the find that flies into the bag |
 | `pip.js` | `PIP`: the crab, his pot, following, staying, what he leaves |
 | `sandbox.js` | The sandbox: jump to any moment or place, with a save of its own |
+| `sky.js`, `sea.js`, `wild.js` | `AIR`: colours of the hour, sun, moon, clouds, stars, mist. `TIDE`: ripples, mirrors, glitter, wake, reeds. `WILD`: gulls, fish, dolphins, and who else passes |
+| `settings.js` | Sharpness and effects, chosen by the player and kept on the device |
 | `state.js`, `save.js`, `layout.js` | What is true now; saving; the rules for placing rooms |
 | `pictures.js`, `keys.js`, `interface.js` | Loading pictures; keyboard; signs and panels |
 | `actions.js`, `update.js`, `particles.js` | What can be done here; one step of the world; smoke and drops |
@@ -93,6 +95,7 @@ Shapes, names, and step-by-step recipes are in `docs/CODE.md`. Good to know:
 | A picture | A row in an existing family first (`docs/ART.md`); a new drawing only when no family fits |
 | A place | A row in `PORTS` (`data.js`), its people in `FOLK` |
 | An item, dish, or crop | A row in the tables at the top of `day.js` |
+| A creature of sky or sea | A row in `KINDS` (`wild.js`) with its answer to a touch, and a line in `tests/sky.test.js` |
 | A sound, or a kind of work | A row in `SOUNDS` (`sound.js`) or `HITS` (`feel.js`) |
 
 ### Saves
@@ -101,7 +104,7 @@ One voyage, in the browser, under `rumah-perahu-1` (the working title; changing 
 
 ### Speed
 
-Anything that does not change every frame is painted once on its own canvas and stamped (`shipCanvas`, `backdropCanvas`, the figure's parts). Set `shipDirty = true` when the boat changes. Respect reduced motion (`calm`).
+Anything that does not change every frame is painted once on its own canvas and stamped (`shipCanvas`, `backdropCanvas`, the figure's parts). Set `shipDirty = true` when the boat changes. Respect reduced motion (`calm`). A costly effect gets a simpler form for `effects` 1 and 0, it is not removed. More in `docs/CODE.md`, "Sky and sea".
 
 ## Tests
 

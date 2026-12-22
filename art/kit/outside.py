@@ -184,15 +184,34 @@ CLOUDS = {
             ('w', [(46, 106, 12), (70, 104, 14), (96, 106, 13), (60, 118, 16), (88, 118, 15), (152, 108, 13), (172, 112, 12), (194, 112, 10), (160, 120, 15)]),
             ('s', [(28, 118, 9), (44, 120, 10), (64, 120, 11), (84, 122, 11), (108, 120, 14), (134, 120, 14), (156, 124, 11), (178, 122, 11), (198, 122, 8), (110, 130, 26), (60, 130, 16), (160, 132, 18)]),
         ],
-    )
+    ),
+    # near and large, for the lowest and fastest layer
+    'cl6': dict(
+        size=(380, 150),
+        heaps=[
+            ('w', [(150, 48, 26), (186, 40, 30), (222, 54, 27), (120, 70, 24), (256, 76, 24), (184, 76, 44), (92, 92, 20), (290, 96, 19), (228, 88, 34), (140, 92, 34)]),
+            ('s', [(196, 60, 18), (166, 70, 17), (226, 78, 18), (190, 92, 28), (130, 96, 20), (256, 98, 19), (160, 112, 30), (222, 112, 30), (100, 108, 16), (286, 112, 14)]),
+            ('w', [(60, 112, 17), (92, 116, 19), (124, 122, 19), (238, 120, 20), (268, 118, 19), (300, 118, 17), (326, 124, 13), (40, 124, 12)]),
+            ('s', [(24, 136, 13), (48, 134, 19), (80, 134, 23), (116, 134, 26), (156, 134, 30), (200, 134, 30), (244, 134, 27), (284, 134, 23), (318, 136, 18), (346, 138, 13)]),
+        ],
+    ),
+    # thin and high: drawn-out puffs
+    'cl7': dict(
+        size=(300, 44),
+        flat=0.34,
+        heaps=[
+            ('w', [(40, 26, 22), (74, 22, 26), (108, 20, 24), (150, 24, 28), (190, 18, 24), (226, 22, 26), (262, 26, 20)]),
+            ('s', [(60, 31, 18), (96, 29, 20), (140, 32, 24), (186, 28, 20), (222, 31, 20)]),
+        ],
+    ),
 }  # fmt: skip
 
 
-def cloud(L, heaps):
+def cloud(L, heaps, flat=0.9):
     for kind, puffs in heaps:
         for x, y, r in puffs:
             L.shape(
-                oval(x, y, r, r * 0.9),
+                oval(x, y, r, r * flat),
                 'high_cloud',
                 0.98 if kind == 'w' else 0.08,
                 g=0,
@@ -202,9 +221,124 @@ def cloud(L, heaps):
                 edge=0,
                 shade=0,
             )
-    foot = np.clip((132 - (np.arange(L.H) / S - L.p)) / 30, 0, 1)
+    foot = np.clip((L.h - 6 - (np.arange(L.H) / S - L.p)) / min(30, L.h * 0.22), 0, 1)
     L.a *= foot[:, None]
 
 
+def bank():
+    """a long bank of heaped clouds that stands on the horizon; its foot is hidden by the hills"""
+    g, back, front = np.random.default_rng(5), [], []
+    for i in range(46):
+        x = 40 + i * 18
+        top = 74 + 34 * np.sin(i * 0.41) + 16 * np.sin(i * 0.97 + 2)
+        r = g.uniform(17, 31)
+        back.append((x, top + r, r))
+        front.append((x + 9, top + r + g.uniform(26, 44), r * 0.95))
+    low = [(30 + i * 21, 150, 26) for i in range(41)]
+    return dict(
+        size=(900, 170),
+        heaps=[
+            ('w', back),
+            ('s', [(x - 7, y + 9, r * 0.8) for x, y, r in back]),
+            ('w', front),
+            ('s', [(x - 5, y + 9, r * 0.84) for x, y, r in front] + low),
+        ],
+    )
+
+
+CLOUDS['cl8'] = bank()
+
 for n, q in CLOUDS.items():
-    thing('o_' + n, *q['size'], None, False)(lambda L, q=q: cloud(L, q['heaps']))
+    thing('o_' + n, *q['size'], None, False)(lambda L, q=q: cloud(L, q['heaps'], q.get('flat', 0.9)))
+
+
+@thing('o_moon', 160, 160, None, False, seed=9)
+def _(L):
+    """large and quiet, with a shaded side; the glow around it comes from the game"""
+    L.shape(oval(80, 80, 74, 74), 'moon', 0.74, g=0, line=0, edge=0.2, shade=0, grain=0, mottle=0.16, texture=0.1)
+    for x, y, r in [
+        (56, 52, 14),
+        (96, 40, 9),
+        (104, 78, 18),
+        (64, 92, 11),
+        (84, 118, 13),
+        (118, 110, 7),
+        (40, 78, 7),
+        (76, 70, 5),
+        (124, 58, 6),
+        (52, 122, 8),
+        (88, 16, 6),
+    ]:
+        L.shape(oval(x, y, r, r * 0.94), 'moon', 0.3, g=0, line=0, edge=0, shade=0, grain=0, mottle=0.1)
+        L.shape(
+            oval(x + r * 0.14, y + r * 0.16, r * 0.8, r * 0.74), 'moon', 0.44, g=0, line=0, edge=0, shade=0, grain=0, mottle=0.1
+        )
+    L.shade('M42 16Q4 40 6 84Q12 132 62 152Q24 118 24 78Q24 40 42 16Z', 7, 0.3, '#3b5aa8', clip=L.mask(oval(80, 80, 74, 74)))
+
+
+def reeds(L, leaves, tails, white):
+    """water plants near a shore. The foot melts into the water"""
+    for x, h, lean, m, v in leaves:
+        y = 146
+        L.shape(
+            f'M{x - 3.6} {y}Q{x - 2 + lean * 0.2} {y - h * 0.6} {x + lean} {y - h}Q{x + 3.4 + lean * 0.35} {y - h * 0.5} {x + 3.8} {y}Z',
+            m,
+            v,
+            line=0.4,
+            form='roll',
+        )
+    for x, h, lean in tails:
+        a, b = x + lean, 146 - h
+        L.stroke(f'M{x} 146Q{x + lean * 0.2} {146 - h * 0.6} {a} {b}', 'leaf_green', 0.5, 1.7, 1, False)
+        if white:
+            L.shape(
+                f'M{a - 3.4} {b + 4}Q{a - 4.4} {b - 13} {a + 0.4} {b - 19}Q{a + 4.6} {b - 12} {a + 3.4} {b + 4}Z',
+                'cloud',
+                0.82,
+                form='roll',
+                line=0.4,
+            )
+        else:
+            L.stroke(f'M{a} {b - 14}V{b - 27}', 'leaf_green', 0.6, 1.1, 1, False)
+            L.shape(
+                f'M{a - 3.7} {b + 2}V{b - 11}Q{a} {b - 18} {a + 3.7} {b - 11}V{b + 2}Q{a} {b + 7} {a - 3.7} {b + 2}Z',
+                'terracotta',
+                0.5,
+                form='roll',
+                line=0.45,
+            )
+    L.a *= np.clip((144 - (np.arange(L.H) / S - L.p)) / 22, 0, 1)[:, None]
+
+
+thing('o_reeds1', 130, 150, None, False, seed=4)(
+    lambda L: reeds(
+        L,
+        [
+            (26, 66, -20, 'leaf_dark', 0.5),
+            (104, 72, 20, 'leaf_dark', 0.5),
+            (42, 98, -16, 'leaf_green', 0.4),
+            (86, 92, 22, 'leaf_green', 0.45),
+            (58, 82, -10, 'kelp', 0.6),
+            (72, 104, 9, 'leaf_green', 0.6),
+            (50, 54, -26, 'leaf_green', 0.62),
+            (94, 50, 28, 'kelp', 0.66),
+            (64, 60, 3, 'leaf_green', 0.7),
+        ],
+        [(48, 96, -6), (68, 118, 2), (84, 82, 9)],
+        False,
+    )
+)
+thing('o_reeds2', 130, 150, None, False, seed=5)(
+    lambda L: reeds(
+        L,
+        [
+            (34, 40, -22, 'leaf_green', 0.55),
+            (96, 44, 24, 'leaf_green', 0.5),
+            (52, 54, -13, 'leaf_dark', 0.6),
+            (80, 58, 14, 'kelp', 0.6),
+            (66, 46, 2, 'leaf_green', 0.7),
+        ],
+        [(46, 62, -5), (62, 88, -1), (76, 70, 5), (90, 48, 9)],
+        True,
+    )
+)

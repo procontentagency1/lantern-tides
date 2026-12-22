@@ -1,0 +1,378 @@
+/* The surface of the sea: its colour, waves in rows, the glitter under sun and moon, foam at the quay, and what the boat leaves behind it. */
+'use strict';
+const TIDE = (() => {
+  /* A brush stroke of light on water: thick in the middle, nothing at its ends. Everything that glints is one of these */
+  const stroke = (c, x, y, l, h, bend) => {
+    c.beginPath();
+    c.moveTo(x - l / 2, y);
+    c.quadraticCurveTo(x, y - h - bend, x + l / 2, y);
+    c.quadraticCurveTo(x, y + h - bend, x - l / 2, y);
+    c.fill();
+  };
+  const GLINTS = Object.fromEntries(
+    Object.entries({ white: '255,255,255', gold: '255,190,92', moon: '206,220,255', glow: '84,226,212' }).map(
+      ([k, rgb]) => {
+        const c = document.createElement('canvas');
+        c.width = 128;
+        c.height = 16;
+        const q = c.getContext('2d');
+        for (const [h, a] of [
+          [7.5, 0.22],
+          [5, 0.4],
+          [2.6, 0.75],
+        ]) {
+          q.fillStyle = `rgba(${rgb},${a})`;
+          stroke(q, 64, 8, 124 - h * 2, h, 0);
+        }
+        return [k, c];
+      },
+    ),
+  );
+  /* 'medium' would make smaller copies of the source canvas for every single stroke, so strokes are laid on with 'low' (plain sets it back) */
+  function glint(c, k, x, y, w, h) {
+    if (c.imageSmoothingQuality !== 'low') c.imageSmoothingQuality = 'low';
+    c.drawImage(GLINTS[k], x - w / 2, y - h / 2, w, h);
+  }
+  function plain(c) {
+    c.globalAlpha = 1;
+    c.imageSmoothingQuality = 'medium';
+  }
+
+  /* Ripples: two sheets are painted once and then only moved, one against the other. Every ripple is a light stroke with its own shade below.
+     A sheet is seen from far away at the shore (small) and from near by at the lower edge (large) */
+  const W = 760,
+    H = 100,
+    K = 2;
+  const sheets = [0, 1].map(n => {
+    const c = document.createElement('canvas');
+    c.width = W * K;
+    c.height = H * K;
+    const q = c.getContext('2d');
+    q.scale(K, K);
+    const put = (x, y, l, h, bend, col) => {
+      q.fillStyle = col;
+      for (const d of [-W, 0, W]) if (x + d > -l && x + d < W + l) stroke(q, x + d, y, l, h, bend);
+    };
+    /* broad and faint: the swell itself */
+    for (let i = 0; i < 9; i++) {
+      const x = scatter() * W,
+        y = 16 + scatter() * (H - 32),
+        l = 180 + 200 * scatter();
+      for (const h of [9, 6, 3]) put(x, y, l, h, 3, i % 2 ? 'rgba(6,46,104,.05)' : 'rgba(190,240,246,.05)');
+    }
+    /* families of ripples: a long one and a few small ones beside it */
+    for (let i = 0; i < 26; i++) {
+      const x = scatter() * W,
+        y = 12 + scatter() * (H - 24),
+        l = 34 + 66 * scatter() ** 2;
+      for (let k = 0; k < 4; k++) {
+        const s = k ? 0.25 + 0.4 * scatter() : 1,
+          a = x + (k ? (scatter() - 0.5) * l * 2 : 0),
+          b = clamp(y + (k ? (scatter() - 0.5) * 15 : 0), 7, H - 7),
+          t = 0.55 + 0.75 * s,
+          bend = 1.6 * s + n;
+        put(a, b + 1.7 * t, l * s * 1.12, t * 1.5, bend, 'rgba(5,48,104,.17)');
+        put(a, b, l * s, t, bend, `rgba(222,249,252,${(0.26 + 0.4 * scatter() * s).toFixed(2)})`);
+      }
+    }
+    return c;
+  });
+  /* top of the band, size */
+  const BANDS = [
+    [SHORE, 0.34],
+    [SHORE + 28, 0.52],
+    [SHORE + 70, 0.76],
+    [SHORE + 134, 1.05],
+    [SHORE + 226, 1.4],
+    [SHORE + 352, 1.8],
+    [SHORE + 516, 2.2],
+    [SHORE + 716, 2.6],
+    [SHORE + 956, 3],
+  ];
+  /* 0 in a harbour, 1 on the open sea */
+  function openness(x = ship.x + 750) {
+    const d = Math.min(...PORTS.map(q => Math.max(q.quay[0] - x, x - q.quay[1], 0)));
+    return clamp(d / 1500, 0, 1);
+  }
+  function drawWater(c, L, B) {
+    const G = c.createLinearGradient(0, SHORE, 0, Math.max(930, Math.min(1250, B)));
+    G.addColorStop(0, AIR.paint(4));
+    G.addColorStop(0.3, AIR.paint(5));
+    G.addColorStop(1, AIR.paint(6));
+    c.fillStyle = G;
+    c.fillRect(L, SHORE, viewW, Math.max(1, B - SHORE));
+  }
+  function paintWaves(c, L, R, B) {
+    const wild = 0.65 + 0.35 * openness(),
+      slow = calm ? 0.2 : 1;
+    c.imageSmoothingQuality = 'low';
+    BANDS.forEach(([y0, k], i) => {
+      if (y0 > B) return;
+      const w = W * k;
+      sheets.forEach((sheet, n) => {
+        if (n && (i < 1 || !effects)) return;
+        const breath = Math.sin(time * 0.55 * slow + i * 1.3 + n * Math.PI),
+          y = y0 + Math.sin(time * 0.8 * slow + i * 1.7 + n * 2) * 2.6 * k * wild;
+        let x = ((n ? -9 : 7) * time * slow * (0.4 + k) + i * 287 + n * 140) % w;
+        x += Math.floor((L - x) / w) * w;
+        c.globalAlpha = wild * (0.74 + 0.26 * breath);
+        for (; x < R; x += w) c.drawImage(sheet, x, y, w, H * k);
+      });
+    });
+    c.globalAlpha = 1;
+    c.imageSmoothingQuality = 'medium';
+  }
+
+  /* the ripples drift slowly: they are painted for three frames at a time, a little coarser than the screen, and stay fixed to the sea meanwhile */
+  const rippleCanvas = document.createElement('canvas'),
+    rippleCtx = rippleCanvas.getContext('2d');
+  let ripples = { n: 0 };
+  function drawWaves(c, L, R, B) {
+    const u = scale * 0.8,
+      h = B - SHORE;
+    if (h < 2) return;
+    if (
+      Math.abs(L - ripples.L) > 14 ||
+      ripples.u !== u ||
+      ripples.B !== B ||
+      ripples.w !== viewW ||
+      ++ripples.n > (effects ? 2 : 5)
+    ) {
+      ripples = { n: 0, L, u, B, w: viewW };
+      fitCanvas(rippleCanvas, viewW * u, h * u);
+      rippleCtx.setTransform(1, 0, 0, 1, 0, 0);
+      rippleCtx.clearRect(0, 0, rippleCanvas.width, rippleCanvas.height);
+      rippleCtx.setTransform(u, 0, 0, u, -L * u, -SHORE * u);
+      paintWaves(rippleCtx, L, R, B);
+    }
+    c.imageSmoothingQuality = 'low';
+    c.drawImage(rippleCanvas, ripples.L, SHORE, rippleCanvas.width / u, rippleCanvas.height / u);
+    c.imageSmoothingQuality = 'medium';
+  }
+
+  /* A mirror picture, bent by the water. It is put together in a small canvas of its own and laid on the water in one piece:
+     rows laid one by one on the water leave lines. It moves slowly, so three frames share one picture */
+  function mirrorOf(k, h, fade) {
+    const c = document.createElement('canvas'),
+      q = c.getContext('2d');
+    return (from, w, rows, wob, bend, fresh) => {
+      if (!fresh && c.width === w && c.height === rows) return c;
+      if (c.width !== w || c.height !== rows) {
+        c.width = w;
+        c.height = rows;
+      }
+      q.globalCompositeOperation = 'copy';
+      q.fillStyle = 'transparent';
+      q.fillRect(0, 0, w, rows);
+      q.globalCompositeOperation = 'source-over';
+      const st = k * (effects ? 1 : 2);
+      for (let y = 0; y < rows; y += st) {
+        const sy = from.height - (y + st) * h;
+        if (sy < 0) break;
+        q.drawImage(from, 0, sy, from.width, st * h, bend(y, wob), y, w, st);
+      }
+      const G = q.createLinearGradient(0, 0, 0, rows);
+      for (const [t, a] of fade) G.addColorStop(t, `rgba(0,0,0,${a})`);
+      q.globalCompositeOperation = 'destination-in';
+      q.fillStyle = G;
+      q.fillRect(0, 0, w, rows);
+      return c;
+    };
+  }
+  const land = mirrorOf(2, 1, [
+      [0, 0.66],
+      [0.5, 0.42],
+      [1, 0],
+    ]),
+    boat = mirrorOf(3, 1.04, [
+      [0, 0.86],
+      [0.45, 0.6],
+      [1, 0],
+    ]);
+  const sway = (y, t, k) =>
+    (Math.sin(y * 0.16 * k - t * 1.7) * 1.3 + Math.sin(y * 0.047 * k + t * 0.9) * 2.4) *
+    Math.min(1, 0.25 + (y * k) / 60);
+  /* the scene above the shore; the picture is half as fine as the screen. at: where the camera stood when it was copied */
+  function drawLandMirror(c, at, wob, fresh) {
+    const f = reflectionCanvas,
+      u = f.width / viewW; // pixels of the mirror per unit
+    const k = land(f, f.width, f.height, wob, (y, t) => sway(y, t, 1 / u) * u * 1.3, fresh);
+    c.imageSmoothingQuality = 'low';
+    c.drawImage(k, at, SHORE, viewW, f.height / u);
+    /* under way the picture lags a few units behind: its last column fills the gap at the edge */
+    const gap = camera.x - viewW / 2 - at,
+      h = f.height / u;
+    if (gap > 0.1) c.drawImage(k, k.width - 1, 0, 1, k.height, at + viewW - 0.3, SHORE, gap + 1, h);
+    else if (gap < -0.1) c.drawImage(k, 0, 0, 1, k.height, at + gap - 1, SHORE, 1.3 - gap, h);
+    c.imageSmoothingQuality = 'medium';
+  }
+  let boatTurn = 0;
+  function drawBoatMirror(c, wob, most) {
+    const rows = Math.round(most - KEEL + 4),
+      k = boat(shipCanvas, shipCanvas.width, rows, wob, (y, t) => sway(y, t, 1), ++boatTurn % (effects ? 3 : 5) === 1);
+    c.imageSmoothingQuality = 'low';
+    c.drawImage(k, ship.x + SHIP_PIC_X, KEEL - 4 + ship.bob);
+    c.imageSmoothingQuality = 'medium';
+  }
+
+  /* small lights below the sun or the moon, thick in the middle and thinner outward */
+  const SPARKS = Array.from({ length: 90 }, () => [
+    (scatter() + scatter() + scatter() - 1.5) / 1.5,
+    scatter() ** 1.4,
+    scatter() * 6.3,
+    scatter(),
+  ]);
+  function drawGlitter(c, L, U, R, B, moon) {
+    const o = AIR.orb(L, U);
+    if (o.sun === !!moon) return;
+    const low = 1 - Math.sin(Math.PI * clamp(o.k, 0, 1)),
+      fade = clamp(Math.min(o.k, 1 - o.k) * 12, 0, 1) * (moon || 1),
+      deep = Math.min(B, 900) - SHORE - 6;
+    SPARKS.forEach(([a, b, f, s], i) => {
+      if (i > [24, 54, 90][effects]) return;
+      if (!moon && low < 0.4 && i > 54) return;
+      const y = SHORE + 5 + b * deep,
+        x = o.x + a * (moon ? 80 + 110 * b : 26 + 150 * b + 90 * (1 - low)),
+        t = calm ? 0.55 : 0.5 + 0.5 * Math.sin(time * (1.4 + s * 1.8) + f),
+        w = (6 + 20 * b) * (0.5 + s) * (0.5 + 0.5 * t);
+      if (x < L - 20 || x > R + 20 || (moon && y < KEEL + 4 && x > ship.x + 350 && x < ship.x + 1140 + extW())) return;
+      c.globalAlpha = fade * t * t * (moon ? 0.85 : 0.4 + 0.5 * low);
+      glint(c, moon ? 'moon' : low > 0.45 ? 'gold' : 'white', x, y, w * 1.7, 4 + 4 * b);
+    });
+    plain(c);
+  }
+  /* every lamp stands on the water as a pillar of light, broken by the waves */
+  function drawPillars(c, bulbs) {
+    for (const [x, y, a] of bulbs) {
+      const own = x > ship.x + 350 && x < ship.x + 1140 + extW(),
+        top = own ? KEEL + 6 : SHORE + 10,
+        far = clamp((DECK - y) / 300, 0, 1); // a lamp higher up reaches further
+      for (let i = 0; i < [5, 9, 11][effects]; i++) {
+        const k = i / 11,
+          s = Math.sin(i * 2.3 + x + (calm ? 0 : time * (1.5 + (i % 3) * 0.4)));
+        c.globalAlpha = a * (1 - k * 0.9) * (0.75 + 0.25 * s);
+        const w = (9 + 17 * k) * (0.75 + 0.35 * s);
+        glint(c, 'gold', x + 2.5 * Math.sin(i * 1.7 + time * (calm ? 0 : 1)), top + i * (8 + 4 * far), w * 2.1, 8.5);
+      }
+    }
+    plain(c);
+  }
+
+  /* ---------- water plants in front of every shore: picture, x, y of the foot, size ---------- */
+  const REEDS = PORTS.flatMap(({ quay: [a, b] }, p) =>
+    [
+      [1, a - 70, 868, 1.05],
+      [2, a + 25, 836, 0.8],
+      [2, a + 190, 900, 1],
+      [1, b - 150, 884, 1.1],
+      [2, b - 40, 846, 0.85],
+      [1, b + 60, 862, 0.95],
+    ].map(([n, x, y, s], i) => ({
+      n: 'reeds' + n,
+      x: x + 23 * Math.sin(p * 7 + i * 3),
+      y,
+      s,
+      push: 0,
+      f: i * 1.7 + p,
+    })),
+  );
+  function drawReeds(c, L, R) {
+    for (const q of REEDS) {
+      if (q.x < L - 100 || q.x > R + 100) continue;
+      const w = 130 * q.s,
+        h = 150 * q.s,
+        lean = (calm ? 0 : 0.035 * Math.sin(time * 1.1 + q.f)) + 0.16 * q.push * Math.sin(q.push * 14);
+      c.save();
+      c.transform(1, 0, -lean, 1, q.x, q.y);
+      c.drawImage(images[q.n], -w / 2, -h, w, h);
+      c.restore();
+    }
+  }
+  function tap(x, y) {
+    const q = REEDS.find(q => Math.abs(x - q.x) < 40 * q.s && y > q.y - 120 * q.s && y < q.y);
+    if (!q) return false;
+    if (q.push < 0.3) {
+      SOUND.play('splash', { vol: 0.35, pitch: 1.4 });
+      WILD.splash(q.x + 34, q.y - 8, 5, 44);
+      if (!q.seen) toast('Something small and green jumps into the water.', 3.5);
+      q.seen = true;
+    }
+    q.push = 1;
+    return true;
+  }
+
+  /* the sea licks the foot of every quay */
+  function drawFoam(c, L, R) {
+    for (const q of PORTS) {
+      const a = Math.max(L - 60, q.quay[0] - 6),
+        b = Math.min(R + 60, q.quay[1] + 6);
+      for (let i = Math.floor(a / 38); i * 38 < b; i++) {
+        const x = i * 38,
+          s = Math.sin(time * (calm ? 0.25 : 0.9) + i * 1.7),
+          w = 15 + 13 * s + 6 * Math.sin(i * 5.3);
+        if (x < q.quay[0] - 6 || w < 4) continue;
+        c.globalAlpha = 0.42 + 0.22 * s;
+        glint(c, 'white', x, SHORE + 2.5, w * 2, 6);
+        c.globalAlpha *= 0.55;
+        glint(c, 'white', x + 7, SHORE + 7, w * 1.3, 4);
+      }
+    }
+    plain(c);
+  }
+
+  /* ---------- behind the boat: foam by day, and by night the water glows where it was stirred ---------- */
+  const wake = [];
+  let owed = 0;
+  function update(dt) {
+    for (const q of REEDS) q.push = Math.max(0, q.push - dt * 0.6);
+    for (let i = wake.length; i--; ) if ((wake[i].t += dt) > wake[i].life) wake.splice(i, 1);
+    const v = Math.abs(ship.v);
+    if (v < 25) return;
+    owed += dt * (8 + v * 0.085) * [0.35, 0.7, 1][effects];
+    while (owed > 1) {
+      owed--;
+      if (wake.length > 110) wake.shift();
+      const back = ship.v > 0 ? ship.x + 380 : ship.x + 1105 + extW(),
+        along = Math.random() < 0.3;
+      wake.push({
+        x: along ? ship.x + 380 + Math.random() * (725 + extW()) : back - Math.sign(ship.v) * Math.random() * 26,
+        y: KEEL - 1 + (along ? Math.random() * 7 : Math.random() ** 1.6 * 34),
+        w: 5 + Math.random() * 15,
+        t: 0,
+        life: 1.6 + Math.random() * 2.6,
+      });
+    }
+  }
+  function drawWake(c, L, R, glow) {
+    if (!wake.length || (!glow && nightNow() > 0.7)) return; // after dark only the glow
+    wake.forEach((o, i) => {
+      if (o.x < L - 20 || o.x > R + 20) return;
+      const k = o.t / o.life,
+        w = o.w * (1 + k);
+      c.globalAlpha = (1 - k) * (glow ? 0.85 * glow : 0.6) * Math.min(1, o.t * 6);
+      glint(c, glow ? 'glow' : 'white', o.x, o.y, w * 1.8, glow ? 7 : 5);
+      if (glow && effects && i % 4 === 0) {
+        c.globalAlpha *= 0.5;
+        glint(c, 'glow', o.x, o.y, w * 5, 17);
+      }
+    });
+    plain(c);
+  }
+  return {
+    openness,
+    drawWater,
+    glint,
+    plain,
+    drawWaves,
+    drawLandMirror,
+    drawBoatMirror,
+    drawGlitter,
+    drawFoam,
+    drawWake,
+    drawPillars,
+    drawReeds,
+    REEDS,
+    tap,
+    update,
+  };
+})();

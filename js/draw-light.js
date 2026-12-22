@@ -69,16 +69,6 @@ const PORT_LAMPS = [
 /* ---------- water details: fixed scatter, wrapped over the camera ---------- */
 let scatterSeed = 7;
 const scatter = () => (scatterSeed = (scatterSeed * 16807) % 2147483647) / 2147483647;
-const STREAKS = Array.from({ length: 420 }, () => {
-  const d = Math.pow(scatter(), 0.8);
-  return {
-    x: scatter() * 2400,
-    y: SHORE + 4 + d * 620,
-    w: 8 + scatter() * 34 * (0.5 + d),
-    c: scatter(),
-    f: scatter() * 6.3,
-  };
-});
 const LILIES = [
   ['lily1', 222, 796],
   ['lily2', 1445, 832],
@@ -96,13 +86,13 @@ const LILIES = [
 ];
 const STARS = Array.from({ length: 90 }, () => [scatter(), scatter() * 0.55, scatter()]);
 const CLOUDS = [
-  ['bank', 808, 0, 0.05, 3300],
+  ['cl6', 930, 24, 0.05, 2500],
   ['cl1', 588, 106, 0.07, 2300],
   ['cl2', 742, 50, 0.06, 2300],
   ['cl3', 302, 234, 0.08, 2300],
   ['cl4', 236, 212, 0.07, 3300],
   ['cl5', 1375, 18, 0.05, 2900],
-  ['bank', -1300, 40, 0.05, 3300],
+  ['cl6', -420, 66, 0.055, 2700],
   ['cl2', -340, 150, 0.08, 2300],
   ['cl1', 1900, 190, 0.08, 2600],
 ];

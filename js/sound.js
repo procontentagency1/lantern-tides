@@ -152,6 +152,7 @@ const SOUND = (() => {
       L: again(2, 0.42, (t, i) => [note(820 - i * 70, 1060 - i * 90, 0.13, 0.5, t, 0.05), note(1060 - i * 90, 740, 0.28, 0.5, t + 0.1, 0.06)]), // prettier-ignore
     },
     cricket: { v: 0.014, vary: 0.02, room: 0.5, L: again(3, 0.07, t => [note(2350, 2330, 0.06, 0.8, t, 0.022)]) },
+    dolphin: { v: 0.1, vary: 0.06, room: 0.4, L: again(3, 0.13, (t, i) => [note(880 + i * 90, 1250 + i * 110, 0.11, 0.6, t, 0.03)]) }, // prettier-ignore
     lap: {
       v: 0.12,
       vary: 0.14,

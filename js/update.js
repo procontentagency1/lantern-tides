@@ -32,7 +32,7 @@ function update(dt) {
     }
   }
   const sp = Math.abs(ship.v) / 330;
-  ship.bob = calm ? 0 : Math.sin(time * 1.3) * 0.8 + Math.sin(time * 2.6) * 2 * sp;
+  ship.bob = calm ? 0 : Math.sin(time * 1.15) * (0.9 + 1.5 * TIDE.openness()) + Math.sin(time * 2.6) * 2 * sp;
   if (sp > 0.08 && Math.random() < sp * dt * 60) {
     const right = ship.v > 0,
       x = ship.x + (right ? 1118 + extW() : 372);

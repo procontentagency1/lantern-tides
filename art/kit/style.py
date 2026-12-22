@@ -30,6 +30,7 @@ MATERIALS = {
     'hills': ('#4e8290', '#79ab98', '#b9d3a4'),
     'cloud': ('#bcd0dd', '#f2f3ec', '#fffdf2'),
     'high_cloud': ('#b2c7e8', '#d6e2f2', '#fafcfa'),  # the clouds of the painted sky
+    'moon': ('#7fa4cf', '#cfe4ec', '#fdfbe8'),
     'teal': ('#1f3d4c', '#3f8284', '#a2cfb6'),
     'plum': ('#3d2747', '#7b5278', '#c99cab'),
     'orange': ('#7a3a36', '#d8823f', '#fbc878'),

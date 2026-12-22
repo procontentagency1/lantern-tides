@@ -4,6 +4,12 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **The sky and the sea come alive.** Pink dawn, blue day, orange evening, violet night, with a sun and a large moon that move and light the sky around them. Clouds in three layers take the colour of the hour. Mist lies on the water at dawn; now and then a star falls.
+- **Water painted anew.** Soft ripples instead of lines, a deep mirror of boat and town, glitter below sun and moon, a pillar of light under every lamp, foam at the quays, and water that glows behind the boat at night.
+- **Company.** Gulls that land on the roof, flocks far away, fish shadows, fish leaping one after the other, dolphins beside a fast boat, a turtle, drifting leaves, and a small boat with a lantern. Never more than two at once, sometimes nobody. Each answers a touch. Reeds and white water flowers grow near every shore.
+- **Settings** in the menu: sound, sharpness, and effects, with the number of pictures a second. Nothing changes by itself.
+- The boat rises and sinks a little more on the open sea.
+- Fixed: the large cloud ended in a straight edge.
 - **Pip.** After the first harvest something scratches under the old pot in the greenhouse. Lift it, find him something to eat, and his lantern comes back. He follows you over decks and ladders, or stays where you ask. Feed him kelp, and some mornings something lies by the bed. A voyage from before hears him on its next visit to the greenhouse.
 - **Every sound made again, soft and warm.** The first version sounded like a broken radio: a sea that hissed without end, an engine with a buzz, and sounds that began too suddenly. Now notes lead, the sea comes and goes, and a small wooden room answers.
 - **Eat.** When energy runs low and there is food, the sign below the menu shows the food; one touch and it is eaten. It never offers the last of what Pip, Marisol, or a recipe of the goal needs.

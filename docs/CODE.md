@@ -109,6 +109,16 @@ Things to make at a workbench or toolbox: `CRAFT`. What stands in a new room: `S
 - **Pip** walks exactly where the hero walked, a little behind (`trail` in `pip.js`), so he needs no route of his own. Call `PIP.settle()` after anything that moves the hero or the rooms in one jump. He is drawn by `PIP.draw` in three places: on deck, on land, in the open room.
 - When he is owed a label it comes from `PIP.option` (just greeted), then the room and its things, and last `PIP.nearby`.
 
+## Sky and sea
+
+- **Colours:** `HOURS` in `sky.js` holds what the player should *see* at each hour. The light of the hour is multiplied over everything afterwards, so `AIR.lit()` works out the brighter colour that must be painted. Blue painted under orange light turns to mud: that was the old evening.
+- **Sun and moon** are brighter than that light. `cutLight` puts a hole for them into the small light picture and cuts out all that stands in front (clouds, hills, trees, houses, boat).
+- **Strokes:** everything that glints is `TIDE.glint(c, kind, x, y, w, h)`, thick in the middle and nothing at the ends. No rectangles on water. Call `TIDE.plain(c)` after a group.
+- **Creatures:** a row in `KINDS` in `wild.js`: `often`, `when`, `come` (who arrives), `step` (true when gone), `draw`, `at`, `r`, `touch`. The scheduler keeps it to two groups at once. `WILD.call('dolphins')` brings one at once.
+- **What is kept instead of painted again:** the whole view above the shore for three frames while the camera stands still (`farCanvas`), the sky alone while sailing (`showSky`), the mirrors and the ripples for three frames each. While sailing, a kept picture stays at the place where it was made.
+- **Mistakes to avoid:** drawing from a *canvas* with `imageSmoothingQuality` 'medium' makes smaller copies of it again on every call: hills, clouds, and strokes use 'low'. Rows of a mirror laid one by one on the water leave lines, so they are joined in a canvas first. Setting `canvas.width` every frame throws its memory away: use `fitCanvas`.
+- **Measuring:** a screen read back with getImageData changes how the browser draws. Open every canvas with the option willReadFrequently, let old and new take turns, and compare blocks of frames, since many things happen only every third one.
+
 ## People and gestures
 
 `HERO.act('pull', done)` plays a gesture and then calls `done`. The gestures are in `ACTS` in `hero.js`. `HERO.doing` tells which one runs, `HERO.cancel()` stops it.

@@ -6,6 +6,11 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| Lembar rilis 1a2 disetujui: langit dan laut hidup. Ditambah bulan besar, awan bergumpal, tanaman air, daun mengambang, pantulan lebih dalam, kabut fajar | Ardy ingin seindah mungkin, dengan Halcyon sebagai inspirasi: yang indah saja yang diambil |
+| Badai dan petir menunggu babak cuaca *(usulan saat membangun, belum dijawab Ardy)* | Lebih seru kalau ada pengaruhnya: kayu hanyut, pancingan, kebun |
+| Efek dan ketajaman gambar dipilih pemain di **Settings**. Tidak ada yang turun sendiri | Permintaan Ardy. Efek yang berat dioptimalkan, bukan dibuang |
+| Air dilukis dengan sapuan yang meruncing, tanpa garis atau kotak | Ombak bergaris terlihat kasar |
+| Mengecat sofa, dinding, dan sprei belum dibuat, tetap di babak 3 | Ardy mengira sudah ada di Decorate, lalu meminta jangan diubah dulu |
 | Suara: halus dan hangat, nada memimpin, tidak selalu nyaring. Versi pertama diganti seluruhnya | Kata Ardy seperti radio rusak: desisnya terus-menerus dan bunyinya terlalu mendadak |
 | **Eat** di tombol yang sama, saat energi di bawah seperempat | Dibutuhkan tepat saat membuka tas terasa merepotkan |
 | Satu tombol yang berubah menurut tempat, di bawah menu: Decorate di kapal, Sea map di kemudi. Menggantikan "semua ada di menu" | Permintaan Ardy: yang penting di suatu tempat harus muncul di tempat itu. Hanya satu, supaya layar tetap tenang |

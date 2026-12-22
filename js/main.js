@@ -7,6 +7,7 @@ let lastFrame = 0,
 function frame(now) {
   requestAnimationFrame(frame); // asked for first: one bad frame may never stop the game
   const dt = Math.min(0.04, (now - lastFrame) / 1000 || 0);
+  if (now - lastFrame < 250) pace += (now - lastFrame - pace) * 0.05;
   lastFrame = now;
   if ($('modal').hidden) {
     checkHold();
@@ -14,6 +15,9 @@ function frame(now) {
     updateHero(dt);
     PIP.update(dt);
     FEEL.update(dt);
+    AIR.update(dt);
+    TIDE.update(dt);
+    WILD.update(dt);
     keepSandRules();
   } else {
     clearPressed();
@@ -34,6 +38,7 @@ function frame(now) {
     foldSlips($('modal').hidden ? hudTime : 0);
     hudTime = 0;
     updateHud();
+    showPace();
   }
   if ((saveTime += dt) > 5) {
     saveTime = 0;
@@ -138,6 +143,7 @@ Promise.all(PICTURES.map(loadPicture))
       },
     });
     DAY.init({
+      glint: TIDE.glint,
       player,
       ship,
       world,
@@ -251,6 +257,9 @@ window.game = {
   DECOR,
   PIP,
   FEEL,
+  AIR,
+  TIDE,
+  WILD,
   SOUND,
   FOLK,
   ROOMS,

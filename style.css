@@ -56,7 +56,7 @@ body {
   flex: none;
   width: var(--z);
   height: var(--z);
-  background: url(img/signs.webp) calc(var(--z) * -1 * var(--n)) 0 / calc(var(--z) * 23) var(--z) no-repeat;
+  background: url(img/signs.webp) calc(var(--z) * -1 * var(--n)) 0 / calc(var(--z) * 24) var(--z) no-repeat;
 }
 .sg.bag {
   --n: 0;
@@ -126,6 +126,9 @@ body {
 }
 .sg.mute {
   --n: 22;
+}
+.sg.gear {
+  --n: 23;
 }
 .ic {
   display: inline-block;
@@ -999,6 +1002,26 @@ body.building :is(#hud, #btns, #menu, #helm, #voyage, #toast) {
 .tabs .on {
   background: #e6c791;
   color: var(--ink);
+}
+/* settings: a name, its choices, a word about them */
+.setting {
+  display: grid;
+  grid-template-columns: 110px auto;
+  align-items: center;
+  gap: 2px 12px;
+  margin: 10px 0;
+}
+.setting small {
+  grid-column: 2;
+  color: var(--soft);
+}
+.setting .tabs button {
+  min-height: 44px;
+  min-width: 74px;
+}
+.setting.pace {
+  display: block;
+  color: var(--soft);
 }
 /* the logbook: two pages */
 .pages {

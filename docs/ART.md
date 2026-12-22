@@ -27,9 +27,10 @@ The numbers live in `art/kit/style.py`: 43 materials, the light, line, and shado
 | `plants.py`, `rooms.py`, `crops.py` | Every plant, wall, floor, and crop as one row of numbers |
 | `seats.py`, `kitchen.py`, `library.py`, `bedroom.py`, `garden.py`, `workshop.py`, `items.py` | Recipes by place, and the icons of the bag |
 | `creatures.py` | Pip in five parts (body dark and lit, claw, leg, eye), his pot, his icons. `js/pip.js` puts the parts together and moves them |
+| `wild.py` | Gulls, fish, dolphin, turtle, small boat, leaves: one row on `img/wild.webp`, in the order of `WILD`, which must match `PICS` in `js/wild.js` |
 | `boat.py` | A trial of the boat from outside: one room front, roof, and hull. Not in the game (`docs/PLAN.md`, release 1a3) |
 | `signs.py` | The interface: icons, frames, buttons, the watch, the sea map (`docs/UI.md`) |
-| `inside.py`, `outside.py` | The empty rooms; stall, tarp, crate, boards, clouds |
+| `inside.py`, `outside.py` | The empty rooms; stall, tarp, crate, boards, clouds, the moon, water plants |
 | `catalogue.py` | Loads all recipes |
 | `pack.py` | **Paints everything and puts it into the game** |
 | `pictures.py` | Small paintings to hang: a scene, a subject, a frame |

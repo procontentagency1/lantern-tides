@@ -4,7 +4,7 @@ actions (undo, turn, close) are one bold glyph each. The panels below are cut in
 
 from things import *
 
-ORDER = 'bag menu book map house chair full help anchor step crate undo turn check cross more cup hull reset sand sound soft mute'.split()
+ORDER = 'bag menu book map house chair full help anchor step crate undo turn check cross more cup hull reset sand sound soft mute gear'.split()
 
 
 def sign(n):
@@ -424,3 +424,15 @@ def _(L):
     L.shape(oval(18, 108, 7.4, 7.4), 'canvas', 0.8, line=0.4)  # a compass
     for a, m in ((0, 'red_cloth'), (90, 'walnut'), (180, 'walnut'), (270, 'walnut')):
         L.shape('M16.600 106.600L18 99L19.400 106.600Z', m, 0.5, line=0.2, turn=(a, 18, 108))
+
+
+@sign('gear')
+def _(L):
+    D = 'M'
+    for i in range(8):
+        for r, a in ((9.6, -0.27), (13.6, -0.2), (13.6, 0.2), (9.6, 0.27)):
+            t = i * np.pi / 4 + a + 0.2
+            D += f'{16 + r * np.cos(t):.2f} {16 + r * np.sin(t):.2f}L'
+    L.shape(D[:-1] + 'Z', 'brass', 0.6, form='dome')
+    L.shape(oval(16, 16, 6.6, 6.6), 'brass', 0.44, line=0.3)
+    L.shape(oval(16, 16, 3.6, 3.6), 'walnut', 0.24, line=0.4)
