@@ -436,7 +436,7 @@ Musik, stiker Bas, setengah peta, cahaya dari laut, trik, hewan lain, tas dan al
 | **Pewarna** (`repaint.py`) | Perabot | Lambung, dinding, atap | Semua baju |
 | **Pemeriksa** (`check.py`) | ✅ | 🔨 | 🔨 |
 
-**Keadaan sekarang, jujur:** ruangan sudah penuh di sistem ini. Karakter dan bagian luar kapal **belum**: keduanya masih potongan dari gambar asli, jadi belum bisa diganti bahan atau bentuknya. Warna polos baju sudah bisa diganti (`ART.look`).
+**Keadaan sekarang, jujur:** ruangan dan kapal sudah penuh di sistem ini. Karakter, kota, dan pulau **belum**: ketiganya masih potongan dari gambar asli. Warna polos baju sudah bisa diganti (`ART.look`).
 
 **Orang = satu baris.** Kerangka dan semua gerakan sudah dipakai bersama. Yang ditambahkan:
 
@@ -456,7 +456,7 @@ Musik, stiker Bas, setengah peta, cahaya dari laut, trik, hewan lain, tas dan al
 |---|---|---|
 | 1. Bagian belakang badan digambar dari angka: rambut, leher, lengan, tali | ✅ 1B | Ardy menilai belakangnya setara dengan depannya |
 | 2. Satu setelan kedua untuk karakter utama | Babak 3 | Semua gerakan jalan tanpa kode gerak baru |
-| 3. Satu orang baru dari satu baris, Tobi | Rilis 2b | Di bawah satu jam, dan lolos pemeriksa |
+| 3. Satu orang baru dari satu baris, Tobi | Rilis 2b, diusulkan maju ke 1c | Di bawah satu jam, dan lolos pemeriksa |
 | 4. Satu bangunan baru dari satu baris, warung Shell Islet | Rilis 1c | Bersebelahan dengan Marisol's tanpa terlihat beda gaya |
 | 5. Ruangan kapal dari luar dilukis ulang dengan kit | ✅ Rilis 1a3 | Dinding dan atap bisa dicat, dan Ardy menganggapnya setara yang sekarang |
 | 6. Baju untuk pemain: didapat, dijahit, dicat | Babak 3 | Punya lemari, dan ingin mengisi satu setelan lagi |
@@ -464,6 +464,44 @@ Musik, stiker Bas, setengah peta, cahaya dari laut, trik, hewan lain, tas dan al
 **Berhenti dan tinjau** kalau langkah 1 atau 2 terlihat lebih jelek daripada gambar aslinya. Gambar asli tetap dipakai sampai penggantinya setara.
 
 **Supaya sistemnya terus membaik,** tiap rilis: satu hal yang dibuat dua kali dijadikan bagian bersama, satu kesalahan yang ditemukan mata dijadikan pemeriksaan otomatis kalau bisa, dan waktu bungkus dicatat di sini.
+
+### Audit sistem aset dan gerak, 22 Desember 2026
+
+**Pertanyaan Ardy:** sebaik apa sistemnya untuk membuat dan mengubah aset ke depan? Harus sangat bagus, konsisten, murah, cepat, tahan rusak, dan makin ditambah makin baik.
+
+**Yang diperiksa:** semua lukisan dibuat ulang dari nol di folder kosong. 198 lukisan lolos pemeriksa, selesai dalam 30 detik, dan semua gambarnya **sama persis** dengan yang ada di game. Jadi tidak ada gambar kit yang bergantung pada keberuntungan atau berkas yang bisa hilang.
+
+| Bagian | Nilai | Sebabnya |
+|---|---|---|
+| Perabot, barang, tanaman, ruangan | 9 | Satu baris angka, bahan bisa ditukar, dibuat ulang persis sama |
+| Kapal dari luar | 8 | Bagian-bagian yang disusun. Belum menjadi satu baris per bangunan |
+| Gerak karakter utama | 8 | Satu kerangka, jalan sampai memanjat, dan 20 gerakan tangan. Gerakan baru cukup satu entri |
+| Kota, pulau, pohon | 3 | Potongan gambar asli. Tidak bisa diubah, dan sambungannya terlihat |
+| Orang baru | 3 | Kerangkanya siap, tapi **belum pernah dipakai orang kedua**. Badan dan bajunya masih menyatu dengan karakter utama |
+| Gerak hewan | 4 | Pip dan camar masing-masing punya kode gerak sendiri. Hewan ketiga berarti mulai dari awal lagi |
+| Penjaga mutu | 6 | Cahaya, garis, warna, dan tepi diperiksa. Daun mengambang, sambungan, dan perubahan yang tidak disengaja masih ditemukan dengan mata |
+
+Nilai 1 sampai 10 adalah penilaian yang mengerjakan, bukan ukuran.
+
+**Usulan: empat perbaikan, menempel pada rilis yang memang membutuhkannya.** Tidak ada proyek sistem yang berdiri sendiri, karena template yang dibuat sebelum ada pemakainya biasanya salah bentuk.
+
+| Perbaikan | Kapan | Isinya | Terbukti kalau |
+|---|---|---|---|
+| **1. Penjaga dan katalog** | Awal 1b1 | Membandingkan semua lukisan sebelum dan sesudah, lalu memperlihatkan hanya yang berubah. Satu halaman berisi semua bagian, bahan, dan keluarga yang sudah ada, dibuat sendiri dari kode. Pemeriksa baru: bagian yang mengambang | Mengubah satu bahan memperlihatkan tepat benda yang ikut berubah |
+| **2. Bangunan dan pohon** | 1b1 dan 1b2 | Satu bangunan = satu baris, dari bagian kapal di `house.py`. Satu pohon = satu baris, dengan tahap tumbuh, retak, dan tunggul | Bangunan kelima Lantern Harbor dibuat hanya dengan baris baru |
+| **3. Orang** | 1c, dimajukan dari 2b | `hero.js` dipisah: gerak di satu tempat, badan dan baju di tempat lain. Tobi jadi orang pertama dari satu baris | Tobi memakai semua gerakan tanpa kode gerak baru, dan Ardy menilai setara karakter utama |
+| **4. Gerak bersama** | Kapak di 1b2, hewan di 2c | Ayunan kapak dibuat sebagai pola, supaya cangkul, sabit, dan palu tinggal angka. Satu kerangka unggas dan satu kerangka kaki empat | Cangkul tidak butuh gerakan baru. Kucing dan kambing memakai kerangka yang sama |
+
+**Supaya makin ditambah makin baik,** empat aturan:
+
+1. Kesalahan yang ditemukan mata menjadi pemeriksaan otomatis, kalau bisa diukur. Sesudah itu tidak bisa terulang di aset mana pun.
+2. Bagian baru masuk rak bersama dan muncul di katalog, supaya aset berikutnya meminjam, bukan membuat lagi.
+3. Tiap keluarga harus punya **dua pemakai yang berbeda** sebelum disebut selesai.
+4. Aset baru dicatat waktunya. Kalau anggota kelima sebuah keluarga tidak lebih cepat dari yang kedua, bentuk keluarganya salah dan diperbaiki.
+
+**Risiko terbesar: orang.** 27 tokoh bergantung pada langkah 3, dan itu belum terbukti sama sekali. Karena itu dimajukan. Kalau hasilnya kalah dari gambar asli, orang tetap dibuat dari potret satu per satu, dan jumlah tokohnya yang ditinjau.
+
+**Status:** usulan, menunggu Ardy bersama lembar 1b.
 
 ### Biaya yang terukur
 
