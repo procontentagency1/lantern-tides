@@ -69,6 +69,9 @@ function tapAt(cx, cy) {
     wx = x + ship.x,
     F = !player.room && y > KEEL - 24 && DAY.driftAt(wx, y, clamp((30 * screenW) / innerWidth / scale, 36, 80));
   if (F) return hookDrift(F);
+  const finger = clamp((9 * screenW) / innerWidth / scale, 5, 14);
+  if (player.st !== 'helm' && PIP.at(wx, y, finger)) return PIP.call();
+  if (player.st !== 'helm' && PIP.tapGift(x, y)) return;
   const helm = Math.abs(x - helmX()) < 34 && y > DECK - 90 && y < DECK + 14;
   if (player.st === 'helm') {
     if (helm || (Math.abs(x - player.x) < 24 && y > DECK - 115 && y < DECK)) {
@@ -89,6 +92,7 @@ function tapAt(cx, cy) {
           s: r.s,
           f: () =>
             HERO.act('leave', () => {
+              SOUND.play('door_open');
               player.room = null;
               player.st = 'walk';
             }),

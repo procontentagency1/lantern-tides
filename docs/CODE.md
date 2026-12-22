@@ -48,6 +48,7 @@ For whoever changes the game. `AGENTS.md` has the rules; this file has the shape
 | `got`, `picked` | Drift hooked today; the day each gathering spot was last picked |
 | `dishes`, `gift`, `page` | Progress of the first logbook page |
 | `seen` | First times: `letter`, `harvest`, `water`, `salma` |
+| `pip` | `st` 0 not heard yet, 1 scratching, 2 out and hungry, 3 a friend; `fed`, `pet` the day it last happened; `dry` breakfasts without a find; `finds`; `gift` waiting by the bed; `home` where he was told to stay |
 | `day` | Only today: finds, earnings, and `u`, what was used once today |
 
 `DECOR` keeps a list per zone (`k` of a room, or `deck`) of `{ i: thing, x, y }`, with `off` for a lamp that is out, `h` for food on a table, `b` for goods in a crate, and `stash` for things in store: a list of the same objects without a place, so a thing keeps what it remembers. `stock(i)` counts, `take(i)` takes one out, `store(zone, thing)` puts one away.
@@ -84,7 +85,7 @@ All in the tables at the top of `day.js`.
 
 A row in `THINGS`: `id: T(name, place, action, options)`.
 
-- **Place:** `floor`, `rug`, `wall`, `ceil`, or `top` (stands on a surface, or on the floor).
+- **Place:** `floor`, `rug`, `wall`, `ceil`, `top` (stands on a surface, or on the floor), or `front` (small, nearer to us: it may stand before furniture, never before a door).
 - **Options:** `top` others can stand on it, `keep` the room needs it, `seat` height of a seat, `glow` where a lamp shines, `eat` energy.
 - **Actions** (`doing` and the table above it in `decor.js`):
 
@@ -98,6 +99,14 @@ A row in `THINGS`: `id: T(name, place, action, options)`.
 A new action is a function there that returns `{ s: sign text, act: gesture, f: what happens }`. It **must** change something or tell something. `tests/things.test.js` tries every thing.
 
 Things to make at a workbench or toolbox: `CRAFT`. What stands in a new room: `START`.
+
+## Sound, feel, and Pip
+
+- **A sound** is a row in `SOUNDS` in `sound.js`. `SOUND.play(name, { pitch, vol, pan })` plays it; each time a little different. `v` is how loud. No permission, no sound, no error: it starts with the first touch and stops when the tab is hidden. `lab/sound.html` gets a button by itself. `tests/sound.test.js` records every row and checks loudness, length, and that every name the game asks for exists.
+- **A kind of work** is a row in `HITS` in `feel.js`: how long the arm rests, how far the picture jumps, the sound, the bits. `FEEL.hit(kind, x, y, { loc, key })`; `loc` 1 is on the ship, 0 in the world, `key` names what sways. `FEEL.fly` sends a find to the bag; `gain` in `day.js` calls it. The number in the bag is right at once, the flight is only a picture.
+- `day.js` and `decor.js` reach both through `host` (`sound`, `hit`, `sway`, `fly`).
+- **Pip** walks exactly where the hero walked, a little behind (`trail` in `pip.js`), so he needs no route of his own. Call `PIP.settle()` after anything that moves the hero or the rooms in one jump. He is drawn by `PIP.draw` in three places: on deck, on land, in the open room.
+- When he is owed a label it comes from `PIP.option` (just greeted), then the room and its things, and last `PIP.nearby`.
 
 ## People and gestures
 

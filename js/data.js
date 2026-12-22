@@ -71,11 +71,30 @@ const firstLayout = () => [
   { t: 'nook', c: 5, s: 1 },
   { t: 'greenhouse', c: 6, s: 1 },
 ];
+/* ground: how his steps sound there; stone if nothing is said */
 const PORTS = [
-  { name: 'Fernwick', short: 'Fernwick', img: 'isle_a', x: -15300, y: 60, quay: [-15250, -14050], dock: -14750 },
-  { name: 'Gullrest Islet', short: '', img: 'islet_a', x: -7700, y: 60, quay: [-7690, -7050], dock: -8740 },
+  {
+    name: 'Fernwick',
+    short: 'Fernwick',
+    img: 'isle_a',
+    x: -15300,
+    y: 60,
+    quay: [-15250, -14050],
+    dock: -14750,
+    ground: 'sand',
+  },
+  {
+    name: 'Gullrest Islet',
+    short: '',
+    img: 'islet_a',
+    x: -7700,
+    y: 60,
+    quay: [-7690, -7050],
+    dock: -8740,
+    ground: 'sand',
+  },
   { name: 'Lantern Harbor', short: 'Lantern Harbor', img: 'harbour', x: -760, y: 60, quay: [-640, 2110] },
-  { name: 'Shell Islet', short: '', img: 'islet_b', x: 7400, y: 60, quay: [7410, 7890], dock: 6330 },
+  { name: 'Shell Islet', short: '', img: 'islet_b', x: 7400, y: 60, quay: [7410, 7890], dock: 6330, ground: 'sand' },
   { name: 'The Breakwater', short: 'Breakwater', img: 'isle_b', x: 15100, y: 60, quay: [15150, 16350], dock: 14330 },
 ];
 const FOLK = [

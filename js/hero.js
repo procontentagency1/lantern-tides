@@ -689,6 +689,30 @@ const makeFigure = ART => {
         }
       },
     },
+    /* down on one side of a small friend, a hand on his shell */
+    pet: {
+      d: 1.7,
+      at: 0.4,
+      yaw: 70,
+      side: true,
+      f(o, t) {
+        const c = sm(t / 0.24) * (1 - sm((t - 0.78) / 0.22)),
+          q = sin(t * 19) * 2.2 * sm((t - 0.25) / 0.1) * (1 - sm((t - 0.7) / 0.1)),
+          i = s.side > 0 ? 1 : 0,
+          j = 1 - i,
+          to = s.aim || { x: 26 * s.side, u: 26 };
+        o[`g${i}`] = mix(0.3, 0.15, c);
+        o.hu = mix(o.hu, 28, c);
+        o.lean += 0.5 * c;
+        o.hf = -5 * c;
+        o.nod -= 0.12 * c;
+        o.a0f += 6 * c;
+        o.a1f -= 6 * c;
+        meet(o, i, s.side * (cl(abs(to.x), 18, 28) + q), cl(to.u, 20, 40) + 6 + abs(q) * 0.3, null, 70, c, i ? 4 : -4);
+        o[`h${j}f`] = mix(o[`h${j}f`], 13, c);
+        o[`h${j}u`] = mix(o[`h${j}u`], 34, c);
+      },
+    },
     hook: {
       d: 1.25,
       at: 0.3,
@@ -941,7 +965,7 @@ const makeFigure = ART => {
                   : 'wIdle';
     /* acted moments run their effect part-way through, like a real hand reaching the thing */
     if (cur) {
-      cur.t += dt / cur.A.d;
+      if (!env.still) cur.t += dt / cur.A.d; // his arm rests a moment on what it met (js/feel.js)
       if (!cur.fired && cur.t >= cur.A.at) {
         cur.fired = true;
         const f = cur.fn;

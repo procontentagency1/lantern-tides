@@ -62,6 +62,9 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `decor.js` | `DECOR`: every thing in rooms and on deck, how it is placed, what it does |
 | `day.js` | `DAY`: the day, energy, coins, beds, cooking, people, shops, goals, logbook |
 | `core.js`, `data.js` | Helpers; sizes, `ROOMS`, `PORTS`, `FOLK` |
+| `sound.js` | `SOUND`: every sound as one row, made by code; the sea, gulls, crickets, engine |
+| `feel.js` | `FEEL`: what happens when a hand meets a thing, and the find that flies into the bag |
+| `pip.js` | `PIP`: the crab, his pot, following, staying, what he leaves |
 | `sandbox.js` | The sandbox: jump to any moment or place, with a save of its own |
 | `state.js`, `save.js`, `layout.js` | What is true now; saving; the rules for placing rooms |
 | `pictures.js`, `keys.js`, `interface.js` | Loading pictures; keyboard; signs and panels |
@@ -90,6 +93,7 @@ Shapes, names, and step-by-step recipes are in `docs/CODE.md`. Good to know:
 | A picture | A row in an existing family first (`docs/ART.md`); a new drawing only when no family fits |
 | A place | A row in `PORTS` (`data.js`), its people in `FOLK` |
 | An item, dish, or crop | A row in the tables at the top of `day.js` |
+| A sound, or a kind of work | A row in `SOUNDS` (`sound.js`) or `HITS` (`feel.js`) |
 
 ### Saves
 

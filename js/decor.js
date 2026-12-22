@@ -4,7 +4,8 @@
 'use strict';
 const DECOR = (() => {
   const { k: K, G, at: ART } = DECOR_ART;
-  /* t: floor, rug, wall, ceil, top (stands on a surface or the floor). do: what a touch does. top: things can stand on it */
+  const FRONT = -4; // small things stand nearer to us, in front of the furniture
+  /* t: floor, front, rug, wall, ceil, top (stands on a surface or the floor). do: what a touch does. top: things can stand on it */
   const T = (n, t, act, o) => ({ n, t, do: act, ...o });
   const THINGS = {
     stove: T('Stove', 'floor', 'cook', { keep: 1 }),
@@ -63,6 +64,7 @@ const DECOR = (() => {
     tree: T('Potted tree', 'floor', 'plant'),
     vase: T('Vase of flowers', 'top', 'plant'),
     flowerbox: T('Flower box', 'top', 'plant'),
+    pippot: T('Pip’s pot', 'front', 'pot', { off: 1, keep: 1 }),
   };
   const ROOM = {
       kitchen: [440, 380],
@@ -84,7 +86,7 @@ const DECOR = (() => {
     bedroom:
       'winB 14 44,bigplant 40,nightstand 149,tablelamp 152 60,books 184 60,rugR 184,bed 208,painting 256 98,hanglamp 312 150',
     greenhouse:
-      'can 98,trough 134,hanglamp 194 150,plank 290 92,smallplant 292 120,smallplant 334 120,bigplant 286,tree 362',
+      'can 98,trough 134,hanglamp 194 150,plank 290 92,smallplant 292 120,smallplant 334 120,bigplant 286,tree 362,pippot 266',
     workshop:
       'toolboard 24 62,workbench 18,blueprint 36 60,toolbox 112 60,candle 95 60 off,window 166 84,bigcrate 160,smallcrate 164 60,rack 214,stool 266,hanglamp 246 150',
     storeroom:
@@ -169,6 +171,7 @@ const DECOR = (() => {
     const t = D(o).t;
     if (t === 'floor') return 0;
     if (t === 'rug') return -11;
+    if (t === 'front') return FRONT;
     if (t === 'ceil') return TALL - h(o);
     if (t === 'wall') return Math.max(18, Math.min(TALL - 2 - h(o), o.y));
     let y = 0;
@@ -200,7 +203,13 @@ const DECOR = (() => {
           ? x > 2 && y > 2
           : t === 'rug' && u === 'rug'
             ? x > 6
-            : !hang(t) && !hang(u) && t !== 'rug' && u !== 'rug' && x > 3 && Math.abs(o.y - q.y) < 2
+            : !hang(t) &&
+              !hang(u) &&
+              t !== 'rug' &&
+              u !== 'rug' &&
+              (t === 'front') === (u === 'front') &&
+              x > 3 &&
+              Math.abs(o.y - q.y) < 2
       )
         return 'That spot is taken.';
     }
@@ -274,7 +283,7 @@ const DECOR = (() => {
     spr(c, n, x, y, flip);
     c.globalAlpha = a;
   };
-  const RANK = { rug: 0, wall: 1, ceil: 2, floor: 3, top: 4 };
+  const RANK = { rug: 0, wall: 1, ceil: 2, floor: 3, top: 4, front: 5 };
   const order = L => [...L].sort((a, b) => RANK[D(a).t] - RANK[D(b).t] || a.y - b.y);
   function one(c, Z, o) {
     const x = Z.x0 + o.x,
@@ -300,7 +309,8 @@ const DECOR = (() => {
   }
   const draw = (c, r) => {
     const Z = zone(r);
-    for (const o of order(list(r))) one(c, Z, o);
+    for (const o of order(list(r)))
+      if (o.i !== 'pippot' || !host.potOpening()) host.sway(c, o, Z.x0 + mid(o), Z.y0 - o.y, () => one(c, Z, o));
   };
   /* the room opens out from its own wall when you step in: k runs from 0 (closed) to 1 */
   function inside(c, r, k) {
@@ -382,7 +392,7 @@ const DECOR = (() => {
     o.w = S.n;
     o.g = (o.g || 0) + 1;
     const Z = zone(r);
-    host.drops(Z.x0 + mid(o), Z.y0 - o.y - h(o) * 0.6, 26);
+    host.hit('water', Z.x0 + mid(o), Z.y0 - o.y - h(o) * 0.6, { key: o });
     if (o.g >= 3) {
       o.g = 0;
       const k = ['s_radish', 's_lettuce', 's_potato'][(S.n + Math.round(o.x)) % 3];
@@ -408,6 +418,7 @@ const DECOR = (() => {
       act: 'reach',
       f: () => {
         o.off ? delete o.off : (o.off = 1);
+        host.sound(o.off ? 'lamp_off' : 'lamp_on');
         if (r === 'deck') host.redraw();
         host.save();
       },
@@ -417,6 +428,7 @@ const DECOR = (() => {
       x: mid(o),
       f: () => {
         const Z = zone(r);
+        host.sound('chair');
         host.sit(Z.x0 + mid(o), Z.y0, D(o).seat * G, o.f ? -1 : 1);
       },
     }),
@@ -439,6 +451,7 @@ const DECOR = (() => {
         const u = today();
         if (u.spice) return host.toast('One pinch a day is plenty.');
         u.spice = 1;
+        host.sound('shell');
         host.save();
         host.toast('In your pocket. The next dish you cook gives 8 energy while you taste it.', 4);
       },
@@ -452,6 +465,7 @@ const DECOR = (() => {
         if (u[k]) return host.toast('Leave some for tomorrow.');
         if (!host.feed(D(o).eat)) return host.toast('Not hungry right now.');
         u[k] = 1;
+        host.sound('soft');
         host.save();
         host.toast(`+${D(o).eat} energy.`);
       },
@@ -462,6 +476,7 @@ const DECOR = (() => {
       f: () => {
         const S = host.state();
         if (!S.seen.drawer) {
+          host.sound('drawer');
           S.seen.drawer = 1;
           host.give('coins', 15);
           host.save();
@@ -504,6 +519,7 @@ const DECOR = (() => {
       act: 'reach',
       f: () => {
         const B = (o.b ||= {});
+        host.sound('drawer');
         host.panel(
           'chest',
           () => {
@@ -572,6 +588,7 @@ const DECOR = (() => {
           4.5,
         ),
     }),
+    pot: () => host.usePot(),
     ring: () => ({
       s: 'Life ring',
       act: 'look',
@@ -657,7 +674,7 @@ const DECOR = (() => {
       const d =
         Math.max(0, Math.abs(px - Z.x0 - mid(o)) - Math.max(0, w(o) / 2 - 16)) +
         (D(o).do === 'sleep' || D(o).do === 'cook' || D(o).do === 'grow' ? -4 : 0) +
-        (t === 'wall' ? 5 : 0);
+        (t === 'wall' || t === 'front' ? 5 : 0);
       if (d < reach && d < m) {
         m = d;
         b = o;
@@ -697,6 +714,7 @@ const DECOR = (() => {
   return {
     THINGS,
     CRAFT,
+    FRONT,
     G,
     init(x) {
       host = x;

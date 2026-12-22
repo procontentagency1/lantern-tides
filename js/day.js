@@ -24,7 +24,7 @@ const DAY = (() => {
     chowder: { n: 'Clam chowder', sell: 140, eat: 48, dish: 1 },
   };
   const ICONS =
-    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star'.split(
+    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw'.split(
       ' ',
     );
   const CROPS = { radish: 4, lettuce: 5, potato: 6 }; // watered nights until ripe
@@ -72,13 +72,13 @@ const DAY = (() => {
     gift: false,
     page: false,
     seen: {},
+    pip: { st: 0 }, // 0 not heard yet, 1 scratching, 2 out and hungry, 3 a friend; home, gift, fed, pet, dry, finds: js/pip.js
     day: { got: {}, crop: 0, coins: 0 },
   });
   const bed = (c, d = 0) => ({ c, d, w: false });
   let state = fresh(),
     host = null,
     drift = [],
-    pops = [],
     tarp = 0,
     chain = 0;
   const has = k => (k === 'coins' ? state.coins : state.inv[k] || 0);
@@ -105,7 +105,7 @@ const DAY = (() => {
   function gain(k, n, x, y, loc) {
     give(k, n);
     state.day.got[k] = (state.day.got[k] || 0) + n;
-    pops.push({ k, s: '+' + n, x, y, loc, t: 0 });
+    host.fly(k, n, x, y, loc);
   }
 
   /* ---------- the sea brings new things every night ---------- */
@@ -166,6 +166,7 @@ const DAY = (() => {
     p.dir = o.x < heroX() ? -1 : 1;
     o.st = 1;
     o.t = 0;
+    host.sound('cast');
     host.HERO.act('hook', () => {
       spend(COST.hook);
     });
@@ -212,6 +213,10 @@ const DAY = (() => {
           x: Z.x0 + Math.max(26, Math.min(414, bedX(i) - side * (k === 'water' ? 30 : 20))),
           f: () => {
             p.dir = side;
+            if (k === 'pull') {
+              host.sound('tug');
+              host.wobble('bed' + i, 0.5); // it gives a little before it comes
+            }
             host.HERO.act(
               k === 'water' ? 'pour' : 'pluck',
               () => {
@@ -221,20 +226,20 @@ const DAY = (() => {
                   state.beds[i].w = true;
                   spend(wet());
                   state.seen.water = 1;
-                  host.drops(wx, y - 8, 14);
+                  host.hit('water', wx, y - 8, { key: 'bed' + i });
                 }
                 if (k === 'sow') {
                   take(seed);
                   state.beds[i] = bed(ITEMS[seed].seed);
                   spend(COST.sow);
-                  host.dust(wx, y + 4);
+                  host.hit('sow', wx, y + 4, { key: 'bed' + i });
                 }
                 if (k === 'pull') {
+                  host.hit('pull', wx, y + 2);
                   gain(state.beds[i].c, 1, wx, y - 20, 1);
                   state.beds[i] = null;
                   state.day.crop++;
                   state.seen.harvest = 1;
-                  host.dust(wx, y + 4);
                 }
                 host.save();
                 go();
@@ -443,12 +448,14 @@ const DAY = (() => {
           return true;
         }
         if (v === 'supper') {
+          host.sound('dish');
           state.coins -= 35;
           state.energy = Math.min(ENERGY, state.energy + 30);
         }
         if (v === 'buy' || v === 'buyfive') {
           const n = v === 'buy' ? 1 : 5;
           state.coins -= ITEMS[k].buy * n;
+          host.sound('coin', { pitch: 0.75 });
           give(k, n);
         }
         if (v === 'sell' || v === 'sellall') {
@@ -456,6 +463,7 @@ const DAY = (() => {
             c = price(k) * n;
           take(k, n);
           state.coins += c;
+          host.sound('coin');
           state.day.coins += c;
         }
       },
@@ -480,6 +488,7 @@ const DAY = (() => {
           }
           for (const [k, n] of Object.entries(REPAIR)) take(k, n);
           state.kitchen = 1;
+          host.sound('goal');
           host.redraw();
           host.save();
           host.closeModal();
@@ -515,6 +524,7 @@ const DAY = (() => {
       (v, k) => {
         host.closeModal();
         host.player.dir = 1;
+        host.sound('stir');
         host.HERO.act('stir', () => {
           if (!all(DISHES[k])) return;
           for (const [i, n] of Object.entries(DISHES[k])) take(i, n);
@@ -619,7 +629,7 @@ const DAY = (() => {
         .map(s => li(s))
         .join(
           '',
-        )}</ul></div><div><h3>Page 1 · The Galley</h3><ul>${li('Repair the kitchen', state.kitchen === 3)}${PAGE()
+        )}</ul></div><div><h3>Page 1 · The Galley${state.pip.st === 3 ? `<i class="print" title="Pip was here">${icon('claw', 30)}</i>` : ''}</h3><ul>${li('Repair the kitchen', state.kitchen === 3)}${PAGE()
         .map(q => li(q[0] + (q[2] > 1 ? ` · ${q[1]}/${q[2]}` : ''), q[1] >= q[2]))
         .join(
           '',
@@ -631,6 +641,7 @@ const DAY = (() => {
     const kit = host.ship.rooms.some(r => r.t === 'kitchen');
     if (!kit) return 'Put the kitchen back with Arrange';
     if (!state.seen.harvest && state.beds.some(ripe)) return 'Harvest the ripe radish in the greenhouse';
+    if (host.pip.goal()) return host.pip.goal();
     if (!state.seen.water) return 'Water the plants in the greenhouse';
     if (state.kitchen === 0)
       return all(REPAIR)
@@ -689,6 +700,7 @@ const DAY = (() => {
         )}</ul>${dry ? `<p class="hint">${dry} plant${dry > 1 ? 's are' : ' is'} still dry. ${dry > 1 ? 'They' : 'It'} can wait.</p>` : ''}</div></div><div class="foot">${btn('sleep', 'Sleep', false, true)}</div>`,
       () => {
         host.closeModal();
+        host.sound('bed');
         host.fade(() => dawn(false));
       },
     );
@@ -711,10 +723,13 @@ const DAY = (() => {
     state.energy = (late ? Math.round(ENERGY * 0.75) : ENERGY) + morning.e;
     host.world.hour = DAWN;
     tide();
+    const left = host.pip.dawn();
     host.redraw();
     host.bed();
+    host.pip.settle();
     host.save();
-    const L = [...morning.L];
+    host.sound('morning');
+    const L = [...left, ...morning.L];
     if (state.kitchen === 2) L.push(['star', 'The kitchen is ready. Pull off the tarp!']);
     if (sum)
       L.push([
@@ -747,15 +762,18 @@ const DAY = (() => {
       host.world.hour = LATE;
       host.fade(() => dawn(true));
     }
-    for (let i = pops.length; i--; ) if ((pops[i].t += dt) > 1.5) pops.splice(i, 1);
     if (tarp > 0) tarp = Math.max(0, tarp - dt / 0.9);
     for (let i = drift.length; i--; ) {
       const o = drift[i];
-      o.t += dt;
+      if (!o.st || !host.stillness()) o.t += dt;
       if (!o.st) continue;
       if (o.t > 0.34 && o.t < 0.46) {
         o.x0 = o.x;
         o.y0 = o.y;
+        if (!o.hit) {
+          o.hit = 1;
+          host.hit('snag', o.x, o.y, { loc: 0 });
+        }
       }
       if (o.t >= 0.46) {
         const h = hand(),
@@ -765,6 +783,8 @@ const DAY = (() => {
         o.y = o.y0 + (h.y - o.y0) * e - Math.sin(k * Math.PI) * 60;
         if (k > 0.06 && !o.wet) {
           o.wet = 1;
+          host.sound('splash');
+          host.sound('reel');
           host.splash(o.x0, o.y0);
         }
       }
@@ -781,6 +801,7 @@ const DAY = (() => {
   }
   const h0 = () => ({ x: heroX(), y: host.player.y - 118 });
   const wanted = k =>
+    (k === 'kelp' && state.pip.st === 2 && !has(k)) ||
     (state.kitchen === 0 && REPAIR[k] > has(k)) ||
     (state.kitchen === 3 &&
       !state.page &&
@@ -846,25 +867,6 @@ const DAY = (() => {
       }
     }
   }
-  function drawTop(g, bx, by) {
-    for (const o of pops) {
-      const k = o.t / 1.5,
-        e = 1 - (1 - k) ** 3,
-        x = o.x + (o.loc ? bx : 0),
-        y = o.y + (o.loc ? by : 0) - 34 * e;
-      g.globalAlpha = Math.min(1, (1 - k) * 3);
-      pic(g, o.k, x - 12, y, 34);
-      g.font = '700 17px Bitter, Georgia, serif';
-      g.textBaseline = 'middle';
-      g.textAlign = 'left';
-      g.lineWidth = 4;
-      g.strokeStyle = '#3a2415';
-      g.strokeText(o.s, x + 5, y);
-      g.fillStyle = '#fff6cf';
-      g.fillText(o.s, x + 5, y);
-      g.globalAlpha = 1;
-    }
-  }
   function drawBeds(c, x, y, G) {
     // x, y: top left of the trough
     c.save();
@@ -878,7 +880,9 @@ const DAY = (() => {
       c.fill();
       if (!b) return;
       const s = ripe(b) ? 3 : b.d >= CROPS[b.c] - 1 ? 2 : b.d > 0 ? 1 : 0;
-      c.drawImage(host.images.plants, s * 72, Object.keys(CROPS).indexOf(b.c) * 132, 72, 132, q - 12, -39.5, 24, 44);
+      host.sway(c, 'bed' + i, q, 3, () =>
+        c.drawImage(host.images.plants, s * 72, Object.keys(CROPS).indexOf(b.c) * 132, 72, 132, q - 12, -39.5, 24, 44),
+      );
     });
     c.restore();
   }
@@ -901,6 +905,7 @@ const DAY = (() => {
     tarp = 1;
     host.redraw();
     host.save();
+    host.hit('tarp', 0, 0);
     host.dustRow(host.roomX(r), host.roomY(r), 275);
     host.toast('The kitchen works again. Go in and cook something!', 4.5);
   }
@@ -935,7 +940,8 @@ const DAY = (() => {
           if (!nodeUp(o)) return;
           spend(COST.pick);
           state.picked[o.id] = state.n;
-          gain(o.k, 1, o.x, host.DECK - 70, 0);
+          host.hit(['clam', 'glass'].includes(o.k) ? 'dig' : 'pick', o.x, host.DECK - 6, { loc: 0 });
+          gain(o.k, 1, o.x, host.DECK - 26, 0);
           host.save();
         },
       }
@@ -973,13 +979,13 @@ const DAY = (() => {
     load,
     begin() {
       tide();
+      host.pip.settle();
       if (!state.seen.letter) letter();
     },
     pack: () => state,
     tick,
     drawLand,
     drawSea,
-    drawTop,
     drawBeds,
     drawKitchen,
     door,
@@ -990,6 +996,9 @@ const DAY = (() => {
     work,
     hook,
     near,
+    /* something adrift that the goal asks for, near enough to see */
+    wantedNear: far => drift.find(o => !o.st && wanted(o.k) && Math.abs(o.x - heroX()) < far),
+    glint,
     driftAt,
     bag,
     crate,

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lantern Tides: every sound</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 12px 16px 40px;
+        font:
+          16px/1.4 Georgia,
+          serif;
+        color: #3a2415;
+        background: #f3dfb4;
+      }
+      h1 {
+        margin: 0;
+        font-size: 20px;
+      }
+      #all {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+        gap: 8px;
+        margin-top: 10px;
+      }
+      button {
+        min-height: 46px;
+        font: inherit;
+        color: inherit;
+        background: #fff4d6;
+        border: 2px solid #5a3720;
+        border-radius: 8px;
+      }
+      button:active {
+        background: #e6c791;
+      }
+      button.wide {
+        padding: 0 14px;
+        background: #cfe3d2;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Every sound of Lantern Tides</h1>
+    <p>
+      Tap to hear it. Tell Claude the name and one word: good, change, or drop. Each one is a little different every
+      time.
+    </p>
+    <button class="wide" id="row">Harvest a row of six</button>
+    <button class="wide" id="sea">Sea: off</button>
+    <button class="wide" id="boat">Under way: off</button>
+    <div id="all"></div>
+    <script src="../js/sound.js"></script>
+    <script>
+      const at = id => document.getElementById(id);
+      for (const name in SOUND.SOUNDS) {
+        const b = document.createElement('button');
+        b.textContent = name.replace('_', ' ');
+        b.onclick = () => SOUND.play(name);
+        at('all').append(b);
+      }
+      at('row').onclick = () =>
+        SCALE.slice(0, 6).forEach((pitch, i) =>
+          setTimeout(() => {
+            SOUND.play('pull', { pitch });
+            setTimeout(() => SOUND.play('crop', { pitch }), 450);
+          }, i * 620),
+        );
+      let sea = false,
+        boat = false;
+      const say = () => {
+        at('sea').textContent = 'Sea: ' + (sea ? 'on' : 'off');
+        at('boat').textContent = 'Under way: ' + (boat ? 'on' : 'off');
+      };
+      at('sea').onclick = () => ((sea = !sea), say());
+      at('boat').onclick = () => ((sea = boat = !boat), say());
+      setInterval(() => sea && SOUND.mood({ dt: 0.1, inside: false, speed: boat ? 0.8 : 0, night: 0, shore: 1 }), 100);
+    </script>
+  </body>
+</html>

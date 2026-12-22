@@ -12,6 +12,8 @@ function frame(now) {
     checkHold();
     update(dt);
     updateHero(dt);
+    PIP.update(dt);
+    FEEL.update(dt);
     keepSandRules();
   } else {
     clearPressed();
@@ -20,6 +22,14 @@ function frame(now) {
   }
   moveCamera(dt);
   draw();
+  const at = player.x + (player.on === 'ship' ? ship.x : 0);
+  SOUND.mood({
+    dt,
+    inside: !!player.room,
+    speed: Math.abs(ship.v) / 330,
+    night: nightNow(),
+    shore: clamp(1.4 - Math.min(...PORTS.map(q => Math.max(q.quay[0] - at, at - q.quay[1], 0))) / 1200, 0, 1),
+  });
   if ((hudTime += dt) > 0.15) {
     foldSlips($('modal').hidden ? hudTime : 0);
     hudTime = 0;
@@ -50,7 +60,11 @@ Promise.all(PICTURES.map(loadPicture))
       bowX,
       USE,
       toast,
-      drops,
+      sound: SOUND.play,
+      hit: FEEL.hit,
+      sway: FEEL.sway,
+      usePot: PIP.usePot,
+      potOpening: () => PIP.opening,
       night: nightNow,
       perform,
       state: () => DAY.state,
@@ -138,27 +152,19 @@ Promise.all(PICTURES.map(loadPicture))
       closeModal,
       travel,
       save: saveGame,
-      drops,
+      sound: SOUND.play,
+      hit: FEEL.hit,
+      wobble: FEEL.wobble,
+      sway: FEEL.sway,
+      fly: FEEL.fly,
+      stillness: () => FEEL.still,
+      pip: PIP,
       puff,
       redraw: () => (shipDirty = true),
       fading: () => !!fadeAction,
       still: () => SANDBOX && sandRules.clock,
       fade: f => {
         fadeAction = f;
-      },
-      dust: (x, y) => {
-        for (let i = 0; i < 5; i++)
-          addParticle({
-            x: x + Math.random() * 14 - 7,
-            y,
-            vx: Math.random() * 30 - 15,
-            vy: -30 * Math.random(),
-            g: 160,
-            life: 0.5,
-            r: 2,
-            c: '#7a5434',
-            loc: 1,
-          });
       },
       dustRow: (x, y, w) => {
         for (let i = 0; i < 40; i++)
@@ -243,6 +249,9 @@ window.game = {
   world,
   DAY,
   DECOR,
+  PIP,
+  FEEL,
+  SOUND,
   FOLK,
   ROOMS,
   toShip,

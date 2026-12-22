@@ -14,7 +14,11 @@ function draw() {
     B = U + viewH,
     day = skyLight(),
     night = nightNow(day);
-  const world = () => ctx.setTransform(scale, 0, 0, scale, -L * scale, -U * scale);
+  /* a jolt moves the picture by a pixel or two; never when the player asked for less movement */
+  const jolt = FEEL.jolt > 0.05 ? FEEL.jolt * Math.min(devicePixelRatio || 1, 2) : 0,
+    jx = jolt * Math.sin(time * 71),
+    jy = jolt * Math.cos(time * 53);
+  const world = () => ctx.setTransform(scale, 0, 0, scale, -L * scale + jx, -U * scale + jy);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'medium';
   world();
@@ -127,6 +131,7 @@ function draw() {
     drawFlag(ctx);
     if (!arranging) {
       for (const r of ship.rooms) if (r.open > 0.01) drawDoor(ctx, r);
+      if (!anyRoomOpen()) PIP.draw(ctx, 'deck');
       if (player.on === 'ship' && !anyRoomOpen()) drawHero(player.x, player.y);
     }
     drawShipFront(ctx, true);
@@ -155,6 +160,7 @@ function draw() {
       ctx.globalAlpha = 1;
     }
     DAY.drawLand(ctx, L, R, time);
+    if (!arranging) PIP.draw(ctx, 'land');
     if (player.on === 'land' && !arranging) drawHero(player.x, player.y);
     if (!arranging) DAY.drawSea(ctx, L, R, time);
     /* a room you are in opens out over the boat; the rest steps back into shade */
@@ -178,6 +184,7 @@ function draw() {
     ctx.translate(bx, by);
     for (const r of ship.rooms) if (r.a < 1) DECOR.inside(ctx, r, 1 - r.a);
     if (decorZone) drawMarks();
+    for (const r of ship.rooms) if (r.a < 0.5 && !decorZone) PIP.draw(ctx, r);
     if (player.on === 'ship' && !decorZone) drawHero(player.x, player.y);
     for (const o of particles) if (o.loc) drawParticle(o);
     ctx.restore();
@@ -188,7 +195,6 @@ function draw() {
     ctx.restore();
   }
   for (const o of particles) if (!o.loc) drawParticle(o);
-  DAY.drawTop(ctx, bx, by);
 
   /* time of day */
   if (night > 0.01 || day[2] < 250) {
@@ -225,6 +231,10 @@ function draw() {
       for (const [q, v] of m.lamps) lamp(x + q, y + v, 74, n);
     }
     for (const [x, y, r] of DECOR.lights('deck')) lamp(bx + x, by + y, r, n);
+    for (const on of ['ship', 'land']) {
+      const q = PIP.light(on, null);
+      if (q) pool(q[0] + (on === 'ship' ? bx : 0), q[1], q[2], q[2], n * 0.8);
+    }
     lamp(bx + 399, 493 + by, 70, n); // by the stairs at the stern
     for (const r of ship.rooms)
       if (r.a < 1) {
@@ -238,6 +248,7 @@ function draw() {
       if (a < 0.01) continue;
       const q = DECOR.frame(r),
         N = DECOR.lights(r),
+        pip = PIP.light('ship', r.k),
         glass = r.t === 'greenhouse';
       lightCtx.save();
       lightCtx.beginPath();
@@ -261,6 +272,7 @@ function draw() {
         lightCtx.fillRect(bx + q.x, q.y + by, q.w, q.h);
       }
       lightCtx.globalAlpha = a;
+      if (pip) pool(bx + pip[0], by + pip[1], pip[2] * 1.3, pip[2] * 1.1, a * n * 0.8);
       for (const [x, y, R0] of N) {
         pool(bx + x, by + y + 10, R0 * 1.5, R0 * 1.25, a * n * 0.95);
         bulbs.push([bx + x, by + y, a * n]);
@@ -302,6 +314,11 @@ function draw() {
     ctx.globalCompositeOperation = 'source-over';
   }
   world();
+  if (FEEL.flights.length) {
+    const q = $('bBag').getBoundingClientRect(),
+      k = screenW / innerWidth / scale;
+    FEEL.draw(ctx, bx, by, { x: L + (q.left + q.width / 2) * k, y: U + (q.top + q.height / 2) * k }, 22 * k);
+  }
   if (arranging) drawArrange(L, U, R);
   else {
     drawTapMarker();

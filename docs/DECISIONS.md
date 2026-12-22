@@ -6,6 +6,8 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| Lembar rilis 1a disetujui: suara, rasa kena, Pip | Membuat pekerjaan harian terasa enak sebelum isinya ditambah |
+| Temuan pertama Pip pasti, sesudahnya 40% *(dipilih saat membangun, belum dinilai Ardy)* | Sekali melihat hubungannya, pemain memberi makan karena ingin |
 | Mode sandbox lewat `?sandbox`, dengan simpanan terpisah. Tiap rilis menambahkan isinya ke sana | Ardy mencoba fitur tanpa bermain dari awal, dan permainan aslinya aman |
 | Jalan dan lari 15% lebih cepat | Permintaan Ardy. Langkahnya ikut lebih panjang, supaya kepala tidak mengangguk cepat |
 | Turun ke kota atau pulau jadi langkah terpisah, dan tempatnya punya layar sendiri. Rinciannya di [PLAN.md](PLAN.md) | Kapal menutupi kota, dan tempatnya terasa kecil |

@@ -46,10 +46,18 @@ function moveDoors(dt) {
   for (const r of ship.rooms) {
     if (r === doorRoom && HERO.doing === 'door') {
       const t = HERO.s.pt;
+      if (!r.open && t > 0.1) SOUND.play('door_open');
       r.open = 0.3 * smooth((t - 0.44) / 0.26) + 0.7 * smooth((t - 0.66) / 0.34);
-    } else if (r.open && player.room !== r) r.open = Math.max(0, r.open - dt * 2.6);
+    } else if (r.open && player.room !== r) {
+      r.open = Math.max(0, r.open - dt * 2.6);
+      if (!r.open) SOUND.play('door_shut');
+    }
   }
 }
+/* what is under his feet */
+const footing = q =>
+  q.on === 'land' ? 'step_' + (quayAt(q.x)?.ground || 'stone') : q.room ? 'step_floor' : 'step_wood';
+let lastRung = 0;
 function updateHero(dt) {
   const a = dt ? (ship.v - lastShipSpeed) / dt : 0;
   lastShipSpeed = ship.v;
@@ -61,9 +69,13 @@ function updateHero(dt) {
     }
   }
   moveDoors(dt);
-  const lad = player.st === 'climb' && ladderAt();
+  const lad = player.st === 'climb' && ladderAt(),
+    rung = Math.round(player.y / 21.3);
+  if (lad && rung !== lastRung) SOUND.play('rung');
+  lastRung = rung;
   HERO.update(dt, player, ship, {
     calm,
+    still: FEEL.still,
     shipA: a,
     gaze,
     hold: !!hold,
@@ -72,8 +84,14 @@ function updateHero(dt) {
     skid: q => addDust(q.x + Math.sign(q.vx) * 12, q.y, 2, 0.7),
     rail: lad && !ship.rooms.some(r => r.t === 'ladder' && r.c === lad.c && r.s === lad.s + 1) ? 184 : 0,
     ladder: lad ? roomY(lad) : 0,
-    step: (q, run) => run > 0.7 && !q.room && addDust(q.x - q.dir * 6, q.y, 1, 0.5),
-    land: (q, k) => addDust(q.x, q.y, 6, k),
+    step: (q, run) => {
+      SOUND.play(footing(q), { vol: 0.75 + 0.35 * run });
+      if (run > 0.7 && !q.room) addDust(q.x - q.dir * 6, q.y, 1, 0.5);
+    },
+    land: (q, k) => {
+      SOUND.play('land', { vol: k });
+      addDust(q.x, q.y, 6, k);
+    },
   });
 }
 /* wooden sign in the world */

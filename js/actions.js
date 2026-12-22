@@ -39,13 +39,16 @@ const docked = () => Math.abs(ship.v) < 3 && ship.thr === 0;
 function nearbyAction() {
   if (player.st === 'helm') return { x: player.x, y: player.y, s: 'Let go of the helm', f: () => (player.st = 'walk') };
   if (player.st === 'climb') return null;
+  if (PIP.showing) return null;
+  const small = PIP.option() || PIP.giftNear();
+  if (small) return small;
   if (player.on === 'land') {
     const f = FOLK.find(f => Math.abs(f.x - player.x) < 34);
     if (f)
       return { x: player.x, y: player.y, s: f.who ? 'Talk to ' + f.name : 'Say hello', act: 'wave', f: () => greet(f) };
     const o = DAY.landOption(player.x);
     if (o) return { x: player.x, y: player.y, ...o };
-    return null;
+    return PIP.nearby();
   }
   if (player.room) {
     const r = player.room,
@@ -60,11 +63,12 @@ function nearbyAction() {
         act: 'leave',
         s: 'Leave',
         f: () => {
+          SOUND.play('door_open');
           player.room = null;
           player.st = 'walk';
         },
       };
-    return null;
+    return PIP.nearby();
   }
   if (!player.ground) return null;
   if (Math.abs(player.y - DECK) < 3 && Math.abs(player.x - helmX()) < 34)
@@ -96,9 +100,9 @@ function nearbyAction() {
     const q = DECOR.near('deck', player.x);
     if (q) return { ...DECOR.doing('deck', q), x: player.x, y: player.y };
   }
-  return (
-    r && { x: player.x, y: player.y, door: true, s: 'Enter the ' + ROOMS[r.t].name.toLowerCase(), f: () => openDoor(r) }
-  );
+  return r
+    ? { x: player.x, y: player.y, door: true, s: 'Enter the ' + ROOMS[r.t].name.toLowerCase(), f: () => openDoor(r) }
+    : PIP.nearby();
 }
 const greet = f => (f.who ? DAY.people[f.who]() : (speech = { x: f.x, y: 456, s: f.say, t: 3.5 }));
 /* the picture leads: the effect lands when the hand does. o.aim is where the hand goes, o.aside means he works from beside the thing */

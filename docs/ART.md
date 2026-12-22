@@ -26,6 +26,7 @@ The numbers live in `art/kit/style.py`: 43 materials, the light, line, and shado
 | `furniture.py` | Families that rooms share: cupboards, tables, shelves, crates, rugs, windows |
 | `plants.py`, `rooms.py`, `crops.py` | Every plant, wall, floor, and crop as one row of numbers |
 | `seats.py`, `kitchen.py`, `library.py`, `bedroom.py`, `garden.py`, `workshop.py`, `items.py` | Recipes by place, and the icons of the bag |
+| `creatures.py` | Pip in five parts (body dark and lit, claw, leg, eye), his pot, his icons. `js/pip.js` puts the parts together and moves them |
 | `boat.py` | A trial of the boat from outside: one room front, roof, and hull. Not in the game (`docs/PLAN.md`, release 1a3) |
 | `signs.py` | The interface: icons, frames, buttons, the watch, the sea map (`docs/UI.md`) |
 | `inside.py`, `outside.py` | The empty rooms; stall, tarp, crate, boards, clouds |
@@ -47,7 +48,7 @@ npm run look          pictures of every room with the hero, in tests/out/
 
 `pack.py` stops when a painting breaks the style, or when a thing no longer has the size in `SIZES`. Saved rooms are built on those sizes: add rows, never change one.
 
-It writes the furniture sheet (`img/decor.webp`, `js/decor-art.js`), icons, crops, `img/inside_*.webp`, stall, tarp, crate, and the broken kitchen. A lamp gets a second picture put out (`name_off`). Glass gets a second picture for the night (`name_night`): a recipe says where the glass is with `L.glass(outline)`, and the game fades the night in over it.
+It writes the furniture sheet (`img/decor.webp`, `js/decor-art.js`), icons, crops, Pip (`img/pip.webp`), `img/inside_*.webp`, stall, tarp, crate, and the broken kitchen. A lamp gets a second picture put out (`name_off`). Glass gets a second picture for the night (`name_night`): a recipe says where the glass is with `L.glass(outline)`, and the game fades the night in over it.
 
 ### Change a plant
 

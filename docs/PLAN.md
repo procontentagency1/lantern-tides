@@ -17,8 +17,8 @@
 | Lukisan kartun, dan satu gambar untuk semua warna | ✅ Terbukti di kit, belum di game |
 | Pose membelakangi digambar ulang mengikuti contoh Ardy, tangan mengenai bendanya, pintu terbuka, siraman tepat, dan gerakan kecil saat diam | ✅ Selesai, menunggu penilaian Ardy di HP |
 | UI dirombak: layar tenang, ikon lukisan, satu bentuk halaman, peta laut ([UI.md](UI.md)) | ✅ Selesai, menunggu penilaian Ardy di HP |
-| **Rilis 1a.** Suara, rasa kena, dan Pip | 🔨 **Berikutnya.** Lembarnya di bawah, menunggu persetujuan |
-| **Rilis 1a2.** Langit dan laut hidup | Usulan, lembarnya di bawah |
+| **Rilis 1a.** Suara, rasa kena, dan Pip | ✅ Selesai dibangun, menunggu penilaian Ardy di HP dan izin push |
+| **Rilis 1a2.** Langit dan laut hidup | **Berikutnya.** Usulan, lembarnya di bawah |
 | **Rilis 1a3.** Kapal dilukis ulang | Usulan, contohnya sudah ada, lembarnya di bawah |
 | Mode sandbox (`?sandbox`): lompat ke momen, tempat, dan jam mana pun | ✅ Selesai |
 | Setelan baju kedua, lalu template orang dan bangunan | Pindah ke babak 3. Rencananya di bawah, "Sistem aset yang saling terhubung" |
@@ -131,7 +131,18 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 
 ## Lembar rilis 1a: suara, rasa kena, dan Pip
 
-**Status: menunggu persetujuan Ardy. Belum ada kode.**
+**Status: disetujui dan dibangun, 22 Desember 2026. Menunggu penilaian Ardy.**
+
+**Yang berbeda dari lembar ini, atau baru jelas saat dibangun:**
+
+| Hal | Jadinya | Alasan |
+|---|---|---|
+| Temuan pertama Pip | **Pasti**, esok pagi setelah sarapan pertama. Sesudahnya 40% seperti rencana | Pemain perlu melihat sekali bahwa memberi makan ada hasilnya |
+| Tujuan ★ saat Pip lapar | *Find something for Pip to eat · kelp 0/1* | "Something" saja membuat orang menebak |
+| **Follow me / Stay here** | Muncul beberapa detik setelah menyapa Pip, lalu hilang | Layar tetap tenang |
+| Belum sarapan di hari kedua | Tidak masuk daftar "Today" | Lulusnya rilis ini kalau Pip diingat **tanpa** disuruh |
+
+**Cara menilainya:** suara lewat `/lab/sound.html`, Pip lewat sandbox (dua momen baru).
 
 **Tujuannya:** memungut, menyiram, dan memanen terasa enak dengan sendirinya, dan di hari pertama ada seseorang yang menunggumu di kapal.
 

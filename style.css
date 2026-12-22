@@ -56,7 +56,7 @@ body {
   flex: none;
   width: var(--z);
   height: var(--z);
-  background: url(img/signs.webp) calc(var(--z) * -1 * var(--n)) 0 / calc(var(--z) * 20) var(--z) no-repeat;
+  background: url(img/signs.webp) calc(var(--z) * -1 * var(--n)) 0 / calc(var(--z) * 23) var(--z) no-repeat;
 }
 .sg.bag {
   --n: 0;
@@ -118,6 +118,15 @@ body {
 .sg.sand {
   --n: 19;
 }
+.sg.sound {
+  --n: 20;
+}
+.sg.soft {
+  --n: 21;
+}
+.sg.mute {
+  --n: 22;
+}
 .ic {
   display: inline-block;
   flex: none;
@@ -128,13 +137,13 @@ body {
 .ic.ci {
   width: 22px;
   height: 22px;
-  background-size: 418px 22px;
+  background-size: 462px 22px;
   background-position: -374px 0;
 }
 .ic.st {
   width: 30px;
   height: 30px;
-  background-size: 570px 30px;
+  background-size: 630px 30px;
   background-position: -540px 0;
 }
 .coin {
@@ -302,8 +311,15 @@ button[aria-expanded='false'] > .slip:not(#info) {
 #status[aria-expanded='false'] .when {
   margin-left: -12px;
 }
-#info .bump {
+#info .bump,
+#bBag.bump {
   animation: bump 0.45s;
+}
+/* Pip’s claw on the first page of the logbook */
+.print {
+  float: right;
+  margin: -6px 4px 0 0;
+  transform: rotate(14deg);
 }
 @keyframes bump {
   40% {
@@ -1121,13 +1137,16 @@ body.building :is(#hud, #btns, #menu, #helm, #voyage, #toast) {
     --disc: 46px;
     --gap: 8px;
   }
+  #menu {
+    grid-template-columns: repeat(4, 78px);
+  }
   .sg {
     --z: 28px;
   }
   .ic.st {
     width: 26px;
     height: 26px;
-    background-size: 494px 26px;
+    background-size: 546px 26px;
     background-position: -468px 0;
   }
   .slip,

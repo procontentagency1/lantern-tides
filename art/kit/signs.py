@@ -4,7 +4,7 @@ actions (undo, turn, close) are one bold glyph each. The panels below are cut in
 
 from things import *
 
-ORDER = 'bag menu book map house chair full help anchor step crate undo turn check cross more cup hull reset sand'.split()
+ORDER = 'bag menu book map house chair full help anchor step crate undo turn check cross more cup hull reset sand sound soft mute'.split()
 
 
 def sign(n):
@@ -212,6 +212,31 @@ def _(L):
     L.shape('M4.500 14Q8 8.500 12.500 10.500Q17 8.500 21 14Z', 'cream', 0.72, line=0.4)
     L.shape('M3 13.500H22.500L20 29H5.500Z', 'red_cloth', 0.55, form='column', grain=0)
     L.shape('M2.400 12.500H23V15.800H2.400Z', 'red_cloth', 0.75, grain=0, line=0.4)
+
+
+def bell(waves, crossed=False):
+    """a ship's bell, and how loud it rings"""
+
+    def f(L):
+        L.stroke(oval(14, 5.200, 2.6, 2.4), 'brass', 0.4, 1.3, 1, False)
+        L.shape(oval(14, 26, 2.6, 2.6), 'brass', 0.34, line=0.4)
+        L.shape(
+            'M14 6.500Q20.500 7 21 14Q21.300 20 24.500 24.500H3.500Q6.700 20 7 14Q7.500 7 14 6.500Z', 'brass', 0.56, form='column'
+        )
+        L.stroke('M6 21.600Q14 23.400 22 21.600', 'brass', 0.1, 0.6, 0.8, False)
+        for i in range(waves):
+            x = 24.5 + i * 3.4
+            L.stroke(f'M{x} {11.5 - i * 1.8}Q{x + 2.6} 15 {x} {18.5 + i * 1.8}', 'walnut', 0.34, 1.9, 1, False)
+        if crossed:
+            L.stroke('M4 28L27 4', 'cream', 0.8, 5, 1, False)
+            L.stroke('M4 28L27 4', 'red_cloth', 0.35, 2.8, 1, False)
+
+    return f
+
+
+sign('sound')(bell(2))
+sign('soft')(bell(1))
+sign('mute')(bell(0, True))
 
 
 # ---------- the panels: corners stay, edges and middle stretch ----------

@@ -7,6 +7,7 @@ const { spawn } = require('child_process'),
   path = require('path');
 const DEVICES = {
     structure: ['any'],
+    sound: ['phone'],
     saves: ['any'],
     things: ['pc'],
     screens: ['any'],

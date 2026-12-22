@@ -29,6 +29,7 @@ function setArrange(on) {
     arrangeMessage('Drag a room. Same width: they swap places.');
     fillPalette();
   } else {
+    PIP.settle();
     if (player.on === 'ship') {
       player.x = 1077 + extW();
       landOn(DECK);

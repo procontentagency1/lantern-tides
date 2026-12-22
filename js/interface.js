@@ -12,6 +12,7 @@ function toast(s, sec = 3.2) {
 /* no label: a round X in the corner that is always in sight. A label: one plank at the foot, for a page that wants an answer */
 function openModal(html, close) {
   closeMenu();
+  if ($('modal').hidden) SOUND.play('page');
   const c = $('mClose');
   c.className = close ? 'plank go' : 'disc';
   c.innerHTML = close || '<i class="sg cross"></i>';
@@ -102,6 +103,18 @@ addEventListener(
   },
   true,
 );
+/* the bell in the menu: full, soft, off. It stays open, so the next touch is near */
+const BELLS = { full: ['sound', 'Sound'], soft: ['soft', 'Soft'], off: ['mute', 'Muted'] };
+function drawBell() {
+  const [icon, name] = BELLS[SOUND.level];
+  $('bSound').innerHTML = `<i class="sg ${icon}"></i>${name}`;
+}
+$('bSound').onclick = () => {
+  SOUND.setLevel(SOUND.LEVELS[(SOUND.LEVELS.indexOf(SOUND.level) + 1) % SOUND.LEVELS.length]);
+  keepView({ sound: SOUND.level });
+  drawBell();
+};
+addEventListener('click', e => e.target.closest('button') && SOUND.play('tap'), true);
 $('bHelp').onclick = pickMenu(() => openModal(HELP_TEXT));
 $('bLog').onclick = pickMenu(() => DAY.journal());
 $('bMap').onclick = pickMenu(() => openMap());
@@ -128,9 +141,19 @@ const toggleArrange = () => (arranging ? setArrange(false) : player.room ? setDe
 /* ---------- the watch and the star: they show themselves when something changes, then fold away ---------- */
 const slips = { status: { t: 0, pin: false }, goal: { t: 0, pin: false } };
 const VIEW_KEY = 'lantern-tides-view'; // how this player likes the screen; not part of the voyage
+let view = {};
 try {
-  slips.status.pin = JSON.parse(localStorage.getItem(VIEW_KEY))?.watch === true;
+  view = JSON.parse(localStorage.getItem(VIEW_KEY)) || {};
 } catch {}
+slips.status.pin = view.watch === true;
+SOUND.setLevel(view.sound);
+drawBell();
+function keepView(o) {
+  Object.assign(view, o);
+  try {
+    localStorage.setItem(VIEW_KEY, JSON.stringify(view));
+  } catch {}
+}
 function showSlip(k, sec) {
   slips[k].t = Math.max(slips[k].t, sec);
   drawSlip(k);
@@ -151,9 +174,7 @@ $('status').onclick = () => {
     open = s.pin || s.t > 0;
   s.pin = !open;
   s.t = 0;
-  try {
-    localStorage.setItem(VIEW_KEY, JSON.stringify({ watch: s.pin }));
-  } catch {}
+  keepView({ watch: s.pin });
   drawSlip('status');
   canvas.focus();
 };
@@ -309,6 +330,7 @@ function bump(b) {
   void b.offsetWidth; // so that it starts again
   b.classList.add('bump');
 }
+const kindOf = goal => goal.replace(/[\d/]+/g, ''); // a counter that went up is not a new goal
 let shown = null; // what the watch and the star said last
 function updateHud() {
   $('track').lastChild.style.left = trackPercent(ship.x) + '%';
@@ -334,6 +356,7 @@ function updateHud() {
     }
     if (shown?.G !== G) {
       showSlip('goal', shown ? 6 : 9);
+      if (shown && kindOf(shown.G) !== kindOf(G)) SOUND.play('goal');
       $('goal').classList.remove('new');
       if (shown) requestAnimationFrame(() => $('goal').classList.add('new'));
     }

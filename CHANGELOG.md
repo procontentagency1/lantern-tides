@@ -4,6 +4,10 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Pip.** After the first harvest something scratches under the old pot in the greenhouse. Lift it, find him something to eat, and his lantern comes back. He follows you over decks and ladders, or stays where you ask. Feed him kelp, and some mornings something lies by the bed. A voyage from before hears him on its next visit to the greenhouse.
+- **Sound.** Steps on wood, stone, and sand, doors, drawers, tools, water, coins, the sea, gulls by day and crickets by night. All made by code, nothing to download. **Sound** in the menu: full, soft, off.
+- **Work feels like work.** Hooking, watering, harvesting, sowing, gathering, and pulling the tarp: his hand rests a blink where it meets the thing, soil or leaves or water fly, the plant sways, and the find leaps into the bag. Harvesting a row plays a rising tune.
+- `lab/sound.html`: every sound under its own button, to judge them one by one.
 - **A sandbox** for trying everything, opened with `?sandbox` behind the address: jump to any moment of the story, any place, any hour; take any item; endless energy; stopped clock. It has a save of its own, so the real voyage is never touched.
 - **He walks and jogs 15 % faster.** Half of it is a longer stride, half a quicker one, so his feet still do not slide and his head stays calm.
 - **A quiet screen.** Four round signs instead of seven boards: a pocket watch, a star, a bag, and a menu. The watch shows the time by its sun and moon; energy and coins stand beside it, and a tap adds the hour and the day. The star says the goal when it is new, then folds away.

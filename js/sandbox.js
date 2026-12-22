@@ -5,11 +5,13 @@
 const SAND_RULES_KEY = 'lantern-tides-sandbox-rules';
 const sandRules = { energy: true, clock: false }; // endless energy, stopped clock
 const EVERYTHING = n => Object.fromEntries(Object.keys(DAY.ITEMS).map(k => [k, n]));
-const AFTER_START = { v: 1, seen: { letter: 1, harvest: 1, water: 1 } };
+const AFTER_START = { v: 1, seen: { letter: 1, harvest: 1, water: 1 }, pip: { st: 3, fed: 1 } };
 
 /* moments of the story: life is what DAY.state holds then (the rest is as on the first morning), at is a place from PLACES */
 const SCENES = {
   first: { n: 'First morning', icon: 's_radish', say: 'A new game: the letter, the first harvest. The boat is new too.', hour: 6.5, at: 'deck', newBoat: true, life: () => ({ v: 1 }) }, // prettier-ignore
+  pot: { n: 'Under the old pot', icon: 'pip', say: 'The first radish is harvested. Something moves in the greenhouse. Kelp drifts by the boat.', hour: 8, at: 'greenhouse', life: () => ({ pip: { st: 0 } }) }, // prettier-ignore
+  gift: { n: 'A gift from Pip', icon: 'glass', say: 'He had breakfast yesterday, and left something by the bed.', hour: 6.5, at: 'bedroom', life: () => ({ n: 2, inv: { kelp: 3 }, pip: { st: 3, fed: 1, finds: 1, gift: 'glass' } }) }, // prettier-ignore
   parts: { n: 'Parts for Tobi', icon: 'scrap', say: 'Everything for the kitchen is in the bag.', hour: 10, at: 'tobi', life: () => ({ inv: { wood: 4, scrap: 2 } }) }, // prettier-ignore
   tarp: { n: 'Under the tarp', icon: 'wood', say: 'The next morning. The kitchen waits to be unveiled.', hour: 6.5, at: 'deck', life: () => ({ n: 2, kitchen: 2, inv: { radish: 3, kelp: 4 } }) }, // prettier-ignore
   cook: { n: 'First dishes', icon: 'soup', say: 'The stove works, and there is enough for every dish.', hour: 9, at: 'kitchen', life: () => ({ n: 2, kitchen: 3, inv: { radish: 6, kelp: 6, mushroom: 4, lettuce: 2, clam: 4, potato: 2 } }) }, // prettier-ignore
@@ -72,6 +74,7 @@ function sandGo(k) {
     player.x = q.x + q.w / 2;
     landOn(roomY(p.room));
   } else player.x = p.land ?? p.deck;
+  PIP.settle();
   closeModal();
   moveCamera(0, true);
 }

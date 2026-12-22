@@ -4,7 +4,7 @@ Bowls, seed packets, and leafy bunches are families: one row each. ORDER is the 
 
 from things import *
 
-ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star'.split()
+ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw'.split()
 
 
 def item(n, floor=None, seed=3):

@@ -4,6 +4,7 @@
 
 ## Now
 
+- **Release 1a is built** (sound, the feel of work, Pip), tested, **not pushed yet**: it waits for Ardy's word. The sheet with what turned out differently is in `docs/PLAN.md`.
 - **Playable prototype**, about three days of content: sail, walk through every room, arrange rooms and furniture, grow three crops, hook drift, gather on two islets and two far quays, repair the kitchen, cook five dishes, trade, and finish one logbook page.
 - **Release 1, one style, is done.** Rooms, furniture, icons, crops, stall, and tarp come from the painting kit (`npm run art:pack`) and match the hero. The hero, townspeople, boat from outside, and world are still cut from the original picture.
 - **The interface is redone** (`docs/UI.md`): four round signs, painted icons and frames, one kind of page for bag, shops, cooking, crates, and crafting, a painted sea map. Live since 22 December 2026. Tested in browsers that imitate phones, not on a phone.
@@ -12,7 +13,7 @@
 
 ## Next
 
-1. **Ardy approves the sheet of release 1a** in `docs/PLAN.md`: sound, the feel of work, and Pip. No code for it before that. Then build it in the three steps of the sheet.
+1. **Ardy judges 1a:** the sounds in `/lab/sound.html` (no AI here can hear them: good, change, or drop, one by one), Pip in the sandbox ("Under the old pot", "A gift from Pip"), and whether harvesting a row feels good.
 2. **Sky and sea come alive:** a sheet of its own in `docs/PLAN.md` (1a2), also waiting for a yes. After it the boat from outside is painted again (1a3): audited, with one trial picture from `art/kit/boat.py`.
 3. **On Ardy's phone,** when there is time: the new interface (are the icons understood?), the hero from behind, doors, watering, the habits, and `/lab/paint.html` (milliseconds for one painted bed: under 12 is good, above 40 the plan in `docs/CUSTOMIZE.md` must change).
 
@@ -47,14 +48,17 @@ Prompts Ardy can paste into any AI:
 
 | Question | Blocks |
 |---|---|
-| Is the sheet of release 1a right? | Building it |
+| Which sounds are good, which must change? | Nothing, but nobody else can answer it |
+| The boat (1a3) before the sky and sea (1a2)? They can swap | Which is built next |
+| Are the sheets of 1a2 and 1a3 right? | Building them |
 | After three days of play, do you want a fourth? | Everything after release 1. Tests cannot answer it |
 
 ## Known limits
 
 - Tested in Chromium that imitates phones. **Not measured on a real phone:** frame rate, heat, battery.
 - iPhone Safari has not been tried. The interface leans on newer CSS (parent selectors, dynamic screen height), so it needs Safari 16.4 or newer, or Chrome 111.
-- No sound at all until release 1a.
+- Sounds were measured (loudness, length, clean endings), never heard by whoever made them. No music until 1c.
+- Pip walks through a closed door behind you without opening it, and he cannot be put in a place by hand, only told to stay.
 - Gestures without an aim yet: picking a plant, stirring, the boat hook. They look right where he stands now, but nothing measures it.
 - The end of the content: after the first page the goal reads "Breakwater beacon · page 1 of 3 done", and there is no page 2.
 - Seen up close, the boat from outside and the townspeople are softer than the rooms: they come from the original picture at its own size.

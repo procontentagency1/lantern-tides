@@ -17,17 +17,3 @@ const puff = (x, y, n) => {
       grow: 5,
     });
 };
-const drops = (x, y, w = 60) => {
-  for (let i = 0; i < 12; i++)
-    addParticle({
-      x: x + (Math.random() - 0.5) * w,
-      y,
-      vx: Math.random() * 30 - 15,
-      vy: -40 * Math.random(),
-      g: 260,
-      life: 0.6,
-      r: 2,
-      c: '#a9e4ff',
-      loc: 1,
-    });
-};

@@ -216,6 +216,7 @@ function update(dt) {
   if (crouchTime > 0) {
     if ((crouchTime -= dt) <= 0) {
       player.vy = -430;
+      SOUND.play('jump');
       player.jumps = 1;
       player.ground = false;
       coyoteTime = jumpBuffer = 0;
@@ -232,6 +233,7 @@ function update(dt) {
     }
   } else if (pressed.jump && !player.ground && player.jumps < 2) {
     player.vy = -445;
+    SOUND.play('jump', { pitch: 1.2 });
     player.jumps = 2;
     jumpBuffer = 0;
   }

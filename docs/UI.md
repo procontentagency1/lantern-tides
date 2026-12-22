@@ -39,6 +39,10 @@ Ardy's words: too many signs, crowded, confusing, nothing hideable, everything a
 9. A button that cannot work now is pale, and the card says why. Numbers stand on the button: "Sell · 32".
 10. Warm technology only: wood, brass, paper, glass. No digital screens.
 
+## Sound in the menu
+
+One entry, three states: Sound, Soft, Muted, with the bell drawn for each. A touch goes to the next and the menu stays open. Remembered on the device beside the watch (`lantern-tides-view`).
+
 ## The pocket watch
 
 The sun, later the moon, crosses its sky from left (6:00) to right (18:30, then 2:00). The ring is energy: green, and red under a quarter. **A bar for energy and the number of coins always stand beside it.** They hop when they change. Open, the slip adds the hour, the day, and the exact energy. It opens by itself for a new day.
@@ -69,9 +73,9 @@ panel(
 
 `list` is `{ k, n, dim, dot, art, name }`: key, how many, not possible now, new, another picture, another name.
 
-**An icon.** A function in `signs.py` with `@sign('name')`, its name at the end of `ORDER`, `npm run art:pack`, a line `.sg.name { --n: number }` in `style.css`, and the number of pictures in `.sg` (20) goes up by one. A thing is a painted object, an action is one bold glyph.
+**An icon.** A function in `signs.py` with `@sign('name')`, its name at the end of `ORDER`, `npm run art:pack`, a line `.sg.name { --n: number }` in `style.css`, and the number of pictures in `.sg` (23) goes up by one. A thing is a painted object, an action is one bold glyph.
 
-**Something in the menu.** A button in `#menu`, and `pickMenu(...)` in `interface.js`. Six fit. Ask first whether it can live in a page that exists.
+**Something in the menu.** A button in `#menu`, and `pickMenu(...)` in `interface.js`. Eight fit: three in a row upright, four on a phone on its side; it holds seven. Ask first whether it can live in a page that exists.
 
 **Something always on screen.** Do not. If it must be, something else leaves.
 

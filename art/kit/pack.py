@@ -1,6 +1,6 @@
 """PACK: paints everything with the kit and puts it into the game: python3 art/kit/pack.py [check]
 
-Writes img/decor.webp with js/decor-art.js, img/items.webp, img/plants.webp, img/signs.webp, img/ui_*.webp, img/inside_*.webp, and the pictures of outside.py.
+Writes img/decor.webp with js/decor-art.js, img/items.webp, img/plants.webp, img/signs.webp, img/pip.webp, img/ui_*.webp, img/inside_*.webp, and the pictures of outside.py.
 Every painting must pass the style check, and every thing must keep the size it has in people's saved rooms (SIZES).
 With "check" it only checks. About half a minute."""
 
@@ -12,6 +12,7 @@ from PIL import Image
 
 from catalogue import THINGS, MARGIN, PIXELS
 from check import FLAT_ART, MIXED, judge
+from creatures import PIP
 from crops import CROPS
 from inside import STYLES, empty_room
 from items import ORDER
@@ -33,7 +34,7 @@ barrel 36.8x46,nightstand 57.5x43.7,bigcrate 46x40.3,flowerbox 62.1x39.1,hanglam
 trough 143.8x36.8,tablelamp 27.6x32.2,jarshelf 85.1x32.2,hood 75.9x29.9,pans 34.5x29.9,stool 34.5x29.9,painting 36.8x29.9,crock 23x28.7
 jars 96.6x27.6,smallcrate 34.5x26.4,globe 23x25.3,can 32.2x23,fruit 27.6x20.7,toolbox 23x19.5,books 18.4x14.9,rugR 105.8x13.8,rugT 119.6x13.8
 blueprint 55.2x12.6,plank 85.1x12.6,openbook 29.9x11.5,bread 29.9x10.3
-kettle 26x25,herbs 38x27,candle 15x20,vase 20x33,basket 44x33,telescope 52x76""".replace(
+kettle 26x25,herbs 38x27,candle 15x20,vase 20x33,basket 44x33,telescope 52x76,pippot 35x29""".replace(
             '\n', ','
         ).split(
             ','
@@ -52,7 +53,7 @@ def paint(n):
     if n.startswith('inside_'):
         return n, empty_room(n[7:]), []
     z = THINGS[n][2]()
-    return n, z, [] if n[:2] in ('o_', 'p_', 'u_', 'n_') else judge(z, n in FLAT_ART, n in MIXED)[0]
+    return n, z, [] if n[:2] in ('o_', 'p_', 'u_', 'n_', 'c_') else judge(z, n in FLAT_ART, n in MIXED)[0]
 
 
 def frame(z):
@@ -71,7 +72,7 @@ def save(a, name, q=90):
 
 
 def furniture(P):
-    names = [n for n in P if n[:2] not in ('o_', 'p_', 'i_', 'u_', 'n_') and not n.startswith('inside_')]
+    names = [n for n in P if n[:2] not in ('o_', 'p_', 'i_', 'u_', 'n_', 'c_') and not n.startswith('inside_')]
     cut = {}
     for n in names:
         z = P[n]
@@ -117,7 +118,7 @@ def main():
         R = list(E.map(paint, names))
     wrong = [f'{n}: {", ".join(s)}' for n, _, s in R if s]
     for n, (w, h, _) in THINGS.items():
-        if n[:2] in ('o_', 'p_', 'i_', 'u_', 'n_'):
+        if n[:2] in ('o_', 'p_', 'i_', 'u_', 'n_', 'c_'):
             continue
         s = SIZES.get(n.removesuffix('_off'))
         if not s:
@@ -133,6 +134,7 @@ def main():
     furniture(P)
     save(np.hstack([frame(P['i_' + n]) for n in ORDER]), 'items')
     save(np.hstack([frame(P['u_' + n]) for n in SIGNS]), 'signs')
+    save(np.hstack([frame(P['c_' + n]) for n in PIP]), 'pip')
     for n in PANELS:
         save(frame(P['n_' + n]), 'ui_' + n, 92)
     save(np.vstack([np.hstack([frame(P[f'p_{c}_{s}']) for s in range(4)]) for c in CROPS]), 'plants')
