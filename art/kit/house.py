@@ -1,0 +1,528 @@
+"""PARTS OF A HOUSE FROM OUTSIDE: walls, roofs, windows, doors, lanterns, climbing plants. boat.py builds the boat from them; houses in town can use them too.
+Everything is painted in the coordinates of the wall: (0, 0) is its upper left corner, y grows down, and a floor is 158 high.
+Light comes from the upper right, so every overhang throws its shadow down and to the left."""
+
+from things import *
+
+R = lambda L, a, b: float(L.r.uniform(a, b))
+
+
+class Board(Painting):
+    """a painting that begins at (x0, y0) instead of (0, 0), without a margin"""
+
+    def __init__(s, x0, y0, x1, y1, seed=1):
+        s.o = (-x0, -y0)
+        super().__init__(x1 - x0, y1 - y0, 0, seed)
+
+    def px(s, q, dx=0, dy=0):
+        return super().px(q, dx + s.o[0], dy + s.o[1])
+
+    def cut(s, d):
+        """a hole: what stands behind shows through"""
+        s.a *= 1 - s.mask(d)
+
+    def veil(s, d, color, a, blur=0, clip=None):
+        """a thin layer of colour, also over a hole: reflections and dirt on glass"""
+        z = s.mask(d)
+        if blur:
+            z = cv2.GaussianBlur(z, (0, 0), blur * S / 2)
+        z = z * a if clip is None else z * a * clip
+        s._over(0, 0, s.W, s.H, np.broadcast_to(rgb(color), (s.H, s.W, 3)), z)
+
+    def done(s, colour=1.2):
+        return rich(s.finish(False), colour)
+
+
+# ---------- leaves and flowers ----------
+def _ivy(l, w, b):
+    """a leaf with five soft points, as vines have"""
+    P = [(0, 0), (0.5, 0.16), (1.18, -0.06), (0.74, -0.34), (1.24, -0.68), (0.52, -0.68), (0, -1.06)]
+    Q = P + [(-x, y) for x, y in P[-2:0:-1]]
+    q = [(x * w + (b if y < -0.6 else 0), y * l) for x, y in Q]
+    d = f'M{q[0][0]} {q[0][1]}'
+    for i in range(1, len(q) + 1, 2):
+        (a, c), (e, f) = q[i % len(q)], q[(i + 1) % len(q)]
+        d += f'Q{a} {c} {e} {f}'
+    return d + 'Z'
+
+
+LEAVES['ivy'] = _ivy
+LEAVES['grape'] = lambda l, w, b: (
+    f'M0 0L{w * 0.55} {l * 0.1}L{w * 1.25} {-l * 0.16}L{w * 0.86} {-l * 0.36}L{w * 1.2} {-l * 0.7}L{w * 0.56} {-l * 0.66}L{b} {-l * 1.05}'
+    f'L{-w * 0.56} {-l * 0.66}L{-w * 1.2} {-l * 0.7}L{-w * 0.86} {-l * 0.36}L{-w * 1.25} {-l * 0.16}L{-w * 0.55} {l * 0.1}Z'
+)
+
+
+def bloom(L, x, y, r, material='radish', v=0.62):
+    """one open flower: five petals with a dark throat and a yellow heart"""
+    a0 = R(L, 0, 1.2)
+    L.shade(oval(x - r * 0.4, y + r * 0.6, r * 1.2, r * 1.1), 1.2, 0.45)
+    for j in range(5):
+        q = a0 + j * 1.2566
+        X, Y = x + math.cos(q) * r * 0.62, y + math.sin(q) * r * 0.58
+        L.shape(oval(X, Y, r * 0.52, r * 0.5), material, v + 0.12 * (math.cos(q) - math.sin(q)) * 0.7, form='dome', line=0.42)
+        L.stroke(f'M{x} {y}L{X} {Y}', material, 0.2, 0.45, 0.6)
+    L.shape(oval(x, y, r * 0.26, r * 0.26), 'yellow', 0.85, line=0.25)
+
+
+def spray(L, x, y, r=5.4, n=3, material='radish'):
+    """flowers never come alone, and never in a ball: a large one, and smaller ones a little way off, some still closed"""
+    a0 = R(L, 0, 6.28)
+    for i in range(1, n):
+        q = a0 + i * 2.2 + R(L, -0.4, 0.4)
+        d = r * R(L, 1.7, 2.5)
+        a, b = x + math.cos(q) * d, y + math.sin(q) * d * 0.75
+        if i == n - 1 and n > 3:
+            L.shape(oval(a, b, r * 0.34, r * 0.44), material, 0.5, form='dome', line=0.45)
+        else:
+            bloom(L, a, b, r * R(L, 0.66, 0.86), material, 0.58)
+    bloom(L, x, y, r, material, 0.64)
+
+
+def tail(L, x, y, length, size=8, lean=0, kind='grape', bright=0.0):
+    """a young shoot that hangs down, its leaves getting smaller"""
+    n = max(3, int(length / (size * 0.52)))
+    P = [(x + lean * (t / n) ** 1.5 * length * 0.5 + math.sin(t * 0.9 + x) * 1.6, y + length * t / n) for t in range(n + 1)]
+    L.stroke('M' + 'L'.join(f'{a:.1f} {b:.1f}' for a, b in P), 'walnut', 0.3, 1.1, 1)
+    for i, (a, b) in enumerate(P[1:]):
+        t = i / n
+        w = 1 if i % 2 else -1
+        leaf(L, a, b, size * (1.05 - 0.45 * t) * R(L, 0.9, 1.1), 180 - w * R(L, 38, 66), 'leaf_green' if (i % 3 and t < 0.75) else 'lettuce', 0.42 + 0.16 * t + bright + 0.06 * w, 0.46, kind)  # fmt: skip
+
+
+def ivy(L, P, width=13, size=11, dense=1.0, tails=5, sprays=3, flower='radish', wall_shadow=True, drop=(12, 30)):
+    """A climbing plant along the points P. Three layers: dark and cool behind, middle, and sunny leaves on the side of the light.
+    Every leaf hangs the way leaves hang, from a woody stem that can be followed with the eye."""
+    Q = []
+    for (a, b), (c, d) in zip(P, P[1:]):
+        n = max(2, int(math.hypot(c - a, d - b) / 3))
+        Q += [(a + (c - a) * i / n, b + (d - b) * i / n) for i in range(n)]
+    Q.append(P[-1])
+    path_ = 'M' + 'L'.join(f'{a + math.sin(i * 0.55) * 1.7:.1f} {b + math.cos(i * 0.47) * 1.7:.1f}' for i, (a, b) in enumerate(Q))
+    if wall_shadow:
+        L.shade(shift(path_, -4, 5), 5, 0.42, width=width * 1.3)
+    bent(L, path_, 'walnut', 2.2, 0.42)
+    at = lambda: Q[int(L.r.integers(len(Q)))]
+    long = len(Q) * 3
+    spot = lambda k: L.r.normal(0, width * k, 2)
+    for i in range(tails):
+        a, b = Q[int((i + 0.5) * len(Q) / tails)]
+        tail(L, a + R(L, -width, width) * 0.5, b + width * 0.3, R(L, *drop), size * 0.8, R(L, -0.4, 0.4))
+    for m, count, k, v, up, big in (('leaf_dark', 0.36, 0.52, 0.3, 1.5, 1.1), ('leaf_green', 0.34, 0.46, 0.46, 0, 1.0), ('lettuce', 0.27, 0.42, 0.56, -3.4, 0.94)):  # fmt: skip
+        Z = []
+        for i in range(int(long * count * dense * width / 13)):
+            a, b = at()
+            dx, dy = spot(k)
+            Z.append((b + dy + up, a + dx - up * 0.6, dx, dy))
+        for y, x, dx, dy in sorted(Z):  # from the top down: each covers the root of the next, like tiles
+            face = (dx * LIGHT[0] + dy * LIGHT[1]) / width
+            turn = 180 - max(-75, min(75, dx * 4 + R(L, -34, 34)))
+            leaf(L, x, y, size * big * R(L, 0.82, 1.12), turn, m, min(0.86, max(0.12, v + 0.2 * face + R(L, -0.06, 0.08))), 0.5, 'grape')  # fmt: skip
+        if m == 'leaf_dark':
+            for a, b in Q[::4]:
+                L.shade(oval(a - 2, b + 3, width * 0.6, width * 0.5), 3, 0.2)
+    for i in range(sprays):
+        a, b = Q[int((i + 0.4 + R(L, 0, 0.3)) * len(Q) / sprays)]
+        spray(L, a + R(L, -width, width) * 0.4, b + R(L, -0.2, 0.5) * width, size * R(L, 0.46, 0.56), 2 + i % 3, flower)
+
+
+def shrub(L, x, y, w, h, flower=None, n=26, size=9, seed_dark=True):
+    """a round cushion of leaves that stands on y"""
+    for m, k, v, s_ in (('leaf_dark', 1.0, 0.28, 1.1), ('leaf_green', 0.9, 0.46, 1), ('lettuce', 0.72, 0.52, 0.86)):
+        Z = []
+        for i in range(n if m != 'lettuce' else int(n * 0.7)):
+            q, d = R(L, math.pi, 2 * math.pi), math.sqrt(R(L, 0, 1))
+            Z.append((y - 1 + math.sin(q) * h * d * k - (2 if m == 'lettuce' else 0), x + math.cos(q) * w / 2 * d * k + (1.6 if m == 'lettuce' else 0), math.cos(q) * d))  # fmt: skip
+        for b, a, side in sorted(Z, reverse=True):
+            up = (y - b) / h
+            leaf(
+                L,
+                a,
+                b + 3,
+                size * s_ * R(L, 0.8, 1.15),
+                side * 72 + R(L, -22, 22),
+                m,
+                min(0.85, v + 0.14 * side + 0.12 * up),
+                0.42,
+                'round',
+            )
+    if flower:
+        n = max(3, int(w / 11))
+        for i in range(n):
+            q = math.pi * (1.1 + 0.8 * (i + 0.5) / n)
+            bloom(
+                L,
+                x + math.cos(q) * w * 0.42 * R(L, 0.7, 1),
+                y + math.sin(q) * h * R(L, 0.5, 0.98),
+                size * R(L, 0.4, 0.54),
+                flower,
+                0.6,
+            )
+
+
+def pot(L, x, y, w, h, material='terracotta'):
+    """a flower pot that stands on y"""
+    L.shade(oval(x - w * 0.25, y, w * 0.7, 2.4), 1.6, 0.5)
+    L.shape(f'M{x - w / 2} {y - h + 3}H{x + w / 2}L{x + w * 0.36} {y}H{x - w * 0.36}Z', material, 0.54, form='column', line=0.7)
+    L.shade(rect(x - w / 2, y - h + 4, w, 2.4), 1, 0.45)
+    plank(L, x - w / 2 - 1.6, y - h, w + 3.2, 5, material, 0.66, veins=False, line=0.6, form='column')
+
+
+# ---------- walls ----------
+def moss(L, x, y, w, k=1.0, material='leaf_green'):
+    """green that creeps along a foot or a ledge"""
+    for i in range(int(w / 5 * k)):
+        a = x + R(L, 0, w)
+        r = R(L, 1.4, 4)
+        L.shape(oval(a, y + R(L, -0.8, 0.8), r, r * 0.45), material, R(L, 0.3, 0.7), line=0, a=0.8)
+
+
+def bricks(L, d, x, y, w, h, material='terracotta', high=6.4, wide=13, v=0.5):
+    """a brick bond, only inside the outline d; y is the foot"""
+    k = L.mask(d)
+    L.shape(d, 'canvas', 0.3, line=0, texture=0.08)
+    j = 0
+    while j * high < h:
+        yy = y - (j + 1) * high
+        a = x - (j % 2) * wide / 2
+        while a < x + w:
+            L.shape(rect(a + 0.5, yy + 0.5, wide - 1, high - 1), material, v + R(L, -0.14, 0.14), line=0.35, clip=k, texture=0.06)
+            a += wide
+        j += 1
+
+
+def stones(L, x, y, w, rows=2, high=8.6):
+    """the foot of a wall: rough stones, y is the ground"""
+    for j in range(rows):
+        yy, q = y - (j + 1) * high, x - (j % 2) * 9
+        while q < x + w:
+            t = R(L, 13, 24)
+            a, b = max(x, q), min(x + w, q + t)
+            if b - a > 3:
+                m = 'stone' if L.r.random() < 0.62 else 'canvas'
+                e = [R(L, -0.7, 0.7) for _ in range(4)]
+                L.shape(f'M{a + 2} {yy + 0.4 + e[0]}L{b - 2} {yy + 0.4 + e[1]}Q{b - 0.3} {yy + 0.6} {b - 0.3} {yy + 2.4}V{yy + high - 2}Q{b - 0.4} {yy + high - 0.3} {b - 2} {yy + high - 0.3 + e[2] * 0.4}H{a + 2}Q{a + 0.3} {yy + high - 0.3} {a + 0.3} {yy + high - 2}V{yy + 2.4}Q{a + 0.3} {yy + 0.4} {a + 2} {yy + 0.4 + e[0]}Z', m, R(L, 0.38, 0.6), line=0.6, form='dome', texture=0.06)  # fmt: skip
+            q += t
+    L.shade(rect(x, y - 1.5, w, 2), 1.4, 0.5)
+    moss(L, x, y - 0.6, w, 0.7)
+
+
+def plaster(L, w, y0, y1, seed_patch=None, material='plaster'):
+    """an old wall in the sun: warm patches, hairline cracks, streaks where rain ran down, and one place where bricks show"""
+    L.shape(rect(0, y0, w, y1 - y0), material, 0.6, g=0.16, grain=12, reach=26, texture=0.03, mottle=0.07, line=0)
+    k = L.mask(rect(0, y0, w, y1 - y0))
+    for i in range(int(w / 26)):
+        x, y, r = R(L, 0, w), R(L, y0, y1), R(L, 12, 30)
+        if i % 2:
+            L.glow(oval(x, y, r, r * 0.6), 9, 0.13, '#fff2c4', k)
+        else:
+            L.shade(oval(x, y, r, r * 0.55), 9, 0.15, '#d58f5e', clip=k)
+    for i in range(int(w / 20)):  # rain
+        x, n = R(L, 4, w - 4), R(L, 12, 40)
+        L.shade(f'M{x} {y0}L{x + R(L, 2, 5)} {y0}L{x + 1.6} {y0 + n}Z', 1.6, 0.2, '#9a7a68', clip=k)
+    for i in range(int(w / 40)):
+        x, y = R(L, 10, w - 10), R(L, y0 + 24, y1 - 26)
+        L.stroke(f'M{x} {y}L{x + 4} {y + 2}L{x + 5} {y + 7}L{x + 10} {y + 9}', material, 0.02, 0.55, 0.55)
+        L.stroke(f'M{x + 0.6} {y + 0.8}L{x + 4.6} {y + 2.8}L{x + 5.6} {y + 7.6}', material, 1, 0.4, 0.6)
+    if seed_patch:
+        x, y, a, b = seed_patch
+        d = f'M{x} {y + b * 0.4}Q{x + a * 0.1} {y} {x + a * 0.4} {y + b * 0.08}Q{x + a * 0.8} {y - b * 0.1} {x + a} {y + b * 0.35}Q{x + a * 0.94} {y + b * 0.8} {x + a * 0.6} {y + b}Q{x + a * 0.3} {y + b * 0.86} {x + a * 0.12} {y + b * 0.84}Z'
+        bricks(L, d, x - 4, y + b, a + 8, b + 7, v=0.56, high=5.6, wide=12)
+        L.shade(f'M{x} {y}H{x + a}V{y + 2}H{x}Z', 2, 0.4, clip=L.mask(d))
+        L.shape(d, material, 0.9, line=0.45, a=0)
+        L.stroke(d, material, 0.0, 0.7, 0.7, False)
+
+
+def boards(L, w, y0, y1, material='sage', high=9.4, v=0.5):
+    """weatherboards: each overlaps the one below"""
+    y = y1 - high
+    while y > y0 - high:
+        q = -R(L, 0, 60)
+        while q < w:
+            t = R(L, 58, 110)
+            a, b = max(0, q), min(w, q + t)
+            if b - a > 2:
+                plank(L, a, max(y0, y), b - a, y + high - max(y0, y), material, v + R(L, -0.07, 0.07), line=0.45, form='roll')
+                for n in (a + 2, b - 2):
+                    L.shape(oval(n, y + high - 2.6, 0.6, 0.6), 'iron', 0.3, line=0)
+            q += t
+        if y > y0:
+            L.shade(rect(0, y - 0.6, w, 2.4), 1, 0.5)
+        y -= high
+
+
+# ---------- roofs ----------
+def tiles(L, d, x, y, w, rows, high=9, wide=11, material='teal', odd=None, v=0.5, round_=0.55, lit=0.1):
+    """courses of tiles inside the outline d, laid from the gutter up as a roofer does. y is the lower edge, odd: the material of a stray tile.
+    With x a multiple of the tile, roofs of neighbouring rooms run on into each other"""
+    k = L.mask(d) if d else None
+    n = int(math.ceil(w / wide)) + 1
+    for j in range(rows):
+        yy = y - (j + 1) * high
+        off = (j % 2) * wide / 2
+        for i in range(-1, n):
+            a, b = x + i * wide + off, x + (i + 1) * wide + off
+            if not d:
+                a, b = max(x, a), min(x + w, b)
+            if b - a < 1.5:
+                continue
+            m = odd if odd and L.r.random() < 0.1 else material
+            e = R(L, -0.5, 0.5)
+            t = v + R(L, -0.1, 0.1) + lit * (i / n - 0.4) + 0.035 * j
+            L.shape(f'M{a + 0.2} {yy - 3}H{b - 0.2}V{yy + high * (1 - round_) + e}Q{b - 0.4} {yy + high + 1.6 + e} {(a + b) / 2} {yy + high + 1.8 + e}Q{a + 0.4} {yy + high + 1.6 + e} {a + 0.2} {yy + high * (1 - round_) + e}Z', m, t, g=0.3, grain=90, reach=8, texture=0.05, line=0.5, clip=k)  # fmt: skip
+        L.shade(rect(x - 4, yy - 2.2, w + 8, 4.6), 1.5, 0.34, clip=k)
+
+
+def skirt(L, w, y=0):
+    """the edge of a floor, 36 high: deck boards on top, two courses and a half of teal shingles, a copper gutter, and its shadow on the wall"""
+    L.shade(rect(-4, y + 34, w + 8, 9), 3, 0.62)
+    L.shade(rect(-4, y + 40, w + 8, 12), 7, 0.4)
+    L.shape(rect(0, y + 4, w, 28), 'teal', 0.2, line=0)
+    tiles(L, None, 0, y + 31, w, 3, 9, 11, odd='green')
+    L.glow(rect(0, y + 8, w, 9), 5, 0.1, '#dff5d0')
+    plank(L, 0, y + 30.6, w, 5, 'copper', 0.5, veins=False, form='roll', line=0.7)
+    L.stroke(f'M0 {y + 31.8}H{w}', 'copper', 0.98, 0.6, 0.55, False)
+    for a in range(27, int(w), 55):
+        plank(L, a - 1.4, y + 30, 2.8, 6.4, 'copper', 0.62, veins=False, line=0.45)
+    q = 0
+    while q < w:
+        plank(L, q, y - 0.4, min(55, w - q), 6, 'oak_light', 0.6 + 0.05 * ((q // 55) % 2), line=0.65)
+        q += 55
+    L.shade(rect(0, y + 5.4, w, 2.6), 1.2, 0.5)
+
+
+def ridge(L, a, b, y, material='red_cloth', wide=10):
+    """round tiles along the top"""
+    for i in range(int((b - a) / wide)):
+        x = a + i * wide
+        L.shape(f'M{x} {y + 4}V{y}Q{x + wide / 2} {y - 5} {x + wide + 1} {y}V{y + 4}Z', material, 0.55 + R(L, -0.06, 0.06), form='dome', line=0.6)  # fmt: skip
+
+
+def chimney(L, x, y, w=30, h=58, cap=True):
+    """y is where it leaves the roof"""
+    t = y - h
+    bricks(L, rect(x, t, w, h), x, y, w, h, high=6.2, wide=11.5, v=0.52)
+    L.shade(rect(x, t, w * 0.3, h), 4, 0.42)
+    L.glow(rect(x + w * 0.72, t, w * 0.28, h), 3, 0.18)
+    L.stroke(rect(x, t, w, h), 'walnut', 0.02, 0.9, 0.9, False)
+    plank(L, x - 3, t - 1, w + 6, 6.5, 'canvas', 0.52, veins=False, line=0.8)
+    L.shade(rect(x, t + 5.5, w, 4), 1.6, 0.5)
+    if cap:
+        for q in (x + 5, x + w - 8):
+            plank(L, q, t - 10, 3, 10, 'iron', 0.4, veins=False)
+        L.shade(rect(x + 6, t - 9, w - 12, 8), 1, 0.6)
+        L.shape(f'M{x - 3} {t - 9}L{x + 1} {t - 19}H{x + w - 1}L{x + w + 3} {t - 9}Z', 'steel', 0.5, form='column', line=0.8)
+        L.stroke(f'M{x - 1} {t - 11.4}H{x + w + 1}', 'steel', 0.95, 0.7, 0.7, False)
+
+
+# ---------- openings ----------
+def glazing(L, d, x, y, w, h):
+    """the hole of a window with what lies on its glass: depth, dust, and the sky. The game puts the real room behind it"""
+    L.cut(d)
+    k = L.mask(d)
+    L.veil(d, '#2b3350', 0.16)
+    L.veil(f'M{x} {y}H{x + w}V{y + h}H{x + w - 5}V{y + 6}H{x}Z', '#22182a', 0.62, 4, k)
+    L.veil(rect(x, y, w, 10), '#22182a', 0.4, 5, k)
+    for q, t, a in ((0.05, 12, 0.2), (0.2, 4, 0.24), (0.58, 9, 0.18), (0.7, 3, 0.22)):
+        s = h * 0.5
+        L.veil(f'M{x + w * q + s} {y}H{x + w * q + s + t}L{x + w * q + t} {y + h}H{x + w * q}Z', '#d6f0f2', a, 0.8, k)
+
+
+def bars(L, x, y, w, h, across, down, m='walnut', t=2.4):
+    for i in range(1, across):
+        q = x + w * i / across
+        plank(L, q - t / 2, y, t, h, m, 0.52, veins=False, line=0.5)
+    for i in range(1, down):
+        q = y + h * i / down
+        plank(L, x, q - t / 2, w, t, m, 0.62, veins=False, line=0.5)
+
+
+def window(L, x, y, w, h, across=4, down=3, frame='oak', shutters=None, sill=True, hood=True):
+    """x, y, w, h: the glass. A deep frame, bars, a ledge on brackets"""
+    f = 6
+    side = 17 if shutters else 0
+    L.shade(rect(x - f - 5 - side, y - f + 5, w + 2 * f + side * 2, h + 2 * f + 2), 4, 0.42)
+    if shutters:
+        for a, lit in ((x - f - side, 0.44), (x + w + f, 0.56)):
+            panel(L, a, y - 3, side, h + 6, shutters, lit, 2.6)
+            for i in range(int((h - 4) / 4.6)):
+                yy = y + 2.4 + i * 4.6
+                if abs(yy - y - h / 2) < 3:
+                    continue
+                L.shade(rect(a + 3, yy + 1.6, side - 6, 1.4), 0.6, 0.65)
+                L.stroke(f'M{a + 3.2} {yy + 0.8}H{a + side - 3.2}', shutters, 0.95, 0.9, 0.7, False)
+            for yy in (y + 5, y + h - 7):
+                L.shape(rect(a + (side - 5 if a < x else 0), yy, 5, 2.2), 'iron', 0.4, line=0.35)
+    plank(L, x - f, y - f, f + 1, h + 2 * f, frame, 0.44, line=0.7)
+    plank(L, x + w - 1, y - f, f + 1, h + 2 * f, frame, 0.58, line=0.7)
+    plank(L, x - f, y - f, w + 2 * f, f + 1, frame, 0.62, line=0.7)
+    plank(L, x - f, y + h - 1, w + 2 * f, f, frame, 0.5, line=0.7)
+    glazing(L, rect(x, y, w, h), x, y, w, h)
+    bars(L, x, y, w, h, across, down, frame)
+    L.stroke(rect(x, y, w, h), 'walnut', 0.0, 0.9, 0.9, False)
+    if hood:
+        L.shade(rect(x - f - 3, y - f + 2, w + 2 * f + 4, 4), 1.8, 0.5)
+        plank(L, x - f - 4, y - f - 4, w + 2 * f + 8, 5.4, frame, 0.66, line=0.7)
+    if sill:
+        b = y + h + f - 1.6
+        L.shade(rect(x - f - 8, b + 6, w + 2 * f + 8, 6), 3.4, 0.5)
+        for a in (x + 6, x + w - 12):
+            L.shape(
+                f'M{a} {b + 5}H{a + 7}V{b + 9}Q{a + 6} {b + 14} {a + 1} {b + 14.6}Q{a - 0.6} {b + 10} {a} {b + 5}Z',
+                frame,
+                0.46,
+                form='dome',
+                line=0.7,
+            )
+        plank(L, x - f - 5, b, w + 2 * f + 10, 6, 'oak_light', 0.62, line=0.75)
+
+
+def round_window(L, x, y, r, frame='teal', room=False):
+    """room: nothing stands behind it in the game, so a dim attic is painted in"""
+    L.shade(oval(x - 3, y + 4, r + 2, r + 2), 3, 0.45)
+    L.shape(oval(x, y, r + 4, r + 4), frame, 0.52, form='dome', line=0.8)
+    L.shape(oval(x, y, r + 1, r + 1), frame, 0.32, line=0.4)
+    if room:
+        pane(L, oval(x, y, r, r), 1, 1, x - r, y - r, 2 * r, 2 * r)
+    else:
+        glazing(L, oval(x, y, r, r), x - r, y - r, 2 * r, 2 * r)
+    plank(L, x - 1.3, y - r, 2.6, 2 * r, frame, 0.5, veins=False, line=0.45)
+    plank(L, x - r, y - 1.3, 2 * r, 2.6, frame, 0.6, veins=False, line=0.45)
+    L.stroke(oval(x, y, r, r), 'ink', 0.2, 0.8, 0.9, False)
+
+
+def pane(L, d, across, down, x, y, w, h, frame='walnut', curtain=False):
+    """the little window in a door. Its glass is painted: a warm room, a lace curtain"""
+    k = L.mask(d)
+    L.shape(d, 'lampshade', 0.36, g=-0.24, line=0.6)
+    L.shade(d, 2, 0.32, '#7e6a7e')
+    if curtain:
+        for i in range(7):
+            a = x + w * i / 7
+            L.shape(f'M{a} {y}H{a + w / 7}Q{a + w / 7 - 0.6} {y + h * 0.6} {a + w / 7} {y + h}H{a}Q{a + 0.8} {y + h * 0.5} {a} {y}Z', 'linen', 0.6 + 0.08 * (i % 2), form='column', line=0, clip=k)  # fmt: skip
+    L.shade(f'M{x} {y}H{x + w}V{y + h}H{x + w - 3}V{y + 4}H{x}Z', 1.8, 0.55, clip=k)
+    L.glow(f'M{x + w * 0.4} {y}H{x + w * 0.62}L{x + w * 0.24} {y + h}H{x}Z', 1, 0.2, '#dff2f2', k)
+    for i in range(1, across):
+        L.shape(rect(x + w * i / across - 0.9, y, 1.8, h), frame, 0.5, line=0.35, clip=k)
+    for i in range(1, down):
+        L.shape(rect(x, y + h * i / down - 0.9, w, 1.8), frame, 0.6, line=0.35, clip=k)
+
+
+def entrance(L, a, b, high, knob_at, material='oak', kind='arch', ground=158, step=0):
+    """a door exactly where the game opens it: from a to b, high, with its knob at knob_at (across, up)"""
+    w, t, foot = b - a, ground - high, ground - step
+    L.shade(rect(a - 12, t - 4, w + 14, foot - t + 4), 3.6, 0.45)
+    plank(L, a - 6, t - 5, 6.4, foot - t + 5, 'walnut', 0.42, line=0.75)
+    plank(L, b - 0.4, t - 5, 6.4, foot - t + 5, 'walnut', 0.6, line=0.75)
+    plank(L, a - 9, t - 10, w + 18, 6.6, 'walnut', 0.64, line=0.8)
+    n = 5 if kind != 'panel' else 1
+    if kind == 'panel':
+        plank(L, a, t, w, foot - t, material, 0.5)
+    for i in range(n if kind != 'panel' else 0):
+        plank(L, a + i * w / n, t, w / n, foot - t, material, 0.48 + 0.05 * (i % 2) + 0.03 * i, line=0.55)
+    cx = (a + b) / 2
+    if kind == 'arch':
+        r, cy = w * 0.32, t + 28
+        o = lambda r, f: f'M{cx - r} {cy + f}V{cy}C{cx - r} {cy - r * 1.36} {cx + r} {cy - r * 1.36} {cx + r} {cy}V{cy + f}Z'
+        L.shape(o(r + 3.4, 17), 'walnut', 0.62, line=0.6)
+        pane(L, o(r, 13), 3, 2, cx - r, cy - r, 2 * r, r + 13)
+        for q in (0, 1):
+            panel(L, a + 5 + q * (w / 2 - 4), foot - 50, w / 2 - 7, 40, material, 0.54, 2.6)
+    if kind == 'round':
+        r, cy = w * 0.29, t + 30
+        L.shade(oval(cx - 2, cy + 2.6, r + 4, r + 4), 2, 0.5)
+        L.shape(oval(cx, cy, r + 4, r + 4), 'oak', 0.6, form='dome', line=0.75)
+        pane(L, oval(cx, cy, r, r), 2, 2, cx - r, cy - r, 2 * r, 2 * r, 'oak')
+        for yy in (t + 11, foot - 16):  # long iron hinges on the side without a knob
+            s, o = (-1, b) if knob_at[0] < cx else (1, a)
+            L.shade(f'M{o} {yy}H{o + s * w * 0.62}V{yy + 3}H{o}Z', 1, 0.4)
+            L.shape(
+                f'M{o} {yy - 1.7}H{o + s * w * 0.5}L{o + s * w * 0.64} {yy}L{o + s * w * 0.5} {yy + 1.7}H{o}Z',
+                'iron',
+                0.45,
+                line=0.5,
+            )
+            for q in (0.1, 0.32):
+                L.shape(oval(o + s * w * q, yy, 0.8, 0.8), 'iron', 0.95, line=0.2)
+    if kind == 'panel':
+        pane(L, rect(a + 6, t + 9, w - 12, 42), 2, 2, a + 6, t + 9, w - 12, 42, 'oak', True)
+        L.stroke(rect(a + 6, t + 9, w - 12, 42), 'walnut', 0.1, 0.8, 0.9, False)
+        for q in (0, 1):
+            panel(L, a + 5 + q * (w / 2 - 3.5), foot - 52, w / 2 - 6.6, 43, material, 0.55, 2.8)
+    L.shade(rect(a, t - 1, w, 5), 2.2, 0.62)
+    L.shade(rect(b - 3, t, 3, foot - t), 1.6, 0.45)
+    L.shade(rect(a, foot - 7, w, 7), 3, 0.3)
+    k, y = knob_at[0], ground - knob_at[1]
+    L.shape(oval(k, y, 2.7, 4.8), 'brass', 0.42, line=0.5)
+    knob(L, k, y - 0.6, 2.3)
+    if step:
+        L.shade(rect(a - 12, ground - step, w + 20, step), 2, 0.4)
+    plank(L, a - 8, foot - 2.4, w + 16, max(3.6, step + 2.2), 'canvas', 0.62, veins=False, line=0.7)
+
+
+def lantern(L, x, y, arm=1):
+    """a wall lantern by day: iron and clear glass, not lit. (x, y): the middle of its glass. At night the game lights it"""
+    L.shade(f'M{x - 8} {y - 4}H{x + 2}V{y + 14}H{x - 6}Z', 2.6, 0.45)
+    L.shape(rect(x - 2.6, y - 25, 5.2, 11), 'iron', 0.42, line=0.6)
+    bent(
+        L,
+        f'M{x} {y - 22}Q{x + arm * 5.4} {y - 24} {x + arm * 5} {y - 18.6}Q{x + arm * 4} {y - 15.6} {x} {y - 14}',
+        'iron',
+        1.5,
+        0.5,
+    )
+    L.shape(f'M{x - 7.4} {y - 7}Q{x - 5} {y - 9} {x - 2.6} {y - 13.4}H{x + 2.6}Q{x + 5} {y - 9} {x + 7.4} {y - 7}Z', 'iron', 0.5, form='column', line=0.6)  # fmt: skip
+    L.shape(f'M{x - 5.4} {y - 7}H{x + 5.4}L{x + 4} {y + 8.6}H{x - 4}Z', 'lampshade', 0.52, form='dome', line=0.6)
+    L.glow(f'M{x + 0.6} {y - 6}H{x + 3.4}L{x + 2.4} {y + 7}H{x + 0.8}Z', 0.8, 0.5, '#fffbe6')
+    L.shape(f'M{x - 1} {y + 8}V{y + 3}Q{x} {y + 0.6} {x + 1} {y + 3}V{y + 8}Z', 'linen', 0.7, line=0.25)
+    for q in (-5, -1.7, 1.7, 5):
+        L.stroke(f'M{x + q} {y - 7}L{x + q * 0.76} {y + 8.6}', 'ink', 0.3, 0.8, 1, False)
+    L.shape(
+        f'M{x - 5.4} {y + 8}H{x + 5.4}L{x + 2.4} {y + 12}Q{x} {y + 14.6} {x - 2.4} {y + 12}Z',
+        'iron',
+        0.42,
+        form='column',
+        line=0.55,
+    )
+
+
+def flower_box(L, x, y, w, flower='radish', tails=3):
+    """a wooden trough full of flowers; y is its rim"""
+    L.shade(rect(x - 6, y + 10, w, 8), 4, 0.5)
+    shrub(L, x + w / 2, y + 3, w * 1.02, 15, flower, int(w * 0.5), 8)
+    plank(L, x, y, w, 11, 'walnut', 0.58, line=0.75)
+    L.stroke(f'M{x + 2} {y + 1.8}H{x + w - 2}', 'walnut', 0.98, 0.8, 0.6, False)
+    for q in (x + 3, x + w - 6):
+        L.shape(rect(q, y - 0.5, 3, 12), 'iron', 0.42, line=0.4)
+    for i in range(tails):
+        tail(L, x + w * (i + 0.5) / tails + R(L, -5, 5), y + 1, R(L, 11, 21), 6.6, R(L, -0.5, 0.5))
+
+
+def sign(L, x, y, what):
+    """a board on an iron arm that says without words what is inside; (x, y): where the arm meets the wall"""
+    bent(L, f'M{x} {y}H{x + 24}', 'iron', 1.8, 0.4)
+    bent(L, f'M{x} {y + 9}Q{x + 7} {y + 8} {x + 10} {y}', 'iron', 1.1, 0.4)
+    L.shade(rect(x, y + 6, 21, 17), 3, 0.4)
+    for q in (x + 6, x + 20):
+        L.stroke(f'M{q} {y}V{y + 4}', 'ink', 0.4, 0.9, 1, False)
+    plank(L, x + 2, y + 4, 22, 16, 'oak', 0.56, line=0.8)
+    L.stroke(rect(x + 4, y + 6, 18, 12), 'oak', 0.98, 0.6, 0.6, False)
+    a, b = x + 13, y + 12
+    if what == 'book':
+        for s_ in (-1, 1):
+            L.shape(
+                f'M{a} {b - 3}Q{a + s_ * 4} {b - 6} {a + s_ * 7} {b - 3.6}V{b + 3}Q{a + s_ * 4} {b + 0.8} {a} {b + 3.6}Z',
+                'paper',
+                0.72,
+                line=0.5,
+            )
+            for i in range(2):
+                L.stroke(f'M{a + s_ * 1.6} {b - 1.8 + i * 2}L{a + s_ * 5.4} {b - 2.4 + i * 2}', 'ink', 0.5, 0.45, 0.8, False)
+    if what == 'pan':
+        L.shape(oval(a - 1.6, b, 4.6, 4.2), 'copper', 0.5, form='dome', line=0.5)
+        L.shape(oval(a - 1.6, b, 3, 2.7), 'copper', 0.24, line=0.3)
+        plank(L, a + 2.6, b - 1, 6, 2, 'iron', 0.5, veins=False, line=0.4)
+    if what == 'saw':
+        L.shape(f'M{a - 7} {b + 1}L{a + 3} {b - 3}V{b + 3}L{a - 7} {b + 2.4}Z', 'steel', 0.7, line=0.5)
+        L.shape(oval(a + 5, b, 3, 3.6), 'red_cloth', 0.55, form='dome', line=0.5)
+        L.shape(oval(a + 5, b, 1.1, 1.6), 'oak', 0.3, line=0.3)

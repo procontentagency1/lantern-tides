@@ -48,5 +48,9 @@ const bowX = () => 1152 + extW(),
   helmX = () => 1123 + extW();
 const roomX = r => GRID_X + r.c * CELL,
   roomY = r => DECK - r.s * FLOOR; // room left, room floor
+/* A roof goes on the highest rooms. Where a ladder leads up, or rooms stand higher elsewhere, the top stays flat: there one walks */
+const hasRoof = (r, L = ship.rooms) =>
+  !!ROOFS[r.t] &&
+  (ROOMS[r.t].glass || ROOMS[r.t].low || !L.some(o => o.s === r.s + 1 || (o.t === 'ladder' && o.s === r.s)));
 const topsOf = (r, L = ship.rooms) =>
   L.filter(o => o.s === r.s + 1 && o.c < r.c + ROOMS[r.t].w && o.c + ROOMS[o.t].w > r.c);

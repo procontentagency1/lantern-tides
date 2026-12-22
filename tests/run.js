@@ -9,6 +9,7 @@ const DEVICES = {
     structure: ['any'],
     sound: ['phone'],
     sky: ['phone', 'pc'],
+    ship: ['phone', 'pc'],
     saves: ['any'],
     things: ['pc'],
     screens: ['any'],

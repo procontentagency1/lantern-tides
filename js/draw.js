@@ -19,7 +19,7 @@ function fitCanvas(c, w, h) {
   if (c.height !== h) c.height = h;
 }
 function draw() {
-  if (shipDirty) cacheShip();
+  if (shipDirty || shipNight !== nightStep() || shipDay !== DAY.state.n) cacheShip();
   const L = camera.x - viewW / 2,
     U = camera.y - viewH / 2,
     R = L + viewW,
@@ -99,14 +99,14 @@ function draw() {
     /* ship */
     ctx.save();
     ctx.translate(bx, by);
-    drawShipBody(ctx, true);
+    drawShipBody(ctx);
     drawFlag(ctx);
     if (!arranging) {
       for (const r of ship.rooms) if (r.open > 0.01) drawDoor(ctx, r);
       if (!anyRoomOpen()) PIP.draw(ctx, 'deck');
       if (player.on === 'ship' && !anyRoomOpen()) drawHero(player.x, player.y);
     }
-    drawShipFront(ctx, true);
+    drawShipFront(ctx);
     if (!anyRoomOpen()) for (const o of particles) if (o.loc) drawParticle(o);
     ctx.restore();
     TIDE.drawWake(ctx, L, R);
@@ -206,6 +206,21 @@ function draw() {
       const x = bx + roomX(r),
         y = roomY(r) - FLOOR + by;
       for (const [q, v] of m.lamps) lamp(x + q, y + v, 74, n);
+      /* a lamp that burns inside lights the window, the little pane on the roof, and the boards below. Put it out, and the house is dark */
+      if (!DECOR.lights(r).length) continue;
+      for (const [a, b, w, h] of m.panes) {
+        const cx = x + a + w / 2,
+          cy = y + b + h / 2;
+        pool(cx, cy, w * 0.95, h * 1.1, n * 0.6);
+        lightCtx.globalAlpha = n * 0.92;
+        lightCtx.fillStyle = '#ffdba4';
+        lightCtx.fillRect(x + a, y + b, w, h);
+        pool(cx - 8, y + FLOOR, w * 0.8, 26, n * 0.55);
+        pool(cx, 2 * KEEL - cy, w * 0.75, h * 1.3, n * 0.6); // its mirror in the water
+        if (cx > ex && cx < ey) bulbs.push([cx, cy, n * 0.4]);
+      }
+      pool(x + (m.leaf[0] + m.leaf[1]) / 2, y + FLOOR - m.leaf[2] + 28, 26, 26, n * 0.75);
+      if (hasRoof(r) && ROOFS[r.t].pane) pool(x + ROOFS[r.t].pane[0], y + ROOFS[r.t].pane[1], 26, 26, n * 0.95);
     }
     for (const [x, y, r] of DECOR.lights('deck')) lamp(bx + x, by + y, r, n);
     for (const on of ['ship', 'land']) {

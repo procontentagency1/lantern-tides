@@ -27,7 +27,8 @@ for (const f of files)
   } // all files share one scope
 const pictures = read('js/pictures.js')
     .match(/'([a-z0-9_ ]{200,})'/)[1]
-    .split(' '),
+    .split(' ')
+    .concat([...read('js/boat-art.js').matchAll(/(\w+): \[/g)].map(m => m[1])),
   drawn = fs
     .readdirSync(path.join(ROOT, 'img'))
     .filter(f => f.endsWith('.webp'))

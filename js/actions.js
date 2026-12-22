@@ -6,21 +6,22 @@ function platforms() {
   for (const r of ship.rooms) {
     const x = roomX(r),
       y = roomY(r),
-      m = ROOMS[r.t],
-      w = m.w * CELL,
-      up = topsOf(r).length > 0;
-    if (r.t === 'nook') L.push({ a: x, b: x + w, y: () => y - 98 });
-    else if (r.t === 'greenhouse') L.push({ a: x + 4, b: x + 228, y: () => y - 184 });
-    else if (r.t === 'bedroom' && !up)
+      w = ROOMS[r.t].w * CELL;
+    if (hasRoof(r)) {
+      const P = ROOFS[r.t].top;
       L.push({
-        a: x - 6,
-        b: x + 288,
+        a: x + P[0][0] + 8,
+        b: x + P.at(-1)[0] - 8,
         y: q => {
-          const d = q - x - 133;
-          return y - 220 + Math.abs(d) * (d < 0 ? 0.52 : 0.5);
+          const i = Math.max(
+              1,
+              P.findIndex(p => p[0] >= q - x),
+            ),
+            [p, o] = [P[i - 1], P[i]];
+          return y - FLOOR + p[1] + ((o[1] - p[1]) * clamp(q - x - p[0], 0, o[0] - p[0])) / (o[0] - p[0]);
         },
       });
-    else L.push({ a: x, b: x + w, y: () => y - FLOOR });
+    } else L.push({ a: x, b: x + w, y: () => y - FLOOR });
   }
   return L;
 }

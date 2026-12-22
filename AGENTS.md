@@ -57,7 +57,7 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 
 | File | What it holds |
 |---|---|
-| `hero-art.js`, `decor-art.js` | Made by scripts in `art/`. Never edit by hand |
+| `hero-art.js`, `decor-art.js`, `boat-art.js` | Made by scripts in `art/`. Never edit by hand |
 | `hero.js` | The jointed figure and every movement: `makeFigure(ART)`, `HERO` |
 | `decor.js` | `DECOR`: every thing in rooms and on deck, how it is placed, what it does |
 | `day.js` | `DAY`: the day, energy, coins, beds, cooking, people, shops, goals, logbook |
@@ -91,7 +91,7 @@ Shapes, names, and step-by-step recipes are in `docs/CODE.md`. Good to know:
 | To add | Do |
 |---|---|
 | A thing | A row in `THINGS` (`decor.js`) **with what it does**, and its picture (`docs/ART.md`) |
-| A room | A row in `ROOMS` (`data.js`), pictures `front_*` and `inside_*`, both in `PICTURES` (`pictures.js`) |
+| A room | A row in `ROOMS` and `ROOFS` (`data.js`), parts `front_*` and `roof_*` (`art/kit/boat.py`), picture `inside_*` (`docs/CODE.md`, "Recipes") |
 | A picture | A row in an existing family first (`docs/ART.md`); a new drawing only when no family fits |
 | A place | A row in `PORTS` (`data.js`), its people in `FOLK` |
 | An item, dish, or crop | A row in the tables at the top of `day.js` |
@@ -104,7 +104,7 @@ One voyage, in the browser, under `rumah-perahu-1` (the working title; changing 
 
 ### Speed
 
-Anything that does not change every frame is painted once on its own canvas and stamped (`shipCanvas`, `backdropCanvas`, the figure's parts). Set `shipDirty = true` when the boat changes. Respect reduced motion (`calm`). A costly effect gets a simpler form for `effects` 1 and 0, it is not removed. More in `docs/CODE.md`, "Sky and sea".
+Anything that does not change every frame is painted once on its own canvas and stamped (`roomsCanvas`, `shipCanvas`, `backdropCanvas`, the figure's parts). Set `shipDirty = true` when the boat changes. Respect reduced motion (`calm`). A costly effect gets a simpler form for `effects` 1 and 0, it is not removed. More in `docs/CODE.md`, "Sky and sea".
 
 ## Tests
 

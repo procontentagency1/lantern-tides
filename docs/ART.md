@@ -13,7 +13,7 @@ One style for people, rooms, and the world. The style is numbers in one file, so
 - **Nothing floats.** A leaf grows from a stalk, the stalk from a stem, the stem from soil. Every part visibly rests on, hangs from, or is fixed to something.
 - **Nothing is only decoration.** A thing that does nothing is not drawn.
 
-The numbers live in `art/kit/style.py`: 44 materials, the light, line, and shadows. One change there changes every painting.
+The numbers live in `art/kit/style.py`: 45 materials, the light, line, and shadows. One change there changes every painting.
 
 ## The painting kit (`art/kit/`)
 
@@ -28,7 +28,8 @@ The numbers live in `art/kit/style.py`: 44 materials, the light, line, and shado
 | `seats.py`, `kitchen.py`, `library.py`, `bedroom.py`, `garden.py`, `workshop.py`, `items.py` | Recipes by place, and the icons of the bag |
 | `creatures.py` | Pip in five parts (body dark and lit, claw, leg, eye), his pot, his icons. `js/pip.js` puts the parts together and moves them |
 | `wild.py` | Gulls, fish, dolphin, turtle, small boat, leaves: one row on `img/wild.webp`, in the order of `WILD`, which must match `PICS` in `js/wild.js` |
-| `boat.py` | A trial of the boat from outside: one room front, roof, and hull. Not in the game (`docs/PLAN.md`, release 1a3) |
+| `house.py` | Parts of a house from outside: walls, tiles, windows, doors, lanterns, chimneys, vines, flower boxes. Town houses can use the same |
+| `boat.py` | The boat from outside, made of those parts: one `@part` for each room front, roof, edge, vine, hull, mast, and flag. `python3 art/kit/boat.py out.png roof_kitchen` shows one |
 | `signs.py` | The interface: icons, frames, buttons, the watch, the sea map (`docs/UI.md`) |
 | `inside.py`, `outside.py` | The empty rooms; stall, tarp, crate, boards, clouds, the moon, water plants |
 | `catalogue.py` | Loads all recipes |
@@ -49,7 +50,7 @@ npm run look          pictures of every room with the hero, in tests/out/
 
 `pack.py` stops when a painting breaks the style, or when a thing no longer has the size in `SIZES`. Saved rooms are built on those sizes: add rows, never change one.
 
-It writes the furniture sheet (`img/decor.webp`, `js/decor-art.js`), icons, crops, Pip (`img/pip.webp`), the creatures of sky and sea (`img/wild.webp`), clouds, the moon, water plants, `img/inside_*.webp`, stall, tarp, crate, and the broken kitchen. A lamp gets a second picture put out (`name_off`). Glass gets a second picture for the night (`name_night`): a recipe says where the glass is with `L.glass(outline)`, and the game fades the night in over it.
+It writes the furniture sheet (`img/decor.webp`, `js/decor-art.js`), icons, crops, Pip (`img/pip.webp`), the creatures of sky and sea (`img/wild.webp`), clouds, the moon, water plants, `img/inside_*.webp`, stall, tarp, crate, the broken kitchen, and the boat from outside with `js/boat-art.js` (the corners of each picture, 3 pixels a unit). A lamp gets a second picture put out (`name_off`). Glass gets a second picture for the night (`name_night`): a recipe says where the glass is with `L.glass(outline)`, and the game fades the night in over it.
 
 ### Change a plant
 
@@ -108,14 +109,13 @@ When a similar thing is needed for the **third** time, make one function that re
 
 Pictures from elsewhere, painted by a person or generated, must pass the same check: transparent background, light from the upper right.
 
-## The boat, the people, and the world (`art/cutouts/`)
+## The people and the world (`art/cutouts/`)
 
 Cut and rebuilt from the two pictures in `art/sources/`. `npm run art:build` makes all of `img/` again, pixel for pixel, in about a minute, the painting kit last.
 
 | Script | Makes |
 |---|---|
 | `world.py`, `town.py` | Sky and far shore, harbour, islands, the big tree |
-| `ship.py` | Room fronts, hull, rails, flag, helm |
 | `extras.py` | The two islets |
 | `hero.py` | The hero's parts and joints: `img/hero.webp`, `js/hero-art.js` |
 
@@ -160,6 +160,14 @@ The skeleton is built for a child in trousers with rolled sleeves. Skirts, long 
 - **Hair from the side and behind** is a shell round the head (`hairShell`). Each lock has its own place round the head, so the hair turns with him. Leave some neck between hair and collar.
 - **Habits** (`fold`, `braces`, `hip`, `glance`, `hat`, `stretch` in `ACTS`) start by themselves after about five seconds of standing, never twice in a row, and end at the first step. A habit nobody can read at phone size is worse than none: rubbing the neck was tried and thrown away.
 - Judge a move in the real game with `node tests/scenes.js door:library beds pot`: does the hand meet the thing? Judge the body with `node tests/frames.js door`: eight moments in a row, larger than on a phone. `turn` shows him from all round, `head` comes closer, `-1` faces left.
+
+## The boat from outside
+
+- **One picture, one box.** A part is painted around the place it is hung: room fronts and roofs count from the upper left corner of the wall, vines from the corner they grow on. A plant that is cut off by its box looks cut: make the box larger.
+- **Door leaves and window glass must match `ROOMS`** (`leaf`, `panes` in `js/data.js`): the game cuts the door out of the front, and lays the real room behind the glass.
+- **Glass is a hole** with reflections on it. Nothing may be painted there that belongs to the room.
+- **Lanterns are painted unlit.** The light map lights them at night.
+- **The hull grows in the middle.** `hull_section` cuts one more length out of the painted hull and blends its end, so that any number join. Portholes stand 82.5 units apart, half a section.
 
 ## Light at night
 

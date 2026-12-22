@@ -59,16 +59,12 @@ function fillPalette() {
     b.disabled = roomsLeft(t) < 1;
     const c = document.createElement('canvas'),
       w = ROOMS[t].w * CELL;
-    c.width = w + (t === 'greenhouse' ? 40 : 0);
-    c.height = 158;
+    c.width = w;
+    c.height = FLOOR;
     const q = c.getContext('2d');
-    t === 'greenhouse'
-      ? q.drawImage(images.front_greenhouse, 0, 0, 308, 215, 0, 0, 226, 158)
-      : t === 'ladder'
-        ? q.drawImage(images.ladder, 0, -35)
-        : t === 'nook'
-          ? q.drawImage(images.nook, 0, 60)
-          : q.drawImage(images['front_' + t], 0, 0);
+    if (t === 'greenhouse') q.setTransform(0.72, 0, 0, 0.72, 38, 44);
+    else if (ROOMS[t].low) q.translate(0, FLOOR - 98);
+    drawFront(q, { t }, 0, 0);
     const l = document.createElement('small');
     l.textContent = ROOMS[t].name + (roomsLeft(t) > 1 ? ` ×${roomsLeft(t)}` : '');
     b.append(c, l);
@@ -291,7 +287,7 @@ function drawArrange() {
   ctx.stroke();
   ctx.globalAlpha = 0.92;
   const d = roomDrag?.live ? roomDrag : null;
-  for (const r of roomsBackToFront()) if (r !== d?.from) drawRoom(ctx, r, false);
+  for (const r of roomsBackToFront()) if (r !== d?.from) drawRoom(ctx, r);
   ctx.globalAlpha = 1;
   ctx.lineWidth = 3;
   for (const r of ship.rooms) {
@@ -316,7 +312,7 @@ function drawArrange() {
     ctx.translate(d.px - d.off * CELL - GRID_X, d.py - DECK + h / 2);
     const keep = ship.rooms;
     ship.rooms = [];
-    drawRoom(ctx, fake, false);
+    drawRoom(ctx, fake);
     ship.rooms = keep;
     ctx.globalAlpha = 1;
   }

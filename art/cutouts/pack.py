@@ -5,7 +5,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMG = os.path.join(HERE, '..', '..', 'img', '')
-PARTS = {'branch', 't_right', 'hill', 'tree', 'cl4x', 'ring', 'hero-parts'}  # only used to build other pictures
+PARTS = {'branch', 't_right', 'hill', 'tree', 'cl4x', 'helm', 'hero-parts'}  # only used to build other pictures, or painted by the kit now
 PAINTED = {'harbour', 'isle_a', 'isle_b'}  # large and soft: lossy is invisible and much smaller
 
 for f in sorted(glob.glob(os.path.join(HERE, 'work', '*.png'))):

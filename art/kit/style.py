@@ -45,6 +45,7 @@ MATERIALS = {
     'kelp': ('#173a40', '#3f7a4c', '#a9c865'),
     'rope': ('#73565c', '#cba66d', '#f1dda8'),
     'sage': ('#6d7f68', '#a5b78c', '#d9e0b2'),
+    'stone': ('#7d6a72', '#b9a58f', '#e8d6b0'),
     'canvas': ('#8d6f5c', '#d3b582', '#f3e0b0'),
 }
 LIGHT = (

@@ -19,7 +19,7 @@
 | UI dirombak: layar tenang, ikon lukisan, satu bentuk halaman, peta laut ([UI.md](UI.md)) | ✅ Selesai, menunggu penilaian Ardy di HP |
 | **Rilis 1a.** Suara, rasa kena, dan Pip | ✅ Selesai dibangun, menunggu penilaian Ardy di HP |
 | **Rilis 1a2.** Langit dan laut hidup | ✅ Selesai dibangun dan live, menunggu penilaian Ardy di HP |
-| **Rilis 1a3.** Kapal dilukis ulang | Usulan, contohnya sudah ada, lembarnya di bawah |
+| **Rilis 1a3.** Kapal dilukis ulang | ✅ Selesai dibangun, menunggu penilaian Ardy |
 | Mode sandbox (`?sandbox`): lompat ke momen, tempat, dan jam mana pun | ✅ Selesai |
 | Setelan baju kedua, lalu template orang dan bangunan | Pindah ke babak 3. Rencananya di bawah, "Sistem aset yang saling terhubung" |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
@@ -31,7 +31,7 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 
 | Babak | Rilis | Lulus kalau |
 |---|---|---|
-| **1. Tujuh hari** | **1a** suara, rasa kena, dan Pip · **1a2** langit dan laut hidup *(dibangun)* · **1a3** kapal dilukis ulang *(usulan)* · **1b** turun ke darat sebagai layar sendiri, lalu tas, sabuk, kapak, Gullrest · **1c** cerita hari 1–7, papan permintaan, enam kejutan, kolam Shell Islet, pasar purnama | Setelah hari 7, Ardy membuka hari 8 tanpa disuruh |
+| **1. Tujuh hari** | **1a** suara, rasa kena, dan Pip · **1a2** langit dan laut hidup *(dibangun)* · **1a3** kapal dilukis ulang *(dibangun)* · **1b** turun ke darat sebagai layar sendiri, lalu tas, sabuk, kapak, Gullrest · **1c** cerita hari 1–7, papan permintaan, enam kejutan, kolam Shell Islet, pasar purnama | Setelah hari 7, Ardy membuka hari 8 tanpa disuruh |
 | **2. Suar pertama** | **2a** memancing, Pell, lomba · **2b** hati, dua belas kisah, keahlian · **2c** rakit, ladang, Puffhen, pengaduk · **2d** kucing dan adopsi, Flower Festival, suar, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
 | **3. Rumahku** | Cat, motif, lukisan · Tinker dan mesin · kambing · ruangan tambahan dan palka · baju | Kapalmu berbeda dari kapal orang lain |
 | **4. Di bawah tebing** | Gua 10 lantai, dua senjata, pandai besi, alat Tembaga, Refit pertama | "Satu lantai lagi" |
@@ -82,7 +82,7 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 
 ## Lembar rilis 1a3: kapal dilukis ulang
 
-**Status: usulan, menunggu persetujuan Ardy.** Baru ada satu gambar contoh dari `art/kit/boat.py`, belum masuk game.
+**Status: disetujui dan selesai dibangun, 22 Desember 2026.** Pesan Ardy: tetap indah, setingkat Ghibli, jangan terlalu simpel. Menunggu penilaiannya.
 
 **Kata Ardy:** kapal dari luar belum dipoles: cahaya, tekstur, bentuk, kerapian, warna, keindahan.
 
@@ -98,7 +98,7 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 | **Isi jendela** | Gambar tetap. Dapur memperlihatkan rak buku, dan menata ruangan tidak mengubah apa pun dari luar |
 | **Yang sudah bagus dan dipertahankan** | Siluetnya, warna krem, hijau laut, dan merah, serta sulur berbunganya |
 
-![Sekarang dan contohnya, siang dan malam](img/boat-trial.webp)
+![Hasilnya: susunan awal dan dua susunan lain, siang dan malam](img/boat-houses.webp)
 
 | Langkah | Isinya |
 |---|---|
@@ -109,7 +109,16 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 | 5. Cahaya | Siang lampu padam. Malam jendela menyala dan jatuh ke geladak dan air |
 | 6. Yang bergerak | Sulur dan tirai mengayun, asap cerobong. Mati kalau "kurangi gerakan" |
 
-**Kekurangan contohnya, diperbaiki saat dibangun:** sulurnya terlalu padat dan rapi, daunnya kurang tajam bentuknya dibanding gambar asli, dan atapnya datar. Atap pelana kamar tidur dan rumah kaca tetap dipertahankan.
+**Yang ternyata berbeda dari lembar ini:**
+
+| Hal | Jadinya |
+|---|---|
+| Atap | "Ruangan paling atas selalu beratap" diberi satu pengecualian: kalau ada tangga menuju ke atasnya, atau ada ruangan lebih tinggi di kapal, atasnya jadi teras datar berpagar. Kalau tidak, tangganya tidak menuju ke mana-mana |
+| Berdiri di atap | Atap dapur, perpustakaan, bengkel, dan gudang sekarang miring, jadi tidak lagi jadi lantai tanpa tangga |
+| Tirai | Belum mengayun: tirai ada di dalam gambar ruangan. Yang mengayun baru sulur dan bendera |
+| Tambahan | Cerobong mengepul saat disentuh, sulur kuning menjatuhkan daun |
+
+**Angkanya** (PC tanpa kartu grafis, versi live dan versi baru bergantian): waktu menggambar satu gambar berubah antara −17% dan +22%, rata-rata sekitar 5% lebih lama. Gambar bertambah dari 3,6 ke 4,3 MB, batasnya 6. Memori gambar naik dari 74 ke 102 MB, ditambah 5 sampai 12 MB untuk kapal yang disimpan jadi. Kapal dilukis ulang sekitar 20 milidetik tiap keluar dari ruangan. Semuanya belum diukur di HP.
 
 **Keuntungan sampingan:** cat, motif, dan bentuk kapal di babak 3 tinggal mengganti angka, dan rumah di kota memakai keluarga yang sama.
 
@@ -307,7 +316,7 @@ Musik, stiker Bas, setengah peta, cahaya dari laut, trik, hewan lain, tas dan al
 | 2. Satu setelan kedua untuk karakter utama | Babak 3 | Semua gerakan jalan tanpa kode gerak baru |
 | 3. Satu orang baru dari satu baris, Tobi | Rilis 2b | Di bawah satu jam, dan lolos pemeriksa |
 | 4. Satu bangunan baru dari satu baris, warung Shell Islet | Rilis 1c | Bersebelahan dengan Marisol's tanpa terlihat beda gaya |
-| 5. Ruangan kapal dari luar dilukis ulang dengan kit | Rilis 1a3 (usulan) | Dinding dan atap bisa dicat, dan Ardy menganggapnya setara yang sekarang |
+| 5. Ruangan kapal dari luar dilukis ulang dengan kit | ✅ Rilis 1a3 | Dinding dan atap bisa dicat, dan Ardy menganggapnya setara yang sekarang |
 | 6. Baju untuk pemain: didapat, dijahit, dicat | Babak 3 | Punya lemari, dan ingin mengisi satu setelan lagi |
 
 **Berhenti dan tinjau** kalau langkah 1 atau 2 terlihat lebih jelek daripada gambar aslinya. Gambar asli tetap dipakai sampai penggantinya setara.

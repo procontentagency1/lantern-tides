@@ -6,6 +6,8 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| Lembar rilis 1a3 disetujui: kapal dilukis ulang, setingkat Ghibli, jangan terlalu simpel | Kapal adalah hal yang paling lama dilihat pemain, dan paling belum dipoles |
+| Ruangan teratas beratap, kecuali ada tangga ke atasnya atau ruangan lain lebih tinggi: jadi teras *(dipilih saat membangun)* | Tiap susunan terlihat seperti rumah, dan tangga selalu menuju ke suatu tempat |
 | Lembar rilis 1a2 disetujui: langit dan laut hidup. Ditambah bulan besar, awan bergumpal, tanaman air, daun mengambang, pantulan lebih dalam, kabut fajar | Ardy ingin seindah mungkin, dengan Halcyon sebagai inspirasi: yang indah saja yang diambil |
 | Badai dan petir menunggu babak cuaca *(usulan saat membangun, belum dijawab Ardy)* | Lebih seru kalau ada pengaruhnya: kayu hanyut, pancingan, kebun |
 | Efek dan ketajaman gambar dipilih pemain di **Settings**. Tidak ada yang turun sendiri | Permintaan Ardy. Efek yang berat dioptimalkan, bukan dibuang |

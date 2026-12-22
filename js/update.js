@@ -49,10 +49,10 @@ function update(dt) {
   }
   /* chimney smoke */
   for (const r of ship.rooms)
-    if (r.t === 'bedroom' && !topsOf(r).length && Math.random() < dt * 1.6)
+    if (ROOFS[r.t]?.smoke && hasRoof(r) && Math.random() < dt * 1.6 && (r.t !== 'kitchen' || DAY.state.kitchen > 2))
       addParticle({
-        x: roomX(r) + 182,
-        y: roomY(r) - 268,
+        x: roomX(r) + ROOFS[r.t].smoke[0],
+        y: roomY(r) - FLOOR + ROOFS[r.t].smoke[1],
         vx: 7 - ship.v * 0.1,
         vy: -15,
         life: 3.6,
@@ -71,7 +71,11 @@ function update(dt) {
     if (o.t > o.life) particles.splice(i, 1);
   }
 
-  for (const r of ship.rooms) r.a = clamp(r.a + (player.room === r ? -1 : 1) * dt * (calm ? 9 : 3.4), 0, 1);
+  for (const r of ship.rooms) {
+    const was = r.a;
+    r.a = clamp(r.a + (player.room === r ? -1 : 1) * dt * (calm ? 9 : 3.4), 0, 1);
+    if (was < 1 && r.a === 1) shipDirty = true; // what he moved, lit, or picked in there shows through the window
+  }
 
   if (pressed.build && !fadeAction) decorZone ? setDecorate(null) : toggleArrange();
   if (pressed.esc)

@@ -18,15 +18,7 @@ const floorY = s => DECK - s * FLOOR;
 const hasFloor = (s, x) => {
   // is there level floor for storey s at x?
   if (!s) return x >= sternX && x <= bowX();
-  return ship.rooms.some(
-    r =>
-      r.s === s - 1 &&
-      x >= roomX(r) &&
-      x <= roomX(r) + ROOMS[r.t].w * CELL &&
-      !ROOMS[r.t].low &&
-      !ROOMS[r.t].glass &&
-      !(r.t === 'bedroom' && !topsOf(r).length),
-  );
+  return ship.rooms.some(r => r.s === s - 1 && x >= roomX(r) && x <= roomX(r) + ROOMS[r.t].w * CELL && !hasRoof(r));
 };
 const floorJoined = (s, a, b) => {
   if (a > b) [a, b] = [b, a];

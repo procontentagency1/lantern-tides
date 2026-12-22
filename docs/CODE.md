@@ -109,6 +109,14 @@ Things to make at a workbench or toolbox: `CRAFT`. What stands in a new room: `S
 - **Pip** walks exactly where the hero walked, a little behind (`trail` in `pip.js`), so he needs no route of his own. Call `PIP.settle()` after anything that moves the hero or the rooms in one jump. He is drawn by `PIP.draw` in three places: on deck, on land, in the open room.
 - When he is owed a label it comes from `PIP.option` (just greeted), then the room and its things, and last `PIP.nearby`.
 
+## The boat from outside
+
+- **What has a roof:** `hasRoof(room)` in `state.js`. Rooms with nothing standing higher and no ladder beside them get a roof; the others stay flat and one walks on them. `hasFloor` (paths), `platforms` (feet), gulls, smoke, and the pictures all ask this one function.
+- **Painted once:** `cacheShip` paints all rooms into `roomsCanvas`, as fine as the screen shows them at their nearest (`fineness`), and the whole boat into `shipCanvas` at one pixel a unit for the mirror and the moonlight. It runs when `shipDirty` is set, when a room closes, on a new day, and three times as night falls. Live on top of it: hull, mast, wheel, deck things, flag, and the vines, which sway.
+- **Honest windows:** `viewOf(room)` draws the real room with `DECOR.inside`, small, behind the `panes` of the front. Anything that changes a room from outside must set `shipDirty`.
+- **Window light:** only when `DECOR.lights(room)` finds a burning lamp. It is painted into the light map in `draw.js`, with a pool on the boards and one in the water.
+- **Touch:** `tapHouse` answers for the chimney and the yellow vines. It must leave doors, walls, and flat roofs alone: those are walks.
+
 ## Sky and sea
 
 - **Colours:** `HOURS` in `sky.js` holds what the player should *see* at each hour. The light of the hour is multiplied over everything afterwards, so `AIR.lit()` works out the brighter colour that must be painted. Blue painted under orange light turns to mud: that was the old evening.
@@ -148,7 +156,7 @@ Player text is short, warm, plain English. A disabled button says why.
 
 **A thing.** A row in `THINGS`, its picture on the sheet (`docs/ART.md`), a way to get it (`CRAFT`, `GIFTS`, or a shop). Then `node tests/run.js things decorate`.
 
-**A room.** A row in `ROOMS` (width in cells, `door`, `leaf`, `lamps`), in `decor.js` its inside width and door in `ROOM` and its furniture in `START`, pictures `front_*` and `inside_*` in `PICTURES`. Then `node tests/run.js doors structure`.
+**A room.** A row in `ROOMS` (width in cells, `door`, `leaf`, `lamps`, `panes`), one in `ROOFS` (`data.js`), in `decor.js` its inside width and door in `ROOM` and its furniture in `START`, `inside_*` in `PICTURES`, and `front_*` and `roof_*` as parts in `art/kit/boat.py`. Then `node tests/run.js doors ship structure`.
 
 **A place.** A row in `PORTS`: picture, x, `quay` where one can walk, `dock` where the ship stops. Gathering spots in `NODES`.
 

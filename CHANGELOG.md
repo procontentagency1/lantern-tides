@@ -4,6 +4,12 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **The boat painted anew,** three times as fine as before. Every room has a front of its own: stones and stacked firewood by the kitchen, books on the library's bench, flower boxes under the bedroom, a workshop of green boards, a storeroom like a little barn. A hull of planks with brass portholes, a proper wheel, and a flag that hangs on its mast.
+- **Roofs follow your arrangement.** The highest rooms get a roof of their own; where a ladder leads up, the top is a terrace with a railing and pots. Every arrangement looks like a house.
+- **Honest windows.** Through the glass one sees your real room, with the furniture where you put it. At night a window glows only if a lamp burns inside, and its light falls on the deck and the water.
+- Lanterns are out by day. Vines sway, the chimney smokes and puffs when touched, yellow vines drop leaves.
+- One can no longer stand on the roof of the kitchen, library, workshop, or storeroom when it is the top of the boat and no ladder leads there.
+- Sandbox: "Lights at home" and "A taller house".
 - **The sky and the sea come alive.** Pink dawn, blue day, orange evening, violet night, with a sun and a large moon that move and light the sky around them. Clouds in three layers take the colour of the hour. Mist lies on the water at dawn; now and then a star falls.
 - **Water painted anew.** Soft ripples instead of lines, a deep mirror of boat and town, glitter below sun and moon, a pillar of light under every lamp, foam at the quays, and water that glows behind the boat at night.
 - **Company.** Gulls that land on the roof, flocks far away, fish shadows, fish leaping one after the other, dolphins beside a fast boat, a turtle, drifting leaves, and a small boat with a lantern. Never more than two at once, sometimes nobody. Each answers a touch. Reeds and white water flowers grow near every shore.

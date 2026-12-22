@@ -60,7 +60,7 @@ const AIR = (() => {
     return !ship.rooms.some(r => {
       const a = ship.x + roomX(r) - 14,
         b = roomY(r) - FLOOR;
-      return x > a && x < a + ROOMS[r.t].w * CELL + 28 && y > b - (topsOf(r).length ? 0 : 92) && y < b + FLOOR;
+      return x > a && x < a + ROOMS[r.t].w * CELL + 28 && y > b - (hasRoof(r) ? 92 : 0) && y < b + FLOOR;
     });
   }
   /* three layers of cloud: picture, x, y, how much it follows the camera, repeats after, units per second, strength */

@@ -5,6 +5,6 @@ Needs numpy, scipy, opencv, and Pillow. The painting kit comes last: it paints o
 import os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-for step in ('world.py', 'ship.py', 'town.py', 'pack.py', 'extras.py', 'hero.py', '../kit/pack.py'):
+for step in ('world.py', 'town.py', 'pack.py', 'extras.py', 'hero.py', '../kit/pack.py'):
     print('==', step, flush=True)
     subprocess.run([sys.executable, os.path.join(HERE, step)], check=True)

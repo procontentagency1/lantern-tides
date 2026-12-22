@@ -6,8 +6,9 @@
 
 - **Release 1a is built** (sound, the feel of work, Pip), tested, live since 22 December 2026. After Ardy heard it, every sound was made again, softer (second version), and the Eat sign was added. Not judged yet. The sheet with what turned out differently is in `docs/PLAN.md`.
 - **Release 1a2 is built** (sky and sea come alive, and Settings), tested, live since 22 December 2026. Ardy saw pictures while it was made and had the waves painted again. Not judged on a phone.
+- **Release 1a3 is built** (the boat from outside painted again, roofs that follow the arrangement, windows that show the real room), tested, **not pushed yet**: Ardy has to say so. Not judged yet.
 - **Playable prototype**, about three days of content: sail, walk through every room, arrange rooms and furniture, grow three crops, hook drift, gather on two islets and two far quays, repair the kitchen, cook five dishes, trade, and finish one logbook page.
-- **Release 1, one style, is done.** Rooms, furniture, icons, crops, stall, and tarp come from the painting kit (`npm run art:pack`) and match the hero. The hero, townspeople, boat from outside, and world are still cut from the original picture.
+- **Release 1, one style, is done.** Rooms, furniture, icons, crops, stall, and tarp come from the painting kit (`npm run art:pack`) and match the hero. The hero, townspeople, and world are still cut from the original picture.
 - **The interface is redone** (`docs/UI.md`): four round signs and one that follows the place (Decorate, Sea map, or Eat when energy is low), Settings in the menu, painted icons and frames, one kind of page for bag, shops, cooking, crates, and crafting, a painted sea map. Live since 22 December 2026. Tested in browsers that imitate phones, not on a phone.
 - **The sandbox** (`?sandbox`) opens every moment, place, and item. **He walks and jogs 15 % faster**, at Ardy's wish.
 - **On GitHub since 22 December 2026**, under its new name. The working title was Rumah Perahu; saves still use the key `rumah-perahu-1`, on purpose.
@@ -15,8 +16,9 @@
 ## Next
 
 1. **Ardy judges 1a:** the sounds in `/lab/sound.html` (no AI here can hear them: good, change, or drop, one by one), Pip in the sandbox ("Under the old pot", "A gift from Pip"), and whether harvesting a row feels good.
-2. **Ardy judges 1a2 on the phone:** sail for a while without a goal, look at Settings for the pictures a second, and in the sandbox play "Morning mist", "Dolphins", "A falling star". Ardy also reviews the six lines of the falling star (`HOPES` in `js/sky.js`). After it the boat from outside is painted again (1a3): audited, with one trial picture from `art/kit/boat.py`.
-3. **On Ardy's phone,** when there is time: the new interface (are the icons understood?), the hero from behind, doors, watering, the habits, and `/lab/paint.html` (milliseconds for one painted bed: under 12 is good, above 40 the plan in `docs/CUSTOMIZE.md` must change).
+2. **Ardy judges 1a2 on the phone:** sail for a while without a goal, look at Settings for the pictures a second, and in the sandbox play "Morning mist", "Dolphins", "A falling star". Ardy also reviews the six lines of the falling star (`HOPES` in `js/sky.js`).
+3. **Ardy judges 1a3:** rearrange the boat in Arrange. Does every arrangement look like a house? In the sandbox: "Lights at home" and "A taller house". Then 1b, going ashore: its sheet comes first.
+4. **On Ardy's phone,** when there is time: the new interface (are the icons understood?), the hero from behind, doors, watering, the habits, and `/lab/paint.html` (milliseconds for one painted bed: under 12 is good, above 40 the plan in `docs/CUSTOMIZE.md` must change).
 
 The seven design questions were answered on 22 December 2026, all yes (`docs/DECISIONS.md`). The second outfit moved to stage 3.
 
@@ -50,7 +52,7 @@ Prompts Ardy can paste into any AI:
 | Question | Blocks |
 |---|---|
 | Which sounds are good, which must change? | Nothing, but nobody else can answer it |
-| Is the sheet of 1a3 right? | Building it |
+| May 1a3 go live? | Publishing it |
 | Do storm and lightning wait for the weather of stage 5? | Nothing now |
 | After three days of play, do you want a fourth? | Everything after release 1. Tests cannot answer it |
 
@@ -63,7 +65,8 @@ Prompts Ardy can paste into any AI:
 - Pip walks through a closed door behind you without opening it, and he cannot be put in a place by hand, only told to stay.
 - Gestures without an aim yet: picking a plant, stirring, the boat hook. They look right where he stands now, but nothing measures it.
 - The end of the content: after the first page the goal reads "Breakwater beacon · page 1 of 3 done", and there is no page 2.
-- Seen up close, the boat from outside and the townspeople are softer than the rooms: they come from the original picture at its own size.
+- Curtains do not sway yet; vines and flag do. The new boat takes about 28 MB more memory for pictures (102 instead of 74); not tried on a phone with little memory.
+- Seen up close, the townspeople are softer than the rooms: they come from the original picture at its own size.
 - Workshop and Storeroom are free in Arrange. In the design they are earned.
 - Townspeople share a few painted looks. Only Tobi, Marisol, and Salma have something to say beyond one line.
 - The big picture sources in `art/sources/` belong to Ardy's reference. Check the rights before any commercial use.

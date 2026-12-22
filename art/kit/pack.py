@@ -11,6 +11,7 @@ import numpy as np
 from PIL import Image
 
 from catalogue import THINGS, MARGIN, PIXELS
+from boat import BOAT, hull_section
 from check import FLAT_ART, MIXED, judge
 from creatures import PIP
 from crops import CROPS
@@ -51,6 +52,8 @@ def paint(n):
     if n.endswith('_night'):
         b = n[:-6]
         return n, empty_room(b[5:], night=True) if b.startswith('room_') else THINGS[b][2](night=True), []
+    if n.startswith('b_'):
+        return n, BOAT[n[2:]][1](), []
     if n.startswith('inside_'):
         return n, empty_room(n[7:]), []
     z = THINGS[n][2]()
@@ -73,7 +76,7 @@ def save(a, name, q=90):
 
 
 def furniture(P):
-    names = [n for n in P if n[:2] not in ('o_', 'p_', 'i_', 'u_', 'n_', 'c_', 'w_') and not n.startswith('inside_')]
+    names = [n for n in P if n[:2] not in ('b_', 'o_', 'p_', 'i_', 'u_', 'n_', 'c_', 'w_') and not n.startswith('inside_')]
     cut = {}
     for n in names:
         z = P[n]
@@ -112,9 +115,34 @@ def furniture(P):
     print(f'furniture: {len(names)} pictures on {WIDE} x {len(sheet)}')
 
 
+def boat(P):
+    """the boat from outside: its pictures, and js/boat-art.js with the corners of each"""
+    at = {n: list(q) for n, (q, _) in BOAT.items()}
+    for n in BOAT:
+        save(P['b_' + n], n, 88)
+    save(hull_section(P['b_hull']), 'hull_more', 88)
+    front = Image.fromarray(P['b_front_kitchen'])
+    front.alpha_composite(Image.fromarray(frame(P['o_boards'])))
+    save(np.array(front), 'front_kitchen_broken', 88)
+    at['front_kitchen_broken'] = at['front_kitchen']
+    at['hull_more'] = [841, at['hull'][1], 841 + 165, at['hull'][3]]
+    with open(os.path.join(ROOT, 'js', 'boat-art.js'), 'w') as f:
+        f.write(
+            '/* made by art/kit/pack.py. The corners of every picture of the boat: left, top, right, bottom. Rooms, roofs, and vines count from the upper left corner of the wall,\n'
+            '   hull, porch, mast, and bow rail in ship units; k: pixels per unit */\n'
+            f'const BOAT_ART = {{ k: {PIXELS}, at: {json.dumps(at)} }};\n'
+        )
+
+
 def main():
     t = time.time()
-    names = [*THINGS, *('inside_' + s for s in STYLES), *(g + '_night' for g in GLASS), *(f'room_{s}_night' for s in STYLES)]
+    names = [
+        *THINGS,
+        *('b_' + b for b in BOAT),
+        *('inside_' + s for s in STYLES),
+        *(g + '_night' for g in GLASS),
+        *(f'room_{s}_night' for s in STYLES),
+    ]
     with ProcessPoolExecutor(os.cpu_count()) as E:
         R = list(E.map(paint, names))
     wrong = [f'{n}: {", ".join(s)}' for n, _, s in R if s]
@@ -147,13 +175,7 @@ def main():
     for n in CLOUDS:
         z = frame(P['o_' + n])  # the painted sky has one pixel per unit
         save(np.array(Image.fromarray(z).resize((z.shape[1] // PIXELS, z.shape[0] // PIXELS), Image.LANCZOS)), n)
-    front = Image.open(IMG + 'front_kitchen.webp').convert('RGBA')  # from the boat picture, art/cutouts/ship.py
-    front = front.resize((front.width * 2, front.height * 2), Image.LANCZOS)
-    over = Image.fromarray(frame(P['o_boards'])).resize(front.size, Image.LANCZOS)
-    inside = np.array(over)
-    inside[..., 3] = np.minimum(inside[..., 3], np.array(front)[..., 3])
-    front.alpha_composite(Image.fromarray(inside))
-    front.save(IMG + 'front_kitchen_broken.webp', quality=92, method=6)
+    boat(P)
     [j.result() for j in JOBS]  # an error while writing shows here
     print(f'done, {time.time() - t:.0f} s')
 

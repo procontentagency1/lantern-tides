@@ -4,11 +4,28 @@
 const SHIP_PIC_X = 320,
   SHIP_PIC_Y = -40,
   shipCanvas = document.createElement('canvas'),
-  shipCtx = shipCanvas.getContext('2d');
-let shipDirty = true;
+  shipCtx = shipCanvas.getContext('2d'),
+  /* everything behind the hero is painted once, as fine as the screen shows it at its nearest */
+  roomsCanvas = document.createElement('canvas'),
+  roomsCtx = roomsCanvas.getContext('2d');
+let shipDirty = true,
+  shipNight = 0,
+  shipDay = 0;
+const nightStep = () => Math.round(nightNow() * 3);
+const fineness = () => clamp(Math.ceil(((screenH / VIEW_H) * (innerHeight < 520 ? 1.6 : 1.28)) / 0.2) * 0.2, 1, 2.4);
 const reflectionCanvas = document.createElement('canvas'),
   reflectionCtx = reflectionCanvas.getContext('2d');
-const frontOf = r => images[r.t === 'kitchen' && DAY.state.kitchen < 2 ? 'front_kitchen_broken' : 'front_' + r.t];
+const frontName = r =>
+  r.t === 'ladder' || r.t === 'nook'
+    ? r.t
+    : r.t === 'kitchen' && DAY.state.kitchen < 2
+      ? 'front_kitchen_broken'
+      : 'front_' + r.t;
+/* a picture of the boat (BOAT_ART) with its corner at x, y */
+function drawPart(c, n, x = 0, y = 0) {
+  const [a, b, w, h] = BOAT_ART.at[n];
+  c.drawImage(images[n], x + a, y + b, w - a, h - b);
+}
 /* a door that stands open: r.open goes from 0 to 1. The painted door is cut into upright strips and turned on its hinge, into the room */
 const DOOR_TURN = 1.35;
 const hingeOf = L => (Math.abs(L[3] - L[0]) < Math.abs(L[3] - L[1]) ? L[1] : L[0]);
@@ -22,8 +39,9 @@ function drawDoor(c, r) {
     [a, b, top, , , step = 0] = L,
     x = roomX(r),
     y = roomY(r),
-    img = frontOf(r),
-    ox = r.t === 'greenhouse' ? 33 : 0,
+    img = images[frontName(r)],
+    [ox, oy] = BOAT_ART.at[frontName(r)],
+    K = BOAT_ART.k,
     q = hingeOf(L),
     far = q === a ? b : a,
     N = 16,
@@ -47,10 +65,10 @@ function drawDoor(c, r) {
       s1 = q + ((far - q) * (i + 1)) / N;
     c.drawImage(
       img,
-      Math.min(s0, s1) + ox,
-      img.height - top,
-      Math.abs(s1 - s0),
-      top - step,
+      (Math.min(s0, s1) - ox) * K,
+      (FLOOR - top - oy) * K,
+      Math.abs(s1 - s0) * K,
+      (top - step) * K,
       Math.min(x0, x1) - 0.15,
       eye - (eye - (y - top)) * z,
       Math.abs(x1 - x0) + 0.3,
@@ -71,57 +89,185 @@ function drawDoor(c, r) {
   c.lineWidth = 0.8;
   c.stroke();
 }
-function drawRoom(c, r, live) {
-  const m = ROOMS[r.t],
-    x = roomX(r),
-    y = roomY(r),
-    up = topsOf(r).length;
-  if (r.t === 'ladder') return c.drawImage(images.ladder, x, y - 193);
-  if (r.t === 'nook') return c.drawImage(images.nook, x, y - 98);
-  if (r.t === 'greenhouse') c.drawImage(images.front_greenhouse, x - 33, y - 215);
-  else c.drawImage(frontOf(r), x, y - FLOOR, m.w * CELL, FLOOR);
-  if (r.t === 'kitchen') DAY.drawKitchen(c, x, y, 1);
-  if (r.t === 'bedroom' && !up) c.drawImage(images.roof_bedroom, x - 54, y - 273);
+/* What is seen through the windows is the real room, with its furniture, kept small and painted again when the boat is */
+const views = new Map();
+function viewOf(r) {
+  let v = views.get(r.k);
+  if (!v) views.set(r.k, (v = document.createElement('canvas')));
+  if (v.fresh) return v;
+  const w = ROOMS[r.t].w * CELL,
+    h = FLOOR - 32,
+    k = 1.6,
+    q = DECOR.frame(r),
+    c = v.getContext('2d');
+  v.width = w * k;
+  v.height = h * k;
+  c.scale((w * k) / q.w, (h * k) / q.h);
+  c.translate(-q.x, -q.y);
+  DECOR.inside(c, r, 1);
+  v.fresh = true;
+  return v;
+}
+/* the wall of a room; r without a name (in the drawer of Arrange) shows the empty room */
+function drawFront(c, r, x, y) {
+  const m = ROOMS[r.t];
+  if (m.panes) {
+    const v = r.k ? viewOf(r) : images['inside_' + r.t],
+      sx = v.width / (m.w * CELL),
+      sy = v.height / (FLOOR - 32);
+    for (const [a, b, w, h] of m.panes) {
+      const t = Math.max(b, 32);
+      c.drawImage(v, a * sx, (t - 32) * sy, w * sx, (h - t + b) * sy, x + a, y + t, w, h - t + b);
+    }
+  }
+  drawPart(c, frontName(r), x, y);
+}
+function drawRoom(c, r) {
+  const x = roomX(r),
+    y = roomY(r) - (r.t === 'nook' ? 98 : FLOOR);
+  drawFront(c, r, x, y);
+  if (r.t === 'kitchen' && DAY.state.kitchen < 3) DAY.drawKitchen(c, x, roomY(r), 1);
+  if (hasRoof(r) && images['roof_' + r.t]) drawPart(c, 'roof_' + r.t, x, y);
+}
+const roomOn = (c, s) => ship.rooms.find(r => r.s === s && c >= r.c && c < r.c + ROOMS[r.t].w);
+/* flat tops get a railing and pots, free ends a corner of shingles */
+function drawEdges(c) {
+  for (const r of ship.rooms) {
+    if (ROOMS[r.t].low || hasRoof(r)) continue;
+    const w = ROOMS[r.t].w,
+      y = roomY(r) - FLOOR,
+      free = i => !roomOn(i, r.s + 1);
+    if (!roomOn(r.c - 1, r.s)) drawPart(c, 'eave_l', roomX(r), y);
+    if (!roomOn(r.c + w, r.s)) drawPart(c, 'eave_r', roomX(r) + w * CELL, y);
+    if (r.t === 'ladder') continue;
+    for (let i = r.c; i < r.c + w; i++) {
+      if (!free(i)) continue;
+      const x = GRID_X + i * CELL,
+        n = roomOn(i + 1, r.s);
+      drawPart(c, 'terrace', x, y);
+      if (i === r.c + w - 1 || !free(i + 1))
+        c.drawImage(images.terrace, 0, 0, 18, images.terrace.height, x + CELL - (n ? 6 : 3), y - 36, 6, 39);
+      if (i % 5 === 2) drawPart(c, 'terrace_pots', x, y);
+    }
+  }
 }
 function drawHull(c) {
-  const e = extW();
-  c.drawImage(images.hull_l, 330, 575);
-  for (let i = 0; i <= ship.ext; i++) c.drawImage(images.hull_m, 676 + i * HULL_ADD, 575);
-  c.drawImage(images.hull_r, 841 + e, 575);
+  const img = images.hull,
+    [a, b, w, h] = BOAT_ART.at.hull,
+    K = BOAT_ART.k,
+    cut = 841 - a;
+  if (!ship.ext) return drawPart(c, 'hull');
+  c.drawImage(img, 0, 0, cut * K, img.height, a, b, cut, h - b);
+  c.drawImage(img, cut * K, 0, img.width - cut * K, img.height, 841 + extW(), b, w - 841, h - b);
+  for (let i = 0; i < ship.ext; i++) c.drawImage(images.hull_more, 841 + i * HULL_ADD - 0.3, b, HULL_ADD + 0.6, h - b);
 }
 const roomsBackToFront = () =>
   [...ship.rooms].sort((a, b) => a.s - b.s || (a.t === 'ladder') - (b.t === 'ladder') || a.c - b.c);
-const hasVine = () => ship.rooms.some(r => r.s === 0 && r.c === 0 && ROOMS[r.t].w >= 3);
-function drawShipBody(c, live) {
+function drawRooms(c) {
   const L = roomsBackToFront();
-  for (const r of L) if (r.t !== 'ladder') drawRoom(c, r, live);
-  for (const r of L) if (r.t === 'ladder') drawRoom(c, r, live);
+  for (const r of L) if (r.t !== 'ladder') drawRoom(c, r);
+  drawEdges(c);
+  for (const r of L) if (r.t === 'ladder') drawRoom(c, r);
+}
+function drawShipBody(c) {
+  c.imageSmoothingQuality = 'low';
+  c.drawImage(
+    roomsCanvas,
+    SHIP_PIC_X,
+    SHIP_PIC_Y,
+    roomsCanvas.width / roomsCanvas.k,
+    roomsCanvas.height / roomsCanvas.k,
+  );
+  c.imageSmoothingQuality = 'medium';
+  const r = DAY.state.kitchen > 2 && ship.rooms.find(r => r.t === 'kitchen');
+  if (r) DAY.drawKitchen(c, roomX(r), roomY(r), 1); // the tarp, while it falls
   c.drawImage(images.crate, DAY.CRATE - 26, DECK - 39, 52, 40);
   DECOR.draw(c, 'deck');
-  c.drawImage(images.pole, 1030 + extW(), 160);
-  c.drawImage(images.helm, helmX() - 6, DECK - 65);
+  drawPart(c, 'pole', extW());
+  drawPart(c, 'helm', helmX() - 6, DECK);
   drawHull(c);
 }
-function drawShipFront(c, live) {
-  for (const r of ship.rooms)
-    if (r.t === 'greenhouse') c.drawImage(images.rail_greenhouse, roomX(r) - 33, roomY(r) - 215);
-  if (hasVine()) c.drawImage(images.vine, 430, 415);
-  c.drawImage(images.porch, 340, 415);
-  c.drawImage(images.rail_bow, 1018 + extW(), 540);
+/* plants on the house: at the stern corner, up the free side of upper rooms, and over the free end of a flat roof */
+function vines() {
+  const L = [];
+  for (const r of ship.rooms) {
+    const w = ROOMS[r.t].w;
+    if (w < 3 || ROOMS[r.t].glass) continue;
+    const y = roomY(r) - FLOOR,
+      left = !roomOn(r.c - 1, r.s),
+      right = !roomOn(r.c + w, r.s);
+    if (left && !r.s) L.push(['vine', roomX(r), y]);
+    if (left && r.s) L.push(['vine_side', roomX(r), y]);
+    if (right && !hasRoof(r)) L.push(['vine_drape', roomX(r) + w * CELL, y]);
+  }
+  return L;
+}
+function drawShipFront(c, still) {
+  for (const r of ship.rooms) if (r.t === 'greenhouse') drawPart(c, 'rail_greenhouse', roomX(r), roomY(r) - FLOOR);
+  drawPart(c, 'porch');
+  for (const [n, x, y] of vines()) {
+    if (calm || still || !effects) {
+      drawPart(c, n, x, y);
+      continue;
+    }
+    c.save();
+    c.translate(x, y);
+    c.transform(1, 0, Math.sin(time * 1.1 + x * 0.02) * 0.009 + Math.sin(time * 2.7 + y) * 0.004, 1, 0, 0);
+    drawPart(c, n);
+    c.restore();
+  }
+  drawPart(c, 'rail_bow', extW());
 }
 function cacheShip() {
-  shipCanvas.width = 880 + extW() + 20;
-  shipCanvas.height = KEEL - SHIP_PIC_Y;
+  const w = 880 + extW() + 20,
+    h = KEEL - SHIP_PIC_Y,
+    k = fineness();
+  shipNight = nightStep();
+  shipDay = DAY.state.n;
+  views.forEach(v => (v.fresh = false));
+  fitCanvas(roomsCanvas, w * k, h * k);
+  roomsCanvas.k = k;
+  roomsCtx.setTransform(1, 0, 0, 1, 0, 0);
+  roomsCtx.clearRect(0, 0, roomsCanvas.width, roomsCanvas.height);
+  roomsCtx.setTransform(k, 0, 0, k, -SHIP_PIC_X * k, -SHIP_PIC_Y * k);
+  roomsCtx.imageSmoothingQuality = 'medium';
+  drawRooms(roomsCtx);
+  /* the whole boat, one pixel a unit: for its mirror in the water and the shape it cuts from the light of the moon */
+  shipCanvas.width = w;
+  shipCanvas.height = h;
   shipCtx.setTransform(1, 0, 0, 1, -SHIP_PIC_X, -SHIP_PIC_Y);
-  drawShipBody(shipCtx, false);
-  drawShipFront(shipCtx);
+  drawShipBody(shipCtx);
+  drawShipFront(shipCtx, true);
   shipDirty = false;
 }
 function drawFlag(c) {
-  const x0 = 922 + extW(),
+  const [, , w, h] = BOAT_ART.at.flag,
+    x0 = 1038 - w + extW(),
+    K = BOAT_ART.k,
     wind = calm ? 0 : time * 4.2;
-  for (let i = 0; i < 115; i += 3) {
-    const k = 1 - i / 115;
-    c.drawImage(images.flag, i, 0, 3, 53, x0 + i, 182 + Math.round(Math.sin(wind + i * 0.07) * 5 * k), 3.05, 53);
+  for (let i = 0; i < w; i += 3) {
+    const k = 1 - i / w,
+      n = Math.min(3, w - i);
+    c.drawImage(images.flag, i * K, 0, n * K, h * K, x0 + i, 182 + Math.sin(wind + i * 0.07) * 5 * k, n + 0.15, h);
   }
+}
+/* a touch on the house itself: the chimney puffs, and leaves and petals shake loose from the plants that hang over an edge */
+function tapHouse(x, y) {
+  for (const r of ship.rooms) {
+    const q = hasRoof(r) && ROOFS[r.t].smoke;
+    if (!q) continue;
+    const a = roomX(r) + q[0],
+      b = roomY(r) - FLOOR + q[1];
+    if (Math.abs(x - a) > 26 || y < b - 24 || y > b + 52) continue;
+    for (let i = 0; i < 5; i++)
+      addParticle({ x: a + i * 3 - 6, y: b - i * 5, vx: 6 - i * 2, vy: -20 - i * 3, life: 3, r: 7, c: '#ffffff', loc: 1, grow: 7, soft: 1 }); // prettier-ignore
+    SOUND.play('puff');
+    return true;
+  }
+  const v = vines().find(([n, a, b]) => n === 'vine_drape' && Math.abs(x - a) < 30 && y > b + 6 && y < b + 46);
+  if (!v) return false;
+  for (let i = 0; i < 7; i++)
+    addParticle({ x: v[1] - 20 + i * 6, y: v[2] + 14 + (i % 3) * 9, vx: i * 5 - 16, vy: 6, g: 26, life: 2.2, r: 3, c: ['#9ccb52', '#e9b74a', '#5c9a4a'][i % 3], loc: 1 }); // prettier-ignore
+  SOUND.play('leaf');
+  return true;
 }

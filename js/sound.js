@@ -93,6 +93,7 @@ const SOUND = (() => {
     },
     eat: { v: 0.19, vary: 0.04, L: again(3, 0.17, (t, i) => [note(270 + i * 40, 350 + i * 45, 0.11, 0.6, t, 0.025), breath(620, 330, 0.1, 0.4, t)]) }, // prettier-ignore
     /* --- the house --- */
+    puff: { v: 0.18, vary: 0.05, L: [breath(300, 520, 0.4, 0.8, 0, 0.12), note(196, 262, 0.22, 0.4, 0.04, 0.05)] },
     door_open: {
       v: 0.22,
       vary: 0.04,

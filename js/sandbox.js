@@ -21,6 +21,8 @@ const SCENES = {
   mist: { n: 'Morning mist', icon: 'kelp', say: 'Dawn on the open sea. Leaves drift by, and birds pass far away.', hour: 5.6, at: 'helm', life: () => ({ n: 2 }), sky: { x: 4200, call: ['leaves', 'flock'] } }, // prettier-ignore
   dolphins: { n: 'Dolphins', icon: 'clam', say: 'Full speed into the evening, with company. Touch one.', hour: 16.9, at: 'helm', life: () => ({ n: 2 }), sky: { x: 3000, v: 300, call: ['dolphins'] } }, // prettier-ignore
   star: { n: 'A falling star', icon: 'star', say: 'A clear night, a large moon, a small boat with a lantern. Touch what you see.', hour: 22, at: 'helm', life: () => ({ n: 2 }), sky: { x: 4200, call: ['sail'], star: true } }, // prettier-ignore
+  home: { n: 'Lights at home', icon: 'coin', say: 'Night on deck. The windows show your own rooms: go in, put out a lamp, move something, and look again from outside.', hour: 21, at: 'deck', life: () => ({ n: 2, kitchen: 3 }) }, // prettier-ignore
+  tower: { n: 'A taller house', icon: 'wood', say: 'Another arrangement, three floors high. Move the rooms in Arrange: the roofs follow. Touch the chimney.', hour: 15, at: 'deck', life: () => ({ n: 2, kitchen: 3 }), rooms: 'workshop 0 0,ladder 5 0,library 6 0,kitchen 0 1,ladder 5 1,storeroom 6 1,bedroom 0 2' }, // prettier-ignore
   all: { n: 'Everything open', icon: 'star', say: 'All that exists so far, 2000 coins, and twenty of everything.', hour: 9, at: 'deck', life: () => ({ n: 8, coins: 2000, kitchen: 3, dishes: ['broth', 'soup', 'stew', 'salad', 'chowder'], gift: true, page: true, inv: EVERYTHING(20), seen: { ...AFTER_START.seen, salma: 1 } }) }, // prettier-ignore
 };
 
@@ -89,6 +91,13 @@ function playScene(k) {
     ship.ext = 0;
     ship.rooms = nameRooms(firstLayout().map(addRoomId));
   }
+  if (c.rooms)
+    ship.rooms = nameRooms(
+      c.rooms.split(',').map(q => {
+        const [t, x, s] = q.split(' ');
+        return addRoomId({ t, c: +x, s: +s });
+      }),
+    );
   ship.x = 0;
   DAY.load({ life: c.newBoat ? c.life() : { ...structuredClone(AFTER_START), ...c.life() } });
   world.hour = c.hour;
