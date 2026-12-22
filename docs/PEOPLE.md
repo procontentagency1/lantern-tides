@@ -13,42 +13,40 @@ Disusun dari Halcyon Drift (panduan menulis, daftar tokoh, kode persahabatan) da
 | Cara memilih kalimat: yang paling cocok dengan keadaan menang, tidak diulang dalam 7 hari | Tetap. Di Halcyon ini baru rancangan, belum kode |
 | Lima adegan per tokoh inti: kebiasaan, kegembiraan, kekhawatiran, rahasia, perubahan | Tetap. Di Halcyon baru sebagian yang ditulis |
 | Reaksi hadiah satu kalimat yang sama untuk semua orang | **Diganti:** tiap orang bereaksi dengan caranya sendiri |
-| Kedekatan turun sedikit kalau tiga hari tidak mengobrol, tetapi hati tidak pernah berkurang | **Hati bisa turun, pelan** (keputusan Ardy, 22 Desember 2026). Aturannya di bagian 2 |
-| Hadiah yang tidak disukai mengurangi 10 | Tetap, dengan kalimat yang lucu |
+| Kedekatan turun sedikit kalau tiga hari tidak mengobrol, tetapi hati tidak pernah berkurang | **Sama dengan Stardew:** −2 tiap hari tanpa mengobrol, dan hati bisa turun. Bagian 2 |
+| Hadiah yang tidak disukai mengurangi 10 | Angka Stardew, dengan kalimat yang lucu |
 | Warga hanya bicara kepadamu | **Ditambah:** mereka mengobrol satu sama lain, dan kabar tentangmu menyebar |
 
 ## 2. Persahabatan
 
-**Hati 0 sampai 10.** Hanya persahabatan, tanpa pacaran.
+**Aturannya sama dengan Stardew** (keputusan Ardy, 22 Desember 2026). Angka dari [wiki Stardew](https://stardewvalleywiki.com/Friendship). Hati 0 sampai 10, satu hati 250 poin. Hanya persahabatan, tanpa pacaran.
 
-| Yang kamu lakukan | Kedekatan |
+| Yang kamu lakukan | Poin |
 |---|---|
-| Obrolan pertama hari itu | 10 |
-| Hadiah: sangat disukai · disukai · biasa · tidak disukai | 40 · 20 · 8 · −10 |
-| Hadiah di hari ulang tahun | tiga kali lipat, kecuali yang tidak disukai |
-| Permintaan di papan | 25 |
-| Kisah orang selesai | 50 |
+| Obrolan pertama hari itu, juga saat festival | +20 |
+| Hadiah: sangat disukai · disukai · biasa · tidak disukai · dibenci | +80 · +45 · +20 · −20 · −40 |
+| Barang berbintang yang disukai: perak · emas · ungu | × 1,1 · 1,25 · 1,5 |
+| Hadiah di hari ulang tahun | × 8, tidak dihitung ke jatah mingguan |
+| Hadiah kedua dalam seminggu | +10 tambahan |
+| Permintaan di papan | +150 |
+| Berkenalan dengan semua orang pelabuhan | +100 untuk tiap orang |
+| **Tidak mengobrol sehari** | **−2**, berhenti kalau hatinya sudah penuh |
 
 - Hadiah satu sehari dan **dua seminggu** per orang.
-- Hati ke-1 sampai ke-10 butuh 30, 70, 120, 180, 250, 340, 450, 580, 730, dan 900.
-- **Hitungan di atas kertas:** main santai (empat obrolan dan satu hadiah yang disukai seminggu, satu permintaan tiap dua minggu) mencapai hati ke-2 dalam sekitar seminggu dan hati ke-10 dalam sekitar setahun game. Paling rajin: sekitar dua musim. Belum diuji.
-
-**Hati bisa turun, tapi pelan.** Ardy memutuskan harus bisa turun dan tidak terlalu cepat. Angka pertama (tujuh hari tenang, turun di hari ke-15) menurutnya terlalu lama. Usulan sekarang:
-- **Empat hari pertama tanpa mengobrol: tidak terjadi apa-apa.** Sesudah itu berkurang 8 sehari. Yang dihitung hari di dalam game, bukan waktu nyata.
-- Satu hati baru hilang setelah kedekatan jatuh 24 di bawah batasnya. Jadi hati pertama hilang **paling cepat hari ke-7**, sekitar satu setengah jam bermain. Hati berikutnya, kalau tetap tidak ditemui: 5 sampai 21 hari lagi, makin tinggi hatinya makin lama.
-- **Ada tanda sebelum turun:** di hari ke-5 Penny membawa surat pendek darinya.
-- **Satu obrolan menghentikannya** dan memulai lagi empat hari tenang. Sampai kembali ke hati semula, kedekatan naik dua kali lebih cepat.
-- **Yang sudah didapat tidak diambil:** resep, adegan, benda kenangan. Bantuan seperti potongan harga berhenti dulu sampai hatinya kembali.
-- Penumpang di kapalmu tidak dihitung lama tidak ditemui. Permintaan papan yang lewat tidak mengurangi apa pun.
+- **Hati bisa turun.** Tidak ada masa tenang, tetapi pelan: satu obrolan menutup sepuluh hari absen. Hati yang baru saja didapat bisa hilang besoknya. Satu hati penuh habis dalam 125 hari. Yang dihitung hari di dalam game, bukan waktu nyata.
+- **Yang sudah didapat tidak diambil:** resep, adegan, rumah yang terbuka, bantuan, benda kenangan.
+- **Tambahan kita, tidak ada di wiki:** kisah orang yang selesai +250, dan orang yang lama tidak kamu temui menyebutnya sekali saat bertemu lagi.
+- **Tidak dipakai:** buket, menikah, menggeledah sampah, ketapel.
+- **Hitungan di atas kertas,** belum diuji. Paling rajin (mengobrol tiap hari, dua hadiah kesukaan seminggu): 310 poin seminggu, hati ke-10 dalam sekitar 56 hari. Santai (empat obrolan dan satu hadiah yang disukai seminggu, satu permintaan tiap dua minggu): sekitar 90 hari, sedikit lebih dari setahun game.
+- **Akibatnya untuk 1c:** dari obrolan dan hadiah saja, hati ke-2 baru tercapai sekitar hari ke-12. Supaya adegan pertama muncul di minggu pertama, langkah cerita bersama Tobi dan Marisol ikut memberi +250.
 
 **Yang dibuka hati,** supaya berteman mengubah cara bermain:
 
 | Hati | Untuk semua tokoh inti |
 |---|---|
-| 2 | Adegan pertama. Kalimat baru yang lebih akrab |
+| 2 | Adegan pertama. Kalimat baru yang lebih akrab. Rumahnya terbuka untukmu |
 | 3 | Bantuan kecil sesuai orangnya. Marisol: ikan dihargai 10% lebih. Tobi: perbaikan 20% lebih murah |
 | 4 | Adegan kedua, dan resep lewat surat Penny |
-| 5 | Rumahnya terbuka untukmu |
 | 6 | Adegan ketiga. Ia sesekali mampir ke kapalmu |
 | 8 | Adegan keempat: rahasianya |
 | 10 | Adegan terakhir, dan satu benda kenangan yang dipajang di kapal |
