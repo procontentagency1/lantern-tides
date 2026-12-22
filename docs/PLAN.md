@@ -21,7 +21,7 @@
 | **Rilis 1a2.** Langit dan laut hidup | ✅ Selesai dibangun dan live, menunggu penilaian Ardy di HP |
 | **Rilis 1a3.** Kapal dilukis ulang | ✅ Live sejak 22 Desember 2026. Kata Ardy: jauh lebih indah |
 | **Optimalisasi besar.** Gambar jadi tumpukan lembar, tampilan tetap sama | ✅ Live sejak 22 Desember 2026. Ardy: masih patah-patah di HP dan laptop. Lihat bagian kedua |
-| **Optimalisasi besar, bagian kedua.** Kartu grafis melukis semuanya sendiri, dan penghitung kecepatan di layar | ✅ Live 22 Desember 2026. Menunggu angka penghitung dari HP dan laptop Ardy. Angkanya di bawah |
+| **Optimalisasi besar, bagian kedua.** Kartu grafis melukis semuanya sendiri, dan penghitung kecepatan di layar | ✅ Live dan **dinilai Ardy 22 Desember 2026: sangat lancar di laptop dan HP**. Angka penghitungnya belum dicatat |
 | Mode sandbox (`?sandbox`): lompat ke momen, tempat, dan jam mana pun | ✅ Selesai |
 | Setelan baju kedua, lalu template orang dan bangunan | Pindah ke babak 3. Rencananya di bawah, "Sistem aset yang saling terhubung" |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
@@ -195,6 +195,8 @@ Diukur di komputer kerja, saat tes lain juga berjalan; tanpa itu angka live sedi
 - **Kerja kartu grafisnya sendiri kira-kira sama:** 4 sampai 6 layar penuh tiap gambar, sama seperti versi live. Kalau yang lambat ternyata kartunya, langkah berikutnya ada di situ. Tandanya di penghitung: `wait` besar, `work` kecil.
 - Kartu grafis tiruan dikenali dari namanya. Di sana dipakai cara lama, karena cara baru jauh lebih lambat.
 - Dibandingkan berdampingan di 26 suasana, dan hero di 276 momen gerak: sama. Tepinya di beberapa tempat sedikit lebih tajam.
+
+**Kata Ardy setelah mencoba:** sudah sangat lancar, di laptop maupun di HP. Angka fps-nya belum dikirim.
 
 **Lulus kalau** penghitung di HP dan laptop Ardy menunjukkan sekitar 60 dengan `wait` di bawah 34, dan tidak ada yang terlihat berbeda.
 
