@@ -18,6 +18,8 @@
 | Pose membelakangi digambar ulang mengikuti contoh Ardy, tangan mengenai bendanya, pintu terbuka, siraman tepat, dan gerakan kecil saat diam | ✅ Selesai, menunggu penilaian Ardy di HP |
 | UI dirombak: layar tenang, ikon lukisan, satu bentuk halaman, peta laut ([UI.md](UI.md)) | ✅ Selesai, menunggu penilaian Ardy di HP |
 | **Rilis 1a.** Suara, rasa kena, dan Pip | 🔨 **Berikutnya.** Lembarnya di bawah, menunggu persetujuan |
+| **Rilis 1a2.** Langit dan laut hidup | Usulan, lembarnya di bawah |
+| Mode sandbox (`?sandbox`): lompat ke momen, tempat, dan jam mana pun | ✅ Selesai |
 | Setelan baju kedua, lalu template orang dan bangunan | Pindah ke babak 3. Rencananya di bawah, "Sistem aset yang saling terhubung" |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
 | Naik ke GitHub | ✅ Sebagai Lantern Tides |
@@ -28,7 +30,7 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 
 | Babak | Rilis | Lulus kalau |
 |---|---|---|
-| **1. Tujuh hari** | **1a** suara, rasa kena, dan Pip · **1b** turun ke darat sebagai layar sendiri, lalu tas, sabuk, kapak, Gullrest · **1c** cerita hari 1–7, papan permintaan, enam kejutan, kolam Shell Islet, pasar purnama | Setelah hari 7, Ardy membuka hari 8 tanpa disuruh |
+| **1. Tujuh hari** | **1a** suara, rasa kena, dan Pip · **1a2** langit dan laut hidup *(usulan)* · **1b** turun ke darat sebagai layar sendiri, lalu tas, sabuk, kapak, Gullrest · **1c** cerita hari 1–7, papan permintaan, enam kejutan, kolam Shell Islet, pasar purnama | Setelah hari 7, Ardy membuka hari 8 tanpa disuruh |
 | **2. Suar pertama** | **2a** memancing, Pell, lomba · **2b** hati, dua belas kisah, keahlian · **2c** rakit, ladang, Puffhen, pengaduk · **2d** kucing dan adopsi, Flower Festival, suar, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
 | **3. Rumahku** | Cat, motif, lukisan · Tinker dan mesin · kambing · ruangan tambahan dan palka · baju | Kapalmu berbeda dari kapal orang lain |
 | **4. Di bawah tebing** | Gua 10 lantai, dua senjata, pandai besi, alat Tembaga, Refit pertama | "Satu lantai lagi" |
@@ -47,6 +49,29 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 4. Rinci hanya untuk babak yang dekat.
 5. Selesai artinya: tes lolos, dokumen diperbarui, live, dan **Ardy sudah memainkannya di HP**.
 6. Poles gambar paling banyak seperlima dari satu rilis.
+
+## Lembar rilis 1a2: langit dan laut hidup
+
+**Status: usulan, menunggu persetujuan Ardy. Belum ada kode.**
+
+**Kata Ardy:** langit dan laut terlalu sepi, statis, kurang seru, dan kurang indah.
+
+**Sebabnya, dari kode sekarang:** warna langitnya sama sepanjang hari, sore dan malam hanya digelapkan. Awannya bergerak sangat pelan. Tidak ada burung, ikan, atau kapal lain. Lautnya pantulan dan garis pendek, tanpa ombak.
+
+| Bagian | Isinya |
+|---|---|
+| **Langit** | Fajar merah muda, siang biru, sore jingga, malam ungu. Matahari dan bulan terlihat dan bergerak. Awan tiga lapis, yang dekat lebih cepat. Bintang jatuh sesekali |
+| **Laut** | Ombak berlapis yang naik turun, kilau matahari, jalur cahaya bulan, buih di dermaga. Kapal ikut mengayun, dan air berpendar di belakangnya saat malam |
+| **Penghuni** | Camar terbang dan hinggap di atap · bayangan ikan yang kabur saat didekati · ikan melompat · lumba-lumba berenang di samping kapal · penyu · kapal kecil di kejauhan, lampunya menyala saat malam |
+| **Bisa disentuh** | Camar terbang kalau diketuk. Lumba-lumba melompat kalau diketuk. Bintang jatuh memberi satu kalimat harapan. Tidak ada yang hanya hiasan |
+
+**Aturannya:** langit kosong tetap boleh ada. Paling banyak dua hal menarik terlihat bersamaan, supaya tetap tenang. Kalau HP memakai "kurangi gerakan", ombak dan awannya melambat.
+
+**Tidak termasuk:** hujan, badai, kabut, dan musim. Itu babak 5, kecuali hujan sebentar sebagai kejutan di 1c.
+
+**Kenapa setelah 1a:** suara ombak dan camar datang di 1a, jadi gambarnya menyusul tepat sesudahnya. **Kenapa sebelum 1b:** langit dan laut terlihat di setiap menit permainan, dan layar kota memakai langit yang sama.
+
+**Diuji dengan:** foto di enam jam berbeda, waktu menggambar per bingkai sebelum dan sesudah, dan dinilai Ardy di HP. **Lulus kalau** kamu berlayar sebentar tanpa tujuan, hanya untuk melihat.
 
 ## Turun ke darat: layar sendiri
 

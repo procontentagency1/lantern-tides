@@ -56,7 +56,7 @@ body {
   flex: none;
   width: var(--z);
   height: var(--z);
-  background: url(img/signs.webp) calc(var(--z) * -1 * var(--n)) 0 / calc(var(--z) * 19) var(--z) no-repeat;
+  background: url(img/signs.webp) calc(var(--z) * -1 * var(--n)) 0 / calc(var(--z) * 20) var(--z) no-repeat;
 }
 .sg.bag {
   --n: 0;
@@ -114,6 +114,9 @@ body {
 }
 .sg.reset {
   --n: 18;
+}
+.sg.sand {
+  --n: 19;
 }
 .ic {
   display: inline-block;
@@ -938,6 +941,12 @@ body.building :is(#hud, #btns, #menu, #helm, #voyage, #toast) {
 }
 .about .do {
   margin-top: 6px;
+}
+.planks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 4px 0 10px;
 }
 .tabs {
   display: flex;

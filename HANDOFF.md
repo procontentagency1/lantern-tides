@@ -7,12 +7,14 @@
 - **Playable prototype**, about three days of content: sail, walk through every room, arrange rooms and furniture, grow three crops, hook drift, gather on two islets and two far quays, repair the kitchen, cook five dishes, trade, and finish one logbook page.
 - **Release 1, one style, is done.** Rooms, furniture, icons, crops, stall, and tarp come from the painting kit (`npm run art:pack`) and match the hero. The hero, townspeople, boat from outside, and world are still cut from the original picture.
 - **The interface is redone** (`docs/UI.md`): four round signs, painted icons and frames, one kind of page for bag, shops, cooking, crates, and crafting, a painted sea map. Live since 22 December 2026. Tested in browsers that imitate phones, not on a phone.
+- **The sandbox** (`?sandbox`) opens every moment, place, and item. **He walks and jogs 15 % faster**, at Ardy's wish.
 - **On GitHub since 22 December 2026**, under its new name. The working title was Rumah Perahu; saves still use the key `rumah-perahu-1`, on purpose.
 
 ## Next
 
 1. **Ardy approves the sheet of release 1a** in `docs/PLAN.md`: sound, the feel of work, and Pip. No code for it before that. Then build it in the three steps of the sheet.
-2. **On Ardy's phone,** when there is time: the new interface (are the icons understood?), the hero from behind, doors, watering, the habits, and `/lab/paint.html` (milliseconds for one painted bed: under 12 is good, above 40 the plan in `docs/CUSTOMIZE.md` must change).
+2. **Sky and sea come alive:** a sheet of its own in `docs/PLAN.md` (1a2), also waiting for a yes.
+3. **On Ardy's phone,** when there is time: the new interface (are the icons understood?), the hero from behind, doors, watering, the habits, and `/lab/paint.html` (milliseconds for one painted bed: under 12 is good, above 40 the plan in `docs/CUSTOMIZE.md` must change).
 
 The seven design questions were answered on 22 December 2026, all yes (`docs/DECISIONS.md`). The second outfit moved to stage 3.
 

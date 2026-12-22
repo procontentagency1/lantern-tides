@@ -4,6 +4,8 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **A sandbox** for trying everything, opened with `?sandbox` behind the address: jump to any moment of the story, any place, any hour; take any item; endless energy; stopped clock. It has a save of its own, so the real voyage is never touched.
+- **He walks and jogs 15 % faster.** Half of it is a longer stride, half a quicker one, so his feet still do not slide and his head stays calm.
 - **A quiet screen.** Four round signs instead of seven boards: a pocket watch, a star, a bag, and a menu. The watch shows the time by its sun and moon; energy and coins stand beside it, and a tap adds the hour and the day. The star says the goal when it is new, then folds away.
 - **Painted icons and frames** in the style of the rooms, instead of words on boards.
 - **One way to look at things.** Bag, shops, cooking, crates, seeds, and making things: pictures to choose from, and one card with what you can do. The X is always in the corner. Shops sell five seeds at once; the crate gives things back one kind at a time.

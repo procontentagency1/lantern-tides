@@ -14,7 +14,9 @@ const OLD_ROOMS = {
 const englishRooms = text =>
   text &&
   text.replace(/"(dapur|perpus|kamar|kaca|bengkel|gudang|tangga)(\d*)"/g, (_, room, n) => `"${OLD_ROOMS[room]}${n}"`);
-const SAVE_KEY = 'rumah-perahu-1';
+const REAL_SAVE_KEY = 'rumah-perahu-1',
+  SAVE_KEY = SANDBOX ? 'lantern-tides-sandbox' : REAL_SAVE_KEY;
+let saving = true;
 const packSave = () =>
   JSON.stringify({
     rooms: ship.rooms.map(({ t, c, s, k }) => ({ t, c, s, k })),
@@ -25,6 +27,7 @@ const packSave = () =>
     decor: DECOR.pack(),
   });
 function saveGame() {
+  if (!saving) return;
   try {
     localStorage.setItem(SAVE_KEY, packSave());
   } catch {}

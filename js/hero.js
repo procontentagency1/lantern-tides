@@ -276,11 +276,18 @@ const makeFigure = ART => {
       ),
     ];
   }
-  const gaitCycle = v => (v < 125 ? mix(40, 55, sm((v - 20) / 95)) : mix(55, 98, sm((v - 125) / 55))),
-    gaitDuty = v => mix(0.6, 0.35, sm((v - 125) / 45));
+  /* the gaits were drawn for 110 (walk) and 168 (jog). He now goes PACE times as fast: half of that is a longer stride, half a quicker one */
+  const PACE = 1.15,
+    STRIDE = 1.07,
+    gaitRun = v => sm((v / PACE - 125) / 45),
+    gaitCycle = v => {
+      const u = v / PACE;
+      return STRIDE * (u < 125 ? mix(40, 55, sm((u - 20) / 95)) : mix(55, 98, sm((u - 125) / 55)));
+    },
+    gaitDuty = v => mix(0.6, 0.35, gaitRun(v));
   function gait(v) {
     const o = blank(),
-      run = sm((v - 125) / 45),
+      run = gaitRun(v),
       easy = sm(v / 90),
       cyc = gaitCycle(v),
       duty = gaitDuty(v),
@@ -966,7 +973,7 @@ const makeFigure = ART => {
     /* fade between states; quick into the air, softer to rest */
     for (const k of ['wIdle', 'wGait', 'wAir', 'wClimb', 'wHelm'])
       s[k] += ((k === kind ? 1 : 0) - s[k]) * (1 - exp(-dt * (kind === 'wAir' ? 22 : kind === 'wIdle' ? 13 : 16)));
-    s.run += (sm((v - 125) / 45) - s.run) * (1 - exp(-dt * 10));
+    s.run += (gaitRun(v) - s.run) * (1 - exp(-dt * 10));
     /* gait phase follows distance, never time, so planted feet do not slide */
     if (kind === 'wGait') {
       if (s.last !== 'wGait' && s.last !== 'wAir') {

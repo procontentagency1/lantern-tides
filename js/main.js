@@ -12,6 +12,7 @@ function frame(now) {
     checkHold();
     update(dt);
     updateHero(dt);
+    keepSandRules();
   } else {
     clearPressed();
     fingers.clear();
@@ -141,6 +142,7 @@ Promise.all(PICTURES.map(loadPicture))
       puff,
       redraw: () => (shipDirty = true),
       fading: () => !!fadeAction,
+      still: () => SANDBOX && sandRules.clock,
       fade: f => {
         fadeAction = f;
       },
@@ -222,6 +224,7 @@ Promise.all(PICTURES.map(loadPicture))
       5,
     );
     DAY.begin();
+    if (sandboxIsNew) openSandbox();
     requestAnimationFrame(t => {
       lastFrame = t;
       frame(t);

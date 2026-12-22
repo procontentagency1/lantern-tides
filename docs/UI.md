@@ -69,7 +69,7 @@ panel(
 
 `list` is `{ k, n, dim, dot, art, name }`: key, how many, not possible now, new, another picture, another name.
 
-**An icon.** A function in `signs.py` with `@sign('name')`, its name at the end of `ORDER`, `npm run art:pack`, a line `.sg.name { --n: number }` in `style.css`, and the 19 there becomes 20. A thing is a painted object, an action is one bold glyph.
+**An icon.** A function in `signs.py` with `@sign('name')`, its name at the end of `ORDER`, `npm run art:pack`, a line `.sg.name { --n: number }` in `style.css`, and the number of pictures in `.sg` (20) goes up by one. A thing is a painted object, an action is one bold glyph.
 
 **Something in the menu.** A button in `#menu`, and `pickMenu(...)` in `interface.js`. Six fit. Ask first whether it can live in a page that exists.
 

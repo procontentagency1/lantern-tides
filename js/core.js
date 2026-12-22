@@ -6,5 +6,6 @@ const canvas = $('game'),
   ctx = canvas.getContext('2d');
 const touch = matchMedia('(pointer: coarse)').matches;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SANDBOX = new URLSearchParams(location.search).has('sandbox'); // js/sandbox.js
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v),
   lerp = (a, b, t) => a + (b - a) * t;

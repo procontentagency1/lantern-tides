@@ -45,7 +45,7 @@ const serve = () =>
     s.listen(0, () => done(s));
   });
 /* test(name, async t => ...): opens the game on the device named on the command line and reports every failed check */
-async function test(name, run, { save, device: only } = {}) {
+async function test(name, run, { save, device: only, query = '' } = {}) {
   const device = only || process.argv[2] || 'phone',
     server = await serve(),
     browser = await chromium.launch();
@@ -70,7 +70,7 @@ async function test(name, run, { save, device: only } = {}) {
     page.on('pageerror', e => ok(false, 'page error: ' + e.message));
     page.on('response', r => r.status() === 404 && ok(false, 'missing file: ' + r.url()));
     await page.route(/fonts\./, r => r.abort());
-    await page.goto(`http://localhost:${server.address().port}/`);
+    await page.goto(`http://localhost:${server.address().port}/${query}`);
     await page.waitForFunction(() => window.game && document.getElementById('load').classList.contains('off'));
     await page.waitForTimeout(600);
     return hands(page, dev, ok, s =>

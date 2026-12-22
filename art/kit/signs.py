@@ -4,7 +4,7 @@ actions (undo, turn, close) are one bold glyph each. The panels below are cut in
 
 from things import *
 
-ORDER = 'bag menu book map house chair full help anchor step crate undo turn check cross more cup hull reset'.split()
+ORDER = 'bag menu book map house chair full help anchor step crate undo turn check cross more cup hull reset sand'.split()
 
 
 def sign(n):
@@ -201,6 +201,17 @@ def _(L):
 def _(L):
     glyph(L, 'M25.500 20.500Q22 27 15.500 27Q5.500 26.500 5.500 16.500T15.500 6Q19 6 22 8.500')
     glyph(L, 'M23.600 2.600V9.600H16.600')
+
+
+@sign('sand')
+def _(L):
+    """a pail and a spade: the sandbox"""
+    L.stroke('M25.500 3L21 19', 'oak', 0.6, 2.6, 0.8)
+    L.shape('M22.300 1.800L28.600 3.600L28 6L21.700 4.200Z', 'walnut', 0.5, line=0.4)
+    L.stroke('M5 13Q12 1 20.500 13', 'steel', 0.6, 1.5, 0.8)
+    L.shape('M4.500 14Q8 8.500 12.500 10.500Q17 8.500 21 14Z', 'cream', 0.72, line=0.4)
+    L.shape('M3 13.500H22.500L20 29H5.500Z', 'red_cloth', 0.55, form='column', grain=0)
+    L.shape('M2.400 12.500H23V15.800H2.400Z', 'red_cloth', 0.75, grain=0, line=0.4)
 
 
 # ---------- the panels: corners stay, edges and middle stretch ----------

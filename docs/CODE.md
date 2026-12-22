@@ -58,12 +58,21 @@ For whoever changes the game. `AGENTS.md` has the rules; this file has the shape
 
 New field in `DAY.state`: add it to `fresh()`; old saves then get the default. Renaming or changing the meaning of anything saved: convert it in `save.js`, with an example in `tests/saves.test.js`.
 
+## The sandbox
+
+`js/sandbox.js`, opened with `?sandbox`. It saves under `lantern-tides-sandbox` and never writes `rumah-perahu-1`; the first visit begins as a copy of the real voyage.
+
+- **Every release adds its moments and places:** a row in `SCENES` (`life` is what `DAY.state` holds then) and in `PLACES()`. New items and furniture appear by themselves.
+- A button on one of the pages is a `DAY.btn('verb key', …)` and a line in `SAND_ACTS`.
+- `tests/sandbox.test.js` opens every moment and place, and checks that the real voyage is unchanged.
+
 ## Numbers that decide how the game feels
 
 All in the tables at the top of `day.js`.
 
 | What | Now |
 |---|---|
+| Walking, jogging | 126 and 193 in `update.js`. The step follows through `PACE` and `STRIDE` in `hero.js`; change them together |
 | A day | 20 hours of `HOUR` 36 seconds: 12 minutes |
 | Energy | 60. Hook 3, pick 3, water a row 1, sow 1 |
 | Crops | `CROPS`: watered nights until ripe. Not watered: it waits, it never dies |

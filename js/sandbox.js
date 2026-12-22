@@ -1,0 +1,213 @@
+/* The sandbox: a second game for trying things out, opened with ?sandbox behind the address. It has a save of its own, so the real voyage is never touched.
+   Every release adds its new moments to SCENES and its new places to PLACES (docs/CODE.md, "The sandbox"). Without ?sandbox nothing here does anything. */
+'use strict';
+
+const SAND_RULES_KEY = 'lantern-tides-sandbox-rules';
+const sandRules = { energy: true, clock: false }; // endless energy, stopped clock
+const EVERYTHING = n => Object.fromEntries(Object.keys(DAY.ITEMS).map(k => [k, n]));
+const AFTER_START = { v: 1, seen: { letter: 1, harvest: 1, water: 1 } };
+
+/* moments of the story: life is what DAY.state holds then (the rest is as on the first morning), at is a place from PLACES */
+const SCENES = {
+  first: { n: 'First morning', icon: 's_radish', say: 'A new game: the letter, the first harvest. The boat is new too.', hour: 6.5, at: 'deck', newBoat: true, life: () => ({ v: 1 }) }, // prettier-ignore
+  parts: { n: 'Parts for Tobi', icon: 'scrap', say: 'Everything for the kitchen is in the bag.', hour: 10, at: 'tobi', life: () => ({ inv: { wood: 4, scrap: 2 } }) }, // prettier-ignore
+  tarp: { n: 'Under the tarp', icon: 'wood', say: 'The next morning. The kitchen waits to be unveiled.', hour: 6.5, at: 'deck', life: () => ({ n: 2, kitchen: 2, inv: { radish: 3, kelp: 4 } }) }, // prettier-ignore
+  cook: { n: 'First dishes', icon: 'soup', say: 'The stove works, and there is enough for every dish.', hour: 9, at: 'kitchen', life: () => ({ n: 2, kitchen: 3, inv: { radish: 6, kelp: 6, mushroom: 4, lettuce: 2, clam: 4, potato: 2 } }) }, // prettier-ignore
+  stew: { n: 'Stew for Marisol', icon: 'stew', say: 'Two dishes are known, and her favourite is in the bag. This turns the page.', hour: 11, at: 'marisol', life: () => ({ n: 3, kitchen: 3, dishes: ['broth', 'soup'], inv: { stew: 1 } }) }, // prettier-ignore
+  stall: { n: 'Salma’s stall', icon: 'chowder', say: 'The first page is done. Her first evening.', hour: 17.5, at: 'salma', life: () => ({ n: 3, kitchen: 3, dishes: ['broth', 'soup', 'stew'], gift: true, page: true, inv: { soup: 2, broth: 1 } }) }, // prettier-ignore
+  all: { n: 'Everything open', icon: 'star', say: 'All that exists so far, 2000 coins, and twenty of everything.', hour: 9, at: 'deck', life: () => ({ n: 8, coins: 2000, kitchen: 3, dishes: ['broth', 'soup', 'stew', 'salad', 'chowder'], gift: true, page: true, inv: EVERYTHING(20), seen: { ...AFTER_START.seen, salma: 1 } }) }, // prettier-ignore
+};
+
+/* where to stand: a room, a spot on deck (x on the boat), or a spot on land (x in the world) with the boat beside it */
+const PLACES = () => {
+  const who = k => FOLK.find(f => f.who === k).x - 34,
+    isle = name => {
+      const q = PORTS.find(q => q.name === name);
+      return { n: name.replace('The ', ''), land: (q.quay[0] + q.quay[1]) / 2, dock: portX(q) };
+    };
+  return {
+    'On the boat': {
+      deck: { n: 'Deck', deck: 700 },
+      helm: { n: 'Helm', deck: helmX() },
+      ...Object.fromEntries(
+        ship.rooms
+          .filter(r => DECOR.isRoom(r.t))
+          .map(r => [r.k, { n: ROOMS[r.t].name + r.k.replace(/^\D+1?/, ' '), room: r }]),
+      ),
+    },
+    'Lantern Harbor': {
+      marisol: { n: 'Marisol', land: who('marisol'), dock: 0 },
+      tobi: { n: 'Tobi', land: who('tobi'), dock: 0 },
+      salma: { n: 'Salma’s stall', land: DAY.STALL.x, dock: 0 },
+    },
+    'Along the coast': {
+      fernwick: isle('Fernwick'),
+      gullrest: isle('Gullrest Islet'),
+      shell: isle('Shell Islet'),
+      breakwater: isle('The Breakwater'),
+    },
+  };
+};
+function sandGo(k) {
+  const all = Object.assign({}, ...Object.values(PLACES())),
+    p = all[k] || all[k + '1'] || all.deck;
+  stopTrip();
+  HERO.cancel();
+  hasMoved = true;
+  Object.assign(ship, { thr: 0, v: 0, x: p.dock ?? ship.x });
+  Object.assign(player, {
+    room: null,
+    back: false,
+    st: 'walk',
+    vx: 0,
+    vy: 0,
+    dir: 1,
+    on: p.land == null ? 'ship' : 'land',
+  });
+  landOn(DECK);
+  if (p.room) {
+    player.room = p.room;
+    p.room.a = 0;
+    const q = DECOR.frame(p.room);
+    player.x = q.x + q.w / 2;
+    landOn(roomY(p.room));
+  } else player.x = p.land ?? p.deck;
+  closeModal();
+  moveCamera(0, true);
+}
+function playScene(k) {
+  const c = SCENES[k];
+  if (c.newBoat) {
+    DECOR.load(null);
+    ship.ext = 0;
+    ship.rooms = nameRooms(firstLayout().map(addRoomId));
+  }
+  ship.x = 0;
+  DAY.load({ life: c.newBoat ? c.life() : { ...structuredClone(AFTER_START), ...c.life() } });
+  world.hour = c.hour;
+  shipDirty = true;
+  sandGo(c.at);
+  DAY.begin();
+  saveGame();
+}
+
+const SAND_TABS = [
+  ['story', 'Story'],
+  ['places', 'Places'],
+  ['things', 'Things'],
+  ['day', 'Day'],
+];
+const SAND_PAGES = {
+  story: () =>
+    DAY.shelf(
+      'sandbox',
+      Object.keys(SCENES).map(k => ({ k, name: SCENES[k].n, art: DAY.icon(SCENES[k].icon, 36) })),
+      k =>
+        DAY.about(k, SCENES[k].say, DAY.btn('scene ' + k, 'Play from here', false, true), '', SCENES[k].n, DAY.icon(SCENES[k].icon, 46)), // prettier-ignore
+    ),
+  places: () =>
+    Object.entries(PLACES())
+      .map(
+        ([s, L]) =>
+          `<h3>${s}</h3><div class="planks">${Object.entries(L)
+            .map(([k, p]) => DAY.btn('go ' + k, p.n))
+            .join('')}</div>`,
+      ) // prettier-ignore
+      .join(''),
+  things: () =>
+    DAY.shelf(
+      'sandbox',
+      ['coin', ...Object.keys(DAY.ITEMS)].map(k => ({ k, n: k === 'coin' ? 0 : DAY.has(k), name: k === 'coin' ? 'Coins' : '' })), // prettier-ignore
+      k =>
+        k === 'coin'
+          ? DAY.about(k, `${DAY.state.coins} coins`, DAY.btn('coins 100', '+100', false, true) + DAY.btn('coins 1000', '+1000') + DAY.btn('coins 0', 'None'), '', 'Coins') // prettier-ignore
+          : DAY.about(k, `${DAY.has(k)} in the bag`, DAY.btn('one ' + k, '+1', false, true) + DAY.btn('ten ' + k, '+10') + DAY.btn('none ' + k, 'None', !DAY.has(k))), // prettier-ignore
+    ) +
+    `<div class="planks">${DAY.btn('fill', 'Twenty of everything')}${DAY.btn('empty', 'Empty the bag')}${DAY.btn('furniture', 'All furniture, into storage')}</div>`,
+  day: () =>
+    `<h3>Day ${DAY.state.n}</h3><div class="planks">${[
+      ['6.5', 'Morning'],
+      ['12', 'Noon'],
+      ['17.5', 'Evening'],
+      ['21', 'Night'],
+    ]
+      .map(([h, s]) => DAY.btn('hour ' + h, s))
+      .join('')}${DAY.btn('morrow', 'Sleep until tomorrow')}</div>
+    <h3>Rules</h3><div class="planks">${DAY.btn('rule energy', `Endless energy: ${sandRules.energy ? 'on' : 'off'}`, false, sandRules.energy)}${DAY.btn('rule clock', `Stopped clock: ${sandRules.clock ? 'on' : 'off'}`, false, sandRules.clock)}</div>
+    <h3>Garden and sea</h3><div class="planks">${DAY.btn('ripen', 'Ripen all plants')}${DAY.btn('sowall', 'Two of each crop')}${DAY.btn('regrow', 'Bring everything back that was gathered')}</div>
+    <h3>This sandbox</h3><div class="planks">${DAY.btn('copy', 'Copy my real game here', !localStorage.getItem(REAL_SAVE_KEY))}${DAY.btn('leave', 'Back to my real game')}</div>`,
+};
+const SAND_ACTS = {
+  scene: k => (playScene(k), true),
+  go: k => (sandGo(k), true),
+  coins: k => {
+    DAY.state.coins = +k ? DAY.state.coins + +k : 0;
+  },
+  one: k => DAY.give(k, 1),
+  ten: k => DAY.give(k, 10),
+  none: k => DAY.take(k, DAY.has(k)),
+  fill: () => Object.keys(DAY.ITEMS).forEach(k => (DAY.state.inv[k] = Math.max(20, DAY.has(k)))),
+  empty: () => {
+    DAY.state.inv = {};
+  },
+  furniture: () => {
+    for (const i in DECOR.THINGS) if (!DECOR.THINGS[i].keep) DECOR.stash.push({ i });
+    closeModal();
+    toast('One of everything is in storage. Open Decorate to place it.');
+    saveGame();
+    return true;
+  },
+  hour: k => {
+    world.hour = +k;
+  },
+  morrow: () => {
+    closeModal();
+    fadeAction = () => DAY.dawn(false);
+    return true;
+  },
+  rule: k => {
+    sandRules[k] = !sandRules[k];
+    localStorage.setItem(SAND_RULES_KEY, JSON.stringify(sandRules));
+  },
+  ripen: () => DAY.state.beds.forEach(b => b && (b.d = 99)),
+  sowall: () => {
+    DAY.state.beds = ['radish', 'lettuce', 'potato'].flatMap(c => [0, 1].map(() => ({ c, d: 0, w: false })));
+  },
+  regrow: () => {
+    Object.assign(DAY.state, { got: [], picked: {} });
+    DAY.begin();
+  },
+  copy: () => {
+    saving = false; // or the page would write over the copy while it closes
+    localStorage.setItem(SAVE_KEY, localStorage.getItem(REAL_SAVE_KEY));
+    location.reload();
+    return true;
+  },
+  leave: () => {
+    saveGame();
+    location.href = location.href.split(/[?#]/)[0];
+    return true;
+  },
+};
+function openSandbox() {
+  DAY.panel(
+    'sandbox',
+    () => `<h2>Sandbox ${DAY.tabs('sandbox', SAND_TABS)}</h2>${SAND_PAGES[DAY.tab('sandbox', SAND_TABS)]()}`,
+    (v, k) => SAND_ACTS[v](k),
+  );
+}
+/* every frame, after the world has moved */
+function keepSandRules() {
+  if (SANDBOX && sandRules.energy) DAY.state.energy = Math.max(DAY.state.energy, DAY.ENERGY);
+}
+let sandboxIsNew = false;
+if (SANDBOX) {
+  $('bSand').hidden = false;
+  $('bSand').onclick = openSandbox;
+  try {
+    Object.assign(sandRules, JSON.parse(localStorage.getItem(SAND_RULES_KEY)));
+    sandboxIsNew = !localStorage.getItem(SAVE_KEY);
+    if (sandboxIsNew && localStorage.getItem(REAL_SAVE_KEY))
+      localStorage.setItem(SAVE_KEY, localStorage.getItem(REAL_SAVE_KEY));
+  } catch {}
+}

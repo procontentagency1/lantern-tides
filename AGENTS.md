@@ -35,6 +35,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 - The owner is **Ardy**. Chat in **Indonesian**, casual and short. **All text in the game and all code is English.** `PLAN.md`, `DESIGN.md`, `SYSTEMS.md`, `CUSTOMIZE.md`, and `DECISIONS.md` are Indonesian because Ardy reads and approves them.
 - The goal, in Ardy's words: a game as fun and as hard to put down as Stardew Valley, but cozy. Test every idea with: does this make someone want to play one more day?
 - Ardy plays on an **Android phone in landscape**. Phone and PC count equally, and the phone is checked first.
+- **Every release adds its new moments and places to the sandbox** (`?sandbox`, `docs/CODE.md`), so Ardy can try them without playing up to them.
 - **No release without its sheet.** Write it in `docs/PLAN.md` (goal, contents, what is left out, texts, tests), Ardy agrees, then build only that. New ideas go to "Kotak ide" in `docs/SYSTEMS.md`. Exceptions: bugs, and what makes the game unpleasant to play.
 - "Rencanain dulu" means plan only: change nothing until Ardy agrees.
 - Say plainly what was tested and what was not. A browser that imitates a phone is not a phone.
@@ -61,6 +62,7 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `decor.js` | `DECOR`: every thing in rooms and on deck, how it is placed, what it does |
 | `day.js` | `DAY`: the day, energy, coins, beds, cooking, people, shops, goals, logbook |
 | `core.js`, `data.js` | Helpers; sizes, `ROOMS`, `PORTS`, `FOLK` |
+| `sandbox.js` | The sandbox: jump to any moment or place, with a save of its own |
 | `state.js`, `save.js`, `layout.js` | What is true now; saving; the rules for placing rooms |
 | `pictures.js`, `keys.js`, `interface.js` | Loading pictures; keyboard; signs and panels |
 | `actions.js`, `update.js`, `particles.js` | What can be done here; one step of the world; smoke and drops |

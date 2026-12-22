@@ -202,14 +202,14 @@ function update(dt) {
   player.want = ax;
   if (!ax) startTime = 0;
   else startTime += dt;
-  const goal = ax * (jog ? 168 : 110) * (DAY.state.energy ? 1 : 0.72),
+  const goal = ax * (jog ? 193 : 126) * (DAY.state.energy ? 1 : 0.72),
     rate =
       (player.ground
         ? !ax
-          ? 760
+          ? 870
           : player.vx * ax < 0
-            ? 900
-            : 520 * (player.ground && Math.abs(player.vx) < 90 ? clamp(0.25 + startTime * 5, 0.25, 1) : 1)
+            ? 1035
+            : 600 * (player.ground && Math.abs(player.vx) < 90 ? clamp(0.25 + startTime * 5, 0.25, 1) : 1)
         : 520) * dt; // gather speed, brake a little harder, steer less in the air
   /* an easy walk by default; jog for long trips, a far finger, or Shift */
   player.vx += clamp(goal - player.vx, -rate, rate);
