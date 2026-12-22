@@ -26,7 +26,8 @@ There is no build step and nothing to install. The game saves in the browser. Th
 | Jump | Swipe up | Space, twice for higher |
 | Enter a room, use a thing | Tap its door, tap the thing | E |
 | Sail | Tap the wheel, then drag the lever | E at the wheel, then A D |
-| Arrange rooms or furniture | Arrange button | B |
+| Arrange rooms or furniture | Decorate sign on the boat, or Arrange in the menu | B |
+| Sound, sharpness, effects | Settings in the menu | Settings in the menu |
 | Zoom | Pinch | |
 
 ## What is where

@@ -13,7 +13,7 @@ One style for people, rooms, and the world. The style is numbers in one file, so
 - **Nothing floats.** A leaf grows from a stalk, the stalk from a stem, the stem from soil. Every part visibly rests on, hangs from, or is fixed to something.
 - **Nothing is only decoration.** A thing that does nothing is not drawn.
 
-The numbers live in `art/kit/style.py`: 43 materials, the light, line, and shadows. One change there changes every painting.
+The numbers live in `art/kit/style.py`: 44 materials, the light, line, and shadows. One change there changes every painting.
 
 ## The painting kit (`art/kit/`)
 
@@ -49,7 +49,7 @@ npm run look          pictures of every room with the hero, in tests/out/
 
 `pack.py` stops when a painting breaks the style, or when a thing no longer has the size in `SIZES`. Saved rooms are built on those sizes: add rows, never change one.
 
-It writes the furniture sheet (`img/decor.webp`, `js/decor-art.js`), icons, crops, Pip (`img/pip.webp`), `img/inside_*.webp`, stall, tarp, crate, and the broken kitchen. A lamp gets a second picture put out (`name_off`). Glass gets a second picture for the night (`name_night`): a recipe says where the glass is with `L.glass(outline)`, and the game fades the night in over it.
+It writes the furniture sheet (`img/decor.webp`, `js/decor-art.js`), icons, crops, Pip (`img/pip.webp`), the creatures of sky and sea (`img/wild.webp`), clouds, the moon, water plants, `img/inside_*.webp`, stall, tarp, crate, and the broken kitchen. A lamp gets a second picture put out (`name_off`). Glass gets a second picture for the night (`name_night`): a recipe says where the glass is with `L.glass(outline)`, and the game fades the night in over it.
 
 ### Change a plant
 
@@ -164,5 +164,6 @@ The skeleton is built for a child in trousers with rolled sleeves. Skirts, long 
 ## Light at night
 
 - Night is one small light map (`lightCanvas`, a sixth of the screen) multiplied over the picture. Lamps paint warmth into the map, so the brightest thing only returns to its daytime colour and never burns out.
+- Sun and moon get a hole in that map, cut out along whatever stands in front of them: `AIR.cutLight`, `docs/CODE.md`, "Sky and sea".
 - Do not add lamps with `lighter` over walls or people. That is only for the small glint in the bulb.
 - A new lamp in a room: `lamps` (from outside) and `in` (room open) in `ROOMS`. In town: `PORT_LAMPS`.

@@ -18,7 +18,7 @@
 | Pose membelakangi digambar ulang mengikuti contoh Ardy, tangan mengenai bendanya, pintu terbuka, siraman tepat, dan gerakan kecil saat diam | ✅ Selesai, menunggu penilaian Ardy di HP |
 | UI dirombak: layar tenang, ikon lukisan, satu bentuk halaman, peta laut ([UI.md](UI.md)) | ✅ Selesai, menunggu penilaian Ardy di HP |
 | **Rilis 1a.** Suara, rasa kena, dan Pip | ✅ Selesai dibangun, menunggu penilaian Ardy di HP |
-| **Rilis 1a2.** Langit dan laut hidup | **Dibangun 22 Desember 2026**, belum dinilai Ardy di HP. Lembarnya di bawah |
+| **Rilis 1a2.** Langit dan laut hidup | ✅ Selesai dibangun dan live, menunggu penilaian Ardy di HP |
 | **Rilis 1a3.** Kapal dilukis ulang | Usulan, contohnya sudah ada, lembarnya di bawah |
 | Mode sandbox (`?sandbox`): lompat ke momen, tempat, dan jam mana pun | ✅ Selesai |
 | Setelan baju kedua, lalu template orang dan bangunan | Pindah ke babak 3. Rencananya di bawah, "Sistem aset yang saling terhubung" |
@@ -53,17 +53,17 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 
 ## Lembar rilis 1a2: langit dan laut hidup
 
-**Status: disetujui dan dibangun 22 Desember 2026. Belum dinilai Ardy di HP.**
+**Status: disetujui, dibangun, dan live 22 Desember 2026. Belum dinilai Ardy di HP.**
 
 **Yang bertambah dari lembar ini, atas permintaan Ardy saat dibangun:** bulan besar, awan bergumpal di atas bukit, kawanan burung jauh, tanaman air di tepi pelabuhan dan pulau, daun yang mengambang, pantulan kapal dan kota yang lebih dalam, pilar cahaya lampu di air, kabut tipis saat fajar, dan halaman **Settings** (Sound, Sharpness, Effects). Contohnya Halcyon Drift dan gambar-gambar Ardy.
 
 **Yang berubah saat dibangun:** baris ombak bergaris diganti sapuan riak yang meruncing, karena Ardy menilainya kasar. Resolusi yang turun sendiri dibuang; pemain yang memilih.
 
-**Waktu menggambar** (tanpa kartu grafis, 720 x 290, dibanding versi sebelumnya; ukurannya naik turun sekitar 10%): di pelabuhan setara, saat berlayar sekitar 30 sampai 45% lebih lama. Dengan Effects "Some" dan Sharpness "Medium" sekitar 30% lebih lama saat berlayar menyamping dan setara versi lama saat layar tegak; dengan "Few" dan "Low" lebih ringan dari versi lama. Di HP sungguhan belum diukur; angkanya terlihat di Settings.
+**Waktu menggambar** (tanpa kartu grafis, 720 x 290, dibanding versi sebelumnya; ukurannya naik turun sekitar 10%): di pelabuhan umumnya setara (satu pengukuran, malam di layar tegak, 34% lebih lama), saat berlayar sekitar 26 sampai 45% lebih lama. Dengan Effects "Some" dan Sharpness "Medium" sekitar 30% lebih lama saat berlayar menyamping dan setara versi lama saat layar tegak; dengan "Few" dan "Low" lebih ringan dari versi lama. Di HP sungguhan belum diukur; angkanya terlihat di Settings.
 
 **Kata Ardy:** langit dan laut terlalu sepi, statis, kurang seru, dan kurang indah.
 
-**Sebabnya, dari kode sekarang:** warna langitnya sama sepanjang hari, sore dan malam hanya digelapkan. Awannya bergerak sangat pelan. Tidak ada burung, ikan, atau kapal lain. Lautnya pantulan dan garis pendek, tanpa ombak.
+**Sebabnya, dari kode sebelum rilis ini:** warna langitnya sama sepanjang hari, sore dan malam hanya digelapkan. Awannya bergerak sangat pelan. Tidak ada burung, ikan, atau kapal lain. Lautnya pantulan dan garis pendek, tanpa ombak.
 
 | Bagian | Isinya |
 |---|---|

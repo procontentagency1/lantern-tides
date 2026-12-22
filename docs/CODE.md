@@ -63,7 +63,7 @@ New field in `DAY.state`: add it to `fresh()`; old saves then get the default. R
 
 `js/sandbox.js`, opened with `?sandbox`. It saves under `lantern-tides-sandbox` and never writes `rumah-perahu-1`; the first visit begins as a copy of the real voyage.
 
-- **Every release adds its moments and places:** a row in `SCENES` (`life` is what `DAY.state` holds then) and in `PLACES()`. New items and furniture appear by themselves.
+- **Every release adds its moments and places:** a row in `SCENES` (`life` is what `DAY.state` holds then; `sky` puts the boat out at sea: `x`, speed `v`, who comes along in `call`, and `star`) and in `PLACES()`. New items and furniture appear by themselves.
 - A button on one of the pages is a `DAY.btn('verb key', …)` and a line in `SAND_ACTS`.
 - `tests/sandbox.test.js` opens every moment and place, and checks that the real voyage is unchanged.
 
