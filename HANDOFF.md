@@ -4,10 +4,10 @@
 
 ## Now
 
-- **Release 1a is built** (sound, the feel of work, Pip), tested, live since 22 December 2026. Ardy has not judged it yet. The sheet with what turned out differently is in `docs/PLAN.md`.
+- **Release 1a is built** (sound, the feel of work, Pip), tested, live since 22 December 2026. After Ardy heard it, every sound was made again, softer (second version), and the Eat sign was added. Not judged yet. The sheet with what turned out differently is in `docs/PLAN.md`.
 - **Playable prototype**, about three days of content: sail, walk through every room, arrange rooms and furniture, grow three crops, hook drift, gather on two islets and two far quays, repair the kitchen, cook five dishes, trade, and finish one logbook page.
 - **Release 1, one style, is done.** Rooms, furniture, icons, crops, stall, and tarp come from the painting kit (`npm run art:pack`) and match the hero. The hero, townspeople, boat from outside, and world are still cut from the original picture.
-- **The interface is redone** (`docs/UI.md`): four round signs and one that follows the place (Decorate, Sea map), painted icons and frames, one kind of page for bag, shops, cooking, crates, and crafting, a painted sea map. Live since 22 December 2026. Tested in browsers that imitate phones, not on a phone.
+- **The interface is redone** (`docs/UI.md`): four round signs and one that follows the place (Decorate, Sea map, or Eat when energy is low), painted icons and frames, one kind of page for bag, shops, cooking, crates, and crafting, a painted sea map. Live since 22 December 2026. Tested in browsers that imitate phones, not on a phone.
 - **The sandbox** (`?sandbox`) opens every moment, place, and item. **He walks and jogs 15 % faster**, at Ardy's wish.
 - **On GitHub since 22 December 2026**, under its new name. The working title was Rumah Perahu; saves still use the key `rumah-perahu-1`, on purpose.
 

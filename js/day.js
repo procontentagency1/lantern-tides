@@ -342,11 +342,36 @@ const DAY = (() => {
             ),
           16,
         )}`,
-      (v, k) => {
-        take(k);
-        state.energy = Math.min(ENERGY, state.energy + ITEMS[k].eat);
-      },
+      (v, k) => swallow(k),
     );
+  }
+  function swallow(k) {
+    take(k);
+    state.energy = Math.min(ENERGY, state.energy + ITEMS[k].eat);
+    host.sound('eat');
+  }
+  /* what the Eat sign offers when energy runs low: the cheapest food for what it gives, and never the last of what somebody waits for */
+  function promised(k) {
+    const left = has(k) - 1;
+    if (k === 'kelp' && (state.pip.st === 2 || (state.pip.st === 3 && state.pip.fed !== state.n)) && left < 1)
+      return true;
+    if (state.page || state.kitchen !== 3) return false;
+    if (k === FAVOURITE) return !state.gift && left < 1;
+    if (state.dishes.length < 2) return !ITEMS[k].dish && left < 2;
+    return !state.gift && !has(FAVOURITE) && k in DISHES[FAVOURITE] && left < DISHES[FAVOURITE][k];
+  }
+  const worth = k => ITEMS[k].sell / ITEMS[k].eat;
+  function snack() {
+    if (state.energy >= ENERGY / 4) return '';
+    const L = Object.keys(state.inv).filter(k => ITEMS[k].eat && !promised(k));
+    return L.sort((a, b) => worth(a) - worth(b))[0] || '';
+  }
+  function eatSnack() {
+    const k = snack();
+    if (!k) return;
+    swallow(k);
+    host.save();
+    host.toast(`${ITEMS[k].n}. That helps: ${ITEMS[k].eat} energy.`);
   }
   function seedPanel(r) {
     panel(
@@ -999,6 +1024,8 @@ const DAY = (() => {
     /* something adrift that the goal asks for, near enough to see */
     wantedNear: far => drift.find(o => !o.st && wanted(o.k) && Math.abs(o.x - heroX()) < far),
     glint,
+    snack,
+    eatSnack,
     driftAt,
     bag,
     crate,

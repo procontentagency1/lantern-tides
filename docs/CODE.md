@@ -102,6 +102,7 @@ Things to make at a workbench or toolbox: `CRAFT`. What stands in a new room: `S
 
 ## Sound, feel, and Pip
 
+- **How it must sound** (Ardy, 22 December 2026: the first version was "a broken radio"). What was wrong: endless noise as the sea, which on a phone without bass is only hiss; a sawtooth engine; beginnings of 2 to 4 ms; up to 58 % of the energy above 2.5 kHz. The rules now, measured by `tests/sound.test.js`: notes (sines in C pentatonic) lead and noise only colours them; nothing begins within 5 ms; almost nothing above 2.5 kHz; what is heard all the time (steps, taps) is the quietest; the sea swells and falls to nothing. Everything passes `desk`: a small room that answers and one warm filter.
 - **A sound** is a row in `SOUNDS` in `sound.js`. `SOUND.play(name, { pitch, vol, pan })` plays it; each time a little different. `v` is how loud. No permission, no sound, no error: it starts with the first touch and stops when the tab is hidden. `lab/sound.html` gets a button by itself. `tests/sound.test.js` records every row and checks loudness, length, and that every name the game asks for exists.
 - **A kind of work** is a row in `HITS` in `feel.js`: how long the arm rests, how far the picture jumps, the sound, the bits. `FEEL.hit(kind, x, y, { loc, key })`; `loc` 1 is on the ship, 0 in the world, `key` names what sways. `FEEL.fly` sends a find to the bag; `gain` in `day.js` calls it. The number in the bag is right at once, the flight is only a picture.
 - `day.js` and `decor.js` reach both through `host` (`sound`, `hit`, `sway`, `fly`).

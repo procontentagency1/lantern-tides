@@ -140,6 +140,7 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 | Temuan pertama Pip | **Pasti**, esok pagi setelah sarapan pertama. Sesudahnya 40% seperti rencana | Pemain perlu melihat sekali bahwa memberi makan ada hasilnya |
 | Tujuan ★ saat Pip lapar | *Find something for Pip to eat · kelp 0/1* | "Something" saja membuat orang menebak |
 | **Follow me / Stay here** | Muncul beberapa detik setelah menyapa Pip, lalu hilang | Layar tetap tenang |
+| Suara | Dibuat ulang seluruhnya setelah Ardy mendengar versi pertama | Terlalu kasar. Aturannya sekarang di [CODE.md](CODE.md) |
 | Belum sarapan di hari kedua | Tidak masuk daftar "Today" | Lulusnya rilis ini kalau Pip diingat **tanpa** disuruh |
 
 **Cara menilainya:** suara lewat `/lab/sound.html`, Pip lewat sandbox (dua momen baru).

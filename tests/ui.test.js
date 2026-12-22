@@ -102,6 +102,41 @@ test(
     });
     ok(back, 'on land there is nothing to decorate, so it is away');
 
+    /* hungry: the same sign offers food, and keeps what somebody waits for */
+    const hungry = await run(() => {
+      const S = DAY.state,
+        keep = JSON.stringify([S.inv, S.pip, S.energy, S.kitchen]),
+        out = {},
+        ask = (inv, more = {}) => {
+          Object.assign(S, { inv, energy: 8, kitchen: 0, ...more });
+          return DAY.snack();
+        };
+      out.kelp = ask({ kelp: 1 }, { pip: { st: 3, fed: S.n - 1 } });
+      out.two = ask({ kelp: 2 });
+      out.stew = ask({ stew: 1 }, { kitchen: 3, dishes: ['broth', 'soup'] });
+      out.wood = ask({ wood: 5 });
+      out.full = ask({ broth: 1 }, { energy: 40 });
+      out.best = ask({ radish: 2, broth: 1, chowder: 1 });
+      updateHud();
+      out.back = keep;
+      return out;
+    });
+    ok(!hungry.kelp && hungry.two === 'kelp', 'the last kelp is for Pip, the second may be eaten');
+    ok(!hungry.stew, 'Marisol’s stew is not offered');
+    ok(!hungry.wood && !hungry.full, 'nothing to eat, or not hungry: no Eat');
+    ok(hungry.best === 'broth' && (await here()) === 'Eat: Kelp broth', 'otherwise the cheapest good food');
+    await t.shot('eat');
+    await t.click('#bHere');
+    const fed = await t.state();
+    ok(fed.energy === 30 && !fed.inv.broth && fed.inv.radish === 2, 'one touch: eaten, 22 energy');
+    ok((await here()) === 'Decorate', 'and the sign belongs to the place again');
+    await run(back => {
+      const S = DAY.state;
+      [S.inv, S.pip, S.energy, S.kitchen] = JSON.parse(back);
+      S.dishes = [];
+      updateHud();
+    }, hungry.back);
+
     /* every page: the way out is in sight, nothing sticks out sideways, and what can be pressed is big enough for a thumb */
     const pages = {
       bag: () => DAY.bag(),

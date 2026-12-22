@@ -1,337 +1,273 @@
-/* Every sound, made in code: no files to load. A sound is a row in SOUNDS: how loud, how much it varies, and its layers.
-   A layer is a tone or a hiss (noise through a filter); a new sound is a new row. lab/sound.html plays them one by one.
-   SOUND.play(name, { pitch, vol, pan }) for something that happens; SOUND.mood({...}) every frame for the sea, the engine, gulls, and crickets. */
+/* Every sound, made in code: no files to load. A sound is a row in SOUNDS: how loud, how much it varies, how much of the room answers, and its layers.
+   A layer is a note or a breath (soft noise); a new sound is a new row. lab/sound.html plays them one by one.
+   SOUND.play(name, { pitch, vol, pan }) for something that happens; SOUND.mood({...}) every frame for the sea, the engine, gulls, and crickets.
+   The rules, after Ardy heard the first version as a broken radio (docs/CODE.md): notes lead and noise only colours them, nothing begins at once,
+   little above 2.5 kHz, no saws, and nothing that hisses on and on. tests/sound.test.js measures them. */
 'use strict';
 const SOUND = (() => {
-  /* tone: shape, pitch from -> to (Hz), seconds, loudness, after how many seconds, seconds to swell */
-  const tone = (w, a, b, d, v, at = 0, up = 0.004) => ({ w, a, b, d, v, at, up });
-  /* hiss: filter, from -> to (Hz), seconds, loudness, after how many seconds, sharpness, seconds to swell */
-  const hiss = (f, a, b, d, v, at = 0, q = 1, up = 0.003) => ({ f, a, b, d, v, at, q, up });
+  /* note: pitch from -> to (Hz), seconds, loudness, after how many seconds, seconds to swell. Always a sine */
+  const note = (a, b, d, v, at = 0, up = 0.012) => ({ w: 1, a, b, d, v, at, up });
+  /* breath: soft noise below a pitch that moves from -> to */
+  const breath = (a, b, d, v, at = 0, up = 0.03) => ({ a, b, d, v, at, up });
+  /* a wooden bar struck with felt, and a small bell */
+  const bar = (p, d, v, at = 0) => [note(p, p, d, v, at), note(p * 2, p * 2, d * 0.4, v * 0.16, at)];
   const bell = (p, d, v, at = 0) => [
-    tone('sine', p, p, d, v, at),
-    tone('sine', p * 2.01, p * 2, d * 0.6, v * 0.35, at),
-    tone('sine', p * 3.9, p * 3.9, d * 0.25, v * 0.14, at),
-  ];
-  const pluck = (p, d, v, at = 0) => [
-    tone('triangle', p, p, d, v, at),
-    tone('sine', p * 2, p * 2, d * 0.45, v * 0.3, at),
+    note(p, p, d, v, at, 0.016),
+    note(p * 2, p * 2, d * 0.6, v * 0.2, at, 0.02),
+    note(p * 1.003, p * 1.003, d, v * 0.35, at, 0.03),
   ];
   const again = (n, gap, f) => Array.from({ length: n }, (_, i) => f(i * gap, i)).flat();
 
-  /* v: loudness; vary: how far the pitch may wander each time (0.1 = 10 %) */
+  /* v: loudness; vary: how far the pitch may wander each time (0.1 = 10 %); room: how much the room answers (0.15 if nothing is said).
+     What is heard all the time (steps, taps) is the quietest */
   const SOUNDS = {
     /* --- his feet --- */
-    step_wood: { v: 0.34, vary: 0.13, L: [hiss('lowpass', 900, 260, 0.07, 0.9), tone('sine', 165, 92, 0.07, 0.6)] },
-    step_floor: { v: 0.26, vary: 0.12, L: [hiss('lowpass', 620, 220, 0.07, 0.9), tone('sine', 140, 84, 0.08, 0.6)] },
-    step_stone: {
-      v: 0.3,
-      vary: 0.12,
-      L: [hiss('bandpass', 1900, 1100, 0.045, 0.9, 0, 1.2), tone('sine', 210, 120, 0.04, 0.35)],
-    },
-    step_sand: { v: 0.34, vary: 0.15, L: [hiss('bandpass', 1500, 900, 0.13, 0.7, 0, 0.7, 0.03)] },
-    rung: { v: 0.3, vary: 0.08, L: [tone('triangle', 250, 190, 0.07, 0.7), hiss('bandpass', 1300, 800, 0.05, 0.6)] },
-    jump: { v: 0.32, vary: 0.08, L: [hiss('bandpass', 500, 1300, 0.16, 0.8, 0, 0.8, 0.05)] },
-    land: { v: 0.42, vary: 0.1, L: [hiss('lowpass', 700, 180, 0.12, 0.9), tone('sine', 130, 62, 0.13, 0.9)] },
+    step_wood: { v: 0.17, vary: 0.09, L: [note(300, 205, 0.1, 0.8), breath(620, 260, 0.09, 0.5, 0, 0.012)] },
+    step_floor: { v: 0.13, vary: 0.09, L: [note(255, 180, 0.11, 0.8), breath(480, 220, 0.09, 0.5, 0, 0.012)] },
+    step_stone: { v: 0.14, vary: 0.08, L: [note(400, 290, 0.07, 0.7), breath(900, 420, 0.07, 0.5, 0, 0.01)] },
+    step_sand: { v: 0.16, vary: 0.12, L: [breath(850, 380, 0.17, 0.9, 0, 0.045)] },
+    rung: { v: 0.17, vary: 0.05, L: [...bar(330, 0.13, 0.8), breath(600, 300, 0.07, 0.3)] },
+    jump: { v: 0.13, vary: 0.06, L: [note(240, 370, 0.16, 0.6, 0, 0.04), breath(400, 850, 0.18, 0.5, 0, 0.07)] },
+    land: { v: 0.24, vary: 0.07, L: [note(210, 120, 0.16, 0.9), breath(480, 190, 0.15, 0.7, 0, 0.012)] },
     /* --- work --- */
-    cast: { v: 0.44, vary: 0.06, L: [hiss('bandpass', 500, 2300, 0.32, 0.8, 0, 1.4, 0.14)] },
-    snag: { v: 0.4, vary: 0.05, L: [...pluck(196, 0.16, 0.6), hiss('bandpass', 2600, 1600, 0.05, 0.7)] },
-    reel: {
-      v: 0.42,
-      vary: 0.05,
-      L: again(8, 0.062, (t, i) => [hiss('bandpass', 2100 + i * 90, 1500, 0.026, 0.9, t, 4)]),
-    },
+    cast: { v: 0.24, vary: 0.05, L: [breath(350, 1150, 0.36, 0.9, 0, 0.17), note(260, 420, 0.3, 0.25, 0, 0.14)] },
+    snag: { v: 0.24, vary: 0.04, L: [...bar(196, 0.24, 0.8), ...bar(294, 0.2, 0.4, 0.02)] },
+    reel: { v: 0.16, vary: 0.04, L: again(6, 0.085, (t, i) => bar(392 + i * 28, 0.07, 0.55, t)) },
     splash: {
-      v: 0.4,
-      vary: 0.12,
+      v: 0.26,
+      vary: 0.1,
       L: [
-        hiss('lowpass', 2600, 420, 0.38, 0.9, 0, 0.7, 0.01),
-        tone('sine', 330, 640, 0.09, 0.3, 0.05),
-        tone('sine', 420, 780, 0.08, 0.22, 0.14),
+        breath(950, 260, 0.48, 0.9, 0, 0.035),
+        note(300, 520, 0.12, 0.4, 0.06, 0.03),
+        note(390, 640, 0.11, 0.3, 0.17, 0.03),
       ],
     },
     pour: {
-      v: 0.32,
-      vary: 0.08,
+      v: 0.21,
+      vary: 0.06,
       L: [
-        hiss('bandpass', 1500, 2100, 0.62, 0.6, 0, 0.7, 0.09),
-        ...again(7, 0.075, (t, i) => [
-          tone('sine', 480 + ((i * 137) % 260), 760 + ((i * 91) % 300), 0.06, 0.24, t + 0.04),
+        breath(650, 900, 0.74, 0.5, 0, 0.16),
+        ...again(7, 0.082, (t, i) => [
+          note(400 + ((i * 137) % 220), 560 + ((i * 137) % 220), 0.09, 0.32, t + 0.05, 0.025),
         ]),
       ],
     },
-    tug: {
-      v: 0.5,
-      vary: 0.1,
-      L: [hiss('bandpass', 900, 1500, 0.2, 0.7, 0, 2, 0.08), hiss('bandpass', 700, 1200, 0.1, 0.6, 0.2, 2, 0.04)],
-    },
-    pull: { v: 0.46, vary: 0.03, L: [hiss('lowpass', 1000, 260, 0.1, 0.8), tone('sine', 190, 520, 0.09, 0.8)] },
+    tug: { v: 0.2, vary: 0.07, L: [breath(380, 750, 0.26, 0.8, 0, 0.1), note(170, 230, 0.24, 0.5, 0, 0.09)] },
+    pull: { v: 0.28, vary: 0.02, L: [note(210, 440, 0.13, 0.8, 0, 0.018), breath(620, 260, 0.13, 0.5, 0, 0.015)] },
     sow: {
-      v: 0.32,
-      vary: 0.12,
-      L: [
-        hiss('lowpass', 800, 240, 0.1, 0.9),
-        hiss('lowpass', 700, 200, 0.09, 0.7, 0.11),
-        tone('sine', 150, 90, 0.08, 0.4, 0.11),
-      ],
+      v: 0.2,
+      vary: 0.08,
+      L: [breath(560, 230, 0.14, 0.8), breath(500, 210, 0.13, 0.7, 0.13), note(230, 165, 0.12, 0.6, 0.13)],
     },
-    pick: {
-      v: 0.36,
-      vary: 0.1,
-      L: [hiss('bandpass', 2400, 1300, 0.11, 0.7, 0, 0.8, 0.02), tone('triangle', 300, 420, 0.06, 0.5, 0.03)],
-    },
+    pick: { v: 0.22, vary: 0.06, L: [breath(900, 420, 0.13, 0.6), note(300, 440, 0.12, 0.7, 0.03, 0.02)] },
     stir: {
-      v: 0.36,
-      vary: 0.06,
+      v: 0.17,
+      vary: 0.05,
       L: again(5, 0.24, (t, i) => [
-        hiss('bandpass', 700 + (i % 2) * 260, 1000, 0.2, 0.7, t, 1.6, 0.08),
-        tone('sine', 230 + i * 26, 300 + i * 30, 0.05, 0.22, t + 0.1),
+        breath(420 + (i % 2) * 140, 560, 0.26, 0.8, t, 0.1),
+        note(262 + i * 22, 330 + i * 24, 0.12, 0.3, t + 0.09, 0.04),
       ]),
     },
     tarp: {
-      v: 0.5,
-      vary: 0.05,
+      v: 0.28,
+      vary: 0.04,
       L: [
-        hiss('bandpass', 420, 1700, 0.5, 0.9, 0, 0.6, 0.12),
-        hiss('lowpass', 900, 200, 0.34, 0.7, 0.5),
-        tone('sine', 110, 60, 0.2, 0.5, 0.52),
+        breath(300, 900, 0.62, 0.9, 0, 0.26),
+        breath(560, 180, 0.42, 0.6, 0.5, 0.05),
+        note(190, 110, 0.28, 0.6, 0.52),
       ],
     },
     /* --- what things are made of: heard as they land in his bag --- */
-    wood: {
-      v: 0.4,
-      vary: 0.05,
-      L: [
-        tone('triangle', 330, 300, 0.09, 0.8),
-        tone('sine', 660, 600, 0.05, 0.4),
-        hiss('bandpass', 1400, 900, 0.03, 0.6),
-      ],
-    },
-    leaf: {
-      v: 0.36,
-      vary: 0.08,
-      L: [hiss('bandpass', 1900, 900, 0.14, 0.8, 0, 0.8, 0.02), tone('sine', 360, 470, 0.09, 0.4, 0.02)],
-    },
-    metal: {
-      v: 0.26,
-      vary: 0.03,
-      L: [
-        tone('triangle', 1240, 1230, 0.3, 0.6),
-        tone('sine', 1890, 1880, 0.22, 0.35),
-        tone('sine', 3010, 3000, 0.1, 0.2),
-      ],
-    },
-    glass: { v: 0.26, vary: 0.02, L: [...bell(1568, 0.6, 0.6), ...bell(2093, 0.5, 0.35, 0.07)] },
-    shell: {
-      v: 0.36,
-      vary: 0.05,
-      L: [
-        tone('triangle', 840, 760, 0.05, 0.7),
-        tone('triangle', 1010, 930, 0.05, 0.6, 0.06),
-        hiss('bandpass', 3000, 2200, 0.03, 0.5),
-      ],
-    },
-    soft: { v: 0.4, vary: 0.06, L: [tone('sine', 250, 460, 0.09, 0.9), hiss('lowpass', 900, 400, 0.05, 0.4)] },
-    crop: { v: 0.36, vary: 0, L: [...pluck(523.25, 0.32, 0.8), hiss('bandpass', 1800, 1100, 0.04, 0.5)] },
+    wood: { v: 0.26, vary: 0.03, L: [...bar(330, 0.16, 0.8), ...bar(262, 0.13, 0.3, 0.07)] },
+    leaf: { v: 0.22, vary: 0.05, L: [breath(850, 420, 0.17, 0.6), note(370, 470, 0.14, 0.55, 0.02, 0.025)] },
+    metal: { v: 0.16, vary: 0.02, L: [...bell(784, 0.42, 0.6), ...bell(1175, 0.3, 0.2, 0.01)] },
+    glass: { v: 0.17, vary: 0.01, room: 0.3, L: [...bell(1047, 0.7, 0.55), ...bell(1319, 0.6, 0.35, 0.09)] },
+    shell: { v: 0.2, vary: 0.03, L: [...bar(588, 0.09, 0.7), ...bar(698, 0.11, 0.6, 0.075)] },
+    soft: { v: 0.22, vary: 0.04, L: [note(290, 430, 0.13, 0.9, 0, 0.02)] },
+    crop: { v: 0.25, vary: 0, room: 0.22, L: bar(523.25, 0.42, 0.8) },
     dish: {
-      v: 0.34,
+      v: 0.22,
       vary: 0,
-      L: [...pluck(392, 0.3, 0.6), ...pluck(523.25, 0.3, 0.6, 0.1), ...bell(784, 0.6, 0.5, 0.2)],
+      room: 0.28,
+      L: [...bar(392, 0.45, 0.6), ...bar(523.25, 0.45, 0.6, 0.12), ...bell(659.25, 0.8, 0.5, 0.24)],
     },
+    eat: { v: 0.19, vary: 0.04, L: again(3, 0.17, (t, i) => [note(270 + i * 40, 350 + i * 45, 0.11, 0.6, t, 0.025), breath(620, 330, 0.1, 0.4, t)]) }, // prettier-ignore
     /* --- the house --- */
     door_open: {
-      v: 0.62,
-      vary: 0.05,
-      L: [
-        hiss('bandpass', 1900, 1500, 0.03, 0.9, 0, 3),
-        hiss('bandpass', 1500, 1200, 0.03, 0.7, 0.09, 3),
-        tone('sawtooth', 150, 215, 0.24, 0.07, 0.14, 0.08),
-        hiss('lowpass', 420, 240, 0.26, 0.5, 0.14, 1, 0.08),
-      ],
-    },
-    door_shut: {
-      v: 0.42,
-      vary: 0.05,
-      L: [
-        hiss('lowpass', 620, 160, 0.13, 0.9),
-        tone('sine', 120, 70, 0.14, 0.9),
-        hiss('bandpass', 1700, 1400, 0.03, 0.5, 0.05, 3),
-      ],
-    },
-    drawer: {
-      v: 0.32,
-      vary: 0.06,
-      L: [hiss('bandpass', 520, 800, 0.2, 0.8, 0, 1.2, 0.06), tone('triangle', 210, 170, 0.06, 0.6, 0.2)],
-    },
-    lamp_on: {
-      v: 0.28,
-      vary: 0.02,
-      L: [hiss('bandpass', 2400, 1900, 0.025, 0.9, 0, 3), tone('sine', 440, 660, 0.2, 0.4, 0.03, 0.03)],
-    },
-    lamp_off: {
-      v: 0.28,
-      vary: 0.02,
-      L: [hiss('bandpass', 2000, 1500, 0.025, 0.9, 0, 3), tone('sine', 520, 330, 0.16, 0.36, 0.02, 0.02)],
-    },
-    chair: {
-      v: 0.6,
-      vary: 0.07,
-      L: [tone('sawtooth', 128, 104, 0.12, 0.09, 0, 0.03), hiss('lowpass', 520, 200, 0.12, 0.8)],
-    },
-    bed: {
-      v: 0.5,
+      v: 0.22,
       vary: 0.04,
-      L: [hiss('lowpass', 900, 260, 0.42, 0.9, 0, 0.6, 0.1), hiss('lowpass', 700, 200, 0.3, 0.6, 0.35, 0.6, 0.08)],
+      L: [...bar(440, 0.06, 0.4), note(175, 235, 0.34, 0.45, 0.08, 0.14), breath(330, 520, 0.36, 0.6, 0.08, 0.15)],
     },
+    door_shut: { v: 0.26, vary: 0.04, L: [note(205, 130, 0.18, 0.9), breath(420, 170, 0.17, 0.7, 0, 0.012)] },
+    drawer: { v: 0.2, vary: 0.05, L: [breath(330, 620, 0.26, 0.8, 0, 0.11), ...bar(247, 0.12, 0.6, 0.23)] },
+    lamp_on: { v: 0.15, vary: 0.01, room: 0.25, L: [note(392, 392, 0.24, 0.5, 0, 0.02), note(587, 587, 0.34, 0.5, 0.08, 0.03)] }, // prettier-ignore
+    lamp_off: { v: 0.14, vary: 0.01, room: 0.25, L: [note(494, 494, 0.2, 0.5, 0, 0.02), note(330, 330, 0.3, 0.5, 0.08, 0.03)] }, // prettier-ignore
+    chair: { v: 0.18, vary: 0.05, L: [note(215, 165, 0.17, 0.7, 0, 0.03), breath(400, 200, 0.16, 0.6)] },
+    bed: { v: 0.22, vary: 0.03, L: [breath(520, 220, 0.5, 0.9, 0, 0.16), breath(420, 180, 0.4, 0.6, 0.36, 0.12)] },
     /* --- good news --- */
-    coin: { v: 0.28, vary: 0.01, L: [...bell(1319, 0.16, 0.6), ...bell(1760, 0.42, 0.7, 0.07)] },
+    coin: { v: 0.18, vary: 0.005, room: 0.25, L: [...bell(784, 0.24, 0.55), ...bell(1047, 0.5, 0.6, 0.085)] },
     goal: {
-      v: 0.3,
+      v: 0.2,
       vary: 0,
+      room: 0.35,
       L: [
-        ...pluck(523.25, 0.4, 0.6),
-        ...pluck(659.25, 0.4, 0.6, 0.11),
-        ...pluck(784, 0.4, 0.6, 0.22),
-        ...bell(1046.5, 0.9, 0.5, 0.33),
+        ...bar(392, 0.6, 0.55),
+        ...bar(523.25, 0.6, 0.55, 0.14),
+        ...bar(659.25, 0.6, 0.5, 0.28),
+        ...bell(784, 1.2, 0.5, 0.42),
       ],
     },
     morning: {
-      v: 0.26,
+      v: 0.18,
       vary: 0,
-      L: [...bell(392, 1.2, 0.6), ...bell(587.33, 1.2, 0.5, 0.26), ...bell(784, 1.5, 0.5, 0.52)],
+      room: 0.4,
+      L: [...bell(262, 1.5, 0.6), ...bell(392, 1.5, 0.5, 0.32), ...bell(523.25, 1.7, 0.45, 0.64)],
     },
-    page: {
-      v: 0.42,
-      vary: 0.1,
-      L: [
-        hiss('bandpass', 1400, 2700, 0.16, 0.7, 0, 0.7, 0.06),
-        hiss('bandpass', 2300, 1200, 0.1, 0.5, 0.13, 0.7, 0.02),
-      ],
-    },
-    tap: { v: 0.24, vary: 0.05, L: [tone('triangle', 420, 360, 0.045, 0.8), hiss('bandpass', 1600, 1100, 0.02, 0.6)] },
+    page: { v: 0.15, vary: 0.07, L: [breath(480, 1000, 0.2, 0.8, 0, 0.09), breath(850, 420, 0.16, 0.5, 0.15, 0.04)] },
+    tap: { v: 0.12, vary: 0.03, L: bar(392, 0.09, 0.7) },
     /* --- Pip --- */
-    pip_step: {
-      v: 0.2,
-      vary: 0.2,
-      L: [hiss('bandpass', 3300, 2500, 0.018, 0.9, 0, 4), tone('triangle', 900, 700, 0.015, 0.4)],
-    },
-    pip_click: {
-      v: 0.32,
-      vary: 0.05,
-      L: again(2, 0.11, t => [
-        hiss('bandpass', 2700, 2100, 0.025, 0.9, t, 5),
-        tone('triangle', 1320, 980, 0.03, 0.6, t),
-      ]),
-    },
-    pip_sad: {
-      v: 0.26,
-      vary: 0.04,
-      L: [hiss('bandpass', 1900, 1500, 0.03, 0.8, 0, 5), tone('triangle', 760, 480, 0.09, 0.4)],
-    },
+    pip_step: { v: 0.055, vary: 0.14, L: bar(620, 0.045, 0.7) },
+    pip_click: { v: 0.17, vary: 0.03, L: again(2, 0.12, (t, i) => bar(740 + i * 140, 0.08, 0.65, t)) },
+    pip_sad: { v: 0.16, vary: 0.03, L: [note(520, 370, 0.26, 0.6, 0, 0.04)] },
     pip_lamp: {
-      v: 0.3,
+      v: 0.19,
       vary: 0,
-      L: [...bell(659.25, 0.9, 0.4, 0.05), ...bell(987.77, 1.1, 0.4, 0.3), ...bell(1318.5, 1.5, 0.4, 0.62)],
+      room: 0.4,
+      L: [...bell(523.25, 1.1, 0.4, 0.05), ...bell(659.25, 1.2, 0.4, 0.34), ...bell(988, 1.5, 0.3, 0.68)],
     },
     scratch: {
-      v: 0.75,
-      vary: 0.12,
-      L: again(5, 0.1, (t, i) => [
-        hiss('bandpass', 2300 + (i % 2) * 500, 1500, 0.07, 0.8, t + (i > 2 ? 0.16 : 0), 3, 0.02),
+      v: 0.24,
+      vary: 0.08,
+      L: again(5, 0.11, (t, i) => [
+        breath(820 + (i % 2) * 200, 520, 0.09, 0.9, t + (i > 2 ? 0.18 : 0), 0.03),
+        note(330, 290, 0.07, 0.25, t + (i > 2 ? 0.18 : 0), 0.02),
       ]),
     },
-    pot: {
-      v: 0.42,
-      vary: 0.03,
-      L: [
-        tone('triangle', 520, 470, 0.13, 0.7),
-        tone('sine', 1040, 960, 0.08, 0.3),
-        hiss('lowpass', 900, 300, 0.09, 0.7),
-        tone('triangle', 410, 380, 0.12, 0.5, 0.2),
-        hiss('lowpass', 700, 260, 0.09, 0.5, 0.2),
-      ],
-    },
+    pot: { v: 0.24, vary: 0.02, room: 0.22, L: [...bar(440, 0.2, 0.7), ...bar(349, 0.18, 0.5, 0.2)] },
     /* --- heard from far away, now and then --- */
     gull: {
-      v: 0.22,
-      vary: 0.12,
-      L: again(3, 0.27, (t, i) => [
-        tone('triangle', 1050 - i * 60, 1480 - i * 90, 0.09, 0.6, t, 0.03),
-        tone('triangle', 1480 - i * 90, 900, 0.16, 0.6, t + 0.08, 0.02),
-      ]),
-    },
-    cricket: {
       v: 0.05,
-      vary: 0.04,
-      L: again(2, 0.34, t => again(4, 0.045, u => [tone('sine', 4300, 4250, 0.032, 0.8, t + u, 0.008)])),
+      vary: 0.08,
+      room: 0.7,
+      L: again(2, 0.42, (t, i) => [note(820 - i * 70, 1060 - i * 90, 0.13, 0.5, t, 0.05), note(1060 - i * 90, 740, 0.28, 0.5, t + 0.1, 0.06)]), // prettier-ignore
     },
+    cricket: { v: 0.014, vary: 0.02, room: 0.5, L: again(3, 0.07, t => [note(2350, 2330, 0.06, 0.8, t, 0.022)]) },
     lap: {
-      v: 0.32,
-      vary: 0.2,
-      L: [hiss('lowpass', 420, 900, 0.5, 0.8, 0, 0.8, 0.22), tone('sine', 190, 300, 0.12, 0.18, 0.3, 0.04)],
+      v: 0.12,
+      vary: 0.14,
+      room: 0.3,
+      L: [breath(260, 480, 0.7, 0.8, 0, 0.32), note(270, 350, 0.16, 0.25, 0.3, 0.06), note(330, 420, 0.14, 0.16, 0.5, 0.05)], // prettier-ignore
     },
   };
 
-  const LEVELS = { full: 1, soft: 0.4, off: 0 },
+  const LEVELS = { full: 1, soft: 0.45, off: 0 },
     MASTER = 0.9,
-    LONGEST = s => Math.max(...SOUNDS[s].L.map(l => l.at + l.d)) + 0.08,
+    TAIL = 0.9, // seconds the room goes on
+    LONGEST = s => Math.max(...SOUNDS[s].L.map(l => l.at + l.d)) + TAIL,
     has = typeof AudioContext === 'function' || typeof webkitAudioContext === 'function';
   let ac = null,
     out = null,
+    hall = null,
     sea = null,
     level = 'full';
 
-  const white = new WeakMap(); // one second of noise for each context
+  /* noise without its hiss: every sample leans on the ones before it, and its end runs into its beginning */
+  const made = new WeakMap();
   function noise(ac) {
-    if (!white.has(ac)) {
-      const b = ac.createBuffer(1, ac.sampleRate, ac.sampleRate),
-        d = b.getChannelData(0);
-      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-      white.set(ac, b);
+    if (!made.has(ac)) {
+      const n = ac.sampleRate * 5,
+        join = ac.sampleRate >> 1,
+        b = ac.createBuffer(1, n, ac.sampleRate),
+        d = b.getChannelData(0),
+        raw = new Float32Array(n + join);
+      for (let i = 0, l = 0; i < raw.length; i++) raw[i] = 2.6 * (l += 0.06 * (Math.random() * 2 - 1 - l));
+      d.set(raw.subarray(0, n));
+      for (let i = 0; i < join; i++) {
+        const k = i / join;
+        d[i] = raw[i] * Math.sqrt(k) + raw[n + i] * Math.sqrt(1 - k);
+      }
+      made.set(ac, b);
     }
-    return white.get(ac);
+    return made.get(ac);
+  }
+  const low = (ac, f) => {
+    const F = ac.createBiquadFilter();
+    F.type = 'lowpass';
+    F.Q.value = 0.5; // no peak: it only rounds off
+    F.frequency.value = f;
+    return F;
+  };
+  /* what every sound passes on its way out: a small wooden room that answers, and a filter that keeps all of it warm */
+  function desk(ac, to) {
+    const dry = ac.createGain(),
+      room = ac.createConvolver(),
+      warm = low(ac, 2600),
+      n = (ac.sampleRate * TAIL) | 0,
+      b = ac.createBuffer(2, n, ac.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = b.getChannelData(ch);
+      for (let i = 0, l = 0; i < n; i++) {
+        const t = i / n;
+        l += (0.35 - 0.27 * t) * (Math.random() * 2 - 1 - l);
+        d[i] = l * Math.min(1, i / 500) * (1 - t) ** 3.2;
+      }
+    }
+    room.buffer = b;
+    dry.connect(warm);
+    room.connect(warm);
+    warm.connect(to);
+    return { dry, room };
   }
   function sing(ac, to, name, { pitch = 1, vol = 1, pan = 0, at = ac.currentTime } = {}) {
     const S = SOUNDS[name],
       p = pitch * (1 + (Math.random() * 2 - 1) * S.vary),
-      G = ac.createGain();
+      G = ac.createGain(),
+      wet = ac.createGain();
     G.gain.value = S.v * vol * (1 - S.vary * Math.random());
+    wet.gain.value = S.room ?? 0.15;
     if (pan && ac.createStereoPanner) {
       const P = ac.createStereoPanner();
       P.pan.value = pan;
-      G.connect(P).connect(to);
-    } else G.connect(to);
+      G.connect(P).connect(to.dry);
+    } else G.connect(to.dry);
+    G.connect(wet).connect(to.room);
     let last = null;
     for (const l of S.L) {
       const t = at + l.at,
+        up = Math.min(l.up, l.d * 0.6),
         g = ac.createGain();
       let n;
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(l.v, t + Math.min(l.up, l.d * 0.6));
-      g.gain.exponentialRampToValueAtTime(0.0008, t + l.d);
+      /* in and out along a curve, never a step */
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(l.v, t + up);
+      g.gain.setTargetAtTime(0, t + up, (l.d - up) / 4.2);
       if (l.w) {
         n = ac.createOscillator();
-        n.type = l.w;
         n.frequency.setValueAtTime(l.a * p, t);
         n.frequency.exponentialRampToValueAtTime(l.b * p, t + l.d);
         n.connect(g);
         n.start(t);
       } else {
-        const F = ac.createBiquadFilter();
+        const F = low(ac, l.a),
+          F2 = low(ac, l.a);
         n = ac.createBufferSource();
         n.buffer = noise(ac);
         n.loop = true;
-        F.type = l.f;
-        F.Q.value = l.q;
-        F.frequency.setValueAtTime(l.a * p, t);
-        F.frequency.exponentialRampToValueAtTime(l.b * p, t + l.d);
-        n.connect(F).connect(g);
-        n.start(t, Math.random() * 0.9);
+        for (const f of [F, F2]) {
+          f.frequency.setValueAtTime(l.a * p, t);
+          f.frequency.exponentialRampToValueAtTime(l.b * p, t + l.d);
+        }
+        n.connect(F).connect(F2).connect(g);
+        n.start(t, Math.random() * 4);
       }
-      n.stop(t + l.d + 0.03);
+      n.stop(t + l.d * 1.5 + 0.05);
       g.connect(G);
-      if (!last || t + l.d > last.t) last = { n, t: t + l.d };
+      if (!last || t + l.d * 1.5 > last.t) last = { n, t: t + l.d * 1.5 };
     }
-    last.n.onended = () => G.disconnect();
+    last.n.onended = () => {
+      G.disconnect();
+      wet.disconnect();
+    };
   }
 
   /* browsers allow sound only after a touch or a key, so the first one starts it */
@@ -343,65 +279,70 @@ const SOUND = (() => {
       } catch {
         return;
       }
+      /* only holds back when many things sound at once */
       const C = ac.createDynamicsCompressor();
-      C.threshold.value = -14;
-      C.ratio.value = 4;
+      C.threshold.value = -10;
+      C.knee.value = 20;
+      C.ratio.value = 3;
       C.connect(ac.destination);
       out = ac.createGain();
       out.gain.value = MASTER * LEVELS[level];
       out.connect(C);
-      sea = water(ac, out);
+      hall = desk(ac, out);
+      sea = water(ac, hall.dry);
     }
     if (ac.state !== 'running' && !document.hidden) ac.resume().catch(() => {});
   }
-  /* the sea and the engine never stop; mood() only turns them up and down */
+  /* the sea breathes: two swells of different length that come and go down to nothing, so it is never one long hiss.
+     The engine is three low notes that beat softly against each other. mood() only turns them up and down */
   function water(ac, to) {
-    const bed = (loop, type, f, q) => {
+    const swells = [
+      [0.093, 1, 0],
+      [0.061, 0.8, 2.3],
+    ].map(([often, k, late]) => {
       const s = ac.createBufferSource(),
-        F = ac.createBiquadFilter(),
-        g = ac.createGain();
-      s.buffer = loop;
+        F = low(ac, 300),
+        F2 = low(ac, 300),
+        tide = ac.createGain(),
+        g = ac.createGain(),
+        wave = ac.createOscillator(),
+        half = ac.createGain();
+      s.buffer = noise(ac);
       s.loop = true;
-      F.type = type;
-      F.frequency.value = f;
-      F.Q.value = q;
+      tide.gain.value = 0.5;
+      half.gain.value = 0.5;
       g.gain.value = 0;
-      s.connect(F).connect(g).connect(to);
-      s.start();
-      return { F, g };
-    };
-    /* deep noise, long enough that nobody hears it come round */
-    const n = ac.sampleRate * 6,
-      join = 9000,
-      b = ac.createBuffer(1, n, ac.sampleRate),
-      d = b.getChannelData(0),
-      raw = new Float32Array(n + join);
-    for (let i = 0, l = 0; i < raw.length; i++) raw[i] = 3.2 * (l = (l + 0.02 * (Math.random() * 2 - 1)) / 1.02);
-    d.set(raw.subarray(0, n));
-    for (let i = 0; i < join; i++) d[i] = (raw[i] * i + raw[n + i] * (join - i)) / join; // what follows its end is its beginning
-    const swell = bed(b, 'lowpass', 700, 0.3),
-      wave = ac.createOscillator(),
-      deep = ac.createGain();
-    wave.frequency.value = 0.11;
-    deep.gain.value = 0;
-    wave.connect(deep).connect(swell.g.gain);
-    wave.start();
-    const hum = ac.createOscillator(),
-      beat = ac.createOscillator(),
-      F = ac.createBiquadFilter(),
-      g = ac.createGain(),
-      throb = ac.createGain();
-    hum.type = 'sawtooth';
-    hum.frequency.value = 44;
-    beat.frequency.value = 7;
-    F.type = 'lowpass';
-    F.frequency.value = 170;
-    g.gain.value = throb.gain.value = 0;
-    beat.connect(throb).connect(g.gain);
-    hum.connect(F).connect(g).connect(to);
-    hum.start();
-    beat.start();
-    return { swell, deep, hum, beat, engine: g, throb };
+      wave.frequency.value = often;
+      wave.connect(half).connect(tide.gain); // 0 to 1 and back
+      s.connect(F).connect(F2).connect(tide).connect(g).connect(to);
+      s.start(ac.currentTime, late);
+      wave.start(ac.currentTime + late);
+      return { F, F2, g, k };
+    });
+    const engine = ac.createGain(),
+      hum = [1, 2.01, 3].map((k, i) => {
+        const o = ac.createOscillator(),
+          g = ac.createGain();
+        o.frequency.value = 62 * k;
+        g.gain.value = [0.6, 0.4, 0.14][i];
+        o.connect(g).connect(engine);
+        o.start();
+        return { o, k };
+      });
+    engine.gain.value = 0;
+    engine.connect(to);
+    return { swells, hum, engine };
+  }
+  function weather(sea, t, { inside, speed }, slow = 0.8) {
+    const set = (p, v) => p.setTargetAtTime(v, t, slow),
+      f = inside ? 210 : 380 + 160 * speed;
+    for (const w of sea.swells) {
+      set(w.F.frequency, f);
+      set(w.F2.frequency, f);
+      set(w.g.gain, w.k * (0.12 + 0.03 * speed) * (inside ? 0.45 : 1));
+    }
+    for (const h of sea.hum) set(h.o.frequency, (58 + 16 * speed) * h.k);
+    set(sea.engine.gain, speed > 0.02 ? (0.035 + 0.03 * speed) * (inside ? 0.6 : 1) : 0);
   }
 
   const lately = {}, // the same sound twice within a blink is one sound
@@ -411,30 +352,22 @@ const SOUND = (() => {
     const t = ac.currentTime;
     if (t - (lately[name] ?? -1) < 0.035) return;
     lately[name] = t;
-    sing(ac, out, name, o);
+    sing(ac, hall, name, o);
   };
   /* inside: in a room; speed: 0 to 1; night: 0 to 1; shore: 0 at sea, 1 at a quay */
   function mood({ dt, inside, speed, night, shore }) {
     if (!sea || ac.state !== 'running') return;
-    const t = ac.currentTime,
-      set = (p, v) => p.setTargetAtTime(v, t, 0.35),
-      far = inside ? 0.45 : 1;
-    set(sea.swell.F.frequency, inside ? 260 : 620 + 500 * speed);
-    set(sea.swell.g.gain, (0.2 + 0.16 * speed) * far);
-    set(sea.deep.gain, 0.09 * far);
-    set(sea.hum.frequency, 38 + 20 * speed);
-    set(sea.beat.frequency, 5 + 6 * speed);
-    set(sea.engine.gain, speed > 0.02 ? (0.05 + 0.07 * speed) * (inside ? 0.6 : 1) : 0);
-    set(sea.throb.gain, speed > 0.02 ? 0.03 : 0);
+    const far = inside ? 0.4 : 1;
+    weather(sea, ac.currentTime, { inside, speed });
     const now = (name, every, o) => {
       chance[name] = (chance[name] ?? every * Math.random()) - dt;
       if (chance[name] > 0) return;
       chance[name] = every * (0.5 + Math.random());
       play(name, { pan: Math.random() * 1.4 - 0.7, ...o });
     };
-    if (night < 0.4) now('gull', 15, { vol: (0.5 + 0.5 * Math.random()) * far * far });
-    else if (shore > 0.05) now('cricket', 1.6, { vol: shore * far * (0.4 + 0.6 * Math.random()) });
-    now('lap', 5.5, { vol: far });
+    if (night < 0.4) now('gull', 32, { vol: (0.5 + 0.5 * Math.random()) * far * far });
+    else if (shore > 0.05) now('cricket', 4.5, { vol: shore * far * (0.4 + 0.6 * Math.random()) });
+    now('lap', 8, { vol: far });
   }
   function setLevel(k) {
     level = k in LEVELS ? k : 'full';
@@ -449,17 +382,21 @@ const SOUND = (() => {
       else wake();
     });
   }
-  /* one sound as numbers, for the test and the lab: no loudspeaker needed */
+  /* one sound as numbers, for the test and the lab: no loudspeaker needed. The names in BEDS are what never stops: twenty seconds of it */
+  const BEDS = { sea: { speed: 0 }, sailing: { speed: 0.8 }, 'sea from inside': { speed: 0, inside: true } };
   const record = async name => {
-    const o = new OfflineAudioContext(1, Math.ceil(LONGEST(name) * 44100), 44100),
-      g = o.createGain();
+    const o = new OfflineAudioContext(1, Math.ceil((BEDS[name] ? 20 : LONGEST(name)) * 44100), 44100),
+      g = o.createGain(),
+      D = desk(o, g);
     g.gain.value = MASTER;
     g.connect(o.destination);
-    sing(o, g, name, { at: 0 });
+    if (BEDS[name]) weather(water(o, D.dry), 0, BEDS[name], 0.05);
+    else sing(o, D, name, { at: 0 });
     return (await o.startRendering()).getChannelData(0);
   };
   return {
     SOUNDS,
+    BEDS: Object.keys(BEDS),
     LEVELS: Object.keys(LEVELS),
     play,
     mood,

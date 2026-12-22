@@ -7,7 +7,7 @@ test(
     const { ok, eval: E, click, wait, page } = t;
     const L = await E(async () => {
       const out = {};
-      for (const name in SOUND.SOUNDS) {
+      for (const name of [...Object.keys(SOUND.SOUNDS), ...SOUND.BEDS]) {
         const d = await SOUND.record(name);
         let peak = 0,
           sum = 0,
@@ -18,19 +18,59 @@ test(
           sum += v * v;
         }
         const end = Math.max(...d.slice(-400).map(Math.abs));
-        out[name] = { peak, loud: Math.sqrt(sum / d.length), sec: d.length / 44100, bad, end };
+        /* how fast it jumps up, and how much of it lies above 2.5 kHz: what a simple filter takes away */
+        let i0 = 0;
+        while (Math.abs(d[i0]) < peak * 0.1) i0++;
+        let i1 = i0;
+        while (Math.abs(d[i1]) < peak * 0.9) i1++;
+        let low = 0,
+          low2 = 0,
+          sharp = 0;
+        const k = 1 - Math.exp((-2 * Math.PI * 2500) / 44100);
+        for (const v of d) {
+          low += k * (v - low);
+          low2 += k * (low - low2);
+          sharp += (v - 2 * low + low2) ** 2;
+        }
+        out[name] = {
+          rise: (i1 - i0) / 44.1,
+          sharp: sharp / sum,
+          peak,
+          loud: Math.sqrt(sum / d.length),
+          sec: d.length / 44100,
+          bad,
+          end,
+        };
       }
       return out;
     });
     const all = Object.entries(L);
     if (process.env.V)
       for (const [n, q] of all)
-        console.log(n.padEnd(11), q.sec.toFixed(2), 'peak', q.peak.toFixed(3), 'loud', q.loud.toFixed(4));
+        console.log(
+          n.padEnd(11),
+          q.sec.toFixed(2),
+          'peak',
+          q.peak.toFixed(3),
+          'sharp',
+          q.sharp.toFixed(3),
+          'rise',
+          q.rise.toFixed(1),
+          'loud',
+          q.loud.toFixed(4),
+        );
     ok(all.length > 35, `${all.length} sounds`);
+    const beds = await E(() => SOUND.BEDS);
     for (const [n, q] of all) {
-      ok(!q.bad && q.peak > 0.015, `${n} can be heard (${q.peak.toFixed(3)})`);
-      ok(q.peak < 0.75, `${n} is not too loud (${q.peak.toFixed(3)})`);
-      ok(q.sec < 2.6, `${n} is short (${q.sec.toFixed(1)} s)`);
+      ok(n === 'cricket' || q.sharp < 0.06, `${n} is not sharp (${(q.sharp * 100).toFixed(1)} %)`);
+      ok(q.rise > 5, `${n} does not begin at once (${q.rise.toFixed(1)} ms)`);
+      if (beds.includes(n)) {
+        ok(q.peak < 0.2, `${n} stays in the background (${q.peak.toFixed(3)})`);
+        continue;
+      }
+      ok(!q.bad && q.peak > 0.006, `${n} can be heard (${q.peak.toFixed(3)})`);
+      ok(q.peak < 0.35, `${n} is not too loud (${q.peak.toFixed(3)})`);
+      ok(q.sec < 3.6, `${n} is short (${q.sec.toFixed(1)} s)`);
       ok(q.end < 0.02, `${n} fades out, no click at its end (${q.end.toFixed(3)})`);
     }
     /* every name the game asks for exists */

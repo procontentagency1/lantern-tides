@@ -121,25 +121,34 @@ $('bMap').onclick = pickMenu(() => openMap());
 $('bBag').onclick = pickMenu(() => DAY.bag());
 $('bBuild').onclick = pickMenu(() => setArrange(true));
 $('bDeco').onclick = pickMenu(() => setDecorate(player.room || 'deck'));
-/* one sign that changes with the place, for what is worth a single touch there. A new place: a row here. No row: no sign */
+/* one sign that changes with the place, for what is worth a single touch there. A new use: a row here. No row: no sign.
+   Hunger goes before the place: when energy runs low and there is food, it shows the very thing he would eat */
 const HERE = {
+  eat: { name: 'Eat', f: () => DAY.eatSnack() },
   helm: { icon: 'map', name: 'Sea map', f: () => openMap() },
   boat: { icon: 'chair', name: 'Decorate', f: () => setDecorate(player.room || 'deck') },
 };
-const placeNow = () => (atHelm() ? 'helm' : player.on === 'ship' ? 'boat' : '');
+const placeNow = () => (DAY.snack() ? 'eat' : atHelm() ? 'helm' : player.on === 'ship' ? 'boat' : '');
 let hereShown = '';
 function drawHere() {
   const k = placeNow(),
+    food = k === 'eat' ? DAY.snack() : '',
     b = $('bHere');
-  if (k === hereShown) return;
-  hereShown = k;
+  if (k + food === hereShown) return;
+  const was = hereShown;
+  hereShown = k + food;
   b.hidden = !k;
+  b.classList.toggle('eat', !!food);
   if (!k) return;
-  b.firstElementChild.className = 'sg ' + HERE[k].icon;
-  b.title = HERE[k].name;
-  b.setAttribute('aria-label', HERE[k].name);
+  b.innerHTML = food ? DAY.icon(food, 30) + '<b>Eat</b>' : `<i class="sg ${HERE[k].icon}"></i>`;
+  b.title = food ? `Eat: ${DAY.ITEMS[food].n}` : HERE[k].name;
+  b.setAttribute('aria-label', b.title);
+  if (food && !was.startsWith('eat')) bump(b);
 }
-$('bHere').onclick = pickMenu(() => HERE[placeNow()]?.f());
+$('bHere').onclick = pickMenu(() => {
+  HERE[placeNow()]?.f();
+  updateHud();
+});
 const toggleArrange = () => (arranging ? setArrange(false) : player.room ? setDecorate(player.room) : setArrange(true));
 {
   const f = $('bFull'),

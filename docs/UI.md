@@ -47,7 +47,10 @@ Ardy, 22 December 2026: not everything belongs behind the menu; what matters her
 |---|---|---|
 | On deck, on a roof, in a room | **Decorate**, for exactly this room or the deck | The boat is the home of the game, and changing it should cost one touch |
 | At the helm | **Sea map** | Steering asks "where to?" |
+| Anywhere, when energy is under a quarter and there is food | **Eat**, with a picture of the food | It is needed in the very moment the bag is farthest away. Goes before the place |
 | On land | None | The way back to the boat comes with release 1b |
+
+What Eat offers is chosen by `snack` in `day.js`: the cheapest food for what it gives, never the last of what somebody waits for (`promised`).
 
 Never a second one: a new use is a new row, and a place has one row. The menu still holds all of them, so nothing is ever lost. The limit of rule 1 went from 8 to 9 % for it.
 
