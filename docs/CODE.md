@@ -15,24 +15,46 @@ For whoever changes the game. `AGENTS.md` has the rules; this file has the shape
 
 ## The stage
 
-The picture is about 50 sheets lying on each other, like the glass of an old animation film. `js/stage.js` is the machine, `js/draw.js` the list from back to front: sky, two rows of hills, land, sea, mirror, ripples, boat, things on deck, doors, flag, Pip, hero, rails and vines, foam, wake, fish, people on land, gulls, smoke, mist, the open room, light, stars, halos, signs.
+The picture is about 50 sheets lying on each other, like the glass of an old animation film. `js/stage.js` is the machine, `js/draw.js` the list from back to front: sky, two rows of hills, land, sea, mirror, ripples, boat, things on deck, doors, flag, Pip, hero, rails and vines, foam, wake, fish, people on land, gulls, smoke, mist, the shade, the open room, light, stars, halos, signs.
+
+There are three ways to put them on the screen. The game chooses by itself, and `HOW` tells which; the speed meter shows it too.
+
+| `HOW` | When | What happens |
+|---|---|---|
+| `glass` | There is a graphics card. Phones and nearly all laptops | The card paints all sheets anew in every frame, from the original pictures, into the one canvas `#view`. Nothing is kept, copied, or uploaded while playing |
+| `film` | No graphics card, one that is only imitated by software (told by its name), or `?gl=off` | Each sheet is a picture of its own, painted now and then, and slid along |
+| `paper` | A card, but the page was opened by double-click, where a browser may not hand pictures to it | As film, on ordinary canvases |
 
 | A sheet says | Meaning |
 |---|---|
 | `where(V)` | The box it fills, in world units, or null for nothing. `dx`, `dy` in it: how far it has moved along, so a sheet that rides on the boat or slides with the hills is not painted for that |
-| `paint(c, L, U, R, B)` | Paint that piece of the world |
-| `key(V)` | Paint now when this text changes |
-| `every`, `drift` | How long one picture may serve, or by how many pixels it is wrong by now |
-| `always(V)` | Paint in every frame, while something moves fast |
+| `paint(c, L, U, R, B)` | Paint that piece of the world. `c` is a 2d context or the brush of the card (`c.glass`) |
+| `flat` | The brush of the card can paint it. Every sheet of the world is flat, except the broken kitchen and Pip's pot as it opens |
+| `figure` | Painted with the fine brush, as often as `always` and `every` say: the hero |
+| `own` | A canvas on top even with a card: the signs, for they hold writing |
+| `key(V)`, `every`, `drift`, `always(V)` | When a kept picture must be painted again (film and paper) |
 | `small`, `loose`, `whole`, `margin`, `indoor`, `opaque`, `blend`, `skew` | See the top of `stage.js` |
 
-- **To add something that moves:** a sheet with the smallest box that holds it, in its place in the list. `around(boxes, V, step)` makes one box round many things, `aboard(f)` paints in the numbers of the boat, `shipBox` gives its box, `onSheet` serves old functions that only know `ctx`.
-- **Heavy sheets take turns:** one of those that can wait is painted in each frame. `small` ones wait for nobody.
+- **To add something that moves:** a sheet with the smallest box that holds it, in its place in the list, with `flat: true`. `around(boxes, V, step)` makes one box round many things, `aboard(f)` paints in the numbers of the boat, `shipBox` gives its box, `onSheet` serves old functions that only know `ctx`.
+- **It must look right all ways.** The tests run `film`; `node tests/run.js glass` compares the brushes, and `GL=1 node tests/run.js stage` runs any test with an imitated card.
 - **Light that is added** (halos, glitter, wake at night) uses `blend: 'plus-lighter'`; the light of the hour uses `multiply`.
-- **Indoors** the whole world outside is one picture (`outside`), painted a few times a second.
+- **Indoors** the whole world outside is one picture, painted about fifteen times a second.
 - **The canvas `#game`** only takes the taps. It is empty and invisible. To see the whole picture in a test, use `STAGE.picture()`.
 - **The edge of an `opaque` sheet** may lie between two pixels. What it paints begins a little before its box, all layers of it, or a dark line stays. Only a real screenshot shows that, not `STAGE.picture()`.
-- **Mistakes to avoid:** a box that is too small cuts the picture off (the stage test paints every movement and creature and looks beyond the box). A canvas with an ordinary 2d context that stands in the page is copied by the browser in every frame, painted or not: sheets are painted on one shared canvas and handed over with `transferFromImageBitmap`. A box in steps of the world, on a boat that moves, changes all the time: give `around` the place of the boat. A phone may throw pictures away while the game is hidden: `STAGE.fresh()` paints all again.
+- **Mistakes to avoid (film):** a box that is too small cuts the picture off. A box in steps of the world, on a boat that moves, changes all the time: give `around` the place of the boat. A phone may throw pictures away while the game is hidden: `STAGE.fresh()` paints all again.
+
+### The brush of the card
+
+`js/glass.js` answers to the words of a 2d context, so the same functions paint either way. What it is asked for becomes a list of rectangles, handed over once a frame.
+
+- **The broad brush** paints the world: `drawImage` (turned, scaled, leaning), `fillRect`, ellipses, simple bulging shapes, lines, clips that are upright rectangles, gradients that run straight down, and the blends `source-over`, `lighter`, `multiply`, `destination-out`. It throws an error for anything else, so a mistake shows at once. Extra words: `tint` and `wash` colour a picture from top to foot (clouds, hills), `mirror` bends one in the water.
+- **The fine brush** (`GLASS.figure`) paints the hero: any path, curve, clip, dash, or gradient. Shapes are counted in the stencil and painted at twice the size with four samples a dot, so edges are as soft as on a canvas.
+- **`GLASS.layer(name, w, h, f)`** is a picture the card paints for itself: the light, the land for its mirror, a room seen through a window (`kept` in `draw-ship.js`). It costs no upload.
+- **Nothing has a pace of its own here.** `every` counts only for film and paper, for the layer behind an open room, and for the hero when the player chose fewer effects.
+- **What costs most is handing a canvas to the card.** With a real card every `drawImage(canvas)`, `transferToImageBitmap`, or `texImage2D(canvas)` makes the game wait, two milliseconds and more. Never do it in a frame. A canvas that must be handed over counts up its `v` when it was painted anew.
+- **The boat is laid together in every frame** from its pictures. It used to be one large picture, painted again at each step of dusk and whenever he left a room; each time the game stood still for a moment.
+- **A layer painted twice in one frame** shows its second state in both places: the list is only handed over at the end.
+- When the card loses everything (`webglcontextlost`), it is set up again by itself.
 
 ## Coordinates
 

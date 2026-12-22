@@ -83,29 +83,42 @@ function drawDoor(c, r) {
   c.stroke();
 }
 /* What is seen through the windows is the real room, with its furniture, kept small and painted again when the boat is */
-const views = new Map();
-function viewOf(r) {
+const views = new Map(),
+  VIEW_FINE = 1.6;
+function viewOf(r, c) {
+  /* only the broken kitchen needs more than the card's brush can do */
+  if (c.glass && !(r.t === 'kitchen' && DAY.state.kitchen < 3)) {
+    const w = ROOMS[r.t].w * CELL * VIEW_FINE,
+      h = (FLOOR - 32) * VIEW_FINE;
+    return kept('view-' + r.k, w, h, q => {
+      const f = DECOR.frame(r);
+      q.scale(w / f.w, h / f.h);
+      q.translate(-f.x, -f.y);
+      DECOR.inside(q, r, 1);
+    });
+  }
   let v = views.get(r.k);
   if (!v) views.set(r.k, (v = document.createElement('canvas')));
   if (v.fresh) return v;
   const w = ROOMS[r.t].w * CELL,
     h = FLOOR - 32,
-    k = 1.6,
+    k = VIEW_FINE,
     q = DECOR.frame(r),
-    c = v.getContext('2d');
+    g = v.getContext('2d');
   v.width = w * k;
   v.height = h * k;
-  c.scale((w * k) / q.w, (h * k) / q.h);
-  c.translate(-q.x, -q.y);
-  DECOR.inside(c, r, 1);
+  g.scale((w * k) / q.w, (h * k) / q.h);
+  g.translate(-q.x, -q.y);
+  DECOR.inside(g, r, 1);
   v.fresh = true;
+  v.v = (v.v || 0) + 1; // the card has an old copy
   return v;
 }
 /* the wall of a room; r without a name (in the drawer of Arrange) shows the empty room */
 function drawFront(c, r, x, y) {
   const m = ROOMS[r.t];
   if (m.panes) {
-    const v = r.k ? viewOf(r) : images['inside_' + r.t],
+    const v = r.k ? viewOf(r, c) : images['inside_' + r.t],
       sx = v.width / (m.w * CELL),
       sy = v.height / (FLOOR - 32);
     for (const [a, b, w, h] of m.panes) {
@@ -204,6 +217,32 @@ function shipKey() {
   shipDirty = false;
   return [shipTurn, nightStep(), DAY.state.n, fineness(), ship.ext].join();
 }
+/* Where the card paints, the boat is laid together from its pictures in every frame, two hundred of them, and there is nothing to paint again.
+   Only two things are kept: the rooms seen through the windows, and the small boat for the mirror. They are layers of the card, made anew with shipKey */
+const keptFor = {};
+function kept(name, w, h, f) {
+  const q = GLASS.layers()[name];
+  if (q && q === keptFor[name]?.q && keptFor[name].key === shipNow) return q;
+  keptFor[name] = { key: shipNow, q: GLASS.layer(name, w, h, f) };
+  return keptFor[name].q;
+}
+let shipNow = '';
+function drawShip(c) {
+  const key = shipKey();
+  if (key !== shipNow) views.forEach(v => (v.fresh = false));
+  shipNow = key;
+  c.save();
+  c.translate(ship.x, ship.bob);
+  drawShipBody(c);
+  c.restore();
+}
+const smallShip = () =>
+  kept('small', 900 + extW(), KEEL - SHIP_PIC_Y, c => {
+    c.translate(-SHIP_PIC_X, -SHIP_PIC_Y);
+    drawShipBody(c);
+    drawOnDeck(c);
+    for (const q of frontParts()) stampPart(c, ...q);
+  });
 function cacheShip(c) {
   views.forEach(v => (v.fresh = false));
   parts.clear();
@@ -238,6 +277,7 @@ function partOf(n) {
   return p;
 }
 function stampPart(c, n, x = 0, y = 0) {
+  if (c.glass) return drawPart(c, n, x, y);
   const [a, b] = BOAT_ART.at[n],
     p = partOf(n),
     k = fineness();
@@ -246,10 +286,10 @@ function stampPart(c, n, x = 0, y = 0) {
 function drawFlag(c) {
   const [, , w, h] = BOAT_ART.at.flag,
     x0 = 1038 - w + extW(),
-    im = partOf('flag'),
+    im = c.glass ? images.flag : partOf('flag'),
     K = im.width / w,
     wind = calm ? 0 : time * 4.2;
-  c.imageSmoothingQuality = 'low';
+  if (!c.glass) c.imageSmoothingQuality = 'low';
   for (let i = 0; i < w; i += 3) {
     const k = 1 - i / w,
       n = Math.min(3, w - i);

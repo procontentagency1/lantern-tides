@@ -7,7 +7,8 @@
 - **Release 1a is built** (sound, the feel of work, Pip), tested, live since 22 December 2026. After Ardy heard it, every sound was made again, softer (second version), and the Eat sign was added. Not judged yet. The sheet with what turned out differently is in `docs/PLAN.md`.
 - **Release 1a2 is built** (sky and sea come alive, and Settings), tested, live since 22 December 2026. Ardy saw pictures while it was made and had the waves painted again. Not judged on a phone.
 - **Release 1a3 is built** (the boat from outside painted again, roofs that follow the arrangement, windows that show the real room), tested, live since 22 December 2026. Ardy: far more beautiful now.
-- **The great lightening is built**, tested, live since 22 December 2026. Not judged on a phone. The picture is a stack of sheets the graphics card slides (`docs/CODE.md`, "The stage"). It looks the same, compared side by side in about two dozen scenes. The numbers are in `docs/PLAN.md`, "Optimalisasi besar".
+- **The great lightening, first part,** is live since 22 December 2026. Ardy: still hitches, on the phone and on a laptop. It had been measured on a PC without a graphics card, which hid the cause.
+- **The great lightening, second part, is live** since 22 December 2026, not judged yet. Where there is a graphics card it paints the whole picture itself (`js/glass.js`; `docs/CODE.md`, "The stage"). The longest pause fell from 66 to 8 ms with an imitated card. A speed meter stands at the lower left. Water and mirrors move in every picture now; before, a limit of our own held them at 6 to 18 a second on every device, which is what Ardy saw on a strong laptop. Numbers and doubts: `docs/PLAN.md`, "Optimalisasi besar", second part.
 - **Playable prototype**, about three days of content: sail, walk through every room, arrange rooms and furniture, grow three crops, hook drift, gather on two islets and two far quays, repair the kitchen, cook five dishes, trade, and finish one logbook page.
 - **Release 1, one style, is done.** Rooms, furniture, icons, crops, stall, and tarp come from the painting kit (`npm run art:pack`) and match the hero. The hero, townspeople, and world are still cut from the original picture.
 - **The interface is redone** (`docs/UI.md`): four round signs and one that follows the place (Decorate, Sea map, or Eat when energy is low), Settings in the menu, painted icons and frames, one kind of page for bag, shops, cooking, crates, and crafting, a painted sea map. Live since 22 December 2026. Tested in browsers that imitate phones, not on a phone.
@@ -18,7 +19,7 @@
 
 1. **Ardy judges 1a:** the sounds in `/lab/sound.html` (no AI here can hear them: good, change, or drop, one by one), Pip in the sandbox ("Under the old pot", "A gift from Pip"), and whether harvesting a row feels good.
 2. **Ardy judges 1a2 on the phone:** sail for a while without a goal, look at Settings for the pictures a second, and in the sandbox play "Morning mist", "Dolphins", "A falling star". Ardy also reviews the six lines of the falling star (`HOPES` in `js/sky.js`).
-3. **Ardy judges the lightening on the phone:** is it smooth, does the phone stay cooler, does anything look different? Settings shows the pictures a second.
+3. **A screenshot of the speed meter from Ardy's phone and laptop.** Ardy finds the laptop worse than the phone, with the version before this one: on deck, sailing at night, in a room. How to read it: `docs/UI.md`, "The speed meter". A long `wait` with little `work` means the card itself is too slow: then fewer dots must be filled (trim the empty parts of large pictures, keep sky and hills in a layer while the camera rests). `film` on the laptop: its browser uses no card. Settings names the card. `?gl=off` shows the old way, for comparing.
 4. **Ardy judges 1a3:** rearrange the boat in Arrange. Does every arrangement look like a house? In the sandbox: "Lights at home" and "A taller house". Then 1b, going ashore: its sheet comes first.
 5. **On Ardy's phone,** when there is time: the new interface (are the icons understood?), the hero from behind, doors, watering, the habits, and `/lab/paint.html` (milliseconds for one painted bed: under 12 is good, above 40 the plan in `docs/CUSTOMIZE.md` must change).
 
@@ -60,8 +61,8 @@ Prompts Ardy can paste into any AI:
 ## Known limits
 
 - No weather yet: no rain, storm, or lightning, only a thin mist at dawn. Paint for furniture and walls is planned for stage 3, not built.
-- Tested in Chromium that imitates phones. **Not measured on a real phone:** frame rate, heat, battery. Settings shows the pictures a second. The lightening was measured on a PC without a graphics card.
-- iPhone Safari has not been tried. The interface leans on newer CSS (parent selectors, dynamic screen height), so it needs Safari 16.4 or newer, or Chrome 111. The stage needs the same (`OffscreenCanvas`, `bitmaprenderer`, `plus-lighter`); a much older phone does not show the game at all.
+- Tested in Chromium that imitates phones. **Not measured on a real phone:** frame rate, heat, battery. The speed meter shows it. The graphics card was imitated too, by the processor.
+- iPhone Safari has not been tried. The interface leans on newer CSS (parent selectors, dynamic screen height), so it needs Safari 16.4 or newer, or Chrome 111. The stage needs the same (`OffscreenCanvas`, `bitmaprenderer`, `plus-lighter`, or WebGL 2); a much older phone does not show the game at all.
 - Sounds were measured (loudness, length, clean endings), never heard by whoever made them. No music until 1c.
 - Pip walks through a closed door behind you without opening it, and he cannot be put in a place by hand, only told to stay.
 - Gestures without an aim yet: picking a plant, stirring, the boat hook. They look right where he stands now, but nothing measures it.

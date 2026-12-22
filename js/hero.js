@@ -2467,6 +2467,40 @@ const makeFigure = ART => {
   /* the wrapped shirt front costs 26 slices, so each angle (in steps of about 2 degrees) is painted once, 10 units in radius, and kept.
      Width and offset change all the time while he moves, so those are applied when it is stamped */
   const shirts = new Map();
+  /* The same cut straight from the painting, without a picture in between: the rows from v on, laid on as a slice of the body at y. For the brush of the
+     graphics card (js/glass.js): to it twenty small pieces are nothing, and a new picture is much */
+  function shirtSlice(c, a, v, high, x, y, k, h) {
+    const q = P.shirt,
+      N = 26,
+      yaw = a / 28,
+      v0 = max(v, q[5]),
+      v1 = min(v + high, q[5] + q[7]),
+      X = u => {
+        const t = Math.asin(cl((u + 1.1) / 10.9, -1, 1)) + yaw;
+        return abs(t) >= PI / 2 ? (t > 0 ? 9e3 : -9e3) : 10 * sin(t);
+      };
+    if (v1 <= v0) return;
+    let x1 = X(q[4]);
+    for (let i = 0; i < N; i++) {
+      const x0 = x1;
+      x1 = X(q[4] + (q[6] * (i + 1)) / N);
+      if (x0 > 8e3 || x1 < -8e3) continue;
+      const l = max(x0, -10),
+        r = min(x1, 10);
+      if (r - l < 0.02) continue;
+      c.drawImage(
+        art,
+        q[0] + (q[2] * i) / N,
+        q[1] + ((v0 - q[5]) / q[7]) * q[3],
+        q[2] / N,
+        ((v1 - v0) / q[7]) * q[3],
+        x + (l - 0.06) * k,
+        y + ((v0 - v) / high) * h,
+        (r - l + 0.12) * k,
+        ((v1 - v0) / high) * h,
+      );
+    }
+  }
   function shirtAt(a) {
     let k = shirts.get(a);
     if (k) return k;
@@ -2587,13 +2621,13 @@ const makeFigure = ART => {
         t1 = (-1.4 - y1) / (h - 0.6),
         qa = Math.round(turn((t0 + t1) / 2) * 28),
         q = qa / 28,
-        cloth = shirtAt(qa),
         sl = t => off(t) + rr * cos(yaw) * (turn(t) - q),
         o0 = sl(t0),
         m = (sl(t1) - o0) / (y1 - y0);
       c.save();
       c.transform(1, 0, m, 1, o0 - m * y0, 0);
-      c.drawImage(cloth, 0, 216 + y1 * fit * 8, 224, 17.6 * fit, mid - 1.4 * rr, y1, 2.8 * rr, 2.2);
+      if (c.glass) shirtSlice(c, qa, y1 * fit, 2.2 * fit, mid, y1, 0.1 * rr, 2.2);
+      else c.drawImage(shirtAt(qa), 0, 216 + y1 * fit * 8, 224, 17.6 * fit, mid - 1.4 * rr, y1, 2.8 * rr, 2.2);
       c.restore();
     }
     /* folds gather at the belt on the hollow side: slanted by the twist between hips and chest, deeper as the body bends */

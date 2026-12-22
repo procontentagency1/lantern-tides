@@ -67,10 +67,11 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `pip.js` | `PIP`: the crab, his pot, following, staying, what he leaves |
 | `sandbox.js` | The sandbox: jump to any moment or place, with a save of its own |
 | `sky.js`, `sea.js`, `wild.js` | `AIR`: colours of the hour, sun, moon, clouds, stars, mist. `TIDE`: ripples, mirrors, glitter, wake, reeds. `WILD`: gulls, fish, dolphins, and who else passes |
-| `settings.js` | Sharpness and effects, chosen by the player and kept on the device |
+| `settings.js` | Sharpness and effects, chosen by the player and kept on the device; the speed meter |
 | `state.js`, `save.js`, `layout.js` | What is true now; saving; the rules for placing rooms |
 | `pictures.js`, `keys.js`, `interface.js` | Loading pictures; keyboard; signs and panels |
 | `actions.js`, `update.js`, `particles.js` | What can be done here; one step of the world; smoke and drops |
+| `glass.js` | `GLASS`: a brush for the graphics card that answers to the words of a 2d context; `HOW` the picture is made |
 | `stage.js` | `STAGE`: the stack of sheets the picture is made of, who is painted when |
 | `camera.js`, `draw*.js` | Camera; light; the boat; every sheet from back to front (`draw.js`); the hero in the world |
 | `route.js`, `touch.js` | Finding a way over floors and ladders; fingers and mouse |
@@ -105,9 +106,9 @@ One voyage, in the browser, under `rumah-perahu-1` (the working title; changing 
 
 ### Speed
 
-The picture is a stack of sheets (`js/stage.js`, listed in `js/draw.js`): each is painted once, a little wider than the screen, and then only slid by the graphics card. **Whatever moves gets a small sheet of its own; whatever stands still is never painted again.** How: `docs/CODE.md`, "The stage".
+The picture is a stack of sheets (`js/stage.js`, listed in `js/draw.js`). With a graphics card, the card paints all of them in every frame (`js/glass.js`). Without one, each is painted now and then and slid along. **In a frame, never hand a canvas to the card, and never paint one large thing again:** both make the game stand still for a moment. How: `docs/CODE.md`, "The stage".
 
-- Measure before and after: `node tests/speed.js <folder of the old version>`. A frame repaints less than one screen (`tests/stage.test.js`).
+- Measure before and after: `node tests/speed.js <folder of the old version>` (no card), and **with an imitated card** `node tests/card.js`: the game's own work, the longest frame at dusk, in a turn, and at a door, and how many screens the card fills. A PC without a card says nothing about a phone: we were wrong once.
 - Set `shipDirty = true` when the boat changes. Respect reduced motion (`calm`).
 - A costly effect is made cheaper, or gets a simpler form for `effects` 1 and 0. It is not removed, and nothing lowers itself: the player chooses in Settings.
 
@@ -120,6 +121,8 @@ node tests/day-1.test.js pc    one file on one device
 V=1 node tests/run.js doors    print passed checks too
 node tests/scenes.js beds pot  not a test: the hero at work in the game, eight moments in a row
 node tests/ui.js flat tall pc  not a test: every sign and page on one sheet per device
+node tests/card.js             not a test: the game's work and the longest frames where a graphics card paints
+GL=1 node tests/run.js stage   any test with an imitated graphics card (slow)
 node tests/speed.js ../old     not a test: what a frame costs, beside another version (only=night size=720x290 what=1)
 ```
 

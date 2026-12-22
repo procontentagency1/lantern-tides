@@ -54,9 +54,24 @@ What Eat offers is chosen by `snack` in `day.js`: the cheapest food for what it 
 
 Never a second one: a new use is a new row, and a place has one row. The menu still holds all of them, so nothing is ever lost. The limit of rule 1 went from 8 to 9 % for it.
 
+## The speed meter
+
+Small numbers at the lower left, on until the player turns them off in Settings (`meter`). Ardy asked for them, 22 December 2026. Example: `60 fps · wait 18 · work 3/6 · glass`.
+
+| Part | Meaning |
+|---|---|
+| `60 fps` | Pictures a second, over the last two seconds |
+| `wait 18` | The longest time between two pictures, in milliseconds. 17 is perfect at 60; above 34 one sees a hitch |
+| `work 3/6` | What the game itself needed for a picture: usually, and at worst |
+| `glass` | Which way the picture is made (`docs/CODE.md`, "The stage") |
+
+Settings also names the card that paints. `film` on a laptop, or the name of a weak card where there is a stronger one, means the browser does not use the machine: hardware acceleration in its settings, or the choice of card in the system's.
+
+A long wait with little work: the graphics card or the browser is busy. A long wait with much work: our code. `timeFrame` and `showPace` in `js/settings.js`. Before a public release it should start switched off.
+
 ## Settings
 
-A page behind the gear in the menu: Sound (the same as the bell), Sharpness (High, Medium, Low), Effects (All, Some, Few), and the number of pictures a second, measured live. A row is a line in `SETTINGS` in `js/settings.js`. Ardy, 22 December 2026: nothing gets coarser by itself; the player chooses.
+A page behind the gear in the menu: Sound (the same as the bell), Sharpness (High, Medium, Low), Effects (All, Some, Few), Speed meter (On, Off), and the number of pictures a second, measured live. A row is a line in `SETTINGS` in `js/settings.js`. Ardy, 22 December 2026: nothing gets coarser by itself; the player chooses.
 
 ## Sound in the menu
 

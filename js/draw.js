@@ -62,6 +62,7 @@ let day = [255, 255, 255],
 
 /* ---------- behind the boat ---------- */
 STAGE.sheet('sky', {
+  flat: true,
   opaque: true,
   margin: 0.05,
   marginY: 0.04,
@@ -78,6 +79,7 @@ for (const [n, par, y0, y1] of [
 ]) {
   let tone = '';
   STAGE.sheet('hills' + n, {
+    flat: true,
     margin: 0.2,
     marginY: 0.15,
     where: () => across(y0, y1, camera.x * par),
@@ -90,12 +92,14 @@ for (const [n, par, y0, y1] of [
   });
 }
 STAGE.sheet('flock', {
+  flat: true,
   margin: 0.03,
   where: () => (WILD.L.some(o => WILD.KINDS[o.k].far) ? across(-FAR, SHORE + 20, camera.x * 0.88) : null),
   every: 0.05,
   paint: c => WILD.draw(c, 'far'),
 });
 STAGE.sheet('mist', {
+  flat: true,
   res: 0.3,
   margin: 0.08,
   where: () => (AIR.misty() ? across(485, SHORE + 6, camera.x * 0.6) : null),
@@ -107,6 +111,7 @@ const inSight = V =>
     ([a, b]) => a < V.R + 0.3 * V.w && b > V.L - 0.3 * V.w,
   );
 STAGE.sheet('land', {
+  flat: true,
   margin: 0.25,
   marginY: 0.2,
   where(V) {
@@ -131,6 +136,7 @@ STAGE.sheet('land', {
 /* ---------- water ---------- */
 /* a harbour is mirrored where it stands; without one only the hills are mirrored, and they move with the camera */
 STAGE.sheet('sea', {
+  flat: true,
   opaque: true,
   margin: 0.06,
   marginY: 0.04,
@@ -153,14 +159,16 @@ const boatAt = (y0, y1) => ({
 });
 const mirrorRows = V => (V.B > 1000 ? 448 : 248); // an upright phone shows more water
 STAGE.sheet('boatmirror', {
+  flat: true,
   whole: true,
   res: 1,
   where: V => boatAt(KEEL - 4, KEEL - 4 + mirrorRows(V)),
   key: V => mirrorRows(V) + extW(),
   every: 0.075,
-  paint: c => TIDE.drawBoatMirror(c, c.canvas.height),
+  paint: c => TIDE.drawBoatMirror(c, mirrorRows(view0)),
 });
 STAGE.sheet('ripples', {
+  flat: true,
   fine: 0.8,
   margin: 0.06,
   marginY: 0.04,
@@ -173,6 +181,7 @@ STAGE.sheet('ripples', {
 });
 
 STAGE.sheet('lilies', {
+  flat: true,
   loose: true,
   margin: 0.1,
   where: V =>
@@ -192,13 +201,15 @@ STAGE.sheet('lilies', {
 /* the canvas that is there from the start: it takes the taps, and nothing is painted on it */
 STAGE.sheet('game', { el: canvas, free: true });
 STAGE.sheet('boat', {
+  flat: true,
   whole: true,
   res: () => fineness(),
   where: () => boatAt(SHIP_PIC_Y, KEEL + 6),
   key: () => shipKey(),
-  paint: c => cacheShip(c),
+  paint: c => (c.glass ? drawShip(c) : cacheShip(c)),
 });
 STAGE.sheet('ondeck', {
+  flat: true,
   whole: true,
   small: true,
   where() {
@@ -214,6 +225,7 @@ STAGE.sheet('ondeck', {
 });
 /* a door that opens, and the tarp */
 STAGE.sheet('doors', {
+  flat: true,
   loose: true,
   small: true,
   where() {
@@ -237,6 +249,7 @@ STAGE.sheet('doors', {
   }),
 });
 STAGE.sheet('flag', {
+  flat: true,
   whole: true,
   small: true,
   res: () => fineness(),
@@ -260,6 +273,7 @@ function people(place, here, room, extra = {}) {
       c.translate(x, y);
     };
   STAGE.sheet('pip-' + place, {
+    flat: () => !PIP.opening,
     loose: true,
     small: true,
     fine: 1,
@@ -279,6 +293,7 @@ function people(place, here, room, extra = {}) {
     },
   });
   STAGE.sheet('hero-' + place, {
+    figure: true,
     loose: true,
     small: true,
     margin: 1,
@@ -315,6 +330,7 @@ people('deck', () => !shade);
 for (let i = 0; i < 12; i++) {
   let q = null;
   STAGE.sheet('front' + i, {
+    flat: true,
     whole: true,
     res: () => fineness(),
     where() {
@@ -333,6 +349,7 @@ for (let i = 0; i < 12; i++) {
 /* smoke, dust, drops: outside, or in the open room */
 function bits(name, here, extra, which = () => true) {
   STAGE.sheet(name, {
+    flat: true,
     loose: true,
     small: true,
     ...extra,
@@ -383,6 +400,7 @@ function drawHullFoam(c) {
   TIDE.plain(c);
 }
 STAGE.sheet('foam', {
+  flat: true,
   small: true,
   margin: 0.05,
   where: () => shipBox(150, KEEL - 9, 1334 + extW(), KEEL + 13),
@@ -390,6 +408,7 @@ STAGE.sheet('foam', {
   paint: aboard(drawHullFoam),
 });
 STAGE.sheet('shore', {
+  flat: true,
   loose: true,
   margin: 0.1,
   marginY: 0.1,
@@ -404,6 +423,7 @@ STAGE.sheet('shore', {
   paint: (c, L, U, R) => TIDE.drawReeds(c, L, R),
 });
 STAGE.sheet('wake', {
+  flat: true,
   loose: true,
   margin: 0.02,
   where: V => (nightNow() > 0.7 ? null : TIDE.wakeBox(V)),
@@ -421,6 +441,7 @@ const creatures = (layer, V) =>
     60,
   );
 STAGE.sheet('fish', {
+  flat: true,
   loose: true,
   small: true,
   where: V => creatures('sea', V),
@@ -428,6 +449,7 @@ STAGE.sheet('fish', {
   paint: c => WILD.draw(c, 'sea'),
 });
 STAGE.sheet('quay', {
+  flat: true,
   loose: true,
   margin: 0.1,
   where: V => (inSight(V).length ? across(DECK - 170, DECK + 12) : null),
@@ -437,6 +459,7 @@ STAGE.sheet('quay', {
 });
 people('land', () => player.on === 'land');
 STAGE.sheet('drift', {
+  flat: true,
   loose: true,
   small: true,
   margin: 0.05,
@@ -455,6 +478,7 @@ STAGE.sheet('drift', {
   paint: (c, L, U, R) => DAY.drawSea(c, L, R, time),
 });
 STAGE.sheet('gulls', {
+  flat: true,
   loose: true,
   small: true,
   where: V => (arranging ? null : creatures('air', V)),
@@ -476,6 +500,7 @@ bits(
   o => o.y >= 500,
 );
 STAGE.sheet('nearmist', {
+  flat: true,
   res: 0.3,
   margin: 0.08,
   where: () => (AIR.misty(true) ? across(KEEL - 30, KEEL + 190) : null),
@@ -490,7 +515,7 @@ STAGE.sheet('outside', {
   indoor: true,
   opaque: true,
   margin: 0,
-  where: V => V.indoors && across(-FAR, FAR),
+  where: V => !GLASS && V.indoors && across(-FAR, FAR),
   key: () => epoch,
   every: 0.12,
   paint(c, L, U, R, B) {
@@ -504,7 +529,19 @@ STAGE.sheet('outside', {
 const shadeBox = document.createElement('div');
 shadeBox.id = 'shade';
 $('stage').append(shadeBox);
+/* the card paints the shade like anything else */
+STAGE.sheet('shade', {
+  flat: true,
+  where: () => (GLASS && shade ? across(-FAR, FAR) : null),
+  paint(c, L, U, R, B) {
+    c.globalAlpha = 0.62 * shade;
+    c.fillStyle = '#0e1a38';
+    c.fillRect(L, U, R - L, B - U);
+  },
+});
 STAGE.sheet('room', {
+  /* the broken kitchen is painted grey over its colours, which the card's brush cannot do */
+  flat: () => !(DAY.state.kitchen < 3 && ship.rooms.some(r => r.t === 'kitchen' && r.a < 1)),
   indoor: true,
   margin: 0.02,
   marginY: 0.02,
@@ -530,6 +567,7 @@ STAGE.sheet('room', {
   },
 });
 STAGE.sheet('marks', {
+  own: true,
   indoor: true,
   where: () => (decorZone ? across(-FAR, FAR) : null),
   always: () => true,
@@ -542,6 +580,7 @@ bits('bits-room', () => shade, { indoor: true });
 /* ---------- time of day: one small picture of light, multiplied over all that is below ---------- */
 const isDark = () => night > 0.01 || day[2] < 250;
 STAGE.sheet('light', {
+  flat: true,
   opaque: true,
   blend: 'multiply',
   fine: 1 / LIGHT_SCALE,
@@ -649,6 +688,7 @@ function paintLight(c, L, U, R, B) {
 
 /* ---------- what shines by itself, on top of the light ---------- */
 STAGE.sheet('stars', {
+  flat: true,
   small: true,
   margin: 0,
   where: V => (night > 0.01 && V.U < 432 ? { ...across(-FAR, 432, V.L, V.U), y0: V.U } : null),
@@ -666,6 +706,7 @@ for (const own of [true, false]) {
     home = () => (own ? [ship.x, ship.bob] : [0, 0]),
     n = own ? 'boat' : 'land';
   STAGE.sheet('halos-' + n, {
+    flat: true,
     blend: 'plus-lighter',
     indoor: true,
     loose: true,
@@ -690,6 +731,7 @@ for (const own of [true, false]) {
     },
   });
   STAGE.sheet('pillars-' + n, {
+    flat: true,
     blend: 'plus-lighter',
     loose: true,
     where: V =>
@@ -709,6 +751,7 @@ for (const own of [true, false]) {
   });
 }
 STAGE.sheet('gleam', {
+  flat: true,
   blend: 'plus-lighter',
   margin: 0.02,
   where: () => (night > 0.01 && !shade ? across(SHORE, FAR) : null),
@@ -722,6 +765,7 @@ STAGE.sheet('gleam', {
 
 /* ---------- signs, the marker of a tap, finds that fly into the bag, arranging, and the dark between two days ---------- */
 STAGE.sheet('signs', {
+  own: true,
   indoor: true,
   margin: 0,
   where: () => (signs ? across(...signs.band) : null),
@@ -814,15 +858,16 @@ function draw() {
   day = skyLight();
   night = nightNow(day);
   shade = shadeNow();
-  V.indoors = shade === 1;
+  V.indoors = shade === 1 && !GLASS;
+  V.shut = shade === 1;
   AIR.now(day);
-  AIR.tintHills();
+  if (!GLASS) AIR.tintHills();
   signs = signsNow(V);
   /* a jolt moves the picture by a pixel or two; never when the player asked for less movement */
   const j = FEEL.jolt > 0.05 ? FEEL.jolt : 0,
     jolt = j ? `translate(${j * Math.sin(time * 71)}px,${j * Math.cos(time * 53)}px)` : '';
   if ($('stage').style.transform !== jolt) $('stage').style.transform = jolt;
-  shadeBox.style.display = shade && shade < 1 ? '' : 'none';
+  shadeBox.style.display = shade && shade < 1 && !GLASS ? '' : 'none';
   shadeBox.style.opacity = 0.62 * shade;
   STAGE.show(V);
 }

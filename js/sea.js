@@ -155,13 +155,38 @@ const TIDE = (() => {
     const u = scale * 0.5,
       high = Math.min(SHORE - camera.y + viewH / 2, 250);
     if (high * u < 2) return;
+    const names = ['sky', 'hills0', 'hills1', 'flock', 'mist', 'land'];
+    /* the card paints the scene small and lays it upside down, strip by strip, each strip bent from its upper to its lower edge */
+    if (c.glass) {
+      const t = calm ? 0 : time,
+        im = GLASS.layer('above', (R - L) * u, high * u, q => {
+          q.setTransform(u, 0, 0, u, -L * u, (high - SHORE) * u);
+          q.fillStyle = AIR.paint(2);
+          q.fillRect(L - 9, SHORE - high - 9, R - L + 18, high + 18);
+          for (const n of names) STAGE.lay(q, n);
+        });
+      return c.mirror(
+        im,
+        L,
+        SHORE - 2,
+        im.width / u,
+        im.height / u,
+        2 / u,
+        u,
+        d => sway(d * u, t, 1 / u) * 1.3,
+        d => {
+          const k = (d * u) / im.height;
+          return k < 0.5 ? 0.66 - 0.48 * k : 0.84 * (1 - k);
+        },
+      );
+    }
     fitCanvas(above, (R - L) * u, high * u);
     fitCanvas(below, above.width, above.height);
     aboveCtx.setTransform(u, 0, 0, u, -L * u, (high - SHORE) * u);
     aboveCtx.imageSmoothingQuality = 'low';
     aboveCtx.fillStyle = AIR.paint(2);
     aboveCtx.fillRect(L, SHORE - high, R - L, high);
-    for (const n of ['sky', 'hills0', 'hills1', 'flock', 'mist', 'land']) STAGE.lay(aboveCtx, n);
+    for (const n of names) STAGE.lay(aboveCtx, n);
     belowCtx.clearRect(0, 0, below.width, below.height);
     bend(belowCtx, above, above.height, 2, 1, u, [
       [0, 0.66],
@@ -173,6 +198,21 @@ const TIDE = (() => {
     c.imageSmoothingQuality = 'medium';
   }
   function drawBoatMirror(c, rows) {
+    if (c.glass)
+      return c.mirror(
+        smallShip(),
+        ship.x + SHIP_PIC_X,
+        KEEL - 4 + ship.bob,
+        900 + extW(),
+        rows,
+        3,
+        1.04,
+        d => sway(d, calm ? 0 : time, 1),
+        d => {
+          const k = d / rows;
+          return k < 0.45 ? 0.86 - (0.26 * k) / 0.45 : (0.6 * (1 - k)) / 0.55;
+        },
+      );
     c.setTransform(1, 0, 0, 1, 0, 0);
     bend(c, shipCanvas, rows, 3, 1.04, 1, [
       [0, 0.86],

@@ -15,11 +15,12 @@ const SETTINGS = {
     of: { 2: 'All', 1: 'Some', 0: 'Few' },
     say: 'Mist, glitter, mirrors in the water, light on the waves.',
   },
+  meter: { n: 'Speed meter', of: { 1: 'On', 0: 'Off' }, say: 'The small numbers at the edge of the picture.' },
 };
 let sharpness = view.sharp in SETTINGS.sharp.of ? +view.sharp : 1,
   effects = view.effects in SETTINGS.effects.of ? +view.effects : 2,
-  pace = 0; // milliseconds between two frames, evened out
-const settingNow = k => String({ sound: SOUND.level, sharp: sharpness, effects }[k]);
+  meter = view.meter in SETTINGS.meter.of ? +view.meter : 1;
+const settingNow = k => String({ sound: SOUND.level, sharp: sharpness, effects, meter }[k]);
 function setSetting(k, v) {
   if (k === 'sound') {
     SOUND.setLevel(v);
@@ -27,7 +28,8 @@ function setSetting(k, v) {
   } else if (k === 'sharp') {
     sharpness = +v;
     resizeCanvas();
-  } else effects = +v;
+  } else if (k === 'meter') meter = +v;
+  else effects = +v;
   keepView({ [k]: v });
 }
 function openSettings() {
@@ -40,7 +42,7 @@ function openSettings() {
       )
       .join('')}</div>${s.say ? `<small>${s.say}</small>` : ''}</div>`;
   openPanel(
-    `<h2>Settings</h2>${Object.entries(SETTINGS).map(row).join('')}<p class="setting pace">Right now: <b id="pace"></b> pictures a second. 50 to 60 feels smooth.</p>`,
+    `<h2>Settings</h2>${Object.entries(SETTINGS).map(row).join('')}<p class="setting pace">Right now: <b id="pace"></b> pictures a second. 50 to 60 feels smooth.<br>Painted by: ${HOW === 'film' ? 'the processor, no graphics card in use' : 'the graphics card'}${CARD ? ` (${CARD.replace(/[<>&]/g, '')})` : ''}.</p>`,
     a => {
       setSetting(...a.split(' '));
       openSettings();
@@ -48,5 +50,27 @@ function openSettings() {
   );
   showPace();
 }
-const showPace = () => $('pace') && ($('pace').textContent = Math.min(120, Math.round(1000 / (pace || 16.7))));
+/* How smooth it is right now. gaps: milliseconds between two pictures, work: what the game itself needed for each, over the last two seconds.
+   The meter says: pictures a second, the longest wait, the work in the middle and at its worst, and which way the picture is made (js/stage.js) */
+const gaps = [],
+  works = [];
+function timeFrame(gap, work) {
+  if (gap > 0 && gap < 1000) gaps.push(gap);
+  works.push(work);
+  let sum = 0;
+  for (let i = gaps.length; i--; )
+    if ((sum += gaps[i]) > 2000) return void (gaps.splice(0, i), works.splice(0, works.length - gaps.length));
+}
+let meterText = '';
+function showPace() {
+  const n = gaps.length;
+  if (!n) return;
+  const rate = Math.round((1000 * n) / gaps.reduce((a, b) => a + b, 0)),
+    W = [...works].sort((a, b) => a - b);
+  if ($('pace')) $('pace').textContent = rate;
+  $('meter').hidden = !meter;
+  if (!meter) return;
+  const text = `${rate} fps · wait ${Math.round(Math.max(...gaps))} · work ${W[W.length >> 1].toFixed(0)}/${W[W.length - 1].toFixed(0)} · ${HOW}`;
+  if (text !== meterText) $('meter').textContent = meterText = text;
+}
 $('bSet').onclick = pickMenu(openSettings);

@@ -3,11 +3,13 @@
 
 let lastFrame = 0,
   hudTime = 0,
-  saveTime = 0;
+  saveTime = 0,
+  paceTime = 0;
 function frame(now) {
   requestAnimationFrame(frame); // asked for first: one bad frame may never stop the game
   const dt = clamp((now - lastFrame) / 1000 || 0, 0, 0.04);
-  if (now - lastFrame < 250) pace += (now - lastFrame - pace) * 0.05;
+  const gap = now - lastFrame,
+    began = performance.now();
   lastFrame = now;
   if ($('modal').hidden) {
     checkHold();
@@ -38,16 +40,22 @@ function frame(now) {
     foldSlips($('modal').hidden ? hudTime : 0);
     hudTime = 0;
     updateHud();
-    showPace();
   }
   if ((saveTime += dt) > 5) {
     saveTime = 0;
     if (!arranging) saveGame();
   }
+  timeFrame(gap, performance.now() - began);
+  if ((paceTime += dt) > 0.5) {
+    paceTime = 0;
+    showPace();
+  }
 }
 addEventListener('pagehide', saveGame);
 Promise.all(PICTURES.map(loadPicture))
   .then(() => {
+    /* what the card will paint with is handed over now, behind the loading screen */
+    if (GLASS) for (const n of PICTURES) GLASS.load(images[n]);
     HERO.setArt(images.hero);
     DECOR.init({
       player,

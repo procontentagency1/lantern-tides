@@ -445,6 +445,20 @@ const PIP = (() => {
     c.ellipse(x, y, rx, ry, 0, 0, 7);
     c.fill();
   };
+  /* the outline of a lid, for the left and the right eye: as seen from the line it hangs on */
+  const LID = Object.fromEntries(
+    [-1, 1].map(q => {
+      const s = Math.sin(q * 0.42),
+        k = Math.cos(q * 0.42),
+        P = Array.from({ length: 73 }, (_, i) => {
+          const t = (i / 72) * 2 * Math.PI + 0.5 * Math.PI, // from below, once round
+            a = 3.2 * Math.cos(t),
+            b = 3.5 * Math.sin(t) + 1.1;
+          return [a * k + b * s, b * k - a * s];
+        });
+      return [q, P.filter(p => p[1] <= 0)];
+    }),
+  );
   function eyes(c, y, look, mood, up = 0) {
     for (const q of [-1, 1]) {
       const x = q * 4.7,
@@ -463,16 +477,17 @@ const PIP = (() => {
         dot(c, x + look * 1.2, e + (mood === 'sad' ? 0.9 : 0.2), 1.75, 2.05, '#2a1a22');
         dot(c, x + look * 1.2 + 0.7, e - 0.7, 0.6, 0.6, '#fffaf0');
         if (mood === 'sad') {
+          /* heavy lids: the part of the eye above a slanted line */
           c.save();
-          c.beginPath();
-          c.ellipse(x, e, 3.2, 3.5, 0, 0, 7);
-          c.clip();
           c.translate(x, e - 1.1);
           c.rotate(q * 0.42);
           c.fillStyle = '#c9665a';
-          c.fillRect(-6, -6, 12, 6);
+          c.beginPath();
+          LID[q].forEach(([a, b], i) => (i ? c.lineTo(a, b) : c.moveTo(a, b)));
+          c.fill();
+          const [l, r] = [LID[q][0][0], LID[q][LID[q].length - 1][0]];
           c.fillStyle = '#4a2030';
-          c.fillRect(-6, -0.5, 12, 0.7);
+          c.fillRect(Math.min(l, r), -0.5, Math.abs(r - l), 0.7);
           c.restore();
         }
       }

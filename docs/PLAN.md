@@ -20,7 +20,8 @@
 | **Rilis 1a.** Suara, rasa kena, dan Pip | ✅ Selesai dibangun, menunggu penilaian Ardy di HP |
 | **Rilis 1a2.** Langit dan laut hidup | ✅ Selesai dibangun dan live, menunggu penilaian Ardy di HP |
 | **Rilis 1a3.** Kapal dilukis ulang | ✅ Live sejak 22 Desember 2026. Kata Ardy: jauh lebih indah |
-| **Optimalisasi besar.** Gambar jadi tumpukan lembar, tampilan tetap sama | ✅ Live sejak 22 Desember 2026, menunggu penilaian Ardy di HP. Angkanya di bawah, "Optimalisasi besar" |
+| **Optimalisasi besar.** Gambar jadi tumpukan lembar, tampilan tetap sama | ✅ Live sejak 22 Desember 2026. Ardy: masih patah-patah di HP dan laptop. Lihat bagian kedua |
+| **Optimalisasi besar, bagian kedua.** Kartu grafis melukis semuanya sendiri, dan penghitung kecepatan di layar | ✅ Live 22 Desember 2026. Menunggu angka penghitung dari HP dan laptop Ardy. Angkanya di bawah |
 | Mode sandbox (`?sandbox`): lompat ke momen, tempat, dan jam mana pun | ✅ Selesai |
 | Setelan baju kedua, lalu template orang dan bangunan | Pindah ke babak 3. Rencananya di bawah, "Sistem aset yang saling terhubung" |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
@@ -129,7 +130,7 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 
 ## Optimalisasi besar
 
-**Permintaan Ardy, 22 Desember 2026:** sepuluh kali lebih ringan dan cepat, tanpa membuang efek atau keindahan. **Status: selesai dibangun dan live 22 Desember 2026. Belum dinilai di HP.**
+**Permintaan Ardy, 22 Desember 2026:** sepuluh kali lebih ringan dan cepat, tanpa membuang efek atau keindahan. **Status: live 22 Desember 2026. Di HP dan laptop Ardy masih patah-patah; sebabnya di bagian kedua, di bawah.**
 
 **Masalahnya:** dulu seluruh gambar dilukis ulang enam puluh kali sedetik, lima sampai enam layar penuh tiap kali, padahal hampir semuanya diam.
 
@@ -152,6 +153,50 @@ Layar tegak (360 x 670): 26 sampai 45 gambar per detik menjadi 60; yang dilukis 
 **Yang harus jujur dikatakan:** yang dilukis turun 5 sampai 13 kali (layar menyamping), tapi kerja prosesor turun sekitar 2 sampai 3,5 kali, bukan sepuluh, dan sebagian pindah ke kartu grafis. Di malam hari, kalau kerja kartu ikut dihitung di komputer ini, jumlahnya turun sekitar 1,5 kali. Komputer kerja tidak punya kartu grafis, jadi bagian "kartu" di sini dikerjakan prosesor dan terlihat berat. Di HP bagian itu dikerjakan kartu grafisnya. **Belum diukur di HP sungguhan.** Memori tambahan untuk lembar-lembarnya 22 sampai 47 MB.
 
 **Lulus kalau** di HP Ardy terasa lebih halus, HP tidak cepat panas, dan tidak ada yang terlihat berbeda.
+
+### Bagian kedua: kartu grafis yang melukis
+
+**Kata Ardy, setelah mencoba bagian pertama:** kadang masih patah-patah, belum signifikan, di laptop pun agak lambat. Boleh memakai akal apa pun, asal tidak mengorbankan gambar dan efek. Juga minta penghitung kecepatan kecil di layar.
+
+**Yang salah di bagian pertama:** angka 60 itu diukur di komputer **tanpa** kartu grafis. Di perangkat **dengan** kartu grafis, menyerahkan satu lembar dari prosesor ke kartu membuat game menunggu 2 sampai 3 milidetik, beberapa kali tiap gambar. Yang lebih terasa: tiap langkah senja dan fajar, dan tiap kali keluar masuk ruangan, seluruh kapal dilukis ulang, dan game berhenti sekejap. Itulah patahannya.
+
+**Akalnya:** tidak ada lagi yang diserahkan. Semua gambar asli masuk ke kartu grafis sekali, di belakang layar muat. Setelah itu kartu menyusun seluruh pemandangan sendiri di tiap gambar: langit, laut, pantulan, kapal, cahaya, juga tubuh hero dengan semua garis dan lipatannya. Lembar cara lama tetap dipakai kalau tidak ada kartu grafis.
+
+Ditiru dengan `node tests/card.js`, 720 x 290, versi live → versi baru:
+
+| Adegan | Kerja halaman per gambar | Jeda terlama |
+|---|---|---|
+| Geladak, siang | 7,9 → 3,2 ms | 18 → 6 ms |
+| Berjalan, malam | 11,3 → 5,0 | 31 → 8 |
+| Berlayar, malam | 11,8 → 4,9 | 23 → 7 |
+| Di ruangan, malam | 16,3 → 5,4 | 46 → 6 |
+| Masuk ruangan | 15,5 → 5,1 | 66 → 7 |
+| Keluar ruangan | 11,3 → 3,6 | 37 → 5 |
+| Senja | 14,7 → 3,4 | 61 → 6 |
+| Fajar | 21,5 → 3,5 | 61 → 6 |
+
+Jatah satu gambar pada 60 per detik adalah 16,7 ms. "Jeda terlama" adalah satu kali melukis yang paling lama.
+
+**Temuan dari pertanyaan Ardy:** *"laptop saya yang cukup kuat sama ngelagnya dengan di HP, jangan-jangan gamenya belum mengambil tenaga perangkatnya?"* Betul. Di versi live banyak lembar punya batas sendiri, sekuat apa pun perangkatnya:
+
+| Berapa kali bergerak per detik | Live | Baru |
+|---|---|---|
+| Laut | 6–8 | 60 |
+| Pantulan kapal | 6–8 | 60 |
+| Riak | 6–9 | 60 |
+| Buih | 14–18 | 60 |
+| Hero saat diam | 18 | 60 |
+
+Diukur di komputer kerja, saat tes lain juga berjalan; tanpa itu angka live sedikit lebih tinggi, tapi batasnya (8 sampai 20 per detik) tertulis di kode. Sekarang batas itu hanya berlaku tanpa kartu grafis, dan untuk dunia yang gelap di luar ruangan yang terbuka (15 per detik). Di layar 120 atau 144 Hz game mengikuti layarnya. Game juga meminta kartu grafis yang kuat kalau ada dua; browser boleh menolak. Settings menyebut nama kartu yang dipakai.
+
+**Yang harus jujur dikatakan:**
+
+- **Belum diukur di HP atau laptop sungguhan.** Kartu grafisnya ditiru. Di sini versi baru tidak dihitung bagian kartunya, sedangkan versi live tetap menunggu kartu tiruan, yang lebih lambat dari kartu asli. Jadi selisih di perangkat asli bisa lebih kecil. Penghitung di layar yang akan menjawabnya.
+- **Kerja kartu grafisnya sendiri kira-kira sama:** 4 sampai 6 layar penuh tiap gambar, sama seperti versi live. Kalau yang lambat ternyata kartunya, langkah berikutnya ada di situ. Tandanya di penghitung: `wait` besar, `work` kecil.
+- Kartu grafis tiruan dikenali dari namanya. Di sana dipakai cara lama, karena cara baru jauh lebih lambat.
+- Dibandingkan berdampingan di 26 suasana, dan hero di 276 momen gerak: sama. Tepinya di beberapa tempat sedikit lebih tajam.
+
+**Lulus kalau** penghitung di HP dan laptop Ardy menunjukkan sekitar 60 dengan `wait` di bawah 34, dan tidak ada yang terlihat berbeda.
 
 ## Turun ke darat: layar sendiri
 

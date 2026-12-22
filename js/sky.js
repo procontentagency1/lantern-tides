@@ -81,11 +81,13 @@ const AIR = (() => {
     const wind = calm ? 0.25 : 1;
     c.imageSmoothingQuality = 'low'; // see drawHills
     for (const [n, x, y, par, per, speed, a] of LAYERS) {
-      const im = clouds[n];
+      const im = c.glass ? images[n] : clouds[n];
+      if (c.glass) c.tint = cloudTone(c, im);
       let q = x + (camera.x - 800) * (1 - par) + time * speed * wind;
       q = L - im.width + ((((q - L + im.width) % per) + per) % per);
       c.globalAlpha = a * strength;
       for (; q < R; q += per) c.drawImage(im, q, y);
+      c.tint = null;
     }
     c.imageSmoothingQuality = 'medium';
     c.globalAlpha = 1;
@@ -114,12 +116,18 @@ const AIR = (() => {
       c.globalAlpha = clamp(Math.min(o.k * 9, (1 - o.k) * 9), 0, 1);
       c.drawImage(images.moon, o.x - MOON * 1.08, o.y - MOON * 1.08, MOON * 2.16, MOON * 2.16);
     }
-    tintClouds();
+    if (!c.glass) tintClouds();
     drawClouds(c, L, R, 1);
     c.globalAlpha = 1;
   }
 
   /* clouds are white only by day: rose in the morning, coral in the evening, blue at night, and darker below than above */
+  function cloudTone(c, im) {
+    const G = c.createLinearGradient(0, 0, 0, im.height);
+    G.addColorStop(0.1, paint(7));
+    G.addColorStop(1, css(lit(seen[7].map((v, i) => lerp(v, seen[2][i], 0.45)))));
+    return G;
+  }
   const clouds = {};
   let cloudsFor = '';
   function tintClouds() {
@@ -134,9 +142,7 @@ const AIR = (() => {
         k.height = im.height;
       }
       const q = k.getContext('2d'),
-        G = q.createLinearGradient(0, 0, 0, im.height);
-      G.addColorStop(0.1, paint(7));
-      G.addColorStop(1, css(lit(seen[7].map((v, i) => lerp(v, seen[2][i], 0.45)))));
+        G = cloudTone(q, im);
       q.globalCompositeOperation = 'source-over';
       q.clearRect(0, 0, k.width, k.height);
       q.drawImage(im, 0, 0);
@@ -151,32 +157,35 @@ const AIR = (() => {
   /* the hills take the air of the hour. Tinting costs a little, so it is done again only when the colour has moved */
   const tinted = [0, 1].map(() => document.createElement('canvas'));
   let hillsFor = '';
+  function hillTone(c, i) {
+    const dim = clamp((255 - light[2]) / 90, 0, 1), // their green would turn grey in the light of evening and night
+      G = c.createLinearGradient(0, 0, 0, images.far.height);
+    G.addColorStop(0, paint(3, (i ? 0.52 : 0.62) + 0.3 * dim));
+    G.addColorStop(1, paint(i ? 3 : 2, 0.72 + 0.16 * dim));
+    return G;
+  }
   function tintHills() {
     const im = images.far,
       key = [seen[2], seen[3], light].flat().map(v => (v / 5) | 0) + '';
     if (key === hillsFor) return;
     hillsFor = key;
-    const dim = clamp((255 - light[2]) / 90, 0, 1); // their green would turn grey in the light of evening and night
     tinted.forEach((k, i) => {
       if (k.width !== im.width) {
         k.width = im.width;
         k.height = im.height;
       }
-      const q = k.getContext('2d'),
-        G = q.createLinearGradient(0, 0, 0, im.height);
+      const q = k.getContext('2d');
       q.globalCompositeOperation = 'source-over';
       q.clearRect(0, 0, k.width, k.height);
       q.drawImage(im, 0, 0);
       q.globalCompositeOperation = 'source-atop';
-      G.addColorStop(0, paint(3, (i ? 0.52 : 0.62) + 0.3 * dim));
-      G.addColorStop(1, paint(i ? 3 : 2, 0.72 + 0.16 * dim));
-      q.fillStyle = G;
+      q.fillStyle = hillTone(q, i);
       q.fillRect(0, 0, k.width, k.height);
     });
   }
   /* n: 0 the far ones, 1 the near ones */
   function drawHills(c, L, R, n) {
-    tintHills();
+    if (!c.glass) tintHills();
     const w = images.far.width;
     c.imageSmoothingQuality = 'low'; // 'medium' makes smaller copies of these big canvases again in every frame
     /* rows: how much of the picture shows; the rest of the hills behind is covered by the hills in front */
@@ -187,8 +196,10 @@ const AIR = (() => {
       const W = w * k;
       let q = (camera.x - 800) * par - off;
       q += Math.floor((L - q) / W) * W;
-      for (; q < R; q += W) c.drawImage(tinted[i], 0, 0, w, rows, q, y, W + 1, rows * k);
+      if (c.glass) c.wash = hillTone(c, i);
+      for (; q < R; q += W) c.drawImage(c.glass ? images.far : tinted[i], 0, 0, w, rows, q, y, W + 1, rows * k);
     }
+    c.wash = null;
     c.imageSmoothingQuality = 'medium';
   }
 
@@ -327,31 +338,39 @@ const AIR = (() => {
   function cutLight(target, night, L, R) {
     const o = orb(camera.x - viewW / 2, camera.y - viewH / 2),
       a = (o.sun ? clamp((250 - light[2]) / 60, 0, 1) : night) * clamp(Math.min(o.k, 1 - o.k) * 14, 0, 1),
-      q = holeCtx,
       r = o.r / 0.45;
     if (a < 0.02) return;
-    fitCanvas(hole, target.canvas.width, target.canvas.height);
-    q.setTransform(1, 0, 0, 1, 0, 0);
-    q.globalCompositeOperation = 'source-over';
-    q.clearRect(0, 0, hole.width, hole.height);
-    q.setTransform(target.getTransform());
-    q.imageSmoothingQuality = 'low';
-    q.globalAlpha = a;
-    q.drawImage(glow[o.sun ? 1 : 0], o.x - r, o.y - r, r * 2, r * 2);
-    q.globalAlpha = 1;
-    q.globalCompositeOperation = 'destination-out';
-    drawClouds(q, L, R, o.sun ? 0.85 : 0.6);
-    for (const n of ['hills0', 'hills1', 'land', 'boat']) STAGE.lay(q, n);
-    q.fillRect(L, SHORE, R - L, 1e4);
-    for (const r of ship.rooms)
-      if (r.a < 1) {
-        const f = DECOR.frame(r);
-        q.fillRect(ship.x + f.x, f.y, f.w, f.h);
-      }
+    const M = target.getTransform(),
+      { width, height } = target.canvas;
+    const cut = q => {
+      q.setTransform(M);
+      q.imageSmoothingQuality = 'low';
+      q.globalAlpha = a;
+      q.drawImage(glow[o.sun ? 1 : 0], o.x - r, o.y - r, r * 2, r * 2);
+      q.globalAlpha = 1;
+      q.globalCompositeOperation = 'destination-out';
+      drawClouds(q, L, R, o.sun ? 0.85 : 0.6);
+      for (const n of ['hills0', 'hills1', 'land', 'boat']) STAGE.lay(q, n);
+      q.fillStyle = '#000';
+      q.fillRect(L, SHORE, R - L, 1e4);
+      for (const r of ship.rooms)
+        if (r.a < 1) {
+          const f = DECOR.frame(r);
+          q.fillRect(ship.x + f.x, f.y, f.w, f.h);
+        }
+    };
+    if (!target.glass) {
+      fitCanvas(hole, width, height);
+      holeCtx.setTransform(1, 0, 0, 1, 0, 0);
+      holeCtx.globalCompositeOperation = 'source-over';
+      holeCtx.clearRect(0, 0, width, height);
+      cut(holeCtx);
+    }
+    const im = target.glass ? GLASS.layer('hole', width, height, cut) : hole;
     target.save();
     target.setTransform(1, 0, 0, 1, 0, 0);
     target.globalAlpha = 1;
-    target.drawImage(hole, 0, 0);
+    target.drawImage(im, 0, 0);
     target.restore();
   }
   function tap(x, y) {

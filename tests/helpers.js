@@ -44,11 +44,13 @@ const serve = () =>
     );
     s.listen(0, () => done(s));
   });
+/* A graphics card, imitated by the processor: right in every dot, but slow. gl: true asks for it; GL=1 in front of the command for every test */
+const CARD = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
 /* test(name, async t => ...): opens the game on the device named on the command line and reports every failed check */
-async function test(name, run, { save, device: only, query = '' } = {}) {
+async function test(name, run, { save, device: only, query = '', gl = !!process.env.GL } = {}) {
   const device = only || process.argv[2] || 'phone',
     server = await serve(),
-    browser = await chromium.launch();
+    browser = await chromium.launch({ args: gl ? CARD : [] });
   let failed = 0,
     passed = 0,
     shots = 0;
@@ -70,7 +72,7 @@ async function test(name, run, { save, device: only, query = '' } = {}) {
     page.on('pageerror', e => ok(false, 'page error: ' + e.message));
     page.on('response', r => r.status() === 404 && ok(false, 'missing file: ' + r.url()));
     await page.route(/fonts\./, r => r.abort());
-    await page.goto(`http://localhost:${server.address().port}/${query}`);
+    await page.goto(`http://localhost:${server.address().port}/${gl ? (query ? query + '&gl=on' : '?gl=on') : query}`);
     await page.waitForFunction(() => window.game && document.getElementById('load').classList.contains('off'));
     await page.waitForTimeout(600);
     return hands(page, dev, ok, s =>
@@ -190,6 +192,7 @@ function hands(page, device, ok, shot) {
     for (let i = 0; i < 2 && !(await inside(t)); i++) {
       await tap(r.x + r.door, r.y - 50);
       await idle();
+      await until(() => !game.trip && !HERO.acting, 0, 20000); // on a busy computer the door takes longer, and a second tap would lead him out again
     }
     ok(await inside(t), 'enter the ' + t);
   };
@@ -236,4 +239,4 @@ function hands(page, device, ok, shot) {
     until,
   };
 }
-module.exports = { test, REPAIRED, DEVICES, ROOT };
+module.exports = { OUT, CARD, test, REPAIRED, DEVICES, ROOT };

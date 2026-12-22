@@ -10,6 +10,7 @@ const DEVICES = {
     sound: ['phone'],
     sky: ['phone', 'pc'],
     stage: ['phone', 'pc'],
+    glass: ['phone'],
     ship: ['phone', 'pc'],
     saves: ['any'],
     things: ['pc'],

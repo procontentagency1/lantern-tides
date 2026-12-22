@@ -1386,3 +1386,29 @@ body.building :is(#hud, #btns, #menu, #helm, #voyage, #toast) {
     transition: none !important;
   }
 }
+/* the one picture the graphics card paints (js/glass.js) */
+#view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* how smooth it runs: js/settings.js */
+#meter {
+  position: fixed;
+  left: calc(6px + env(safe-area-inset-left));
+  bottom: calc(4px + env(safe-area-inset-bottom));
+  z-index: 60;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #0e1a3899;
+  color: #fff;
+  font:
+    500 10px/1.5 ui-monospace,
+    monospace;
+  pointer-events: none;
+}
+#meter[hidden] {
+  display: none;
+}

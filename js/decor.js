@@ -329,7 +329,14 @@ const DECOR = (() => {
     c.save();
     c.globalAlpha = Math.min(1, k * 2.2);
     c.fillStyle = '#3a2015';
-    c.fillRect(cx - 4, cy - 4, cw + 8, ch + 8);
+    /* only its rim is seen, once nothing shines through */
+    if (k < 1) c.fillRect(cx - 4, cy - 4, cw + 8, ch + 8);
+    else {
+      c.fillRect(cx - 4, cy - 4, cw + 8, 5);
+      c.fillRect(cx - 4, cy + ch - 1, cw + 8, 5);
+      c.fillRect(cx - 4, cy, 5, ch);
+      c.fillRect(cx + cw - 1, cy, 5, ch);
+    }
     c.beginPath();
     c.rect(cx, cy, cw, ch);
     c.clip();
