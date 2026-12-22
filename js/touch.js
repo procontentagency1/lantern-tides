@@ -1,0 +1,293 @@
+/* Finger and mouse: tap to go there, hold to lead, swipe up to jump, pinch to zoom. */
+'use strict';
+
+/* a held finger leads the way: beside the hero walks (further is faster), above or below a ladder climbs */
+function followFinger() {
+  const s = (scale * innerWidth) / screenW,
+    hx = (player.x + (player.on === 'ship' ? ship.x : 0) - camera.x) * s + innerWidth / 2,
+    hy = (player.y - 55 - camera.y) * s + innerHeight / 2;
+  const dx = hold.x - hx,
+    dy = hold.y - hy,
+    lad =
+      !player.room &&
+      player.on === 'ship' &&
+      ship.rooms.find(
+        r =>
+          r.t === 'ladder' &&
+          Math.abs(player.x - roomX(r) - 27) < 62 &&
+          player.y <= roomY(r) + 3 &&
+          player.y >= roomY(r) - FLOOR - 3,
+      );
+  if (player.st === 'climb') {
+    if (Math.abs(dy) > 16) stick[dy < 0 ? 'up' : 'down'] = true;
+    else if (Math.abs(dx) > 70) stick.x = Math.sign(dx);
+    return;
+  }
+  if (
+    lad &&
+    Math.abs(dy) > 44 &&
+    Math.abs(dy) > Math.abs(dx) * 0.7 &&
+    (dy < 0 ? player.y > roomY(lad) - FLOOR + 4 : player.y < roomY(lad) - 4)
+  ) {
+    const d = roomX(lad) + 27 - player.x;
+    if (Math.abs(d) > 14) stick.x = Math.sign(d) * 0.7;
+    else stick[dy < 0 ? 'up' : 'down'] = true;
+    return;
+  }
+  if (Math.abs(dx) > 20) {
+    stick.x = Math.sign(dx) * clamp(Math.abs(dx) / 60, 0.45, 1);
+    stick.run = Math.abs(dx) > (player.jog ? 105 : 130);
+  }
+}
+/* only the door itself lets you in; on a small screen the target grows a little so a thumb can hit it */
+const onDoor = (r, x, y) =>
+  Math.abs(x - roomX(r) - ROOMS[r.t].door) < clamp((18 * screenW) / innerWidth / scale, 32, 44) &&
+  y <= roomY(r) &&
+  y > roomY(r) - 132;
+/* what did a tap mean? specific things win over the room behind them */
+/* something adrift: hook it from the helm or the deck, wherever the hero is standing; walk nearer only if the line is too short */
+function hookDrift(o) {
+  if (atHelm() || player.on === 'land') return DAY.hook(o);
+  const go = () => DAY.hook(o),
+    d = o.x - ship.x;
+  if (player.ground && Math.abs(player.y - DECK) < 3 && Math.abs(d - player.x) < DAY.REACH - 60) {
+    stopTrip();
+    return go();
+  }
+  travel({ x: clamp(clamp(d, player.x - 9999, player.x + 9999), sternX + 20, bowX() - 40), s: 0, y: DECK, f: go });
+}
+function tapAt(cx, cy) {
+  if (actionChip && cx > actionChip[0] && cx < actionChip[2] && cy > actionChip[1] && cy < actionChip[3]) {
+    const o = nearbyAction();
+    if (o) {
+      stopTrip();
+      perform(o);
+    }
+    return;
+  }
+  const [x, y] = toShip(cx, cy),
+    wx = x + ship.x,
+    F = !player.room && y > KEEL - 24 && DAY.driftAt(wx, y, clamp((30 * screenW) / innerWidth / scale, 36, 80));
+  if (F) return hookDrift(F);
+  const helm = Math.abs(x - helmX()) < 34 && y > DECK - 90 && y < DECK + 14;
+  if (player.st === 'helm') {
+    if (helm || (Math.abs(x - player.x) < 24 && y > DECK - 115 && y < DECK)) {
+      player.st = 'walk';
+      return;
+    }
+    if (y > KEEL) return;
+    player.st = 'walk';
+  }
+  if (player.room) {
+    const r = player.room,
+      q = DECOR.frame(r),
+      door = roomX(r) + ROOMS[r.t].door,
+      leave = () =>
+        travel({
+          room: r,
+          x: door,
+          s: r.s,
+          f: () =>
+            HERO.act('leave', () => {
+              player.room = null;
+              player.st = 'walk';
+            }),
+        });
+    if (x < q.x - 4 || x > q.x + q.w + 4 || y < q.y - 4 || y > q.y + q.h + 10) return leave();
+    const o = DECOR.find(r, x, y, clamp((8 * screenW) / innerWidth / scale, 5, 12));
+    if (!o)
+      return Math.abs(x - door) < 30 && y > roomY(r) - 132
+        ? leave()
+        : travel({ room: r, x: clamp(x, q.x + 26, q.x + q.w - 26), s: r.s });
+    if (o.i === 'trough') return DAY.work(r, clamp(Math.round(((x - q.x - o.x) / DECOR.G - 15) / 19), 0, 5));
+    const d = DECOR.doing(r, o);
+    return travel({ room: r, x: clamp(d.at, q.x + 26, q.x + q.w - 26), s: r.s, f: () => perform(DECOR.doing(r, o)) });
+  }
+  const walkDeck = f => travel({ x: clamp(x, sternX + 6, bowX() - 6), s: 0, y: DECK, f });
+  if (helm)
+    return travel({
+      x: helmX() - 20,
+      s: 0,
+      y: DECK,
+      f: () => {
+        if (player.on === 'ship' && !player.room) {
+          player.st = 'helm';
+          player.dir = 1;
+        }
+      },
+    });
+  if (x < sternX - 8 || x > bowX() + 12) {
+    if (!quayAt(wx) || y < 330 || y > SHORE + 40) return player.on === 'ship' && !quayAt(wx) ? walkDeck() : undefined;
+    if (player.on === 'ship' && !docked()) return toast('Stop the boat first to step off.');
+    const f = y > 440 && FOLK.find(f => Math.abs(f.x - wx) < 30);
+    const t = f ? null : DAY.landTarget(wx, y);
+    if (t != null)
+      return travel({
+        land: t,
+        f: () => {
+          const o = DAY.landOption(player.x);
+          if (o) perform(o);
+        },
+      });
+    return travel({
+      land: f ? f.x + (player.x + (player.on === 'ship' ? ship.x : 0) < f.x ? -30 : 30) : wx,
+      f:
+        f &&
+        (() => {
+          player.dir = Math.sign(f.x - player.x) || 1;
+          HERO.act('wave', () => greet(f));
+        }),
+    });
+  }
+  if (Math.abs(x - DAY.CRATE) < 34 && y > DECK - 60 && y < DECK + 10)
+    return travel({ x: DAY.CRATE + 14, s: 0, y: DECK, f: DAY.crate });
+  {
+    const o = y > DECK - 125 && DECOR.find('deck', x, y, clamp((7 * screenW) / innerWidth / scale, 5, 14)),
+      dr = ship.rooms.some(r => ROOMS[r.t].door && !r.s && onDoor(r, x, y));
+    if (o && !dr) {
+      const d = DECOR.doing('deck', o);
+      return travel({
+        x: clamp(d.at, sternX + 6, bowX() - 6),
+        s: 0,
+        y: DECK,
+        f: () => perform(DECOR.doing('deck', o)),
+      });
+    }
+  }
+  const r =
+    roomAt(cx, cy) ||
+    ship.rooms.find(
+      r =>
+        ROOMS[r.t].door &&
+        x >= roomX(r) &&
+        x < roomX(r) + ROOMS[r.t].w * CELL &&
+        !topsOf(r).length &&
+        y <= roomY(r) &&
+        y > roomY(r) - 290,
+    );
+  if (!r || y > DECK) return walkDeck();
+  {
+    const k = DAY.door(r);
+    if (k)
+      return travel({
+        x: roomX(r) + ROOMS[r.t].door,
+        s: r.s,
+        f: () => {
+          const o = DAY.door(r);
+          if (o) perform(o);
+        },
+      });
+  }
+  if (r.t === 'ladder') {
+    const here = player.ground ? floorAt(player.y) : 0;
+    return travel({ x: roomX(r) + 27, s: here > r.s ? r.s : r.s + 1, y: 0 });
+  }
+  if (!ROOMS[r.t].door) return travel({ x: roomX(r) + (ROOMS[r.t].w * CELL) / 2, s: r.s });
+  if (!onDoor(r, x, y)) return travel({ x: clamp(x, roomX(r) + 8, roomX(r) + ROOMS[r.t].w * CELL - 8), s: r.s }); // a wall or window: only walk there
+  travel({
+    x: roomX(r) + ROOMS[r.t].door,
+    s: r.s,
+    f: () =>
+      HERO.act('door', () => {
+        enterRoom(r);
+        if (!roomTipShown) {
+          roomTipShown = true;
+          toast(
+            touch
+              ? 'Everything in here does something. Tap it. The door takes you out.'
+              : 'Everything in here does something. Click it, or press E.',
+            4.5,
+          );
+        }
+      }),
+  });
+}
+let fullJumpTime = 0; // a swipe always gives the whole jump, not a key-tap hop
+const jumpNow = dx => {
+  pressed.jump = true;
+  fullJumpTime = 0.5;
+  stopTrip();
+  if (Math.abs(dx) > 14) player.vx = Math.sign(dx) * 150;
+};
+canvas.addEventListener('pointerdown', e => {
+  if (arranging || decorZone || !$('modal').hidden) return;
+  canvas.setPointerCapture(e.pointerId);
+  fingers.set(e.pointerId, {
+    x: e.clientX,
+    y: e.clientY,
+    x0: e.clientX,
+    y0: e.clientY,
+    t: performance.now(),
+    far: false,
+  });
+  if (fingers.size === 2) {
+    const [a, b] = fingers.values();
+    pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: userZoom, on: false };
+  }
+});
+canvas.addEventListener('pointermove', e => {
+  const f = fingers.get(e.pointerId);
+  if (!f) return;
+  f.x = e.clientX;
+  f.y = e.clientY;
+  const dx = f.x - f.x0,
+    dy = f.y - f.y0,
+    age = performance.now() - f.t;
+  if (Math.hypot(dx, dy) > 12) f.far = true;
+  if (pinch && fingers.size === 2) {
+    const [a, b] = fingers.values(),
+      d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (Math.abs(d - pinch.d) > 26) pinch.on = true;
+    if (pinch.on) {
+      hold = null;
+      userZoom = clamp((pinch.z * d) / pinch.d, 0.6, 1.9);
+    }
+    return;
+  }
+  if (!f.jumped && age < 260 && dy < -38 && -dy > Math.abs(dx) * 1.1) {
+    // swipe up: jump, or start climbing when at a ladder
+    f.jumped = true;
+    const l = !player.room && player.on === 'ship' && player.ground && ladderAt();
+    if (l && player.y > roomY(l) - FLOOR + 4) travel({ x: roomX(l) + 27, s: l.s + 1 });
+    else if (player.st !== 'helm') jumpNow(dx);
+    return;
+  }
+  if (hold && hold.id === e.pointerId) {
+    hold.x = f.x;
+    hold.y = f.y;
+  }
+});
+const liftFinger = e => {
+  const f = fingers.get(e.pointerId);
+  if (!f) return;
+  fingers.delete(e.pointerId);
+  const age = performance.now() - f.t,
+    tap = e.type === 'pointerup' && !f.far && age < 260 && !pinch?.on;
+  if (hold?.id === e.pointerId) hold = null;
+  else if (tap && hold)
+    jumpNow(0); // a second thumb tap jumps while the first one walks
+  else if (tap && !fingers.size) tapAt(f.x, f.y);
+  if (!fingers.size) pinch = null;
+};
+canvas.addEventListener('pointerup', liftFinger);
+canvas.addEventListener('pointercancel', liftFinger);
+function checkHold() {
+  // a press becomes "lead me" once it stays or slides
+  if (hold || pinch?.on || fingers.size !== 1 || player.st === 'helm') return;
+  const [id, f] = fingers.entries().next().value,
+    age = performance.now() - f.t;
+  if (!f.jumped && (age > 260 || (f.far && age > 110))) {
+    hold = { id, x: f.x, y: f.y };
+    stopTrip();
+  } else if (f.jumped && age > 420) {
+    hold = { id, x: f.x, y: f.y };
+  }
+}
+canvas.addEventListener(
+  'wheel',
+  e => {
+    e.preventDefault();
+    if (!arranging && !decorZone) userZoom = clamp(userZoom * Math.exp(-e.deltaY * 0.0012), 0.6, 1.9);
+  },
+  { passive: false },
+);

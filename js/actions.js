@@ -1,0 +1,130 @@
+/* Where one can stand, and what the action key or a tap would do here. */
+'use strict';
+
+function platforms() {
+  const L = [{ a: sternX - 40, b: bowX() + 40, y: () => DECK, deck: true }];
+  for (const r of ship.rooms) {
+    const x = roomX(r),
+      y = roomY(r),
+      m = ROOMS[r.t],
+      w = m.w * CELL,
+      up = topsOf(r).length > 0;
+    if (r.t === 'nook') L.push({ a: x, b: x + w, y: () => y - 98 });
+    else if (r.t === 'greenhouse') L.push({ a: x + 4, b: x + 228, y: () => y - 184 });
+    else if (r.t === 'bedroom' && !up)
+      L.push({
+        a: x - 6,
+        b: x + 288,
+        y: q => {
+          const d = q - x - 133;
+          return y - 220 + Math.abs(d) * (d < 0 ? 0.52 : 0.5);
+        },
+      });
+    else L.push({ a: x, b: x + w, y: () => y - FLOOR });
+  }
+  return L;
+}
+const ladderAt = () =>
+  ship.rooms.find(
+    r =>
+      r.t === 'ladder' &&
+      Math.abs(player.x - roomX(r) - 27) < 30 &&
+      player.y <= roomY(r) + 3 &&
+      player.y >= roomY(r) - FLOOR - 3,
+  );
+const quayAt = x => PORTS.find(q => x > q.quay[0] + 8 && x < q.quay[1] - 8);
+const docked = () => Math.abs(ship.v) < 3 && ship.thr === 0;
+
+/* ---------- what E would do here ---------- */
+function nearbyAction() {
+  if (player.st === 'helm') return { x: player.x, y: player.y, s: 'Let go of the helm', f: () => (player.st = 'walk') };
+  if (player.st === 'climb') return null;
+  if (player.on === 'land') {
+    const f = FOLK.find(f => Math.abs(f.x - player.x) < 34);
+    if (f)
+      return { x: player.x, y: player.y, s: f.who ? 'Talk to ' + f.name : 'Say hello', act: 'wave', f: () => greet(f) };
+    const o = DAY.landOption(player.x);
+    if (o) return { x: player.x, y: player.y, ...o };
+    return null;
+  }
+  if (player.room) {
+    const r = player.room,
+      d1 = Math.abs(player.x - roomX(r) - ROOMS[r.t].door),
+      q = d1 > 24 && DECOR.near(r, player.x);
+    if (q) return { ...DECOR.doing(r, q), x: player.x, y: player.y };
+    if (d1 < 34)
+      return {
+        x: player.x,
+        y: player.y,
+        door: true,
+        act: 'leave',
+        s: 'Leave',
+        f: () => {
+          player.room = null;
+          player.st = 'walk';
+        },
+      };
+    return null;
+  }
+  if (!player.ground) return null;
+  if (Math.abs(player.y - DECK) < 3 && Math.abs(player.x - helmX()) < 34)
+    return {
+      x: player.x,
+      y: player.y,
+      s: 'Take the helm',
+      f: () => {
+        player.st = 'helm';
+        player.x = helmX() - 20;
+        player.dir = 1;
+        player.vx = 0;
+      },
+    };
+  const r = ship.rooms.find(
+    r => ROOMS[r.t].door && Math.abs(player.y - roomY(r)) < 4 && Math.abs(player.x - roomX(r) - ROOMS[r.t].door) < 32,
+  );
+  if (r) {
+    const k = DAY.door(r);
+    if (k) return { x: player.x, y: player.y, door: true, ...k };
+  }
+  if (!r && Math.abs(player.y - DECK) < 3) {
+    if (Math.abs(player.x - DAY.CRATE) < 34) return { x: player.x, y: player.y, s: 'Shipping crate', f: DAY.crate };
+    const o = Math.abs(ship.v) < 140 && DAY.near();
+    if (o && Math.abs(o.x - player.x - ship.x) < 170)
+      return { x: player.x, y: player.y, quiet: true, s: 'Hook it', f: () => DAY.hook(o) };
+  }
+  if (!r && Math.abs(player.y - DECK) < 3) {
+    const q = DECOR.near('deck', player.x);
+    if (q) return { ...DECOR.doing('deck', q), x: player.x, y: player.y };
+  }
+  return (
+    r && {
+      x: player.x,
+      y: player.y,
+      door: true,
+      s: 'Enter the ' + ROOMS[r.t].name.toLowerCase(),
+      act: 'door',
+      f: () => enterRoom(r),
+    }
+  );
+}
+const greet = f => (f.who ? DAY.people[f.who]() : (speech = { x: f.x, y: 456, s: f.say, t: 3.5 }));
+const perform = o => (o.pre && !o.pre() ? 0 : o.act ? HERO.act(o.act, o.f) : o.f()); // the picture leads: the effect lands when the hand does
+const enterRoom = r => {
+  player.dir = player.x < roomX(r) + (ROOMS[r.t].w * CELL) / 2 ? 1 : -1;
+  player.room = r;
+  player.vx = 0;
+};
+const USE = {
+  ...DAY.use,
+  map: () => ({
+    s: 'Look at the map',
+    f: () =>
+      openModal(
+        `<h2>Sea map</h2><dl>${PORTS.map(q => {
+          const d = Math.round((portX(q) - ship.x) / 100);
+          return `<dt>${q.name}</dt><dd>${Math.abs(d) < 5 ? 'You are here' : `${Math.abs(d)} miles to the ${d < 0 ? 'left' : 'right'}`}</dd>`;
+        }).join('')}</dl>`,
+      ),
+  }),
+  build: () => ({ s: 'Arrange the boat', f: () => setArrange(true) }),
+};

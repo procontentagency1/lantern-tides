@@ -1,0 +1,121 @@
+/* The hero in the world, the wooden labels, and the tap marker. The figure itself is hero.js. */
+'use strict';
+
+let seatLift = 0,
+  seatTarget = 0;
+function drawHero(x, y) {
+  const up = Math.max(0, HERO.s.ground - y),
+    k = player.st === 'climb' ? 0 : clamp(1 - up / 130, 0, 1);
+  if (k) {
+    ctx.fillStyle = '#20130a';
+    ctx.globalAlpha = 0.26 * k;
+    ctx.beginPath();
+    ctx.ellipse(x, HERO.s.ground + 1, 17 * (0.6 + 0.4 * k), 2.6, 0, 0, 7);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  seatLift += ((HERO.doing === 'sit' ? seatTarget : 0) - seatLift) * 0.16;
+  ctx.save();
+  ctx.translate(x, y - seatLift);
+  HERO.draw(ctx);
+  ctx.restore();
+}
+/* what the hero needs to know about the world to move believably */
+const addDust = (x, y, n, s) => {
+  for (let i = 0; i < n; i++) {
+    const d = i % 2 ? 1 : -1;
+    addParticle({
+      x: x + d * 5,
+      y: y - 2,
+      vx: d * (12 + 30 * Math.random()) * s,
+      vy: -10 * Math.random() * s,
+      life: 0.42,
+      r: 2,
+      c: '#f3e3c4',
+      loc: player.on === 'ship' ? 1 : 0,
+      grow: 3,
+      soft: 1,
+    });
+  }
+};
+let lastShipSpeed = 0;
+function updateHero(dt) {
+  const a = dt ? (ship.v - lastShipSpeed) / dt : 0;
+  lastShipSpeed = ship.v;
+  let gaze = null;
+  if (player.st === 'walk' && !player.vx) {
+    if (player.on === 'land') {
+      const f = FOLK.find(f => Math.abs(f.x - player.x) < 110);
+      if (f) gaze = Math.sign(f.x - player.x);
+    }
+  }
+  const lad = player.st === 'climb' && ladderAt();
+  HERO.update(dt, player, ship, {
+    calm,
+    shipA: a,
+    gaze,
+    hold: !!hold,
+    want: player.st === 'walk' && !HERO.busy() ? player.want || 0 : 0,
+    jog: !!player.jog,
+    skid: q => addDust(q.x + Math.sign(q.vx) * 12, q.y, 2, 0.7),
+    rail: lad && !ship.rooms.some(r => r.t === 'ladder' && r.c === lad.c && r.s === lad.s + 1) ? 184 : 0,
+    ladder: lad ? roomY(lad) : 0,
+    step: (q, run) => run > 0.7 && !q.room && addDust(q.x - q.dir * 6, q.y, 1, 0.5),
+    land: (q, k) => addDust(q.x, q.y, 6, k),
+  });
+}
+/* wooden sign in the world */
+function drawLabel(x, y, k, s) {
+  const z = ((Math.min(innerWidth, innerHeight) < 500 ? 14 : 16) * (screenW / innerWidth)) / scale / 16;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(z, z);
+  ctx.font = '700 15px Bitter, Georgia, serif';
+  ctx.textBaseline = 'middle';
+  const kw = k ? 24 : 0,
+    w = ctx.measureText(s).width + kw + 24;
+  const hx = clamp(0, (camera.x - viewW / 2 - x) / z + w / 2 + 6, (camera.x + viewW / 2 - x) / z - w / 2 - 6);
+  ctx.translate(hx, 0);
+  const box = (a, b, c, d, r, f) => {
+    ctx.fillStyle = f;
+    ctx.beginPath();
+    ctx.roundRect(a, b, c, d, r);
+    ctx.fill();
+  };
+  box(-w / 2 - 2, -17, w + 4, 33, 7, '#5a3720');
+  box(-w / 2 + 1, -14, w - 2, 27, 5, '#f8e4b6');
+  ctx.fillStyle = '#ecc98c';
+  ctx.fillRect(-w / 2 + 3, 9, w - 6, 3);
+  if (k) {
+    box(-w / 2 + 7, -10, 21, 19, 4, '#2f7f7c');
+    ctx.fillStyle = '#fff';
+    ctx.textAlign = 'center';
+    ctx.fillText(k, -w / 2 + 17.5, 0);
+  }
+  ctx.fillStyle = '#3a2415';
+  ctx.textAlign = 'left';
+  ctx.fillText(s, -w / 2 + 12 + kw, 0);
+  ctx.restore();
+  const q = (scale * innerWidth) / screenW,
+    sx = (x + hx * z - camera.x) * q + innerWidth / 2,
+    sy = (y - camera.y) * q + innerHeight / 2;
+  return [sx - (w * z * q) / 2 - 8, sy - 30, sx + (w * z * q) / 2 + 8, sy + 28];
+}
+/* a small arrow marks where a tap is taking the hero */
+function drawTapMarker() {
+  if (!trip) return;
+  const G = trip.goal,
+    x = G.land != null ? G.land : G.x + ship.x,
+    y = (G.land != null ? DECK : floorY(G.s) + ship.bob) - 6 + (calm ? 0 : Math.sin(time * 7) * 3),
+    k = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(x - 9 * k, y - 13 * k);
+  ctx.lineTo(x + 9 * k, y - 13 * k);
+  ctx.lineTo(x, y);
+  ctx.closePath();
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = '#5a3720';
+  ctx.stroke();
+  ctx.fillStyle = '#ffd84a';
+  ctx.fill();
+}

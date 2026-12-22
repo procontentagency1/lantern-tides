@@ -1,0 +1,143 @@
+# Art guide
+
+One style for people, rooms, and the world. The style is numbers in one file, so it cannot drift, and changing a detail later is cheap.
+
+![The sample bedroom](img/style-bedroom.webp)
+
+## The rules
+
+- **Light comes from the upper right**, shadows fall to the lower left. The same for people, rooms, and the world.
+- Shadows lean to violet, lights lean to yellow. Never pure black or white.
+- Outlines are 0.5 units, as thin as the hero's. Walls and floors have none.
+- One world unit is one pixel of the reference picture (1600 x 898). The hero is about 104 units tall.
+- **Nothing floats.** A leaf grows from a stalk, the stalk from a stem, the stem from soil. Every part visibly rests on, hangs from, or is fixed to something.
+- **Nothing is only decoration.** A thing that does nothing is not drawn.
+
+The numbers live in `art/kit/style.py`: 27 materials, the light, line, and shadows. One change there changes every painting.
+
+## The painting kit (`art/kit/`)
+
+| File | Contents |
+|---|---|
+| `style.py` | The rules as numbers |
+| `brush.py` | The brush: grain, mottling, soft steps between tones, line, shadow on the wall |
+| `shapes.py` | Ready-made parts: `plank`, `drawer`, `knob`, `leaf`, `stem`, `bush`, `trailing` |
+| `plants.py`, `rooms.py` | Every plant, wall, and floor as one row of numbers |
+| `bedroom.py`, `items.py` | Recipes: one function paints one thing |
+| `pictures.py` | Small paintings to hang: a scene, a subject, a frame |
+| `repaint.py` | Splits one painting so the game can give it any colour, and checks the result |
+| `check.py` | The style check: light, line, colour, edges |
+| `sheet.py`, `sample.py` | Look at paintings side by side, or placed in the bedroom with the hero |
+
+Setup once: `pip install -r art/requirements.txt`.
+
+**The game does not use these paintings yet.** Still to build: a packer that puts them into `img/decor.webp`, `img/items.webp`, `img/plants.webp`, and `img/inside_*.webp` (release 1 in [PLAN.md](PLAN.md)). Until then the pictures come from `art/cutouts/`.
+
+### Change a plant
+
+![One plant, six rows of numbers](img/plant-variants.webp)
+
+Change its row in `plants.py` and paint again. Nothing else moves.
+
+```python
+'bigplant': dict(kind='round', stems=7, leaves=7, length=13, plump=0.32, spread=58, bare=0.3, size=(58, 46), ...)
+```
+
+| To get | Change |
+|---|---|
+| Fuller or sparser | `stems`, `leaves` |
+| Another leaf | `kind`: `round`, `long`, `heart`, `oak`. A new outline is one row in `LEAVES` (`shapes.py`) |
+| Bigger or slimmer leaves | `length`, `plump` |
+| A wider or taller plant | `size` |
+| Flowers | `blossom` (a material) and `blossoms` (how many) |
+| Autumn | `colors` |
+| Vines over the rim | `trails`: 0 for a bush |
+
+### Change a wall or floor
+
+![Six walls and three beds](img/room-variants.webp)
+
+Change or add a row in `STYLES` (`rooms.py`), then `empty_room(style='name')`.
+
+```python
+'workshop': dict(wall='paper', stripe=None, motif='anchor', colors=('blue', 'red_cloth'), size=1, gap=(30, 34), strength=0.6, panel='walnut', floor='floorboards')
+```
+
+Patterns: `sprig`, `star`, `anchor`, `branch`, `diamond`, `scallop`. A new one is a small function in `MOTIFS`. Keep `strength` between 0.4 and 0.75: walls stay quiet, people stand out.
+
+### Change the material of anything
+
+`THINGS['bed'][2]({'red_cloth': 'green', 'oak': 'walnut'})` paints the same bed in other cloth and wood. It works for every thing, because all paint goes through `style.py`.
+
+### Make a new family
+
+When a similar thing is needed for the **third** time, make one function that reads a row, as `bush` and `wallpaper` do. Whatever someone may want to change later is a number in the row. The seed is in the row too: the same row always gives the same picture, and a new name must not change it. The families still to make are in [PLAN.md](PLAN.md).
+
+### Add a thing
+
+1. Write its recipe. Build it from `shapes.py` where possible.
+   ```python
+   @thing('i_radish', 32, 32, (16, 30.5, 6, 1.2), False)  # name, width, height, contact shadow, shadow on the wall
+   def _(L):
+       for a, l, v in ((-34, 13, 0.42), (30, 13, 0.4), (-3, 15, 0.6)):
+           leaf(L, 16, 16, l, a, 'leaf_green', v, 0.46)
+       L.shape('M16 14.5C24 14 ...Z', 'radish', 0.56, form='dome')  # outline, material, lightness, volume
+   ```
+2. `python3 art/kit/check.py`. It must say PASS.
+3. `python3 art/kit/sheet.py out.png name`, and **look at it**, next to the hero. The check finds a style that drifts, not a bad drawing.
+4. Add a row to `THINGS` in `js/decor.js`, with what it does.
+
+Pictures from elsewhere, painted by a person or generated, must pass the same check: transparent background, light from the upper right.
+
+## The pictures in the game now (`art/cutouts/`)
+
+Cut and rebuilt from the two pictures in `art/sources/`. `npm run art:build` makes all of `img/` again, pixel for pixel, in about a minute. It overwrites the pictures it makes.
+
+| Script | Makes |
+|---|---|
+| `world.py`, `town.py` | Sky and far shore, harbour, islands, the big tree |
+| `ship.py` | Room fronts, hull, rails, flag, helm |
+| `extras.py`, `interior.js` | The two islets; rooms inside, furniture, items, plants, stall, tarp |
+| `hero.py` | The hero's parts and joints: `img/hero.webp`, `js/hero-art.js` |
+
+## People
+
+One skeleton moves everyone. Only the cut-out parts differ.
+
+| Part | File | Reuse |
+|---|---|---|
+| Skeleton, joints, every movement | `js/hero.js`, `makeFigure(ART)` | As it is |
+| Cut-out parts and joints | `art/cutouts/hero.py` | Made again for each person |
+| Plain colours and size | `ART.look`, for example `{ JEAN: '#6e3a35', size: 0.86 }` | Set per person |
+
+This gives: standing, walking, running, starting, braking, turning, jumping, landing, climbing, steering, opening a door, cooking, watering, picking, waving, yawning, fixing the hat, and stretching.
+
+To add a person:
+
+1. A portrait from the front, whole body, arms beside the body, clear ink lines, at least 1500 pixels tall.
+2. Copy `hero.py`, change the source, and mark the outline points of each part again. Rough points are enough, the script pulls them to the ink.
+3. In the game:
+   ```js
+   const MIRA = makeFigure(MIRA_ART);
+   MIRA.setArt(picture); // then MIRA.update(...) and MIRA.draw(...) each frame
+   ```
+
+The skeleton is built for a child in trousers with rolled sleeves. Skirts, long hair, no hat, and adult bodies need small additions to the drawing, not to the movement.
+
+## Movement, learned the hard way
+
+- **Order of a step:** hips, chest, elbow, hand. The further from the hips, the later. The head does not nod with each step, the neck damps it.
+- **Feet follow distance, not time**, or they slide.
+- **Walking:** the standing leg is almost straight (knee about 15 degrees) when the body passes over it. More than 40 reads as crouching.
+- **Running:** the back leg pushes off almost straight. Two bent knees read as sneaking.
+- **Hands and feet are never squashed to reach something.** Change the pose instead.
+- **Turning:** head, then chest, then hips. The outer foot stays planted.
+- **Ladders:** hands hold the rails, not the rungs.
+- **Jumping:** push, fold, open, reach for the floor, then the knees take the weight.
+- From behind, arms are drawn over the shirt, with round shoulders. Behind the body they look flat.
+
+## Light at night
+
+- Night is one small light map (`lightCanvas`, a sixth of the screen) multiplied over the picture. Lamps paint warmth into the map, so the brightest thing only returns to its daytime colour and never burns out.
+- Do not add lamps with `lighter` over walls or people. That is only for the small glint in the bulb.
+- A new lamp in a room: `lamps` (from outside) and `in` (room open) in `ROOMS`. In town: `PORT_LAMPS`.

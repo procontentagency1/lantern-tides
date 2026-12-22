@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Rumah Perahu</title>
+    <meta
+      name="claude:search"
+      content="Rumah Perahu is a playable side-scrolling pixel-art houseboat game prototype in English. The player walks, jumps and climbs on a two-storey boat, enters each cutaway room, takes the helm to sail between five islands, hooks driftwood from the sea, grows a greenhouse, cooks, trades at the harbor, repairs the kitchen, and rearranges modular rooms on a snapping blueprint grid. Cozy ship management in the spirit of Spiritfarer, with real-time water reflections and a day and night cycle."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Rumah Perahu" />
+    <meta name="theme-color" content="#1287d4" />
+    <link rel="apple-touch-icon" href="img/icon.png" />
+    <link rel="icon" href="img/icon.png" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="game" tabindex="0" aria-label="Rumah Perahu, game area"></canvas>
+
+    <div id="top">
+      <div id="voyage" class="sign" aria-label="Boat position"><div id="track"></div></div>
+      <div id="info" class="sign">
+        <span><span id="dayN">Day 1</span> · <span id="clock">06:30</span></span
+        ><span id="energy" role="img"><i></i></span
+        ><span class="coin"><i class="ic ci"></i><span id="coins">0</span></span>
+      </div>
+      <div id="btns">
+        <button id="bBag" class="sign">Bag</button>
+        <button id="bBuild" class="sign">Arrange</button>
+        <button id="bFull" class="sign" hidden>Full screen</button>
+        <button id="bHelp" class="sign" aria-label="Controls help">?</button>
+      </div>
+    </div>
+
+    <button id="goal" class="sign" aria-label="Current goal, opens the journal">
+      <i class="ic st"></i><span id="goalS"></span>
+    </button>
+
+    <div id="toast" class="sign" role="status"></div>
+
+    <div id="helm" class="sign" hidden>
+      <div
+        id="lever"
+        role="slider"
+        aria-label="Boat lever"
+        aria-valuemin="-1"
+        aria-valuemax="1"
+        aria-valuetext="Stopped"
+      >
+        <span>◄</span><span>►</span><b id="knob"></b>
+      </div>
+      <div id="hrow">
+        <strong id="gear">Stopped</strong><button id="stop">Stop</button><button id="helmOut">Let go</button>
+      </div>
+    </div>
+
+    <section id="build" hidden aria-label="Arrange the boat">
+      <div id="bBar" class="sign">
+        <strong id="bMsg">Drag a room to move it.</strong>
+        <span class="grow"></span>
+        <button id="bStore" disabled>Put in storage</button>
+        <button id="bUndo" disabled>Undo</button>
+        <button id="bDeck">Decorate the deck</button>
+        <button id="bHull">Lengthen the hull</button>
+        <button id="bReset">First layout</button>
+        <button id="bDone" class="go">Done</button>
+      </div>
+      <div id="palette" class="sign"></div>
+    </section>
+
+    <section id="deco" hidden aria-label="Decorate">
+      <div id="dBar" class="sign">
+        <strong id="dMsg">Drag anything to move it.</strong>
+        <span class="grow"></span>
+        <button id="dTurn" disabled>Turn</button>
+        <button id="dStore" disabled>Put away</button>
+        <button id="dUndo" disabled>Undo</button>
+        <button id="dDone" class="go">Done</button>
+      </div>
+      <div id="dlist" class="sign"></div>
+    </section>
+
+    <div id="modal" hidden>
+      <div class="sign" role="dialog" aria-modal="true">
+        <div id="mBody"></div>
+        <button id="mClose" class="go">Close</button>
+      </div>
+    </div>
+    <div id="load">
+      <p>Getting the boat ready</p>
+      <div><i></i></div>
+    </div>
+
+    <script src="js/hero-art.js"></script>
+    <script src="js/hero.js"></script>
+    <script src="js/decor-art.js"></script>
+    <script src="js/decor.js"></script>
+    <script src="js/day.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/save.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/pictures.js"></script>
+    <script src="js/keys.js"></script>
+    <script src="js/interface.js"></script>
+    <script src="js/actions.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/update.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/draw-ship.js"></script>
+    <script src="js/draw-light.js"></script>
+    <script src="js/draw.js"></script>
+    <script src="js/draw-hero.js"></script>
+    <script src="js/route.js"></script>
+    <script src="js/touch.js"></script>
+    <script src="js/decorate.js"></script>
+    <script src="js/arrange.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "rumah-perahu",
+  "version": "0.3.0",
+  "private": true,
+  "description": "A cozy 2D houseboat game for phone and PC",
+  "scripts": {
+    "start": "python3 -m http.server",
+    "test": "node tests/run.js",
+    "format": "prettier --write js tests art index.html style.css",
+    "art:check": "python3 art/kit/check.py",
+    "art:build": "python3 art/cutouts/build.py"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0",
+    "prettier": "3.8.1"
+  }
+}

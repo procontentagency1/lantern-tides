@@ -1,0 +1,126 @@
+# AGENTS.md: working on Rumah Perahu
+
+**Start here, whichever AI or tool you are.** Read this file and `HANDOFF.md` to the end, then only what the task needs.
+
+## Which file owns what
+
+**A change is finished when its document is too.** Update the owner below in the same commit, every time.
+
+Each subject has one home. If two documents disagree, the owner below wins and you fix the other. If a document disagrees with the code about a number, the code wins.
+
+| Subject | File | Update it when |
+|---|---|---|
+| Where the project stands, next step, open questions, known limits, prompts | `HANDOFF.md` | At the end of every session |
+| Rules, structure, tests, publishing | `AGENTS.md` | A rule or the structure changes |
+| Releases, their order, and how each is judged | `docs/PLAN.md` (Indonesian) | A release is done or changes |
+| How the game should be: systems, people, story, numbers | `docs/DESIGN.md` (Indonesian, long: read only your section) | Ardy decides something |
+| Paint, patterns, paintings, models, the look of the boat | `docs/CUSTOMIZE.md` (Indonesian) | Any of that is decided or built |
+| Every decision, with its reason | `docs/DECISIONS.md` (Indonesian) | Ardy decides something |
+| Shapes, names, recipes, past mistakes in the code | `docs/CODE.md` | The code's shapes change |
+| Pictures, people, movement, light | `docs/ART.md` | The kit or the style changes |
+| What changed for players | `CHANGELOG.md` | In the same commit as the change |
+
+| Task | Read besides the two above |
+|---|---|
+| A bug | `docs/CODE.md`, the file in question, its test |
+| A new system or item | The section in `docs/DESIGN.md`, `docs/CODE.md` |
+| Pictures or movement | `docs/ART.md` |
+| "What next?" | `docs/PLAN.md` |
+
+## The owner and the goal
+
+- The owner is **Ardy**. Chat in **Indonesian**, casual and short. **All text in the game and all code is English.** `PLAN.md`, `DESIGN.md`, `CUSTOMIZE.md`, and `DECISIONS.md` are Indonesian because Ardy reads and approves them.
+- The goal, in Ardy's words: a game as fun and as hard to put down as Stardew Valley, but cozy. Test every idea with: does this make someone want to play one more day?
+- Ardy plays on an **Android phone in landscape**. Phone and PC count equally, and the phone is checked first.
+- "Rencanain dulu" means plan only: change nothing until Ardy agrees.
+- Say plainly what was tested and what was not. A browser that imitates a phone is not a phone.
+- Movement and pictures are judged by eye. Look at real frames beside the hero before you call them good.
+
+## Rules of the game
+
+- Cozy: no game over, no fail state, nothing dies. Neglect only delays a reward.
+- **Nothing is only decoration.** Everything visible does something when touched, however small.
+- Friendship only, no romance. Grandpa Wren is the grandfather; his letters are real, and no ghosts appear.
+- No alcohol, pork, gambling, amulets, or worshipped creatures. **Ardy reviews every line that touches faith.**
+- Names, creatures, and art are original. Other games are references for feeling only.
+- One main goal on screen. A new system may not make the first day harder to understand.
+- The design continues from Ardy's earlier game, Halcyon Drift. Its decisions hold unless `DESIGN.md` says otherwise. That is a separate repository: do not change it from here.
+
+## How it is built
+
+A static page: plain JavaScript on a canvas, no build step, no dependencies in the game. `index.html` must also work by double-clicking it. The scripts share one scope and load in the order listed in `index.html`:
+
+| File | What it holds |
+|---|---|
+| `hero-art.js`, `decor-art.js` | Made by scripts in `art/`. Never edit by hand |
+| `hero.js` | The jointed figure and every movement: `makeFigure(ART)`, `HERO` |
+| `decor.js` | `DECOR`: every thing in rooms and on deck, how it is placed, what it does |
+| `day.js` | `DAY`: the day, energy, coins, beds, cooking, people, shops, goals, logbook |
+| `core.js`, `data.js` | Helpers; sizes, `ROOMS`, `PORTS`, `FOLK` |
+| `state.js`, `save.js`, `layout.js` | What is true now; saving; the rules for placing rooms |
+| `pictures.js`, `keys.js`, `interface.js` | Loading pictures; keyboard; signs and panels |
+| `actions.js`, `update.js`, `particles.js` | What can be done here; one step of the world; smoke and drops |
+| `camera.js`, `draw*.js` | Camera; light; the boat; the whole frame; the hero in the world |
+| `route.js`, `touch.js` | Finding a way over floors and ladders; fingers and mouse |
+| `decorate.js`, `arrange.js` | Moving things; moving rooms |
+| `main.js` | The loop, the start, and `window.game` for tests |
+
+Shapes, names, and step-by-step recipes are in `docs/CODE.md`. Good to know:
+
+- **Names are shared by all files**, so each top-level name exists once. `node tests/run.js structure` checks this.
+- `DAY` and `DECOR` do not reach into the game. `main.js` hands them what they need through `init({...})`, inside they call it `host`. A new need is a new key there.
+- Order matters where files listen to the same events: `touch.js`, then `decorate.js`, then `arrange.js`.
+- **World units** are pixels of the reference picture (1600 x 898). A thing on the boat uses ship-local x; add `ship.x` for the world. Deck at `DECK` (591), a grid cell is `CELL` (55), a floor is `FLOOR` (158).
+- `ship` is `{ x, v, thr, ext, rooms }`; a room is `{ t: type, c: column, s: floor, k: its name for life }`. Furniture is stored under `k`, so it moves with its room.
+- `player.st` is `walk`, `climb`, `helm`...; `player.on` is `ship` or `land`; `player.room` is the open room.
+- Clear names for new code. Comments say why, not what.
+
+### Add something
+
+| To add | Do |
+|---|---|
+| A thing | A row in `THINGS` (`decor.js`) **with what it does**, and its picture (`docs/ART.md`) |
+| A room | A row in `ROOMS` (`data.js`), pictures `front_*` and `inside_*`, both in `PICTURES` (`pictures.js`) |
+| A picture | A row in an existing family first (`docs/ART.md`); a new drawing only when no family fits |
+| A place | A row in `PORTS` (`data.js`), its people in `FOLK` |
+| An item, dish, or crop | A row in the tables at the top of `day.js` |
+
+### Saves
+
+One voyage, in the browser, under `rumah-perahu-1`. **Old saves must open for ever.** When the shape changes, convert it in `save.js` and add an old example to `tests/saves.test.js`. Never rename a room type or a thing without converting it.
+
+### Speed
+
+Anything that does not change every frame is painted once on its own canvas and stamped (`shipCanvas`, `backdropCanvas`, the figure's parts). Set `shipDirty = true` when the boat changes. Respect reduced motion (`calm`).
+
+## Tests
+
+```
+node tests/run.js              everything: phone, small phone, portrait, PC
+node tests/run.js day touch    only files whose name contains a word
+node tests/day-1.test.js pc    one file on one device
+V=1 node tests/run.js doors    print passed checks too
+```
+
+- They play the real game with taps and keys. Screenshots land in `tests/out/`: look at them after any visual change.
+- While building, run what you touch. Before a commit to `main`, run everything.
+- A new system gets a test. A bug gets a test that fails first.
+- Any page error or missing file fails a test.
+- Settle before you tap: the camera moves after most actions (`t.settle()`, `t.idle()`). The very first tap of a voyage only brings the camera in.
+
+## Git and publishing
+
+- `main` is what players get: GitHub Pages publishes it after each push (`.github/workflows/pages.yml`), only `index.html`, `style.css`, `js/`, and `img/`. Finished, tested work only.
+- **Push only when Ardy says so.** Short English subject lines, one subject per commit, `CHANGELOG.md` in the same commit.
+- Never commit saves, personal details, keys, or `tests/out/`.
+- Once the game is on GitHub, that is its home. The Claude artifact is only a preview.
+
+## At the end of a session
+
+1. All tests pass after the last change, and you looked at the screenshots.
+2. `HANDOFF.md`: date, Now, Next, open questions, known limits. `docs/PLAN.md`: the status table.
+3. `CHANGELOG.md`, if players would notice.
+4. **Everything that matters is in a document, not only in the chat:** decisions with their reasons (`docs/DECISIONS.md`), plans, things that turned out wrong. The next session sees only the files.
+5. Tell Ardy, in Indonesian: what changed, what to try on the phone, what was not checked.
+
+`node tests/run.js structure` also checks that every file and name mentioned in the documents still exists.

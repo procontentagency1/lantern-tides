@@ -1,0 +1,44 @@
+# Catatan keputusan
+
+Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di atas. Keputusan yang diganti **tidak dihapus**, tapi ditandai. Rincian isinya ada di [DESIGN.md](DESIGN.md).
+
+## 22 Desember 2026
+
+| Keputusan | Alasan |
+|---|---|
+| Barang, perabot, dan kapal bisa dicat dan diubah, termasuk bentuk kapal. Semuanya dibuka lewat kemajuan | Seperti di Stardew, dan memberi alasan mengejar hal berikutnya |
+| Lukisan juga bisa dibuat sendiri. Seluruh sistem mengubah dikonsep dulu, tidak spontan | Supaya sistematis. Konsepnya di [CUSTOMIZE.md](CUSTOMIZE.md) |
+| Bentuk kapal hanya rupa, tanpa bonus | Supaya dipilih karena disukai, bukan karena kuat |
+| Pemandangan yang terlihat juga bisa dilukis | Jadi kenangan, dan tidak butuh gambar baru |
+| Lima sketsa Kakek yang belum selesai masuk cerita, satu tiap wilayah | Memberi alasan mendatangi tempat pada jam tertentu |
+| Contoh warna pilihan, bukan pemilih warna bebas | Hasilnya selalu serasi, dan mudah di HP |
+| GitHub dulu, baru rilis 1 | Tempat kerja AI sementara, jadi proyeknya butuh rumah tetap |
+| Lukisan bergaya kartun: orang, hewan, atau pemandangan yang sederhana dan enak dilihat | Tidak perlu rinci, yang penting bagus dipandang |
+| Variasi harus dalam: banyak warna, motif, dan bentuk. Direncanakan sekarang, dibangun bertahap | Bisa diubah saja tidak cukup kalau pilihannya sedikit atau mirip |
+| Dokumen selalu diperbarui bersama tiap perubahan | Supaya tetap sistematis untuk siapa pun yang melanjutkan |
+| Dokumentasi harus cukup untuk diserahkan ke AI mana pun, di percakapan mana pun | Game dikerjakan banyak agen dan akan naik ke GitHub |
+| Hampir semua aset memakai resep yang bisa diubah: aturan, keluarga, baris | Murah, konsisten, dan detail bisa diubah di tengah jalan |
+| Wallpaper dan pernak-pernik beragam, seperti di Stardew | Menata ruangan jadi kegiatan sendiri |
+| Tidak ada bagian yang mengambang. Pot semak polos | Daun tanpa tangkai langsung terlihat aneh |
+| Gaya kamar baru jadi arah. Semua ruangan masuk game bersamaan | Kamar contoh jauh lebih bagus. Dua gaya bercampur akan terlihat rusak |
+| Kode dan nama berbahasa Inggris. Rancangan dan rencana tetap Indonesia | Kode dibaca agen mana pun, rancangan dibaca dan disetujui Ardy |
+| Lima suar, 20 halaman Logbook, enam alat | Empat terlalu sedikit untuk lima wilayah, tujuh terlalu panjang |
+| Rilis kecil, satu tempat jadi hidup tiap rilis | Tempat yang ada terasa kurang bervariasi |
+| Tiap benda yang terlihat punya fungsi | Seperti Stardew: tidak ada pajangan kosong |
+| Ruangan di dalam lebih luas daripada tampak luar | Butuh ruang untuk kegiatan dan menata barang |
+| Hanya ketukan di pintu yang memasukkan pemain | Mengetuk dinding tidak boleh tiba-tiba masuk |
+| Teks game berbahasa Inggris | Keputusan Ardy sejak Halcyon |
+
+## Sebelumnya, Desember 2026
+
+| Keputusan | Alasan |
+|---|---|
+| Kerusakan lambung dihapus | Menghukum, tidak menambah seru |
+| Bensin tetap ada, dibuat ringan | Memberi arti pada jarak tanpa membuat kesal |
+| Penumpang, gua, senjata, ternak, musim, memancing, menyelam, dan pet dipertahankan | Bagian paling seru. Halcyon jangan asal dipangkas |
+| Rumah Perahu jadi penerus Halcyon Drift. Halcyon dibiarkan apa adanya | Isi yang matang dipakai, kodenya tidak dicampur |
+| Kapal modular dengan aturan susunan | Bebas ditata, tapi tidak berantakan |
+| Kontrol sentuh: ketuk, tahan, usap. Tidak ada tombol arah di layar | Lebih alami di HP |
+| Karakter jadi kerangka bersendi, bukan lembar gambar | Gerakan halus, dan bisa dipakai semua tokoh |
+| Kepala tidak mengangguk tiap langkah. Badan sedikit condong saat berjalan | Mengangguk terlalu sering terasa tidak alami |
+| Canvas dan JavaScript biasa, tanpa mesin game | Ringan, langsung jalan di HP dan GitHub Pages |

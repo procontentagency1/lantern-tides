@@ -1,0 +1,88 @@
+/* Where the camera looks and how far it zooms. */
+'use strict';
+
+let screenW = 1,
+  screenH = 1,
+  scale = 1,
+  viewW = 1,
+  viewH = 1;
+function resizeCanvas() {
+  const d = Math.min(devicePixelRatio || 1, 2),
+    k = Math.min(1, (touch ? 1700 : 2000) / (Math.max(innerWidth, innerHeight) * d));
+  screenW = canvas.width = Math.round(innerWidth * d * k);
+  screenH = canvas.height = Math.round(innerHeight * d * k);
+}
+addEventListener('resize', resizeCanvas);
+resizeCanvas();
+function moveCamera(dt, snap) {
+  const s0 = screenH / VIEW_H,
+    wide = 1600 * s0 <= screenW * 1.02;
+  let tx, ty, z;
+  const px = player.x + (player.on === 'ship' ? ship.x : 0),
+    mid = ship.x + (sternX + bowX()) / 2;
+  const px0 = screenW / innerWidth,
+    small = innerHeight < 520,
+    fit = w => screenW / (w * s0); // fit(w): zoom that shows w units across
+  if (arranging) {
+    // ship sits in the space above the panel
+    const room = (innerHeight - $('build').offsetHeight - 24) * px0;
+    z = Math.min(1, fit(910 + extW()), room / (680 * s0));
+    tx = mid;
+    ty = 30 + VIEW_H / z / 2;
+  } else if (decorZone === 'deck') {
+    const top = small ? 44 : 60,
+      low = $('deco').offsetHeight + 20;
+    z = Math.min(1.5, fit(bowX() - sternX + 70));
+    tx = mid;
+    ty = DECK + 40 - ((innerHeight / 2 - low) * px0) / (s0 * z);
+    if (innerHeight - low - top < 200) ty += 14;
+  } else if (decorZone || player.room) {
+    // the open room fills what the signs leave free; on a narrow screen it follows the hero
+    const q = DECOR.frame(decorZone || player.room),
+      top = decorZone ? (small ? 46 : 20) : $('goal').offsetTop + $('goal').offsetHeight + 8,
+      low = decorZone ? (small ? 0 : $('deco').offsetHeight + 16) : 8,
+      down = decorZone && small ? $('deco').offsetHeight + 12 : low;
+    const css = Math.min(
+      (innerHeight - top - down) / (q.h + 8),
+      Math.max(innerWidth / (q.w + 24), decorZone ? 0 : innerWidth / 300),
+      3,
+    );
+    z = (css * px0) / s0;
+    const half = innerWidth / css / 2;
+    tx =
+      ship.x +
+      (half * 2 >= q.w ? q.x + q.w / 2 : clamp(player.x + player.dir * 20, q.x + half - 10, q.x + q.w - half + 10));
+    ty = q.y + q.h / 2 - (top - down) / 2 / css;
+  } else if (atHelm()) {
+    z = Math.min(1, fit(860));
+    tx = mid + ship.v * 0.5;
+    if (!wide) tx = mid + ship.v * 0.3 + (screenW / (s0 * z) < 1000 ? 60 : 0);
+    ty = 449;
+  } else if (!hasMoved && wide && !ship.thr && player.on === 'ship') {
+    z = 1;
+    tx = ship.x + 800;
+    ty = 449;
+  } // opening shot = the picture
+  else {
+    z = Math.min(small ? 1.6 : player.on === 'land' ? 1.2 : 1.28, fit(520));
+    tx = px + player.dir * 30 + ship.v * 0.22;
+    ty = player.y - (small ? 60 : 100);
+  }
+  if (!arranging && !player.room && !decorZone) z = Math.max(z * userZoom, fit(2600));
+  const h = VIEW_H / z;
+  if (!arranging && !player.room && !decorZone) ty = h >= VIEW_H ? h / 2 : clamp(ty, h / 2 - 0, VIEW_H - h / 2); // tall phones get extra water, where the thumbs are
+  if (atHelm()) {
+    const px = (s0 * z * innerWidth) / screenW,
+      low = ty + h / 2 - ($('helm').offsetHeight + 26) / px;
+    if (low < 796) ty += 796 - low;
+  } // keep the drifting things above the helm panel
+  const k = snap ? 1 : 1 - Math.exp(-dt * 3.2),
+    kx = snap ? 1 : 1 - Math.exp(-dt * 4.5);
+  camera.x += ship.v * dt * (player.on === 'ship' && !snap ? 1 : 0);
+  camera.x = lerp(camera.x, tx, kx);
+  camera.y = lerp(camera.y, ty, k);
+  camera.z = lerp(camera.z, z, k);
+  scale = s0 * camera.z;
+  viewW = screenW / scale;
+  viewH = screenH / scale;
+}

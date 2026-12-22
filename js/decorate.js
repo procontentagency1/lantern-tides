@@ -1,0 +1,207 @@
+/* Decorate: drag things about in a room or on the deck. */
+'use strict';
+
+/* ================= DECORATE: drag things about in a room or on the deck =================
+   A picked-up thing takes along whatever stands on it. It drops onto the nearest surface below the finger. */
+let decorZone = null,
+  selectedThing = null,
+  thingDrag = null,
+  decorUndo = [];
+const decorMessage = (s, bad) => {
+  $('dMsg').textContent = s;
+  $('dBar').classList.toggle('bad', !!bad);
+};
+const thingName = o => DECOR.THINGS[o.i].n;
+function setDecorate(r) {
+  if (r === decorZone) return;
+  fingers.clear();
+  hold = null;
+  stopTrip();
+  HERO.cancel();
+  selectedThing = thingDrag = null;
+  decorUndo = [];
+  decorZone = r;
+  document.body.classList.toggle('building', !!r);
+  $('deco').hidden = !r;
+  if (r) {
+    DECOR.list(r);
+    toastTime = 0.01;
+    ship.thr = 0;
+    decorMessage(
+      touch ? 'Drag anything. Tap a thing below to take it out.' : 'Drag anything. Click a thing below to take it out.',
+    );
+    fillShelf();
+  } else {
+    shipDirty = true;
+    saveGame();
+    canvas.focus();
+  }
+}
+const rememberDecor = () => {
+  decorUndo.push(JSON.stringify(DECOR.pack()));
+  if (decorUndo.length > 30) decorUndo.shift();
+};
+function fillShelf() {
+  const S = DECOR.stash,
+    L = Object.keys(S);
+  $('dlist').innerHTML = L.length ? '' : '<p>Nothing in store. Make more at a toolbox or workbench.</p>';
+  for (const i of L) {
+    const b = document.createElement('button');
+    b.className = 'card';
+    b.innerHTML = `${DECOR.thumb(i, 54)}<small>${DECOR.THINGS[i].n}${S[i] > 1 ? ` (${S[i]})` : ''}</small>`;
+    $('dlist').append(b);
+    b.onclick = () => takeOut(i);
+  }
+  $('dTurn').disabled = $('dStore').disabled = !selectedThing;
+  $('dUndo').disabled = !decorUndo.length;
+}
+/* out of store: into the free spot nearest the middle of the view */
+function takeOut(i) {
+  const Z = DECOR.zone(decorZone),
+    L = DECOR.list(decorZone),
+    w = DECOR.w({ i }),
+    mid = camera.x - ship.x - Z.x0 - w / 2;
+  let best = null;
+  rememberDecor();
+  for (const y0 of [150, 104, 40]) {
+    for (let d = 0; d < 460 && !best; d += 6)
+      for (const s of [1, -1]) {
+        const o = { i, x: Math.round((mid + d * s) / 2) * 2, y: y0 };
+        o.y = DECOR.rest(Z, o);
+        if (!DECOR.blocked(Z, o)) {
+          best = o;
+          break;
+        }
+      }
+    if (best) break;
+  }
+  if (!best) {
+    decorUndo.pop();
+    return decorMessage(
+      decorZone === 'deck' && 'wall ceil'.includes(DECOR.THINGS[i].t)
+        ? 'That needs a wall. Try it in a room.'
+        : 'No free spot. Move something aside first.',
+      true,
+    );
+  }
+  L.push(best);
+  if (--DECOR.stash[i] < 1) delete DECOR.stash[i];
+  selectedThing = best;
+  shipDirty = true;
+  decorMessage(`${thingName(best)} is out. Drag it where you like.`);
+  fillShelf();
+  saveGame();
+}
+function moveThing(cx, cy) {
+  const [x, y] = toShip(cx, cy),
+    Z = DECOR.zone(decorZone),
+    o = thingDrag.o;
+  o.x = Math.round(clamp(x - Z.x0 - thingDrag.gx, Z.a, Z.b - DECOR.w(o)) / 2) * 2;
+  o.y = Z.y0 - y - thingDrag.gy;
+  o.y = DECOR.rest(Z, o, [o, ...thingDrag.up.map(u => u[0])]);
+  for (const [q, dx, dy] of thingDrag.up) {
+    q.x = o.x + dx;
+    q.y = o.y + dy;
+  }
+  thingDrag.err = DECOR.blocked(Z, o, [o, ...thingDrag.up.map(u => u[0])]);
+  thingDrag.moved = true;
+  decorMessage(thingDrag.err || thingName(o), !!thingDrag.err);
+  if (decorZone === 'deck') shipDirty = true;
+}
+function drawMarks() {
+  const Z = DECOR.zone(decorZone),
+    box = (o, c, w) => {
+      ctx.strokeStyle = c;
+      ctx.lineWidth = w;
+      ctx.beginPath();
+      ctx.roundRect(Z.x0 + o.x - 3, Z.y0 - o.y - DECOR.h(o) - 3, DECOR.w(o) + 6, DECOR.h(o) + 6, 5);
+      ctx.stroke();
+    };
+  ctx.globalAlpha = 0.5;
+  for (const o of DECOR.list(decorZone)) if (o !== selectedThing) box(o, '#fff', 1);
+  ctx.globalAlpha = 1;
+  if (selectedThing) box(selectedThing, thingDrag?.err ? '#ff5a48' : '#ffd84a', 3);
+}
+canvas.addEventListener('pointerdown', e => {
+  if (!decorZone || !e.isPrimary) return;
+  const [x, y] = toShip(e.clientX, e.clientY),
+    Z = DECOR.zone(decorZone),
+    o = DECOR.find(decorZone, x, y, clamp((12 * screenW) / innerWidth / scale, 6, 20));
+  selectedThing = o || null;
+  fillShelf();
+  if (!o) return decorMessage('Drag anything to move it.');
+  canvas.setPointerCapture(e.pointerId);
+  rememberDecor();
+  decorMessage(`${thingName(o)} selected.`);
+  thingDrag = {
+    o,
+    gx: x - Z.x0 - o.x,
+    gy: Z.y0 - y - o.y,
+    from: [o.x, o.y],
+    up: DECOR.riders(Z, o).map(q => [q, q.x - o.x, q.y - o.y]),
+    sx: e.clientX,
+    sy: e.clientY,
+  };
+});
+canvas.addEventListener('pointermove', e => {
+  if (
+    thingDrag &&
+    e.isPrimary &&
+    (thingDrag.moved || Math.hypot(e.clientX - thingDrag.sx, e.clientY - thingDrag.sy) > 5)
+  )
+    moveThing(e.clientX, e.clientY);
+});
+const dropThing = e => {
+  if (!thingDrag || !e.isPrimary) return;
+  const d = thingDrag;
+  thingDrag = null;
+  if (!d.moved) {
+    decorUndo.pop();
+    return fillShelf();
+  }
+  if (d.err) {
+    [d.o.x, d.o.y] = d.from;
+    for (const [q, dx, dy] of d.up) {
+      q.x = d.o.x + dx;
+      q.y = d.o.y + dy;
+    }
+    decorUndo.pop();
+    decorMessage(`${d.err} Back where it was.`, true);
+  } else decorMessage(`${thingName(d.o)} is in place.`);
+  if (decorZone === 'deck') shipDirty = true;
+  fillShelf();
+  saveGame();
+};
+canvas.addEventListener('pointerup', dropThing);
+canvas.addEventListener('pointercancel', dropThing);
+$('dTurn').onclick = () => {
+  if (!selectedThing) return;
+  rememberDecor();
+  selectedThing.f ? delete selectedThing.f : (selectedThing.f = 1);
+  shipDirty = true;
+  fillShelf();
+  saveGame();
+};
+$('dStore').onclick = () => {
+  if (!selectedThing) return;
+  if (DECOR.THINGS[selectedThing.i].keep)
+    return decorMessage(`The ${thingName(selectedThing).toLowerCase()} can move, but this room needs it.`, true);
+  rememberDecor();
+  DECOR.store(DECOR.zone(decorZone), selectedThing);
+  decorMessage(`${thingName(selectedThing)} is in store.`);
+  selectedThing = null;
+  shipDirty = true;
+  fillShelf();
+  saveGame();
+};
+$('dUndo').onclick = () => {
+  const h = decorUndo.pop();
+  if (!h) return;
+  DECOR.load(JSON.parse(h));
+  selectedThing = null;
+  shipDirty = true;
+  fillShelf();
+  decorMessage('Undone.');
+  saveGame();
+};
+$('dDone').onclick = () => setDecorate(null);

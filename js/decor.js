@@ -1,0 +1,665 @@
+/* Things in the rooms and on the deck: where they stand, how they are placed, and what each one does.
+   The rule of this file: nothing is only decoration. Every row in THINGS has something to do when you touch it.
+   A thing is { i, x, y, ... }: x = left edge inside its room (or ship-local x on the deck), y = height of its foot above the floor line. */
+'use strict';
+const DECOR = (() => {
+  const { pad: PAD, k: K, G, at: ART } = DECOR_ART;
+  /* t: floor, rug, wall, ceil, top (stands on a surface or the floor). do: what a touch does. top: things can stand on it */
+  const T = (n, t, act, o) => ({ n, t, do: act, ...o });
+  const THINGS = {
+    stove: T('Stove', 'floor', 'cook', { keep: 1 }),
+    hood: T('Stove hood', 'wall', 'light', { glow: [38, 34, 60] }),
+    pans: T('Copper pans', 'wall', 'cook'),
+    counter: T('Counter', 'floor', 'put', { top: 1 }),
+    winK: T('Kitchen window', 'wall', 'window', { pane: [9, 8, 46, 36] }),
+    winB: T('Curtained window', 'wall', 'window', { pane: [34, 15, 48, 40] }),
+    window: T('Window', 'wall', 'window', { pane: [8, 4, 42, 34] }),
+    jars: T('Spice shelf', 'wall', 'spice'),
+    jarshelf: T('Jar shelf', 'wall', 'spice'),
+    rack: T('Pantry rack', 'floor', 'spice'),
+    crock: T('Spoon crock', 'top', 'spice'),
+    bread: T('Fresh bread', 'top', 'snack', { eat: 6 }),
+    fruit: T('Fruit bowl', 'top', 'snack', { eat: 8 }),
+    table: T('Table', 'floor', 'put', { top: 1, meal: 1 }),
+    chair: T('Chair', 'floor', 'sit', { seat: 24 }),
+    stool: T('Stool', 'floor', 'sit', { seat: 24 }),
+    armchair: T('Armchair', 'floor', 'sit', { seat: 22 }),
+    bench: T('Bench', 'floor', 'sit', { seat: 19 }),
+    deckchair: T('Deck chair', 'floor', 'sit', { seat: 19 }),
+    bookcase: T('Bookcase', 'floor', 'read', { top: 1 }),
+    books: T('Pile of books', 'top', 'read'),
+    openbook: T('Wren’s logbook', 'top', 'journal'),
+    map: T('Sea map', 'wall', 'map', { keep: 1 }),
+    globe: T('Globe', 'top', 'map'),
+    desk: T('Desk', 'floor', 'journal', { top: 1 }),
+    bed: T('Bed', 'floor', 'sleep', { keep: 1 }),
+    nightstand: T('Nightstand', 'floor', 'drawer', { top: 1 }),
+    painting: T('Painting', 'wall', 'memory'),
+    clock: T('Clock', 'wall', 'wait'),
+    rugR: T('Round rug', 'rug', 'rug'),
+    rugT: T('Teal rug', 'rug', 'rug'),
+    hanglamp: T('Hanging lamp', 'ceil', 'light', { off: 1, glow: [11.5, 31, 120] }),
+    floorlamp: T('Floor lamp', 'floor', 'light', { off: 1, glow: [18, 18, 110] }),
+    tablelamp: T('Table lamp', 'top', 'light', { off: 1, glow: [14, 11, 74] }),
+    lantern: T('Lantern post', 'floor', 'light', { off: 1, glow: [15, 15, 92] }),
+    workbench: T('Workbench', 'floor', 'craft', { top: 1, keep: 1 }),
+    toolboard: T('Tool board', 'wall', 'craft'),
+    toolbox: T('Toolbox', 'top', 'craft'),
+    blueprint: T('Blueprint', 'top', 'arrange'),
+    bigcrate: T('Storage crate', 'floor', 'chest', { top: 1 }),
+    smallcrate: T('Small crate', 'top', 'chest', { top: 1 }),
+    barrel: T('Rain barrel', 'floor', 'barrel', { top: 1 }),
+    ring: T('Life ring', 'wall', 'ring'),
+    trough: T('Planting trough', 'floor', 'grow', { keep: 1 }),
+    plank: T('Wall shelf', 'wall', 'put', { top: 1 }),
+    can: T('Watering can', 'top', 'canful'),
+    bigplant: T('Potted bush', 'floor', 'plant'),
+    smallplant: T('Potted plant', 'top', 'plant'),
+    tree: T('Potted tree', 'floor', 'plant'),
+    flowerbox: T('Flower box', 'top', 'plant'),
+  };
+  const ROOM = {
+      kitchen: [440, 380],
+      library: [440, 60],
+      bedroom: [440, 380],
+      greenhouse: [440, 60],
+      workshop: [440, 380],
+      storeroom: [300, 250],
+    },
+    RH = 210,
+    SINK = 6,
+    FOOT = 10,
+    TALL = 184; // width and door of each room from inside
+  const START = {
+    kitchen:
+      'stove 12,hood 16 114,pans 103 116,counter 99,winK 143 80,bread 108 60,fruit 170 60,chair 203,table 244,crock 280 60,jars 238 96,hanglamp 221 150',
+    library:
+      'bookcase 100,bookcase 171,hanglamp 246 150,map 260 92,desk 262,globe 270 60,openbook 304 60,rugT 296,armchair 352,clock 368 100',
+    bedroom:
+      'winB 14 44,bigplant 40,nightstand 149,tablelamp 152 60,books 184 60,rugR 184,bed 208,painting 256 98,hanglamp 312 150',
+    greenhouse:
+      'can 98,trough 134,hanglamp 194 150,plank 290 92,smallplant 292 120,smallplant 334 120,bigplant 286,tree 362',
+    workshop:
+      'toolboard 24 62,workbench 18,blueprint 36 60,toolbox 112 60,window 166 84,bigcrate 160,smallcrate 164 60,rack 214,stool 266,hanglamp 246 150',
+    storeroom: 'jarshelf 12 104,bigcrate 12,smallcrate 16 60,barrel 62,ring 118 84,rack 108,hanglamp 192 150',
+    deck: '',
+  };
+  const CRAFT = {
+    plank: { wood: 1 },
+    stool: { wood: 2 },
+    smallcrate: { wood: 2 },
+    chair: { wood: 3, kelp: 1 },
+    bench: { wood: 4 },
+    deckchair: { wood: 3, kelp: 2 },
+    table: { wood: 4 },
+    flowerbox: { wood: 2, s_radish: 1 },
+    barrel: { wood: 3, scrap: 1 },
+    tablelamp: { wood: 1, glass: 1 },
+    lantern: { wood: 2, scrap: 1, glass: 1 },
+    clock: { wood: 1, scrap: 2 },
+    rugT: { kelp: 5 },
+    bookcase: { wood: 6 },
+  };
+  const GIFTS = { toolbox: 1, deckchair: 1, lantern: 1, flowerbox: 1, stool: 1, smallplant: 1, hanglamp: 1 };
+  const BOOKS = [
+    'Tides for Beginners: “What the sea takes from one quay it leaves by another. Look again every morning.”',
+    'The Patient Gardener: “A radish wants four wet nights, a lettuce five, a potato six. None of them minds waiting a day.”',
+    'Harbor Kitchens: “Two mushrooms and one radish. That is all a good stew asks for.”',
+    'Boats and Balance: “Three floors and no more. The fourth one is for gulls.”',
+    'Shell Islet, a Short Guide: “Clams along the sand, and nobody to argue over them.”',
+    'A Sailor’s Table: “Leave a cooked dish on the table at night. Breakfast is half the voyage.”',
+    'Rainwater: “A barrel by the plants saves the arms.”',
+    'Notes on Furniture: “A chair nobody sits in is only firewood with ambition.”',
+  ];
+  const MEMORY = [
+    '“The far hills, from the bow. I painted the snow twice, because Salma laughed at the first one.”',
+    '“I was never sure about the clouds. The hills I got right.”',
+  ];
+
+  let host = null,
+    zones = {},
+    stash = {};
+  const D = o => THINGS[o.i],
+    w = o => ART[o.i][4],
+    h = o => ART[o.i][5],
+    mid = o => o.x + w(o) / 2,
+    lit = o => D(o).do === 'light' && !o.off;
+  const isRoom = t => !!ROOM[t],
+    roomW = t => ROOM[t][0],
+    left = r => host.roomX(r) + host.ROOMS[r.t].door - ROOM[r.t][1];
+  /* a zone is a place that holds things: one room, or the deck */
+  const zone = r =>
+    r === 'deck'
+      ? { k: 'deck', deck: true, x0: 0, y0: host.DECK - 1, a: host.sternX + 4, b: host.bowX() - 8 }
+      : { k: r.k, r, x0: left(r), y0: host.roomY(r) - FOOT, a: 8, b: roomW(r.t) - 8, door: ROOM[r.t][1] };
+  const list = r => {
+    const k = r === 'deck' ? 'deck' : r.k;
+    if (!zones[k]) {
+      zones[k] = [];
+      const Z = zone(r);
+      for (const s of (START[r === 'deck' ? 'deck' : r.t] || '').split(',').filter(Boolean)) {
+        const [i, x, y] = s.split(' '),
+          o = { i, x: +x, y: +y || 0 };
+        o.y = rest(Z, o);
+        zones[k].push(o);
+      }
+    }
+    return zones[k];
+  };
+  const everywhere = () => [...host.ship.rooms.filter(r => isRoom(r.t)), 'deck'];
+  const has = (i, at) => (at ? [at] : everywhere()).some(r => list(r).some(o => o.i === i));
+
+  /* ---------- placing ---------- */
+  const over = (a, b, c, d) => Math.min(b, d) - Math.max(a, c);
+  const surfaces = (Z, skip) => (zones[Z.k] || []).filter(o => D(o).top && !skip.includes(o));
+  function rest(Z, o, skip = [o]) {
+    // the height a thing comes to rest at
+    const t = D(o).t;
+    if (t === 'floor') return 0;
+    if (t === 'rug') return -11;
+    if (t === 'ceil') return TALL - h(o);
+    if (t === 'wall') return Math.max(18, Math.min(TALL - 2 - h(o), o.y));
+    let y = 0;
+    for (const s of surfaces(Z, skip)) {
+      const top = s.y + h(s) - (s.i === 'plank' ? 9 : 1);
+      if (mid(o) > s.x && mid(o) < s.x + w(s) && top <= o.y + 14 && top > y) y = top;
+    }
+    return y;
+  }
+  function blocked(Z, o, skip = [o]) {
+    const t = D(o).t,
+      a = o.x,
+      b = o.x + w(o);
+    if (a < Z.a - 1 || b > Z.b + 1) return 'That is outside the walls.';
+    if (Z.deck) {
+      if (t === 'wall' || t === 'ceil') return 'That needs a wall. Try it in a room.';
+      if (t !== 'rug')
+        for (const [x, r, s] of host.lanes()) if (over(a, b, x - r, x + r) > 0) return `Keep the ${s} clear.`;
+    } else if (t !== 'rug' && t !== 'ceil' && over(a, b, Z.door - 33, Z.door + 33) > 0 && o.y < 122)
+      return 'Keep the door clear.';
+    for (const q of zones[Z.k]) {
+      if (skip.includes(q)) continue;
+      const u = D(q).t,
+        x = over(a, b, q.x, q.x + w(q)),
+        y = over(o.y, o.y + h(o), q.y, q.y + h(q)),
+        hang = s => s === 'wall' || s === 'ceil';
+      if (
+        hang(t) && hang(u)
+          ? x > 2 && y > 2
+          : t === 'rug' && u === 'rug'
+            ? x > 6
+            : !hang(t) && !hang(u) && t !== 'rug' && u !== 'rug' && x > 3 && Math.abs(o.y - q.y) < 2
+      )
+        return 'That spot is taken.';
+    }
+    return '';
+  }
+  const riders = (Z, s) => {
+    if (!D(s).top) return [];
+    const top = s.y + h(s) - (s.i === 'plank' ? 9 : 1),
+      L = zones[Z.k].filter(
+        o => o !== s && D(o).t === 'top' && Math.abs(o.y - top) < 2 && mid(o) > s.x && mid(o) < s.x + w(s),
+      );
+    return L.concat(...L.map(o => riders(Z, o)));
+  };
+  const keepGoods = o => {
+    if (o.h) {
+      host.give(o.h);
+      delete o.h;
+    }
+    if (o.b) {
+      for (const k in o.b) host.give(k, o.b[k]);
+      delete o.b;
+    }
+  };
+  function store(Z, o) {
+    const L = zones[Z.k];
+    for (const q of [o, ...riders(Z, o)]) {
+      keepGoods(q);
+      L.splice(L.indexOf(q), 1);
+      stash[q.i] = (stash[q.i] || 0) + 1;
+    }
+  }
+  function clearDeck() {
+    const Z = zone('deck');
+    let n = 0;
+    for (const o of [...list('deck')])
+      if (zones.deck.includes(o) && blocked(Z, o)) {
+        store(Z, o);
+        n++;
+      }
+    return n;
+  }
+
+  /* ---------- drawing ---------- */
+  const spr = (c, n, x, y, flip) => {
+    const q = ART[n],
+      W = q[2] / K,
+      H = q[3] / K;
+    if (!flip) return c.drawImage(host.images.decor, q[0], q[1], q[2], q[3], x - PAD, y - PAD, W, H);
+    c.save();
+    c.translate(x + q[4] + PAD, y - PAD);
+    c.scale(-1, 1);
+    c.drawImage(host.images.decor, q[0], q[1], q[2], q[3], 0, 0, W, H);
+    c.restore();
+  };
+  const RANK = { rug: 0, wall: 1, ceil: 2, floor: 3, top: 4 };
+  const order = L => [...L].sort((a, b) => RANK[D(a).t] - RANK[D(b).t] || a.y - b.y);
+  function one(c, Z, o) {
+    const x = Z.x0 + o.x,
+      y = Z.y0 - o.y - h(o);
+    spr(c, o.off && D(o).off ? o.i + '_off' : o.i, x, y, o.f);
+    if (o.i === 'trough') host.beds(c, x, y, G);
+    if (o.i === 'clock') {
+      const t = host.world.hour,
+        m = (a, l, v) => {
+          c.lineWidth = v;
+          c.beginPath();
+          c.moveTo(x + 19.5, y + 19.5);
+          c.lineTo(x + 19.5 + Math.sin(a) * l, y + 19.5 - Math.cos(a) * l);
+          c.stroke();
+        };
+      c.strokeStyle = '#43261a';
+      c.lineCap = 'round';
+      m((t / 12) * 6.2832, 6.5, 2);
+      m((t % 1) * 6.2832, 10, 1.3);
+    }
+    if (o.h) host.pic(c, o.h, x + w(o) / 2, y - 11 + (o.i === 'plank' ? 2 : 0), 28);
+  }
+  const draw = (c, r) => {
+    const Z = zone(r);
+    for (const o of order(list(r))) one(c, Z, o);
+  };
+  /* the room opens out from its own wall when you step in: k runs from 0 (closed) to 1 */
+  function inside(c, r, k) {
+    const Z = zone(r),
+      W = roomW(r.t),
+      m = host.ROOMS[r.t],
+      e = 1 - (1 - k) ** 3,
+      y1 = host.roomY(r) + SINK,
+      y0 = y1 - RH,
+      a = host.roomX(r),
+      mixv = (p, q) => p + (q - p) * e;
+    const cx = mixv(a, Z.x0),
+      cw = mixv(m.w * host.CELL, W),
+      cy = mixv(host.roomY(r) - host.FLOOR, y0),
+      ch = y1 - cy;
+    c.save();
+    c.globalAlpha = Math.min(1, k * 2.2);
+    c.fillStyle = '#3a2015';
+    c.fillRect(cx - 4, cy - 4, cw + 8, ch + 8);
+    c.beginPath();
+    c.rect(cx, cy, cw, ch);
+    c.clip();
+    c.drawImage(host.images['inside_' + r.t], Z.x0, y0, W, RH);
+    draw(c, r);
+    if (r.t === 'kitchen' && host.broken()) {
+      const s = list(r).find(o => o.i === 'stove');
+      if (s) {
+        c.fillStyle = '#17151b';
+        c.fillRect(Z.x0 + s.x + 12.5 * G, Z.y0 - h(s) + 41.5 * G, 33 * G, 21 * G);
+      }
+      spr(c, 'cobweb', Z.x0 + 8, y0 + 9);
+      spr(c, 'wreck', Z.x0 + 196, y1 - 56);
+      c.globalCompositeOperation = 'saturation';
+      c.globalAlpha = 0.62;
+      c.fillStyle = '#808080';
+      c.fillRect(cx, cy, cw, ch);
+      c.globalCompositeOperation = 'multiply';
+      c.globalAlpha = 0.8;
+      c.fillStyle = '#8d90b4';
+      c.fillRect(cx, cy, cw, ch);
+    }
+    c.restore();
+  }
+  const frame = r => ({ x: left(r), y: host.roomY(r) + SINK - RH, w: roomW(r.t), h: RH });
+  const lights = r => {
+    const Z = zone(r);
+    return list(r)
+      .filter(o => lit(o) && D(o).glow)
+      .map(o => {
+        const g = D(o).glow;
+        return [Z.x0 + o.x + g[0], Z.y0 - o.y - h(o) + g[1], g[2]];
+      });
+  };
+  const panes = r => {
+    const Z = zone(r);
+    return list(r)
+      .filter(o => D(o).pane)
+      .map(o => {
+        const q = D(o).pane.map(v => v * G);
+        return [Z.x0 + o.x + q[0], Z.y0 - o.y - h(o) + q[1], q[2], q[3]];
+      });
+  };
+
+  /* what is under this point? small things on top win over what they stand on */
+  function find(r, x, y, slack = 5) {
+    const Z = zone(r),
+      L = order(list(r)).reverse(),
+      lx = x - Z.x0,
+      ly = Z.y0 - y;
+    const hit = m =>
+      L.find(
+        o => lx > o.x - m && lx < o.x + w(o) + m && ly > o.y - m && ly < o.y + h(o) + m + (o.i === 'trough' ? 42 : 0),
+      );
+    return hit(0) || hit(slack);
+  }
+
+  /* ---------- what each thing does. x = where to stand ---------- */
+  const today = () => (host.state().day.u ||= {}),
+    uid = (r, o) => (r === 'deck' ? 'deck' : r.k) + Math.round(o.x) + o.i;
+  const line = (L, r, o) => {
+    const n = host.state().n + list(r).indexOf(o) + (o.n = (o.n || 0) + 1);
+    return L[n % L.length];
+  };
+  function water(r, o) {
+    const S = host.state();
+    if (o.w === S.n) return host.toast('Already watered today.');
+    o.w = S.n;
+    o.g = (o.g || 0) + 1;
+    const Z = zone(r);
+    host.drops(Z.x0 + mid(o), Z.y0 - o.y - h(o) * 0.6, 26);
+    if (o.g >= 3) {
+      o.g = 0;
+      const k = ['s_radish', 's_lettuce', 's_potato'][(S.n + Math.round(o.x)) % 3];
+      host.gain(k, 1, Z.x0 + mid(o), Z.y0 - o.y - h(o) - 14, 1);
+      host.toast('It has gone to seed. You save the seeds.');
+    } else
+      host.toast(
+        o.g === 1
+          ? 'It perks right up. Two more days of water and it goes to seed.'
+          : 'New leaves. One more day of water.',
+      );
+    host.save();
+  }
+  const DO = {
+    cook: r => host.USE.cook(r),
+    map: () => host.USE.map(),
+    sleep: () => ({ ...host.USE.sleep(), act: 'yawn' }),
+    grow: r => host.USE.grow(r),
+    arrange: () => host.USE.build(),
+    journal: () => ({ s: 'Open the logbook', act: 'look', f: host.journal }),
+    light: (r, o) => ({
+      s: o.off ? 'Light the lamp' : 'Put out the lamp',
+      act: 'reach',
+      f: () => {
+        o.off ? delete o.off : (o.off = 1);
+        if (r === 'deck') host.redraw();
+        host.save();
+      },
+    }),
+    sit: (r, o) => ({
+      s: 'Sit down',
+      x: mid(o),
+      f: () => {
+        const Z = zone(r);
+        host.sit(Z.x0 + mid(o), Z.y0, D(o).seat * G, o.f ? -1 : 1);
+      },
+    }),
+    read: (r, o) => ({
+      s: 'Read something',
+      act: 'look',
+      f: () => host.open(`<h2>${D(o).n}</h2><p>${line(BOOKS, r, o)}</p>`),
+    }),
+    memory: (r, o) => ({
+      s: 'Look at the painting',
+      act: 'look',
+      f: () => host.open(`<h2>A painting by Wren</h2><p>${line(MEMORY, r, o)}</p>`),
+    }),
+    window: (r, o) => ({ s: 'Look outside', act: 'look', f: () => host.toast(host.lookout(), 4.5) }),
+    wait: () => ({ s: 'Wait an hour', act: 'look', f: host.wait }),
+    spice: () => ({
+      s: today().spice ? 'Seasoned for today' : 'Take a pinch of spice',
+      act: 'reach',
+      f: () => {
+        const u = today();
+        if (u.spice) return host.toast('One pinch a day is plenty.');
+        u.spice = 1;
+        host.save();
+        host.toast('In your pocket. The next dish you cook gives 8 energy while you taste it.', 4);
+      },
+    }),
+    snack: (r, o) => ({
+      s: 'Have a bite',
+      act: 'reach',
+      f: () => {
+        const u = today(),
+          k = uid(r, o);
+        if (u[k]) return host.toast('Leave some for tomorrow.');
+        if (!host.feed(D(o).eat)) return host.toast('Not hungry right now.');
+        u[k] = 1;
+        host.save();
+        host.toast(`+${D(o).eat} energy.`);
+      },
+    }),
+    drawer: (r, o) => ({
+      s: 'Open the drawer',
+      act: 'reach',
+      f: () => {
+        const S = host.state();
+        if (!S.seen.drawer) {
+          S.seen.drawer = 1;
+          host.give('coins', 15);
+          host.save();
+          return host.open(
+            '<h2>In the drawer</h2><p>A button, a stub of candle, and fifteen coins wrapped in paper.</p><p>“For the day you forget to go to market. It happens to every captain.”</p><p class="sig">Grandpa Wren</p>',
+          );
+        }
+        DO.chest(r, o).f();
+      },
+    }),
+    put: (r, o) => ({
+      s: o.h ? 'Take it back' : 'Put something on it',
+      act: 'reach',
+      f: () => {
+        if (o.h) {
+          host.give(o.h);
+          delete o.h;
+          if (r === 'deck') host.redraw();
+          return host.save();
+        }
+        const L = host.goods();
+        host.open(
+          `<h2>${D(o).n}</h2><p>${D(o).meal ? 'Leave a cooked dish here overnight and it becomes tomorrow’s breakfast: extra energy in the morning.' : 'Show off a good find, or keep it close at hand.'}</p>${L.length ? L.map(k => host.row(k, '', host.btn(k, 'Put here'))).join('') : '<p>Your bag has nothing to put here yet.</p>'}`,
+          k => {
+            host.take(k);
+            o.h = k;
+            if (r === 'deck') host.redraw();
+            host.save();
+            host.close();
+          },
+        );
+      },
+    }),
+    chest: (r, o) => ({
+      s: 'Open ' + (o.i === 'nightstand' ? 'the drawer' : 'the crate'),
+      act: 'reach',
+      f: () => {
+        const go = () => {
+          const B = (o.b ||= {}),
+            L = host.goods(true),
+            C = Object.keys(B);
+          host.open(
+            `<h2>${D(o).n}</h2><h3>In here</h3>${C.length ? C.map(k => host.row(k, `${B[k]} inside`, host.btn('out ' + k, 'Take'))).join('') : '<p>Empty.</p>'}<h3>In your bag</h3>${L.length ? L.map(k => host.row(k, '', host.btn('in ' + k, 'Put in'))).join('') : '<p>Nothing.</p>'}`,
+            a => {
+              const [v, k] = a.split(' '),
+                n = v === 'in' ? host.has(k) : B[k];
+              if (v === 'in') {
+                host.take(k, n);
+                B[k] = (B[k] || 0) + n;
+              } else {
+                host.give(k, n);
+                delete B[k];
+              }
+              host.save();
+              go();
+            },
+          );
+        };
+        go();
+      },
+    }),
+    plant: (r, o) => ({
+      s: o.w === host.state().n ? 'Watered today' : 'Water it',
+      act: o.w === host.state().n ? null : 'pour',
+      f: () => water(r, o),
+    }),
+    canful: r => ({
+      s: 'Water every pot here',
+      act: 'pour',
+      f: () => {
+        const L = list(r).filter(o => D(o).do === 'plant' && o.w !== host.state().n);
+        if (!L.length) return host.toast('Nothing in here needs water.');
+        L.forEach(o => water(r, o));
+      },
+    }),
+    craft: () => ({ s: 'Make something', act: 'look', f: craft }),
+    rug: r => ({
+      s: '',
+      f: () =>
+        host.toast(
+          r !== 'deck' && r.t === 'bedroom'
+            ? 'Warm feet in the morning: you wake with 3 more energy.'
+            : 'A rug in the bedroom gives you 3 more energy each morning.',
+          4,
+        ),
+    }),
+    barrel: () => ({
+      s: 'Rain barrel',
+      act: 'look',
+      f: () =>
+        host.toast(
+          saves()
+            ? 'Full to the brim. Watering the trough costs no energy.'
+            : 'Put it on the deck or in the greenhouse, and watering the trough costs no energy.',
+          4.5,
+        ),
+    }),
+    ring: () => ({
+      s: 'Life ring',
+      act: 'look',
+      f: () => host.toast('A good long line on it. While it hangs aboard you can hook things from farther away.', 4.5),
+    }),
+  };
+  const saves = () => has('barrel', 'deck') || host.ship.rooms.some(r => r.t === 'greenhouse' && has('barrel', r));
+  function craft() {
+    host.open(
+      `<h2>Make something</h2><p>Finished things go into your Decorate list.</p>${Object.entries(CRAFT)
+        .map(
+          ([i, need]) =>
+            `<div class="row">${thumb(i, 46)}<div><b>${THINGS[i].n}${stash[i] ? ` <small>×${stash[i]}</small>` : ''}</b><small>${HINT[THINGS[i].do] || ''}</small><div>${host.parts(need)}</div></div><span>${host.btn(i, 'Make', !host.all(need), true)}</span></div>`,
+        )
+        .join('')}`,
+      i => {
+        for (const [k, n] of Object.entries(CRAFT[i])) host.take(k, n);
+        stash[i] = (stash[i] || 0) + 1;
+        host.save();
+        host.toast(`${THINGS[i].n} made. Place it with Decorate.`);
+        craft();
+      },
+    );
+  }
+  const HINT = {
+    sit: 'Rest here to get energy back',
+    put: 'Holds things; a dish on a table is breakfast',
+    chest: 'Keeps things from your bag',
+    plant: 'Water it three days for free seeds',
+    barrel: 'Near the plants: watering is free',
+    light: 'Light for the night',
+    wait: 'Lets an hour go by',
+    rug: 'By the bed: 3 more energy each morning',
+    read: 'Tips from Wren’s books',
+  };
+  const thumb = (i, z) => {
+    const q = ART[i],
+      s = Math.min(z / q[4], z / q[5]) / K;
+    return `<i class="th" style="width:${z}px;height:${z}px"><i style="width:${q[4] * K}px;height:${q[5] * K}px;background-position:${-q[0] - PAD * K}px ${-q[1] - PAD * K}px;transform:translate(-50%,-50%) scale(${s})"></i></i>`;
+  };
+  function doing(r, o) {
+    const q = DO[D(o).do](r, o),
+      Z = zone(r);
+    return { ...q, at: Z.x0 + (q.x ?? mid(o)) };
+  }
+  /* the thing nearest to where the hero stands */
+  function near(r, px, reach = 20) {
+    const Z = zone(r);
+    let b = null,
+      m = 1e9;
+    for (const o of list(r)) {
+      const t = D(o).t;
+      if (t === 'rug' || t === 'ceil') continue;
+      const d =
+        Math.max(0, Math.abs(px - Z.x0 - mid(o)) - Math.max(0, w(o) / 2 - 16)) +
+        (D(o).do === 'sleep' || D(o).do === 'cook' || D(o).do === 'grow' ? -4 : 0) +
+        (t === 'wall' ? 5 : 0);
+      if (d < reach && d < m) {
+        m = d;
+        b = o;
+      }
+    }
+    return b;
+  }
+
+  function dawn() {
+    // breakfast from the table, warm feet from the rug
+    let e = 0;
+    const L = [];
+    for (const r of everywhere())
+      for (const o of list(r)) {
+        if (D(o).meal && o.h && host.dish(o.h)) {
+          const n = Math.round(host.dish(o.h) / 3);
+          e += n;
+          L.push([o.h, `Breakfast was waiting on the table: +${n} energy`]);
+          delete o.h;
+        }
+      }
+    if (host.ship.rooms.some(r => r.t === 'bedroom' && list(r).some(o => D(o).t === 'rug'))) e += 3;
+    return { e, L };
+  }
+  const load = d => {
+    zones = {};
+    stash = { ...GIFTS };
+    if (d && d.z) {
+      for (const k in d.z) zones[k] = d.z[k].filter(o => THINGS[o.i] && Number.isFinite(o.x) && Number.isFinite(o.y));
+      stash = {};
+      for (const i in d.s) if (THINGS[i] && d.s[i] > 0) stash[i] = d.s[i];
+    }
+  };
+  return {
+    THINGS,
+    CRAFT,
+    G,
+    init(x) {
+      host = x;
+    },
+    load,
+    pack: () => ({ z: zones, s: stash }),
+    list,
+    zone,
+    rest,
+    blocked,
+    riders,
+    store,
+    clearDeck,
+    draw,
+    one,
+    inside,
+    frame,
+    lights,
+    panes,
+    find,
+    doing,
+    near,
+    has,
+    saves,
+    dawn,
+    thumb,
+    w,
+    h,
+    isRoom,
+    craft,
+    get stash() {
+      return stash;
+    },
+  };
+})();

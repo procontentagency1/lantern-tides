@@ -1,0 +1,47 @@
+/* The keyboard. Touch and mouse are in touch.js. */
+'use strict';
+
+const held = {},
+  pressed = {};
+const KEY_MAP = {
+  ArrowLeft: 'left',
+  KeyA: 'left',
+  ArrowRight: 'right',
+  KeyD: 'right',
+  ShiftLeft: 'run',
+  ShiftRight: 'run',
+  ArrowUp: 'up',
+  KeyW: 'up',
+  ArrowDown: 'down',
+  KeyS: 'down',
+  Space: 'jump',
+  KeyE: 'act',
+  Enter: 'act',
+  KeyB: 'build',
+  Escape: 'esc',
+};
+const pressKey = k => {
+  if (!held[k]) pressed[k] = true;
+  held[k] = true;
+};
+addEventListener('keydown', e => {
+  const k = KEY_MAP[e.code];
+  if (!k || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!$('modal').hidden) {
+    if (k === 'esc') closeModal();
+    return;
+  }
+  if (e.target.closest?.('button') && (e.code === 'Enter' || e.code === 'Space')) return;
+  e.preventDefault();
+  if (!e.repeat) pressKey(k);
+});
+addEventListener('keyup', e => {
+  const k = KEY_MAP[e.code];
+  if (k) held[k] = false;
+});
+addEventListener('blur', () => {
+  for (const k in held) held[k] = false;
+});
+document.addEventListener('contextmenu', e => {
+  if (e.target.closest('canvas')) e.preventDefault();
+});

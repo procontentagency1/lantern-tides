@@ -1,0 +1,129 @@
+# Code guide
+
+For whoever changes the game. `AGENTS.md` has the rules; this file has the shapes, names, and recipes.
+
+## One frame
+
+`main.js` calls `frame(t)` for every screen refresh:
+
+1. `update(dt)`: ship, helm, ladders, walking, jumping, clock. Then `DAY.tick`, particles, and `updateHero`.
+2. `moveCamera(dt)`.
+3. `draw()`: sky, far shore, clouds, sea, ports, boat, people, light, signs.
+4. A few times per second `updateHud()`; every few seconds `saveGame()`.
+
+`update` is switched off for the world while a panel, Arrange, or Decorate is open.
+
+## Coordinates
+
+| Name | Meaning |
+|---|---|
+| World x | Pixels of the reference picture. The home quay is around 0 to 1600, Fernwick near -15000, the Breakwater near 15500 |
+| Ship-local x | World x minus `ship.x`. Everything on the boat uses this, `player.x` too while `player.on` is `ship` |
+| y | Down is larger. Deck `DECK` 591, quay the same; waterline `KEEL` 686 |
+| Room grid | Column `c` from `GRID_X` 430 in steps of `CELL` 55; floor `s` from 0 in steps of `FLOOR` 158 |
+| Inside a room | `DECOR.zone(room)`: `x0`, `y0` is the lower left; a thing's `y` counts **up** from the floor line |
+
+`roomX(r)`, `roomY(r)` give the lower left of a room. `toShip(clientX, clientY)` turns a finger into ship-local units.
+
+## State
+
+| Object | Fields |
+|---|---|
+| `ship` | `x`, `v` speed, `thr` lever -1 to 1, `bob`, `ext` extra hull sections, `rooms` |
+| a room | `t` type, `c` column, `s` floor, `k` its name for life (`bedroom1`), `a` how closed its wall is (1 closed, 0 open), `id` |
+| `player` | `x`, `y`, `vx`, `vy`, `on` (`ship`, `land`), `st` (`walk`, `climb`, `helm`), `room`, `dir`, `ground`, `back` (turned to the sea, hooking) |
+| `camera` | `x`, `y` centre, `z` zoom |
+| `world` | `hour`, 6 to 26. 26 is two at night |
+| `trip` | The way being walked after a tap, or `null` |
+
+`DAY.state`, all saved:
+
+| Field | Meaning |
+|---|---|
+| `n`, `coins`, `energy` | Day number, money, energy (60 at most) |
+| `inv` | Bag: `{ radish: 2 }` |
+| `beds` | Six beds: `null` or `{ c: crop, d: watered nights, w: watered today }` |
+| `kitchen` | 0 broken, 1 being repaired, 2 ready under the tarp, 3 in use |
+| `crate` | What is in the shipping crate, sold at night |
+| `got`, `picked` | Drift hooked today; the day each gathering spot was last picked |
+| `dishes`, `gift`, `page` | Progress of the first logbook page |
+| `seen` | First times: `letter`, `harvest`, `water`, `salma` |
+| `day` | Only today: finds, earnings, and `u`, what was used once today |
+
+`DECOR` keeps a list per zone (`k` of a room, or `deck`) of `{ i: thing, x, y }`, with `off` for a lamp that is out, `h` for food on a table, `b` for goods in a crate, and `stash` for things in store.
+
+## The save
+
+`localStorage['rumah-perahu-1']`: `{ rooms, ext, x, hour, life: DAY.state, decor: { z: zones, s: stash } }`. `loadGame` in `save.js` reads it. A save that breaks the building rules or cannot be read starts a new voyage. Furniture is kept under the room's `k`.
+
+New field in `DAY.state`: add it to `fresh()`; old saves then get the default. Renaming or changing the meaning of anything saved: convert it in `save.js`, with an example in `tests/saves.test.js`.
+
+## Numbers that decide how the game feels
+
+All in the tables at the top of `day.js`.
+
+| What | Now |
+|---|---|
+| A day | 20 hours of `HOUR` 36 seconds: 12 minutes |
+| Energy | 60. Hook 3, pick 3, water a row 1, sow 1 |
+| Crops | `CROPS`: watered nights until ripe. Not watered: it waits, it never dies |
+| Dishes | `DISHES`: ingredients. What they give back: `eat` in `ITEMS` |
+| Kitchen repair | `REPAIR` |
+| Night stall | `STALL`, open from 17:00 after the first page |
+
+## What things do
+
+A row in `THINGS`: `id: T(name, place, action, options)`.
+
+- **Place:** `floor`, `rug`, `wall`, `ceil`, or `top` (stands on a surface, or on the floor).
+- **Options:** `top` others can stand on it, `keep` the room needs it, `seat` height of a seat, `glow` where a lamp shines, `pane` where a window shows the sea, `eat` energy.
+- **Actions** (`doing` and the table above it in `decor.js`):
+
+| Action | What happens |
+|---|---|
+| `cook`, `grow`, `sleep`, `map`, `arrange`, `journal`, `craft` | Opens that part of the game |
+| `sit`, `light`, `window`, `wait`, `read`, `memory` | Rest for energy; lamp on or off; what drifts nearby; an hour passes; a page of a book; Wren's words |
+| `put`, `chest`, `drawer` | Food on a table; storage; a daily find |
+| `spice`, `snack`, `plant`, `canful`, `barrel`, `rug`, `ring` | A small daily bonus or change |
+
+A new action is a function there that returns `{ s: sign text, act: gesture, f: what happens }`. It **must** change something or tell something. `tests/things.test.js` tries every thing.
+
+Things to make at a workbench or toolbox: `CRAFT`. What stands in a new room: `START`.
+
+## People and gestures
+
+`HERO.act('pull', done)` plays a gesture and then calls `done`. The gestures are in `ACTS` in `hero.js`. `HERO.doing` tells which one runs, `HERO.cancel()` stops it.
+
+Someone on a quay is a row in `FOLK`: x, one line, and for a real person an id and a name. The id is a function in `DAY.people`, which opens a panel.
+
+## Panels, signs, messages
+
+| Call | Use |
+|---|---|
+| `toast(text, seconds)` | One line that fades |
+| `openPanel(html, onClick, closeLabel)` | A paper panel. Buttons carry `data-a`, and the function in the second place receives it |
+| `DAY.row`, `DAY.btn`, `DAY.icon` | Rows, buttons, and icons inside a panel |
+| `nearbyAction()` | The one thing possible here. Its text shows above the hero, E or a tap does it |
+
+Player text is short, warm, plain English. A disabled button says why.
+
+## Recipes
+
+**A dish.** `ITEMS`: `porridge: { n: 'Oat porridge', sell: 40, eat: 26, dish: 1 }`. `DISHES`: what goes in. `ICONS`: its place in `img/items.webp`, and the picture there. Then `node tests/run.js day-2`.
+
+**A thing.** A row in `THINGS`, its picture on the sheet (`docs/ART.md`), a way to get it (`CRAFT`, `GIFTS`, or a shop). Then `node tests/run.js things decorate`.
+
+**A room.** A row in `ROOMS` (width in cells, `door`, `lamps`), in `decor.js` its inside width and door in `ROOM` and its furniture in `START`, pictures `front_*` and `inside_*` in `PICTURES`. Then `node tests/run.js doors structure`.
+
+**A place.** A row in `PORTS`: picture, x, `quay` where one can walk, `dock` where the ship stops. Gathering spots in `NODES`.
+
+**A goal.** `goal()` in `day.js` returns one line, the next clear step. Never two.
+
+## Mistakes already made once
+
+- **A long tap list hides a closed door.** Screens are narrow: a target can be outside the picture. Test in portrait.
+- **Rooms are wider inside than outside.** Ask `DECOR.zone(room)`, do not compute from the grid.
+- **Random patterns came from the length of a name.** Renaming a room changed its wood grain. Seeds are written down now.
+- **An index from a joint angle went below zero** and froze the game. Limit every index that comes from movement.
+- **Lamps with `lighter`** burned the picture out. Lamps now warm a light map.
+- **Tests that wait a fixed time** fail on a busy computer. Wait for the thing itself: `t.until(...)`.

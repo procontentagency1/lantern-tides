@@ -1,0 +1,255 @@
+/* The loop, the start, and the handle for tests (window.game). */
+'use strict';
+
+let lastFrame = 0,
+  hudTime = 0,
+  saveTime = 0;
+function frame(now) {
+  requestAnimationFrame(frame); // asked for first: one bad frame may never stop the game
+  const dt = Math.min(0.04, (now - lastFrame) / 1000 || 0);
+  lastFrame = now;
+  if ($('modal').hidden) {
+    checkHold();
+    update(dt);
+    updateHero(dt);
+  } else {
+    clearPressed();
+    fingers.clear();
+    hold = null;
+  }
+  moveCamera(dt);
+  draw();
+  if ((hudTime += dt) > 0.15) {
+    hudTime = 0;
+    updateHud();
+  }
+  if ((saveTime += dt) > 5) {
+    saveTime = 0;
+    if (!arranging) saveGame();
+  }
+}
+addEventListener('pagehide', saveGame);
+Promise.all(PICTURES.map(loadPicture))
+  .then(() => {
+    HERO.setArt(images.hero);
+    DECOR.init({
+      player,
+      ship,
+      world,
+      images,
+      ROOMS,
+      HERO,
+      DECK,
+      FLOOR,
+      CELL,
+      roomX,
+      roomY,
+      sternX,
+      bowX,
+      USE,
+      toast,
+      drops,
+      state: () => DAY.state,
+      give: (k, n = 1) => (k === 'coins' ? (DAY.state.coins += n) : DAY.give(k, n)),
+      take: DAY.take,
+      has: DAY.has,
+      gain: DAY.gain,
+      row: DAY.row,
+      btn: DAY.btn,
+      parts: DAY.parts,
+      all: DAY.all,
+      open: DAY.open,
+      journal: DAY.journal,
+      beds: DAY.drawBeds,
+      pic: DAY.pic,
+      close: closeModal,
+      save: saveGame,
+      redraw: () => (shipDirty = true),
+      broken: () => DAY.state.kitchen < 3,
+      goods: all => Object.keys(DAY.state.inv).filter(k => all || !DAY.ITEMS[k].seed),
+      dish: k => (DAY.ITEMS[k].dish ? DAY.ITEMS[k].eat : 0),
+      feed: n => {
+        const S = DAY.state;
+        if (S.energy >= DAY.ENERGY) return false;
+        S.energy = Math.min(DAY.ENERGY, S.energy + n);
+        return true;
+      },
+      lanes: () => [
+        [helmX(), 36, 'helm'],
+        [DAY.CRATE, 30, 'shipping crate'],
+        ...ship.rooms
+          .filter(r => !r.s && (ROOMS[r.t].door || r.t === 'ladder'))
+          .map(r => (r.t === 'ladder' ? [roomX(r) + 27, 30, 'ladder'] : [roomX(r) + ROOMS[r.t].door, 28, 'door'])),
+      ],
+      sit: (x, y0, seat, dir) => {
+        player.x = x;
+        player.dir = dir;
+        player.vx = 0;
+        HERO.s.seat = seat;
+        seatTarget = player.y - y0;
+        sitTime = 0;
+        HERO.act('sit');
+      },
+      wait: () => {
+        if (world.hour >= 25) return toast('It is far too late to wait up.');
+        fadeAction = () => {
+          world.hour += 1;
+          toast('An hour goes by.');
+          saveGame();
+        };
+      },
+      lookout: () => {
+        const c = ship.x + 700,
+          L = DAY.drift
+            .filter(o => !o.st && Math.abs(o.x - c) > 200)
+            .sort((a, b) => Math.abs(a.x - c) - Math.abs(b.x - c));
+        const seen = {};
+        for (const o of L) if (!seen[o.k]) seen[o.k] = o;
+        return (
+          'Out there: ' +
+          Object.values(seen)
+            .slice(0, 3)
+            .map(o => `${DAY.ITEMS[o.k].n.toLowerCase()} to the ${o.x < c ? 'left' : 'right'}`)
+            .join(', ') +
+          '.'
+        );
+      },
+    });
+    DAY.init({
+      player,
+      ship,
+      world,
+      images,
+      HERO,
+      DECK,
+      calm,
+      roomX,
+      roomY,
+      toast,
+      openPanel,
+      closeModal,
+      travel,
+      save: saveGame,
+      drops,
+      puff,
+      redraw: () => (shipDirty = true),
+      fading: () => !!fadeAction,
+      fade: f => {
+        fadeAction = f;
+      },
+      dust: (x, y) => {
+        for (let i = 0; i < 5; i++)
+          addParticle({
+            x: x + Math.random() * 14 - 7,
+            y,
+            vx: Math.random() * 30 - 15,
+            vy: -30 * Math.random(),
+            g: 160,
+            life: 0.5,
+            r: 2,
+            c: '#7a5434',
+            loc: 1,
+          });
+      },
+      dustRow: (x, y, w) => {
+        for (let i = 0; i < 40; i++)
+          addParticle({
+            x: x + Math.random() * w,
+            y: y - Math.random() * 40,
+            vx: Math.random() * 40 - 20,
+            vy: -20 * Math.random(),
+            life: 0.5 + Math.random() * 0.7,
+            r: 4,
+            c: '#efe0ba',
+            loc: 1,
+            grow: 5,
+            soft: 1,
+          });
+      },
+      splash: (x, y) => {
+        for (let i = 0; i < 12; i++)
+          addParticle({
+            x: x + Math.random() * 24 - 12,
+            y,
+            vx: Math.random() * 80 - 40,
+            vy: -50 - 70 * Math.random(),
+            g: 260,
+            life: 0.6,
+            r: 3,
+            c: '#e9fbff',
+          });
+      },
+      bed: () => {
+        const r = ship.rooms.find(r => r.t === 'bedroom');
+        stopTrip();
+        HERO.cancel();
+        player.back = false;
+        player.on = 'ship';
+        player.st = 'walk';
+        player.vx = player.vy = 0;
+        ship.thr = 0;
+        ship.v = 0;
+        if (r) {
+          player.room = r;
+          r.a = 0;
+          const o = DECOR.list(r).find(o => o.i === 'bed');
+          player.x = DECOR.zone(r).x0 + (o ? o.x + 60 : 240);
+          landOn(roomY(r));
+        } else {
+          player.room = null;
+          player.x = 1077 + extW();
+          landOn(DECK);
+        }
+      },
+    });
+    loadGame();
+    moveCamera(0, true);
+    updateHud();
+    $('load').classList.add('off');
+    started = true;
+    canvas.focus();
+    toast(
+      touch
+        ? 'Tap where you want to go. Tap a door to enter a room.'
+        : 'Click where you want to go, or walk with A and D.',
+      5,
+    );
+    DAY.begin();
+    requestAnimationFrame(t => {
+      lastFrame = t;
+      frame(t);
+    });
+  })
+  .catch(n => {
+    $('load').innerHTML = '<p></p>';
+    $('load').firstChild.textContent = `Picture "${n}" did not load. Reload the page.`;
+  });
+
+/* small handle for tests and tinkering in the console */
+window.game = {
+  ship,
+  player,
+  camera,
+  world,
+  DAY,
+  DECOR,
+  FOLK,
+  ROOMS,
+  toShip,
+  hookDrift,
+  checkLayout,
+  findRoute,
+  setArrange,
+  setDecorate,
+  steer,
+  saveGame,
+  get arranging() {
+    return arranging;
+  },
+  get decorZone() {
+    return decorZone;
+  },
+  get trip() {
+    return trip;
+  },
+};

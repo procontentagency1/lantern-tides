@@ -1,0 +1,228 @@
+/* Shared by every test: a small server, the devices, and a player's hands (tap, walk, enter a room). */
+'use strict';
+const { chromium, devices } = require('playwright');
+const http = require('http'),
+  fs = require('fs'),
+  path = require('path');
+const ROOT = path.join(__dirname, '..'),
+  OUT = path.join(__dirname, 'out');
+const TYPES = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.webp': 'image/webp',
+  '.png': 'image/png',
+};
+const DEVICES = {
+  phone: { ...devices['Pixel 7 landscape'] },
+  small: { viewport: { width: 640, height: 300 }, hasTouch: true, isMobile: true },
+  portrait: { ...devices['iPhone 14'] },
+  pc: { viewport: { width: 1280, height: 720 } },
+};
+/* a voyage past the opening: letter read, kitchen repaired */
+const REPAIRED = {
+  rooms: [
+    { t: 'kitchen', c: 0, s: 0 },
+    { t: 'ladder', c: 5, s: 0 },
+    { t: 'library', c: 6, s: 0 },
+    { t: 'bedroom', c: 0, s: 1 },
+    { t: 'nook', c: 5, s: 1 },
+    { t: 'greenhouse', c: 6, s: 1 },
+  ],
+  ext: 0,
+  x: 0,
+  hour: 11,
+  life: { v: 1, kitchen: 3, seen: { letter: 1, harvest: 1, water: 1 } },
+};
+const serve = () =>
+  new Promise(done => {
+    const s = http.createServer((q, r) =>
+      fs.readFile(path.join(ROOT, q.url.split('?')[0].replace(/\/$/, '/index.html')), (e, b) => {
+        r.writeHead(e ? 404 : 200, { 'content-type': TYPES[path.extname(q.url.split('?')[0])] || 'text/html' });
+        r.end(b || '');
+      }),
+    );
+    s.listen(0, () => done(s));
+  });
+/* test(name, async t => ...): opens the game on the device named on the command line and reports every failed check */
+async function test(name, run, { save, device: only } = {}) {
+  const device = only || process.argv[2] || 'phone',
+    server = await serve(),
+    browser = await chromium.launch();
+  let failed = 0,
+    passed = 0,
+    shots = 0;
+  const ok = (good, what) => {
+    good ? passed++ : failed++;
+    if (!good || process.env.V) console.log(good ? '  ok  ' : '  FAIL', what);
+    return good;
+  };
+  const open = async (dev, saved) => {
+    const o = { ...DEVICES[dev] };
+    delete o.defaultBrowserType;
+    o.deviceScaleFactor = 1;
+    const context = await browser.newContext(o);
+    if (saved)
+      await context.addInitScript(s => {
+        if (!localStorage.getItem('rumah-perahu-1')) localStorage.setItem('rumah-perahu-1', s);
+      }, JSON.stringify(saved));
+    const page = await context.newPage();
+    page.on('pageerror', e => ok(false, 'page error: ' + e.message));
+    page.on('response', r => r.status() === 404 && ok(false, 'missing file: ' + r.url()));
+    await page.route(/fonts\./, r => r.abort());
+    await page.goto(`http://localhost:${server.address().port}/`);
+    await page.waitForFunction(() => window.game && document.getElementById('load').classList.contains('off'));
+    await page.waitForTimeout(600);
+    return hands(page, dev, ok, s =>
+      page.screenshot({ path: path.join(OUT, `${name}-${dev}-${String(shots++).padStart(2, '0')}-${s}.png`) }),
+    );
+  };
+  fs.mkdirSync(OUT, { recursive: true });
+  try {
+    await run(await open(device, save), open);
+  } catch (e) {
+    ok(false, 'stopped: ' + e.message.split('\n').slice(0, 3).join(' '));
+  }
+  console.log(`${failed ? 'FAIL' : 'ok  '} ${name} ${device}: ${passed} passed${failed ? `, ${failed} failed` : ''}`);
+  await browser.close();
+  server.close();
+  process.exit(failed ? 1 : 0);
+}
+function hands(page, device, ok, shot) {
+  const touch = !!DEVICES[device].hasTouch,
+    view = page.viewportSize(),
+    eval_ = (f, a) => page.evaluate(f, a),
+    wait = t => page.waitForTimeout(t);
+  /* world point to screen point; onLand: x is a world x, otherwise ship-local */
+  const toScreen = (x, y, onLand) =>
+    eval_(
+      ([x, y, l]) => {
+        const s = (innerHeight / 898) * game.camera.z;
+        return [
+          innerWidth / 2 + (x + (l ? 0 : game.ship.x) - game.camera.x) * s,
+          innerHeight / 2 + (y - game.camera.y) * s,
+        ];
+      },
+      [x, y, onLand],
+    );
+  /* the camera has stopped: three looks in a row see the same picture */
+  const settle = async () => {
+    for (let i = 0, last = 0, still = 0; i < 50 && still < 3; i++) {
+      await wait(80);
+      const c = await eval_(() => game.camera.x - game.ship.x + game.camera.y * 3 + game.camera.z * 999);
+      still = Math.abs(c - last) < 0.4 ? still + 1 : 0;
+      last = c;
+    }
+  };
+  const idle = async (n = 90) => {
+    for (let i = 0; i < n; i++) {
+      await wait(110);
+      if (!(await eval_(() => !!game.trip || game.player.back || (HERO.acting && HERO.doing !== 'sit')))) break;
+    }
+    await wait(150);
+  };
+  const press = q => (touch ? page.touchscreen.tap(...q) : page.mouse.click(...q));
+  /* a point off a narrow screen is reached in steps: tap the edge, walk, look again */
+  const tap = async (x, y, onLand) => {
+    for (let i = 0; i < 6; i++) {
+      await settle();
+      const q = await toScreen(x, y, onLand),
+        off = q[0] < 2 || q[0] > view.width - 2;
+      q[0] = Math.min(Math.max(q[0], 3), view.width - 3);
+      if (off)
+        q[1] = await eval_(
+          () =>
+            innerHeight / 2 +
+            (((game.player.y + (game.player.room ? 8 : -4) - game.camera.y) * innerHeight) / 898) * game.camera.z,
+        );
+      const hit = await eval_(q => document.elementFromPoint(...q)?.id, q);
+      if (!off) ok(hit === 'game', `nothing covers the tap at ${x}, ${y}` + (hit === 'game' ? '' : ` (${hit})`));
+      await press(q);
+      if (!off) return;
+      await idle();
+    }
+  };
+  const click = async s => {
+    const l = page.locator(s).first();
+    await l.scrollIntoViewIfNeeded();
+    touch ? await l.tap({ timeout: 4000 }) : await l.click({ timeout: 4000 });
+  };
+  const panel = () =>
+      eval_(() => !document.getElementById('modal').hidden && document.getElementById('mBody').innerText),
+    state = () => eval_(() => JSON.parse(JSON.stringify(game.DAY.state)));
+  const room = t =>
+    eval_(t => {
+      const r = game.ship.rooms.find(r => r.t === t);
+      return { x: 430 + r.c * 55, y: 591 - r.s * 158, w: game.ROOMS[t].w * 55, door: game.ROOMS[t].door };
+    }, t);
+  /* middle of a thing in a room ('deck' for the deck), ship-local */
+  const thing = (where, i) =>
+    eval_(
+      ([where, i]) => {
+        const D = game.DECOR,
+          r = where === 'deck' ? where : game.ship.rooms.find(r => r.t === where),
+          o = D.list(r).find(o => o.i === i),
+          Z = D.zone(r);
+        return o && { x: Z.x0 + o.x + D.w(o) / 2, y: Z.y0 - o.y - D.h(o) / 2, left: o.x, foot: o.y };
+      },
+      [where, i],
+    );
+  const use = async (where, i, dy = 0) => {
+    const q = await thing(where, i);
+    await tap(q.x, q.y + dy);
+    await idle();
+  };
+  const inside = t => eval_(t => game.player.room?.t === t, t),
+    put = q => eval_(q => Object.assign(game.player, { room: null, st: 'walk', y: 591 }, q), q);
+  const enter = async t => {
+    const r = await room(t);
+    if (await inside(t)) return;
+    await put({});
+    for (let i = 0; i < 2 && !(await inside(t)); i++) {
+      await tap(r.x + r.door, r.y - 50);
+      await idle();
+    }
+    ok(await inside(t), 'enter the ' + t);
+  };
+  const drag = async (from, dx, dy) => {
+    const s = await eval_(() => (innerHeight / 898) * game.camera.z),
+      [x, y] = await toScreen(from.x, from.y);
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    for (let i = 1; i <= 6; i++) await page.mouse.move(x + (dx * s * i) / 6, y + (dy * s * i) / 6);
+    await page.mouse.up();
+    await wait(80);
+  };
+  const until = (f, a, timeout = 6000) =>
+    page.waitForFunction(f, a, { timeout }).then(
+      () => true,
+      () => false,
+    );
+  return {
+    page,
+    device,
+    touch,
+    view,
+    ok,
+    shot,
+    eval: eval_,
+    wait,
+    toScreen,
+    settle,
+    idle,
+    press,
+    tap,
+    click,
+    panel,
+    state,
+    room,
+    thing,
+    use,
+    inside,
+    put,
+    enter,
+    drag,
+    until,
+  };
+}
+module.exports = { test, REPAIRED, DEVICES, ROOT };

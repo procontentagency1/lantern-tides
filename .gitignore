@@ -1,0 +1,6 @@
+node_modules/
+tests/out/
+art/cutouts/work/
+__pycache__/
+*.log
+.DS_Store
