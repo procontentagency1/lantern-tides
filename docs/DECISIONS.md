@@ -6,6 +6,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| Hati persahabatan bisa turun, tetapi tidak terlalu cepat | Supaya hubungan terasa berarti. Angkanya di PEOPLE.md, masih usulan |
 | Berlayar: **Sail here** dan merapat sendiri dulu (1b1b), persinggahan di 1c, angin, ombak, dan peluit di 2b. Otomatis selalu cukup, kemudi sendiri lebih kaya | Permintaan Ardy: lebih intuitif, tetap seru dan interaktif. Semua usulan disetujui |
 | Berlari tetap gratis, energi hanya turun karena bekerja | Menjelajah tidak boleh terasa dihukum. Disetujui Ardy |
 | Warga memakai badan dan gerakan karakter utama, dikerjakan sekarang, bukan di 1c. Warga dari kit lukis dibuang | Ardy: jauh di bawah karakter utama, kaku, lekukan badannya tidak sama |

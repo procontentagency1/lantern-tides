@@ -13,8 +13,8 @@ Disusun dari Halcyon Drift (panduan menulis, daftar tokoh, kode persahabatan) da
 | Cara memilih kalimat: yang paling cocok dengan keadaan menang, tidak diulang dalam 7 hari | Tetap. Di Halcyon ini baru rancangan, belum kode |
 | Lima adegan per tokoh inti: kebiasaan, kegembiraan, kekhawatiran, rahasia, perubahan | Tetap. Di Halcyon baru sebagian yang ditulis |
 | Reaksi hadiah satu kalimat yang sama untuk semua orang | **Diganti:** tiap orang bereaksi dengan caranya sendiri |
-| Kedekatan turun sedikit kalau tiga hari tidak mengobrol | **Dihapus.** Teman tidak menghukum kamu karena sibuk. Mereka hanya bilang kangen |
-| Hadiah yang tidak disukai mengurangi 10 | **Jadi 0**, dengan kalimat yang lucu |
+| Kedekatan turun sedikit kalau tiga hari tidak mengobrol, tetapi hati tidak pernah berkurang | **Hati bisa turun, pelan** (keputusan Ardy, 22 Desember 2026). Aturannya di bagian 2 |
+| Hadiah yang tidak disukai mengurangi 10 | Tetap, dengan kalimat yang lucu |
 | Warga hanya bicara kepadamu | **Ditambah:** mereka mengobrol satu sama lain, dan kabar tentangmu menyebar |
 
 ## 2. Persahabatan
@@ -24,14 +24,22 @@ Disusun dari Halcyon Drift (panduan menulis, daftar tokoh, kode persahabatan) da
 | Yang kamu lakukan | Kedekatan |
 |---|---|
 | Obrolan pertama hari itu | 10 |
-| Hadiah: sangat disukai · disukai · biasa · tidak disukai | 40 · 20 · 8 · 0 |
-| Hadiah di hari ulang tahun | tiga kali lipat |
+| Hadiah: sangat disukai · disukai · biasa · tidak disukai | 40 · 20 · 8 · −10 |
+| Hadiah di hari ulang tahun | tiga kali lipat, kecuali yang tidak disukai |
 | Permintaan di papan | 25 |
 | Kisah orang selesai | 50 |
 
 - Hadiah satu sehari dan **dua seminggu** per orang.
 - Hati ke-1 sampai ke-10 butuh 30, 70, 120, 180, 250, 340, 450, 580, 730, dan 900.
 - **Hitungan di atas kertas:** main santai (empat obrolan dan satu hadiah yang disukai seminggu, satu permintaan tiap dua minggu) mencapai hati ke-2 dalam sekitar seminggu dan hati ke-10 dalam sekitar setahun game. Paling rajin: sekitar dua musim. Belum diuji.
+
+**Hati bisa turun, tapi pelan.** Ardy memutuskan harus bisa turun dan tidak terlalu cepat. Angkanya usulan:
+- **Tujuh hari pertama tanpa mengobrol: tidak terjadi apa-apa.** Sesudah itu berkurang 4 sehari. Yang dihitung hari di dalam game, bukan waktu nyata.
+- Satu hati baru hilang setelah kedekatan jatuh 30 di bawah batasnya. Jadi hati pertama hilang **paling cepat hari ke-15**. Hati berikutnya, kalau tetap tidak ditemui: 10 sampai 42 hari lagi, makin tinggi hatinya makin lama.
+- **Ada tanda sebelum turun:** orangnya bilang sudah lama tidak melihatmu, lalu Penny membawa surat.
+- **Satu obrolan menghentikannya** dan memulai lagi tujuh hari tenang. Sampai kembali ke hati semula, kedekatan naik dua kali lebih cepat.
+- **Yang sudah didapat tidak diambil:** resep, adegan, benda kenangan. Bantuan seperti potongan harga berhenti dulu sampai hatinya kembali.
+- Penumpang di kapalmu tidak dihitung lama tidak ditemui. Permintaan papan yang lewat tidak mengurangi apa pun.
 
 **Yang dibuka hati,** supaya berteman mengubah cara bermain:
 
@@ -60,7 +68,7 @@ Disusun dari Halcyon Drift (panduan menulis, daftar tokoh, kode persahabatan) da
 2. **Mereka punya pendapat tentang satu sama lain.** Tiap orang menyebut sedikitnya tiga orang lain.
 3. **Mereka mengobrol berdua,** dan kamu boleh mendengar. Dua sampai empat kalimat, tanpa perlu diketuk.
 
-**Pilihan jawaban** hanya di adegan. Jawabanmu mengubah satu kalimat nanti dan diingat, tidak pernah mengurangi kedekatan.
+**Pilihan jawaban** hanya di adegan. Jawabanmu mengubah satu kalimat nanti dan diingat, tidak pernah mengurangi kedekatan. Yang mengurangi hanya lama tidak bertemu dan hadiah yang tidak disukai.
 
 ## 4. Lembar watak
 
