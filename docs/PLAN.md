@@ -19,6 +19,7 @@
 | UI dirombak: layar tenang, ikon lukisan, satu bentuk halaman, peta laut ([UI.md](UI.md)) | ✅ Selesai, menunggu penilaian Ardy di HP |
 | **Rilis 1a.** Suara, rasa kena, dan Pip | 🔨 **Berikutnya.** Lembarnya di bawah, menunggu persetujuan |
 | **Rilis 1a2.** Langit dan laut hidup | Usulan, lembarnya di bawah |
+| **Rilis 1a3.** Kapal dilukis ulang | Usulan, contohnya sudah ada, lembarnya di bawah |
 | Mode sandbox (`?sandbox`): lompat ke momen, tempat, dan jam mana pun | ✅ Selesai |
 | Setelan baju kedua, lalu template orang dan bangunan | Pindah ke babak 3. Rencananya di bawah, "Sistem aset yang saling terhubung" |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
@@ -30,7 +31,7 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 
 | Babak | Rilis | Lulus kalau |
 |---|---|---|
-| **1. Tujuh hari** | **1a** suara, rasa kena, dan Pip · **1a2** langit dan laut hidup *(usulan)* · **1b** turun ke darat sebagai layar sendiri, lalu tas, sabuk, kapak, Gullrest · **1c** cerita hari 1–7, papan permintaan, enam kejutan, kolam Shell Islet, pasar purnama | Setelah hari 7, Ardy membuka hari 8 tanpa disuruh |
+| **1. Tujuh hari** | **1a** suara, rasa kena, dan Pip · **1a2** langit dan laut hidup *(usulan)* · **1a3** kapal dilukis ulang *(usulan)* · **1b** turun ke darat sebagai layar sendiri, lalu tas, sabuk, kapak, Gullrest · **1c** cerita hari 1–7, papan permintaan, enam kejutan, kolam Shell Islet, pasar purnama | Setelah hari 7, Ardy membuka hari 8 tanpa disuruh |
 | **2. Suar pertama** | **2a** memancing, Pell, lomba · **2b** hati, dua belas kisah, keahlian · **2c** rakit, ladang, Puffhen, pengaduk · **2d** kucing dan adopsi, Flower Festival, suar, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
 | **3. Rumahku** | Cat, motif, lukisan · Tinker dan mesin · kambing · ruangan tambahan dan palka · baju | Kapalmu berbeda dari kapal orang lain |
 | **4. Di bawah tebing** | Gua 10 lantai, dua senjata, pandai besi, alat Tembaga, Refit pertama | "Satu lantai lagi" |
@@ -72,6 +73,43 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 **Kenapa setelah 1a:** suara ombak dan camar datang di 1a, jadi gambarnya menyusul tepat sesudahnya. **Kenapa sebelum 1b:** langit dan laut terlihat di setiap menit permainan, dan layar kota memakai langit yang sama.
 
 **Diuji dengan:** foto di enam jam berbeda, waktu menggambar per bingkai sebelum dan sesudah, dan dinilai Ardy di HP. **Lulus kalau** kamu berlayar sebentar tanpa tujuan, hanya untuk melihat.
+
+## Lembar rilis 1a3: kapal dilukis ulang
+
+**Status: usulan, menunggu persetujuan Ardy.** Baru ada satu gambar contoh dari `art/kit/boat.py`, belum masuk game.
+
+**Kata Ardy:** kapal dari luar belum dipoles: cahaya, tekstur, bentuk, kerapian, warna, keindahan.
+
+![Yang ditemukan saat diperiksa dari dekat](img/boat-audit.webp)
+
+| Yang diperiksa | Temuan |
+|---|---|
+| **Ketajaman** | 1 titik gambar per satuan. Interior 3 titik. Ini sebab terbesarnya: tepinya bergerigi begitu didekati |
+| **Kerapian** | Bunga melayang di kiri kamar, tepi putih di daun, sambungan terpotong lurus, bekas tambalan di dinding, bendera tidak menempel tiang |
+| **Bentuk** | Hanya kamar tidur dan rumah kaca punya atap. Begitu ruangan disusun ulang, kapalnya jadi tumpukan kotak |
+| **Tekstur** | Lambung dan dinding hampir polos |
+| **Cahaya** | Atap hampir tidak menjatuhkan bayangan. Lampu tetap menyala terang di siang hari. Malam: jendela dan pintu tidak menerangi geladak |
+| **Isi jendela** | Gambar tetap. Dapur memperlihatkan rak buku, dan menata ruangan tidak mengubah apa pun dari luar |
+| **Yang sudah bagus dan dipertahankan** | Siluetnya, warna krem, hijau laut, dan merah, serta sulur berbunganya |
+
+![Sekarang dan contohnya, siang dan malam](img/boat-trial.webp)
+
+| Langkah | Isinya |
+|---|---|
+| 1. Keluarga "muka ruangan" | Dinding, jendela, pintu, atap, lampu dari satu baris angka. Tujuh ruangan, masing-masing punya ciri sendiri |
+| 2. Atap ikut susunan | Ruangan paling atas selalu beratap. Yang di bawahnya memakai pinggiran. Ruangan bersebelahan menyambung |
+| 3. Lambung dan geladak | Papan, jendela bundar kuningan, garis air, tali, pagar, kemudi besar, bendera kain |
+| 4. **Jendela yang jujur** | Yang terlihat dari luar adalah isi ruanganmu yang sebenarnya |
+| 5. Cahaya | Siang lampu padam. Malam jendela menyala dan jatuh ke geladak dan air |
+| 6. Yang bergerak | Sulur dan tirai mengayun, asap cerobong. Mati kalau "kurangi gerakan" |
+
+**Kekurangan contohnya, diperbaiki saat dibangun:** sulurnya terlalu padat dan rapi, daunnya kurang tajam bentuknya dibanding gambar asli, dan atapnya datar. Atap pelana kamar tidur dan rumah kaca tetap dipertahankan.
+
+**Keuntungan sampingan:** cat, motif, dan bentuk kapal di babak 3 tinggal mengganti angka, dan rumah di kota memakai keluarga yang sama.
+
+**Urutan:** sesudah 1a2, sebelum 1b. Dua rilis gambar berturut-turut adalah batasnya; sesudah ini kembali ke isi permainan.
+
+**Diuji dengan:** 12 susunan ruangan difoto siang dan malam, waktu menggambar dan pemakaian memori di layar HP, tes pintu dan tangga yang ada. **Lulus kalau** Ardy menyusun ulang kapalnya dan setiap susunan tetap terlihat seperti rumah.
 
 ## Turun ke darat: layar sendiri
 
@@ -251,7 +289,7 @@ Musik, stiker Bas, setengah peta, cahaya dari laut, trik, hewan lain, tas dan al
 | 2. Satu setelan kedua untuk karakter utama | Babak 3 | Semua gerakan jalan tanpa kode gerak baru |
 | 3. Satu orang baru dari satu baris, Tobi | Rilis 2b | Di bawah satu jam, dan lolos pemeriksa |
 | 4. Satu bangunan baru dari satu baris, warung Shell Islet | Rilis 1c | Bersebelahan dengan Marisol's tanpa terlihat beda gaya |
-| 5. Ruangan kapal dari luar dilukis ulang dengan kit | Babak 3 | Dinding dan atap bisa dicat, dan Ardy menganggapnya setara yang sekarang |
+| 5. Ruangan kapal dari luar dilukis ulang dengan kit | Rilis 1a3 (usulan) | Dinding dan atap bisa dicat, dan Ardy menganggapnya setara yang sekarang |
 | 6. Baju untuk pemain: didapat, dijahit, dicat | Babak 3 | Punya lemari, dan ingin mengisi satu setelan lagi |
 
 **Berhenti dan tinjau** kalau langkah 1 atau 2 terlihat lebih jelek daripada gambar aslinya. Gambar asli tetap dipakai sampai penggantinya setara.

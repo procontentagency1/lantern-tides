@@ -13,7 +13,7 @@
 ## Next
 
 1. **Ardy approves the sheet of release 1a** in `docs/PLAN.md`: sound, the feel of work, and Pip. No code for it before that. Then build it in the three steps of the sheet.
-2. **Sky and sea come alive:** a sheet of its own in `docs/PLAN.md` (1a2), also waiting for a yes.
+2. **Sky and sea come alive:** a sheet of its own in `docs/PLAN.md` (1a2), also waiting for a yes. After it the boat from outside is painted again (1a3): audited, with one trial picture from `art/kit/boat.py`.
 3. **On Ardy's phone,** when there is time: the new interface (are the icons understood?), the hero from behind, doors, watering, the habits, and `/lab/paint.html` (milliseconds for one painted bed: under 12 is good, above 40 the plan in `docs/CUSTOMIZE.md` must change).
 
 The seven design questions were answered on 22 December 2026, all yes (`docs/DECISIONS.md`). The second outfit moved to stage 3.
