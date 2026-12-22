@@ -7,7 +7,7 @@
 - **Release 1a is built** (sound, the feel of work, Pip), tested, live since 22 December 2026. After Ardy heard it, every sound was made again, softer (second version), and the Eat sign was added. Not judged yet. The sheet with what turned out differently is in `docs/PLAN.md`.
 - **Release 1a2 is built** (sky and sea come alive, and Settings), tested, live since 22 December 2026. Ardy saw pictures while it was made and had the waves painted again. Not judged on a phone.
 - **Release 1a3 is built** (the boat from outside painted again, roofs that follow the arrangement, windows that show the real room), tested, live since 22 December 2026. Ardy: far more beautiful now.
-- **The great lightening is built**, tested, **not pushed yet**: Ardy has to say so. The picture is a stack of sheets the graphics card slides (`docs/CODE.md`, "The stage"). It looks the same, compared side by side in about two dozen scenes. The numbers are in `docs/PLAN.md`, "Optimalisasi besar".
+- **The great lightening is built**, tested, live since 22 December 2026. Not judged on a phone. The picture is a stack of sheets the graphics card slides (`docs/CODE.md`, "The stage"). It looks the same, compared side by side in about two dozen scenes. The numbers are in `docs/PLAN.md`, "Optimalisasi besar".
 - **Playable prototype**, about three days of content: sail, walk through every room, arrange rooms and furniture, grow three crops, hook drift, gather on two islets and two far quays, repair the kitchen, cook five dishes, trade, and finish one logbook page.
 - **Release 1, one style, is done.** Rooms, furniture, icons, crops, stall, and tarp come from the painting kit (`npm run art:pack`) and match the hero. The hero, townspeople, and world are still cut from the original picture.
 - **The interface is redone** (`docs/UI.md`): four round signs and one that follows the place (Decorate, Sea map, or Eat when energy is low), Settings in the menu, painted icons and frames, one kind of page for bag, shops, cooking, crates, and crafting, a painted sea map. Live since 22 December 2026. Tested in browsers that imitate phones, not on a phone.
@@ -54,7 +54,6 @@ Prompts Ardy can paste into any AI:
 | Question | Blocks |
 |---|---|
 | Which sounds are good, which must change? | Nothing, but nobody else can answer it |
-| May the lightening go live? | Publishing it |
 | Do storm and lightning wait for the weather of stage 5? | Nothing now |
 | After three days of play, do you want a fourth? | Everything after release 1. Tests cannot answer it |
 

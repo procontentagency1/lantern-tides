@@ -20,7 +20,7 @@
 | **Rilis 1a.** Suara, rasa kena, dan Pip | ✅ Selesai dibangun, menunggu penilaian Ardy di HP |
 | **Rilis 1a2.** Langit dan laut hidup | ✅ Selesai dibangun dan live, menunggu penilaian Ardy di HP |
 | **Rilis 1a3.** Kapal dilukis ulang | ✅ Live sejak 22 Desember 2026. Kata Ardy: jauh lebih indah |
-| **Optimalisasi besar.** Gambar jadi tumpukan lembar, tampilan tetap sama | ✅ Selesai dibangun, menunggu izin naik. Angkanya di bawah, "Optimalisasi besar" |
+| **Optimalisasi besar.** Gambar jadi tumpukan lembar, tampilan tetap sama | ✅ Live sejak 22 Desember 2026, menunggu penilaian Ardy di HP. Angkanya di bawah, "Optimalisasi besar" |
 | Mode sandbox (`?sandbox`): lompat ke momen, tempat, dan jam mana pun | ✅ Selesai |
 | Setelan baju kedua, lalu template orang dan bangunan | Pindah ke babak 3. Rencananya di bawah, "Sistem aset yang saling terhubung" |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
@@ -129,7 +129,7 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 
 ## Optimalisasi besar
 
-**Permintaan Ardy, 22 Desember 2026:** sepuluh kali lebih ringan dan cepat, tanpa membuang efek atau keindahan. **Status: selesai dibangun, menunggu izin Ardy untuk naik ke situs.**
+**Permintaan Ardy, 22 Desember 2026:** sepuluh kali lebih ringan dan cepat, tanpa membuang efek atau keindahan. **Status: selesai dibangun dan live 22 Desember 2026. Belum dinilai di HP.**
 
 **Masalahnya:** dulu seluruh gambar dilukis ulang enam puluh kali sedetik, lima sampai enam layar penuh tiap kali, padahal hampir semuanya diam.
 

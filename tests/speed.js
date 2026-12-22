@@ -162,8 +162,7 @@ const place = s => {
               for (const [n, o] of Object.entries({ AIR, TIDE, WILD, DAY, PIP, DECOR }))
                 for (const k in o)
                   if (typeof o[k] === 'function' && /^(draw|show|cut|inside)/.test(k)) wrap(o, k, n + '.' + k);
-              for (const k of ['drawShipBody', 'drawFlag', 'drawHero', 'cacheShip'])
-                wrap(window, k, k);
+              for (const k of ['drawShipBody', 'drawFlag', 'drawHero', 'cacheShip']) wrap(window, k, k);
               tally.part = 'draw.js';
             }
             let t = 1e7;
