@@ -25,7 +25,7 @@
 | Mode sandbox (`?sandbox`): lompat ke momen, tempat, dan jam mana pun | ✅ Selesai |
 | Setelan baju kedua, lalu template orang dan bangunan | Pindah ke babak 3. Rencananya di bawah, "Sistem aset yang saling terhubung" |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
-| **Rilis 1b: turun ke darat** | 🔨 Lembarnya disetujui 22 Desember 2026. 1b1 sedang dikerjakan |
+| **Rilis 1b: turun ke darat** | 🔨 1b1 **selesai dibangun**, belum live, menunggu penilaian Ardy. Lalu 1b2 |
 | Naik ke GitHub | ✅ Sebagai Lantern Tides |
 
 ## Urutan babak
@@ -203,7 +203,7 @@ Diukur di komputer kerja, saat tes lain juga berjalan; tanpa itu angka live sedi
 
 ## Lembar rilis 1b: turun ke darat
 
-**Status: disetujui Ardy 22 Desember 2026, dengan ketiga saran di akhir lembar ini. 1b1 sedang dikerjakan.**
+**Status: disetujui Ardy 22 Desember 2026, dengan ketiga saran di akhir lembar ini. 1b1 selesai dibangun, menunggu penilaian.**
 
 **Tujuannya:** kota dan pulau terasa seperti tempat yang kamu datangi, bukan latar di belakang kapal. Lalu ada satu pekerjaan baru yang enak di tangan: menebang.
 
@@ -231,6 +231,16 @@ Diukur di komputer kerja, saat tes lain juga berjalan; tanpa itu angka live sedi
 | Merpati | Terbang, lalu kembali |
 
 **Tempat lain** memakai gambar lama dengan sambungan yang dirapikan. Dilukis ulang saat gilirannya: Gullrest di 1b2, Shell Islet di 1c, Breakwater di 2a, Fernwick di babak 5.
+
+**Yang ternyata berbeda saat 1b1 dibangun:**
+
+- **Warga dimajukan dari 1c.** Warga dari kit lukis berdiri seperti boneka di samping karakter utama. Sekarang delapan warga memakai badan, sendi, dan gerakan karakter utama, dengan postur, wajah, rambut, dan baju masing-masing. Mereka bernapas, berkedip, menoleh saat kamu mendekat, dan melambai saat disapa.
+- **Papan titian menyebut kegunaannya sendiri** sampai pertama kali dipakai. Tanpa itu ia terlalu mudah terlewat.
+- **Kalau kapal berhenti di depan dermaga yang pendek** dan tidak ada ujung yang sampai, kapal bergeser pelan sendiri.
+- **Lentera kaca di atap** jadi ciri khas Lantern Harbor. Menyala tiap malam.
+- **Delapan warga sempat membuat pelabuhan empat kali lebih berat** (kerja game 3 → 11 ms per gambar dengan kartu tiruan). Sekarang mereka dilukis bergiliran: sekitar 5 ms. Di laut tetap sama.
+- **Diperbaiki sambil jalan:** leher lebih gelap dari pipi kalau dilihat dari belakang, lampu kota yang menembus kapal, dan garis tipis di batas laut pada perangkat tanpa kartu grafis.
+- **Sambungan di Fernwick, Shell Islet, dan Breakwater belum dirapikan.** Ketiganya masih gambar lama.
 
 ### 1b2. Gullrest, kapak, dan tas
 
@@ -490,11 +500,13 @@ Nilai 1 sampai 10 adalah penilaian yang mengerjakan, bukan ukuran.
 | Perbaikan | Kapan | Isinya | Terbukti kalau |
 |---|---|---|---|
 | **1. Penjaga dan katalog** ✅ | Awal 1b1 | Membandingkan semua lukisan sebelum dan sesudah, lalu memperlihatkan hanya yang berubah. Satu halaman berisi semua bagian, bahan, dan keluarga yang sudah ada, dibuat sendiri dari kode. Pemeriksa baru: bagian yang mengambang | Mengubah satu bahan memperlihatkan tepat benda yang ikut berubah |
-| **2. Bangunan dan pohon** | 1b1 dan 1b2 | Satu bangunan = satu baris, dari bagian kapal di `house.py`. Satu pohon = satu baris, dengan tahap tumbuh, retak, dan tunggul | Bangunan kelima Lantern Harbor dibuat hanya dengan baris baru |
-| **3. Orang** | 1c, dimajukan dari 2b | `hero.js` dipisah: gerak di satu tempat, badan dan baju di tempat lain. Tobi jadi orang pertama dari satu baris | Tobi memakai semua gerakan tanpa kode gerak baru, dan Ardy menilai setara karakter utama |
+| **2. Bangunan dan pohon** ✅ kota pertama | 1b1 dan 1b2 | Satu bangunan = satu baris, dari bagian kapal di `house.py`. Satu pohon = satu baris, dengan tahap tumbuh, retak, dan tunggul | Bangunan kelima Lantern Harbor dibuat hanya dengan baris baru |
+| **3. Orang** ✅ menunggu penilaian | 1b1, dimajukan dari 2b lalu 1c | `hero.js` dipisah: gerak di satu tempat, badan dan baju di tempat lain. Tobi jadi orang pertama dari satu baris | Tobi memakai semua gerakan tanpa kode gerak baru, dan Ardy menilai setara karakter utama |
 | **4. Gerak bersama** | Kapak di 1b2, hewan di 2c | Ayunan kapak dibuat sebagai pola, supaya cangkul, sabit, dan palu tinggal angka. Satu kerangka unggas dan satu kerangka kaki empat | Cangkul tidak butuh gerakan baru. Kucing dan kambing memakai kerangka yang sama |
 
 **Hasil perbaikan 1, 22 Desember 2026:** warna tembaga diganti sementara, dan penjaga menyebut tepat 18 lukisan yang memakai tembaga, 180 lainnya sama. Selembar daun yang sengaja ditaruh di udara langsung ketahuan. Dua belas bagian kapal (atap miring, jendela atap, pagar, tong, peti, dan lainnya) pindah ke rak bersama tanpa mengubah satu titik pun. Katalognya di `/lab/kit.html`.
+
+**Hasil perbaikan 3, 22 Desember 2026:** delapan warga, delapan baris, satu gambar 88 KB. Tidak ada kode gerak baru selain anggukan, dan karakter utama tidak berubah satu titik pun (165 gambar dibandingkan). Baju baru yang dibuat untuk satu orang bisa dipakai semua orang.
 
 **Template tidak boleh membuat semuanya seragam** (permintaan Ardy). Template hanya tata bahasanya, tiap tempat punya logatnya:
 
@@ -511,9 +523,25 @@ Nilai 1 sampai 10 adalah penilaian yang mengerjakan, bukan ukuran.
 3. Tiap keluarga harus punya **dua pemakai yang berbeda** sebelum disebut selesai.
 4. Aset baru dicatat waktunya. Kalau anggota kelima sebuah keluarga tidak lebih cepat dari yang kedua, bentuk keluarganya salah dan diperbaiki.
 
-**Risiko terbesar: orang.** 27 tokoh bergantung pada langkah 3, dan itu belum terbukti sama sekali. Karena itu dimajukan. Kalau hasilnya kalah dari gambar asli, orang tetap dibuat dari potret satu per satu, dan jumlah tokohnya yang ditinjau.
+**Risiko terbesar waktu itu: orang.** 27 tokoh bergantung pada langkah 3, dan itu belum terbukti sama sekali. *(Sejak itu dibangun, lihat hasil perbaikan 3.)* Karena itu dimajukan. Kalau hasilnya kalah dari gambar asli, orang tetap dibuat dari potret satu per satu, dan jumlah tokohnya yang ditinjau.
 
 **Status:** disetujui Ardy 22 Desember 2026, bersama lembar 1b.
+
+### Sistem aset sebagai alat tersendiri
+
+**Pertanyaan Ardy, 22 Desember 2026:** bisakah ini jadi alat terpisah, untuk karakter dan dunia motion design, atau untuk game lain?
+
+**Bisa, tapi jangan sekarang.** Yang sudah bisa dipindah: kuas, bahan, pemeriksa, penjaga, katalog, bagian rumah dan tanaman, kerangka dan lemari baju. Yang masih menghalangi:
+
+| Penghalang | Akibatnya |
+|---|---|
+| Badan warga dipotong dari gambar acuan Ardy | Haknya harus jelas, atau badan dasarnya dilukis ulang dari kit, sebelum dipakai di luar game ini |
+| Hanya satu gaya lukis | Gaya kedua belum pernah dicoba. Angka gayanya sudah terkumpul di `style.py`, tapi belum tentu cukup |
+| Hanya satu bentuk badan, berkaki dua | Hewan dan badan dewasa yang realistis belum ada |
+| Dijalankan lewat kode | Orang lain butuh layar untuk memilih, bukan baris angka |
+| Belum ada keluaran video atau gambar bergerak | Untuk motion design itu yang utama |
+
+**Jalannya:** teruskan dulu di game ini. Tiap rilis menambah pemakai yang berbeda, dan itu yang membuatnya matang. Setelah babak 2 ada dua kota, 12 orang, dan hewan. Kalau waktu itu orang ketiga belas dan rumah kesepuluh memang tinggal baris baru, kitnya layak dipisah ke repo sendiri. **Uji kecil yang murah sebelum itu:** satu adegan 10 detik dari bagian yang sudah ada, disimpan sebagai video.
 
 ### Biaya yang terukur
 

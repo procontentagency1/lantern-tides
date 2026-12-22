@@ -79,7 +79,7 @@ body {
   flex: none;
   width: var(--z);
   height: var(--z);
-  background: url(img/signs.webp) calc(var(--z) * -1 * var(--n)) 0 / calc(var(--z) * 24) var(--z) no-repeat;
+  background: url(img/signs.webp) calc(var(--z) * -1 * var(--n)) 0 / calc(var(--z) * 25) var(--z) no-repeat;
 }
 .sg.bag {
   --n: 0;
@@ -152,6 +152,9 @@ body {
 }
 .sg.gear {
   --n: 23;
+}
+.sg.home {
+  --n: 24;
 }
 .ic {
   display: inline-block;
@@ -445,8 +448,8 @@ button[aria-expanded='false'] > .slip:not(#info) {
   border: 1.5px solid var(--wood);
   border-radius: 9px;
 }
-/* the sign of this place steps aside for the open menu */
-#bMenu[aria-expanded='true'] ~ #bHere {
+/* the signs of this place step aside for the open menu */
+#bMenu[aria-expanded='true'] ~ :is(#bHere, #bShip) {
   visibility: hidden;
 }
 #menu {

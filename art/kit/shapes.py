@@ -314,4 +314,4 @@ def shift(d, dx, dy):
         n[0] += 1
         return f'{float(m[0]) + (dx if n[0] % 2 else dy):.3f}'
 
-    return re.sub(r'-?\d*\.?\d+', f, d)
+    return re.sub(r'-?\d*\.?\d+(?:e-?\d+)?', f, d)

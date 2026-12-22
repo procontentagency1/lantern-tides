@@ -333,6 +333,8 @@ Ada di [PLAN.md](PLAN.md): babak, lembar rilis, dan cara kerja.
 
 ### Kotak ide
 
+- **Gerak lebih dalam dan lebih beragam** (Ardy, 22 Desember 2026: masih banyak pose dan gerakan yang bisa diperbaiki). Semua perbaikan pada karakter utama langsung dipakai semua warga. Usulan urutannya: 1. audit semua gerakan dalam satu lembar gambar, dinilai Ardy satu per satu · 2. tiap gerakan punya dua atau tiga variasi kecil, supaya tidak pernah sama persis dua kali · 3. gaya jalan per orang: langkah, tempo, ayunan, bungkuk, sebagai angka di baris orangnya · 4. suasana hati di badan: lelah saat energi rendah, riang setelah panen.
+- **Sistem asetnya sebagai alat tersendiri** (Ardy, 22 Desember 2026): karakter dan dunia untuk motion design dan game lain. Penilaiannya di [PLAN.md](PLAN.md), "Sistem aset sebagai alat tersendiri".
 - Gerakan mengunci pintu saat malam badai.
 - Tas di kanan bawah, dekat jempol.
 - Ardy mengira cat dan wallpaper sudah ada di tombol Decorate (22 Desember 2026). Saat babak 3 dibangun, **pintu masuknya memang di situ**: sentuh bendanya di Decorate, lalu pilih warna.

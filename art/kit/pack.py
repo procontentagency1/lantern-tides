@@ -3,7 +3,8 @@
 Writes img/decor.webp with js/decor-art.js, img/items.webp, img/plants.webp, img/signs.webp, img/pip.webp, img/wild.webp, img/ui_*.webp, img/inside_*.webp, and the pictures of outside.py.
 It also writes the catalogue, lab/kit.html (book.py), and the fingerprints for the guard (guard.py).
 Every painting must pass the style check, no part may float in the air, and every thing must keep the size it has in people's saved rooms (SIZES).
-With "check" it only checks. About forty seconds."""
+No two buildings of a town may be too alike (too_alike in buildings.py).
+With "check" it only checks. About a minute and a half."""
 
 import json, os, sys, time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
@@ -13,6 +14,7 @@ from PIL import Image
 
 from catalogue import THINGS, MARGIN, PIXELS
 from boat import BOAT, hull_section
+from buildings import too_alike
 from check import FLAT_ART, MIXED, judge
 import book, guard
 from creatures import PIP
@@ -20,7 +22,10 @@ from crops import CROPS
 from inside import STYLES, empty_room
 from items import ORDER
 from outside import CLOUDS
+from people import everyone
+from town import HARBOR, SHARP, TOWN, for_game
 from wild import WILD
+from style import MATERIALS
 from signs import ORDER as SIGNS, PANELS
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
@@ -58,6 +63,9 @@ def paint(n):
         return n, BOAT[n[2:]][1](), []
     if n.startswith('inside_'):
         return n, empty_room(n[7:]), []
+    if n.startswith('t_'):
+        z = TOWN[n[2:]][1]()
+        return n, z if n in guard.APART else guard.sweep(z), []
     z = THINGS[n][2]()
     return n, z, [] if n[:2] in ('o_', 'p_', 'u_', 'n_', 'c_', 'w_') else judge(z, n in FLAT_ART, n in MIXED)[0]
 
@@ -78,7 +86,7 @@ def save(a, name, q=90):
 
 
 def furniture(P):
-    names = [n for n in P if n[:2] not in ('b_', 'o_', 'p_', 'i_', 'u_', 'n_', 'c_', 'w_') and not n.startswith('inside_')]
+    names = [n for n in P if n[:2] not in ('b_', 'o_', 'p_', 'i_', 'u_', 'n_', 'c_', 'w_', 't_') and not n.startswith('inside_')]
     cut = {}
     for n in names:
         z = P[n]
@@ -136,9 +144,26 @@ def boat(P):
         )
 
 
+def town(P):
+    """the houses of a town, its people on one sheet, and js/town-art.js"""
+    for n, ((x0, y0, x1, y1), _) in TOWN.items():
+        k = SHARP.get(n, 2)
+        save(np.array(Image.fromarray(P['t_' + n]).resize((round((x1 - x0) * k), round((y1 - y0) * k)), Image.LANCZOS)), 'town_' + n, 86)
+    sheet, folk = everyone()
+    save(sheet, 'people', 92)
+    with open(os.path.join(ROOT, 'js', 'town-art.js'), 'w') as f:
+        f.write(
+            '/* made by art/kit/pack.py. For every town: order is what is painted from back to front: [picture, x, y, width, height in the world, how often it repeats];\n'
+            '   lamps and windows shine at night. FOLK_ART: one row for every person, his colours and what he wears, and where his parts start on img/people.webp */\n'
+            f'const TOWN_ART = {{ harbour: {json.dumps(for_game())} }};\nconst FOLK_ART = {json.dumps(folk)};\n'
+        )
+
+
 def names():
     return [
         *THINGS,
+        *('t_hill', 't_oldtree'),  # the longest first
+        *('t_' + t for t in TOWN if t not in ('hill', 'oldtree')),
         *('b_' + b for b in BOAT),
         *('inside_' + s for s in STYLES),
         *(g + '_night' for g in GLASS),
@@ -161,6 +186,7 @@ def main():
             wrong.append(f'{n}: add its size to SIZES')
         elif max(abs(w - s[0]), abs(h - s[1])) > 0.7:
             wrong.append(f'{n}: painted {w} x {h}, but saved rooms expect {s[0]} x {s[1]}')
+    wrong += [f'{a} and {b} look alike: they share {k:.0%} of what one notices' for a, b, k in too_alike(HARBOR)]
     if wrong:
         sys.exit('\n'.join(['NOT PACKED', *wrong]))
     print(f'{len(R)} paintings pass, {time.time() - t:.0f} s')
@@ -182,6 +208,7 @@ def main():
         z = frame(P['o_' + n])  # the painted sky has one pixel per unit
         save(np.array(Image.fromarray(z).resize((z.shape[1] // PIXELS, z.shape[0] // PIXELS), Image.LANCZOS)), n)
     boat(P)
+    town(P)
     guard.write(P)
     book.main(P)
     [j.result() for j in JOBS]  # an error while writing shows here

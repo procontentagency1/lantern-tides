@@ -15,7 +15,7 @@ For whoever changes the game. `AGENTS.md` has the rules; this file has the shape
 
 ## The stage
 
-The picture is about 50 sheets lying on each other, like the glass of an old animation film. `js/stage.js` is the machine, `js/draw.js` the list from back to front: sky, two rows of hills, land, sea, mirror, ripples, boat, things on deck, doors, flag, Pip, hero, rails and vines, foam, wake, fish, people on land, gulls, smoke, mist, the shade, the open room, light, stars, halos, signs.
+The picture is about 50 sheets lying on each other, like the glass of an old animation film. `js/stage.js` is the machine, `js/draw.js` the list from back to front: sky, two rows of hills, land, sea, mirror, ripples, quay and its people, boat, things on deck, doors, flag, Pip, hero, rails and vines, foam, wake, fish, hero on land, gulls, smoke, mist, the shade, the open room, light, stars, halos, signs.
 
 There are three ways to put them on the screen. The game chooses by itself, and `HOW` tells which; the speed meter shows it too.
 
@@ -30,13 +30,13 @@ There are three ways to put them on the screen. The game chooses by itself, and 
 | `where(V)` | The box it fills, in world units, or null for nothing. `dx`, `dy` in it: how far it has moved along, so a sheet that rides on the boat or slides with the hills is not painted for that |
 | `paint(c, L, U, R, B)` | Paint that piece of the world. `c` is a 2d context or the brush of the card (`c.glass`) |
 | `flat` | The brush of the card can paint it. Every sheet of the world is flat, except the broken kitchen and Pip's pot as it opens |
-| `figure` | Painted with the fine brush, as often as `always` and `every` say: the hero |
+| `figure` | Painted with the fine brush, as often as `always` and `every` say: the hero, and each person on a quay (`plain`: one size and fewer samples, for they are small) |
 | `own` | A canvas on top even with a card: the signs, for they hold writing |
 | `key(V)`, `every`, `drift`, `always(V)` | When a kept picture must be painted again (film and paper) |
 | `small`, `loose`, `whole`, `margin`, `indoor`, `opaque`, `blend`, `skew` | See the top of `stage.js` |
 
 - **To add something that moves:** a sheet with the smallest box that holds it, in its place in the list, with `flat: true`. `around(boxes, V, step)` makes one box round many things, `aboard(f)` paints in the numbers of the boat, `shipBox` gives its box, `onSheet` serves old functions that only know `ctx`.
-- **It must look right all ways.** The tests run `film`; `node tests/run.js glass` compares the brushes, and `GL=1 node tests/run.js stage` runs any test with an imitated card.
+- **It must look right all ways.** The tests run `film`; `node tests/run.js glass` compares the brushes, and `GL=1 node tests/run.js town` runs a test with an imitated card (not `stage`, which measures the other way).
 - **Light that is added** (halos, glitter, wake at night) uses `blend: 'plus-lighter'`; the light of the hour uses `multiply`.
 - **Indoors** the whole world outside is one picture, painted about fifteen times a second.
 - **The canvas `#game`** only takes the taps. It is empty and invisible. To see the whole picture in a test, use `STAGE.picture()`.
@@ -50,7 +50,8 @@ There are three ways to put them on the screen. The game chooses by itself, and 
 - **The broad brush** paints the world: `drawImage` (turned, scaled, leaning), `fillRect`, ellipses, simple bulging shapes, lines, clips that are upright rectangles, gradients that run straight down, and the blends `source-over`, `lighter`, `multiply`, `destination-out`. It throws an error for anything else, so a mistake shows at once. Extra words: `tint` and `wash` colour a picture from top to foot (clouds, hills), `mirror` bends one in the water.
 - **The fine brush** (`GLASS.figure`) paints the hero: any path, curve, clip, dash, or gradient. Shapes are counted in the stencil and painted at twice the size with four samples a dot, so edges are as soft as on a canvas.
 - **`GLASS.layer(name, w, h, f)`** is a picture the card paints for itself: the light, the land for its mirror, a room seen through a window (`kept` in `draw-ship.js`). It costs no upload.
-- **Nothing has a pace of its own here.** `every` counts only for film and paper, for the layer behind an open room, and for the hero when the player chose fewer effects.
+- **A crowd takes turns.** Every person painted in every frame took the harbour from 3 to 11 ms. Now two in a frame at most (`plain` in `stage.js`): first who moves, then who waited longest.
+- **Nothing else has a pace of its own here.** `every` counts only for film and paper, for the layer behind an open room, and for the hero when the player chose fewer effects.
 - **What costs most is handing a canvas to the card.** With a real card every `drawImage(canvas)`, `transferToImageBitmap`, or `texImage2D(canvas)` makes the game wait, two milliseconds and more. Never do it in a frame. A canvas that must be handed over counts up its `v` when it was painted anew.
 - **The boat is laid together in every frame** from its pictures. It used to be one large picture, painted again at each step of dusk and whenever he left a room; each time the game stood still for a moment.
 - **A layer painted twice in one frame** shows its second state in both places: the list is only handed over at the end.
@@ -178,7 +179,15 @@ A third value says where the hand must go: `HERO.act('reach', done, () => ({ x, 
 
 A door is `leaf` in `ROOMS`: its edges, height, and knob in the front picture. `drawDoor` cuts it out of that picture and turns it on its hinge by `r.open` (0 to 1).
 
-Someone on a quay is a row in `FOLK`: x, one line, and for a real person an id and a name. The id is a function in `DAY.people`, which opens a panel.
+Someone on a quay is a row in `FOLK`: x, one line, and for a real person an id and a name. The id is a function in `DAY.people`, which opens a panel. If `FOLK_ART` has the same look, `PEOPLE` (`js/people.js`) makes a living figure of it; how a person is made is in `docs/ART.md`.
+
+`makeFigure({ part, pos, look })` gives a figure. Without `look.wear` it is the hero. With it, `WARDROBE(L)` (`js/wardrobe.js`) is asked at each step of `draw` for what belongs there: `hairBack`, `below` (skirt), `chest`, `around` (shawl, coat), `sleeve`, `beard`, `hat`. After any change to `hero.js`, the hero himself must look the same, dot for dot.
+
+## Going ashore
+
+`player.on` is `ship` or `land`, and only `ASHORE` (`js/ashore.js`) changes it. A docked boat that has stopped has a gangplank at the end that lies at a quay, the bow first (`ASHORE.plank()`). On land the boat and everything on it are out of the picture, the camera comes closer, and the sign of this place brings him home. If neither end reaches a short quay, the boat drifts on by itself until one does (`moor`). In a test: `await t.ashore()`, `await t.aboard()`.
+
+`TOWN` (`js/town.js`) paints a port that comes from the kit and holds what answers there: a row in `SPOTS` is `{ x, s: name, f }`. A person within 34 units goes before it. Pictures and places come from `js/town-art.js`, made by `pack.py`.
 
 ## Panels, signs, messages
 

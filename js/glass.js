@@ -1103,8 +1103,8 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
     return q;
   }
   /* the same for the fine brush: painted at twice its size with four points in each dot, so every edge has sixteen steps, like that of a canvas */
-  function figure(name, w, h, f) {
-    const z = w * h < 6e5 ? 2 : 1,
+  function figure(name, w, h, f, plain) {
+    const z = w * h < 6e5 && !plain ? 2 : 1,
       most = gl.getParameter(gl.MAX_SAMPLES),
       q = layer(name, w * z, h * z, () => {});
     if (q.softW !== q.width || q.softH !== q.height) {

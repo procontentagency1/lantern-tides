@@ -53,7 +53,7 @@ function around(B, V, n, dx = 0, dy = 0) {
 let day = [255, 255, 255],
   night = 0,
   shade = 0,
-  bulbs = [], // lamps that shine now: x, y, strength
+  bulbs = [], // lamps that shine now: x, y, strength, true if it rides on the boat
   bulbsAt = [0, 0], // where the boat was when they were listed
   signs = null, // what the uppermost sheet shows
   hourWas = 0,
@@ -106,10 +106,7 @@ STAGE.sheet('mist', {
   drift: (p, V) => (V.t - p.t) * 8,
   paint: (c, L, U, R) => AIR.drawMist(c, L, R),
 });
-const inSight = V =>
-  [...PORTS.map(q => [q.x, q.x + images[q.img].width]), [-908, -908 + images.bigtree.width]].filter(
-    ([a, b]) => a < V.R + 0.3 * V.w && b > V.L - 0.3 * V.w,
-  );
+const inSight = V => PORTS.map(TOWN.ends).filter(([a, b]) => a < V.R + 0.3 * V.w && b > V.L - 0.3 * V.w);
 STAGE.sheet('land', {
   flat: true,
   margin: 0.25,
@@ -121,18 +118,56 @@ STAGE.sheet('land', {
         x0: Math.min(...L.map(q => q[0])),
         x1: Math.max(...L.map(q => q[1])),
         y0: -300,
-        y1: SHORE + 2,
+        y1: SHORE + 16, // the rocks at both ends stand in the water
         dx: 0,
         dy: 0,
       }
     );
   },
   paint(c, L, U, R) {
-    for (const q of PORTS) if (q.x < R && q.x + images[q.img].width > L) c.drawImage(images[q.img], q.x, q.y);
-    if (L < 820 && R > -910) c.drawImage(images.bigtree, -908, 0);
+    for (const q of PORTS) {
+      const [a, b] = TOWN.ends(q);
+      if (a < R && b > L) TOWN.drawPort(c, q, L, R);
+    }
   },
 });
 
+/* what stands on the quay: behind the boat, whose sheets come later */
+STAGE.sheet('quay', {
+  flat: true,
+  loose: true,
+  margin: 0.1,
+  where: V => (inSight(V).length ? across(DECK - 170, DECK + 12) : null),
+  key: () => DAY.state.n + '' + DAY.state.page,
+  every: 0.066,
+  paint(c, L, U, R) {
+    TOWN.draw(c, L, R, time);
+    DAY.drawLand(c, L, R, time);
+  },
+});
+/* everyone on the quay, each on a sheet of his own like the hero, painted more often while he moves */
+for (const [i, q] of PEOPLE.lives.entries())
+  STAGE.sheet('folk-' + q.f.look, {
+    figure: true,
+    plain: true,
+    loose: true,
+    small: true,
+    margin: 1,
+    marginY: 1,
+    where: () =>
+      q.fig && PEOPLE.seen(q) && { x0: q.f.x - 40, y0: DECK - 126, x1: q.f.x + 40, y1: DECK + 5, dx: q.f.x, dy: DECK },
+    always: () => q.busy > 0,
+    every: 0.125 + i * 0.004,
+    pace: () => (player.on === 'land' ? 1 : 2), // seen from the boat they are small
+    paint(c) {
+      c.fillStyle = 'rgba(32,19,10,.26)';
+      c.beginPath();
+      c.ellipse(q.f.x, DECK + 1, 16 * FOLK_ART[q.f.look].look.size, 2.4, 0, 0, 7);
+      c.fill();
+      c.translate(q.f.x, DECK);
+      q.fig.draw(c);
+    },
+  });
 /* ---------- water ---------- */
 /* a harbour is mirrored where it stands; without one only the hills are mirrored, and they move with the camera */
 STAGE.sheet('sea', {
@@ -222,6 +257,18 @@ STAGE.sheet('ondeck', {
   every: 0.5,
   res: () => fineness(),
   paint: aboard(c => drawOnDeck(c)),
+});
+STAGE.sheet('gangplank', {
+  flat: true,
+  loose: true,
+  small: true,
+  where() {
+    const b = !arranging && ASHORE.box();
+    return b && shipBox(...b);
+  },
+  always: () => ASHORE.busy(),
+  every: 0.5,
+  paint: aboard(c => ASHORE.draw(c)),
 });
 /* a door that opens, and the tarp */
 STAGE.sheet('doors', {
@@ -348,6 +395,7 @@ for (let i = 0; i < 12; i++) {
 }
 /* smoke, dust, drops: outside, or in the open room */
 function bits(name, here, extra, which = () => true) {
+  const shown = o => which(o) && !(o.loc && player.on === 'land');
   STAGE.sheet(name, {
     flat: true,
     loose: true,
@@ -356,7 +404,7 @@ function bits(name, here, extra, which = () => true) {
     where: V =>
       here()
         ? around(
-            particles.filter(which).map(o => {
+            particles.filter(shown).map(o => {
               const r = o.r + (o.grow || 0) + 3,
                 x = o.x + (o.loc ? ship.x : 0),
                 y = o.y + (o.loc ? ship.bob : 0);
@@ -369,9 +417,9 @@ function bits(name, here, extra, which = () => true) {
     always: () => true,
     paint: c =>
       onSheet(c, () => {
-        for (const o of particles) if (!o.loc && which(o)) drawParticle(o);
+        for (const o of particles) if (!o.loc && shown(o)) drawParticle(o);
         c.translate(ship.x, ship.bob);
-        for (const o of particles) if (o.loc && which(o)) drawParticle(o);
+        for (const o of particles) if (o.loc && shown(o)) drawParticle(o);
       }),
   });
 }
@@ -448,14 +496,31 @@ STAGE.sheet('fish', {
   always: () => true,
   paint: c => WILD.draw(c, 'sea'),
 });
-STAGE.sheet('quay', {
+/* pigeons on their way up or down */
+STAGE.sheet('pigeons', {
   flat: true,
   loose: true,
-  margin: 0.1,
-  where: V => (inSight(V).length ? across(DECK - 170, DECK + 12) : null),
-  key: () => DAY.state.n + '' + DAY.state.page,
-  every: 0.066,
-  paint: (c, L, U, R) => DAY.drawLand(c, L, R, time),
+  small: true,
+  where: V =>
+    TOWN.near() &&
+    around(
+      TOWN.aloft().map(b => [b.x - 30, DECK + b.y - 40, b.x + 30, DECK + b.y + 14]),
+      V,
+      60,
+    ),
+  always: () => true,
+  paint: c => TOWN.aloft().forEach(b => TOWN.drawBird(c, b, time)),
+});
+STAGE.sheet('landing', {
+  flat: true,
+  loose: true,
+  small: true,
+  where() {
+    const b = ASHORE.landingBox();
+    return b && { x0: b[0], y0: b[1], x1: b[2], y1: b[3], dx: 0, dy: 0 };
+  },
+  every: 0.5,
+  paint: c => ASHORE.drawLanding(c),
 });
 people('land', () => player.on === 'land');
 STAGE.sheet('drift', {
@@ -614,9 +679,11 @@ function paintLight(c, L, U, R, B) {
     },
     lamp = (x, y, r, a) => {
       pool(x, y, r, r, a * 0.9);
-      if (x > ex && x < ey) bulbs.push([x, y, a]);
+      if (x > ex && x < ey) bulbs.push([x, y, a, aboard]);
     };
-  for (const r of ship.rooms) {
+  const aboat = player.on === 'ship'; // ashore the boat is out of the picture, and so are its lamps
+  let aboard = aboat;
+  for (const r of aboat ? ship.rooms : []) {
     const m = ROOMS[r.t];
     if (!m.door) continue;
     const x = bx + roomX(r),
@@ -633,18 +700,21 @@ function paintLight(c, L, U, R, B) {
       c.fillRect(x + a, y + b, w, h);
       pool(cx - 8, y + FLOOR, w * 0.8, 26, n * 0.55);
       pool(cx, 2 * KEEL - cy, w * 0.75, h * 1.3, n * 0.6); // its mirror in the water
-      if (cx > ex && cx < ey) bulbs.push([cx, cy, n * 0.4]);
+      if (cx > ex && cx < ey) bulbs.push([cx, cy, n * 0.4, true]);
     }
     pool(x + (m.leaf[0] + m.leaf[1]) / 2, y + FLOOR - m.leaf[2] + 28, 26, 26, n * 0.75);
     if (hasRoof(r) && ROOFS[r.t].pane) pool(x + ROOFS[r.t].pane[0], y + ROOFS[r.t].pane[1], 26, 26, n * 0.95);
   }
-  for (const [x, y, r] of DECOR.lights('deck')) lamp(bx + x, by + y, r, n);
-  for (const on of ['ship', 'land']) {
-    const q = PIP.light(on, null);
+  for (const [x, y, r] of aboat ? DECOR.lights('deck') : []) lamp(bx + x, by + y, r, n);
+  {
+    const on = player.on,
+      q = PIP.light(on, null);
     if (q) pool(q[0] + (on === 'ship' ? bx : 0), q[1], q[2], q[2], n * 0.8);
   }
+  aboard = false;
   for (const [x, y, r, a] of WILD.lights()) lamp(x, y, r, n * a);
-  lamp(bx + 399, 493 + by, 70, n); // by the stairs at the stern
+  aboard = aboat;
+  if (aboat) lamp(bx + 399, 493 + by, 70, n); // by the stairs at the stern
   for (const r of ship.rooms)
     if (r.a < 1) {
       const q = DECOR.frame(r);
@@ -678,11 +748,27 @@ function paintLight(c, L, U, R, B) {
     if (pip) pool(bx + pip[0], by + pip[1], pip[2] * 1.3, pip[2] * 1.1, a * n * 0.8);
     for (const [x, y, R0] of N) {
       pool(bx + x, by + y + 10, R0 * 1.5, R0 * 1.25, a * n * 0.95);
-      bulbs.push([bx + x, by + y, a * n]);
+      bulbs.push([bx + x, by + y, a * n, true]);
     }
     c.restore();
   }
-  for (const [x, y] of PORT_LAMPS) lamp(x, y, 72, n);
+  aboard = false;
+  /* what the boat hides does not shine through it */
+  const hidden = (x, y) =>
+    aboat &&
+    x > bx + 350 &&
+    x < bx + 1140 + extW() &&
+    (y > DECK - 10 ||
+      ship.rooms.some(r => x > bx + roomX(r) && x < bx + roomX(r) + ROOMS[r.t].w * CELL && y < roomY(r) && y > roomY(r) - FLOOR - 40)); // prettier-ignore
+  for (const [x, y] of PORT_LAMPS) if (!hidden(x, y)) lamp(x, y, 72, n);
+  if (TOWN.near()) {
+    for (const [x, y] of TOWN.lamps) if (!hidden(x, y)) lamp(x, y, 72, n);
+    for (const [x, y, w, h] of TOWN.windows()) {
+      if (hidden(x, y)) continue;
+      pool(x, y, w * 1.1, h * 1.1, n * 0.8);
+      if (x > ex && x < ey) bulbs.push([x, y, n * WINDOW, false]);
+    }
+  }
   if (DAY.stallOpen()) for (const d of [-46, 0, 46]) lamp(DAY.STALL.x + d, DECK - 95, 70, n);
 }
 
@@ -697,11 +783,10 @@ STAGE.sheet('stars', {
   paint: c => AIR.drawNight(c, view0.L, view0.U, night),
 });
 /* halos of the lamps, and what they lay on the water: those of the boat move with it, the others stay on land */
-const ownBulb = ([x]) => x > bulbsAt[0] + 320 && x < bulbsAt[0] + 1180 + extW();
 for (const own of [true, false]) {
   const mine = () => {
       const [x0, y0] = own ? [ship.x - bulbsAt[0], ship.bob - bulbsAt[1]] : [0, 0];
-      return bulbs.filter(b => b[2] > 0.02 && ownBulb(b) === own).map(([x, y, a]) => [x + x0, y + y0, a]);
+      return bulbs.filter(b => b[2] > 0.02 && b[3] === own).map(([x, y, a]) => [x + x0, y + y0, a]);
     },
     home = () => (own ? [ship.x, ship.bob] : [0, 0]),
     n = own ? 'boat' : 'land';
@@ -720,7 +805,7 @@ for (const own of [true, false]) {
       ),
     key: () =>
       bulbs
-        .filter(b => b[2] > 0.02 && ownBulb(b) === own)
+        .filter(b => b[2] > 0.02 && b[3] === own)
         .map(b => [(b[0] - (own ? bulbsAt[0] : 0)).toFixed(), b[2].toFixed(2)]) + '',
     paint(c) {
       c.imageSmoothingQuality = 'low';
@@ -738,7 +823,9 @@ for (const own of [true, false]) {
       shade
         ? null
         : around(
-            mine().map(([x]) => [x - 45, own ? KEEL : SHORE, x + 45, 860]),
+            mine()
+              .filter(b => own || b[2] > WINDOW)
+              .map(([x]) => [x - 45, SHORE, x + 45, 860]),
             V,
             40,
             ...home(),
@@ -746,7 +833,7 @@ for (const own of [true, false]) {
     every: 0.066,
     paint(c) {
       c.globalCompositeOperation = 'lighter';
-      TIDE.drawPillars(c, mine());
+      TIDE.drawPillars(c, own ? mine() : mine().filter(b => b[2] > WINDOW)); // a window is too weak to reach the water
     },
   });
 }
@@ -762,6 +849,13 @@ STAGE.sheet('gleam', {
     TIDE.drawWake(c, L, R, night);
   },
 });
+
+/* on land the boat is out of the picture */
+for (const q of STAGE.sheets)
+  if (/^(boat|boatmirror|ondeck|gangplank|doors|flag|pip-deck|front\d+|foam|wake|drift)$/.test(q.name)) {
+    const f = q.where;
+    q.where = V => (player.on === 'land' ? null : f(V));
+  }
 
 /* ---------- signs, the marker of a tap, finds that fly into the bag, arranging, and the dark between two days ---------- */
 STAGE.sheet('signs', {
@@ -794,11 +888,13 @@ function signsNow(V) {
     actionChip = null;
     signTurn++; // the next one is painted anew, and with it the place that answers a finger
   }
-  if (!busy && !label && !trip && !speech) return null;
+  const way = !label && !busy && !trip && !decorZone && $('modal').hidden && ASHORE.sign();
+  if (!busy && !label && !trip && !speech && !way) return null;
   /* labels and the marker need a strip of the screen, the rest needs all of it */
   const z = (innerWidth < innerHeight || innerHeight < 500 ? 1 : 1.1) / ((scale * innerWidth) / screenW),
     Y = [];
   if (label) Y.push(label[1] - 20 * z, label[1] + 20 * z);
+  if (way) Y.push(way[1] - 20 * z, way[1] + 20 * z);
   if (speech) Y.push(speech.y - 20 * z, speech.y + 20 * z);
   if (trip) {
     const y = trip.goal.land != null ? DECK : floorY(trip.goal.s) + ship.bob;
@@ -806,11 +902,13 @@ function signsNow(V) {
   }
   return {
     label,
+    way,
     band: arranging || FEEL.flights.length || fade > 0 ? [-FAR, FAR] : [Math.min(...Y), Math.max(...Y)],
     busy: !!busy,
     key: [
       signTurn,
       label,
+      way,
       trip && trip.goal.x,
       speech && [speech.x, speech.s],
       V.L.toFixed(1),
@@ -829,6 +927,7 @@ function paintSigns(c, L, U, R, B) {
   else {
     drawTapMarker();
     if (signs.label) actionChip = drawLabel(...signs.label);
+    if (signs.way) drawLabel(...signs.way);
     if (speech) drawLabel(speech.x, speech.y, '', speech.s);
   }
   if (fade > 0) {

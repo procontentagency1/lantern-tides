@@ -3,7 +3,10 @@
 'use strict';
 const WILD = (() => {
   const BOX = [120, 70, 3], // one picture on img/wild.webp: width, height, pixels per unit
-    PICS = 'gull_up gull_mid gull_down gull_sit fish dolphin turtle sail leaf_a leaf_b'.split(' ');
+    PICS =
+      'gull_up gull_mid gull_down gull_sit fish dolphin turtle sail leaf_a leaf_b pigeon pigeon_peck pigeon_up pigeon_down'.split(
+        ' ',
+      );
   const pic = (c, n, x, y, size = 1, dir = 1, turn = 0) => {
     const [w, h, k] = BOX;
     c.save();
@@ -76,7 +79,7 @@ const WILD = (() => {
           U = camera.y - viewH / 2,
           top = Math.max(U + 30, 40),
           low = Math.max(top + 50, Math.min(320, U + viewH * 0.42)),
-          p = player.room ? null : Math.random() < 0.6 && perch();
+          p = player.room || player.on === 'land' ? null : Math.random() < 0.6 && perch();
         return [0, 1, 2]
           .slice(0, p ? 1 : 1 + ((Math.random() * 3) | 0))
           .map(i => ({
@@ -545,8 +548,10 @@ const WILD = (() => {
   }
   /* far: before the harbours; low: in the water; else in the air */
   const layer = o => (KINDS[o.k].far ? 'far' : o.k === 'gulls' ? 'air' : 'sea');
+  /* a gull on the roof is out of sight while he is on land */
+  const aboard = o => o.p && player.on === 'land';
   function draw(c, where) {
-    for (const o of L) if (layer(o) === where) KINDS[o.k].draw(c, o);
+    for (const o of L) if (layer(o) === where && !aboard(o)) KINDS[o.k].draw(c, o);
   }
   /* the lantern of the far boat, for the light of the night: x, y, radius, strength */
   const lights = () =>
@@ -556,7 +561,7 @@ const WILD = (() => {
         x - o.dir * 13.5,
         y + 7,
         26 + (o.wave ? 26 * Math.abs(Math.sin(o.wave * 5)) : 0),
-        (x > ship.x + 350 && x < ship.x + 1150 + extW()) || PORTS.some(q => x > q.x && x < q.x + images[q.img].width)
+        (x > ship.x + 350 && x < ship.x + 1150 + extW()) || PORTS.some(q => x > TOWN.ends(q)[0] && x < TOWN.ends(q)[1])
           ? 0
           : 1,
       ];
@@ -565,6 +570,7 @@ const WILD = (() => {
     let best = null,
       d = 1;
     for (const o of L) {
+      if (aboard(o)) continue;
       const [a, b] = KINDS[o.k].at(o),
         k = Math.hypot(x - a, y - b) / (KINDS[o.k].r + slack);
       if (k < d) {
@@ -576,5 +582,5 @@ const WILD = (() => {
     KINDS[best.k].touch(best);
     return true;
   }
-  return { L, KINDS, layer, splash, call, update, draw, lights, tap, groups, clear: () => (L.length = 0) };
+  return { L, KINDS, pic, layer, splash, call, update, draw, lights, tap, groups, clear: () => (L.length = 0) };
 })();

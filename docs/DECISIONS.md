@@ -6,6 +6,9 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| Warga memakai badan dan gerakan karakter utama, dikerjakan sekarang, bukan di 1c. Warga dari kit lukis dibuang | Ardy: jauh di bawah karakter utama, kaku, lekukan badannya tidak sama |
+| Badan, wajah, dan gaya baju tiap warga berbeda, bukan hanya warnanya. Dua warga yang sama posturnya ditolak otomatis | Permintaan Ardy |
+| Papan titian menampilkan **Go ashore** sampai pertama kali dipakai *(dipilih saat membangun)* | Syarat lulusnya: Ardy turun tanpa bertanya caranya |
 | Kapal versi baru disetujui dan naik ke situs: "udah jauh lebih indah" | Rilis 1a3 dinilai Ardy dari gambarnya |
 | Game harus jauh lebih ringan **tanpa mengurangi keindahan**. Efek diakali, tidak dibuang | Tampilan seindah mungkin tidak boleh membebani HP |
 | Lembar rilis 1b disetujui: 1b1 turun ke darat dan Lantern Harbor dilukis ulang, lalu 1b2 Gullrest, kapak, tas | Kota terasa didatangi, dan layar darat dinilai dulu sebelum hutan dibangun di atasnya |

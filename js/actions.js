@@ -2,7 +2,7 @@
 'use strict';
 
 function platforms() {
-  const L = [{ a: sternX - 40, b: bowX() + 40, y: () => DECK, deck: true }];
+  const L = [{ a: sternX - 70, b: bowX() + 70, y: () => DECK, deck: true }];
   for (const r of ship.rooms) {
     const x = roomX(r),
       y = roomY(r),
@@ -43,11 +43,13 @@ function nearbyAction() {
   if (PIP.showing) return null;
   const small = PIP.option() || PIP.giftNear();
   if (small) return small;
+  const way = player.on === 'land' || player.ground ? ASHORE.option() : null;
   if (player.on === 'land') {
+    if (way) return way;
     const f = FOLK.find(f => Math.abs(f.x - player.x) < 34);
     if (f)
       return { x: player.x, y: player.y, s: f.who ? 'Talk to ' + f.name : 'Say hello', act: 'wave', f: () => greet(f) };
-    const o = DAY.landOption(player.x);
+    const o = DAY.landOption(player.x) || TOWN.option(player.x);
     if (o) return { x: player.x, y: player.y, ...o };
     return PIP.nearby();
   }
@@ -72,6 +74,7 @@ function nearbyAction() {
     return PIP.nearby();
   }
   if (!player.ground) return null;
+  if (way) return way;
   if (Math.abs(player.y - DECK) < 3 && Math.abs(player.x - helmX()) < 34)
     return {
       x: player.x,
@@ -105,7 +108,7 @@ function nearbyAction() {
     ? { x: player.x, y: player.y, door: true, s: 'Enter the ' + ROOMS[r.t].name.toLowerCase(), f: () => openDoor(r) }
     : PIP.nearby();
 }
-const greet = f => (f.who ? DAY.people[f.who]() : (speech = { x: f.x, y: 456, s: f.say, t: 3.5 }));
+const greet = f => (PEOPLE.greet(f), f.who ? DAY.people[f.who]() : (speech = { x: f.x, y: 456, s: f.say, t: 3.5 }));
 /* the picture leads: the effect lands when the hand does. o.aim is where the hand goes, o.aside means he works from beside the thing */
 function perform(o) {
   if (o.pre && !o.pre()) return;

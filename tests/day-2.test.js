@@ -39,7 +39,7 @@ test('day-2', async (t, open) => {
   ok((await state()).kitchen === 1, 'Tobi starts on the kitchen');
   if (await panel()) await click('#mClose');
   await E(() => (game.player.x = 300));
-  await tap(108, 540, true);
+  await tap(122, 540, true);
   await idle();
   ok(/Marisol/.test(await panel()), 'Marisol answers');
   await t.act('sell radish');

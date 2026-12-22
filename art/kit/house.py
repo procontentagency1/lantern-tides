@@ -169,12 +169,12 @@ def pot(L, x, y, w, h, material='terracotta'):
 
 
 # ---------- walls ----------
-def moss(L, x, y, w, k=1.0, material='leaf_green'):
+def moss(L, x, y, w, k=1.0, material='leaf_green', clip=None):
     """green that creeps along a foot or a ledge"""
     for i in range(int(w / 5 * k)):
         a = x + R(L, 0, w)
         r = R(L, 1.4, 4)
-        L.shape(oval(a, y + R(L, -0.8, 0.8), r, r * 0.45), material, R(L, 0.3, 0.7), line=0, a=0.8)
+        L.shape(oval(a, y + R(L, -0.8, 0.8), r, r * 0.45), material, R(L, 0.3, 0.7), line=0, a=0.8, clip=clip)
 
 
 def bricks(L, d, x, y, w, h, material='terracotta', high=6.4, wide=13, v=0.5):
@@ -593,7 +593,7 @@ def slope(L, w, top, inset, material, odd, hip='red_cloth', rows=11, out=13):
     for i in range(int(w / 34)):
         x, y = R(L, 0, w), R(L, top + 34, 28)
         for _ in range(3):
-            moss(L, x + R(L, -7, 7), y + R(L, -3, 3), 6, 1, 'leaf_green')
+            moss(L, x + R(L, -7, 7), y + R(L, -3, 3), 6, 1, 'leaf_green', k)  # only on the roof
     for a, b, v in ((-out, inset, 0.4), (w + out, w - inset, 0.62)):
         n = 9
         for i in range(n):

@@ -129,8 +129,11 @@ const HERE = {
   boat: { icon: 'chair', name: 'Decorate', f: () => setDecorate(player.room || 'deck') },
 };
 const placeNow = () => (DAY.snack() ? 'eat' : atHelm() ? 'helm' : player.on === 'ship' ? 'boat' : '');
+/* ashore the boat has a sign of its own, below the bag */
+$('bShip').onclick = pickMenu(() => ASHORE.home());
 let hereShown = '';
 function drawHere() {
+  $('bShip').hidden = player.on !== 'land';
   const k = placeNow(),
     food = k === 'eat' ? DAY.snack() : '',
     b = $('bHere');

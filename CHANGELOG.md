@@ -4,6 +4,14 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Going ashore.** A gangplank lies at the quay when the boat has stopped. Over it, the town fills the screen and the boat waits outside the picture. The sign with the boat, or the same plank, brings you home. Pip comes along if he follows you.
+- **Lantern Harbor painted anew,** one whole town: Marisol's shop under an awning, the post house with its clock, a square with a pump, a bench under a tree, a notice board, and pigeons, a house made of an upturned boat, the Beacon Guild with its tower, a tea house, a hill full of houses. Glass lanterns glow on the roofs at night.
+- **Everything on the quay answers.** Drink from the pump once a day for 5 energy, sit down under the tree, read the board, knock on the doors.
+- **The townspeople are alive.** Each has a build, a face, hair, and clothes of their own. They breathe, turn to you when you come near, and wave or nod when you greet them.
+- Drift can be hooked only from the boat now.
+- Fixed: lamps of a town no longer shine through the boat, and on devices without a graphics card no thin dark line lies where the sea begins.
+- Fixed: seen from behind, his neck was darker than his cheek. It had the colour of the shade under the chin. The braces also lay on top of the collar instead of under it.
+- Sandbox: "Lantern Harbor", and the square and the Beacon Guild as places.
 - **No more hitches where there is a graphics card.** The card now paints the whole picture by itself: sky, water, mirror, boat, light, and the hero with every fold. Before, each piece painted by the processor had to be handed over, and the game waited each time; at every step of dusk and dawn, and at every door, the whole boat was painted again and the game stood still for a moment. Measured with an imitated card, the longest pause went from 66 to 8 thousandths of a second. It looks the same. The earlier promise of a steady 60, below, was measured on a PC without a card and did not hold on phones and laptops.
 - **Water, mirror, and foam move as smoothly as everything else.** They used to move 6 to 18 times a second on every device, however strong: a limit of our own. With a graphics card they now move in every picture. The strong card is asked for where a laptop has two, and Settings names the one in use.
 - **A small speed meter** at the lower left: pictures a second, the longest wait, and the game's own work. **Speed meter** in Settings turns it off.

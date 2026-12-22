@@ -50,14 +50,9 @@ const lampHalo = lightBlob([
   [1, 'rgba(255,150,60,0)'],
 ]);
 const LIGHT_SCALE = 6;
+const WINDOW = 0.3; // how strongly a lit window of a town shines, beside a lamp
+/* lamps of the older pictures; those of the towns from the kit are in js/town-art.js */
 const PORT_LAMPS = [
-  [80, 527],
-  [221, 534],
-  [1366, 513],
-  [1508, 486],
-  [1552, 480],
-  [1620, 480],
-  [1664, 486],
   [-14826, 487],
   [-14730, 480],
   [-14640, 487],

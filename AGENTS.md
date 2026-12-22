@@ -57,8 +57,10 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 
 | File | What it holds |
 |---|---|
-| `hero-art.js`, `decor-art.js`, `boat-art.js` | Made by scripts in `art/`. Never edit by hand |
+| `hero-art.js`, `decor-art.js`, `boat-art.js`, `town-art.js` | Made by scripts in `art/`. Never edit by hand |
 | `hero.js` | The jointed figure and every movement: `makeFigure(ART)`, `HERO` |
+| `wardrobe.js`, `people.js` | `WARDROBE`: hair, hats, and clothes on the hero's joints. `PEOPLE`: everyone on the quays, alive |
+| `ashore.js`, `town.js` | `ASHORE`: the gangplank, land and back. `TOWN`: a town of the kit, and what answers on its square |
 | `decor.js` | `DECOR`: every thing in rooms and on deck, how it is placed, what it does |
 | `day.js` | `DAY`: the day, energy, coins, beds, cooking, people, shops, goals, logbook |
 | `core.js`, `data.js` | Helpers; sizes, `ROOMS`, `PORTS`, `FOLK` |
@@ -95,7 +97,8 @@ Shapes, names, and step-by-step recipes are in `docs/CODE.md`. Good to know:
 | A thing | A row in `THINGS` (`decor.js`) **with what it does**, and its picture (`docs/ART.md`) |
 | A room | A row in `ROOMS` and `ROOFS` (`data.js`), parts `front_*` and `roof_*` (`art/kit/boat.py`), picture `inside_*` (`docs/CODE.md`, "Recipes") |
 | A picture | A row in an existing family first (`docs/ART.md`); a new drawing only when no family fits |
-| A place | A row in `PORTS` (`data.js`), its people in `FOLK` |
+| A place | A row in `PORTS` (`data.js`), its people in `FOLK`; its houses are rows too (`docs/ART.md`, "A town") |
+| A person | A row in `PEOPLE` (`art/kit/people.py`) and one in `FOLK` (`docs/ART.md`, "People") |
 | An item, dish, or crop | A row in the tables at the top of `day.js` |
 | A creature of sky or sea | A row in `KINDS` (`wild.js`) with its answer to a touch, and a line in `tests/sky.test.js` |
 | A sound, or a kind of work | A row in `SOUNDS` (`sound.js`) or `HITS` (`feel.js`) |
@@ -121,8 +124,10 @@ node tests/day-1.test.js pc    one file on one device
 V=1 node tests/run.js doors    print passed checks too
 node tests/scenes.js beds pot  not a test: the hero at work in the game, eight moments in a row
 node tests/ui.js flat tall pc  not a test: every sign and page on one sheet per device
+node tests/town.js pc          not a test: along the quay of Lantern Harbor, by day and by night (SHARP=2 for sharp pictures)
+node tests/people.js           not a test: everyone beside the hero, from four sides
 node tests/card.js             not a test: the game's work and the longest frames where a graphics card paints
-GL=1 node tests/run.js stage   any test with an imitated graphics card (slow)
+GL=1 node tests/run.js town    a test with an imitated graphics card (slow; stage measures the other way and cannot run so)
 node tests/speed.js ../old     not a test: what a frame costs, beside another version (only=night size=720x290 what=1)
 ```
 

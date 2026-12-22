@@ -19,12 +19,22 @@ PRINTS = os.path.join(HERE, 'prints.json')
 OUT = os.path.join(ROOT, 'tests', 'out')
 
 # made of pieces that belong apart, or that something outside the picture holds: boards on a wall, stalks in the water. So are signs (u_) and the panes of a view (_night)
-APART = set('o_boards o_reeds1 o_reeds2'.split())
-GAP, SPECK = 2, 40  # pixels between two parts that still touch, and the smallest piece that counts
+APART = set('o_boards o_reeds1 o_reeds2 t_blossom'.split())  # the last: petals lie on the ground
+GAP, SPECK, LEAF = 2, 40, 1500  # pixels between two parts that still touch, and the smallest piece that counts
 
 
 def fingerprint(z):
     return hashlib.sha1(np.ascontiguousarray(z)).hexdigest()[:12] + '%dx%d' % (z.shape[1], z.shape[0])
+
+
+def sweep(z):
+    """a single leaf that missed its branch is taken away; anything larger is a mistake for floats() to report"""
+    a = (z[..., 3] > 150).astype(np.uint8)
+    n, lb = cv2.connectedComponents(cv2.dilate(a, np.ones((2 * GAP + 1,) * 2, np.uint8)))
+    size = np.bincount(lb[a > 0], minlength=n)
+    loose = np.isin(lb, [i for i in range(1, n) if size[i] < LEAF and i != size[1:].argmax() + 1])
+    z[cv2.dilate(loose.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0] = 0
+    return z
 
 
 def floats(name, z):

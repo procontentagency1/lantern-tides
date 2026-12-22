@@ -517,6 +517,49 @@ def _(L):
     lantern_hanging(L, 399, 493)
 
 
+@part('gangplank', -12, -44, 68, 14, 58)
+def _(L):
+    """from the deck to a quay, seen from the side; the boat lies on the left, the quay on the right"""
+    for x in (-3, 56):
+        L.shade(rect(x - 4, -34, 6, 36), 2, 0.3)
+        plank(L, x, -36, 5, 38, 'oak', 0.56, line=0.8)
+        L.shape(oval(x + 2.5, -37, 3.8, 3), 'brass', 0.55, form='dome', line=0.7)
+    rope(L, 'M0 -31Q29 -17 58 -31', 3)
+    rope(L, 'M0 -16Q29 -5 58 -16', 2.4)
+    L.shade(rect(-8, 4, 74, 6), 2, 0.45)
+    plank(L, -10, -1, 76, 6.6, 'oak_light', 0.62, line=0.9)
+    for i in range(7):
+        plank(L, -2 + i * 10, -3, 2.6, 2.8, 'walnut', 0.55, veins=False, line=0.5)
+    for x in (-9, 58):  # iron shoes that hold it on the deck and on the stone
+        L.shape(f'M{x} -2.5H{x + 7}V10.5H{x + 3.6}V1.5H{x}Z', 'iron', 0.5, line=0.6)
+
+
+@part('landing', -46, -62, 46, 66, 59)
+def _(L):
+    """the same plank from the quay: it comes toward us, down to the boat that is out of the picture"""
+    L.shade('M-24 0H22L20 64H-34Z', 4, 0.4)
+    n = 9
+    for i in range(n):  # boards across, wider the nearer they are
+        a, b = i / n, (i + 1) / n
+        y0, y1, w0, w1 = -1 + 62 * a**1.15, -1 + 62 * b**1.15, 17 + 9 * a, 17 + 9 * b
+        L.shape(f'M{-w0} {y0}H{w0}L{w1} {y1}H{-w1}Z', 'oak_light', 0.6 + R(L, -0.06, 0.06), grain=0, reach=16, line=0.7)
+    L.shade('M-17 -1H17V5H-17Z', 2, 0.35)
+    for s_ in (-1, 1):
+        L.shape(f'M{s_ * 16} -1H{s_ * 19}L{s_ * 29} 62H{s_ * 24.6}Z', 'oak', 0.5 + 0.08 * s_, line=0.8)
+        rope(L, f'M{s_ * 21} -28Q{s_ * 23} 14 {s_ * 31} 34', 3)
+        plank(L, s_ * 21 - 3, -35, 6, 38, 'oak', 0.52 + 0.08 * s_, line=0.85)
+        L.shape(oval(s_ * 21, -36, 4.6, 3.4), 'brass', 0.55, form='dome', line=0.7)
+        plank(L, s_ * 31 - 3.4, 27, 7, 37, 'oak', 0.52 + 0.08 * s_, line=0.85)
+        L.shape(oval(s_ * 31, 26, 5.2, 3.8), 'brass', 0.55, form='dome', line=0.7)
+    # a board on the right post: this way to the boat
+    L.shade(rect(3, -55, 34, 19), 2, 0.3)
+    plank(L, 19, -54, 4, 22, 'walnut', 0.5, line=0.7)
+    L.shape('M3 -58H36L42 -48.500L36 -39H3Z', 'oak_light', 0.64, grain=0, reach=20, line=0.85)
+    L.shape('M9 -48.500H33L30.500 -43.500Q30 -42.500 28 -42.500H14Q12 -42.500 11.500 -43.500Z', 'red_cloth', 0.55, line=0.5)
+    L.shape('M14 -53.500H28L30 -51H12Z', 'teal', 0.5, line=0.45)
+    L.shape(rect(14.5, -51, 13, 3), 'plaster', 0.7, line=0.4)
+
+
 @part('rail_bow', 1014, 534, 1160, 592, 53)
 def _(L):
     railing(L, 1018, 1156, 545, 591)

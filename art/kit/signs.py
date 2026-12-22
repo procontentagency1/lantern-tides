@@ -4,7 +4,7 @@ actions (undo, turn, close) are one bold glyph each. The panels below are cut in
 
 from things import *
 
-ORDER = 'bag menu book map house chair full help anchor step crate undo turn check cross more cup hull reset sand sound soft mute gear'.split()
+ORDER = 'bag menu book map house chair full help anchor step crate undo turn check cross more cup hull reset sand sound soft mute gear boat'.split()
 
 
 def sign(n):
@@ -195,6 +195,17 @@ def _(L):
     L.shape('M2 9H30L26 19Q25 21 22 21H9Q6 21 5 19Z', 'cream', 0.62, grain=0)
     L.shape('M3.800 14.500H28.200L26.200 19.500Q25 21.500 22 21.500H9Q6 21.500 5 19.500Z', 'red_cloth', 0.55, grain=0, line=0.4)
     glyph(L, 'M5 27H27', 'M8.500 23.800L5 27L8.500 30.200', 'M23.500 23.800L27 27L23.500 30.200', width=2.6)
+
+
+@sign('boat')
+def _(L):
+    """home: the houseboat, small"""
+    L.shape('M2.5 19.5H29.5L26.5 27Q25.5 29 22.5 29H9.5Q6.500 29 5.5 27Z', 'cream', 0.62, grain=0)
+    L.shape('M4.2 23.8H27.800L26.500 27Q25.5 29 22.5 29H9.5Q6.500 29 5.5 27Z', 'red_cloth', 0.55, grain=0, line=0.4)
+    L.shape('M8 11H24V19.500H8Z', 'plaster', 0.62)
+    L.shape('M5.5 12L9.500 5H22.500L26.5 12Z', 'teal', 0.55)
+    L.shape('M18 19.500V14.500Q18 12.800 20 12.800T22 14.500V19.500Z', 'oak', 0.5, line=0.4)
+    L.shape('M10.500 13.500H15.500V17.200H10.500Z', 'lampshade', 0.7, line=0.4)
 
 
 @sign('reset')

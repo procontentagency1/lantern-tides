@@ -246,6 +246,10 @@ test(
     /* Where the sea begins no row of pixels stands out, at whatever zoom. Read from the screen itself: what the browser makes of the edges of the sheets
        cannot be seen in STAGE.picture() */
     const lines = [];
+    await E(() => {
+      window.waves = [TIDE.drawWaves, TIDE.drawGlitter];
+      TIDE.drawWaves = TIDE.drawGlitter = () => {}; // a ripple may lie anywhere, a seam only there
+    });
     for (const zoom of [1, 0.93, 0.86, 0.79, 1.13]) {
       const y = await E(async zoom => {
         document.querySelectorAll('body > *:not(#stage)').forEach(e => (e.style.visibility = 'hidden'));
@@ -280,13 +284,14 @@ test(
           return rows.filter((m, r) => {
             const a = rows[r - 1] ?? m,
               b = rows[r + 1] ?? m;
-            return m < Math.min(a, b) - 14 || m > Math.max(a, b) + 14;
+            return m < Math.min(a, b) - 9 || m > Math.max(a, b) + 9;
           });
         },
         'data:image/png;base64,' + shot.toString('base64'),
       );
       if (odd.length) lines.push(`x${zoom}: ${odd}`);
     }
+    await E(() => ([TIDE.drawWaves, TIDE.drawGlitter] = waves));
     ok(!lines.length, 'no line where the sea begins ' + lines.join('; '));
     await E(() => {
       userZoom = 1;

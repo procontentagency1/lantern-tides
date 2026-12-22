@@ -4,20 +4,21 @@
 
 ## Now
 
+- **Release 1b1 is built, tested, and committed, but not pushed:** the guard and catalogue of the painting kit, going ashore over a gangplank, Lantern Harbor painted anew from the kit, and eight living townspeople on the hero's own body. Ardy saw pictures of the people while they were made, not yet the town in play. **It needs his yes before it goes live.**
 - **Release 1a is built** (sound, the feel of work, Pip), tested, live since 22 December 2026. After Ardy heard it, every sound was made again, softer (second version), and the Eat sign was added. Not judged yet. The sheet with what turned out differently is in `docs/PLAN.md`.
 - **Release 1a2 is built** (sky and sea come alive, and Settings), tested, live since 22 December 2026. Ardy saw pictures while it was made and had the waves painted again. Not judged on a phone.
 - **Release 1a3 is built** (the boat from outside painted again, roofs that follow the arrangement, windows that show the real room), tested, live since 22 December 2026. Ardy: far more beautiful now.
 - **The great lightening, first part,** is live since 22 December 2026. Ardy: still hitches, on the phone and on a laptop. It had been measured on a PC without a graphics card, which hid the cause.
 - **The great lightening, second part, is live** since 22 December 2026. **Ardy: very smooth now, on the laptop and on the phone.** Where there is a graphics card it paints the whole picture itself (`js/glass.js`; `docs/CODE.md`, "The stage"). The longest pause fell from 66 to 8 ms with an imitated card. A speed meter stands at the lower left. Water and mirrors move in every picture now; before, a limit of our own held them at 6 to 18 a second on every device, which is what Ardy saw on a strong laptop. Numbers and doubts: `docs/PLAN.md`, "Optimalisasi besar", second part.
 - **Playable prototype**, about three days of content: sail, walk through every room, arrange rooms and furniture, grow three crops, hook drift, gather on two islets and two far quays, repair the kitchen, cook five dishes, trade, and finish one logbook page.
-- **Release 1, one style, is done.** Rooms, furniture, icons, crops, stall, and tarp come from the painting kit (`npm run art:pack`) and match the hero. The hero, townspeople, and world are still cut from the original picture.
+- **Release 1, one style, is done.** Rooms, furniture, icons, crops, stall, and tarp come from the painting kit (`npm run art:pack`) and match the hero. The hero and the places other than Lantern Harbor are still cut from the original picture.
 - **The interface is redone** (`docs/UI.md`): four round signs and one that follows the place (Decorate, Sea map, or Eat when energy is low), Settings in the menu, painted icons and frames, one kind of page for bag, shops, cooking, crates, and crafting, a painted sea map. Live since 22 December 2026. Tested in browsers that imitate phones, not on a phone.
 - **The sandbox** (`?sandbox`) opens every moment, place, and item. **He walks and jogs 15 % faster**, at Ardy's wish.
 - **On GitHub since 22 December 2026**, under its new name. The working title was Rumah Perahu; saves still use the key `rumah-perahu-1`, on purpose.
 
 ## Next
 
-1. **Release 1b1 is being built** (approved 22 December 2026; sheet in `docs/PLAN.md`): first the picture guard and the catalogue, then going ashore, then Lantern Harbor painted from the kit. Then Ardy judges, before 1b2.
+1. **Ardy judges 1b1,** then push: does he go ashore without asking how? Do the people stand beside the hero as equals? In the sandbox: "Lantern Harbor". Then **1b2** (Gullrest, axe, trees, bag, belt; sheet in `docs/PLAN.md`).
 2. **Ardy judges 1a:** the sounds in `/lab/sound.html` (no AI here can hear them: good, change, or drop, one by one), Pip in the sandbox ("Under the old pot", "A gift from Pip"), and whether harvesting a row feels good.
 3. **Ardy judges 1a2 on the phone:** sail for a while without a goal, look at Settings for the pictures a second, and in the sandbox play "Morning mist", "Dolphins", "A falling star". Ardy also reviews the six lines of the falling star (`HOPES` in `js/sky.js`).
 4. **Speed: judged good.** No numbers from the devices yet; a screenshot of the speed meter would give them (`docs/UI.md`, "The speed meter"). Look again if a new effect brings hitches back. `?gl=off` shows the old way, for comparing.
@@ -68,10 +69,12 @@ Prompts Ardy can paste into any AI:
 - Pip walks through a closed door behind you without opening it, and he cannot be put in a place by hand, only told to stay.
 - Gestures without an aim yet: picking a plant, stirring, the boat hook. They look right where he stands now, but nothing measures it.
 - The end of the content: after the first page the goal reads "Breakwater beacon · page 1 of 3 done", and there is no page 2.
-- Curtains do not sway yet; vines and flag do. The new boat takes about 28 MB more memory for pictures (102 instead of 74); not tried on a phone with little memory.
-- Seen up close, the townspeople are softer than the rooms: they come from the original picture at its own size.
+- Curtains do not sway yet; vines and flag do. All pictures together take about 132 MB of memory once open (74 before the new boat, 106 before the new town); not tried on a phone with little memory.
+- Fernwick, the Breakwater, and Shell Islet still show the original picture, with its seams, and the people at Fernwick are painted into it. Seen from land, one and a half times as large, that is plain. Each is painted anew in its own release.
+- The harbour costs more than the open sea: about 5 ms of work a picture instead of 3, with an imitated card. Not measured on a phone.
+- Townspeople stand where they are: no walks, no daily round yet. Mira's house, the Guild, and the other doors do not open.
 - Workshop and Storeroom are free in Arrange. In the design they are earned.
-- Townspeople share a few painted looks. Only Tobi, Marisol, and Salma have something to say beyond one line.
+- Only Tobi, Marisol, and Salma have something to say beyond one line.
 - The big picture sources in `art/sources/` belong to Ardy's reference. Check the rights before any commercial use.
 
 ## Where it lives

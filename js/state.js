@@ -23,6 +23,7 @@ let time = 0,
   arranging = false,
   fade = 0,
   fadeAction = null,
+  fadeFast = false, // over the gangplank
   speech = null,
   hasMoved = false;
 let helmRest = false,

@@ -17,7 +17,10 @@ const stopTrip = () => {
 const floorY = s => DECK - s * FLOOR;
 const hasFloor = (s, x) => {
   // is there level floor for storey s at x?
-  if (!s) return x >= sternX && x <= bowX();
+  if (!s) {
+    const p = ASHORE.plank();
+    return x >= sternX - (p?.side < 0 ? 46 : 0) && x <= bowX() + (p?.side > 0 ? 46 : 0);
+  }
   return ship.rooms.some(r => r.s === s - 1 && x >= roomX(r) && x <= roomX(r) + ROOMS[r.t].w * CELL && !hasRoof(r));
 };
 const floorJoined = (s, a, b) => {
@@ -120,8 +123,9 @@ function followTrip(dt) {
       if (walk(G.land)) done();
       return;
     }
-    stick.x = player.x < ship.x + 700 ? 1 : -1;
-    trip.steps = null;
+    const p = ASHORE.plank(); // the goal is on the boat: over the gangplank first
+    if (!p) return stopTrip();
+    if (walk(p.land)) ASHORE.goAboard();
     return;
   }
   if (!trip.steps) {
@@ -142,11 +146,11 @@ function followTrip(dt) {
       player.ground = false;
       return;
     } // down from a rooftop first
-    const toLandX = G.land != null ? (G.land > ship.x + 700 ? bowX() + 30 : sternX - 30) : null;
-    trip.steps =
-      toLandX != null
-        ? [...(findRoute(player.x, s, clamp(toLandX, sternX, bowX()), 0) || []), { k: 'off', x: toLandX }]
-        : findRoute(player.x, s, G.x, G.s);
+    const p = G.land != null && ASHORE.plank();
+    if (G.land != null && !p) return stopTrip();
+    trip.steps = p
+      ? [...(findRoute(player.x, s, p.x - p.side * 6, 0) || []), { k: 'off', x: p.x + p.side * 34 }]
+      : findRoute(player.x, s, G.x, G.s);
     if (!trip.steps) {
       toast('There is no way there yet.');
       return stopTrip();
@@ -162,8 +166,9 @@ function followTrip(dt) {
   if (st.k === 'walk') {
     if (walk(st.x)) next();
     else if (player.ground && Math.abs(player.y - floorY(st.s)) > 12) trip.steps = null;
-  } else if (st.k === 'off') stick.x = Math.sign(st.x - player.x);
-  else if (st.k === 'climb') {
+  } else if (st.k === 'off') {
+    if (walk(st.x)) ASHORE.goAshore();
+  } else if (st.k === 'climb') {
     if (Math.abs(player.y - floorY(st.s)) < 1 && player.st === 'walk') {
       player.ground = true;
       next();

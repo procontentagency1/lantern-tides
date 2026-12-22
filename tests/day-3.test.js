@@ -64,7 +64,7 @@ test('day-3', async (t, open) => {
   await wait(2600);
   await E(() => Object.assign(game.player, { room: null, on: 'land', x: 200, y: 591 }));
   await wait(500);
-  await tap(108, 540, true);
+  await tap(122, 540, true);
   await idle();
   await click('button[data-a=gift]');
   await wait(300);

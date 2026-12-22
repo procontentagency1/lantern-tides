@@ -17,7 +17,7 @@ const STAGE = (() => {
                a speed of their own. always(V): paint in every frame. margin: how much wider than the screen. res: pixels per unit; fine: or a part of those of the screen
      small: cheap, so it waits for nobody. loose: its size changes often, so it keeps a canvas that is a little too large. skew: how far it leans, by the
      card alone. flat: the brush of the card (GLASS) can paint it, yes or no or a function that says so now. own: a canvas on top of everything even so.
-     figure: painted with the fine brush, and only as often as it says (always, every), for it is the hero. indoor: goes on at full pace while a room is open. whole: paint all of it, not only what is seen. opaque: nothing shines through, which saves the card work. blend: how it is laid on */
+     figure: painted with the fine brush, and only as often as it says (always, every), for it is the hero or someone else (plain: with a little less care). indoor: goes on at full pace while a room is open. whole: paint all of it, not only what is seen. opaque: nothing shines through, which saves the card work. blend: how it is laid on */
   function sheet(name, o) {
     const el = o.el || document.createElement('canvas');
     if (!o.el) el.className = 'sheet';
@@ -116,6 +116,7 @@ const STAGE = (() => {
   let now = null;
   function show(V) {
     const wait = [],
+      crowd = [],
       slow = [1.9, 1.35, 1][effects];
     now = V;
     for (const q of sheets) if (!q.free) q.w = q.where(V);
@@ -142,6 +143,7 @@ const STAGE = (() => {
       q.there = true;
       if (flat(q) || (GLASS && q.figure)) {
         q.was = null;
+        if (q.plain && GLASS) crowd.push(q);
         continue;
       }
       const e = 0.6 / V.scale,
@@ -160,6 +162,18 @@ const STAGE = (() => {
         if (Math.abs(z - 1) > 0.001 && V.steady) due = Math.max(due, 1); // zoomed: sharp again once the camera rests
         if (due >= 1) q.small ? paint(q, w, n, V, key) : wait.push([due, q, key]);
       }
+    }
+    /* a crowd takes turns: two of them in one frame, first those who move, then who has waited longest. All at once they cost more than the rest of the world */
+    if (crowd.length) {
+      const due = q => {
+        const p = q.drawn;
+        if (!p) return 99;
+        const t = V.t - p.t;
+        return q.always?.(V) || p.k !== V.scale ? 1 + t : t >= q.every * (q.pace?.() || 1) ? t : 0;
+      };
+      for (const q of crowd) q.due = due(q);
+      crowd.sort((a, b) => b.due - a.due);
+      crowd.forEach((q, i) => (q.turn = q.due > 0 && i < 2));
     }
     /* one of those that can wait in each frame; more only when they have waited long */
     wait.sort((a, b) => b[0] - a[0]);
@@ -215,7 +229,7 @@ const STAGE = (() => {
     const lean = q.skew ? q.skew() : 0,
       { dx, dy } = q.w,
       p = q.was;
-    if (q.figure) {
+    if (GLASS && q.figure) {
       const f = figure(q, now);
       c.drawImage(f.im, f.a + dx, f.b + dy, f.c - f.a, f.d - f.b);
     } else if (flat(q)) {
@@ -238,14 +252,16 @@ const STAGE = (() => {
   /* A figure has a picture of its own, painted with the fine brush. It starts at a whole dot of the screen and is laid on without being scaled */
   function figure(q, V) {
     const k = V.scale,
-      [a, b, c, d] = q.need,
       { dx, dy } = q.w,
+      [a, b, c, d] = q.plain ? [q.w.x0 - dx, q.w.y0 - dy, q.w.x1 - dx, q.w.y1 - dy] : q.need, // small ones whole, or they are painted anew as they come into view
       p = q.drawn,
       moves = q.always?.(V),
       out = !p || a < p.a - 0.01 || b < p.b - 0.01 || c > p.c + 0.01 || d > p.d + 0.01;
+    if (q.plain && !out && p.im === GLASS.layers()[q.name] && !q.turn) return p;
     if (
       out ||
       moves ||
+      q.turn ||
       p.k !== k ||
       p.im !== GLASS.layers()[q.name] ||
       V.t - p.t >= (q.every || 0) * [1.9, 1.35, 0][effects] // with all effects the hero never waits: a card has the strength
@@ -254,11 +270,17 @@ const STAGE = (() => {
         y = Math.floor((b + dy - V.U) * k) / k + V.U,
         W = Math.ceil((c + dx - x) * k) + 1,
         H = Math.ceil((d + dy - y) * k) + 1,
-        im = GLASS.figure(q.name, W, H, g => {
-          g.scale(k, k);
-          g.translate(-x, -y);
-          q.paint(g, x, y, x + W / k, y + H / k);
-        });
+        im = GLASS.figure(
+          q.name,
+          W,
+          H,
+          g => {
+            g.scale(k, k);
+            g.translate(-x, -y);
+            q.paint(g, x, y, x + W / k, y + H / k);
+          },
+          q.plain,
+        );
       q.drawn = { im, k, t: V.t, a: x - dx, b: y - dy, c: x - dx + W / k, d: y - dy + H / k };
     }
     return q.drawn;

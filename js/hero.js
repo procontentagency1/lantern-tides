@@ -3,6 +3,21 @@
    The skeleton is posed and drawn in code, so every move blends into the next.
    Body space: f forward, l the hero's own left(-)/right(+) as seen from the front, u up, in picture units.
    Yaw turns the whole body: 0 faces us, 90 faces right, 180 faces away. Nothing is mirrored, so turning is one real movement. */
+/* the same picture in the shade, for the far arm and leg; made once, however many people wear parts from it */
+const SHADED = new Map();
+const shaded = im => {
+  if (SHADED.has(im)) return SHADED.get(im);
+  const k = document.createElement('canvas'),
+    c = k.getContext('2d');
+  k.width = im.width;
+  k.height = im.height;
+  c.drawImage(im, 0, 0);
+  c.globalCompositeOperation = 'source-atop';
+  c.fillStyle = 'rgba(16,26,58,.17)';
+  c.fillRect(0, 0, im.width, im.height);
+  SHADED.set(im, k);
+  return k;
+};
 const makeFigure = ART => {
   const { PI, sin, cos, abs, min, max, sign, hypot, atan2, sqrt, floor, exp } = Math,
     D = PI / 180;
@@ -11,18 +26,54 @@ const makeFigure = ART => {
     sm = t => (t = cl(t, 0, 1)) * t * (3 - 2 * t),
     bell = t => sin(PI * cl(t, 0, 1));
   /* flat colours sampled from the portrait; everything with a pattern or a fold comes from its cut-out parts (HERO_ART) */
-  const { LINE, SKIN, SKIN2, HAIR, SHIRT, SHIRT2, STRAP, JEAN, JEAN2, NECK, size } = {
+  const {
+      LINE,
+      SKIN,
+      SKIN2,
+      HAIR,
+      HAIR2,
+      HAIR3,
+      SHIRT,
+      SHIRT2,
+      SLEEVE,
+      SLEEVE2,
+      COLLAR,
+      COLLAR2,
+      STRAP,
+      JEAN,
+      JEAN2,
+      NECK,
+      size,
+      HAT,
+      HAT2,
+      BANDC,
+      SHOE,
+      SHOE2,
+      wear,
+    } = {
       LINE: '#0f0d11',
       SKIN: '#fec286',
       SKIN2: '#e7a066',
       HAIR: '#2f231d',
+      HAIR2: '#211813',
+      HAIR3: '#4d392d',
       SHIRT: '#f8ead2',
       SHIRT2: '#b2a28d',
+      SLEEVE: '#f8ead2',
+      SLEEVE2: '#b2a28d',
+      COLLAR: '#f8ead2',
+      COLLAR2: '#b2a28d',
       STRAP: '#954a20',
       JEAN: '#245571',
       JEAN2: '#142f43',
       NECK: '#db8c57',
+      HAT: '#fcd589',
+      HAT2: '#ce9e55',
+      BANDC: '#33291f',
+      SHOE: '#894924',
+      SHOE2: '#542d17',
       size: 1,
+      wear: null, // what somebody else wears over the same body (js/wardrobe.js)
       ...ART.look,
     },
     LW = 0.9;
@@ -36,6 +87,20 @@ const makeFigure = ART => {
           .padStart(2, '0'),
       )
       .join('');
+  /* the build of somebody else: belly, shoulders, head, cheeks; how long the legs and the back are; how thick arms and legs. On the hero all are 1 */
+  const {
+      girth = 1,
+      broad = 1,
+      head: big = 1,
+      face: cheek = 1,
+      leg: legLong = 1,
+      back: backLong = 1,
+      limb: thick = 1,
+      calf = 1,
+      belly: round = 0,
+    } = wear || {},
+    /* heights of the hero's own body, stretched between ankle and hip, and above the hip */
+    grown = u => (u <= 5 ? u : u <= 45.6 ? 5 + (u - 5) * legLong : 5 + 40.6 * legLong + (u - 45.6) * backLong);
   const HIP = 45.6,
     THIGH = 20.6,
     SHIN = 20.6,
@@ -127,7 +192,7 @@ const makeFigure = ART => {
     return { mf, mu, b, sf: mf + RIB * sin(b), su: mu + RIB * cos(b) };
   }
   const shoulderAt = (o, q, i, side) => {
-    const l = (i ? 1 : -1) * mix(9.85, SH, side);
+    const l = (i ? 1 : -1) * mix(9.85, SH, side) * broad;
     return [
       q.sf - l * sin(o.twist * D) - side,
       l * cos(o.twist * D) + o.roll * CHEST + o.hl,
@@ -416,6 +481,7 @@ const makeFigure = ART => {
         o[`a${i}p`] = -0.35 * sin(PI * k.t) * (1 - k.t) * 1.6;
       }
     }
+    if (W) W.stand(o, b);
     return o;
   }
   function air(vy) {
@@ -797,6 +863,16 @@ const makeFigure = ART => {
         o.hu += 0.5 * e;
       },
     },
+    nod: {
+      d: 1,
+      at: 0.3,
+      f(o, t) {
+        const e = bell(t / 0.6) + 0.5 * bell((t - 0.55) / 0.45);
+        o.nod += 0.17 * e;
+        o.neck += 0.05 * e;
+        o.lean += 0.03 * e;
+      },
+    },
     look: {
       d: 1.1,
       at: 0.55,
@@ -1087,7 +1163,9 @@ const makeFigure = ART => {
     sway.to(calm ? 0 : s.shift || 0, dt);
     if (s.still > s.nextFidget && !s.fidget) {
       // never the same one twice in a row
-      const L = ['fold', 'glance', 'braces', 'hip', 'glance', 'hat', 'stretch'].filter(n => n !== s.habit);
+      const L = (wear?.habits || ['fold', 'glance', 'braces', 'hip', 'glance', 'hat', 'stretch']).filter(
+        (n, i, all) => n !== s.habit || all.length < 2,
+      );
       s.habit = L[floor(Math.random() * L.length)];
       s.fidget = { A: ACTS[s.habit], t: 0 };
       s.nextFidget = s.still + s.fidget.A.d + 5 + Math.random() * 8;
@@ -1223,14 +1301,7 @@ const makeFigure = ART => {
   const setArt = im => {
     art = im;
     shirts.clear();
-    dark = document.createElement('canvas');
-    dark.width = im.width;
-    dark.height = im.height;
-    const c = dark.getContext('2d');
-    c.drawImage(im, 0, 0);
-    c.globalCompositeOperation = 'source-atop';
-    c.fillStyle = 'rgba(16,26,58,.17)';
-    c.fillRect(0, 0, im.width, im.height);
+    dark = shaded(im);
     const q = P.legL,
       w = Math.round(q[2] * 0.46);
     plain = [im, dark].map(m => {
@@ -1243,6 +1314,18 @@ const makeFigure = ART => {
       return k;
     });
   };
+  const mixed = (a, b, t) =>
+    '#' +
+    [1, 3, 5]
+      .map(i =>
+        Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), t))
+          .toString(16)
+          .padStart(2, '0'),
+      )
+      .join('');
+  const W =
+    wear &&
+    WARDROBE({ ...ART.look, wear, LINE, LW, cl, mix, sm, bell, dim, mixed, state: () => s, spr: (c, n) => spr(c, n) });
   const braces = []; // the upper ends of the crossed straps, kept to be drawn again over the sleeves
   const BAND = [0.25, 0.25, 0.24, 0.22, 0.2, 0.18, 0.18, 0.2, 0.27, 0.37, 0.3];
   const P = ART.part,
@@ -1316,7 +1399,7 @@ const makeFigure = ART => {
       Ch = cos(yh);
     const pr = (f, l, u) => {
         const d = f * C - l * S;
-        return [f * S + l * Cv, -u + d * 0.08, d];
+        return [f * S + l * Cv, -(wear ? grown(u) : u) + d * 0.08, d];
       },
       P3 = q => pr(q[0], q[1], q[2]);
     const tilt = o.roll,
@@ -1331,7 +1414,7 @@ const makeFigure = ART => {
         return v;
       },
       hipJ = i => {
-        const l = (i ? 1 : -1) * mix(5, 2.6, side);
+        const l = (i ? 1 : -1) * mix(5, 2.6, side) * mix(1, girth, 0.7);
         const g = (i ? 1 : -1) * 5;
         return [o.hf + 0.7 * side - g * sin(pt) * 0.8, l + o.hl, o.hu - 0.8 + g * tilt * 0.8];
       };
@@ -1396,7 +1479,8 @@ const makeFigure = ART => {
       c.save();
       hatPose(c, hd, tn);
       hatSway(c);
-      spr(c, 'hatBack');
+      if (W) W.hatBack(c);
+      else spr(c, 'hatBack');
       c.restore();
     }
     if (!away) back();
@@ -1417,6 +1501,7 @@ const makeFigure = ART => {
       yt + pt * 0.9,
       o.bend + o.lean * 0.5,
     );
+    if (W) W.below(c, { pel, nk, hd, G, A, S, C, yaw: yt + pt * 0.9 });
     const low = front.filter(q => rear || (q.h[1] < nk[1] - 6 && q.h[2] < 3));
     if (rear) {
       for (const q of front) sleeveBehind(c, q);
@@ -1429,6 +1514,7 @@ const makeFigure = ART => {
       }
       for (const q of front) if (!ahead(q)) foreBehind(c, q);
     } else for (const q of low) arm(c, q, false, S, C);
+    if (W) W.around(c, { nk, hd, A, S, C, yaw: yt });
     head(c, hd, yh, tn, o, above);
     for (const q of front) if (!low.includes(q)) arm(c, q, false, S, C);
     if (s.prop && !away)
@@ -1650,7 +1736,10 @@ const makeFigure = ART => {
       M,
       mix(0.36, 0.6, f),
       t => {
-        const w = mix(along(W, t) * 0.475, along(LEGSIDE, t), k) * (t < 0.85 ? 1 : 1 + (t - 0.85) * 0.3),
+        const w =
+            mix(along(W, t) * 0.475, along(LEGSIDE, t), k) *
+            mix(mix(1, girth, 0.7), calf, sm(t * 1.6)) *
+            (t < 0.85 ? 1 : 1 + (t - 0.85) * 0.3),
           o = w + 1.5 * f * near(t),
           i = w * (1 - 0.16 * f * near(t));
         return X > 0 ? [i, o] : [o, i];
@@ -1791,9 +1880,9 @@ const makeFigure = ART => {
         [
           mix(-along(lo, t * 1.1) - tuck * sm(1 - t / 0.2), along(ARMSIDE, t), k),
           mix(along(hi, t * 1.1), along(ARMSIDE, t), k),
-        ].map(v => (C < -0.5 ? v * (1 - 0.3 * sm((t - 0.72) / 0.28)) : v)),
+        ].map(v => thick * (C < -0.5 ? v * (1 - 0.3 * sm((t - 0.72) / 0.28)) : v)),
       );
-    g.r0 = mix(1.2, ARMSIDE[0], k);
+    g.r0 = mix(1.2, ARMSIDE[0], k) * thick;
     g.k = k;
     g.n = n;
     g.up = abs(S) < 0.6 && d[1] < -0.1;
@@ -2045,7 +2134,7 @@ const makeFigure = ART => {
       c.closePath();
     };
     const yc = yokeCurve(g, q, C);
-    c.fillStyle = far ? dim(SHIRT) : SHIRT;
+    c.fillStyle = far ? dim(SLEEVE) : SLEEVE;
     if (yc) {
       c.beginPath();
       c.moveTo(...yc[0]);
@@ -2071,7 +2160,7 @@ const makeFigure = ART => {
       for (let n = 5; n <= N; n++) c.lineTo(...L[n]);
       for (let n = N; n > 4; n--) c.lineTo(...mid2(L[n], R[n], 0.15 * sm((n - 4) / 9)));
       c.closePath();
-      c.fillStyle = SHIRT2;
+      c.fillStyle = SLEEVE2;
       c.globalAlpha = 0.5;
       c.fill();
     }
@@ -2091,17 +2180,17 @@ const makeFigure = ART => {
       c.closePath();
       c.save();
       const G = c.createLinearGradient(...p, ...z);
-      G.addColorStop(0, SHIRT);
-      G.addColorStop(0.45, SHIRT + 'dd');
-      G.addColorStop(1, SHIRT + '00');
+      G.addColorStop(0, SLEEVE);
+      G.addColorStop(0.45, SLEEVE + 'dd');
+      G.addColorStop(1, SLEEVE + '00');
       c.fillStyle = G;
       c.fill();
       c.clip();
       if (k === 'L') {
         const H = c.createLinearGradient(...p, ...z);
-        H.addColorStop(0, SHIRT2 + '99');
-        H.addColorStop(0.5, SHIRT2 + '88');
-        H.addColorStop(1, SHIRT2 + '00');
+        H.addColorStop(0, SLEEVE2 + '99');
+        H.addColorStop(0.5, SLEEVE2 + '88');
+        H.addColorStop(1, SLEEVE2 + '00');
         path();
         c.strokeStyle = H;
         c.lineWidth = 2.4;
@@ -2149,16 +2238,12 @@ const makeFigure = ART => {
       ride('hand');
       c.globalAlpha = 1;
     }
-    ride('cuff');
+    if (W && W.long) W.sleeve(c, a, e, g.f, far, thick);
+    else ride('cuff');
   }
   /* ---------- seen from behind ----------
      The portrait only shows a front, so the parts that differ from behind are drawn here: the hat from above its brim, the arm with its
      elbow toward us, the back of the hand, the heel of the shoe. What he reaches for lies beyond him, so forearm and hand go behind the body */
-  const HAT = '#fcd589',
-    HAT2 = '#ce9e55',
-    BANDC = '#33291f',
-    SHOE = '#894924',
-    SHOE2 = '#542d17';
   const capsule = (c, a, e, r0, r1, belly) => {
     const d = atan2(e[1] - a[1], e[0] - a[0]),
       nx = -sin(d),
@@ -2184,12 +2269,12 @@ const makeFigure = ART => {
       return;
     }
     path();
-    c.fillStyle = SHIRT;
+    c.fillStyle = SLEEVE;
     c.fill();
     c.save();
     path();
     c.clip();
-    c.fillStyle = SHIRT2;
+    c.fillStyle = SLEEVE2;
     c.globalAlpha = 0.42;
     c.beginPath();
     c.arc(e[0] - 3.4, e[1] + 4.6, 4.6, 0, 7);
@@ -2315,9 +2400,9 @@ const makeFigure = ART => {
     c.strokeStyle = LINE;
     c.lineWidth = LW * 0.95;
     c.stroke();
-    c.fillStyle = SHIRT;
+    c.fillStyle = SLEEVE;
     c.fill();
-    c.strokeStyle = SHIRT2;
+    c.strokeStyle = SLEEVE2;
     c.lineWidth = 0.7;
     c.globalAlpha = 0.7;
     c.beginPath();
@@ -2540,9 +2625,10 @@ const makeFigure = ART => {
         return bx * t - sag * t * (1 - t);
       },
       Y = t => -1.4 - t * (h - 0.6),
-      flat = (A, t, q) => (t > 0.66 && t < 0.9 ? mix(min(10.6, along(A, t)), along(A, t), q) : along(A, t)),
-      wR = t => mix(flat(FRONTR, t, hang[1]), along(S0 > 0 ? CHESTW : BACKW, t), k),
-      wL = t => mix(flat(FRONTL, t, hang[0]), along(S0 > 0 ? BACKW : CHESTW, t), k),
+      flat = (A, t, q) => (t > 0.66 && t < 0.9 ? mix(min(10.6, along(A, t)), along(A, t), q) : along(A, t)) * fat(t),
+      fat = t => mix(girth, broad, sm((t - 0.12) * 1.3)) + round * sin(PI * cl(t * 1.7, 0, 1)),
+      wR = t => mix(flat(FRONTR, t, hang[1]), along(S0 > 0 ? CHESTW : BACKW, t) * fat(t), k),
+      wL = t => mix(flat(FRONTL, t, hang[0]), along(S0 > 0 ? BACKW : CHESTW, t) * fat(t), k),
       rr = (wR(0.4) + wL(0.4)) / 2 + 0.3,
       mid = (wR(0.4) - wL(0.4)) / 2,
       turn = t => mix(yaw0, yaw, sm(cl(t, 0, 1) * 1.1)),
@@ -2688,7 +2774,8 @@ const makeFigure = ART => {
       if (top.length > 2) braces.push([c.getTransform(), () => (shape(), c.clip(), paint(top))]);
     };
     braces.length = 0;
-    if (C < 0.75) {
+    if (W) W.cloth(c, { X, Y, wL, wR, off });
+    if (C < 0.75 && STRAP) {
       strap(PI - 0.66, PI + 0.5);
       strap(PI + 0.66, PI - 0.5);
     }
@@ -2706,7 +2793,7 @@ const makeFigure = ART => {
     c.fill();
     c.globalAlpha = 1;
     c.restore();
-    const bt = C > -0.2 ? [-0.52, 0.52] : [PI - 0.5, PI + 0.5];
+    const bt = W ? [] : C > -0.2 ? [-0.52, 0.52] : [PI - 0.5, PI + 0.5];
     for (const t of bt) {
       const v = cos(yaw0 + t);
       if (v > 0.3) {
@@ -2717,11 +2804,13 @@ const makeFigure = ART => {
         c.restore();
       }
     }
+    if (W) W.chest(c, { X, Y, wL, wR, off, yaw, yaw0, C });
     c.restore();
     /* neck, then the collar standing round it: a band at the back, the painted open collar in front */
     {
       const T = [hd[0] - S * 3.1, hd[1] + 5],
-        N = [b[0] - S * 0.7, b[1] + 1.6],
+        from = sm((-C - 0.05) / 0.3), // seen from behind it lies in the light, not under the chin, and ends inside the collar
+        N = [b[0] - S * 0.7, b[1] + mix(1.6, -0.2, from)],
         wt = mix(3.15, 3.3, abs(S)),
         wn = mix(3.15, 3.75, abs(S)),
         y = mix(T[1], N[1], 0.6),
@@ -2733,8 +2822,23 @@ const makeFigure = ART => {
       c.lineTo(N[0] + wn, N[1]);
       c.quadraticCurveTo(x + wt, y, T[0] + wt, T[1]);
       c.closePath();
-      c.fillStyle = NECK;
+      c.fillStyle = from ? mixed(NECK, SKIN, from) : NECK;
       c.fill();
+      if (from) {
+        c.save();
+        c.clip();
+        c.fillStyle = SKIN2;
+        c.globalAlpha = from * 0.9 * cl(1 + S * 3, 0, 1); // turned to the left, the cheek is on the dark side, not the neck
+        c.beginPath();
+        c.moveTo(T[0] - 9, T[1] - 1);
+        c.lineTo(T[0] + wt * 0.5, T[1] - 1); // the shade of the hair, thinner toward the light
+        c.quadraticCurveTo(T[0] - wt * 0.1, T[1] + 1.9, x - wt * 0.4, y + 1);
+        c.quadraticCurveTo(x - wt * 0.45, N[1], N[0] - wn * 0.35, N[1] + 2);
+        c.lineTo(T[0] - 9, N[1] + 2);
+        c.closePath();
+        c.fill();
+        c.restore();
+      }
       c.strokeStyle = LINE;
       c.lineWidth = LW * 0.55;
       for (const g of [-1, 1]) {
@@ -2761,7 +2865,7 @@ const makeFigure = ART => {
       c.strokeStyle = LINE;
       c.lineWidth = LW * 0.9;
       c.stroke();
-      c.fillStyle = g > 0 ? '#d9cab2' : SHIRT;
+      c.fillStyle = g > 0 ? (W ? mixed(COLLAR, COLLAR2, 0.4) : '#d9cab2') : COLLAR;
       c.fill();
       c.restore();
     }
@@ -2777,35 +2881,43 @@ const makeFigure = ART => {
       spr(c, 'collar');
     } else {
       c.translate(0, -3.4);
-      c.beginPath();
-      c.moveTo(-4, -1.5);
-      c.quadraticCurveTo(0, -0.9, 4, -1.5);
-      c.quadraticCurveTo(5.4, -0.2, 5.5, 1.1);
-      c.quadraticCurveTo(0, 3, -5.5, 1.1);
-      c.quadraticCurveTo(-5.4, -0.2, -4, -1.5);
-      c.closePath();
-      c.strokeStyle = LINE;
-      c.lineWidth = LW * 0.9;
-      c.stroke();
-      c.fillStyle = SHIRT;
-      c.fill();
-      c.strokeStyle = SHIRT2;
-      c.lineWidth = 0.6;
-      c.globalAlpha *= 0.8;
-      c.beginPath();
-      c.moveTo(-4.6, 0.7);
-      c.quadraticCurveTo(0, 2.3, 4.6, 0.7);
-      c.stroke();
+      const band = () => {
+        c.beginPath();
+        c.moveTo(-4, -1.5);
+        c.quadraticCurveTo(0, -0.9, 4, -1.5);
+        c.quadraticCurveTo(5.4, -0.2, 5.5, 1.1);
+        c.quadraticCurveTo(0, 3, -5.5, 1.1);
+        c.quadraticCurveTo(-5.4, -0.2, -4, -1.5);
+        c.closePath();
+        c.strokeStyle = LINE;
+        c.lineWidth = LW * 0.9;
+        c.stroke();
+        c.fillStyle = COLLAR;
+        c.fill();
+        c.strokeStyle = COLLAR2;
+        c.lineWidth = 0.6;
+        c.globalAlpha *= 0.8;
+        c.beginPath();
+        c.moveTo(-4.6, 0.7);
+        c.quadraticCurveTo(0, 2.3, 4.6, 0.7);
+        c.stroke();
+      };
+      band();
+      if (braces.length) braces.push([c.getTransform(), band]); // once more, for the braces lie under it
     }
     c.restore();
   }
   /* the head: painted features sit at their own angle on a ball and slide round as it turns. y = 0 is eye level */
   const CHIN = 9.6,
-    half = y => (y <= 0 ? 8.5 : y >= CHIN ? 0 : 8.5 * Math.pow(1 - Math.pow(y / CHIN, 2.5), 0.513));
+    half = y => cheek * (y <= 0 ? 8.5 : y >= CHIN ? 0 : 8.5 * Math.pow(1 - Math.pow(y / CHIN, 2.5), 0.513));
   function hatPose(c, at, tn) {
     c.translate(at[0], at[1]);
     c.rotate(tn[0]);
     c.translate(0, tn[1]);
+    if (big !== 1) {
+      c.translate(0, -(big - 1) * 8);
+      c.scale(big, big);
+    }
   }
   const hatSway = c => {
     c.translate(0, -6.5 - max(0, hat.x) * 0.75);
@@ -2816,11 +2928,19 @@ const makeFigure = ART => {
      round the head (th, 0 = face, PI = back), so locks and hairline turn with him */
   const TIPS = [0.9, 1.5, 0.7, 1.7, 1, 1.4, 0.8, 1.6, 1.1];
   function hairShell(c, yaw, flow, up) {
-    const edge = y => (y < 3 ? mix(0.72, 1.36, sm((y + 7) / 6)) : mix(1.36, 1.95, sm((y - 3) / 1.6))),
+    const bare = W && W.bare, // no hat: the hair goes on over the top of the head
+      low = W ? W.nape : 0,
+      cap = y => (bare && y < -5 ? sqrt(max(0.02, 1 - ((-y - 5) / 10.6) ** 2)) : 1);
+    const edge = y =>
+        bare && y < -6
+          ? 0.72 * sm((y + 11) / 5)
+          : y < 3
+            ? mix(0.72, 1.36, sm((y + 7) / 6))
+            : mix(1.36, 1.95, sm((y - 3) / 1.6)),
       deep = th => 10 + 2.5 * max(0, -cos(th)) ** 1.4,
       slim = y => 1 - 0.36 * sm((y + 2.5) / 10) - 0.03 * sm((-y - 5) / 6),
-      nape = th => mix(4.9, 6.3, sm((-cos(th) - 0.2) / 0.7)),
-      X = (th, y) => deep(th) * slim(y) * sin(yaw + th),
+      nape = th => low + mix(4.9, 6.3, sm((-cos(th) - 0.2) / 0.7)),
+      X = (th, y) => deep(th) * slim(W ? min(y, 5.4) : y) * cap(y) * sin(yaw + th),
       span = y => {
         // the part of the hair we can see at this height
         let l = 99,
@@ -2836,7 +2956,21 @@ const makeFigure = ART => {
         }
         return { l, r, tl, tr };
       },
-      rows = [-11, -8, -5, -2.5, 0, 1.6, 3, 4, 4.9].map(y => ({ y, ...span(y) })).filter(q => q.l < q.r),
+      rows = [
+        ...(bare ? [-15.4, -14.6, -13] : []),
+        -11,
+        -8,
+        -5,
+        -2.5,
+        0,
+        1.6,
+        3,
+        4,
+        4.9,
+        ...(low > 1 ? [4.9 + low] : []),
+      ]
+        .map(y => ({ y, ...span(y) }))
+        .filter(q => q.l < q.r),
       last = rows[rows.length - 1],
       turn = th => ((((yaw + th + PI) % (2 * PI)) + 2 * PI) % (2 * PI)) - PI,
       locks = [];
@@ -2875,19 +3009,21 @@ const makeFigure = ART => {
     path();
     c.clip();
     /* away from the light, and in the shade of the brim */
-    c.fillStyle = '#211813';
+    c.fillStyle = HAIR2;
     c.beginPath();
     c.moveTo(-16, -11);
     c.lineTo(-5.6, -11);
     c.bezierCurveTo(-8.6, -4, -8, 3, -4.6, 9);
     c.lineTo(-16, 9);
     c.fill();
-    c.beginPath();
-    c.moveTo(-16, -11);
-    c.lineTo(16, -11);
-    c.lineTo(16, -6.2);
-    c.quadraticCurveTo(0, -3.4, -16, -6.2);
-    c.fill();
+    if (!bare) {
+      c.beginPath();
+      c.moveTo(-16, -11);
+      c.lineTo(16, -11);
+      c.lineTo(16, -6.2);
+      c.quadraticCurveTo(0, -3.4, -16, -6.2);
+      c.fill();
+    }
     /* locks: a parting line with a lit strand beside it */
     for (let i = 0; i < 18; i++) {
       const th = ((i + 0.5) / 18) * 2 * PI,
@@ -2907,7 +3043,7 @@ const makeFigure = ART => {
       };
       c.globalAlpha = 0.55 * sm(k * 1.6);
       strand(0, 0.42, '#130d0b', top, end);
-      if (sin(a) > -0.35 && i % 2) strand(0.09, 0.5, '#4d392d', top + 1.4, end - 2.2);
+      if (sin(a) > -0.35 && i % 2) strand(0.09, 0.5, HAIR3, top + 1.4, end - 2.2);
       c.globalAlpha = 1;
     }
     c.restore();
@@ -2931,7 +3067,8 @@ const makeFigure = ART => {
     c.lineJoin = c.lineCap = 'round';
     const shell = C < 0.24; // from the side on, the hair is a shell in front of the face instead of a shape behind it
     /* hair behind, ragged at the nape */
-    if (!shell) {
+    if (W && !shell) W.hairBack(c, yaw, flow, up);
+    else if (!shell) {
       c.beginPath();
       c.moveTo(bx - R, -11);
       c.bezierCurveTo(bx - R - 0.9, -3, bx - R, ny - 2, bx - R * 0.78, ny);
@@ -2958,12 +3095,24 @@ const makeFigure = ART => {
       tR = min(PI / 2, yaw + lim) - yaw,
       seen = tL < tR - 0.02 && abs(yaw) < 2.8;
     const ear = q => {
+      if (W && W.covers) return; // hair over the ears
       const v = cos(yaw + (q * PI) / 2);
       c.save();
       c.translate(q * 9.7 * C - S * 0.4 * q * q + (v > 0 ? 0 : S * 0.3), 2.4);
       c.rotate(-q * 0.05);
       c.scale(-q * mix(0.7, 1.04, cl(v * 1.3 + 0.75 * (C > 0.85 ? 1 : 0), 0, 1)), 1);
       spr(c, 'earL');
+      const lit = sm((-C - 0.05) / 0.3) * (S > 0 ? 0.5 : 0.2);
+      if (lit) {
+        // painted for the front, where it lies in the shade
+        c.globalAlpha = lit;
+        c.fillStyle = SKIN;
+        c.beginPath();
+        c.ellipse(0, -0.1, 1.75, 2.75, -0.3, 0, 2 * PI);
+        c.fill();
+        c.globalAlpha = 1;
+      }
+      if (W) W.earring(c);
       c.restore();
     };
     if (C > 0.3) for (const q of [-1, 1]) if (cos(yaw + (q * PI) / 2) < -0.12 && C > 0.74) ear(q);
@@ -2987,10 +3136,28 @@ const makeFigure = ART => {
           }
           c.closePath();
         };
-      face();
+      /* from behind, cheek and neck are one piece of skin: no line between them, only the corner of the jaw */
+      const from = sm((-C - 0.05) / 0.3);
       c.strokeStyle = LINE;
       c.lineWidth = LW;
-      c.stroke();
+      if (from) {
+        const [rear, front] = S > 0 ? [edge(tL), edge(tR)] : [edge(tR), edge(tL)];
+        for (const [q, k] of [
+          [rear, 1 - from],
+          [front.slice(0, -3), 1],
+        ]) {
+          if (k < 0.02) continue;
+          c.globalAlpha = k;
+          c.beginPath();
+          q.forEach((z, i) => (i ? c.lineTo(...z) : c.moveTo(...z)));
+          c.stroke();
+        }
+        c.globalAlpha = 1;
+      } else {
+        face();
+        c.stroke();
+      }
+      face();
       c.fillStyle = SKIN;
       c.fill();
       if (abs(S) > 0.56) {
@@ -3017,8 +3184,14 @@ const makeFigure = ART => {
           x = edge(max(tL, -1.08)).reverse();
         poly(c, [[-20, -11], ...q, ...x]);
         c.fillStyle = SKIN2;
-        c.globalAlpha = 0.9;
+        c.globalAlpha = 0.9 * (1 - from);
         c.fill();
+        if (from && S < 0) {
+          // the far side of the light
+          c.globalAlpha = 0.9 * from;
+          poly(c, [[-20, -11], ...edge(tL).map(z => [z[0] + 1.7, z[1]]), [-20, 12]]);
+          c.fill();
+        }
         c.globalAlpha = 1;
       }
       const open = 1 - bell(1 - s.blink),
@@ -3034,7 +3207,8 @@ const makeFigure = ART => {
           spr(c, n);
           c.restore();
         };
-      for (const n of ['blushL', 'blushR', 'mouth']) put(n);
+      if (W) W.beard(c, X, cl(C * 1.6, 0.4, 1));
+      for (const n of W ? ['blushL', 'blushR'] : ['blushL', 'blushR', 'mouth']) put(n);
       if (abs(S) < 0.8) put('nose');
       for (const n of ['eyeL', 'eyeR']) {
         if (open > 0.55) {
@@ -3054,11 +3228,13 @@ const makeFigure = ART => {
         c.quadraticCurveTo(x, 1.7, x + 1.7 * k, 0.6);
         c.stroke();
       }
-      for (const n of ['browL', 'browR']) put(n, (1 - open) * 0.5 - o.nod);
+      if (W) W.features(c, X, yaw, Q, (1 - open) * 0.5 - o.nod);
+      else for (const n of ['browL', 'browR']) put(n, (1 - open) * 0.5 - o.nod);
       c.restore();
     }
     /* fringe and side locks from the painting, wrapped round the head */
-    if (C > -0.55) {
+    if (W) !shell && W.fringe(c, yaw, flow);
+    else if (C > -0.55) {
       const hy = yaw * mix(0.72, 1, sm((abs(yaw) - 0.9) / 0.9)),
         brim = x => 0.026 * x * x;
       c.save();
@@ -3076,13 +3252,15 @@ const makeFigure = ART => {
       for (const q of [-1, 1]) if (abs(far(q)) < 0.3 && C < -0.8) ear(q);
       hairShell(c, yaw, flow, up);
       for (const q of [-1, 1]) if (far(q) >= 0.3) ear(q);
+      if (W) W.hairBehind(c, yaw, flow);
     } else
       for (const q of [-1, 1]) {
         const v = cos(yaw + (q * PI) / 2);
         if ((v > 0.12 || (v >= -0.12 && C > 0.9)) && C > -0.86) ear(q);
       }
     hatSway(c);
-    if (above) hatBehind(c, S);
+    if (W) W.hat(c, yaw, above, () => hatBehind(c, S));
+    else if (above) hatBehind(c, S);
     else spr(c, 'hatFront');
     c.restore();
   }

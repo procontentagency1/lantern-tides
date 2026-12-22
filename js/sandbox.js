@@ -18,6 +18,7 @@ const SCENES = {
   cook: { n: 'First dishes', icon: 'soup', say: 'The stove works, and there is enough for every dish.', hour: 9, at: 'kitchen', life: () => ({ n: 2, kitchen: 3, inv: { radish: 6, kelp: 6, mushroom: 4, lettuce: 2, clam: 4, potato: 2 } }) }, // prettier-ignore
   stew: { n: 'Stew for Marisol', icon: 'stew', say: 'Two dishes are known, and her favourite is in the bag. This turns the page.', hour: 11, at: 'marisol', life: () => ({ n: 3, kitchen: 3, dishes: ['broth', 'soup'], inv: { stew: 1 } }) }, // prettier-ignore
   stall: { n: 'Salma’s stall', icon: 'chowder', say: 'The first page is done. Her first evening.', hour: 17.5, at: 'salma', life: () => ({ n: 3, kitchen: 3, dishes: ['broth', 'soup', 'stew'], gift: true, page: true, inv: { soup: 2, broth: 1 } }) }, // prettier-ignore
+  quay: { n: 'Lantern Harbor', icon: 'coin', say: 'The whole town, in the morning. Go over the gangplank: drink from the pump, sit under the tree, knock on doors, say hello to everyone.', hour: 10, at: 'deck', life: () => ({ n: 2, energy: 40 }) }, // prettier-ignore
   mist: { n: 'Morning mist', icon: 'kelp', say: 'Dawn on the open sea. Leaves drift by, and birds pass far away.', hour: 5.6, at: 'helm', life: () => ({ n: 2 }), sky: { x: 4200, call: ['leaves', 'flock'] } }, // prettier-ignore
   dolphins: { n: 'Dolphins', icon: 'clam', say: 'Full speed into the evening, with company. Touch one.', hour: 16.9, at: 'helm', life: () => ({ n: 2 }), sky: { x: 3000, v: 300, call: ['dolphins'] } }, // prettier-ignore
   star: { n: 'A falling star', icon: 'star', say: 'A clear night, a large moon, a small boat with a lantern. Touch what you see.', hour: 22, at: 'helm', life: () => ({ n: 2 }), sky: { x: 4200, call: ['sail'], star: true } }, // prettier-ignore
@@ -46,6 +47,8 @@ const PLACES = () => {
     'Lantern Harbor': {
       marisol: { n: 'Marisol', land: who('marisol'), dock: 0 },
       tobi: { n: 'Tobi', land: who('tobi'), dock: 0 },
+      square: { n: 'The square', land: 780, dock: 0 },
+      guild: { n: 'Beacon Guild', land: 1505, dock: 0 },
       salma: { n: 'Salma’s stall', land: DAY.STALL.x, dock: 0 },
     },
     'Along the coast': {

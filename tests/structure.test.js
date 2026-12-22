@@ -28,7 +28,10 @@ for (const f of files)
 const pictures = read('js/pictures.js')
     .match(/'([a-z0-9_ ]{200,})'/)[1]
     .split(' ')
-    .concat([...read('js/boat-art.js').matchAll(/(\w+): \[/g)].map(m => m[1])),
+    .concat(
+      [...read('js/boat-art.js').matchAll(/"?(\w+)"?: ?\[/g)].map(m => m[1]),
+      [...new Set(read('js/town-art.js').match(/town_\w+/g))],
+    ),
   drawn = fs
     .readdirSync(path.join(ROOT, 'img'))
     .filter(f => f.endsWith('.webp'))

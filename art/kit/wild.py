@@ -3,7 +3,7 @@ WILD is their order on img/wild.webp and must match KINDS in js/wild.js."""
 
 from things import *
 
-WILD = 'gull_up gull_mid gull_down gull_sit fish dolphin turtle sail leaf_a leaf_b'.split()
+WILD = 'gull_up gull_mid gull_down gull_sit fish dolphin turtle sail leaf_a leaf_b pigeon pigeon_peck pigeon_up pigeon_down'.split()
 
 
 def wild(n):
@@ -98,6 +98,33 @@ def _(L):
     L.shape('M29.500 60H89.500Q86 66 81 67H40Q33 66 29.500 60Z', 'teal', 0.5, line=0.3)
     L.shape(oval(33, 48.5, 2.8, 3.6), 'lampshade', 0.8, line=0.4)
     L.stroke('M33 52V56', 'ink', 0.4, 0.9, 1, False)
+
+
+# ---------- pigeons: on the squares of the towns ----------
+def pigeon(L, head, wing=None):
+    hx, hy = head
+    if not wing:
+        for x in (56, 63):
+            L.stroke(f'M{x} 56V67M{x} 67H{x + 5}M{x} 67H{x - 3}', 'radish', 0.5, 1.5, 1, False)
+    L.shape('M40 50L20 57Q22 61 42 57Z', 'slate', 0.4, line=0.45)
+    L.shape(f'M36 53Q40 40 56 39Q{hx - 6} 38 {hx - 6} {hy + 1}L{hx + 6} {hy + 3}Q{hx + 8} 48 70 54Q60 62 46 59Q38 58 36 53Z', 'slate', 0.7, form='dome')
+    L.shape(f'M{hx - 6} {hy + 5}Q{hx} {hy + 9} {hx + 6.4} {hy + 5}Q{hx + 8} 44 {hx + 3} 47Q{hx - 5} 46 {hx - 7} 41Z', 'gem', 0.5, line=0, a=0.8)
+    L.shape(f'M{hx + 5} {hy - 0.6}L{hx + 12} {hy + 2.4}L{hx + 5} {hy + 3.400}Z', 'ink', 0.6, line=0.4)
+    L.shape(oval(hx, hy, 6.4, 6), 'slate', 0.56, form='dome')
+    L.shape(oval(hx + 2.4, hy - 0.8, 1.7, 1.7), 'orange', 0.6, line=0.3)
+    L.shape(oval(hx + 2.4, hy - 0.8, 0.8, 0.8), 'ink', 0.1, line=0)
+    if wing:
+        L.shape(wing, 'slate', 0.8, line=0.5)
+    else:
+        L.shape('M35 53Q42 42 56 43Q65 45 65 50Q55 58 35 57Z', 'slate', 0.82, line=0.45)
+        for x in (44, 51):
+            L.stroke(f'M{x} 46Q{x - 1} 52 {x - 5} 56', 'ink', 0.3, 2, 0.8)
+
+
+wild('pigeon')(lambda L: pigeon(L, (71, 30)))
+wild('pigeon_peck')(lambda L: pigeon(L, (78, 52)))
+wild('pigeon_up')(lambda L: pigeon(L, (74, 34), 'M50 46Q42 26 30 8Q52 14 62 30Q68 38 66 46Z'))
+wild('pigeon_down')(lambda L: pigeon(L, (74, 34), 'M50 44Q42 58 28 68Q54 68 64 56Q69 49 66 43Z'))
 
 
 # ---------- a leaf that lies on the water; drawn small, so it is painted large ----------

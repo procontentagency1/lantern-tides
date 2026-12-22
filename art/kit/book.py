@@ -10,8 +10,8 @@ import cv2
 import numpy as np
 from PIL import Image
 
-import house, rooms, shapes
-from house import *
+import buildings, house, nature, rooms, shapes
+from buildings import *
 from rooms import MOTIFS
 from style import MATERIALS
 
@@ -20,7 +20,9 @@ CELL = (168, 132)  # pixels of one picture in the catalogue
 ACROSS = 12
 
 # functions that shape paths or colours and paint nothing by themselves
-SILENT = set('curve shift thing lamp foliage rich part'.split())
+SILENT = set('curve shift thing lamp foliage rich part at limb_shape building features too_alike part_of_town thread'.split())
+# parts of a building that are shown as walls, roofs, and openings, or that only put an older part in its place
+SILENT |= set('trunk wall ashlar timber belt hip gable mansard cone hull flat dusk lamp_ vine'.split())
 
 
 def plant(L, kind):
@@ -81,10 +83,31 @@ SAMPLES = {
     'rope': (80, 40, lambda L: rope(L, 'M5 10Q40 50 75 10')),
     'sign': (40, 32, lambda L: sign(L, 6, 5, 'book')),
 }
+for k in TREES:
+    SAMPLES[f'tree {k}'] = (250, 270, lambda L, k=k: tree(L, 125, 262, k))
+for k, m in dict(plaster='plaster', boards='sage', brick='terracotta', ashlar='honey', timber='plaster', shingle='teal').items():
+    SAMPLES[f'wall {k}'] = (120, 90, lambda L, k=k, m=m: wall(L, k, m, 120, 0, 90))
+for k, q in dict(hip=(60, 'teal'), gable=(66, 'orange'), mansard=(64, 'slate'), cone=(80, 'slate'), hull=(58, 'blue'), flat=(26, 'honey')).items():
+    SAMPLES[f'roof {k}'] = (170, 120, lambda L, k=k, q=q: on(L, 26, 112, lambda: ROOFS[k](L, 60 if k == 'cone' else 118, 0, *q)))
+for k, q in dict(win=(20, 14, 40, 50, dict(shutters='blue', box='radish')), round=(40, 44, 18, 'oak'), arch=(24, 14, 34, 60, 'teal'), door=(16, 50, 'yellow', 'round'), french=(18, 4, 46, 96, 'oak'), shop=(14, 30, 90, 56, 'oak')).items():
+    SAMPLES[f'opening {k}'] = (120, 124, lambda L, k=k, q=q: on(L, 0, 118, lambda: opening(L, (k, *q))))
+for k, (w_, h_, q) in dict(
+    turret=(60, 80, (30, 8)), stack=(50, 60, (12, 8, 26, 44)), attic=(70, 70, (14, 6)), awning=(130, 60, (16, 50, 96)), balcony=(110, 70, (12, 24, 80)), name=(110, 40, (55, 20, 94, 'Name')),
+    goods=(130, 50, (10, 110)), steps=(130, 110, (8, 60, 110)), barrels=(70, 44, (8,)), crates=(90, 60, (8, 3)), pots=(80, 60, (24,)), nets=(90, 80, (8, 74, 70)), hoist=(60, 80, (10, 68)), clock=(60, 60, (30, 28)),
+).items():
+    SAMPLES[k] = (w_, h_, lambda L, k=k, h_=h_, q=q: on(L, 0, h_ - 2, lambda: PARTS[k](L, *q)))
+SAMPLES['cushion'] = (90, 70, lambda L: cushion(L, 45, 36, 34, 26))
+SAMPLES['hedge'] = (150, 40, lambda L: hedge(L, 6, 144, 36, 28, flower='radish'))
+SAMPLES['grown'] = (60, 80, lambda L: grown(L, ['M24 78L28 30H36L40 78Z', limb_shape((31, 40), (24, 20), (8, 10), 9, 4), limb_shape((33, 40), (40, 22), (54, 8), 8, 4)]))
 for k in LEAVES:
     SAMPLES[f'leaf {k}'] = (60, 50, lambda L, k=k: plant(L, k))
 for k in MOTIFS:
     SAMPLES[f'motif {k}'] = (40, 40, lambda L, k=k: MOTIFS[k](L, 20, 20, 2.2, 1, 'red_cloth', 'green'))
+
+
+def on(L, x, y, f):
+    with at(L, x, y):
+        f()
 
 
 def missing():
@@ -92,7 +115,7 @@ def missing():
     have = {n.split()[0] for n in SAMPLES} | SILENT
     return [
         f'{m.__name__}.{n}'
-        for m in (shapes, house)
+        for m in (shapes, house, nature, buildings)
         for n, f in inspect.getmembers(m, inspect.isfunction)
         if f.__module__ == m.__name__ and n[0] != '_' and n not in have and f.__name__ != '<lambda>'
     ]
@@ -118,7 +141,8 @@ def small(z):
 
 
 GROUPS = [  # what the letters before a name mean
-    ('b_', 'The boat and the town from outside'),
+    ('b_', 'The boat from outside'),
+    ('t_', 'Lantern Harbor: a row each in town.py'),
     ('inside_', 'Empty rooms'),
     ('i_', 'Things in the bag'),
     ('p_', 'Crops, four stages each'),
@@ -137,9 +161,11 @@ def main(Z):
     if q:
         sys.exit('no line in SAMPLES (art/kit/book.py): ' + ', '.join(q))
     P = [n for n in Z if not n.endswith(('_night', '_off'))]
-    parts = [n for n in SAMPLES if n.split()[0] not in ('leaf', 'motif')]
+    parts = [n for n in SAMPLES if n.split()[0] not in ('leaf', 'motif', 'tree', 'wall', 'roof', 'opening')]
     S = [
-        ('Parts', 'Functions in shapes.py and house.py. Borrow these first.', parts),
+        ('Parts', 'Functions in shapes.py, house.py, nature.py, and buildings.py. Borrow these first.', parts),
+        ('Trees', 'TREES in nature.py. One row, one tree.', [n for n in SAMPLES if n.startswith('tree ')]),
+        ('Buildings', 'What the row of a building can choose from: buildings.py.', [n for n in SAMPLES if n.split()[0] in ('wall', 'roof', 'opening')]),
         ('Leaves', "kind='...' of a plant, a vine, or a tree.", [n for n in SAMPLES if n.startswith('leaf ')]),
         ('Patterns', 'For walls, rugs, cloth. MOTIFS in rooms.py.', [n for n in SAMPLES if n.startswith('motif ')]),
     ]
@@ -158,7 +184,7 @@ def main(Z):
         sheet[i // ACROSS * h : i // ACROSS * h + h, i % ACROSS * w : i % ACROSS * w + w] = z
     Image.fromarray(sheet).save(os.path.join(ROOT, 'lab', 'kit.webp'), quality=80, method=5)
     i, body = 0, []
-    doc = {n: (f.__doc__ or '').strip().split('\n')[0] for m in (shapes, house) for n, f in inspect.getmembers(m, inspect.isfunction)}
+    doc = {n: (f.__doc__ or '').strip().split('\n')[0] for m in (shapes, house, nature, buildings) for n, f in inspect.getmembers(m, inspect.isfunction)}
     body.append('<h2>Materials <i>%d</i></h2><p>Names in style.py: shadow, middle, light. Change one and everything made of it changes.</p><div>' % len(MATERIALS))
     body += [f'<figure class="m"><b style="background:linear-gradient(100deg,{a} 18%,{b} 50%,{c} 82%)"></b><figcaption>{n}</figcaption></figure>' for n, (a, b, c) in MATERIALS.items()]
     body.append('</div>')

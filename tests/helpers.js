@@ -62,14 +62,20 @@ async function test(name, run, { save, device: only, query = '', gl = !!process.
   const open = async (dev, saved) => {
     const o = { ...DEVICES[dev] };
     delete o.defaultBrowserType;
-    o.deviceScaleFactor = 1;
+    o.deviceScaleFactor = +process.env.SHARP || 1; // SHARP=2 for pictures a person will look at
     const context = await browser.newContext(o);
     if (saved)
       await context.addInitScript(s => {
         if (!localStorage.getItem('rumah-perahu-1')) localStorage.setItem('rumah-perahu-1', s);
       }, JSON.stringify(saved));
     const page = await context.newPage();
-    page.on('pageerror', e => ok(false, 'page error: ' + e.message));
+    const told = new Set(); // an error in every frame is still one error
+    page.on(
+      'pageerror',
+      e =>
+        told.has(e.message) ||
+        (told.add(e.message), ok(false, 'page error: ' + e.stack.split('\n').slice(0, 3).join(' '))),
+    );
     page.on('response', r => r.status() === 404 && ok(false, 'missing file: ' + r.url()));
     await page.route(/fonts\./, r => r.abort());
     await page.goto(`http://localhost:${server.address().port}/${gl ? (query ? query + '&gl=on' : '?gl=on') : query}`);
@@ -122,6 +128,24 @@ function hands(page, device, ok, shot) {
       if (!(await eval_(() => !!game.trip || game.player.back || (HERO.acting && HERO.doing !== 'sit')))) break;
     }
     await wait(150);
+  };
+  /* over the gangplank, as a player does it: a finger on the plank, or on the sign with the boat */
+  const ashore = async () => {
+    const q = await eval_(() => {
+      const p = ASHORE.plank();
+      return p && [p.x + p.side * 40, 586];
+    });
+    if (!q) return ok(false, 'there is a gangplank');
+    await tap(...q);
+    for (let i = 0; i < 90 && !(await eval_(() => game.player.on === 'land' && !fade)); i++) await wait(110);
+    await idle();
+    await settle();
+  };
+  const aboard = async () => {
+    await page.locator('#bShip')[touch ? 'tap' : 'click']();
+    for (let i = 0; i < 90 && !(await eval_(() => game.player.on === 'ship' && !fade)); i++) await wait(110);
+    await idle();
+    await settle();
   };
   const press = q => (touch ? page.touchscreen.tap(...q) : page.mouse.click(...q));
   /* a point off a narrow screen is reached in steps: tap the edge, walk, look again */
@@ -211,6 +235,8 @@ function hands(page, device, ok, shot) {
       () => false,
     );
   return {
+    ashore,
+    aboard,
     page,
     device,
     touch,

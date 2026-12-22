@@ -153,7 +153,8 @@ const TIDE = (() => {
     belowCtx = below.getContext('2d');
   function drawLandMirror(c, L, R) {
     const u = scale * 0.5,
-      high = Math.min(SHORE - camera.y + viewH / 2, 250);
+      top = Math.min(SHORE - camera.y + viewH / 2, 250),
+      high = c.glass ? top : Math.floor(top * u) / u; // in whole rows, or the first one is half empty and a dark line lies where the sea begins
     if (high * u < 2) return;
     const names = ['sky', 'hills0', 'hills1', 'flock', 'mist', 'land'];
     /* the card paints the scene small and lays it upside down, strip by strip, each strip bent from its upper to its lower edge */
@@ -241,7 +242,12 @@ const TIDE = (() => {
         x = o.x + a * (moon ? 80 + 110 * b : 26 + 150 * b + 90 * (1 - low)),
         t = calm ? 0.55 : 0.5 + 0.5 * Math.sin(time * (1.4 + s * 1.8) + f),
         w = (6 + 20 * b) * (0.5 + s) * (0.5 + 0.5 * t);
-      if (x < L - 20 || x > R + 20 || (moon && y < KEEL + 4 && x > ship.x + 350 && x < ship.x + 1140 + extW())) return;
+      if (
+        x < L - 20 ||
+        x > R + 20 ||
+        (moon && player.on === 'ship' && y < KEEL + 4 && x > ship.x + 350 && x < ship.x + 1140 + extW())
+      )
+        return;
       c.globalAlpha = fade * t * t * (moon ? 0.85 : 0.4 + 0.5 * low);
       glint(c, moon ? 'moon' : low > 0.45 ? 'gold' : 'white', x, y, w * 1.7, 4 + 4 * b);
     });
@@ -250,7 +256,7 @@ const TIDE = (() => {
   /* every lamp stands on the water as a pillar of light, broken by the waves */
   function drawPillars(c, bulbs) {
     for (const [x, y, a] of bulbs) {
-      const own = x > ship.x + 350 && x < ship.x + 1140 + extW(),
+      const own = player.on === 'ship' && x > ship.x + 350 && x < ship.x + 1140 + extW(),
         top = own ? KEEL + 6 : SHORE + 10,
         far = clamp((DECK - y) / 300, 0, 1); // a lamp higher up reaches further
       for (let i = 0; i < [5, 9, 11][effects]; i++) {

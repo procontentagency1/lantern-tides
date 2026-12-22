@@ -47,6 +47,12 @@ MATERIALS = {
     'sage': ('#6d7f68', '#a5b78c', '#d9e0b2'),
     'stone': ('#7d6a72', '#b9a58f', '#e8d6b0'),
     'canvas': ('#8d6f5c', '#d3b582', '#f3e0b0'),
+    'blossom': ('#a4638a', '#eba7b2', '#ffe8de'),
+    'slate': ('#333c58', '#6b7f98', '#b4c8cc'),
+    'honey': ('#a07a66', '#dcb98a', '#f8e3b4'),  # the stone of Lantern Harbor
+    'wood_far': ('#4c8c96', '#79b39c', '#bcdca8'),  # wooded hills, the farther the bluer
+    'wood_mid': ('#2f6d70', '#5b9c70', '#b4d482'),
+    'rose': ('#a8757a', '#e2a990', '#fbdcb8'),  # walls washed with red chalk
 }
 LIGHT = (
     0.62,

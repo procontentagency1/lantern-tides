@@ -55,8 +55,9 @@ const AIR = (() => {
   /* nothing of the boat, the tree, or a harbour is in front of this bit of sky */
   function open(x, y) {
     if (y > 300) return false;
-    if (x > -908 && x < -908 + images.bigtree.width) return false;
-    if (y > 200 && PORTS.some(q => x > q.x && x < q.x + images[q.img].width)) return false;
+    if (x > -460 && x < 410) return false; // the old tree
+    if (y > 200 && PORTS.some(q => x > TOWN.ends(q)[0] && x < TOWN.ends(q)[1])) return false;
+    if (player.on === 'land') return true;
     return !ship.rooms.some(r => {
       const a = ship.x + roomX(r) - 14,
         b = roomY(r) - FLOOR;

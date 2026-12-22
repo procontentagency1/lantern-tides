@@ -268,6 +268,8 @@ const PIP = (() => {
     else if (me.on === 'ship') me.x = clamp(me.x, sternX + 14, bowX() - 14);
     if (Math.abs(me.x - player.x) < 24) me.x = player.x + player.dir * GAP;
   };
+  /* over the gangplank they go together */
+  const come = () => follows() && beside();
   /* put him where he belongs: at the start, after a night, after rooms were moved */
   function settle() {
     placePot();
@@ -300,7 +302,7 @@ const PIP = (() => {
     me.x += side * 60 * dt;
     trail = [];
   }
-  /* he walks exactly where the hero walked: over ladders, through doors, along the quay */
+  /* he walks exactly where the hero walked: over ladders, through doors, along the quay. Over the gangplank: come() */
   function follow(dt) {
     const now = { on: player.on, room: player.room ? player.room.k : null, x: player.x, y: player.y },
       last = trail.at(-1);
@@ -308,7 +310,6 @@ const PIP = (() => {
       if (last && last.on === now.on && Math.hypot(last.x - now.x, last.y - now.y) > 120) return beside(); // carried off: a new day, a jump in the sandbox
       trail.push(now);
     }
-    if (me.on === 'land' && player.on === 'ship' && Math.abs(ship.v) > 6) return beside(); // never left behind on a quay
     /* he comes all the way when a door or a ladder is between them */
     const gap = me.on !== now.on || me.room !== now.room ? 0 : player.ground && Math.abs(me.y - player.y) > 3 ? 0 : GAP,
       far = trail.length * 5 - gap;
@@ -628,6 +629,7 @@ const PIP = (() => {
     draw,
     light,
     settle,
+    come,
     box,
     lively,
     dawn,

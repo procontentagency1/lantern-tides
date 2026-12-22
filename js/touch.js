@@ -47,7 +47,7 @@ const onDoor = (r, x, y) =>
 /* what did a tap mean? specific things win over the room behind them */
 /* something adrift: hook it from the helm or the deck, wherever the hero is standing; walk nearer only if the line is too short */
 function hookDrift(o) {
-  if (atHelm() || player.on === 'land') return DAY.hook(o);
+  if (atHelm()) return DAY.hook(o);
   const go = () => DAY.hook(o),
     d = o.x - ship.x;
   if (player.ground && Math.abs(player.y - DECK) < 3 && Math.abs(d - player.x) < DAY.REACH - 60) {
@@ -55,6 +55,31 @@ function hookDrift(o) {
     return go();
   }
   travel({ x: clamp(clamp(d, player.x - 9999, player.x + 9999), sternX + 20, bowX() - 40), s: 0, y: DECK, f: go });
+}
+/* on land: the plank, people, what lies or grows there, and otherwise only the way */
+function tapAshore(wx, y, finger) {
+  if (ASHORE.hit(0, wx, y, finger)) return ASHORE.home();
+  if (TOWN.tap(wx, y, finger) || WILD.tap(wx, y, finger) || AIR.tap(wx, y) || TIDE.tap(wx, y)) return;
+  if (y < 330 || y > SHORE + 60) return;
+  const f = y > 440 && FOLK.find(f => Math.abs(f.x - wx) < 30),
+    t = f ? null : (DAY.landTarget(wx, y) ?? TOWN.target(wx, y));
+  if (f)
+    return travel({
+      land: f.x + (player.x < f.x ? -30 : 30),
+      f: () => {
+        player.dir = Math.sign(f.x - player.x) || 1;
+        HERO.act('wave', () => greet(f));
+      },
+    });
+  travel({
+    land: t ?? wx,
+    f:
+      t != null &&
+      (() => {
+        const o = DAY.landOption(player.x) || TOWN.option(player.x);
+        if (o) perform(o);
+      }),
+  });
 }
 function tapAt(cx, cy) {
   if (actionChip && cx > actionChip[0] && cx < actionChip[2] && cy > actionChip[1] && cy < actionChip[3]) {
@@ -67,11 +92,18 @@ function tapAt(cx, cy) {
   }
   const [x, y] = toShip(cx, cy),
     wx = x + ship.x,
-    F = !player.room && y > KEEL - 24 && DAY.driftAt(wx, y, clamp((30 * screenW) / innerWidth / scale, 36, 80));
+    land = player.on === 'land',
+    F =
+      !player.room && !land && y > KEEL - 24 && DAY.driftAt(wx, y, clamp((30 * screenW) / innerWidth / scale, 36, 80));
   if (F) return hookDrift(F);
   const finger = clamp((9 * screenW) / innerWidth / scale, 5, 14);
   if (player.st !== 'helm' && PIP.at(wx, y, finger)) return PIP.call();
+  if (land) return tapAshore(wx, y, finger);
   if (player.st !== 'helm' && PIP.tapGift(x, y)) return;
+  if (!player.room && ASHORE.hit(x, wx, y, finger)) {
+    if (player.st === 'helm') player.st = 'walk';
+    return ASHORE.leave();
+  }
   if (!player.room && tapHouse(x, y)) return;
   if (!player.room && (WILD.tap(wx, y, finger) || AIR.tap(wx, y) || TIDE.tap(wx, y))) return;
   const helm = Math.abs(x - helmX()) < 34 && y > DECK - 90 && y < DECK + 14;
@@ -122,27 +154,8 @@ function tapAt(cx, cy) {
       },
     });
   if (x < sternX - 8 || x > bowX() + 12) {
-    if (!quayAt(wx) || y < 330 || y > SHORE + 40) return player.on === 'ship' && !quayAt(wx) ? walkDeck() : undefined;
-    if (player.on === 'ship' && !docked()) return toast('Stop the boat first to step off.');
-    const f = y > 440 && FOLK.find(f => Math.abs(f.x - wx) < 30);
-    const t = f ? null : DAY.landTarget(wx, y);
-    if (t != null)
-      return travel({
-        land: t,
-        f: () => {
-          const o = DAY.landOption(player.x);
-          if (o) perform(o);
-        },
-      });
-    return travel({
-      land: f ? f.x + (player.x + (player.on === 'ship' ? ship.x : 0) < f.x ? -30 : 30) : wx,
-      f:
-        f &&
-        (() => {
-          player.dir = Math.sign(f.x - player.x) || 1;
-          HERO.act('wave', () => greet(f));
-        }),
-    });
+    /* the town is a place of its own: first over the gangplank */
+    return quayAt(wx) && y > 330 && y < SHORE + 40 ? ASHORE.hint() : walkDeck();
   }
   if (Math.abs(x - DAY.CRATE) < 34 && y > DECK - 60 && y < DECK + 10)
     return travel({ x: DAY.CRATE + 14, s: 0, y: DECK, f: DAY.crate });

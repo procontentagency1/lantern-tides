@@ -26,6 +26,7 @@ const SCENES = {
     'iv=setInterval(()=>{ship.v=250;if(ship.x>9000)ship.x=4200},30);',
   ],
   'in a room, night': [START + 'world.hour=22;' + INSIDE, SWAY(900)],
+  'ashore, walking': [START + `player.on='land';player.x=1300;moveCamera(0,true);`, SWAY(900)],
   'turning about': [START, SWAY(350)],
   'entering a room': [START, INSIDE],
   'leaving a room': [START + INSIDE, 'player.room=null;landOn(DECK);'],

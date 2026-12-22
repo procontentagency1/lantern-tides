@@ -10,7 +10,7 @@ ss = lambda x: x * x * (3 - 2 * x)
 
 def path(d, n=14):
     """an SVG path (M L H V C Q T Z, capitals) to lists of points"""
-    T = re.findall(r'[MLHVCQTZ]|-?\d*\.?\d+', d)
+    T = re.findall(r'[MLHVCQTZ]|-?\d*\.?\d+(?:e-?\d+)?', d)
     out, cur, i, p = [], [], 0, (0, 0)
     num = lambda k: [float(T[i + j]) for j in range(k)]
     while i < len(T):
@@ -216,7 +216,7 @@ class Painting:
 
     def mask(s, d):
         z = np.zeros((s.H, s.W), np.uint8)
-        cv2.fillPoly(z, [s.px(q) for q in path(d)], 255, cv2.LINE_AA, 4)
+        cv2.fillPoly(z, [s.px(q) for q in (path(d) if isinstance(d, str) else d)], 255, cv2.LINE_AA, 4)
         return z.astype(np.float32) / 255
 
     def _mist(s, d, blur, width=None):
@@ -284,7 +284,8 @@ class Painting:
         k, t = size * S / 21, max(1, int(size * S / 9))
         w = cv2.getTextSize(text, font, k, t)[0][0]
         z = np.zeros((s.H, s.W), np.uint8)
-        cv2.putText(z, text, (int((x + s.p) * S - w / 2), int((y + s.p) * S)), font, k, 255, t, cv2.LINE_AA)
+        dx, dy = getattr(s, 'o', (0, 0))  # a Board has its own corner
+        cv2.putText(z, text, (int((x + s.p + dx) * S - w / 2), int((y + s.p + dy) * S)), font, k, 255, t, cv2.LINE_AA)
         A, B, C = (rgb(q) for q in MATERIALS[s.swap.get(material, material)])
         s._over(0, 0, s.W, s.H, np.broadcast_to(A + (B - A) * min(1, v * 2), (*z.shape, 3)), z.astype(np.float32) / 255 * 0.92)
 

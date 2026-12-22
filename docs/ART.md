@@ -124,33 +124,47 @@ Cut and rebuilt from the two pictures in `art/sources/`. `npm run art:build` mak
 
 | Script | Makes |
 |---|---|
-| `world.py`, `town.py` | Sky and far shore, harbour, islands, the big tree |
+| `world.py`, `town.py` | Sky and far shore, islands. Of the old harbour only the script is left; the town comes from the kit |
 | `extras.py` | The two islets |
 | `hero.py` | The hero's parts and joints: `img/hero.webp`, `js/hero-art.js` |
 
 ## People
 
-One skeleton moves everyone. Only the cut-out parts differ.
+**One person is one row** in `PEOPLE` (`art/kit/people.py`), and wears the body of the hero: his joints, folds, neck, hands, breathing, and every movement. A better hero makes everyone better. The first try painted people from the kit's own shapes. They stood like dolls beside him, and Ardy saw it at once.
 
-| Part | File | Reuse |
+| Part | Where | What it gives |
 |---|---|---|
-| Skeleton, joints, every movement | `js/hero.js`, `makeFigure(ART)` | As it is |
-| Cut-out parts and joints | `art/cutouts/hero.py` | Made again for each person |
-| Plain colours and size | `ART.look`, for example `{ JEAN: '#6e3a35', size: 0.86 }` | Set per person |
+| Skeleton and every movement | `js/hero.js`, `makeFigure` | The same for all |
+| Dyed parts | `art/kit/people.py` writes `img/people.webp` | The hero's own painted parts in another skin, cloth, and colour; vest, coat, dress, and bib painted onto the chest |
+| What has a shape of its own | `js/wardrobe.js` | Hair, hats, skirts, aprons, coats, shawls, beards, glasses, things in the hand, ways of standing |
+| Life | `js/people.js` | Breathing, blinking, habits, turning to whoever comes by, waving or nodding when greeted |
 
-This gives: standing, walking, running, starting, braking, turning, jumping, landing, climbing, steering, opening a door, cooking, watering, picking, waving, yawning, hands behind the back, folded arms, thumbs in the braces, a hand on the hip, looking around, fixing the hat, and stretching.
+To add a person: a row in `PEOPLE`, `npm run art:pack`, a row in `FOLK` (`js/data.js`) with the same name as its look, then `node tests/people.js`. No drawing and no code, unless a garment is new.
 
-To add a person:
+| In the row | Words |
+|---|---|
+| Build | `size`, `leg`, `back`, `girth`, `belly`, `broad`, `limb`, `calf`, `head`, `face`, `stoop` |
+| Face | `mood`, `brow`, `skin`, `beard`, `moustache`, `glasses`, `lashes`, `freckles`, `ring` |
+| Hair and hat | `hair` (colour), `cut` (crop, side, bun, braid, bob, mop), `hat` (straw, cap, kerchief) |
+| Clothes | `top`, `long`, `vest`, `coat`, `dress`, `bib`, `stripes`, `skirt`, `apron`, `sash`, `scarf`, `shawl`, `bow`, `legs`, `shoes` |
+| Manner | `hold` (basket, flowers, boat, book, wrench, cup), `stand` (hips, hip, behind, carry, tuck, rest, sip), `habits` |
 
-1. A portrait from the front, whole body, arms beside the body, clear ink lines, at least 1500 pixels tall.
-2. Copy `hero.py`, change the source, and mark the outline points of each part again. Rough points are enough, the script pulls them to the ink.
-3. In the game:
-   ```js
-   const MIRA = makeFigure(MIRA_ART);
-   MIRA.setArt(picture); // then MIRA.update(...) and MIRA.draw(...) each frame
-   ```
+- **Nobody is built like anybody else** (Ardy). Change at least three numbers of the build; colour alone does not make a person. `tests/town.test.js` refuses two alike.
+- **A new garment** is a function in `wardrobe.js` that hangs on the hero's joints and works from every angle. Look at it from the front, the side, and behind with `node tests/people.js`. Then everyone can wear it.
+- **Leave the hero alone.** Every addition is asked for by `W`, the wardrobe of a person, which he has not got.
+- The people at Fernwick are still painted into its old picture.
 
-The skeleton is built for a child in trousers with rolled sleeves. Skirts, long hair, no hat, and adult bodies need small additions to the drawing, not to the movement.
+## A town
+
+| File | Contents |
+|---|---|
+| `nature.py` | Trees and hedges: one row for a crown, trunk, bark, and blossom |
+| `buildings.py` | Houses: one row for storeys, walls, roof, windows, door, sign, plants, and what stands before it |
+| `town.py` | What stands where in Lantern Harbor, and quay, steps, wall, hill, pump, bench, board, gazebo |
+
+- **Each town has its own dialect:** wall, roof, windows, colours, plants, and one mark no other town has. Lantern Harbor has the glass lantern on the roofs, lit at night.
+- **Judge the town, not the house:** its roofs against the sky, gaps where hills are seen, one empty place, one centre.
+- Pictures of a town have 2 pixels a unit, far hills fewer. `node tests/town.js` walks along the quay, by day and by night; `SHARP=2` in front of it gives sharp pictures.
 
 ## Movement, learned the hard way
 
@@ -167,6 +181,7 @@ The skeleton is built for a child in trousers with rolled sleeves. Skirts, long 
 - **On a ladder** the hands stay between shoulder and hat, the elbows hang down, one knee rises at a time.
 - **A hand meets the thing.** A gesture gets an aim, the place of the knob, lamp, or plant, and `meet` puts the hand there. He first walks to where his arm can reach. A gesture without an aim plays in the air, and people see it at once.
 - **Hair from the side and behind** is a shell round the head (`hairShell`). Each lock has its own place round the head, so the hair turns with him. Leave some neck between hair and collar.
+- **Light stays where it is when he turns.** Painted shade turns with the body, light does not. From behind, neck, cheek, and ear are one skin in the light, dark only on the left and under the hair (`from` in `trunk` and `head`). Ardy caught a neck in the colour of the shade under the chin.
 - **Habits** (`fold`, `braces`, `hip`, `glance`, `hat`, `stretch` in `ACTS`) start by themselves after about five seconds of standing, never twice in a row, and end at the first step. A habit nobody can read at phone size is worse than none: rubbing the neck was tried and thrown away.
 - Judge a move in the real game with `node tests/scenes.js door:library beds pot`: does the hand meet the thing? Judge the body with `node tests/frames.js door`: eight moments in a row, larger than on a phone. `turn` shows him from all round, `head` comes closer, `-1` faces left.
 

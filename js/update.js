@@ -13,14 +13,17 @@ function update(dt) {
   if (toastTime > 0 && (toastTime -= dt) <= 0) $('toast').classList.remove('on');
   if (speech && (speech.t -= dt) <= 0) speech = null;
   if (fadeAction) {
-    fade += dt * 1.6;
+    fade += dt * (fadeFast ? 5.5 : 1.6);
     if (fade >= 1) {
       fadeAction();
       fadeAction = null;
     }
-  } else fade = Math.max(0, fade - dt * 1.2);
+  } else if (!(fade = Math.max(0, fade - dt * (fadeFast ? 3.6 : 1.2)))) fadeFast = false;
 
   /* ship */
+  ASHORE.update(dt);
+  TOWN.update(dt);
+  PEOPLE.update(dt);
   ship.v += clamp(ship.thr * 330 - ship.v, -dt * 95, dt * 95);
   ship.x += ship.v * dt;
   if (ship.x < SEA_RANGE[0] || ship.x > SEA_RANGE[1]) {
@@ -274,16 +277,11 @@ function update(dt) {
     if (player.drop > 0 && player.y > DECK) best = DECK;
     if (best !== null) landOn(best);
     else player.ground = false;
-    const wx = player.x + ship.x,
-      ok = docked();
-    if (player.x < sternX) {
-      if (ok && quayAt(wx)) stepAshore();
-      else player.x = sternX;
-    }
-    if (player.x > bowX()) {
-      if (ok && quayAt(wx)) stepAshore();
-      else player.x = bowX();
-    }
+    /* over the gangplank he walks a little farther, and at its end he is ashore */
+    const p = ASHORE.plank(),
+      far = side => (p && p.side === side ? ASHORE.LONG - 14 : 0);
+    player.x = clamp(player.x, sternX - far(-1), bowX() + far(1));
+    if (p && ax * p.side > 0 && (player.x - p.x) * p.side >= ASHORE.LONG - 15) ASHORE.goAshore();
   } else {
     if (player.y >= DECK) landOn(DECK);
     else player.ground = false;
@@ -291,11 +289,6 @@ function update(dt) {
       quayAt(player.x) ||
       PORTS.reduce((a, b) => (Math.abs(portX(a) - player.x) < Math.abs(portX(b) - player.x) ? a : b));
     player.x = clamp(player.x, q.quay[0] + 14, q.quay[1] - 14);
-    const l = player.x - ship.x;
-    if (l > sternX && l < bowX()) {
-      player.on = 'ship';
-      player.x = l;
-    }
   }
   if (
     !player.room &&
@@ -305,7 +298,7 @@ function update(dt) {
     ax &&
     !(time % 4 > dt)
   )
-    toast('Stop the boat first to step off.');
+    toast('Stop the boat first to go ashore.');
   clearPressed();
 }
 const clearPressed = () => {
@@ -316,8 +309,4 @@ const landOn = y => {
   player.vy = 0;
   player.ground = true;
   player.jumps = 0;
-};
-const stepAshore = () => {
-  player.on = 'land';
-  player.x += ship.x;
 };

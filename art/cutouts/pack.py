@@ -5,8 +5,8 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMG = os.path.join(HERE, '..', '..', 'img', '')
-PARTS = {'branch', 't_right', 'hill', 'tree', 'cl4x', 'helm', 'hero-parts'}  # only used to build other pictures, or painted by the kit now
-PAINTED = {'harbour', 'isle_a', 'isle_b'}  # large and soft: lossy is invisible and much smaller
+PARTS = {'branch', 't_right', 'hill', 'tree', 'cl4x', 'helm', 'hero-parts', 'harbour', 'bigtree'}  # only used to build other pictures, or painted by the kit now
+PAINTED = {'isle_a', 'isle_b'}  # large and soft: lossy is invisible and much smaller
 
 for f in sorted(glob.glob(os.path.join(HERE, 'work', '*.png'))):
     name = os.path.basename(f)[:-4]

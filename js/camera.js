@@ -65,14 +65,24 @@ function moveCamera(dt, snap) {
     tx = ship.x + 800;
     ty = 449;
   } // opening shot = the picture
-  else {
-    z = Math.min(small ? 1.6 : player.on === 'land' ? 1.2 : 1.28, fit(520));
+  else if (player.on === 'land') {
+    // the place fills the screen, and one strip of water lies below
+    z = Math.min(1.55, fit(520)) * userZoom;
+    z = Math.max(z, fit(2600));
+    const h = VIEW_H / z,
+      w = screenW / (s0 * z),
+      [a, b] = (quayAt(player.x) || PORTS[0]).quay;
+    tx = b - a > w - 240 ? clamp(px + player.dir * 30, a + w / 2 - 120, b - w / 2 + 120) : (a + b) / 2;
+    ty = Math.max(h / 2, SHORE + 44 - h / 2);
+  } else {
+    z = Math.min(small ? 1.6 : 1.28, fit(520));
     tx = px + player.dir * 30 + ship.v * 0.22;
     ty = player.y - (small ? 60 : 100);
   }
-  if (!arranging && !player.room && !decorZone) z = Math.max(z * userZoom, fit(2600));
+  const free = !arranging && !player.room && !decorZone && player.on === 'ship';
+  if (free) z = Math.max(z * userZoom, fit(2600));
   const h = VIEW_H / z;
-  if (!arranging && !player.room && !decorZone) ty = h >= VIEW_H ? h / 2 : clamp(ty, h / 2 - 0, VIEW_H - h / 2); // tall phones get extra water, where the thumbs are
+  if (free) ty = h >= VIEW_H ? h / 2 : clamp(ty, h / 2 - 0, VIEW_H - h / 2); // tall phones get extra water, where the thumbs are
   if (atHelm()) {
     const px = (s0 * z * innerWidth) / screenW,
       low = ty + h / 2 - ($('helm').offsetHeight + 26) / px;
