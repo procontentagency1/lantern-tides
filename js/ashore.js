@@ -9,21 +9,21 @@ const ASHORE = (() => {
   const onLand = () => player.on === 'land',
     seen = () => !!DAY.state.seen[SEEN];
   /* the end of the boat that lies at a quay: { side, x: where the plank begins, port, land: where it ends in the world }. The bow first, there the helm is */
-  function plank() {
-    if (!docked()) return null;
+  const plank = () => (docked() ? reaches(ship.x) : null);
+  function reaches(at) {
     for (const [side, x] of [
       [1, bowX()],
       [-1, sternX],
     ]) {
-      const port = quayAt(ship.x + x + side * (LONG - 10));
-      if (port) return { side, x, port, land: clamp(ship.x + x + side * LONG, port.quay[0] + 60, port.quay[1] - 60) };
+      const port = quayAt(at + x + side * (LONG - 10));
+      if (port) return { side, x, port, land: clamp(at + x + side * LONG, port.quay[0] + 60, port.quay[1] - 60) };
     }
     return null;
   }
-  /* stopped with the whole boat before a short quay, neither end reaches it: the boat drifts on until one does */
+  /* stopped a little short of a quay, or with the whole boat before a short one, so that neither end reaches it: she drifts on until one does */
   function moor(dt) {
     if (!docked() || onLand() || plank()) return;
-    const q = PORTS.find(q => q.quay[0] < ship.x + bowX() && q.quay[1] > ship.x + sternX);
+    const q = PORTS.find(q => q.quay[0] - 240 < ship.x + bowX() && q.quay[1] + 240 > ship.x + sternX);
     if (!q) return;
     const bow = q.quay[1] - 80 - bowX() - LONG, // farthest right with the bow still at the quay
       stern = q.quay[0] + 80 - sternX + LONG,
@@ -147,5 +147,5 @@ const ASHORE = (() => {
       [x0, y0] = at('landing');
     if (p) c.drawImage(images.landing, p.land + x0, DECK + y0, images.landing.width / BOAT_ART.k, images.landing.height / BOAT_ART.k); // prettier-ignore
   }
-  return { LONG, plank, leave, home, goAshore, goAboard, option, hit, hint, update, box, draw, sign, landingBox, drawLanding, busy: () => asked > 0 || !seen() }; // prettier-ignore
+  return { LONG, plank, reaches, leave, home, goAshore, goAboard, option, hit, hint, update, box, draw, sign, landingBox, drawLanding, busy: () => asked > 0 || !seen() }; // prettier-ignore
 })();

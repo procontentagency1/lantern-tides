@@ -644,6 +644,23 @@ const makeFigure = ART => {
     o[`c${i}`] = mix(o[`c${i}`], 1, e);
     if (g != null) o[`g${i}`] = mix(o[`g${i}`], g, e);
   };
+  /* down to what lies at s.aim: a little for a planter, on one knee for the ground */
+  const stoop = (o, c, tug = 0) => {
+    const to = s.aim || { x: 21 * s.side, u: 16 },
+      low = cl((42 - to.u) / 26, 0, 1),
+      i = near(),
+      j = 1 - i;
+    o.hu = mix(o.hu, mix(HIP - 2.5, 26, low), c) + tug * 0.5;
+    o.lean += mix(0.34, 0.6, low) * c;
+    o.hf = mix(-1.5, -1.2, low) * c;
+    o.nod -= mix(0.04, 0.2, low) * c;
+    o[`a${j}f`] += mix(3, 4.5, low) * c;
+    o[`a${i}f`] -= mix(3, 9, low) * c;
+    o[`a${i}u`] += 3.4 * low * c;
+    o[`a${i}p`] -= 0.75 * low * c;
+    for (const n of [0, 1]) meet(o, n, s.side * cl(abs(to.x), 14, 25), to.u + 2 + tug, null, 74, c, n ? 4.5 : -4.5);
+    o.g0 = o.g1 = mix(0.3, 0.75, c);
+  };
   const ACTS = {
     door: {
       d: 0.95,
@@ -732,31 +749,20 @@ const makeFigure = ART => {
         o.a1f -= 4 * e;
       },
     },
+    /* the last one of a row comes up before his chest, and he looks at it. s.show draws what it is */
     pick: {
-      d: 1.35,
-      at: 0.62,
+      d: 1.5,
+      at: 0.5,
       yaw: 74,
-      prop: 'veg',
+      side: true,
+      prop: 'find',
       f(o, t) {
-        const c = sm(t / 0.3) * (1 - sm((t - 0.48) / 0.26)),
-          up = sm((t - 0.5) / 0.22) * (1 - sm((t - 0.9) / 0.1)),
-          tug = t > 0.3 && t < 0.5 ? sin((t - 0.3) * 60) * 0.8 : 0;
-        o.g0 = o.g1 = mix(0.3, 0.7, max(c, up));
-        o.hu = mix(o.hu, 27, c) + tug;
-        o.lean += 0.72 * c - 0.05 * up;
-        o.hf = -5 * c;
-        o.nod -= 0.28 * c;
-        o.a0f += 7 * c;
-        o.a1f -= 7 * c;
-        o.a1u += 2.5 * c;
-        o.a1p -= 0.4 * c;
-        for (const i of [0, 1]) {
-          o[`h${i}f`] = mix(o[`h${i}f`], 23, c);
-          o[`h${i}l`] = mix(o[`h${i}l`], i ? 5 : -5, c);
-          o[`h${i}u`] = mix(o[`h${i}u`], 15 + tug, c);
-          o[`c${i}`] = c;
-          fore(o, i, 13, i ? 4 : -4, 56, up, 0.2); // up before the chest, to look at it
-        }
+        const c = sm(t / 0.26) * (1 - sm((t - 0.42) / 0.24)),
+          up = sm((t - 0.44) / 0.22) * (1 - sm((t - 0.88) / 0.12));
+        stoop(o, c, t > 0.26 && t < 0.44 ? sin((t - 0.26) * 60) * 0.8 : 0);
+        for (const i of [0, 1]) fore(o, i, 14, i ? 4 : -4, 57, up, 0.2, 0.7);
+        o.lean -= 0.05 * up;
+        o.nod += 0.12 * up;
       },
     },
     /* quick versions for working along a row, and the throw of the boat hook */
@@ -774,20 +780,9 @@ const makeFigure = ART => {
       d: 0.7,
       at: 0.5,
       yaw: 74,
+      side: true,
       f(o, t) {
-        const c = bell(t);
-        o.g0 = o.g1 = mix(0.3, 0.7, c);
-        o.hu = mix(o.hu, 33, c);
-        o.lean += 0.5 * c;
-        o.hf = -3.5 * c;
-        o.nod -= 0.16 * c;
-        o.a0f += 5 * c;
-        o.a1f -= 5 * c;
-        for (const i of [0, 1]) {
-          o[`h${i}f`] = mix(o[`h${i}f`], 21, c);
-          o[`h${i}l`] = mix(o[`h${i}l`], i ? 5 : -4, c);
-          o[`h${i}u`] = mix(o[`h${i}u`], 30, c);
-        }
+        stoop(o, bell(t));
       },
     },
     /* down on one side of a small friend, a hand on his shell */
@@ -814,27 +809,49 @@ const makeFigure = ART => {
         o[`h${j}u`] = mix(o[`h${j}u`], 34, c);
       },
     },
+    /* the line with the hook: over the shoulder, a throw, then hand over hand. THROW in js/day.js knows when it leaves the hand */
     hook: {
-      d: 1.25,
+      d: 1.45,
       at: 0.3,
       yaw: 76,
+      prop: 'line',
       f(o, t) {
-        const w = sm(t / 0.16) * (1 - sm((t - 0.18) / 0.12)),
-          c = sm((t - 0.16) / 0.14) * (1 - sm((t - 0.84) / 0.16)),
-          pull = t > 0.4 && t < 0.84 ? 0.5 - 0.5 * cos((t - 0.4) * 28) : 0;
-        o.h1f = mix(mix(o.h1f, -12, w), 21 - 11 * pull, c);
-        o.h1u = mix(mix(o.h1u, 76, w), 60 - 5 * pull, c);
-        o.h1l = mix(o.h1l, 7, max(w, c));
-        o.h0f = mix(o.h0f, 14 - 9 * (1 - pull), c);
-        o.h0u = mix(o.h0u, 55, c);
-        o.h0l = mix(o.h0l, -5, c);
-        o.g0 = o.g1 = mix(0.3, 0.95, max(w, c));
-        o.lean += -0.14 * w + (0.12 - 0.24 * pull) * c;
-        o.hf += -2 * w + 1.5 * c;
-        o.hu -= 1.6 * c;
-        o.a0f += 6 * max(w, c);
-        o.a1f -= 6 * max(w, c);
-        o.nod += 0.06 * c;
+        const i = near(),
+          j = 1 - i,
+          q = i ? 1 : -1,
+          w = sm(t / 0.1) * (1 - sm((t - 0.11) / 0.07)),
+          go = sm((t - 0.1) / 0.08) * (1 - sm((t - 0.3) / 0.12)),
+          c = sm((t - 0.3) / 0.12) * (1 - sm((t - 0.88) / 0.12)),
+          all = max(w, go, c),
+          turn = (t - 0.36) * 24,
+          a = 0.5 + 0.5 * cos(turn),
+          b = 1 - a;
+        // wind up and throw with the arm on our side; the other holds the coil
+        o[`h${i}f`] = mix(mix(o[`h${i}f`], -11, w), 21, go);
+        o[`h${i}u`] = mix(mix(o[`h${i}u`], 77, w), 68, go);
+        o[`h${i}l`] = mix(o[`h${i}l`], q * 9, max(w, go));
+        o[`b${i}`] = w;
+        fore(o, j, 12, -q * 5, 50, max(w, go), 0.2, 0.8);
+        // then one hand reaches out as the other comes home with the rope
+        fore(o, i, 8 + 12 * a, q * 3.5, 54 + 6 * a, c, 0.35);
+        fore(o, j, 8 + 12 * b, -q * 3.5, 54 + 6 * b, c, 0.35);
+        o.g0 = o.g1 = mix(0.3, 0.95, all);
+        o.lean += -0.2 * w + 0.2 * go + (-0.13 - 0.05 * cos(turn * 2)) * c;
+        o.hf += -2.5 * w + 2.5 * go - 2.5 * c;
+        o.hu -= 1 * w + 1.5 * go + 3 * c;
+        o.twist += (i ? -1 : 1) * (12 * w - 8 * go - 6 * (a - 0.5) * c);
+        o[`a${j}f`] += 8 * all; // a wide stand: the sea pulls back
+        o[`a${i}f`] -= 7 * all;
+        o.nod += 0.08 * c;
+      },
+    },
+    /* the same strength without a line: a tarp */
+    haul: {
+      d: 1.25,
+      at: 0.4,
+      yaw: 76,
+      f(o, t) {
+        ACTS.hook.f(o, 0.24 + 0.76 * t);
       },
     },
     /* a light touch: a drawer, a lamp, a jar */
@@ -877,10 +894,10 @@ const makeFigure = ART => {
           const q = i ? 1 : -1;
           o[`a${i}f`] = mix(o[`a${i}f`], 14 + (i ? 1.6 : -1) + k, e);
           o[`a${i}l`] = mix(o[`a${i}l`], q * 5.6, e);
-          o[`h${i}f`] = mix(o[`h${i}f`], 9.5, e);
-          o[`h${i}l`] = mix(o[`h${i}l`], q * 7.5, e);
-          o[`h${i}u`] = mix(o[`h${i}u`], s.seat + 10, e);
-          o[`g${i}`] = mix(o[`g${i}`], 0.25, e);
+          o[`h${i}f`] = mix(o[`h${i}f`], 3.5, e); // a hand on each thigh, as far as his arms reach
+          o[`h${i}l`] = mix(o[`h${i}l`], q * 7, e);
+          o[`h${i}u`] = mix(o[`h${i}u`], s.seat + 5, e);
+          o[`g${i}`] = mix(o[`g${i}`], 0.2, e);
         }
       },
     },
@@ -926,24 +943,25 @@ const makeFigure = ART => {
       },
     },
     yawn: {
-      d: 1.7,
+      d: 1.9,
       at: 0.8,
-      yaw: 8,
+      yaw: 38, // turned a little, so that the bent arm is seen and its elbow can hang
+      shut: t => 0.5 * sm((t - 0.18) / 0.12) * (1 - sm((t - 0.74) / 0.1)),
       f(o, t) {
-        const e = sm(t / 0.35) * (1 - sm((t - 0.8) / 0.2));
-        o.h0u = mix(o.h0u, 92, e);
-        o.h1u = mix(o.h1u, 95, e);
-        o.h0l = mix(o.h0l, -15, e);
-        o.h1l = mix(o.h1l, 13, e);
-        o.h0f = mix(o.h0f, -1, e);
-        o.h1f = mix(o.h1f, -1, e);
-        o.lean -= 0.1 * e;
-        o.nod -= 0.16 * e;
-        o.hu += 1 * e;
-        o.a0u += 1.5 * e;
-        o.a1u += 1.5 * e;
-        o.a0p -= 0.22 * e;
-        o.a1p -= 0.22 * e;
+        // a hand before the mouth, the other loose at his side; the chest fills and sinks again
+        const e = sm(t / 0.28) * (1 - sm((t - 0.8) / 0.2)),
+          k = sm((t - 0.14) / 0.34) * (1 - sm((t - 0.62) / 0.24)),
+          i = near(),
+          j = 1 - i,
+          q = i ? 1 : -1;
+        fore(o, i, 10, q * 3, 77.5, e, 0.1, 0.45);
+        o[`h${j}f`] = mix(o[`h${j}f`], -2, e);
+        o[`h${j}l`] = mix(o[`h${j}l`], -q * 16, e);
+        o[`g${j}`] = mix(o[`g${j}`], 0.6, k);
+        o.lean -= 0.1 * k;
+        o.nod -= 0.1 * k;
+        o.roll += q * 0.03 * k;
+        o.hu += 0.9 * k;
       },
     },
     /* habits while standing still. They start by themselves, seldom, and end when he moves. gaze turns the head */
@@ -1176,7 +1194,7 @@ const makeFigure = ART => {
       s.blink = 1;
       s.nextBlink = Math.random() < 0.2 ? 0.22 : 1.8 + Math.random() * 3.4;
     }
-    s.blink = max(0, s.blink - dt / 0.15);
+    s.blink = max(0, s.blink - dt / 0.15, cur && cur.A.shut ? cur.A.shut(cur.t) : 0);
     if ((s.nextLook -= dt) < 0) {
       s.look = s.still > 1.5 && Math.random() < 0.7 ? (Math.random() < 0.5 ? -1 : 1) * (18 + 30 * Math.random()) : 0;
       s.nextLook = s.look ? 0.9 + Math.random() * 1.6 : 1.6 + Math.random() * 3;
@@ -2189,15 +2207,15 @@ const makeFigure = ART => {
       c.closePath();
     };
     const yc = yokeCurve(g, q, C),
-      beside = STRAP && g.open > 0.1 && C > 0.4 && !far;
+      beside = STRAP && g.open > 0.1 && C > 0.4 && !far && (q.j || e)[1] > a[1] + 3;
     if (beside) {
       // the brace lies on the shoulder, and the sleeve begins beside it: nothing of the sleeve is painted there
       const w = q.i ? -1 : 1;
       c.save();
       c.beginPath();
       c.rect(-90, -160, 180, 220);
-      c.rect(a[0] + w * 0.6, a[1] - 7, w * 9, 7 + 7 * g.open);
-      c.clip('evenodd');
+      c.rect(a[0] + (w > 0 ? 9.6 : -0.6), a[1] - 7, -9, 7 + 7 * g.open); // drawn backwards: a hole, for the canvas and for the card
+      c.clip();
     }
     c.fillStyle = far ? dim(SLEEVE) : SLEEVE;
     if (yc) {
@@ -3332,7 +3350,7 @@ const makeFigure = ART => {
     c.restore();
   }
   function prop(c, H, S) {
-    const h = H[s.prop === 'veg' ? 1 : near()],
+    const h = H[near()],
       d = S < 0 ? -1 : 1,
       t = s.pt;
     c.save();
@@ -3435,29 +3453,45 @@ const makeFigure = ART => {
       c.fillRect(2.6, 4, 1.7, 14);
       c.restore();
     }
-    if (s.prop === 'veg' && t > 0.46 && t < 0.95) {
-      const x = (H[0][0] + h[0]) / 2,
-        y = (H[0][1] + h[1]) / 2 - 3;
-      c.translate(x, y);
-      c.lineWidth = 2.6;
-      for (const [a, b, r] of [
-        [-3.4, 0, 4.4],
-        [3.4, 0, 4.4],
-        [0, -3.6, 5],
-      ]) {
+    if (s.prop === 'find' && s.show && t > 0.42 && t < 0.93) {
+      c.translate((H[0][0] + H[1][0]) / 2 + d * 2, (H[0][1] + H[1][1]) / 2 - 4);
+      s.show(c, 15);
+    }
+    if (s.prop === 'line' && t > 0.04 && t < 0.94) {
+      // the rope runs through both hands, and what is hauled in hangs in a growing coil
+      const [a, b] = [H[near()], H[1 - near()]].sort((p, q) => (p[0] - q[0]) * d),
+        n = t < 0.18 ? 3 : t < 0.36 ? 1 : 1 + ((t - 0.36) / 0.58) * 2.6,
+        rope = f => {
+          for (const [w, col] of [
+            [2.5, LINE],
+            [1.3, '#e3cc94'],
+          ]) {
+            c.beginPath();
+            f();
+            c.lineWidth = w;
+            c.strokeStyle = col;
+            c.stroke();
+          }
+        },
+        k = t < 0.2 ? H[1 - near()] : a;
+      for (let i = 0; i < n; i++)
+        rope(() => c.ellipse(k[0] + (i - n / 2) * 1.1, k[1] + 7.5, 3.4 + i * 0.35, 7 + i * 0.5, 0.12 * (i - 1), 0, 7));
+      rope(() => {
+        c.moveTo(a[0], a[1]);
+        c.quadraticCurveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 2.5, b[0], b[1]);
+      });
+      if (t < 0.17) {
+        // the hook itself, until it flies
+        const e = H[near()];
+        rope(() => {
+          c.moveTo(e[0], e[1]);
+          c.lineTo(e[0] - d * 1.5, e[1] + 6);
+        });
+        c.strokeStyle = LINE;
+        c.lineWidth = 2;
         c.beginPath();
-        c.arc(a, b, r, 0, 7);
+        c.arc(e[0] - d * 1.5, e[1] + 8.4, 2.4, -PI / 2, PI * 0.8);
         c.stroke();
-      }
-      for (const [a, b, r, q] of [
-        [-3.4, 0, 4.4, '#4f9a38'],
-        [3.4, 0, 4.4, '#62b044'],
-        [0, -3.6, 5, '#8ed05a'],
-      ]) {
-        c.fillStyle = q;
-        c.beginPath();
-        c.arc(a, b, r, 0, 7);
-        c.fill();
       }
     }
     c.restore();

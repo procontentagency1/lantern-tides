@@ -27,6 +27,7 @@ const words = process.argv.slice(2),
       img.src = src;
       await img.decode();
       HERO.setArt(img);
+      HERO.s.show = (c, z) => ((c.fillStyle = '#d2503c'), c.fillRect(-z / 2, -z / 2, z, z)); // the game shows the real thing here
       const Z = close ? 5.6 : 3.3,
         W = 215,
         H = 400,

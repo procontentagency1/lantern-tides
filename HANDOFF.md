@@ -15,11 +15,12 @@
 - **The interface is redone** (`docs/UI.md`): four round signs and one that follows the place (Decorate, Sea map, or Eat when energy is low), Settings in the menu, painted icons and frames, one kind of page for bag, shops, cooking, crates, and crafting, a painted sea map. Live since 22 December 2026. Tested in browsers that imitate phones, not on a phone.
 - **The sandbox** (`?sandbox`) opens every moment, place, and item. **He walks and jogs 15 % faster**, at Ardy's wish.
 - **On GitHub since 22 December 2026**, under its new name. The working title was Rumah Perahu; saves still use the key `rumah-perahu-1`, on purpose.
-- **Arms and hands are redone** (22 December 2026, after Ardy found holding and folding unnatural): a true elbow in the sleeve, a hand that closes, things held by one hand. `docs/ART.md`, "Movement". Tested, live since 22 December 2026. Not yet looked at again: crouching to pick, the boat hook, sitting, yawning.
+- **Arms and hands are redone** (22 December 2026, after Ardy found holding and folding unnatural): a true elbow in the sleeve, a hand that closes, things held by one hand. `docs/ART.md`, "Movement". Tested, live since 22 December 2026. The rest of the gestures followed in 1b1b.
+- **1b1b is built and tested, not live yet:** "Sail here" on the sea map (`js/voyage.js`; `docs/CODE.md`, "Sailing"), the float and the shining anchor, and the last gestures. It needs Ardy's go-ahead to push.
 
 ## Next
 
-1. **Ardy judges 1b1 on the phone:** is the harbour as smooth as before? Does he go ashore without asking how? Do the people stand beside the hero as equals? In the sandbox: "Lantern Harbor". Then **1b1b** (the last gestures, "Sail here"; approved, not begun), then **1b2** (Gullrest, axe, trees, bag, belt; sheet in `docs/PLAN.md`).
+1. **Ardy judges 1b1 on the phone:** is the harbour as smooth as before? Does he go ashore without asking how? Do the people stand beside the hero as equals? In the sandbox: "Lantern Harbor". Then he judges **1b1b**: sail somewhere from the map while doing something else; in the sandbox "The boat knows the way". Then **1b2** (Gullrest, axe, trees, bag, belt; sheet in `docs/PLAN.md`).
 2. **Ardy judges 1a:** the sounds in `/lab/sound.html` (no AI here can hear them: good, change, or drop, one by one), Pip in the sandbox ("Under the old pot", "A gift from Pip"), and whether harvesting a row feels good.
 3. **Ardy judges 1a2 on the phone:** sail for a while without a goal, look at Settings for the pictures a second, and in the sandbox play "Morning mist", "Dolphins", "A falling star". Ardy also reviews the six lines of the falling star (`HOPES` in `js/sky.js`).
 4. **Speed: judged good.** No numbers from the devices yet; a screenshot of the speed meter would give them (`docs/UI.md`, "The speed meter"). Look again if a new effect brings hitches back. `?gl=off` shows the old way, for comparing.
@@ -68,7 +69,8 @@ Prompts Ardy can paste into any AI:
 - iPhone Safari has not been tried. The interface leans on newer CSS (parent selectors, dynamic screen height), so it needs Safari 16.4 or newer, or Chrome 111. The stage needs the same (`OffscreenCanvas`, `bitmaprenderer`, `plus-lighter`, or WebGL 2); a much older phone does not show the game at all.
 - Sounds were measured (loudness, length, clean endings), never heard by whoever made them. No music until 1c.
 - Pip walks through a closed door behind you without opening it, and he cannot be put in a place by hand, only told to stay.
-- Gestures without an aim yet: picking a plant, stirring, the boat hook. They look right where he stands now, but nothing measures it.
+- Gestures without an aim yet: stirring. It looks right where he stands now, but nothing measures it.
+- Closing the page under way stops the boat where she is; the goal is not saved.
 - The end of the content: after the first page the goal reads "Breakwater beacon · page 1 of 3 done", and there is no page 2.
 - Curtains do not sway yet; vines and flag do. All pictures together take about 132 MB of memory once open (74 before the new boat, 106 before the new town); not tried on a phone with little memory.
 - Fernwick, the Breakwater, and Shell Islet still show the original picture, with its seams, and the people at Fernwick are painted into it. Seen from land, one and a half times as large, that is plain. Each is painted anew in its own release.

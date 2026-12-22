@@ -115,6 +115,26 @@ test(
     );
     ok(await until(() => DAY.state.beds.every(b => !b || b.w) && !HERO.doing, null, 20000), 'both beds are wet');
     await poured('trough');
+    /* harvesting: both hands at the plant, and the last of the row comes up before it goes to the bag */
+    await greenhouse();
+    await E(() => {
+      const b = { c: 'radish', d: 9, w: true };
+      DAY.state.beds = [{ ...b }, { ...b }, null, null, null, null];
+      DAY.work(
+        game.ship.rooms.find(r => r.t === 'greenhouse'),
+        0,
+      );
+    });
+    ok(await until(() => DAY.state.beds.every(b => !b) && !HERO.doing, null, 20000), 'the row is harvested');
+    const row = await E(() =>
+      ['pluck', 'pick'].map(k =>
+        Math.min(99, ...seen.filter(q => q.k === k && q.t > 0.25 && q.t < 0.6).map(q => q.near)),
+      ),
+    );
+    ok(
+      row[0] < 8 && row[1] < 8,
+      `his hands are at the plants, and the last one he looks at (${row.map(v => v.toFixed(1))})`,
+    );
     await greenhouse();
     await use('greenhouse', 'bigplant');
     await until(() => !HERO.doing);

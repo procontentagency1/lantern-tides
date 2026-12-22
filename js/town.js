@@ -47,7 +47,7 @@ const TOWN = (() => {
     look(352, 'Look up the steps', 'Ninety-one steps to the upper town. They are being mended.'),
     look(470, 'Read the note', '“Back when the mail boat is. The post office.”'),
     { x: 648, s: 'Read the notice board', f: () => (SOUND.play('page'), say('“Lost: one mitten, the left one.” Nothing else today.', 652)) }, // prettier-ignore
-    { x: 703, s: 'Drink from the pump', act: 'pluck', from: 1, f: pump },
+    { x: 703, s: 'Drink from the pump', act: 'pluck', from: 1, aim: { x: 725, y: DECK - 36 }, f: pump },
     { x: BENCH, s: 'Sit under the plane tree', f: () => sit() },
     { x: MIRA + 46, s: 'Knock', f: () => ((guest = 2.6), SOUND.play('wood', { vol: 0.7 }), say('“In a moment!” Somebody small looks out instead.', MIRA + 70)) }, // prettier-ignore
     look(1505, 'Read the brass plate', '“Beacon Guild. Friends of the light, come in.” The door is shut today.'),
@@ -66,7 +66,9 @@ const TOWN = (() => {
   /* what E would do on this spot */
   function option(x) {
     const o = SPOTS.filter(o => Math.abs(o.x - x) < 22).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
-    return o && { s: o.s, act: o.act, f: o.f, pre: o.from ? () => ((player.dir = o.from), true) : undefined };
+    return (
+      o && { s: o.s, act: o.act, aim: o.aim, f: o.f, pre: o.from ? () => ((player.dir = o.from), true) : undefined }
+    );
   }
   /* doors and things under a finger: the spot to walk to */
   const TOUCH = [

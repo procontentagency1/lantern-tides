@@ -74,14 +74,15 @@ const FEEL = (() => {
   }
 
   /* a find leaps up where it was, hangs for a moment, and goes home into the bag button */
-  const fly = (k, n, x, y, loc) =>
+  /* later: seconds it still stays in his hands */
+  const fly = (k, n, x, y, loc, later = 0) =>
     flights.push({
       k,
       n,
       x,
       y,
       loc,
-      t: 0,
+      t: -later,
       pitch: MADE_OF[k] === 'crop' ? pitch() : 1,
       way: Math.random() < 0.5 ? -1 : 1,
     });
@@ -105,6 +106,7 @@ const FEEL = (() => {
   /* bag: where the bag button is, in world units */
   function draw(c, bx, by, bag, small) {
     for (const o of flights) {
+      if (o.t < 0) continue;
       const x0 = o.x + (o.loc ? bx : 0),
         y0 = o.y + (o.loc ? by : 0),
         a = Math.min(1, o.t / LEAP),

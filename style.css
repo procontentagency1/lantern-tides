@@ -449,7 +449,7 @@ button[aria-expanded='false'] > .slip:not(#info) {
   border-radius: 9px;
 }
 /* the signs of this place step aside for the open menu */
-#bMenu[aria-expanded='true'] ~ :is(#bHere, #bShip) {
+#bMenu[aria-expanded='true'] ~ :is(#bHere, #bShip, #under) {
   visibility: hidden;
 }
 #menu {
@@ -500,6 +500,35 @@ button[aria-expanded='false'] > .slip:not(#info) {
 #toast.on {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+/* under way by herself */
+#under {
+  place-content: center;
+  justify-items: center;
+  gap: 1px;
+  font-size: 13px;
+}
+#under .boat {
+  position: static;
+  margin: 0;
+}
+#track b.to {
+  color: #ffd76a;
+}
+#track b.to::before {
+  background: #ffd76a;
+  box-shadow: 0 0 0 3px #ffd76a66;
+}
+/* stop now, and she lies at the quay */
+#stop.now {
+  filter: drop-shadow(0 0 7px #ffd76a) drop-shadow(0 0 3px #ffd76a);
+  animation: now 0.8s ease-in-out infinite alternate;
+}
+@keyframes now {
+  to {
+    scale: 1.12;
+  }
 }
 
 /* ---------- at the helm ---------- */
@@ -1131,6 +1160,9 @@ body.building :is(#hud, #btns, #menu, #helm, #voyage, #toast) {
   align-items: center;
   gap: 4px 10px;
   flex-wrap: wrap;
+}
+.where .plank {
+  margin-left: auto;
 }
 .where .ask {
   width: 30px;

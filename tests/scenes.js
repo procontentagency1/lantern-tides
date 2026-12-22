@@ -2,6 +2,7 @@
    node tests/scenes.js                    all scenes
    node tests/scenes.js beds pot           watering the trough, watering a pot
    node tests/scenes.js door:library ladder
+   node tests/scenes.js harvest hook gather pump sit sleep
    The sheet is tests/out/scenes.png */
 'use strict';
 const { chromium } = require('playwright'),
@@ -50,7 +51,7 @@ const VOYAGE = {
   await p.waitForFunction(() => window.game && document.getElementById('load').classList.contains('off'));
   await p.evaluate(
     names => {
-      /* global step, player, camera, STAGE, screenW, scale, ship, roomX, roomY, ROOMS, DECOR, HERO, moveCamera, tapWorld */
+      /* global step, player, camera, STAGE, screenW, scale, ship, roomX, roomY, ROOMS, DECOR, HERO, moveCamera, tapWorld, perform, nearbyAction, landOn, DAY, DECK */
       const W = 215,
         H = 330,
         out = document.createElement('canvas'),
@@ -80,7 +81,7 @@ const VOYAGE = {
         shot = (i, r, text) => {
           const all = STAGE.picture(),
             k = all.width / viewW,
-            cx = (player.x + ship.x - camera.x) * k + all.width / 2,
+            cx = (player.x + (player.on === 'land' ? 0 : ship.x) - camera.x) * k + all.width / 2,
             cy = (player.y - 65 - camera.y) * k + all.height / 2,
             w = (W / Z) * k,
             h = (H / Z) * k;
@@ -122,8 +123,41 @@ const VOYAGE = {
           put(r, roomX(r) + 100, true);
           act(r, 'tablelamp');
         }
+        if (k === 'harvest') {
+          const r = room('greenhouse');
+          DAY.state.beds = [null, null, { c: 'potato', d: 9, w: 1 }, { c: 'radish', d: 9, w: 1 }, null, null];
+          put(r, roomX(r) + 90, true);
+          DAY.work(r, 2);
+          for (let i = 0; i < 600 && HERO.doing !== 'pick'; i++) step(1);
+        } else if (k === 'hook') {
+          const r = room('kitchen');
+          put(r, 700);
+          player.y = DECK;
+          step(60);
+          DAY.hook(DAY.near());
+        } else if (k === 'gather' || k === 'pump') {
+          Object.assign(player, {
+            room: null,
+            on: 'land',
+            st: 'walk',
+            y: DECK,
+            x: k === 'pump' ? 703 : -7135,
+            dir: -1,
+          });
+          if (k === 'gather') ship.x = -8740;
+          for (const q of ship.rooms) q.a = 1;
+          HERO.cancel();
+          moveCamera(0, true);
+          step(60);
+          perform(nearbyAction());
+        } else if (k === 'sit' || k === 'sleep') {
+          const r = room(k === 'sit' ? 'library' : 'bedroom');
+          ship.x = 0;
+          put(r, roomX(r) + 100, true);
+          act(r, k === 'sit' ? 'armchair' : 'bed');
+        }
         if (k !== 'ladder') for (let i = 0; i < 600 && !HERO.doing; i++) step(1);
-        const d = HERO.doing ? HERO.ACTS[HERO.doing].d * 60 : 0;
+        const d = HERO.doing ? Math.min(HERO.ACTS[HERO.doing].d, 2) * 60 : 0;
         for (let i = 0; i < 8; i++) {
           step(d ? Math.max(1, Math.round(d / 8.5)) : every);
           shot(i, row, `${n} ${i}`);

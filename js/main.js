@@ -208,6 +208,7 @@ Promise.all(PICTURES.map(loadPicture))
             c: '#e9fbff',
           });
       },
+      landfall: () => VOYAGE.to && VOYAGE.arrive(),
       bed: () => {
         const r = ship.rooms.find(r => r.t === 'bedroom');
         stopTrip();

@@ -118,6 +118,10 @@ addEventListener('click', e => e.target.closest('button') && SOUND.play('tap'), 
 $('bHelp').onclick = pickMenu(() => openModal(HELP_TEXT));
 $('bLog').onclick = pickMenu(() => DAY.journal());
 $('bMap').onclick = pickMenu(() => openMap());
+$('under').onclick = pickMenu(() => {
+  mapPick = PORTS.indexOf(VOYAGE.to);
+  openMap();
+});
 $('bBag').onclick = pickMenu(() => DAY.bag());
 $('bBuild').onclick = pickMenu(() => setArrange(true));
 $('bDeco').onclick = pickMenu(() => setDecorate(player.room || 'deck'));
@@ -333,7 +337,8 @@ function openMap() {
     here = PORTS.reduce((p, q) => (Math.abs(miles(q)) < Math.abs(miles(p)) ? q : p)),
     q = PORTS[mapPick ?? PORTS.indexOf(here)],
     d = miles(q),
-    finds = DAY.finds(q.quay);
+    finds = DAY.finds(q.quay),
+    bound = VOYAGE.to === q;
   openPanel(
     `<h2>Sea map</h2><div class="chart">${PORTS.map(
       (p, n) =>
@@ -341,10 +346,14 @@ function openMap() {
     ).join(
       '',
     )}<i class="boat" style="left:${a[0] + (b[0] - a[0]) * t}%;top:${a[1] + (b[1] - a[1]) * e + 10}%"></i></div>
-    <div class="where"><b>${q.name}</b><small>${Math.abs(d) < 8 ? 'You are here' : `${Math.abs(d)} miles to the ${d < 0 ? 'left' : 'right'}`}</small>${finds
+    <div class="where"><b>${q.name}</b><small>${VOYAGE.here(q) ? 'You are here' : `${bound ? 'Under way, ' : ''}${Math.abs(d)} miles to the ${d < 0 ? 'left' : 'right'}`}</small>${finds
       .map(([k, known]) => (known ? DAY.icon(k, 30) : '<span class="ask">?</span>'))
-      .join('')}</div>`,
+      .join(
+        '',
+      )}${VOYAGE.here(q) ? '' : bound ? '<button class="plank" data-a="stop">Stop the boat</button>' : '<button class="plank go" data-a="go">Sail here</button>'}</div>`,
     n => {
+      if (n === 'go') return (closeModal(), VOYAGE.go(q));
+      if (n === 'stop') return (closeModal(), steer(0));
       mapPick = +n;
       openMap();
     },
@@ -362,6 +371,7 @@ function bump(b) {
   b.classList.add('bump');
 }
 const kindOf = goal => goal.replace(/[\d/]+/g, ''); // a counter that went up is not a new goal
+let boundFor = null; // the port marked on the strip at the helm
 let shown = null; // what the watch and the star said last
 function updateHud() {
   $('track').lastChild.style.left = trackPercent(ship.x) + '%';
@@ -396,6 +406,21 @@ function updateHud() {
   document.body.classList.toggle('inside', !!player.room);
   drawHere();
   $('voyage').hidden = !atHelm();
+  const to = VOYAGE.to;
+  $('stop').classList.toggle('now', !to && atHelm() && VOYAGE.wouldLand());
+  $('under').hidden = !to || atHelm();
+  if (to) {
+    const s = String(Math.max(1, Math.round(Math.abs(portX(to) - ship.x) / 100)));
+    if ($('under').lastChild.textContent !== s) {
+      $('under').lastChild.textContent = s;
+      $('under').title = `Under way to ${to.name}, ${s} miles`;
+      $('under').setAttribute('aria-label', $('under').title);
+    }
+  }
+  if (boundFor !== to) {
+    boundFor = to;
+    PORTS.forEach((q, i) => $('track').children[i].classList.toggle('to', q === to));
+  }
   $('helm').hidden = !atHelm();
   document.body.classList.toggle('helming', atHelm());
   const kn = $('knob');
@@ -435,6 +460,10 @@ $('helmOut').onclick = () => {
 };
 const atHelm = () => player.st === 'helm' || !!player.back; // still the helmsman while the hook is out
 function steer(t) {
+  if (VOYAGE.to) {
+    VOYAGE.stop();
+    if (t) toast('You have the helm.');
+  }
   if (t && (t > 0 ? ship.x >= SEA_RANGE[1] - 2 : ship.x <= SEA_RANGE[0] + 2)) {
     toast('The waters ahead are not charted yet.');
     t = 0;

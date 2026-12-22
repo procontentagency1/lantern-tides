@@ -102,10 +102,10 @@ const DAY = (() => {
   const spend = n => {
     state.energy = Math.max(0, state.energy - n);
   };
-  function gain(k, n, x, y, loc) {
+  function gain(k, n, x, y, loc, later) {
     give(k, n);
     state.day.got[k] = (state.day.got[k] || 0) + n;
-    host.fly(k, n, x, y, loc);
+    host.fly(k, n, x, y, loc, later);
   }
 
   /* ---------- the sea brings new things every night ---------- */
@@ -133,6 +133,7 @@ const DAY = (() => {
   }
 
   /* ---------- hooking: the line flies out, then the find comes home ---------- */
+  const THROW = 0.26; // seconds from the wind-up to the moment the line leaves his hand
   const reach = () => (DECOR.has('ring') ? 560 : 480),
     heroX = () => host.player.x + (host.player.on === 'ship' ? host.ship.x : 0);
   const near = () => {
@@ -165,13 +166,17 @@ const DAY = (() => {
     }
     p.dir = o.x < heroX() ? -1 : 1;
     o.st = 1;
-    o.t = 0;
-    host.sound('cast');
+    o.t = -THROW;
     host.HERO.act('hook', () => {
       spend(COST.hook);
     });
   }
-  const hand = () => ({ x: heroX() + host.player.dir * 20, y: host.player.y - 58 });
+  /* where the rope leaves him: the hand that is further out */
+  const hand = () => {
+    const d = host.player.dir,
+      h = (host.HERO.s.hands || [[d * 20, 58]]).reduce((a, b) => (b[0] * d > a[0] * d ? b : a));
+    return { x: heroX() + h[0], y: host.player.y - h[1] };
+  };
 
   /* ---------- the beds: one tap works the whole row ---------- */
   /* the trough stands wherever the player put it; its beds go along */
@@ -216,9 +221,11 @@ const DAY = (() => {
             if (k === 'pull') {
               host.sound('tug');
               host.wobble('bed' + i, 0.5); // it gives a little before it comes
+              const c = state.beds[i].c;
+              host.HERO.s.show = (g, z) => pic(g, c, 0, 0, z * 1.5);
             }
             host.HERO.act(
-              k === 'water' ? 'pour' : 'pluck',
+              k === 'water' ? 'pour' : k === 'pull' && !L.length ? 'pick' : 'pluck', // the last of the row is worth a look
               () => {
                 const wx = Z.x0 + bedX(i),
                   y = host.roomY(r) - 46;
@@ -236,7 +243,8 @@ const DAY = (() => {
                 }
                 if (k === 'pull') {
                   host.hit('pull', wx, y + 2);
-                  gain(state.beds[i].c, 1, wx, y - 20, 1);
+                  if (host.HERO.doing === 'pick') gain(state.beds[i].c, 1, p.x + side * 17, y - 18, 1, 0.6);
+                  else gain(state.beds[i].c, 1, wx, y - 20, 1);
                   state.beds[i] = null;
                   state.day.crop++;
                   state.seen.harvest = 1;
@@ -749,12 +757,14 @@ const DAY = (() => {
     host.world.hour = DAWN;
     tide();
     const left = host.pip.dawn();
+    const port = host.landfall(); // under way when he fell asleep: the boat went on
     host.redraw();
     host.bed();
     host.pip.settle();
     host.save();
     host.sound('morning');
     const L = [...left, ...morning.L];
+    if (port) L.push(['wood', `The boat found ${port} while you slept`]);
     if (state.kitchen === 2) L.push(['star', 'The kitchen is ready. Pull off the tarp!']);
     if (sum)
       L.push([
@@ -791,7 +801,11 @@ const DAY = (() => {
     for (let i = drift.length; i--; ) {
       const o = drift[i];
       if (!o.st || !host.stillness()) o.t += dt;
-      if (!o.st) continue;
+      if (!o.st || o.t < 0) continue;
+      if (!o.cast) {
+        o.cast = 1;
+        host.sound('cast');
+      }
       if (o.t > 0.34 && o.t < 0.46) {
         o.x0 = o.x;
         o.y0 = o.y;
@@ -862,7 +876,7 @@ const DAY = (() => {
     for (const o of drift) {
       if (o.x < L - 60 || o.x > R + 60) continue;
       const b = o.st && o.t > 0.46 ? 0 : host.calm ? 0 : Math.sin(T * 1.7 + o.id) * 3;
-      if (o.st) {
+      if (o.st && o.t >= 0) {
         const h = hand(),
           k = Math.min(1, o.t / 0.34),
           a = o.t < 0.34 ? { x: h.x + (o.x - h.x) * k, y: h.y + (o.y - h.y) * k - Math.sin(k * Math.PI) * 90 } : o;
@@ -939,7 +953,7 @@ const DAY = (() => {
     if (r.t !== 'kitchen') return null;
     if (state.kitchen === 1)
       return { s: 'Tobi is at work', f: () => host.toast('Tobi is still hammering. It will be ready in the morning.') };
-    if (state.kitchen === 2) return { s: 'Pull off the tarp', act: 'hook', f: () => unveil(r) };
+    if (state.kitchen === 2) return { s: 'Pull off the tarp', act: 'haul', f: () => unveil(r) };
     return null;
   };
   const people = { marisol: () => market('marisol'), tobi };

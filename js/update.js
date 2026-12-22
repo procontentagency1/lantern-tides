@@ -24,6 +24,7 @@ function update(dt) {
   ASHORE.update(dt);
   TOWN.update(dt);
   PEOPLE.update(dt);
+  VOYAGE.update();
   ship.v += clamp(ship.thr * 330 - ship.v, -dt * 95, dt * 95);
   ship.x += ship.v * dt;
   if (ship.x < SEA_RANGE[0] || ship.x > SEA_RANGE[1]) {

@@ -91,6 +91,39 @@ test(
           ok: F.s.elbows[free][0] * -dir > 10,
         });
       }
+      {
+        /* the yawn: a hand before the mouth, eyes shut. On his knees for what lies on the ground, only a little for a planter */
+        const F = makeFigure(HERO_ART),
+          p = { st: 'walk', x: 0, y: 0, vx: 0, vy: 0, dir: 1, ground: true },
+          env = { calm: true, want: 0, hold: true };
+        F.setArt(Object.assign(document.createElement('canvas'), { width: 1100, height: 700 }));
+        run(F, 60, p, env);
+        F.act('yawn', () => {});
+        run(F, 55, p, env);
+        const h = F.s.hands[0];
+        out.push({
+          what: `yawning: a hand before the mouth (${h.map(v => v.toFixed(0))}), eyes shut (${F.s.blink.toFixed(2)})`,
+          ok: Math.abs(h[0]) < 14 && h[1] > 68 && F.s.blink > 0.4,
+        });
+        F.cancel();
+        run(F, 60, p, env);
+        const hips = [48, 16].map(u => {
+          F.act(
+            'pluck',
+            () => {},
+            () => ({ x: 20, u }),
+          );
+          run(F, 21, p, env);
+          const v = F.pose.hu;
+          F.cancel();
+          run(F, 60, p, env);
+          return v;
+        });
+        out.push({
+          what: `stooping as deep as the thing lies (${hips.map(v => v.toFixed(0))})`,
+          ok: hips[0] > 38 && hips[1] < 32,
+        });
+      }
       for (const n of Object.keys(FOLK_ART).filter(n => FOLK_ART[n].look.wear.hold)) {
         const F = PEOPLE.make(n),
           p = { st: 'walk', on: 'land', x: 0, y: 0, vx: 0, vy: 0, dir: 1, ground: true },
@@ -110,7 +143,7 @@ test(
       }
       return out;
     });
-    ok(arms.length === 10, 'both sides and six people who hold something');
+    ok(arms.length === 12, 'both sides and six people who hold something');
     for (const q of arms) ok(q.ok, q.what);
     /* from behind, his neck once had the colour of the shade under the chin beside a cheek in full light */
     const chin = await t.eval(() => {

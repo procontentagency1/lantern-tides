@@ -26,7 +26,7 @@
 | Setelan baju kedua, lalu template orang dan bangunan | Pindah ke babak 3. Rencananya di bawah, "Sistem aset yang saling terhubung" |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
 | **Rilis 1b: turun ke darat** | 🔨 1b1 **live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP. Lalu 1b1b, lalu 1b2 |
-| **Rilis 1b1b: gerakan dan Sail here** | Berikutnya. Arahnya disetujui Ardy, 22 Desember 2026 |
+| **Rilis 1b1b: gerakan dan Sail here** | ✅ Dibangun dan dites, 22 Desember 2026. Menunggu Ardy: naik ke situs, lalu dinilai di HP |
 | Naik ke GitHub | ✅ Sebagai Lantern Tides |
 
 ## Urutan babak
@@ -253,6 +253,8 @@ Rilis kecil sebelum 1b2. Kotak ide berlayar disetujui Ardy, 22 Desember 2026.
 | **Sail here** | Di peta, pilih tujuan lalu ketuk **Sail here**. Kapal berlayar sendiri sementara pemain memasak atau berkebun. Menyentuh tuas mengambil alih kemudi |
 | **Merapat sendiri** | Kapal melambat dan berhenti tepat di dermaga tujuan |
 | **Titik berhenti** | Saat mengemudi sendiri, terlihat di mana kapal akan berhenti |
+
+**Ditambah saat membangun:** jangkar menyala saat berhenti sekarang akan merapat di dermaga · tidur saat berlayar, bangun di tujuan · memilih tujuan dari darat membuatnya naik kapal dulu · tanaman terakhir tiap baris diangkat dan dilihat sebelum masuk tas.
 
 **Ditaruh di rilis lain:** persinggahan pilihan di 1c, bersama enam kejutan · garis angin, meluncur di ombak, dan peluit di 2b, bersama bensin dan Turbo.
 

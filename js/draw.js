@@ -542,6 +542,14 @@ STAGE.sheet('drift', {
   every: 0.08,
   paint: (c, L, U, R) => DAY.drawSea(c, L, R, time),
 });
+STAGE.sheet('float', {
+  flat: true,
+  loose: true,
+  small: true,
+  where: V => (arranging ? null : VOYAGE.box(V)),
+  always: () => true,
+  paint: (c, L, U, R) => VOYAGE.draw(c, L, R, time),
+});
 STAGE.sheet('gulls', {
   flat: true,
   loose: true,

@@ -49,6 +49,7 @@ Ardy, 22 December 2026: not everything belongs behind the menu; what matters her
 | At the helm | **Sea map** | Steering asks "where to?" |
 | Anywhere, when energy is under a quarter and there is food | **Eat**, with a picture of the food | It is needed in the very moment the bag is farthest away. Goes before the place |
 | On land | **Back aboard**, a boat | The gangplank may be far away. He walks when it is near, else the picture goes dark for a moment |
+| Under way by herself | A small boat with **the miles that are left** | He is in the kitchen or the greenhouse and wants to know how far it is. Opens the sea map, where the boat can be stopped |
 
 What Eat offers is chosen by `snack` in `day.js`: the cheapest food for what it gives, never the last of what somebody waits for (`promised`).
 

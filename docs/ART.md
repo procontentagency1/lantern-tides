@@ -173,10 +173,15 @@ To add a person: a row in `PEOPLE`, `npm run art:pack`, a row in `FOLK` (`js/dat
 - **Walking:** the standing leg is almost straight (knee about 15 degrees) when the body passes over it. More than 40 reads as crouching.
 - **Running:** the back leg pushes off almost straight. Two bent knees read as sneaking.
 - **Hands and feet are never squashed to reach something.** Change the pose instead.
+- **A hole in a clip is drawn backwards** (a rectangle with a negative width). `clip('evenodd')` works on the canvas, but the card counts turns and ignores it. `tests/glass.test.js` caught it.
 - **An arm before the body has its elbow inside the sleeve.** At rest, walking, and reaching out, the sleeve runs straight to the cuff. Whatever is folded, held, or pressed on the hip needs the bend: `b0`/`b1` = 1, `e0`/`e1` = elbow out to the side, `c0`/`c1` = hand closed round something. Use `fore(...)` in `ACTS` and `bent(...)` in `STAND`; they set all three. Without the bend, arms cross the chest like two sticks. Ardy saw it.
 - **Elbow out means a full shoulder.** The top of a hanging sleeve is narrow because it grows out of the shirt; `open` in `armShape` gives it its whole round when the elbow goes sideways.
 - **A held thing belongs to hand 0.** It is painted before that hand, so the fingers close over it. The other hand may let go and wave (`middle` in `wardrobe.js`), and it stays in hand while walking (`carry`).
 - **From behind, no elbow on the back.** The hand that does nothing rests at the side with its elbow clear of the body. What he works with is in the hand that shows past his back (`near`).
+- **Down to the ground on one knee, not with the seat out.** `stoop` in `ACTS` asks `s.aim` how low the thing lies: a planter takes a small bow, the ground takes a knee.
+- **A hand at the face needs a turned body** (`yaw` 38 or so) and an elbow that hangs. From straight in front the arm is too short: it points at the viewer and the elbow breaks upward. Ardy saw it in the yawn.
+- **A line needs a throw.** Wind up, throw, then hand over hand; the rope in the sea begins at his real hand (`hand` in `day.js`, `THROW`). A pull without a rope is `haul`.
+- **The last plant of a row** is lifted before his chest (`pick`); `HERO.s.show` paints what it is, and only then it flies to the bag.
 - **Turning:** head, then chest, then hips. The outer foot stays planted.
 - **Ladders:** hands hold the rails, not the rungs.
 - **Jumping:** push, fold, open, reach for the floor, then the knees take the weight.

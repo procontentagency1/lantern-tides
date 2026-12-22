@@ -153,6 +153,12 @@ Things to make at a workbench or toolbox: `CRAFT`. What stands in a new room: `S
 - **Pip** walks exactly where the hero walked, a little behind (`trail` in `pip.js`), so he needs no route of his own. Call `PIP.settle()` after anything that moves the hero or the rooms in one jump. He is drawn by `PIP.draw` in three places: on deck, on land, in the open room.
 - When he is owed a label it comes from `PIP.option` (just greeted), then the room and its things, and last `PIP.nearby`.
 
+## Sailing
+
+- **By herself:** `VOYAGE.go(port)` in `voyage.js`; the sea map calls it ("Sail here"). `update` sets the lever each step so that she brakes in time and stops at `portX(port)`. Any call of `steer` takes the helm back. Arranging and decorating hold her; asleep under way, he wakes at the quay (`landfall`). Chosen on land, he goes aboard first.
+- **By hand:** full speed is 330, she alone sails at 0.8 of it. `VOYAGE.stopAt()` is where she would come to rest; a float with a pennant stands there, and the anchor shines when `ASHORE.reaches` finds a quay from that spot. Stopped up to 240 short of a quay, she drifts to it (`moor`).
+- `tests/voyage.test.js` sails to every place.
+
 ## The boat from outside
 
 - **What has a roof:** `hasRoof(room)` in `state.js`. Rooms with nothing standing higher and no ladder beside them get a roof; the others stay flat and one walks on them. `hasFloor` (paths), `platforms` (feet), gulls, smoke, and the pictures all ask this one function.

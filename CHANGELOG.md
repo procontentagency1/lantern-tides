@@ -4,6 +4,9 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Sail here.** Pick a place on the sea map and the boat sails there by herself and lies down at the quay, while you cook, garden, or sleep. A sign counts the miles. Touch the lever and you have the helm again.
+- At the helm a small float shows where the boat will come to rest, and the anchor shines when stopping now brings her to a quay. A little short of it, she drifts in.
+- **More gestures redone:** the hook is thrown and hauled in hand over hand on a real rope; what lies on the ground is picked up on one knee; he yawns behind his hand with his eyes shut; seated, his hands rest on his legs. The last plant of a row is lifted and looked at before it goes into the bag.
 - **Arms and hands move like arms and hands.** Folded arms lie on each other with the elbows down; whoever holds a basket, a mug, a book, or a toy boat really grips it, also while walking and waving. The same for his hands on the braces and hips, the hat, waving, stirring, the watering can (held by its handle, below the face), and a plant fresh from the earth. Cause: sleeves had no elbow inside, and seen from the front every hand was an open one.
 - Fixed: drops of water spring up where the water lands, not above the can.
 - **Going ashore.** A gangplank lies at the quay when the boat has stopped. Over it, the town fills the screen and the boat waits outside the picture. The sign with the boat, or the same plank, brings you home. Pip comes along if he follows you.
