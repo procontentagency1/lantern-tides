@@ -26,7 +26,7 @@
 | Setelan baju kedua, lalu template orang dan bangunan | Pindah ke babak 3. Rencananya di bawah, "Sistem aset yang saling terhubung" |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
 | **Rilis 1b: turun ke darat** | 🔨 1b1 **live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP. Lalu 1b1b, lalu 1b2 |
-| **Rilis 1b1b: gerakan dan Sail here** | ✅ Dibangun dan dites, 22 Desember 2026. Menunggu Ardy: naik ke situs, lalu dinilai di HP |
+| **Rilis 1b1b: gerakan dan Sail here** | ✅ **Live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP |
 | Naik ke GitHub | ✅ Sebagai Lantern Tides |
 
 ## Urutan babak

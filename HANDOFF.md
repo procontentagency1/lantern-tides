@@ -16,7 +16,7 @@
 - **The sandbox** (`?sandbox`) opens every moment, place, and item. **He walks and jogs 15 % faster**, at Ardy's wish.
 - **On GitHub since 22 December 2026**, under its new name. The working title was Rumah Perahu; saves still use the key `rumah-perahu-1`, on purpose.
 - **Arms and hands are redone** (22 December 2026, after Ardy found holding and folding unnatural): a true elbow in the sleeve, a hand that closes, things held by one hand. `docs/ART.md`, "Movement". Tested, live since 22 December 2026. The rest of the gestures followed in 1b1b.
-- **1b1b is built and tested, not live yet:** "Sail here" on the sea map (`js/voyage.js`; `docs/CODE.md`, "Sailing"), the float and the shining anchor, and the last gestures. It needs Ardy's go-ahead to push.
+- **1b1b is live** since 22 December 2026: "Sail here" on the sea map (`js/voyage.js`; `docs/CODE.md`, "Sailing"), the float and the shining anchor, and the last gestures. Not judged on the phone yet.
 
 ## Next
 
