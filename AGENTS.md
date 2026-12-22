@@ -14,6 +14,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | Rules, structure, tests, publishing | `AGENTS.md` | A rule or the structure changes |
 | Releases, their order, and how each is judged | `docs/PLAN.md` (Indonesian) | A release is done or changes |
 | How the game should be: systems, people, story, numbers | `docs/DESIGN.md` (Indonesian, long: read only your section) | Ardy decides something |
+| The contents of each system: missions, skills, recipes, crops, animals, pets, surprises, festivals, and the proposed order of work | `docs/SYSTEMS.md` (Indonesian, **a proposal until Ardy agrees**) | Ardy decides something, or a stage teaches us better |
 | Paint, patterns, paintings, models, the look of the boat | `docs/CUSTOMIZE.md` (Indonesian) | Any of that is decided or built |
 | Every decision, with its reason | `docs/DECISIONS.md` (Indonesian) | Ardy decides something |
 | Shapes, names, recipes, past mistakes in the code | `docs/CODE.md` | The code's shapes change |
@@ -31,7 +32,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 
 ## The owner and the goal
 
-- The owner is **Ardy**. Chat in **Indonesian**, casual and short. **All text in the game and all code is English.** `PLAN.md`, `DESIGN.md`, `CUSTOMIZE.md`, and `DECISIONS.md` are Indonesian because Ardy reads and approves them.
+- The owner is **Ardy**. Chat in **Indonesian**, casual and short. **All text in the game and all code is English.** `PLAN.md`, `DESIGN.md`, `SYSTEMS.md`, `CUSTOMIZE.md`, and `DECISIONS.md` are Indonesian because Ardy reads and approves them.
 - The goal, in Ardy's words: a game as fun and as hard to put down as Stardew Valley, but cozy. Test every idea with: does this make someone want to play one more day?
 - Ardy plays on an **Android phone in landscape**. Phone and PC count equally, and the phone is checked first.
 - "Rencanain dulu" means plan only: change nothing until Ardy agrees.
@@ -45,7 +46,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 - Friendship only, no romance. Grandpa Wren is the grandfather; his letters are real, and no ghosts appear.
 - No alcohol, pork, gambling, amulets, or worshipped creatures. **Ardy reviews every line that touches faith.**
 - Names, creatures, and art are original. Other games are references for feeling only.
-- **The screen stays quiet:** four round signs, nothing else without a reason (`docs/UI.md`). One main goal on screen. A new system may not make the first day harder to understand.
+- **The screen stays quiet:** four round signs, energy, and coins; nothing else without a reason (`docs/UI.md`). One main goal on screen. A new system may not make the first day harder to understand.
 - The design continues from Ardy's earlier game, Halcyon Drift. Its decisions hold unless `DESIGN.md` says otherwise. That is a separate repository: do not change it from here.
 
 ## How it is built

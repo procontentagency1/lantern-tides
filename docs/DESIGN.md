@@ -1,6 +1,6 @@
 # Rancangan Lantern Tides · versi 8
 
-22 Desember 2026. Versi 8 menambah **mengecat, melukis, dan mengubah gaya kapal** (bagian 7.7). Versi 7 menetapkan **lima suar**, 20 halaman Logbook, enam alat, dan **satu gaya visual** untuk karakter, ruangan, dan dunia. Urutan kerja terdekat ada di [PLAN.md](PLAN.md).
+22 Desember 2026. Versi 8 menambah **mengecat, melukis, dan mengubah gaya kapal** (bagian 7.7). Versi 7 menetapkan **lima suar**, 20 halaman Logbook, enam alat, dan **satu gaya visual** untuk karakter, ruangan, dan dunia. Urutan kerja terdekat ada di [PLAN.md](PLAN.md). Rincian isi tiap sistem, masih usulan, ada di [SYSTEMS.md](SYSTEMS.md).
 
 **Tanda status:** ✅ sudah ada di game · 🔨 dirancang, belum dibangun · ❓ menunggu keputusanmu. Bagian tanpa tanda belum dibangun.
 
@@ -303,7 +303,7 @@ Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada ya
 - Tombol **Decorate** di dalam ruangan, atau **Arrange** lalu **Decorate the deck** untuk geladak.
 - Semua perabot bisa digeser bebas, dibalik, disimpan, dan diurungkan. Barang di atas meja ikut terbawa.
 - Pintu, tangga, kemudi, dan peti kirim selalu disisakan jalan.
-- Sekarang ada **50 benda dengan 23 fungsi**, dan 14 di antaranya bisa dibuat sendiri.
+- Sekarang ada **55 benda dengan 23 fungsi**, dan 18 di antaranya bisa dibuat sendiri.
 - Berikutnya 🔨: menaruh barang di rakit, dermaga rumah, dan kemah di pulau. Cat, wallpaper, dan lantai ada di 7.7.
 
 **Bertetangga itu berguna.** Bersebelahan atau atas-bawah dihitung, dan tangga di antaranya tidak memutus. Hanya bonus, tidak pernah hukuman.

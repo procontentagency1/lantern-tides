@@ -2,6 +2,8 @@
 
 22 Desember 2026. Rancangan lengkapnya di [DESIGN.md](DESIGN.md). Berkas ini ditulis dalam bahasa Indonesia karena Ardy yang membaca dan menyetujuinya.
 
+> **Usulan urutan baru menunggu Ardy:** disusun per waktu bermain, bukan per teknik. Lihat bagian 10 di [SYSTEMS.md](SYSTEMS.md). Kalau disetujui, tabel "Urutan rilis" di bawah diganti. Sampai itu diputuskan, jangan mulai rilis baru.
+
 ## Status
 
 | Bagian | Status |
