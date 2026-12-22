@@ -4,7 +4,7 @@
 
 ## Now
 
-- **Release 1b1 is built, tested, and committed, but not pushed:** the guard and catalogue of the painting kit, going ashore over a gangplank, Lantern Harbor painted anew from the kit, and eight living townspeople on the hero's own body. Ardy saw pictures of the people while they were made, not yet the town in play. **It needs his yes before it goes live.**
+- **Release 1b1 is built, tested, and live** since 22 December 2026: the guard and catalogue of the painting kit, going ashore over a gangplank, Lantern Harbor painted anew from the kit, and eight living townspeople on the hero's own body. Ardy saw pictures and said push; not yet judged in play.
 - **Release 1a is built** (sound, the feel of work, Pip), tested, live since 22 December 2026. After Ardy heard it, every sound was made again, softer (second version), and the Eat sign was added. Not judged yet. The sheet with what turned out differently is in `docs/PLAN.md`.
 - **Release 1a2 is built** (sky and sea come alive, and Settings), tested, live since 22 December 2026. Ardy saw pictures while it was made and had the waves painted again. Not judged on a phone.
 - **Release 1a3 is built** (the boat from outside painted again, roofs that follow the arrangement, windows that show the real room), tested, live since 22 December 2026. Ardy: far more beautiful now.
@@ -18,7 +18,7 @@
 
 ## Next
 
-1. **Ardy judges 1b1,** then push: does he go ashore without asking how? Do the people stand beside the hero as equals? In the sandbox: "Lantern Harbor". Then **1b2** (Gullrest, axe, trees, bag, belt; sheet in `docs/PLAN.md`).
+1. **Ardy judges 1b1 on the phone:** is the harbour as smooth as before? Does he go ashore without asking how? Do the people stand beside the hero as equals? In the sandbox: "Lantern Harbor". Then **1b2** (Gullrest, axe, trees, bag, belt; sheet in `docs/PLAN.md`).
 2. **Ardy judges 1a:** the sounds in `/lab/sound.html` (no AI here can hear them: good, change, or drop, one by one), Pip in the sandbox ("Under the old pot", "A gift from Pip"), and whether harvesting a row feels good.
 3. **Ardy judges 1a2 on the phone:** sail for a while without a goal, look at Settings for the pictures a second, and in the sandbox play "Morning mist", "Dolphins", "A falling star". Ardy also reviews the six lines of the falling star (`HOPES` in `js/sky.js`).
 4. **Speed: judged good.** No numbers from the devices yet; a screenshot of the speed meter would give them (`docs/UI.md`, "The speed meter"). Look again if a new effect brings hitches back. `?gl=off` shows the old way, for comparing.

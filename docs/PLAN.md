@@ -25,7 +25,7 @@
 | Mode sandbox (`?sandbox`): lompat ke momen, tempat, dan jam mana pun | ✅ Selesai |
 | Setelan baju kedua, lalu template orang dan bangunan | Pindah ke babak 3. Rencananya di bawah, "Sistem aset yang saling terhubung" |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
-| **Rilis 1b: turun ke darat** | 🔨 1b1 **selesai dibangun**, belum live, menunggu penilaian Ardy. Lalu 1b2 |
+| **Rilis 1b: turun ke darat** | 🔨 1b1 **live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP. Lalu 1b2 |
 | Naik ke GitHub | ✅ Sebagai Lantern Tides |
 
 ## Urutan babak
