@@ -33,11 +33,11 @@ Disusun dari Halcyon Drift (panduan menulis, daftar tokoh, kode persahabatan) da
 - Hati ke-1 sampai ke-10 butuh 30, 70, 120, 180, 250, 340, 450, 580, 730, dan 900.
 - **Hitungan di atas kertas:** main santai (empat obrolan dan satu hadiah yang disukai seminggu, satu permintaan tiap dua minggu) mencapai hati ke-2 dalam sekitar seminggu dan hati ke-10 dalam sekitar setahun game. Paling rajin: sekitar dua musim. Belum diuji.
 
-**Hati bisa turun, tapi pelan.** Ardy memutuskan harus bisa turun dan tidak terlalu cepat. Angkanya usulan:
-- **Tujuh hari pertama tanpa mengobrol: tidak terjadi apa-apa.** Sesudah itu berkurang 4 sehari. Yang dihitung hari di dalam game, bukan waktu nyata.
-- Satu hati baru hilang setelah kedekatan jatuh 30 di bawah batasnya. Jadi hati pertama hilang **paling cepat hari ke-15**. Hati berikutnya, kalau tetap tidak ditemui: 10 sampai 42 hari lagi, makin tinggi hatinya makin lama.
-- **Ada tanda sebelum turun:** orangnya bilang sudah lama tidak melihatmu, lalu Penny membawa surat.
-- **Satu obrolan menghentikannya** dan memulai lagi tujuh hari tenang. Sampai kembali ke hati semula, kedekatan naik dua kali lebih cepat.
+**Hati bisa turun, tapi pelan.** Ardy memutuskan harus bisa turun dan tidak terlalu cepat. Angka pertama (tujuh hari tenang, turun di hari ke-15) menurutnya terlalu lama. Usulan sekarang:
+- **Empat hari pertama tanpa mengobrol: tidak terjadi apa-apa.** Sesudah itu berkurang 8 sehari. Yang dihitung hari di dalam game, bukan waktu nyata.
+- Satu hati baru hilang setelah kedekatan jatuh 24 di bawah batasnya. Jadi hati pertama hilang **paling cepat hari ke-7**, sekitar satu setengah jam bermain. Hati berikutnya, kalau tetap tidak ditemui: 5 sampai 21 hari lagi, makin tinggi hatinya makin lama.
+- **Ada tanda sebelum turun:** di hari ke-5 Penny membawa surat pendek darinya.
+- **Satu obrolan menghentikannya** dan memulai lagi empat hari tenang. Sampai kembali ke hati semula, kedekatan naik dua kali lebih cepat.
 - **Yang sudah didapat tidak diambil:** resep, adegan, benda kenangan. Bantuan seperti potongan harga berhenti dulu sampai hatinya kembali.
 - Penumpang di kapalmu tidak dihitung lama tidak ditemui. Permintaan papan yang lewat tidak mengurangi apa pun.
 
