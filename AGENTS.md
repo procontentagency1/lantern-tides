@@ -15,6 +15,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | Stages, releases, **the sheet of the next release**, and how each is judged | `docs/PLAN.md` (Indonesian) | A release is done or changes |
 | How the game should be: systems, people, story, numbers | `docs/DESIGN.md` (Indonesian, long: read only your section) | Ardy decides something |
 | The contents of each system: missions, skills, recipes, crops, animals, pets, surprises, festivals | `docs/SYSTEMS.md` (Indonesian) | Ardy decides something, or a stage teaches us better |
+| Who the people are: character sheets, how friendship and talk work, how lines are written *(proposal, not agreed yet)* | `docs/PEOPLE.md` (Indonesian) | Ardy decides something about a person, or lines are added |
 | Paint, patterns, paintings, models, the look of the boat | `docs/CUSTOMIZE.md` (Indonesian) | Any of that is decided or built |
 | Every decision, with its reason | `docs/DECISIONS.md` (Indonesian) | Ardy decides something |
 | Shapes, names, recipes, past mistakes in the code | `docs/CODE.md` | The code's shapes change |
@@ -32,7 +33,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 
 ## The owner and the goal
 
-- The owner is **Ardy**. Chat in **Indonesian**, casual and short. **All text in the game and all code is English.** `PLAN.md`, `DESIGN.md`, `SYSTEMS.md`, `CUSTOMIZE.md`, and `DECISIONS.md` are Indonesian because Ardy reads and approves them.
+- The owner is **Ardy**. Chat in **Indonesian**, casual and short. **All text in the game and all code is English.** `PLAN.md`, `DESIGN.md`, `SYSTEMS.md`, `PEOPLE.md`, `CUSTOMIZE.md`, and `DECISIONS.md` are Indonesian because Ardy reads and approves them.
 - The goal, in Ardy's words: a game as fun and as hard to put down as Stardew Valley, but cozy. Test every idea with: does this make someone want to play one more day?
 - Ardy plays on an **Android phone in landscape**. Phone and PC count equally, and the phone is checked first.
 - **Every release adds its new moments and places to the sandbox** (`?sandbox`, `docs/CODE.md`), so Ardy can try them without playing up to them.
