@@ -20,17 +20,21 @@ const KEY_MAP = {
   KeyB: 'build',
   Escape: 'esc',
 };
+const PANEL_KEYS = { KeyI: () => DAY.bag(), KeyJ: () => DAY.journal(), KeyM: () => openMap() };
 const pressKey = k => {
   if (!held[k]) pressed[k] = true;
   held[k] = true;
 };
 addEventListener('keydown', e => {
   const k = KEY_MAP[e.code];
+  if (PANEL_KEYS[e.code] && !e.ctrlKey && !e.metaKey && !e.altKey && $('modal').hidden && !arranging && !decorZone)
+    return PANEL_KEYS[e.code]();
   if (!k || e.ctrlKey || e.metaKey || e.altKey) return;
   if (!$('modal').hidden) {
     if (k === 'esc') closeModal();
     return;
   }
+  if (k === 'esc' && !$('menu').hidden) return closeMenu();
   if (e.target.closest?.('button') && (e.code === 'Enter' || e.code === 'Space')) return;
   e.preventDefault();
   if (!e.repeat) pressKey(k);

@@ -19,14 +19,20 @@ test(
         const t = await open(size, REPAIRED),
           look = async where => {
             const r = await t.eval(() => {
-              const B = ['voyage', 'info', 'btns', 'goal']
+              const shown = i =>
+                i === 'toast'
+                  ? document.getElementById(i).classList.contains('on')
+                  : !document.querySelector(`[aria-expanded=false] #${i}`);
+              const B = ['voyage', 'status', 'info', 'btns', 'menu', 'goal', 'goalS', 'helm', 'toast']
                   .map(i => [i, document.getElementById(i).getBoundingClientRect()])
-                  .filter(b => b[1].width),
+                  .filter(b => b[1].width && shown(b[0])),
                 hits = [];
               for (const [a, p] of B)
                 for (const [b, q] of B)
                   if (
                     a < b &&
+                    !(a === 'info' && b === 'status') &&
+                    !(a === 'goal' && b === 'goalS') &&
                     p.left < q.right - 1 &&
                     q.left < p.right - 1 &&
                     p.top < q.bottom - 1 &&
@@ -47,10 +53,13 @@ test(
             }
           };
         await look('deck');
+        await t.click('#bMenu');
+        await look('menu');
+        await t.shot('menu');
         await t.click('#bHelp');
         await look('help');
         await t.click('#mClose');
-        await t.click('#bBuild');
+        await t.menu('#bBuild');
         await t.wait(500);
         await look('arrange');
         await t.shot('arrange');

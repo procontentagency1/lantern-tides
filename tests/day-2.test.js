@@ -54,9 +54,10 @@ test('day-2', async (t, open) => {
   await tap(108, 540, true);
   await idle();
   ok(/Marisol/.test(await panel()), 'Marisol answers');
-  await click('button[data-a="sell radish"]');
+  await t.act('sell radish');
   ok(!(await state()).inv.radish, 'sell a radish');
-  await click('button[data-a="buy s_radish"]');
+  await click('button[data-a="tab buy"]');
+  await t.act('buy s_radish');
   ok((await state()).inv.s_radish === 1, 'buy seeds');
   await click('#mClose');
   await E(() => {
@@ -94,7 +95,7 @@ test('day-2', async (t, open) => {
   for (const d of ['broth', 'soup']) {
     await use('kitchen', 'stove');
     ok(/Cook/.test(await panel()), 'the stove');
-    await click(`button[data-a="cook ${d}"]`);
+    await t.act('cook ' + d);
     await wait(2600);
   }
   ok((await state()).dishes.length === 2, 'two dishes');

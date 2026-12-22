@@ -1,0 +1,89 @@
+# Interface guide
+
+What is on the screen, why, and how to add to it. The picture is the game; the interface is a guest in it.
+
+![Every screen on a phone held sideways](img/ui.webp)
+
+## What was wrong (audit of 22 December 2026)
+
+Ardy's words: too many signs, crowded, confusing, nothing hideable, everything appears at once, and it spoils a beautiful picture. Photographed on the size of Ardy's phone (720 x 290 inside a browser, 360 x 670 upright):
+
+| Found | Now |
+|---|---|
+| Seven signs always on screen, five rows of them upright, over the hero | Four round signs in the corners: watch, star, bag, menu |
+| Every sign had the same weight | Three weights: press, panel, tell (below) |
+| The route map was always there, but is only useful at the helm | Only at the helm. A real painted map is in the menu |
+| Full screen and Help were permanent and are used once | In the menu |
+| Words on buttons that a picture says faster | Painted icons. Words only in the menu, on planks inside pages, and in labels for screen readers |
+| Panels were long lists; Close was at the bottom, out of sight | Pictures to choose from and one card about the chosen one. The X is always in the corner |
+| Six word buttons over a quarter of the screen while arranging | Icons that appear when they can do something; the drawer folds away, also while dragging |
+| Messages in the middle of the boat | At the edge: below outside, above in a room |
+
+## Rules
+
+1. **Quiet by default.** A walk on deck shows four round signs and nothing else. Under 6 % of the screen (`tests/ui.test.js` measures it).
+2. **News shows itself, then leaves.** The watch and the star slide out when something changes and fold away. A tap brings them back. The watch stays open for who wants it, remembered on the device (`lantern-tides-view`).
+3. **Only when it is useful.** The lever and the route at the helm, Turn and Put away when a thing is chosen, Undo when there is something to undo.
+4. **Three weights.**
+
+| Weight | Looks like | Means |
+|---|---|---|
+| `.disc`, `.plank` | Painted brass, wood | Press me |
+| `.sign` | Parchment in a wooden frame | A page |
+| `.say` | Dark, half transparent, no frame | I only tell you something |
+
+5. **One teal button on a page:** what you most likely came for. Others are plain wood.
+6. **One way to look at things:** pictures on the left, a card about the chosen one on the right (below it when upright). The bag, shops, cooking, crates, seeds, and making things all work like this.
+7. **The way out is always in sight:** the X, a tap beside the page, or Esc. A page that wants an answer (a letter, a new morning) has one plank instead.
+8. **A thumb is 44 px wide.** Nothing to press is smaller than 36, round signs are 46 or more.
+9. A button that cannot work now is pale, and the card says why. Numbers stand on the button: "Sell · 32".
+10. Warm technology only: wood, brass, paper, glass. No digital screens.
+
+## The pocket watch
+
+The sun, later the moon, crosses its sky from left (6:00) to right (18:30, then 2:00). The ring is energy: green, and red under a quarter. Open, it says the time, day, energy, and coins. It opens by itself for a new day, when money moves, when you eat, and when energy runs low.
+
+## Where it is
+
+| What | Where |
+|---|---|
+| Elements | `index.html` |
+| Looks. Two special shapes of screen, **flat** (`max-height: 520px`) and **tall** (`max-width: 560px`), and one for big screens. No other breakpoints | `style.css` |
+| Watch, star, menu, map, opening and closing pages | `js/interface.js` |
+| `panel`, `shelf`, `about`, `tabs`, `btn`, `parts` | `js/day.js`, handed to `DECOR` through `host` |
+| Icons, frames, buttons, watch, sea map | `art/kit/signs.py`, painted by `npm run art:pack` into `img/signs.webp` and `img/ui_*.webp` |
+
+## Recipes
+
+**A page with things to choose:**
+
+```js
+panel(
+  'cook',                                     // its name: remembers what was chosen
+  () => `<h2>Cook</h2>${shelf('cook', list, k => about(k, 'one line', btn('cook ' + k, 'Cook', !can, true), parts(need)))}`,
+  (verb, k) => { ... },                       // after this the page is drawn again; return true if you closed it
+);
+```
+
+`list` is `{ k, n, dim, dot, art, name }`: key, how many, not possible now, new, another picture, another name.
+
+**An icon.** A function in `signs.py` with `@sign('name')`, its name at the end of `ORDER`, `npm run art:pack`, a line `.sg.name { --n: number }` in `style.css`, and the 19 there becomes 20. A thing is a painted object, an action is one bold glyph.
+
+**Something in the menu.** A button in `#menu`, and `pickMenu(...)` in `interface.js`. Six fit. Ask first whether it can live in a page that exists.
+
+**Something always on screen.** Do not. If it must be, something else leaves.
+
+## Look at it
+
+```
+node tests/ui.js                 every screen on a phone held sideways
+node tests/ui.js tall pc         upright, and a PC
+node tests/ui.js flat bag shop   only some screens
+```
+
+The sheets are `tests/out/ui_<device>.png`. Look at all three after any change here.
+
+## Not decided yet
+
+- The belt with eight places (release 3) has to fit these rules: small, at the bottom, and away when nothing in it can be used.
+- Whether the bag should sit at the bottom right, nearer to the thumb. It would lie where people tap to walk, so it is at the top for now.

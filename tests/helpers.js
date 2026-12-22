@@ -147,6 +147,15 @@ function hands(page, device, ok, shot) {
     await l.scrollIntoViewIfNeeded();
     touch ? await l.tap({ timeout: 4000 }) : await l.click({ timeout: 4000 });
   };
+  /* something in the menu; something on a page: choose its picture, then press what the card offers ('sell radish') */
+  const menu = async s => {
+      await click('#bMenu');
+      await click(s);
+    },
+    act = async a => {
+      await click(`[data-a="pick ${a.split(' ')[1]}"]`);
+      await click(`button[data-a="${a}"]`);
+    };
   const panel = () =>
       eval_(() => !document.getElementById('modal').hidden && document.getElementById('mBody').innerText),
     state = () => eval_(() => JSON.parse(JSON.stringify(game.DAY.state)));
@@ -213,6 +222,8 @@ function hands(page, device, ok, shot) {
     press,
     tap,
     click,
+    menu,
+    act,
     panel,
     state,
     room,

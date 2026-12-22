@@ -7,22 +7,35 @@ function toast(s, sec = 3.2) {
   $('toast').classList.add('on');
   toastTime = sec;
 }
-function openModal(html) {
+
+/* ---------- panels ---------- */
+/* no label: a round X in the corner that is always in sight. A label: one plank at the foot, for a page that wants an answer */
+function openModal(html, close) {
+  closeMenu();
+  const c = $('mClose');
+  c.className = close ? 'plank go' : 'disc';
+  c.innerHTML = close || '<i class="sg cross"></i>';
+  c.setAttribute('aria-label', close || 'Close');
   $('mBody').onclick = null;
-  $('mClose').textContent = 'Close';
   $('mBody').innerHTML = html;
   $('modal').hidden = false;
-  $('mClose').focus({ preventScroll: true });
-  $('modal').firstElementChild.scrollTop = 0;
+  $('mBody').scrollTop = 0;
+  $('modal').firstElementChild.focus({ preventScroll: true });
   for (const k in held) held[k] = false;
 }
-function openPanel(html, f, close = 'Close') {
-  const m = $('mBody');
-  const keep = !$('modal').hidden && m.querySelector('h2')?.textContent.slice(0, 6),
-    y = $('modal').firstElementChild.scrollTop;
-  openModal(html);
-  $('mClose').textContent = close;
-  if (keep && keep === m.querySelector('h2')?.textContent.slice(0, 6)) $('modal').firstElementChild.scrollTop = y;
+function openPanel(html, f, close) {
+  const m = $('mBody'),
+    title = () => m.querySelector('h2')?.textContent.slice(0, 6),
+    keep = !$('modal').hidden && title(),
+    y = m.scrollTop,
+    y2 = m.querySelector('.slots')?.scrollTop;
+  openModal(html, close);
+  if (keep && keep === title()) {
+    // the same page drawn again: stay where the reader was
+    m.scrollTop = y;
+    if (y2) m.querySelector('.slots').scrollTop = y2;
+    m.parentElement.style.animation = 'none';
+  } else m.parentElement.style.animation = '';
   m.onclick = e => {
     const b = e.target.closest('button[data-a]');
     if (b && f) f(b.dataset.a);
@@ -30,30 +43,77 @@ function openPanel(html, f, close = 'Close') {
 }
 function closeModal() {
   $('modal').hidden = true;
+  updateHud();
   canvas.focus();
 }
 $('mClose').onclick = closeModal;
+$('modal').addEventListener('pointerdown', e => {
+  if (e.target === $('modal') && $('mClose').className === 'disc') e.target.dataset.out = 1; // began outside the page
+});
+$('modal').addEventListener('click', e => {
+  if (e.target === $('modal') && e.target.dataset.out) closeModal();
+  delete $('modal').dataset.out;
+});
 const HELP_TEXT = touch
   ? `<h2>How to play</h2><dl>
-<dt>Tap</dt><dd>Tap the deck, a ladder, the helm or a person. You find your own way there, ladders included. Tap a door to enter a room.</dd>
-<dt>Hold</dt><dd>You follow your finger. The farther it is, the faster you go. Near a ladder, point up or down to climb.</dd>
-<dt>Swipe up</dt><dd>Jump. Swipe again in the air for a double jump. While holding, tap with your other thumb.</dd>
-<dt>Pinch</dt><dd>Zoom in or out.</dd></dl>
-<p>At the helm, slide the lever left or right. The boat keeps sailing when you let go of the helm, and it has to stop before you can step onto the quay.</p>`
+<dt>Tap</dt><dd>Go there, or use it. Tap a door to enter a room.</dd>
+<dt>Hold</dt><dd>Follow your finger. Farther away is faster. Point up at a ladder to climb.</dd>
+<dt>Swipe up</dt><dd>Jump. Again in the air: jump higher.</dd>
+<dt>Pinch</dt><dd>Zoom.</dd>
+<dt>Helm</dt><dd>Slide the lever left or right. The anchor stops the boat, the boots let go of the helm.</dd>
+<dt>Watch</dt><dd>The sun shows the time, the ring your energy. Tap it for numbers, and it keeps them open.</dd></dl>`
   : `<h2>How to play</h2><dl>
-<dt>Click</dt><dd>Click the deck, a ladder, the helm or a person to go there. Click a door to enter a room.</dd>
-<dt>A / D</dt><dd>Walk. The arrow keys work too. Hold Shift to jog.</dd>
-<dt>W / S</dt><dd>Climb up and down. Press W at a door to enter.</dd>
-<dt>Space</dt><dd>Jump. Press again in the air for a double jump.</dd>
-<dt>E</dt><dd>Enter, leave, take the helm or use a thing.</dd>
-<dt>B</dt><dd>Arrange the boat: drag, swap, store and add rooms.</dd></dl>
-<p>At the helm, hold A or D to move the lever and S to stop. The boat keeps sailing when you let go of the helm. The mouse wheel zooms.</p>`;
-$('bHelp').onclick = () => openModal(HELP_TEXT);
+<dt>Click</dt><dd>Go there, or use it. Click a door to enter a room.</dd>
+<dt>A / D</dt><dd>Walk, or move the lever at the helm. Hold Shift to jog.</dd>
+<dt>W / S</dt><dd>Climb. W at a door enters, S at the helm stops the boat.</dd>
+<dt>Space</dt><dd>Jump. Again in the air: jump higher.</dd>
+<dt>E</dt><dd>Use what is near.</dd>
+<dt>I / J / M</dt><dd>Bag, logbook, sea map.</dd>
+<dt>B</dt><dd>Rooms outside, Decorate inside.</dd>
+<dt>Wheel</dt><dd>Zoom.</dd>
+<dt>Watch</dt><dd>The sun shows the time, the ring your energy. Click it for numbers, and it keeps them open.</dd></dl>`;
+
+/* ---------- the menu: everything that is not needed every minute ---------- */
+function openMenu() {
+  slips.goal.t = 0; // it would lie under the menu
+  drawSlip('goal');
+  $('menu').hidden = false;
+  $('bMenu').setAttribute('aria-expanded', true);
+  $('bMenu').firstElementChild.className = 'sg cross';
+}
+function closeMenu() {
+  if ($('menu').hidden) return;
+  $('menu').hidden = true;
+  $('bMenu').setAttribute('aria-expanded', false);
+  $('bMenu').firstElementChild.className = 'sg menu';
+}
+const pickMenu = f => () => {
+  closeMenu();
+  f();
+};
+$('bMenu').onclick = () => ($('menu').hidden ? openMenu() : closeMenu());
+/* a tap beside the menu only puts it away: he does not walk there as well */
+addEventListener(
+  'pointerdown',
+  e => {
+    if ($('menu').hidden || e.target.closest('#menu, #bMenu')) return;
+    closeMenu();
+    if (e.target === canvas) e.stopPropagation();
+  },
+  true,
+);
+$('bHelp').onclick = pickMenu(() => openModal(HELP_TEXT));
+$('bLog').onclick = pickMenu(() => DAY.journal());
+$('bMap').onclick = pickMenu(() => openMap());
+$('bBag').onclick = pickMenu(() => DAY.bag());
+$('bBuild').onclick = pickMenu(() => setArrange(true));
+$('bDeco').onclick = pickMenu(() => setDecorate(player.room || 'deck'));
+const toggleArrange = () => (arranging ? setArrange(false) : player.room ? setDecorate(player.room) : setArrange(true));
 {
   const f = $('bFull'),
     el = document.documentElement;
   f.hidden = !el.requestFullscreen || !document.fullscreenEnabled;
-  f.onclick = async () => {
+  f.onclick = pickMenu(async () => {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
       else {
@@ -62,50 +122,224 @@ $('bHelp').onclick = () => openModal(HELP_TEXT);
       }
     } catch {}
     canvas.focus();
-  };
+  });
 }
-/* one button, two jobs: outside it moves rooms, inside it moves furniture */
-const toggleArrange = () => (arranging ? setArrange(false) : player.room ? setDecorate(player.room) : setArrange(true));
-$('bBuild').onclick = () => toggleArrange();
-$('bDeck').onclick = () => {
-  setArrange(false);
-  setDecorate('deck');
+
+/* ---------- the watch and the star: they show themselves when something changes, then fold away ---------- */
+const slips = { status: { t: 0, pin: false }, goal: { t: 0, pin: false } };
+const VIEW_KEY = 'lantern-tides-view'; // how this player likes the screen; not part of the voyage
+try {
+  slips.status.pin = JSON.parse(localStorage.getItem(VIEW_KEY))?.watch === true;
+} catch {}
+function showSlip(k, sec) {
+  slips[k].t = Math.max(slips[k].t, sec);
+  drawSlip(k);
+}
+function drawSlip(k) {
+  const on = slips[k].pin || slips[k].t > 0,
+    b = $(k);
+  if (b.getAttribute('aria-expanded') !== String(on)) b.setAttribute('aria-expanded', on);
+}
+function foldSlips(dt) {
+  for (const k in slips) {
+    if (slips[k].t > 0) slips[k].t -= dt;
+    drawSlip(k);
+  }
+}
+$('status').onclick = () => {
+  const s = slips.status,
+    open = s.pin || s.t > 0;
+  s.pin = !open;
+  s.t = 0;
+  try {
+    localStorage.setItem(VIEW_KEY, JSON.stringify({ watch: s.pin }));
+  } catch {}
+  drawSlip('status');
+  canvas.focus();
 };
-$('bBag').onclick = () => DAY.bag();
-$('goal').onclick = () => DAY.journal();
+/* folded: read it. Open: turn to its page in the logbook */
+$('goal').onclick = () => {
+  if (slips.goal.t > 0) {
+    slips.goal.t = 0;
+    drawSlip('goal');
+    DAY.journal();
+  } else {
+    showSlip('goal', 6);
+    canvas.focus();
+  }
+};
+/* Grandpa Wren's watch: the sun or moon crosses the sky from left to right, the ring is what energy is left */
+const watchCase = new Image();
+watchCase.onload = () => (dialShown = '');
+watchCase.src = 'img/ui_watch.webp';
+let dialShown = '';
+const SKY = [
+  [5, '#27345f', '#54507c'],
+  [6.5, '#6f86b8', '#f3b88c'],
+  [9, '#4fa9d8', '#c4e6e8'],
+  [16, '#4fa3d4', '#d3e6d6'],
+  [18.3, '#7a6fa6', '#f59a5c'],
+  [20, '#26305e', '#5a4a80'],
+  [27, '#131b40', '#2c3563'],
+];
+function drawDial(hour, energy) {
+  const id = ((hour * 6) | 0) + '/' + energy;
+  if (id === dialShown) return;
+  dialShown = id;
+  const c = $('dial').getContext('2d'),
+    disc = (x, y, r, col) => {
+      c.fillStyle = col;
+      c.beginPath();
+      c.arc(x, y, r, 0, 7);
+      c.fill();
+    };
+  c.setTransform(3.9, 0, 0, 3.9, 0, 0);
+  c.clearRect(0, 0, 40, 40);
+  const i = Math.max(
+      1,
+      SKY.findIndex(q => q[0] > hour),
+    ),
+    [h0, ...a] = SKY[i - 1],
+    [h1, ...b] = SKY[i],
+    t = clamp((hour - h0) / (h1 - h0), 0, 1);
+  c.save();
+  c.beginPath();
+  c.arc(20, 21, 15, 0, 7);
+  c.clip();
+  for (const [L, w] of [
+    [a, 1],
+    [b, t],
+  ]) {
+    const g = c.createLinearGradient(0, 8, 0, 28);
+    g.addColorStop(0, L[0]);
+    g.addColorStop(1, L[1]);
+    c.globalAlpha = w;
+    c.fillStyle = g;
+    c.fillRect(4, 5, 32, 32);
+  }
+  c.globalAlpha = 1;
+  const day = hour >= 5.5 && hour < 18.6,
+    k = day ? (hour - 5.5) / 13.1 : (hour - 18.6) / 8,
+    x = 20 - 7 * Math.cos(Math.PI * k),
+    y = 25 - 8.6 * Math.sin(Math.PI * k);
+  if (day) {
+    disc(x, y, 6, '#fff3b070');
+    disc(x, y, 4.2, '#ffcf4a');
+    disc(x + 0.7, y - 0.7, 2.8, '#ffeb9a');
+  } else {
+    for (const [u, v] of [
+      [13, 15],
+      [19, 12.5],
+      [26, 16],
+      [15.5, 21],
+      [24, 21.5],
+    ])
+      disc(u, v, 0.55, '#fff3cf');
+    c.fillStyle = '#fff3cf'; // a crescent: the outside of one circle, the inside of another
+    c.beginPath();
+    c.arc(x, y, 4, 0.35, 4.95);
+    c.arc(x + 1.9, y - 1.2, 3.1, 4.6, 0.75, true);
+    c.fill();
+  }
+  c.fillStyle = day ? '#2f7f9c' : '#1d3560';
+  c.fillRect(4, 26.5, 32, 12);
+  c.fillStyle = '#ffffff55';
+  c.fillRect(13, 28.6, 5, 0.7);
+  c.fillRect(20, 30.6, 6, 0.7);
+  c.restore();
+  const ring = (from, to, col, w) => {
+    c.strokeStyle = col;
+    c.lineWidth = w;
+    c.beginPath();
+    c.arc(20, 21, 13.1, from, to);
+    c.stroke();
+  };
+  ring(0, 7, '#3a2415', 3.8);
+  if (energy > 0)
+    ring(-Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, energy), energy < 0.25 ? '#e0674f' : '#8fc552', 2.6);
+  if (watchCase.complete && watchCase.naturalWidth) c.drawImage(watchCase, 0, 0, 40, 40);
+}
+
+/* ---------- the sea map ---------- */
+/* where each port stands on img/ui_chart.webp: per cent of its width, of its height, and where its name begins; painted in art/kit/signs.py */
+const ISLANDS = [
+  [10, 53, 23],
+  [26.6, 67, 48],
+  [50.3, 51, 15],
+  [67.8, 65, 46],
+  [90, 51, 7],
+];
+let mapPick = null;
+function openMap() {
+  const X = PORTS.map(portX);
+  let i = X.findIndex(x => x > ship.x);
+  i = i < 0 ? X.length - 1 : Math.max(1, i);
+  const t = clamp((ship.x - X[i - 1]) / (X[i] - X[i - 1]), 0, 1),
+    e = t * t * (3 - 2 * t),
+    [a, b] = [ISLANDS[i - 1], ISLANDS[i]],
+    miles = q => Math.round((portX(q) - ship.x) / 100),
+    here = PORTS.reduce((p, q) => (Math.abs(miles(q)) < Math.abs(miles(p)) ? q : p)),
+    q = PORTS[mapPick ?? PORTS.indexOf(here)],
+    d = miles(q),
+    finds = DAY.finds(q.quay);
+  openPanel(
+    `<h2>Sea map</h2><div class="chart">${PORTS.map(
+      (p, n) =>
+        `<button data-a="${n}" class="${p === q ? 'on' : ''}" style="left:${ISLANDS[n][0]}%;top:${ISLANDS[n][2]}%;height:${ISLANDS[n][1] + 13 - ISLANDS[n][2]}%">${p.name.replace('The ', '').replace(' Islet', '')}</button>`,
+    ).join(
+      '',
+    )}<i class="boat" style="left:${a[0] + (b[0] - a[0]) * t}%;top:${a[1] + (b[1] - a[1]) * e + 10}%"></i></div>
+    <div class="where"><b>${q.name}</b><small>${Math.abs(d) < 8 ? 'You are here' : `${Math.abs(d)} miles to the ${d < 0 ? 'left' : 'right'}`}</small>${finds
+      .map(([k, known]) => (known ? DAY.icon(k, 30) : '<span class="ask">?</span>'))
+      .join('')}</div>`,
+    n => {
+      mapPick = +n;
+      openMap();
+    },
+  );
+}
 const trackPercent = x => clamp(((x - SEA_RANGE[0]) / (SEA_RANGE[1] - SEA_RANGE[0])) * 100, 0, 100);
 const portX = q => q.dock ?? clamp((q.quay[0] + q.quay[1]) / 2 - 750, ...SEA_RANGE);
 $('track').innerHTML =
   PORTS.map(q => `<b${q.short ? '' : ' class="small"'} style="left:${trackPercent(portX(q))}%">${q.short}</b>`).join(
     '',
-  ) + '<i></i>';
+  ) + '<i class="boat"></i>';
+let shown = null; // what the watch and the star said last
 function updateHud() {
   $('track').lastChild.style.left = trackPercent(ship.x) + '%';
-  const h = world.hour % 24;
-  $('dayN').textContent = 'Day ' + DAY.state.n;
+  const h = world.hour % 24,
+    S = DAY.state,
+    e = Math.min(1, S.energy / DAY.ENERGY),
+    G = DAY.goal();
+  $('dayN').textContent = 'Day ' + S.n;
   $('clock').textContent = String(h | 0).padStart(2, '0') + ':' + String((((h % 1) * 6) | 0) * 10).padStart(2, '0');
-  $('coins').textContent = DAY.state.coins;
-  {
-    const e = Math.min(100, (DAY.state.energy / DAY.ENERGY) * 100),
-      i = $('energy').firstElementChild;
-    i.style.width = e + '%';
-    $('energy').classList.toggle('low', e < 25);
-    $('energy').setAttribute('aria-label', `Energy ${DAY.state.energy} of ${DAY.ENERGY}`);
-  }
-  const A = player.room ? 'Decorate' : 'Arrange';
-  if ($('bBuild').textContent !== A) $('bBuild').textContent = A;
-  const G = DAY.goal();
+  $('coins').textContent = S.coins;
+  $('energyN').textContent = S.energy;
+  $('energy').classList.toggle('low', e < 0.25);
+  $('energy').setAttribute('aria-label', `Energy ${S.energy} of ${DAY.ENERGY}`);
+  drawDial(world.hour, e);
   if ($('goalS').textContent !== G) $('goalS').textContent = G;
+  if ($('modal').hidden && started) {
+    // nobody reads a slip under an open panel, so news waits until it is closed
+    if (!shown || shown.n !== S.n) showSlip('status', 6);
+    else if (shown.coins !== S.coins) showSlip('status', 3.5);
+    else if ((shown.e >= 0.25 && e < 0.25) || e > shown.e + 0.04) showSlip('status', 3.5);
+    if (shown?.G !== G) {
+      showSlip('goal', shown ? 6 : 9);
+      $('goal').classList.remove('new');
+      if (shown) requestAnimationFrame(() => $('goal').classList.add('new'));
+    }
+    shown = { n: S.n, coins: S.coins, e, G };
+  }
+  document.body.classList.toggle('inside', !!player.room);
+  $('voyage').hidden = !atHelm();
   $('helm').hidden = !atHelm();
   document.body.classList.toggle('helming', atHelm());
   const kn = $('knob');
   kn.style.left = 50 + ship.thr * 42 + '%';
   const w = Math.abs(ship.thr),
     t = !w ? 'Stopped' : (ship.thr > 0 ? 'Right' : 'Left') + (w < 0.45 ? ', slow' : w < 0.85 ? ', steady' : ', full');
-  if ($('gear').textContent !== t) {
-    $('gear').textContent = t;
-    $('lever').setAttribute('aria-valuetext', t);
-  }
+  if ($('lever').getAttribute('aria-valuetext') !== t) $('lever').setAttribute('aria-valuetext', t);
 }
 {
   /* the lever stays where the thumb leaves it; its middle is a full stop */

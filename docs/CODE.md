@@ -105,8 +105,10 @@ Someone on a quay is a row in `FOLK`: x, one line, and for a real person an id a
 | Call | Use |
 |---|---|
 | `toast(text, seconds)` | One line that fades |
-| `openPanel(html, onClick, closeLabel)` | A paper panel. Buttons carry `data-a`, and the function in the second place receives it |
-| `DAY.row`, `DAY.btn`, `DAY.icon` | Rows, buttons, and icons inside a panel |
+| `DAY.panel(name, draw, act)` | A page with things to choose. Recipe in `docs/UI.md` |
+| `DAY.shelf`, `DAY.about`, `DAY.tabs`, `DAY.btn`, `DAY.icon` | Its parts: pictures, the card, tabs, buttons, icons |
+| `openPanel(html, onClick, closeLabel)` | A page to read. Buttons carry `data-a`, and the function in the second place receives it. Without a label it closes with the X, with one it has a plank at its foot |
+| `showSlip('status' or 'goal', seconds)` | Lets the watch or the star speak |
 | `nearbyAction()` | The one thing possible here. Its text shows above the hero, E or a tap does it |
 
 Player text is short, warm, plain English. A disabled button says why.

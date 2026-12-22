@@ -14,6 +14,8 @@ function setArrange(on) {
   $('build').hidden = !on;
   selectedRoom = roomDrag = null;
   buildUndo = [];
+  $('build').classList.remove('folded', 'moving');
+  $('bTray').hidden = true;
   if (on) {
     toastTime = 0.01;
     ship.thr = 0;
@@ -24,7 +26,7 @@ function setArrange(on) {
       player.y = DECK;
       landOn(DECK);
     }
-    arrangeMessage('Drag a room to move it. Rooms of the same width swap places.');
+    arrangeMessage('Drag a room. Same width: they swap places.');
     fillPalette();
   } else {
     if (player.on === 'ship') {
@@ -44,7 +46,7 @@ function setArrange(on) {
 
 function arrangeMessage(s, bad) {
   $('bMsg').textContent = s;
-  $('bBar').classList.toggle('bad', !!bad);
+  $('bMsg').classList.toggle('bad', !!bad);
 }
 const roomsLeft = t => ROOMS[t].stock - ship.rooms.filter(r => r.t === t).length;
 function fillPalette() {
@@ -67,7 +69,7 @@ function fillPalette() {
           ? q.drawImage(images.nook, 0, 60)
           : q.drawImage(images['front_' + t], 0, 0);
     const l = document.createElement('small');
-    l.textContent = `${ROOMS[t].name} (${roomsLeft(t)})`;
+    l.textContent = ROOMS[t].name + (roomsLeft(t) > 1 ? ` ×${roomsLeft(t)}` : '');
     b.append(c, l);
     b.addEventListener('pointerdown', e => {
       if (b.disabled) return;
@@ -93,7 +95,8 @@ function fillPalette() {
   }
   $('bStore').disabled = !selectedRoom;
   $('bUndo').disabled = !buildUndo.length;
-  $('bHull').textContent = ship.ext < 2 ? 'Lengthen the hull' : 'Shorten the hull';
+  $('bHull').lastChild.textContent = ship.ext < 2 ? 'Longer hull' : 'Shorter hull';
+  $('build').style.setProperty('--shelf', $('palette').offsetHeight + 'px');
 }
 function toShip(cx, cy) {
   const k = screenW / innerWidth;
@@ -107,6 +110,7 @@ function roomAt(cx, cy) {
   });
 }
 function moveGhost(cx, cy) {
+  if (!roomDrag.carry) $('build').classList.add('moving'); // the drawer makes way for the hand
   const [x, y] = toShip(cx, cy),
     w = ROOMS[roomDrag.t].w;
   roomDrag.px = x;
@@ -156,12 +160,13 @@ function applyLayout(next, ext = ship.ext) {
   saveGame();
 }
 function dropRoom() {
+  $('build').classList.remove('moving');
   const d = roomDrag;
   roomDrag = null;
   if (!d) return;
   if (d.from && d.c === d.from.c && d.s === d.from.s) {
     selectedRoom = d.from;
-    arrangeMessage(`${ROOMS[d.t].name} selected. Drag to move it, or put it in storage.`);
+    arrangeMessage(`${ROOMS[d.t].name}. Drag it, or tap the crate to store it.`);
     fillPalette();
     return;
   }
@@ -206,8 +211,10 @@ addEventListener('pointerup', e => {
     roomDrag = null;
     return;
   }
-  if (!roomDrag.from && e.target.closest?.('#build')) {
+  /* where the finger is, not where it began: a touch always reports the card it started on */
+  if (!roomDrag.from && document.elementFromPoint(e.clientX, e.clientY)?.closest('#palette, .tools, .fold')) {
     roomDrag = null;
+    $('build').classList.remove('moving');
     arrangeMessage('Placement cancelled.');
     return;
   }
@@ -215,6 +222,7 @@ addEventListener('pointerup', e => {
 });
 addEventListener('pointercancel', () => {
   if (roomDrag && !roomDrag.carry) roomDrag = null;
+  $('build').classList.remove('moving');
 });
 $('bStore').onclick = () => {
   if (!selectedRoom) return;
@@ -247,6 +255,17 @@ $('bReset').onclick = () => {
   applyLayout(firstLayout(), 0);
   arrangeMessage('Back to the first layout.');
 };
+$('bMore').onclick = () => {
+  $('bTray').hidden = !$('bTray').hidden;
+  $('bMore').setAttribute('aria-expanded', !$('bTray').hidden);
+};
+$('bTray').addEventListener('click', () => ($('bTray').hidden = true));
+canvas.addEventListener('pointerdown', () => ($('bTray').hidden = true));
+for (const [b, e] of [
+  ['bFold', 'build'],
+  ['dFold', 'deco'],
+])
+  $(b).onclick = () => $(e).classList.toggle('folded');
 $('bDone').onclick = () => setArrange(false);
 
 function drawArrange() {

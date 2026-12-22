@@ -20,6 +20,7 @@ function frame(now) {
   moveCamera(dt);
   draw();
   if ((hudTime += dt) > 0.15) {
+    foldSlips($('modal').hidden ? hudTime : 0);
     hudTime = 0;
     updateHud();
   }
@@ -56,7 +57,11 @@ Promise.all(PICTURES.map(loadPicture))
       take: DAY.take,
       has: DAY.has,
       gain: DAY.gain,
-      row: DAY.row,
+      panel: DAY.panel,
+      shelf: DAY.shelf,
+      about: DAY.about,
+      tabs: DAY.tabs,
+      tab: DAY.tab,
       btn: DAY.btn,
       parts: DAY.parts,
       all: DAY.all,

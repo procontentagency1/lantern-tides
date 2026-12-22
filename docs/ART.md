@@ -26,6 +26,7 @@ The numbers live in `art/kit/style.py`: 43 materials, the light, line, and shado
 | `furniture.py` | Families that rooms share: cupboards, tables, shelves, crates, rugs, windows |
 | `plants.py`, `rooms.py`, `crops.py` | Every plant, wall, floor, and crop as one row of numbers |
 | `seats.py`, `kitchen.py`, `library.py`, `bedroom.py`, `garden.py`, `workshop.py`, `items.py` | Recipes by place, and the icons of the bag |
+| `signs.py` | The interface: icons, frames, buttons, the watch, the sea map (`docs/UI.md`) |
 | `inside.py`, `outside.py` | The empty rooms; stall, tarp, crate, boards, clouds |
 | `catalogue.py` | Loads all recipes |
 | `pack.py` | **Paints everything and puts it into the game** |

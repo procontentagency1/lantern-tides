@@ -6,6 +6,9 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| UI dirombak: layar tenang, hanya jam saku, bintang, tas, dan menu. Informasi muncul saat berubah, lalu melipat sendiri | UI lama terlalu ramai, membingungkan, dan menutupi gambar. Aturannya di [UI.md](UI.md) |
+| Tombol memakai ikon lukisan, bukan tulisan. Ikon dan bingkai dibuat dengan kit yang sama seperti perabot | Lebih cepat dikenali, dan UI terasa bagian dari dunia game |
+| Tas, toko, masak, peti, dan kerajinan memakai satu bentuk halaman | Sekali paham, semua halaman terasa sama |
 | Dari belakang, semua bagian ikut terbalik: siku, punggung tangan, tumit, topi. Acuannya gambar contoh dari Ardy (naik tangga dan buka pintu) | Potongan depan yang ditempel di badan yang berbalik terlihat rusak |
 | Tangan selalu punya sasaran: gagang pintu, lampu, tanaman | Air jatuh di luar pot dan tangan meraih udara |
 | Pintu terbuka sungguhan. Gerakan mengunci pintu dari contoh Ardy belum dibuat | Belum ada alasan mengunci pintu di game. Cocok kalau nanti ada malam badai |

@@ -6,6 +6,7 @@
 
 - **Playable prototype**, about three days of content: sail, walk through every room, arrange rooms and furniture, grow three crops, hook drift, gather on two islets and two far quays, repair the kitchen, cook five dishes, trade, and finish one logbook page.
 - **Release 1, one style, is done.** Rooms, furniture, icons, crops, stall, and tarp come from the painting kit (`npm run art:pack`) and match the hero. The hero, townspeople, boat from outside, and world are still cut from the original picture.
+- **The interface is redone** (`docs/UI.md`): four round signs, painted icons and frames, one kind of page for bag, shops, cooking, crates, and crafting, a painted sea map. Tested in browsers that imitate phones, not on a phone.
 - **On GitHub since 22 December 2026**, under its new name. The working title was Rumah Perahu; saves still use the key `rumah-perahu-1`, on purpose.
 
 ## Next
@@ -13,6 +14,7 @@
 1. **On Ardy's phone:** the game, and `/lab/paint.html` (says how many milliseconds one painted bed takes). Under 12 is good; above 40 the plan in `docs/CUSTOMIZE.md` must change.
 2. **Release 1B, body and clothes** (`docs/PLAN.md`), the rest of it: a second outfit for the hero, as proof that clothes can be a template. The first half is done: the hero from behind, and small habits while standing still.
 3. Ardy judges the hero from behind (redrawn after the example Ardy sent), opening doors, watering, and the habits on a phone. Seen only in strips of frames so far, not in motion on a phone.
+4. Ardy judges the new interface on a phone: can the time be read from the watch alone, are the icons understood without words, is anything missed that used to be always there?
 
 ## Start a new conversation
 
@@ -48,7 +50,8 @@ Prompts Ardy can paste into any AI:
 ## Known limits
 
 - Tested in Chromium that imitates phones. **Not measured on a real phone:** frame rate, heat, battery.
-- iPhone Safari has not been tried.
+- iPhone Safari has not been tried. The interface leans on newer CSS (parent selectors, dynamic screen height), so it needs Safari 16.4 or newer, or Chrome 111.
+- In one full run a test browser closed by itself (`day-2 pc`); two further runs of the same test passed.
 - No sound at all until release 2.
 - Gestures without an aim yet: picking a plant, stirring, the boat hook. They look right where he stands now, but nothing measures it.
 - The end of the content: after the first page the goal reads "Breakwater beacon · page 1 of 3 done", and there is no page 2.

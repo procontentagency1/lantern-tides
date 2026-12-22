@@ -1,6 +1,6 @@
 """PACK: paints everything with the kit and puts it into the game: python3 art/kit/pack.py [check]
 
-Writes img/decor.webp with js/decor-art.js, img/items.webp, img/plants.webp, img/inside_*.webp, and the pictures of outside.py.
+Writes img/decor.webp with js/decor-art.js, img/items.webp, img/plants.webp, img/signs.webp, img/ui_*.webp, img/inside_*.webp, and the pictures of outside.py.
 Every painting must pass the style check, and every thing must keep the size it has in people's saved rooms (SIZES).
 With "check" it only checks. About half a minute."""
 
@@ -16,6 +16,7 @@ from crops import CROPS
 from inside import STYLES, empty_room
 from items import ORDER
 from outside import CLOUDS
+from signs import ORDER as SIGNS, PANELS
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 IMG = os.path.join(ROOT, 'img', '')
@@ -51,7 +52,7 @@ def paint(n):
     if n.startswith('inside_'):
         return n, empty_room(n[7:]), []
     z = THINGS[n][2]()
-    return n, z, [] if n[:2] in ('o_', 'p_') else judge(z, n in FLAT_ART, n in MIXED)[0]
+    return n, z, [] if n[:2] in ('o_', 'p_', 'u_', 'n_') else judge(z, n in FLAT_ART, n in MIXED)[0]
 
 
 def frame(z):
@@ -70,7 +71,7 @@ def save(a, name, q=90):
 
 
 def furniture(P):
-    names = [n for n in P if n[:2] not in ('o_', 'p_', 'i_') and not n.startswith('inside_')]
+    names = [n for n in P if n[:2] not in ('o_', 'p_', 'i_', 'u_', 'n_') and not n.startswith('inside_')]
     cut = {}
     for n in names:
         z = P[n]
@@ -116,7 +117,7 @@ def main():
         R = list(E.map(paint, names))
     wrong = [f'{n}: {", ".join(s)}' for n, _, s in R if s]
     for n, (w, h, _) in THINGS.items():
-        if n[:2] in ('o_', 'p_', 'i_'):
+        if n[:2] in ('o_', 'p_', 'i_', 'u_', 'n_'):
             continue
         s = SIZES.get(n.removesuffix('_off'))
         if not s:
@@ -131,6 +132,9 @@ def main():
     P = {n: z for n, z, _ in R}
     furniture(P)
     save(np.hstack([frame(P['i_' + n]) for n in ORDER]), 'items')
+    save(np.hstack([frame(P['u_' + n]) for n in SIGNS]), 'signs')
+    for n in PANELS:
+        save(frame(P['n_' + n]), 'ui_' + n, 92)
     save(np.vstack([np.hstack([frame(P[f'p_{c}_{s}']) for s in range(4)]) for c in CROPS]), 'plants')
     for s in STYLES:
         save(P['inside_' + s], 'inside_' + s, 88)

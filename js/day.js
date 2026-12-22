@@ -252,14 +252,19 @@ const DAY = (() => {
     chain++;
   };
 
+  /* what grows between two points of the coast: [kind, picked there before] */
+  const finds = ([a, b]) => {
+    const M = new Map();
+    for (const o of NODES) if (o.x >= a && o.x <= b) M.set(o.k, M.get(o.k) || state.picked[o.id] != null);
+    return [...M];
+  };
+
   /* ---------- the panels ---------- */
   const icon = (k, z = 34) =>
     `<i class="ic" style="width:${z}px;height:${z}px;background-position:${-ICONS.indexOf(k) * z}px 0;background-size:${ICONS.length * z}px ${z}px"></i>`;
   const coins = n => `<b class="coin">${icon('coin', 20)}${n}</b>`;
-  const row = (k, sub, btns) =>
-    `<div class="row">${icon(k)}<div><b>${ITEMS[k].n}${has(k) ? ` <small>×${has(k)}</small>` : ''}</b><small>${sub}</small></div><span>${btns}</span></div>`;
   const btn = (a, s, off, go) =>
-    `<button data-a="${a}"${off ? ' disabled' : ''}${go ? ' class="go"' : ''}>${s}</button>`;
+    `<button data-a="${a}" class="plank${go ? ' go' : ''}"${off ? ' disabled' : ''}>${s}</button>`;
   const parts = L =>
     Object.entries(L)
       .map(
@@ -267,84 +272,184 @@ const DAY = (() => {
           `<span class="need${has(k) >= n ? ' ok' : ''}">${k === 'coins' ? icon('coin', 24) : icon(k, 24)}${Math.min(has(k), n)}/${n}</span>`,
       )
       .join('');
+  const energyBar = () =>
+    `<span class="cups"><i class="sg cup"></i><span class="bar${state.energy < ENERGY / 4 ? ' low' : ''}"><i style="width:${Math.min(100, (state.energy / ENERGY) * 100)}%"></i></span></span>`;
   const sellable = () => Object.keys(state.inv).filter(k => ITEMS[k].sell);
-  const open = (html, f, close = 'Close') => host.openPanel(html, f, close);
+  const open = (html, f, close) => host.openPanel(html, f, close);
+
+  /* One way to look at things, everywhere: small pictures to choose from (shelf), and one card about the chosen one with what you can do (about).
+     panel() draws a page, remembers what was chosen on it, and draws it again after every act. act returns true when it has closed the page. */
+  const chosen = {};
+  function panel(name, draw, act) {
+    const show = () =>
+      open(draw(), a => {
+        const [v, k] = a.split(' ');
+        if (v === 'pick') chosen[name] = k;
+        else if (v === 'tab') chosen[name + ' tab'] = k;
+        else if (act(v, k)) return;
+        else host.save();
+        show();
+      });
+    show();
+  }
+  /* L: rows of { k, n: how many, dim: not possible now, dot: new, art: another picture }; card(k) is the card; least: empty places are drawn up to here */
+  function shelf(name, L, card, least = 0) {
+    const k = L.some(q => q.k === chosen[name]) ? chosen[name] : (L.find(q => !q.dim) || L[0])?.k;
+    return `<div class="shelf"><div class="slots">${L.map(
+      q =>
+        `<button data-a="pick ${q.k}" class="slot${q.k === k ? ' on' : ''}${q.dim ? ' dim' : ''}" aria-label="${q.name || ITEMS[q.k].n}">${q.art || icon(q.k, 36)}${q.n > 1 ? `<small>${q.n}</small>` : ''}${q.dot ? '<em></em>' : ''}</button>`,
+    ).join('')}${'<span class="slot"></span>'.repeat(Math.max(0, least - L.length))}</div>${k ? card(k) : ''}</div>`;
+  }
+  const about = (k, line, buttons = '', more = '', name, art) =>
+    `<div class="about">${art || icon(k, 46)}<div><h3>${name || ITEMS[k].n}</h3><small>${line}</small></div>${more ? `<div class="needs">${more}</div>` : ''}${buttons ? `<div class="do">${buttons}</div>` : ''}</div>`;
+  const tabs = (name, L) => {
+    const on = tab(name, L);
+    return `<div class="tabs">${L.map(([k, s]) => `<button data-a="tab ${k}"${k === on ? ' class="on"' : ''}>${s}</button>`).join('')}</div>`;
+  };
+  const tab = (name, L) => chosen[name + ' tab'] || L[0][0];
+  const count = k => ({ k, n: has(k) });
+  const facts = k => {
+    const I = ITEMS[k];
+    return [
+      I.eat && `${I.eat} energy`,
+      I.seed && `ripe after ${CROPS[I.seed]} watered nights`,
+      I.sell && `sells for ${I.sell}`,
+    ]
+      .filter(Boolean)
+      .join(' · ')
+      .replace(/^./, c => c.toUpperCase());
+  };
 
   function bag() {
-    const L = Object.keys(state.inv);
-    open(
-      `<h2>Bag</h2>${L.length ? L.map(k => row(k, ITEMS[k].eat ? `Restores ${ITEMS[k].eat} energy` : ITEMS[k].seed ? `Ripe after ${CROPS[ITEMS[k].seed]} watered nights` : `Sells for ${ITEMS[k].sell}`, ITEMS[k].eat ? btn('eat ' + k, 'Eat', state.energy >= ENERGY) : '')).join('') : '<p>Nothing in it yet.</p>'}`,
-      a => {
-        const k = a.split(' ')[1];
+    panel(
+      'bag',
+      () =>
+        `<h2>Bag ${energyBar()}${coins(state.coins)}</h2>${shelf(
+          'bag',
+          Object.keys(state.inv).map(count),
+          k =>
+            about(
+              k,
+              facts(k),
+              ITEMS[k].eat
+                ? btn('eat ' + k, state.energy >= ENERGY ? 'Not hungry' : 'Eat', state.energy >= ENERGY, true)
+                : '',
+            ),
+          16,
+        )}`,
+      (v, k) => {
         take(k);
         state.energy = Math.min(ENERGY, state.energy + ITEMS[k].eat);
-        host.save();
-        bag();
       },
     );
   }
   function seedPanel(r) {
-    open(
-      `<h2>What to plant?</h2>${seeds()
-        .map(k =>
-          row(
+    panel(
+      'seeds',
+      () =>
+        `<h2>What to plant?</h2>${shelf('seeds', seeds().map(count), k =>
+          about(
             k,
             `Ripe after ${CROPS[ITEMS[k].seed]} watered nights · sells for ${ITEMS[ITEMS[k].seed].sell}`,
             btn('sow ' + k, 'Plant', false, true),
           ),
-        )
-        .join('')}`,
-      a => {
+        )}`,
+      (v, k) => {
         host.closeModal();
         work(
           r,
           state.beds.findIndex(b => !b),
-          a.split(' ')[1],
+          k,
         );
+        return true;
       },
     );
   }
   function market(who) {
-    const up = who === 'salma' ? 1.25 : 1,
-      L = sellable().filter(k => who !== 'salma' || ITEMS[k].dish),
-      price = k => Math.round(ITEMS[k].sell * up);
-    const say =
-      who === 'salma'
-        ? 'Sit, sit. Nobody sails home hungry while my lamps are lit.'
-        : state.gift
-          ? 'I still think about that stew. Bring me anything you grow.'
-          : state.kitchen === 3
-            ? 'You fixed the kitchen! Mushroom stew is my favourite, just so you know. They grow on Fernwick.'
-            : 'Good to see lights on that boat again. What have you got for me?';
-    const gift = who === 'marisol' && state.kitchen === 3 && !state.gift && has(FAVOURITE);
-    open(
-      `<h2>${who === 'salma' ? 'Salma’s night stall' : 'Marisol’s'} ${coins(state.coins)}</h2><p>“${say}”</p>${gift ? `<p>${btn('gift', 'Give her the Mushroom stew', false, true)}</p>` : ''}
-      ${who === 'salma' ? `<h3>Supper</h3><div class="row">${icon('chowder')}<div><b>A bowl of whatever is hot</b><small>Restores 30 energy</small></div><span>${btn('supper', `Eat · 35`, state.coins < 35 || state.energy >= ENERGY)}</span></div>` : ''}
-      <h3>Sell${who === 'salma' ? ' · dishes, a quarter more than by day' : ''}</h3>${L.length ? L.map(k => row(k, `${price(k)} each`, btn('sell ' + k, 'Sell') + (has(k) > 1 ? btn('sellall ' + k, 'All') : ''))).join('') : '<p>Nothing to sell right now.</p>'}
-      ${
-        who === 'marisol'
-          ? `<h3>Seeds for spring</h3>${Object.keys(ITEMS)
-              .filter(k => ITEMS[k].seed)
-              .map(k =>
-                row(
-                  k,
-                  `${CROPS[ITEMS[k].seed]} nights · sells for ${ITEMS[ITEMS[k].seed].sell}`,
-                  btn('buy ' + k, `Buy · ${ITEMS[k].buy}`, state.coins < ITEMS[k].buy),
-                ),
-              )
-              .join('')}`
-          : ''
-      }`,
-      a => {
-        const [v, k] = a.split(' ');
-        if (v === 'gift') return feast();
+    const salma = who === 'salma',
+      price = k => Math.round(ITEMS[k].sell * (salma ? 1.25 : 1)),
+      goods = () => sellable().filter(k => !salma || ITEMS[k].dish),
+      T = () =>
+        salma
+          ? [
+              ['sell', 'Sell dishes'],
+              ['eat', 'Supper'],
+            ]
+          : goods().length
+            ? [
+                ['sell', 'Sell'],
+                ['buy', 'Seeds'],
+              ]
+            : [
+                ['buy', 'Seeds'],
+                ['sell', 'Sell'],
+              ];
+    delete chosen[who + ' tab']; // every visit opens on what is most useful now
+    const first = T();
+    panel(
+      who,
+      () => {
+        const on = tab(who, first),
+          gift = !salma && state.kitchen === 3 && !state.gift && has(FAVOURITE);
+        const say = salma
+          ? 'Nobody sails home hungry while my lamps are lit.'
+          : state.gift
+            ? 'I still think about that stew. Bring me anything you grow.'
+            : state.kitchen === 3
+              ? 'You fixed the kitchen! I love mushroom stew, just so you know. Mushrooms grow on Fernwick.'
+              : 'Good to see lights on that boat again. What have you got for me?';
+        const body =
+          on === 'sell'
+            ? goods().length
+              ? shelf(who, goods().map(count), k =>
+                  about(
+                    k,
+                    `${price(k)} coins each${salma ? ', a quarter more than by day' : ''}`,
+                    btn('sell ' + k, `Sell · ${price(k)}`, false, true) +
+                      (has(k) > 1 ? btn('sellall ' + k, `All ${has(k)} · ${price(k) * has(k)}`) : ''),
+                  ),
+                )
+              : `<p>${salma ? 'No cooked dishes in your bag.' : 'Nothing in your bag to sell.'}</p>`
+            : on === 'eat'
+              ? about(
+                  'chowder',
+                  '30 energy',
+                  btn('supper', 'Eat · 35 coins', state.coins < 35 || state.energy >= ENERGY, true),
+                  '',
+                  'A bowl of whatever is hot',
+                )
+              : shelf(
+                  who,
+                  Object.keys(ITEMS)
+                    .filter(k => ITEMS[k].seed)
+                    .map(k => ({ ...count(k), dim: state.coins < ITEMS[k].buy })),
+                  k =>
+                    about(
+                      k,
+                      `Ripe after ${CROPS[ITEMS[k].seed]} watered nights · sells for ${ITEMS[ITEMS[k].seed].sell}`,
+                      btn('buy ' + k, `Buy · ${ITEMS[k].buy}`, state.coins < ITEMS[k].buy, true) +
+                        (state.coins >= ITEMS[k].buy * 5 ? btn('buyfive ' + k, `Five · ${ITEMS[k].buy * 5}`) : ''),
+                    ),
+                );
+        return `<h2>${salma ? 'Salma’s night stall' : 'Marisol’s'} ${tabs(who, first)}${coins(state.coins)}</h2>${
+          gift
+            ? `<div class="job line"><div class="now">${icon(FAVOURITE, 34)}Her favourite dish is in your bag.</div><div class="do">${btn('gift', 'Give her the stew', false, true)}</div></div>`
+            : `<p class="quote">“${say}”</p>`
+        }${body}`;
+      },
+      (v, k) => {
+        if (v === 'gift') {
+          feast();
+          return true;
+        }
         if (v === 'supper') {
           state.coins -= 35;
           state.energy = Math.min(ENERGY, state.energy + 30);
         }
-        if (v === 'buy') {
-          state.coins -= ITEMS[k].buy;
-          give(k);
+        if (v === 'buy' || v === 'buyfive') {
+          const n = v === 'buy' ? 1 : 5;
+          state.coins -= ITEMS[k].buy * n;
+          give(k, n);
         }
         if (v === 'sell' || v === 'sellall') {
           const n = v === 'sell' ? 1 : has(k),
@@ -353,8 +458,6 @@ const DAY = (() => {
           state.coins += c;
           state.day.coins += c;
         }
-        host.save();
-        market(who);
       },
     );
   }
@@ -367,8 +470,7 @@ const DAY = (() => {
       const m = missing(),
         ok = all(REPAIR);
       return open(
-        `<h2>Tobi, boat builder</h2><p>“That stove fed half this harbor once. Bring me the parts and I can have it going by morning.”</p><div class="job"><b>Repair the kitchen</b><small>One night. After that you can cook.</small><div>${parts(REPAIR)}</div></div>
-        <p>${btn('go', 'Start the work', !ok, true)} ${m ? btn('fill', `Buy what’s missing · ${m}`, state.coins < m + REPAIR.coins) : ''}</p>`,
+        `<h2>Tobi, boat builder</h2><p class="quote">“That stove fed half this harbor once. Bring me the parts and I can have it going by morning.”</p><div class="job"><b>Repair the kitchen</b><small>Takes one night. After that you can cook.</small><div>${parts(REPAIR)}</div><div class="do">${btn('go', 'Start the work', !ok, true)}${m ? btn('fill', `Buy the rest · ${m}`, state.coins < m + REPAIR.coins) : ''}</div></div>`,
         a => {
           if (a === 'fill') {
             state.coins -= m;
@@ -386,7 +488,7 @@ const DAY = (() => {
       );
     }
     open(
-      `<h2>Tobi, boat builder</h2><p>“${state.kitchen === 1 ? 'Working through the night. No peeking under the tarp.' : state.kitchen === 2 ? 'All done. Go on, pull the tarp off yourself. That part is yours.' : 'She is starting to look like herself again. Your grandfather would tell me I used too many nails.'}”</p>`,
+      `<h2>Tobi, boat builder</h2><p class="quote">“${state.kitchen === 1 ? 'Working through the night. No peeking under the tarp.' : state.kitchen === 2 ? 'All done. Go on, pull the tarp off yourself. That part is yours.' : 'She is starting to look like herself again. Your grandfather would tell me I used too many nails.'}”</p>`,
     );
   }
   function cook(r) {
@@ -394,11 +496,23 @@ const DAY = (() => {
       return open(
         `<h2>The broken stove</h2><p>Cold, cracked and full of cobwebs. Tobi, the boat builder at the harbor, can fix it.</p><div class="job"><b>He will need</b><div>${parts(REPAIR)}</div></div>`,
       );
-    const know = Object.entries(DISHES).sort((a, b) => all(b[1]) - all(a[1]));
-    open(
-      `<h2>Cook</h2>${know.map(([k, need]) => `<div class="row">${icon(k)}<div><b>${ITEMS[k].n}${state.dishes.includes(k) ? '' : ' <small class="new">new</small>'}</b><small>${ITEMS[k].eat} energy · sells for ${ITEMS[k].sell}</small><div>${parts(need)}</div></div><span>${btn('cook ' + k, 'Cook', !all(need), true)}</span></div>`).join('')}`,
-      a => {
-        const k = a.split(' ')[1];
+    panel(
+      'cook',
+      () =>
+        `<h2>Cook ${energyBar()}</h2>${shelf(
+          'cook',
+          Object.keys(DISHES)
+            .sort((a, b) => all(DISHES[b]) - all(DISHES[a]))
+            .map(k => ({ k, dim: !all(DISHES[k]), dot: !state.dishes.includes(k) })),
+          k =>
+            about(
+              k,
+              `${state.dishes.includes(k) ? '' : 'New · '}${ITEMS[k].eat} energy · sells for ${ITEMS[k].sell}`,
+              btn('cook ' + k, 'Cook', !all(DISHES[k]), true),
+              parts(DISHES[k]),
+            ),
+        )}`,
+      (v, k) => {
         host.closeModal();
         host.player.dir = 1;
         host.HERO.act('stir', () => {
@@ -417,27 +531,46 @@ const DAY = (() => {
           host.save();
           if (state.gift) turnPage();
         });
+        return true;
       },
     );
   }
   function crate() {
-    const L = sellable(),
-      C = Object.keys(state.crate),
-      sum = C.reduce((s, k) => s + ITEMS[k].sell * state.crate[k], 0);
-    open(
-      `<h2>Shipping crate</h2><p>${C.length ? `Penny collects this at dawn: ${C.map(k => `${state.crate[k]} ${ITEMS[k].n.toLowerCase()}`).join(', ')}. That makes ${sum} coins. ${btn('back', 'Take it back')}` : 'Put things in here and Penny sells them for you at dawn.'}</p>${L.map(k => row(k, `${ITEMS[k].sell} each`, btn('put ' + k, 'Put in') + (has(k) > 1 ? btn('putall ' + k, 'All') : ''))).join('')}`,
-      a => {
-        const [v, k] = a.split(' ');
+    const T = [
+      ['bag', 'Your bag'],
+      ['crate', 'In the crate'],
+    ];
+    delete chosen['crate tab'];
+    panel(
+      'crate',
+      () => {
+        const C = Object.keys(state.crate),
+          sum = C.reduce((s, k) => s + ITEMS[k].sell * state.crate[k], 0),
+          inside = tab('crate', T) === 'crate',
+          L = inside ? C.map(k => ({ k, n: state.crate[k] })) : sellable().map(count);
+        return `<h2>Shipping crate ${tabs('crate', T)}${sum ? `<b class="coin">${icon('coin', 20)}+${sum}</b>` : ''}</h2><p class="quote">${sum ? `Penny sells this for ${sum} coins at dawn.` : 'Put things in here and Penny sells them for you at dawn.'}</p>${
+          L.length
+            ? shelf('crate', L, k =>
+                about(
+                  k,
+                  `${ITEMS[k].sell} coins each`,
+                  inside
+                    ? btn('back ' + k, 'Take back', false, true)
+                    : btn('put ' + k, 'Put in', false, true) + (has(k) > 1 ? btn('putall ' + k, `All ${has(k)}`) : ''),
+                ),
+              )
+            : `<p>${inside ? 'Empty.' : 'Nothing in your bag to sell.'}</p>`
+        }`;
+      },
+      (v, k) => {
         if (v === 'back') {
-          for (const i of C) give(i, state.crate[i]);
-          state.crate = {};
+          give(k, state.crate[k]);
+          delete state.crate[k];
         } else {
           const n = v === 'put' ? 1 : has(k);
           take(k, n);
           state.crate[k] = (state.crate[k] || 0) + n;
         }
-        host.save();
-        crate();
       },
     );
   }
@@ -479,17 +612,18 @@ const DAY = (() => {
     return L.slice(0, 3);
   }
   function journal() {
-    const li = (s, done) => `<li class="${done ? 'ok' : ''}">${s}</li>`;
+    const li = (s, done) => `<li class="${done ? 'ok' : ''}">${s}</li>`,
+      done = state.page ? 1 : 0;
     open(
-      `<h2>Journal</h2><h3>Today</h3><ul>${today()
+      `<h2>Logbook</h2><div class="pages"><div><h3>Now</h3><p class="now">${icon('star', 26)}${goal()}</p><h3>Today</h3><ul>${today()
         .map(s => li(s))
         .join(
           '',
-        )}</ul><h3>${icon('star', 22)} This week · The Galley</h3><ul>${li(`Repair the kitchen${state.kitchen ? '' : ` <span>${parts(REPAIR)}</span>`}`, state.kitchen === 3)}${PAGE()
-        .map(q => li(`${q[0]} · ${q[1]}/${q[2]}`, q[1] >= q[2]))
+        )}</ul></div><div><h3>Page 1 · The Galley</h3><ul>${li('Repair the kitchen', state.kitchen === 3)}${PAGE()
+        .map(q => li(q[0] + (q[2] > 1 ? ` · ${q[1]}/${q[2]}` : ''), q[1] >= q[2]))
         .join(
           '',
-        )}</ul><h3>This season · The Breakwater beacon</h3><p>${state.page ? '1' : '0'} of 3 pages of Grandpa Wren’s logbook. ${state.page ? 'The next pages are still being written.' : 'Every finished page brings something at the harbor back to life.'}</p>`,
+        )}</ul><h3>This season</h3><p>The Breakwater beacon: ${done} of 3 pages. ${done ? 'The next pages are still being written.' : 'Every finished page brings something at the harbor back to life.'}</p></div></div>`,
     );
   }
   /* the one star on the screen: always something that can be done now */
@@ -506,7 +640,7 @@ const DAY = (() => {
     if (state.kitchen === 2) return 'Pull the tarp off the kitchen';
     if (!state.page)
       return state.dishes.length < 2
-        ? `The Galley · new dishes ${state.dishes.length}/2`
+        ? `Cook two different dishes · ${state.dishes.length}/2`
         : has(FAVOURITE)
           ? 'Bring Marisol the Mushroom stew'
           : `Mushroom stew for Marisol · mushrooms ${Math.min(2, has('mushroom'))}/2 · radish ${Math.min(1, has('radish'))}/1`;
@@ -548,16 +682,15 @@ const DAY = (() => {
     const g = Object.entries(state.day.got),
       dry = state.beds.filter(b => need(b) === 'water').length;
     open(
-      `<h2>End of day ${state.n}</h2><h3>Today</h3><p class="got">${g.length ? g.map(([k, n]) => `<span class="need ok">${icon(k, 26)}${n}</span>`).join('') : 'A quiet day.'}${state.day.coins ? `<span class="need ok">${icon('coin', 26)}+${state.day.coins}</span>` : ''}</p><h3>Waiting for tomorrow</h3><ul class="wait">${waiting()
+      `<h2>End of day ${state.n}</h2><div class="pages"><div><h3>Today</h3><p class="got">${g.length ? g.map(([k, n]) => `<span class="need ok">${icon(k, 26)}${n}</span>`).join('') : 'A quiet day.'}${state.day.coins ? `<span class="need ok">${icon('coin', 26)}+${state.day.coins}</span>` : ''}</p></div><div><h3>Waiting for tomorrow</h3><ul class="wait">${waiting()
         .map(([k, s]) => `<li>${icon(k, 26)}${s}</li>`)
         .join(
           '',
-        )}</ul>${dry ? `<p class="hint">${dry} plant${dry > 1 ? 's are' : ' is'} still dry. ${dry > 1 ? 'They wait' : 'It waits'} a day, nothing is lost.</p>` : ''}<p>${btn('sleep', 'Sleep', false, true)}</p>`,
+        )}</ul>${dry ? `<p class="hint">${dry} plant${dry > 1 ? 's are' : ' is'} still dry. ${dry > 1 ? 'They' : 'It'} can wait.</p>` : ''}</div></div><div class="foot">${btn('sleep', 'Sleep', false, true)}</div>`,
       () => {
         host.closeModal();
         host.fade(() => dawn(false));
       },
-      'Not yet',
     );
   }
   function dawn(late) {
@@ -869,7 +1002,13 @@ const DAY = (() => {
     take,
     has,
     gain,
-    row,
+    icon,
+    panel,
+    shelf,
+    about,
+    tabs,
+    tab,
+    finds,
     btn,
     parts,
     all,

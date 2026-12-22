@@ -14,7 +14,7 @@ test(
       game.player.x = game.DECOR.zone(r).x0 + 230;
     });
     await wait(1000);
-    await click('#bBuild');
+    await t.menu('#bDeco');
     await t.settle();
     ok(await E(() => !!game.decorZone), 'Decorate opens in the kitchen');
     const table = await thing('kitchen', 'table'),
@@ -54,7 +54,7 @@ test(
     ok((await E(() => game.DAY.state.day.u?.spice)) === 1, 'spice from the jars');
     await E(() => (game.DAY.state.inv.soup = 1));
     await use('kitchen', 'table', 8);
-    await click('button[data-a=soup]');
+    await t.act('put soup');
     ok(
       (await E(() => game.DECOR.list(game.ship.rooms[0]).find(o => o.i === 'table').h)) === 'soup',
       'soup on the table',
@@ -82,7 +82,7 @@ test(
     });
     await wait(700);
     await use('deck', 'toolbox');
-    await click('button[data-a=stool]');
+    await t.act('make stool');
     ok(await E(() => game.DECOR.stock('stool') === 2 && game.DAY.state.inv.wood === 3), 'make a stool');
     await click('#mClose');
     await use('deck', 'deckchair');

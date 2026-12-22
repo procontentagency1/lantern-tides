@@ -482,15 +482,19 @@ const DECOR = (() => {
           if (r === 'deck') host.redraw();
           return host.save();
         }
-        const L = host.goods();
-        host.open(
-          `<h2>${D(o).n}</h2><p>${D(o).meal ? 'Leave a cooked dish here overnight and it becomes tomorrow’s breakfast: extra energy in the morning.' : 'Show off a good find, or keep it close at hand.'}</p>${L.length ? L.map(k => host.row(k, '', host.btn(k, 'Put here'))).join('') : '<p>Your bag has nothing to put here yet.</p>'}`,
-          k => {
+        host.panel(
+          'put',
+          () => {
+            const L = host.goods().map(k => ({ k, n: host.has(k), dim: D(o).meal && !host.dish(k) }));
+            return `<h2>${D(o).n}</h2><p>${D(o).meal ? 'A dish left here overnight is tomorrow’s breakfast: extra energy in the morning.' : 'Show off a good find, or keep it close at hand.'}</p>${L.length ? host.shelf('put', L, k => host.about(k, D(o).meal ? (host.dish(k) ? 'A fine breakfast' : 'Not a dish, but it looks nice') : 'It stays where you can see it', host.btn('put ' + k, 'Put here', false, true))) : '<p>Your bag has nothing to put here yet.</p>'}`;
+          },
+          (v, k) => {
             host.take(k);
             o.h = k;
             if (r === 'deck') host.redraw();
             host.save();
             host.close();
+            return true;
           },
         );
       },
@@ -499,28 +503,31 @@ const DECOR = (() => {
       s: 'Open ' + ({ nightstand: 'the drawer', basket: 'the basket' }[o.i] || 'the crate'),
       act: 'reach',
       f: () => {
-        const go = () => {
-          const B = (o.b ||= {}),
-            L = host.goods(true),
-            C = Object.keys(B);
-          host.open(
-            `<h2>${D(o).n}</h2><h3>In here</h3>${C.length ? C.map(k => host.row(k, `${B[k]} inside`, host.btn('out ' + k, 'Take'))).join('') : '<p>Empty.</p>'}<h3>In your bag</h3>${L.length ? L.map(k => host.row(k, '', host.btn('in ' + k, 'Put in'))).join('') : '<p>Nothing.</p>'}`,
-            a => {
-              const [v, k] = a.split(' '),
-                n = v === 'in' ? host.has(k) : B[k];
-              if (v === 'in') {
-                host.take(k, n);
-                B[k] = (B[k] || 0) + n;
-              } else {
-                host.give(k, n);
-                delete B[k];
-              }
-              host.save();
-              go();
-            },
-          );
-        };
-        go();
+        const B = (o.b ||= {});
+        host.panel(
+          'chest',
+          () => {
+            const inside = Object.keys(B).map(k => ({ k, n: B[k] })),
+              mine = host.goods(true).map(k => ({ k, n: host.has(k) }));
+            const part = (L, v, s, none) =>
+              `${L.length ? host.shelf('chest', L, k => host.about(k, s === 'Take' ? `${B[k]} in here` : `${host.has(k)} in your bag`, host.btn(`${v} ${k}`, s, false, true))) : `<p>${none}</p>`}`;
+            return `<h2>${D(o).n} ${host.tabs('chest', TABS)}</h2>${
+              host.tab('chest', TABS) === 'in'
+                ? part(inside, 'out', 'Take', 'Empty. Put something in from your bag.')
+                : part(mine, 'in', 'Put in', 'Your bag is empty.')
+            }`;
+          },
+          (v, k) => {
+            if (v === 'in') {
+              const n = host.has(k);
+              host.take(k, n);
+              B[k] = (B[k] || 0) + n;
+            } else {
+              host.give(k, B[k]);
+              delete B[k];
+            }
+          },
+        );
       },
     }),
     plant: (r, o) => ({
@@ -573,22 +580,39 @@ const DECOR = (() => {
   };
   const saves = () => has('barrel', 'deck') || host.ship.rooms.some(r => r.t === 'greenhouse' && has('barrel', r));
   function craft() {
-    host.open(
-      `<h2>Make something</h2><p>Finished things go into your Decorate list.</p>${Object.entries(CRAFT)
-        .map(
-          ([i, need]) =>
-            `<div class="row">${thumb(i, 46)}<div><b>${THINGS[i].n}${stock(i) ? ` <small>×${stock(i)}</small>` : ''}</b><small>${HINT[THINGS[i].do] || ''}</small><div>${host.parts(need)}</div></div><span>${host.btn(i, 'Make', !host.all(need), true)}</span></div>`,
-        )
-        .join('')}`,
-      i => {
+    host.panel(
+      'craft',
+      () =>
+        `<h2>Make something</h2>${host.shelf(
+          'craft',
+          Object.keys(CRAFT).map(k => ({
+            k,
+            n: stock(k),
+            name: THINGS[k].n,
+            art: thumb(k, 40),
+            dim: !host.all(CRAFT[k]),
+          })),
+          k =>
+            host.about(
+              k,
+              HINT[THINGS[k].do] || 'For a room or the deck',
+              host.btn('make ' + k, 'Make', !host.all(CRAFT[k]), true),
+              host.parts(CRAFT[k]),
+              THINGS[k].n,
+              thumb(k, 50),
+            ),
+        )}`,
+      (v, i) => {
         for (const [k, n] of Object.entries(CRAFT[i])) host.take(k, n);
         put({ i });
-        host.save();
-        host.toast(`${THINGS[i].n} made. Place it with Decorate.`);
-        craft();
+        host.toast(`${THINGS[i].n} made. Place it with Decorate, in the menu.`);
       },
     );
   }
+  const TABS = [
+    ['in', 'In here'],
+    ['bag', 'Your bag'],
+  ];
   const HINT = {
     sit: 'Rest here to get energy back',
     put: 'Holds things; a dish on a table is breakfast',

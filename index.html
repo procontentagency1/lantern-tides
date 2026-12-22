@@ -20,28 +20,40 @@
   <body>
     <canvas id="game" tabindex="0" aria-label="Lantern Tides, game area"></canvas>
 
-    <div id="top">
-      <div id="voyage" class="sign" aria-label="Boat position"><div id="track"></div></div>
-      <div id="info" class="sign">
-        <span><span id="dayN">Day 1</span> · <span id="clock">06:30</span></span
-        ><span id="energy" role="img"><i></i></span
-        ><span class="coin"><i class="ic ci"></i><span id="coins">0</span></span>
-      </div>
-      <div id="btns">
-        <button id="bBag" class="sign">Bag</button>
-        <button id="bBuild" class="sign">Arrange</button>
-        <button id="bFull" class="sign" hidden>Full screen</button>
-        <button id="bHelp" class="sign" aria-label="Controls help">?</button>
-      </div>
+    <!-- what is always there: a pocket watch, a star, a bag, a menu. docs/UI.md says why -->
+    <div id="hud">
+      <button id="status" aria-expanded="false" aria-label="Day, energy, and coins">
+        <canvas id="dial" width="156" height="156"></canvas>
+        <span class="slip" id="info"
+          ><span class="when"><b id="clock">06:30</b><small id="dayN">Day 1</small></span
+          ><span id="energy" role="img"><i class="sg cup"></i><b id="energyN">60</b></span
+          ><span class="coin"><i class="ic ci"></i><b id="coins">0</b></span></span
+        >
+      </button>
+      <button id="goal" aria-expanded="false" aria-label="Current goal">
+        <span class="disc"><i class="ic st"></i></span><span class="slip"><span id="goalS"></span></span>
+      </button>
     </div>
+    <div id="btns">
+      <button id="bBag" class="disc" aria-label="Bag" title="Bag (I)"><i class="sg bag"></i></button>
+      <button id="bMenu" class="disc" aria-label="Menu" title="Menu" aria-expanded="false">
+        <i class="sg menu"></i>
+      </button>
+    </div>
+    <nav id="menu" class="sign" hidden aria-label="Menu">
+      <button id="bLog"><i class="sg book"></i>Logbook</button>
+      <button id="bMap"><i class="sg map"></i>Sea map</button>
+      <button id="bDeco"><i class="sg chair"></i>Decorate</button>
+      <button id="bBuild"><i class="sg house"></i>Rooms</button>
+      <button id="bFull" hidden><i class="sg full"></i>Full screen</button>
+      <button id="bHelp"><i class="sg help"></i>Help</button>
+    </nav>
 
-    <button id="goal" class="sign" aria-label="Current goal, opens the journal">
-      <i class="ic st"></i><span id="goalS"></span>
-    </button>
+    <div id="toast" class="say" role="status"></div>
 
-    <div id="toast" class="sign" role="status"></div>
-
-    <div id="helm" class="sign" hidden>
+    <div id="voyage" class="say" hidden aria-label="Boat position"><div id="track"></div></div>
+    <div id="helm" hidden>
+      <button id="stop" class="disc" aria-label="Stop the boat" title="Stop (S)"><i class="sg anchor"></i></button>
       <div
         id="lever"
         role="slider"
@@ -52,41 +64,51 @@
       >
         <span>◄</span><span>►</span><b id="knob"></b>
       </div>
-      <div id="hrow">
-        <strong id="gear">Stopped</strong><button id="stop">Stop</button><button id="helmOut">Let go</button>
-      </div>
+      <button id="helmOut" class="disc" aria-label="Let go of the helm" title="Let go (E)">
+        <i class="sg step"></i>
+      </button>
     </div>
 
-    <section id="build" hidden aria-label="Arrange the boat">
-      <div id="bBar" class="sign">
-        <strong id="bMsg">Drag a room to move it.</strong>
-        <span class="grow"></span>
-        <button id="bStore" disabled>Put in storage</button>
-        <button id="bUndo" disabled>Undo</button>
-        <button id="bDeck">Decorate the deck</button>
-        <button id="bHull">Lengthen the hull</button>
-        <button id="bReset">First layout</button>
-        <button id="bDone" class="go">Done</button>
+    <section id="build" class="editor" hidden aria-label="Arrange the boat">
+      <div id="bBar" class="tools">
+        <span id="bMsg" class="say">Drag a room to move it.</span>
+        <button id="bStore" class="disc" disabled aria-label="Put in storage" title="Put in storage">
+          <i class="sg crate"></i>
+        </button>
+        <button id="bUndo" class="disc" disabled aria-label="Undo" title="Undo"><i class="sg undo"></i></button>
+        <button id="bMore" class="disc" aria-label="More" title="More" aria-expanded="false">
+          <i class="sg more"></i>
+        </button>
+        <button id="bDone" class="disc ok" aria-label="Done" title="Done"><i class="sg check"></i></button>
+        <div id="bTray" class="sign" hidden>
+          <button id="bHull"><i class="sg hull"></i><span>Longer hull</span></button>
+          <button id="bReset"><i class="sg reset"></i><span>First layout</span></button>
+        </div>
       </div>
-      <div id="palette" class="sign"></div>
+      <button id="bFold" class="fold" aria-label="Show or hide the rooms in storage"><i class="sg crate"></i></button>
+      <div id="palette" class="drawer"></div>
     </section>
 
-    <section id="deco" hidden aria-label="Decorate">
-      <div id="dBar" class="sign">
-        <strong id="dMsg">Drag anything to move it.</strong>
-        <span class="grow"></span>
-        <button id="dTurn" disabled>Turn</button>
-        <button id="dStore" disabled>Put away</button>
-        <button id="dUndo" disabled>Undo</button>
-        <button id="dDone" class="go">Done</button>
+    <section id="deco" class="editor" hidden aria-label="Decorate">
+      <div id="dBar" class="tools">
+        <span id="dMsg" class="say">Drag anything to move it.</span>
+        <button id="dStore" class="disc" disabled aria-label="Put away" title="Put away">
+          <i class="sg crate"></i>
+        </button>
+        <button id="dTurn" class="disc" disabled aria-label="Turn around" title="Turn around">
+          <i class="sg turn"></i>
+        </button>
+        <button id="dUndo" class="disc" disabled aria-label="Undo" title="Undo"><i class="sg undo"></i></button>
+        <button id="dDone" class="disc ok" aria-label="Done" title="Done"><i class="sg check"></i></button>
       </div>
-      <div id="dlist" class="sign"></div>
+      <button id="dFold" class="fold" aria-label="Show or hide the things in store"><i class="sg crate"></i></button>
+      <div id="dlist" class="drawer"></div>
     </section>
 
     <div id="modal" hidden>
-      <div class="sign" role="dialog" aria-modal="true">
+      <div class="sign" role="dialog" aria-modal="true" tabindex="-1">
         <div id="mBody"></div>
-        <button id="mClose" class="go">Close</button>
+        <button id="mClose" class="disc" aria-label="Close"><i class="sg cross"></i></button>
       </div>
     </div>
     <div id="load">

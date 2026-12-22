@@ -60,7 +60,7 @@ test('day-3', async (t, open) => {
   await wait(500);
   await enter('kitchen');
   await use('kitchen', 'stove');
-  await click('button[data-a="cook stew"]');
+  await t.act('cook stew');
   await wait(2600);
   await E(() => Object.assign(game.player, { room: null, on: 'land', x: 200, y: 591 }));
   await wait(500);

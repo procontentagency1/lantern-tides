@@ -9,7 +9,7 @@ let decorZone = null,
   decorUndo = [];
 const decorMessage = (s, bad) => {
   $('dMsg').textContent = s;
-  $('dBar').classList.toggle('bad', !!bad);
+  $('dMsg').classList.toggle('bad', !!bad);
 };
 const thingName = o => DECOR.THINGS[o.i].n;
 function setDecorate(r) {
@@ -23,13 +23,12 @@ function setDecorate(r) {
   decorZone = r;
   document.body.classList.toggle('building', !!r);
   $('deco').hidden = !r;
+  $('deco').classList.remove('folded', 'moving');
   if (r) {
     DECOR.list(r);
     toastTime = 0.01;
     ship.thr = 0;
-    decorMessage(
-      touch ? 'Drag anything. Tap a thing below to take it out.' : 'Drag anything. Click a thing below to take it out.',
-    );
+    decorMessage('Drag anything. Take more out of the drawer below.');
     fillShelf();
   } else {
     shipDirty = true;
@@ -47,12 +46,13 @@ function fillShelf() {
   for (const i of L) {
     const b = document.createElement('button');
     b.className = 'card';
-    b.innerHTML = `${DECOR.thumb(i, 54)}<small>${DECOR.THINGS[i].n}${DECOR.stock(i) > 1 ? ` (${DECOR.stock(i)})` : ''}</small>`;
+    b.innerHTML = `${DECOR.thumb(i, innerHeight < 520 ? 36 : 54)}<small>${DECOR.THINGS[i].n}${DECOR.stock(i) > 1 ? ` ×${DECOR.stock(i)}` : ''}</small>`;
     $('dlist').append(b);
     b.onclick = () => takeOut(i);
   }
   $('dTurn').disabled = $('dStore').disabled = !selectedThing;
   $('dUndo').disabled = !decorUndo.length;
+  $('deco').style.setProperty('--shelf', $('dlist').offsetHeight + 'px');
 }
 /* out of store: into the free spot nearest the middle of the view */
 function takeOut(i) {
@@ -104,6 +104,7 @@ function moveThing(cx, cy) {
   }
   thingDrag.err = DECOR.blocked(Z, o, [o, ...thingDrag.up.map(u => u[0])]);
   thingDrag.moved = true;
+  $('deco').classList.add('moving');
   decorMessage(thingDrag.err || thingName(o), !!thingDrag.err);
   if (decorZone === 'deck') shipDirty = true;
 }
@@ -154,6 +155,7 @@ const dropThing = e => {
   if (!thingDrag || !e.isPrimary) return;
   const d = thingDrag;
   thingDrag = null;
+  $('deco').classList.remove('moving');
   if (!d.moved) {
     decorUndo.pop();
     return fillShelf();

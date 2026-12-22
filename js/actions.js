@@ -119,15 +119,6 @@ const enterRoom = r => {
 };
 const USE = {
   ...DAY.use,
-  map: () => ({
-    s: 'Look at the map',
-    f: () =>
-      openModal(
-        `<h2>Sea map</h2><dl>${PORTS.map(q => {
-          const d = Math.round((portX(q) - ship.x) / 100);
-          return `<dt>${q.name}</dt><dd>${Math.abs(d) < 5 ? 'You are here' : `${Math.abs(d)} miles to the ${d < 0 ? 'left' : 'right'}`}</dd>`;
-        }).join('')}</dl>`,
-      ),
-  }),
+  map: () => ({ s: 'Look at the map', f: () => openMap() }),
   build: () => ({ s: 'Arrange the boat', f: () => setArrange(true) }),
 };

@@ -18,6 +18,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | Every decision, with its reason | `docs/DECISIONS.md` (Indonesian) | Ardy decides something |
 | Shapes, names, recipes, past mistakes in the code | `docs/CODE.md` | The code's shapes change |
 | Pictures, people, movement, light | `docs/ART.md` | The kit or the style changes |
+| Everything on the screen that is not the world: signs, pages, icons | `docs/UI.md` | A sign or page is added or changes |
 | What changed for players | `CHANGELOG.md` | In the same commit as the change |
 
 | Task | Read besides the two above |
@@ -25,6 +26,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | A bug | `docs/CODE.md`, the file in question, its test |
 | A new system or item | The section in `docs/DESIGN.md`, `docs/CODE.md` |
 | Pictures or movement | `docs/ART.md` |
+| Buttons, pages, icons | `docs/UI.md` |
 | "What next?" | `docs/PLAN.md` |
 
 ## The owner and the goal
@@ -43,7 +45,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 - Friendship only, no romance. Grandpa Wren is the grandfather; his letters are real, and no ghosts appear.
 - No alcohol, pork, gambling, amulets, or worshipped creatures. **Ardy reviews every line that touches faith.**
 - Names, creatures, and art are original. Other games are references for feeling only.
-- One main goal on screen. A new system may not make the first day harder to understand.
+- **The screen stays quiet:** four round signs, nothing else without a reason (`docs/UI.md`). One main goal on screen. A new system may not make the first day harder to understand.
 - The design continues from Ardy's earlier game, Halcyon Drift. Its decisions hold unless `DESIGN.md` says otherwise. That is a separate repository: do not change it from here.
 
 ## How it is built
@@ -101,6 +103,7 @@ node tests/run.js day touch    only files whose name contains a word
 node tests/day-1.test.js pc    one file on one device
 V=1 node tests/run.js doors    print passed checks too
 node tests/scenes.js beds pot  not a test: the hero at work in the game, eight moments in a row
+node tests/ui.js flat tall pc  not a test: every sign and page on one sheet per device
 ```
 
 - They play the real game with taps and keys. Screenshots land in `tests/out/`: look at them after any visual change.

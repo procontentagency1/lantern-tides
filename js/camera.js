@@ -14,6 +14,7 @@ function resizeCanvas() {
 }
 addEventListener('resize', resizeCanvas);
 resizeCanvas();
+const drawerHeight = (editor, drawer) => ($(editor).classList.contains('folded') ? 0 : $(drawer).offsetHeight);
 function moveCamera(dt, snap) {
   const s0 = screenH / VIEW_H,
     wide = 1600 * s0 <= screenW * 1.02;
@@ -25,13 +26,15 @@ function moveCamera(dt, snap) {
     fit = w => screenW / (w * s0); // fit(w): zoom that shows w units across
   if (arranging) {
     // ship sits in the space above the panel
-    const room = (innerHeight - $('build').offsetHeight - 24) * px0;
+    const top = $('bBar').offsetHeight + 14,
+      low = drawerHeight('build', 'palette') + 10,
+      room = (innerHeight - top - low) * px0;
     z = Math.min(1, fit(910 + extW()), room / (680 * s0));
     tx = mid;
-    ty = 30 + VIEW_H / z / 2;
+    ty = 30 + VIEW_H / z / 2 - (top * px0) / (s0 * z);
   } else if (decorZone === 'deck') {
-    const top = small ? 44 : 60,
-      low = $('deco').offsetHeight + 20;
+    const top = 60,
+      low = drawerHeight('deco', 'dlist') + 14;
     z = Math.min(1.5, fit(bowX() - sternX + 70));
     tx = mid;
     ty = DECK + 40 - ((innerHeight / 2 - low) * px0) / (s0 * z);
@@ -39,9 +42,8 @@ function moveCamera(dt, snap) {
   } else if (decorZone || player.room) {
     // the open room fills what the signs leave free; on a narrow screen it follows the hero
     const q = DECOR.frame(decorZone || player.room),
-      top = decorZone ? (small ? 46 : 20) : $('goal').offsetTop + $('goal').offsetHeight + 8,
-      low = decorZone ? (small ? 0 : $('deco').offsetHeight + 16) : 8,
-      down = decorZone && small ? $('deco').offsetHeight + 12 : low;
+      top = decorZone ? $('dBar').offsetHeight + 14 : small ? 8 : $('hud').offsetHeight + 18, // on its side the signs stand beside the room
+      down = decorZone ? drawerHeight('deco', 'dlist') + 8 : 8;
     const css = Math.min(
       (innerHeight - top - down) / (q.h + 8),
       Math.max(innerWidth / (q.w + 24), decorZone ? 0 : innerWidth / 300),
