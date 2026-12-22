@@ -11,7 +11,7 @@
 
 ## Next
 
-1. Open the Pages address on Ardy's phone: the game starts, a save survives a reload, nothing is missing. If the address does not work: repository Settings, Pages, Source: **GitHub Actions**.
+1. Ardy tries the Pages address on a real phone. Checked so far on 22 December 2026, in Chromium that imitates a phone and a PC: it starts in about 2 seconds, nothing is missing, and a save survives a reload.
 2. **Release 1, one style:** first paint one bed in the game and try it on Ardy's phone (`docs/PLAN.md`), then the packer, the recipe families, then every room, thing, and icon. Order and rules are in `docs/PLAN.md`.
 
 ## Start a new conversation
@@ -64,7 +64,7 @@ Prompts Ardy can paste into any AI:
 |---|---|
 | Code, documents, tests | https://github.com/procontentagency1/lantern-tides (public) |
 | The game | https://procontentagency1.github.io/lantern-tides/, published from `main` by GitHub Actions |
-| Old preview | A private Claude artifact. Not updated any more once the Pages address works |
+| Old preview | A private Claude artifact. Retired: not updated any more |
 
 The repository is **public**: never put saves, personal details, or keys in it.
 
