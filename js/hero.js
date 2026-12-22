@@ -106,6 +106,8 @@ const makeFigure = ART => {
     SHIN = 20.6,
     UP = 13.85,
     LOW = 8.1,
+    ELBOW = 9.3, // from the shoulder to the elbow inside the sleeve
+    FORE = 14.2, // from there to the hand
     CHEST = 20.4,
     SH = 9.4,
     RUNG = 21.3;
@@ -144,6 +146,12 @@ const makeFigure = ART => {
     'g1',
     'd0', // elbow: 0 out to the side, 1 hanging down
     'd1',
+    'b0', // the elbow inside the sleeve: 0 straight down to the cuff, 1 bent, for whatever is held or folded before the body
+    'b1',
+    'e0', // that elbow: 0 close to the ribs, 1 out to the side
+    'e1',
+    'c0', // the hand: 1 closed round something, thumb up, seen from its back
+    'c1',
   ];
   const blank = () => ({
     hf: 0,
@@ -178,6 +186,12 @@ const makeFigure = ART => {
     g1: 0.3,
     d0: 0,
     d1: 0,
+    b0: 0,
+    b1: 0,
+    e0: 0,
+    e1: 0,
+    c0: 0,
+    c1: 0,
   });
   /* hips always turn some way against the shoulders; walking adds its own on top */
   const hipTurn = o => (o.ht - o.twist * 0.4) * D;
@@ -619,6 +633,17 @@ const makeFigure = ART => {
     o[`h${i}u`] = mix(o[`h${i}u`], u + 0.08 * (f * C - l * S), e);
     o[`d${i}`] = e;
   };
+  const near = () => (s.yaw < 0 ? 1 : 0); // the arm on our side when he stands sideways
+  /* an arm bent before the body: hand i goes to forward f, across l, up u; x = elbow out to the side; g = how far the hand is closed */
+  const fore = (o, i, f, l, u, e, x = 0, g = null) => {
+    o[`h${i}f`] = mix(o[`h${i}f`], f, e);
+    o[`h${i}l`] = mix(o[`h${i}l`], l, e);
+    o[`h${i}u`] = mix(o[`h${i}u`], u, e);
+    o[`b${i}`] = mix(o[`b${i}`], 1, e);
+    o[`e${i}`] = mix(o[`e${i}`], x, e);
+    o[`c${i}`] = mix(o[`c${i}`], 1, e);
+    if (g != null) o[`g${i}`] = mix(o[`g${i}`], g, e);
+  };
   const ACTS = {
     door: {
       d: 0.95,
@@ -662,14 +687,18 @@ const makeFigure = ART => {
       f(o, t) {
         const e = sm(t / 0.15) * (1 - sm((t - 0.85) / 0.15)),
           q = t * 1.9 * 9;
-        o.h1f = mix(o.h1f, 16 + 3 * cos(q), e);
-        o.h1l = mix(o.h1l, 8 + 3.5 * sin(q), e);
-        o.h1u = mix(o.h1u, 57 + sin(q), e);
-        o.h0f = mix(o.h0f, 13, e);
-        o.h0l = mix(o.h0l, -9, e);
-        o.h0u = mix(o.h0u, 53, e);
+        // the spoon is in the hand that shows past his back
+        const i = near(),
+          j = 1 - i,
+          w = i ? 1 : -1;
+        o[`h${i}f`] = mix(o[`h${i}f`], 16 + 2.5 * cos(q), e);
+        o[`h${i}l`] = mix(o[`h${i}l`], w * (11.5 + 2 * sin(q)), e);
+        o[`h${i}u`] = mix(o[`h${i}u`], 57 + sin(q), e);
+        o[`h${j}f`] = mix(o[`h${j}f`], 7, e); // the other rests on the edge of the stove, its elbow clear of the back
+        o[`h${j}l`] = mix(o[`h${j}l`], -w * 16, e);
+        o[`h${j}u`] = mix(o[`h${j}u`], 48.5, e);
         o.g0 = o.g1 = mix(0.3, 0.95, e);
-        o.d0 = o.d1 = e;
+        o[`d${i}`] = e;
         o.lean += 0.13 * e;
         o.nod += 0.22 * e;
         o.roll += 0.02 * sin(q) * e;
@@ -687,10 +716,14 @@ const makeFigure = ART => {
           q = sin(t * 14) * 0.6,
           to = s.aim || { x: 30 * s.side, u: 47 },
           up = to.u > 84 ? 1 : 0,
-          u = up ? 80 : cl(to.u + 25, 54, 78),
-          x = s.side * cl(abs(to.x) - 13, 6, 21);
-        meet(o, 1, x, u + q, null, 72, e, 6);
-        meet(o, 0, x - s.side * 7, u - 9 + q, null, 72, e, -6);
+          u = up ? 78 : cl(to.u + 22, 52, 76),
+          x = s.side * cl(abs(to.x) - 13, 6, 21),
+          i = near(),
+          l = i ? 6 : -6;
+        // the hand on our side has the handle, the other steadies the can from beyond
+        meet(o, i, x, u + q, null, 72, e, l);
+        meet(o, 1 - i, x - s.side * 2, u - 9 + q, null, 72, e, -l);
+        for (const n of [0, 1]) ((o[`b${n}`] = o[`c${n}`] = e), (o[`e${n}`] = 0.2 * e));
         o.g0 = o.g1 = mix(0.3, 0.95, e);
         o.lean += (0.12 - 0.12 * up) * e;
         o.hu += (1.2 * up - 1.2) * e;
@@ -718,9 +751,11 @@ const makeFigure = ART => {
         o.a1u += 2.5 * c;
         o.a1p -= 0.4 * c;
         for (const i of [0, 1]) {
-          o[`h${i}f`] = mix(mix(o[`h${i}f`], 23, c), 12, up);
-          o[`h${i}l`] = mix(mix(o[`h${i}l`], i ? 5 : -5, c), i ? 5 : -5, up);
-          o[`h${i}u`] = mix(mix(o[`h${i}u`], 15 + tug, c), 66, up);
+          o[`h${i}f`] = mix(o[`h${i}f`], 23, c);
+          o[`h${i}l`] = mix(o[`h${i}l`], i ? 5 : -5, c);
+          o[`h${i}u`] = mix(o[`h${i}u`], 15 + tug, c);
+          o[`c${i}`] = c;
+          fore(o, i, 13, i ? 4 : -4, 56, up, 0.2); // up before the chest, to look at it
         }
       },
     },
@@ -855,9 +890,8 @@ const makeFigure = ART => {
       f(o, t) {
         const e = sm(t / 0.16) * (1 - sm((t - 0.78) / 0.22)),
           q = sin(t * 26) * 4.5;
-        o.h1l = mix(o.h1l, 22 + q, e);
-        o.h1u = mix(o.h1u, 79 - q * 0.3, e);
-        o.h1f = mix(o.h1f, 7, e);
+        fore(o, 1, 6, 23.5 + q, 79 - q * 0.3, e, 0.9);
+        o.c1 = 0;
         o.roll -= 0.05 * e;
         o.nod -= 0.05 * e;
         o.hu += 0.5 * e;
@@ -924,13 +958,9 @@ const makeFigure = ART => {
         const i = s.yaw < 0 ? 1 : 0,
           j = 1 - i,
           q = i ? -1 : 1;
-        o[`h${i}f`] = mix(o[`h${i}f`], 11, e);
-        o[`h${i}l`] = mix(o[`h${i}l`], 5 * q, e);
-        o[`h${i}u`] = mix(o[`h${i}u`], 57 + b, e);
-        o[`h${j}f`] = mix(o[`h${j}f`], 12.5, e);
-        o[`h${j}l`] = mix(o[`h${j}l`], -5 * q, e);
-        o[`h${j}u`] = mix(o[`h${j}u`], 54.5 + b, e);
-        o.g0 = o.g1 = mix(0.3, 0.6, e);
+        fore(o, i, 4.5, 5.4 * q, 57 + b, e, 0.3);
+        fore(o, j, 7, -5.6 * q, 56 + b, e, 0.3);
+        o.g0 = o.g1 = mix(0.3, 0.5, e);
         o.lean -= 0.03 * e;
         o.hl += 0.7 * e;
         o.roll += 0.02 * e;
@@ -945,10 +975,7 @@ const makeFigure = ART => {
           up = bell((t - 0.4) / 0.25);
         for (const i of [0, 1]) {
           const q = i ? 1 : -1;
-          o[`h${i}f`] = mix(o[`h${i}f`], 9, e);
-          o[`h${i}l`] = mix(o[`h${i}l`], q * 7, e);
-          o[`h${i}u`] = mix(o[`h${i}u`], 57 + up, e);
-          o[`g${i}`] = mix(0.3, 0.9, e);
+          fore(o, i, 7, q * 5.2, 56.5 + up, e, 0.4, 0.85);
           o[`a${i}p`] -= 0.16 * up * e; // up on the toes for a moment
           o[`a${i}u`] += 1.2 * up * e;
         }
@@ -962,10 +989,8 @@ const makeFigure = ART => {
       gaze: t => 30 * bell((t - 0.2) / 0.5),
       f(o, t) {
         const e = sm(t / 0.14) * (1 - sm((t - 0.84) / 0.16));
-        o.h1f = mix(o.h1f, 1, e);
-        o.h1l = mix(o.h1l, 9.5, e);
-        o.h1u = mix(o.h1u, 48.5, e);
-        o.g1 = mix(0.3, 0.7, e);
+        fore(o, 1, 1, 9.8, 48.5, e, 1, 0.7);
+        o.c1 = 0; // open, pressed on the hip
         o.hl -= 1.3 * e;
         o.roll -= 0.045 * e;
       },
@@ -986,9 +1011,8 @@ const makeFigure = ART => {
       at: 2,
       f(o, t) {
         const e = sm(t / 0.25) * (1 - sm((t - 0.75) / 0.25));
-        o.h1f = mix(o.h1f, 9, e);
-        o.h1l = mix(o.h1l, 14.5, e);
-        o.h1u = mix(o.h1u, 82, e);
+        fore(o, 1, 9, 14.5, 82, e, 1);
+        o.c1 = 0;
         o.nod += 0.1 * bell(t);
         if (t > 0.4 && t < 0.6) hat.v += 0.12;
       },
@@ -1000,9 +1024,8 @@ const makeFigure = ART => {
         const e = sm(t / 0.3) * (1 - sm((t - 0.75) / 0.25));
         for (const i of [0, 1]) {
           const q = i ? 1 : -1;
-          o[`h${i}f`] = mix(o[`h${i}f`], -5, e);
-          o[`h${i}l`] = mix(o[`h${i}l`], q * 12.5, e);
-          o[`h${i}u`] = mix(o[`h${i}u`], 47, e);
+          fore(o, i, -3.5, q * 11, 47.8, e, 0.7);
+          o[`c${i}`] = 0;
         }
         o.lean -= 0.11 * e;
         o.nod -= 0.06 * e;
@@ -1200,7 +1223,7 @@ const makeFigure = ART => {
       want === 180 || want === -180
         ? want * 0.97
         : kind === 'wIdle'
-          ? want * 0.8 + (env.gaze != null && !cur ? env.gaze * 62 - want * 0.8 : s.look)
+          ? want * 0.8 + (env.gaze != null && !cur ? env.gaze * 62 - want * 0.8 : cur ? 0 : s.look)
           : want * 0.8;
     if (ac && ac.A.gaze && env.gaze == null) hw = want * 0.8 + ac.A.gaze(cl(ac.t, 0, 1)) * dir;
     if (abs(want) > 180) hw = sign(want) * (360 - (360 - abs(want)) * 0.8); // over his back: the head turns to the same side as the body
@@ -1220,6 +1243,7 @@ const makeFigure = ART => {
               : kind === 'wHelm'
                 ? helm(ship.thr)
                 : idle(s.t);
+    if (W && kind !== 'wIdle' && kind !== 'wClimb' && kind !== 'wHelm') W.carry(o, (o.hu - HIP) * 1.6);
     if (cur && cur.aim) s.aim = cur.aim();
     if (ac) ac.A.f(o, cl(ac.t, 0, 1));
     const tag = kind + (ac ? ac.A.d : ''),
@@ -1426,9 +1450,35 @@ const makeFigure = ART => {
           sd * mix(mix(0.45, 2.4 - 2 * o['d' + i], s.wIdle), 0.3, s.wClimb),
           mix(-0.35 - 2 * o['d' + i], -1.5, s.wClimb),
         ]);
-      return { i, a: P3(a), e: P3(e), h: P3(h), w: -o['w' + i] * S, curl: o['g' + i], fw: o[`h${i}f`] - a[0] };
+      const b = o['b' + i],
+        q = {
+          i,
+          a: P3(a),
+          e: P3(e),
+          h: P3(h),
+          w: -o['w' + i] * S,
+          curl: o['g' + i],
+          fw: o[`h${i}f`] - a[0],
+          b,
+          clasp: o['c' + i],
+        };
+      if (b > 0.01) {
+        /* a true elbow: the same arm, folded inside the sleeve. The cuff then rides on the forearm */
+        const x = o['e' + i],
+          [j, w] = ik(a, [o[`h${i}f`], o[`h${i}l`] + skew, o[`h${i}u`]], ELBOW, FORE, [
+            mix(-0.5, -0.2, x),
+            sd * mix(0.2, 2.6, x),
+            mix(-1, -0.35, x),
+          ]),
+          t = (UP - ELBOW) / FORE + 0.06,
+          m = e.map((v, n) => mix(a[n], v, ELBOW / UP));
+        q.j = P3(m.map((v, n) => mix(v, j[n], b)));
+        q.e = P3(e.map((v, n) => mix(v, mix(j[n], w[n], t), b)));
+      }
+      return q;
     });
     s.hands = A.map(q => [q.h[0] * size, -q.h[1] * size]); // across and up from his feet: tests ask whether a hand meets the thing
+    s.elbows = A.map(q => (q.j || q.e).slice(0, 2).map((v, n) => (n ? -v : v) * size));
     const G = [0, 1]
       .map(i => {
         const a = hipJ(i),
@@ -1502,7 +1552,7 @@ const makeFigure = ART => {
       o.bend + o.lean * 0.5,
     );
     if (W) W.below(c, { pel, nk, hd, G, A, S, C, yaw: yt + pt * 0.9 });
-    const low = front.filter(q => rear || (q.h[1] < nk[1] - 6 && q.h[2] < 3));
+    const low = front.filter(q => rear || (!(s.prop && q.b > 0.05) && q.h[1] < nk[1] - 6 && q.h[2] < 3));
     if (rear) {
       for (const q of front) sleeveBehind(c, q);
       // the braces run over the shoulder, on top of where the sleeve begins
@@ -1516,13 +1566,10 @@ const makeFigure = ART => {
     } else for (const q of low) arm(c, q, false, S, C);
     if (W) W.around(c, { nk, hd, A, S, C, yaw: yt });
     head(c, hd, yh, tn, o, above);
-    for (const q of front) if (!low.includes(q)) arm(c, q, false, S, C);
-    if (s.prop && !away)
-      prop(
-        c,
-        A.map(q => q.h),
-        S,
-      );
+    const late = front.filter(q => !low.includes(q)),
+      holds = s.prop && !away;
+    if (holds) prop(c, A.map(q => q.h), S); // prettier-ignore
+    for (const q of late) arm(c, q, false, S, C);
     c.restore();
   }
   /* trousers: each painted leg is a strip of cloth bent along thigh and shin; a gusset joins the two down to the crotch, so they read as one garment */
@@ -1869,28 +1916,36 @@ const makeFigure = ART => {
   function armShape(q, S, C) {
     const { a, e, i } = q,
       h = C < -0.5 ? [mix(q.h[0], e[0], 0.5 * s.wClimb), q.h[1] - 5 * s.wClimb] : q.h, // on a ladder the hands point up the rails
-      m = hypot(h[0] - e[0], h[1] - e[1]) || 1,
-      d = [(h[0] - e[0]) / m, (h[1] - e[1]) / m],
-      k = C < -0.5 ? 1 : sm(abs(S) * 1.25 - 0.15),
+      x = h[0] - e[0] + (q.b || 0) * (i ? -2 : 2) * C, // a forearm that points at us still turns inward, so the hand never flips over
+      m = hypot(x, h[1] - e[1]) || 1,
+      d = [x / m, (h[1] - e[1]) / m],
+      j = q.j || e,
+      // a hanging sleeve is narrow at the top, where it grows out of the shirt. With the elbow out to the side its whole round shows
+      open = q.b ? q.b * sm((0.93 - (j[1] - a[1]) / (hypot(j[0] - a[0], j[1] - a[1]) || 1)) / 0.3) : 0,
+      turned = C < -0.5 ? 1 : sm(abs(S) * 1.25 - 0.15),
+      k = max(turned, open),
+      root = max(turned, open * 0.5), // it still starts beside the braces, not on them
       n = armKey(i, C),
       lo = Q['armLo' + n],
       hi = Q['armHi' + n];
     const tuck = n === 'L' ? 1.5 : 0,
-      g = limb(a, e, [e[0] + d[0] * 1.6, e[1] + d[1] * 1.6], 21, 0.8, t =>
+      g = limb(a, q.j || e, [e[0] + d[0] * 1.6, e[1] + d[1] * 1.6], 21, 0.8, t =>
         [
-          mix(-along(lo, t * 1.1) - tuck * sm(1 - t / 0.2), along(ARMSIDE, t), k),
-          mix(along(hi, t * 1.1), along(ARMSIDE, t), k),
+          mix(-along(lo, t * 1.1) - tuck * sm(1 - t / 0.2), along(ARMSIDE, t), mix(root, k, sm(t / 0.4))),
+          mix(along(hi, t * 1.1), along(ARMSIDE, t), mix(root, k, sm(t / 0.4))),
         ].map(v => thick * (C < -0.5 ? v * (1 - 0.3 * sm((t - 0.72) / 0.28)) : v)),
       );
-    g.r0 = mix(1.2, ARMSIDE[0], k) * thick;
+    g.r0 = mix(1.2, ARMSIDE[0], root) * thick;
     g.k = k;
+    g.open = open;
     g.n = n;
     g.up = abs(S) < 0.6 && d[1] < -0.1;
     g.f = m > 1.5 ? atan2(d[1], d[0]) : atan2(e[1] - a[1], e[0] - a[0]);
     return g;
   }
   /* the round of the shoulder is outlined under the shirt, so its line only shows where it stands clear of the body */
-  const hangs = (q, C, k) => C > 0.5 && k < 0.4 && q.e[1] - q.a[1] > 0.72 * hypot(q.e[0] - q.a[0], q.e[1] - q.a[1]);
+  const hangs = (q, C, k, e = q.j || q.e) =>
+    C > 0.5 && k < 0.4 && e[1] - q.a[1] > 0.72 * hypot(e[0] - q.a[0], e[1] - q.a[1]);
   function shoulderCap(c, q, S, C) {
     const { L, R, r0, k } = armShape(q, S, C);
     if (hangs(q, C, k)) return;
@@ -2133,7 +2188,17 @@ const makeFigure = ART => {
       for (let n = N + 1; n--; ) c.lineTo(...R[n]);
       c.closePath();
     };
-    const yc = yokeCurve(g, q, C);
+    const yc = yokeCurve(g, q, C),
+      beside = STRAP && g.open > 0.1 && C > 0.4 && !far;
+    if (beside) {
+      // the brace lies on the shoulder, and the sleeve begins beside it: nothing of the sleeve is painted there
+      const w = q.i ? -1 : 1;
+      c.save();
+      c.beginPath();
+      c.rect(-90, -160, 180, 220);
+      c.rect(a[0] + w * 0.6, a[1] - 7, w * 9, 7 + 7 * g.open);
+      c.clip('evenodd');
+    }
     c.fillStyle = far ? dim(SLEEVE) : SLEEVE;
     if (yc) {
       c.beginPath();
@@ -2217,11 +2282,12 @@ const makeFigure = ART => {
         c.stroke();
       }
     }
+    if (beside) c.restore();
     /* the wrist: the hand trails the forearm, turning inside the cuff */
     const rear = C < -0.5,
       th = rear ? (e[0] < 0 ? 1 : -1) : 0.85 * S - (q.i ? 0.6 : -0.6) * C,
       m = (th < 0 ? -1 : 1) * cl(abs(th) * 1.5, 0.72, 1),
-      flat = rear ? 0 : g.up ? 1 : sm((0.8 - abs(S)) / 0.14) * sm(s.wIdle * 1.1);
+      flat = (rear ? 0 : g.up ? 1 : sm((0.8 - abs(S)) / 0.14) * sm(s.wIdle * 1.1)) * (1 - sm(q.clasp * 2));
     if (flat < 0.98) {
       c.save();
       c.translate(e[0], e[1]);
@@ -2229,8 +2295,9 @@ const makeFigure = ART => {
       c.translate(0, 4);
       c.rotate(cl(q.w, -0.5, 0.5));
       c.translate(0, -4);
-      c.scale(1.1 * m, 1.04);
-      hand(c, q.curl, far, far && !rear && th * S > 0);
+      const up = q.clasp > 0.4 && abs(cos(g.f)) > 0.3;
+      c.scale(1.1 * (up ? (cos(g.f) > 0 ? 1 : -1) : m), 1.04);
+      hand(c, q.curl, far, far && !rear && !up && th * S > 0);
       c.restore();
     }
     if (flat > 0.02) {
@@ -3265,7 +3332,7 @@ const makeFigure = ART => {
     c.restore();
   }
   function prop(c, H, S) {
-    const h = H[1],
+    const h = H[s.prop === 'veg' ? 1 : near()],
       d = S < 0 ? -1 : 1,
       t = s.pt;
     c.save();

@@ -39,7 +39,7 @@ CLOTH = dict(
 
 # What is not said is as on the hero, whose every measure is 1. The build: size (of everything), leg and back (how long), girth (belly and hips), broad
 # (shoulders), limb (how thick the arms), calf (the legs below the knee; under a skirt they are stockings), head, face (cheeks), stoop.
-# mood: 1 cheerful, 0 calm, below 0 careful; brow: how heavy. stand: how the hands rest (STAND in js/wardrobe.js); hold: what is in them (HOLD);
+# mood: 1 cheerful, 0 calm, below 0 careful; brow: how heavy. stand: how empty hands rest (STAND in js/wardrobe.js); hold: what is in them (HOLD), which also says how;
 # habits: what they do with their time (ACTS in js/hero.js)
 PEOPLE = {
     'porter': dict(  # carries crates all day: big, broad, slow to hurry
@@ -54,30 +54,30 @@ PEOPLE = {
     ),
     'gran': dict(  # small and bent, and misses nothing
         size=0.82, leg=0.8, back=0.94, girth=1.16, broad=0.94, limb=0.92, calf=0.66, head=1.06, stoop=0.15, skin='fair', hair='grey', cut='bun',
-        glasses=1, mood=0.7, top='plum', long=1, skirt=('plum', 27), shawl='mustard', legs='ink', shoes='ink', hold='basket', stand='carry',
+        glasses=1, mood=0.7, top='plum', long=1, skirt=('plum', 27), shawl='mustard', legs='ink', shoes='ink', hold='basket',
         habits=['glance'],
     ),
     'florist': dict(  # long and light, like what she sells
         size=0.95, leg=1.08, back=0.98, girth=0.84, broad=0.8, limb=0.84, calf=0.62, head=0.96, face=0.97, skin='tan', hair='red', cut='braid', mood=0.6,
         hat=('straw', 'straw', 'teal'), top='white', dress='sage', skirt=('sage', 34), legs='brown', shoes='tan', lashes=1, freckles=1, hold='flowers',
-        stand='carry', habits=['glance'],
+        habits=['glance'],
     ),
     'kid': dict(
         size=0.7, leg=0.84, back=0.92, girth=1.0, broad=0.9, limb=0.94, head=1.26, face=1.04, skin='brown', hair='dark', cut='mop', mood=1, top='white',
-        stripes='navy', scarf='red', legs='slate', shoes='red', hold='boat', stand='carry', habits=['glance'],
+        stripes='navy', scarf='red', legs='slate', shoes='red', hold='boat', habits=['glance'],
     ),
     'clerk': dict(  # a beanpole behind a ledger
         size=1.0, leg=1.14, back=1.06, girth=0.82, broad=0.84, limb=0.84, calf=0.86, head=0.92, face=0.94, skin='fair', hair='brown', cut='side', glasses=1,
-        mood=-0.3, top='teal', long=1, coat=('teal', 19), under='white', bow='mustard', legs='slate', shoes='ink', hold='book', stand='tuck',
+        mood=-0.3, top='teal', long=1, coat=('teal', 19), under='white', bow='mustard', legs='slate', shoes='ink', hold='book',
         habits=['glance'],
     ),
     'tobi': dict(  # short, stout, and strong in the arm
         size=0.92, leg=0.82, back=1.04, girth=1.36, belly=0.16, broad=1.2, limb=1.2, head=1.04, face=1.1, skin='tan', hair='grey', cut='crop', moustache=1, mood=0.4,
-        brow=1.05, hat=('cap', 'navy'), top='red', bib='blue', legs='blue', shoes='brown', hold='wrench', stand='rest', habits=['glance', 'stretch', 'glance'],
+        brow=1.05, hat=('cap', 'navy'), top='red', bib='blue', legs='blue', shoes='brown', hold='wrench', habits=['glance', 'stretch', 'glance'],
     ),
     'teaguest': dict(
         size=0.9, leg=0.98, back=0.96, girth=1.0, broad=0.88, limb=0.94, calf=0.66, head=1.02, skin='deep', hair='black', cut='bob', mood=0.5,
-        hat=('straw', 'linen', 'rose'), top='rose', skirt=('rose', 30), sash='white', legs='white', shoes='brown', lashes=1, hold='cup', stand='sip',
+        hat=('straw', 'linen', 'rose'), top='rose', skirt=('rose', 30), sash='white', legs='white', shoes='brown', lashes=1, hold='cup',
         habits=['glance'],
     ),
 }  # fmt: skip

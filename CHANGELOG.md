@@ -4,6 +4,8 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Arms and hands move like arms and hands.** Folded arms lie on each other with the elbows down; whoever holds a basket, a mug, a book, or a toy boat really grips it, also while walking and waving. The same for his hands on the braces and hips, the hat, waving, stirring, the watering can (held by its handle, below the face), and a plant fresh from the earth. Cause: sleeves had no elbow inside, and seen from the front every hand was an open one.
+- Fixed: drops of water spring up where the water lands, not above the can.
 - **Going ashore.** A gangplank lies at the quay when the boat has stopped. Over it, the town fills the screen and the boat waits outside the picture. The sign with the boat, or the same plank, brings you home. Pip comes along if he follows you.
 - **Lantern Harbor painted anew,** one whole town: Marisol's shop under an awning, the post house with its clock, a square with a pump, a bench under a tree, a notice board, and pigeons, a house made of an upturned boat, the Beacon Guild with its tower, a tea house, a hill full of houses. Glass lanterns glow on the roofs at night.
 - **Everything on the quay answers.** Drink from the pump once a day for 5 energy, sit down under the tree, read the board, knock on the doors.

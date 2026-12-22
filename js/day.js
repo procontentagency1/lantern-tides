@@ -226,7 +226,7 @@ const DAY = (() => {
                   state.beds[i].w = true;
                   spend(wet());
                   state.seen.water = 1;
-                  host.hit('water', wx, y - 8, { key: 'bed' + i });
+                  host.hit('water', wx, y, { key: 'bed' + i });
                 }
                 if (k === 'sow') {
                   take(seed);

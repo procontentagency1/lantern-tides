@@ -399,7 +399,7 @@ const DECOR = (() => {
     o.w = S.n;
     o.g = (o.g || 0) + 1;
     const Z = zone(r);
-    host.hit('water', Z.x0 + mid(o), Z.y0 - o.y - h(o) * 0.6, { key: o });
+    host.hit('water', Z.x0 + mid(o), Z.y0 - o.y - h(o) * (SOIL[o.i] || 0.45), { key: o }); // where the water lands
     if (o.g >= 3) {
       o.g = 0;
       const k = ['s_radish', 's_lettuce', 's_potato'][(S.n + Math.round(o.x)) % 3];

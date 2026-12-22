@@ -54,6 +54,64 @@ test(
     ok(r.first > 4, 'no habit in the first seconds: ' + r.first.toFixed(1));
     ok(r.seen.length >= 3, 'several habits in a minute and a half: ' + r.seen);
     ok(r.stopped, 'a habit ends as soon as he walks');
+    /* folded arms and held things: the elbow bends inside the sleeve, and nobody lets go while walking or waving */
+    const arms = await t.eval(() => {
+      const c = document.createElement('canvas').getContext('2d'),
+        still = { x: 0, v: 0, thr: 0 },
+        out = [];
+      const run = (F, n, p, env) => {
+        for (let i = 0; i < n; i++) F.update(1 / 60, p, still, env);
+        F.draw(c);
+      };
+      for (const dir of [1, -1]) {
+        const F = makeFigure(HERO_ART),
+          p = { st: 'walk', x: 0, y: 0, vx: 0, vy: 0, dir, ground: true },
+          env = { calm: true, want: 0, hold: true };
+        F.setArt(Object.assign(document.createElement('canvas'), { width: 1100, height: 700 }));
+        run(F, 60, p, env);
+        F.act('fold', () => {});
+        run(F, 120, p, env);
+        const E = F.s.elbows,
+          H = F.s.hands;
+        out.push({
+          what: 'folded ' + dir,
+          ok:
+            E &&
+            Math.abs(E[0][0] - E[1][0]) > 10 &&
+            E.every((e, i) => Math.abs(e[1] - H[i][1]) < 5) &&
+            (H[0][0] - H[1][0]) * (E[0][0] - E[1][0]) < 0,
+        });
+        F.cancel();
+        run(F, 60, p, env);
+        F.act('stir', () => {});
+        run(F, 60, p, env);
+        const free = dir > 0 ? 1 : 0; // the hand without the spoon
+        out.push({
+          what: `stirring ${dir}: the free elbow stays clear of the back (${F.s.elbows[free][0].toFixed(1)})`,
+          ok: F.s.elbows[free][0] * -dir > 10,
+        });
+      }
+      for (const n of Object.keys(FOLK_ART).filter(n => FOLK_ART[n].look.wear.hold)) {
+        const F = PEOPLE.make(n),
+          p = { st: 'walk', on: 'land', x: 0, y: 0, vx: 0, vy: 0, dir: 1, ground: true },
+          env = { calm: true, want: 0, hold: true };
+        run(F, 60, p, env);
+        const own = [F.pose.h0f, F.pose.h0l],
+          near = () => Math.hypot(F.pose.h0f - own[0], F.pose.h0l - own[1]) < 2 && F.pose.c0 > 0.9;
+        let kept = near();
+        F.act('wave', () => {});
+        run(F, 40, p, env);
+        kept = kept && near();
+        F.cancel();
+        p.vx = 90;
+        env.want = 1;
+        for (let i = 0; i < 12; i++) (run(F, 5, p, env), (kept = kept && (i < 4 || near())));
+        out.push({ what: n + ' keeps the ' + FOLK_ART[n].look.wear.hold, ok: kept });
+      }
+      return out;
+    });
+    ok(arms.length === 10, 'both sides and six people who hold something');
+    for (const q of arms) ok(q.ok, q.what);
     /* from behind, his neck once had the colour of the shade under the chin beside a cheek in full light */
     const chin = await t.eval(() => {
       const c = Object.assign(document.createElement('canvas'), { width: 400, height: 640 }).getContext('2d', {

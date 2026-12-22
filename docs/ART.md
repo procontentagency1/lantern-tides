@@ -147,7 +147,7 @@ To add a person: a row in `PEOPLE`, `npm run art:pack`, a row in `FOLK` (`js/dat
 | Face | `mood`, `brow`, `skin`, `beard`, `moustache`, `glasses`, `lashes`, `freckles`, `ring` |
 | Hair and hat | `hair` (colour), `cut` (crop, side, bun, braid, bob, mop), `hat` (straw, cap, kerchief) |
 | Clothes | `top`, `long`, `vest`, `coat`, `dress`, `bib`, `stripes`, `skirt`, `apron`, `sash`, `scarf`, `shawl`, `bow`, `legs`, `shoes` |
-| Manner | `hold` (basket, flowers, boat, book, wrench, cup), `stand` (hips, hip, behind, carry, tuck, rest, sip), `habits` |
+| Manner | `hold` (basket, flowers, boat, book, wrench, cup), `stand` for empty hands (hips, hip, behind), `habits`. What is held decides how it is held |
 
 - **Nobody is built like anybody else** (Ardy). Change at least three numbers of the build; colour alone does not make a person. `tests/town.test.js` refuses two alike.
 - **A new garment** is a function in `wardrobe.js` that hangs on the hero's joints and works from every angle. Look at it from the front, the side, and behind with `node tests/people.js`. Then everyone can wear it.
@@ -173,6 +173,10 @@ To add a person: a row in `PEOPLE`, `npm run art:pack`, a row in `FOLK` (`js/dat
 - **Walking:** the standing leg is almost straight (knee about 15 degrees) when the body passes over it. More than 40 reads as crouching.
 - **Running:** the back leg pushes off almost straight. Two bent knees read as sneaking.
 - **Hands and feet are never squashed to reach something.** Change the pose instead.
+- **An arm before the body has its elbow inside the sleeve.** At rest, walking, and reaching out, the sleeve runs straight to the cuff. Whatever is folded, held, or pressed on the hip needs the bend: `b0`/`b1` = 1, `e0`/`e1` = elbow out to the side, `c0`/`c1` = hand closed round something. Use `fore(...)` in `ACTS` and `bent(...)` in `STAND`; they set all three. Without the bend, arms cross the chest like two sticks. Ardy saw it.
+- **Elbow out means a full shoulder.** The top of a hanging sleeve is narrow because it grows out of the shirt; `open` in `armShape` gives it its whole round when the elbow goes sideways.
+- **A held thing belongs to hand 0.** It is painted before that hand, so the fingers close over it. The other hand may let go and wave (`middle` in `wardrobe.js`), and it stays in hand while walking (`carry`).
+- **From behind, no elbow on the back.** The hand that does nothing rests at the side with its elbow clear of the body. What he works with is in the hand that shows past his back (`near`).
 - **Turning:** head, then chest, then hips. The outer foot stays planted.
 - **Ladders:** hands hold the rails, not the rungs.
 - **Jumping:** push, fold, open, reach for the floor, then the knees take the weight.

@@ -333,8 +333,13 @@ Ada di [PLAN.md](PLAN.md): babak, lembar rilis, dan cara kerja.
 
 ### Kotak ide
 
-- **Gerak lebih dalam dan lebih beragam** (Ardy, 22 Desember 2026: masih banyak pose dan gerakan yang bisa diperbaiki). Semua perbaikan pada karakter utama langsung dipakai semua warga. Usulan urutannya: 1. audit semua gerakan dalam satu lembar gambar, dinilai Ardy satu per satu · 2. tiap gerakan punya dua atau tiga variasi kecil, supaya tidak pernah sama persis dua kali · 3. gaya jalan per orang: langkah, tempo, ayunan, bungkuk, sebagai angka di baris orangnya · 4. suasana hati di badan: lelah saat energi rendah, riang setelah panen.
+- **Gerak lebih dalam dan lebih beragam** (Ardy, 22 Desember 2026: masih banyak pose dan gerakan yang bisa diperbaiki). Semua perbaikan pada karakter utama langsung dipakai semua warga. Usulan urutannya: 1. audit semua gerakan dalam satu lembar gambar, dinilai Ardy satu per satu · 2. tiap gerakan punya dua atau tiga variasi kecil, supaya tidak pernah sama persis dua kali · 3. gaya jalan per orang: langkah, tempo, ayunan, bungkuk, sebagai angka di baris orangnya · 4. suasana hati di badan: lelah saat energi rendah, riang setelah panen. **Langkah 1 dimulai:** memegang barang, bersedekap, berkacak pinggang, melambai, topi, mengaduk, dan menyiram sudah diperbaiki. Berikutnya: berjongkok memetik, menarik kait, duduk, menguap.
 - **Sistem asetnya sebagai alat tersendiri** (Ardy, 22 Desember 2026): karakter dan dunia untuk motion design dan game lain. Penilaiannya di [PLAN.md](PLAN.md), "Sistem aset sebagai alat tersendiri".
+- **Berlayar lebih intuitif dan lebih interaktif** (Ardy, 22 Desember 2026: brainstorm dulu, jangan diubah). Usulan, belum disetujui:
+  - *Lebih mudah:* pilih tujuan di peta lalu "Sail here", kapal berlayar dan merapat sendiri sementara pemain memasak atau berkebun · dekat dermaga kapal melambat dan merapat sendiri, tidak kelewatan lagi · tuas menunjukkan titik kapal akan berhenti.
+  - *Lebih seru di kemudi:* angin yang terlihat, layar dibuka saat garis angin lewat, kapal melesat gratis · ombak besar: ketuk di puncaknya untuk meluncur · peluit kapal: perahu lain membalas, lumba-lumba datang · merapat mulus dapat pujian kecil.
+  - *Lebih banyak alasan melihat laut:* dua atau tiga persinggahan per rute yang dipilih sendiri: kayu hanyut, kawanan ikan, botol, penyu.
+  - Aturannya: otomatis selalu cukup, kemudi sendiri selalu lebih cepat dan lebih kaya. Tidak ada hukuman.
 - Gerakan mengunci pintu saat malam badai.
 - Tas di kanan bawah, dekat jempol.
 - Ardy mengira cat dan wallpaper sudah ada di tombol Decorate (22 Desember 2026). Saat babak 3 dibangun, **pintu masuknya memang di situ**: sentuh bendanya di Decorate, lalu pilih warna.

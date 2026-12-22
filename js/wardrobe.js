@@ -65,14 +65,21 @@ const WARDROBE = L => {
     o['g' + i] = g;
     if (w != null) o['w' + i] = w;
   };
+  /* the same, with a true elbow in the sleeve: x = out to the side, c = the hand is closed round something */
+  const bent = (o, i, f, l, u, x, c, g = 0.9) => {
+    rest(o, i, f, l, u, 0.7, g, 0);
+    o['b' + i] = 1;
+    o['e' + i] = x;
+    o['c' + i] = c;
+  };
   const STAND = {
     hips(o) {
-      rest(o, 0, 1.5, -11 * wide, 47.5, 0, 0.7);
-      rest(o, 1, 1.5, 11 * wide, 47.5, 0, 0.7);
+      bent(o, 0, 1.5, -11 * wide, 47.5, 1, 0, 0.7);
+      bent(o, 1, 1.5, 11 * wide, 47.5, 1, 0, 0.7);
       o.hl -= 0.5;
     },
     hip(o) {
-      rest(o, 1, 1.5, 11 * wide, 48, 0, 0.7);
+      bent(o, 1, 1.5, 11 * wide, 48, 1, 0, 0.7);
       o.hl -= 0.9;
       o.roll -= 0.03;
     },
@@ -82,32 +89,51 @@ const WARDROBE = L => {
       o.lean -= 0.02;
       o.bend -= 0.03;
     },
-    carry(o, b) {
-      rest(o, 0, 12.5, -4, 50 + b * 0.35, 0.75, 0.85);
-      rest(o, 1, 12.5, 4, 50 + b * 0.35, 0.75, 0.85);
+    /* both hands on the handle, the weight hangs from them */
+    basket(o, b) {
+      bent(o, 1, 8.5, 2.6, 50 + b * 0.3, 0.35, 1);
+      bent(o, 0, 9.5, -1.8, 50.4 + b * 0.3, 0.35, 1);
     },
-    tuck(o, b) {
-      rest(o, 0, 11, 2.5, 52 + b * 0.35, 0.8, 0.6);
+    /* one hand closed round the stems, the other under it */
+    flowers(o, b) {
+      bent(o, 1, 9, 1.6, 48.4 + b * 0.35, 0.3, 1);
+      bent(o, 0, 10, -1.6, 51.6 + b * 0.35, 0.3, 1);
     },
-    rest(o) {
-      rest(o, 0, 1.5, -11 * wide, 47.5, 0, 0.7);
-      rest(o, 1, 3, 13.5, 44, 0.2, 0.9);
+    /* a hand at each side */
+    boat(o, b) {
+      bent(o, 1, 11, 7.4, 53 + b * 0.35, 0.5, 1, 0.75);
+      bent(o, 0, 11, -7.4, 53 + b * 0.35, 0.5, 1, 0.75);
+    },
+    /* held to the chest under the forearm */
+    book(o, b) {
+      bent(o, 0, 8, 3.2, 54.5 + b * 0.35, 0.25, 1, 0.75);
+    },
+    wrench(o, b, walks) {
+      if (!walks) bent(o, 1, 1.5, 11 * wide, 47.5, 1, 0, 0.7);
+      bent(o, 0, 8, -9.5, 51, 0.3, 1, 0.95);
       o.roll += 0.02;
     },
-    sip(o, b) {
-      rest(o, 1, 11.5, 5.5, 58.5 + b * 0.4, 0.7, 0.75);
-      rest(o, 0, 11.5, -1.5, 53 + b * 0.35, 0.8, 0.7);
+    /* a warm mug in both hands */
+    cup(o, b) {
+      bent(o, 1, 9.5, 3.7, 56.4 + b * 0.4, 0.5, 1, 0.8);
+      bent(o, 0, 9.5, -3.7, 56 + b * 0.4, 0.5, 1, 0.8);
     },
   };
   const wide = 0.5 + 0.5 * (wear.girth || 1);
   function stand(o, b) {
-    if (STAND[wear.stand]) STAND[wear.stand](o, b);
+    const how = STAND[wear.hold || wear.stand]; // what is held decides how it is held
+    if (how) how(o, b);
     if (wear.stoop) {
       o.lean += wear.stoop * 0.5;
       o.bend += wear.stoop * 0.8;
       o.neck -= wear.stoop * 0.5;
       o.hf -= wear.stoop * 14;
     }
+  }
+
+  /* who has something in both hands keeps it there while walking, and it rides a little on every step */
+  function carry(o, bob) {
+    if (wear.hold) STAND[wear.hold](o, bob, true);
   }
 
   /* ---------- on the chest: drawn in the numbers of the trunk, t from the belt (0) to the neck (1) ---------- */
@@ -1071,11 +1097,17 @@ const WARDROBE = L => {
   }
 
   /* ---------- in the hands ---------- */
+  /* a thing belongs to the hand that keeps it (0). While the other hand is there too it lies between them; when that one waves, the
+     thing stays. off = how far from the keeping hand its middle is */
+  const middle = ({ A, C }, off) => {
+    const p = A.find(q => q.i === 0).h,
+      q = A.find(q => q.i === 1).h,
+      k = sm((Math.hypot(p[0] - q[0], p[1] - q[1]) - 2 * off - 3) / 7);
+    return [mix((p[0] + q[0]) / 2, p[0] + off * C, k), mix((p[1] + q[1]) / 2, p[1], k)];
+  };
   const HOLD = {
-    basket(c, { A }) {
-      const [p, q] = [...A].sort((a, b) => a.h[0] - b.h[0]).map(a => a.h),
-        x = (p[0] + q[0]) / 2,
-        y = (p[1] + q[1]) / 2,
+    basket(c, B) {
+      const [x, y] = middle(B, 2),
         t = y + 8.6,
         body = () => {
           c.beginPath();
@@ -1128,10 +1160,9 @@ const WARDROBE = L => {
       line(c, 2.6, LINE, () => (c.moveTo(x - 9, t), c.quadraticCurveTo(x, t + 1.6, x + 9, t)));
       line(c, 1.7, '#dca765', () => (c.moveTo(x - 9, t), c.quadraticCurveTo(x, t + 1.6, x + 9, t)));
     },
-    flowers(c, { A }) {
-      const [p, q] = [...A].sort((a, b) => a.h[0] - b.h[0]).map(a => a.h),
-        x = (p[0] + q[0]) / 2,
-        y = (p[1] + q[1]) / 2;
+    flowers(c, B) {
+      const [x, m] = middle(B, 2),
+        y = m - 3.4;
       for (const [dx, dy, r, col] of [[-6.4, -7.2, 2.4, '#567a58'], [5.8, -7.6, 2.4, '#4b6c4e'], [0, -12.6, 2.6, '#567a58']]) dot(c, x + dx, y + dy, r, col); // prettier-ignore
       const paper = () => {
         c.beginPath();
@@ -1169,10 +1200,9 @@ const WARDROBE = L => {
       bloom(x + 0.2, y - 13, 2.7, '#f0c25a', '#c08d34');
       bloom(x - 0.2, y - 7.6, 2.9, '#c4513f', '#8d352f');
     },
-    boat(c, { A }) {
-      const [p, q] = [...A].sort((a, b) => a.h[0] - b.h[0]).map(a => a.h),
-        x = (p[0] + q[0]) / 2,
-        y = (p[1] + q[1]) / 2 - 1.5,
+    boat(c, B) {
+      const [x, m] = middle(B, 7.4),
+        y = m - 1.5,
         hull = () => {
           c.beginPath();
           c.moveTo(x - 9.4, y - 1.4);
@@ -1205,8 +1235,8 @@ const WARDROBE = L => {
     book(c, { A }) {
       const h = A.find(q => q.i === 0).h;
       c.save();
-      c.translate(h[0] + 0.4, h[1] - 0.6);
-      c.rotate(-0.14);
+      c.translate(h[0] - 3.4, h[1] - 0.8);
+      c.rotate(-0.1);
       const at = (x, y, w, t) => () => {
         c.beginPath();
         c.moveTo(x, y);
@@ -1223,11 +1253,10 @@ const WARDROBE = L => {
       c.restore();
     },
     wrench(c, { A }) {
-      const q = A.find(q => q.i === 1),
-        h = q.h;
+      const h = A.find(q => q.i === 0).h;
       c.save();
-      c.translate(h[0] + 0.6, h[1] + 1.4);
-      c.rotate(0.24);
+      c.translate(h[0] + 0.4, h[1] + 0.4);
+      c.rotate(PI + 0.3); // the jaws up, ready
       const bar = () => (c.moveTo(0, -5), c.lineTo(0, 10));
       line(c, 3.4, LINE, bar);
       line(c, 2.3, '#8d9aa5', bar);
@@ -1246,15 +1275,9 @@ const WARDROBE = L => {
       outline(c, jaw, '#8d9aa5');
       c.restore();
     },
-    cup(c, { A }) {
-      const h = A.find(q => q.i === 1).h,
-        g = A.find(q => q.i === 0).h,
-        plate = () => {
-          c.beginPath();
-          c.ellipse(g[0] + 1.6, g[1] - 1, 5.6, 1.5, 0, 0, 7);
-        },
-        x = h[0] - 3.4,
-        y = h[1] - 1.8,
+    cup(c, B) {
+      const [x, m] = middle(B, 3.9),
+        y = m - 0.6,
         cup = () => {
           c.beginPath();
           c.moveTo(x - 3.2, y - 2.6);
@@ -1263,7 +1286,6 @@ const WARDROBE = L => {
           c.quadraticCurveTo(x + 3.4, y + 2.6, x + 3.4, y - 2.6);
           c.closePath();
         };
-      outline(c, plate, '#f3ead6');
       outline(c, cup, '#6fa3a0');
       c.beginPath();
       c.ellipse(x + 0.1, y - 2.6, 3.3, 0.9, 0, 0, 7);
@@ -1281,5 +1303,5 @@ const WARDROBE = L => {
         }
     },
   };
-  return { stand, cloth, chest, below, around, sleeve, hairBack, fringe, hairBehind, beard, features, earring, hatBack, hat, covers, bare, nape: covers ? 3.5 : 0, long: wear.long }; // prettier-ignore
+  return { stand, carry, cloth, chest, below, around, sleeve, hairBack, fringe, hairBehind, beard, features, earring, hatBack, hat, covers, bare, nape: covers ? 3.5 : 0, long: wear.long }; // prettier-ignore
 };
