@@ -90,14 +90,15 @@ const AIR = (() => {
     c.imageSmoothingQuality = 'medium';
     c.globalAlpha = 1;
   }
+  /* L to R: the piece to paint; sun and moon stand where they do in the view */
   function drawSky(c, L, U, R) {
     const G = c.createLinearGradient(0, 0, 0, 440);
     G.addColorStop(0, paint(0));
     G.addColorStop(0.5, paint(1));
     G.addColorStop(0.88, paint(2));
     c.fillStyle = G;
-    if (U < 432) c.fillRect(L, U, viewW, 432 - U); // below that the hills are solid
-    const o = orb(L, U);
+    if (U < 432) c.fillRect(L, U, R - L, 432 - U); // below that the hills are solid
+    const o = orb(camera.x - viewW / 2, camera.y - viewH / 2);
     if (o.sun) {
       const low = 1 - Math.sin(Math.PI * o.k),
         fade = clamp(Math.min(o.k, 1 - o.k) * 18, 0, 1);
@@ -116,33 +117,6 @@ const AIR = (() => {
     tintClouds();
     drawClouds(c, L, R, 1);
     c.globalAlpha = 1;
-  }
-
-  /* under way the hills and houses must move in every frame, but the sky hardly does: one picture of it serves three */
-  const skyCanvas = document.createElement('canvas'),
-    skyCtx = skyCanvas.getContext('2d');
-  let skyWas = '',
-    skyTurn = 0;
-  function showSky(c, L, U, R) {
-    const h = Math.min(screenH, Math.ceil((432 - U) * scale)),
-      key = [U.toFixed(1), scale.toFixed(4), screenW].join();
-    if (h < 1) return;
-    if (!ship.v || key !== skyWas) {
-      drawSky(c, L, U, R); // the camera stands still or zooms: draw.js keeps the whole view, or nothing can be kept
-      skyTurn = 9;
-    } else {
-      if (++skyTurn > (effects ? 2 : 5)) {
-        skyTurn = 0;
-        fitCanvas(skyCanvas, screenW, h);
-        skyCtx.setTransform(scale, 0, 0, scale, -L * scale, -U * scale);
-        drawSky(skyCtx, L, U, R);
-      }
-      c.save();
-      c.setTransform(1, 0, 0, 1, 0, 0);
-      c.drawImage(skyCanvas, 0, 0);
-      c.restore();
-    }
-    skyWas = key;
   }
 
   /* clouds are white only by day: rose in the morning, coral in the evening, blue at night, and darker below than above */
@@ -200,7 +174,8 @@ const AIR = (() => {
       q.fillRect(0, 0, k.width, k.height);
     });
   }
-  function drawHills(c, L, R) {
+  /* n: 0 the far ones, 1 the near ones */
+  function drawHills(c, L, R, n) {
     tintHills();
     const w = images.far.width;
     c.imageSmoothingQuality = 'low'; // 'medium' makes smaller copies of these big canvases again in every frame
@@ -208,7 +183,7 @@ const AIR = (() => {
     for (const [i, par, y, k, off, rows] of [
       [0, 0.84, 272, 1.25, 700, 128],
       [1, 0.72, 322, 1, 0, 330],
-    ]) {
+    ].filter(h => h[0] === n)) {
       const W = w * k;
       let q = (camera.x - 800) * par - off;
       q += Math.floor((L - q) / W) * W;
@@ -229,13 +204,13 @@ const AIR = (() => {
       clamp(Math.min((h - 4.4) / 1.2, (8.6 - h) / 1.8), 0, 1) * (0.4 + 0.6 * Math.abs(Math.sin((world.day || 1) * 2.4)))
     );
   };
+  const misty = near => mist() >= 0.02 && effects >= (near ? 2 : 1);
   function drawMist(c, L, R, near) {
     const m = mist();
-    if (m < 0.02 || effects < (near ? 2 : 1)) return;
     if (near) {
       c.save();
       c.beginPath();
-      c.rect(L, near === 1 ? 0 : KEEL - 30, viewW, 1e4);
+      c.rect(L, KEEL - 30, R - L, 1e4);
       c.clip();
     }
     for (let i = 0; i < 4; i++) {
@@ -276,7 +251,9 @@ const AIR = (() => {
       const x = (0.2 + 0.6 * Math.random()) * viewW,
         y = room * (0.12 + 0.35 * Math.random()),
         L = camera.x - viewW / 2;
-      if (open(L + x, U + y) && open(L + x - 90, U + y + 45)) return (fall = { x, y, t: 0 });
+      /* the whole line it draws, and room below it: a finger there must not meet the chimney */
+      if ([0, 45, 90].every(d => open(L + x - d, U + y + d / 2) && open(L + x - d, U + y + d / 2 + 46)))
+        return (fall = { x, y, t: 0 });
     }
   }
   function drawNight(c, L, U, night) {
@@ -347,8 +324,8 @@ const AIR = (() => {
         [1, `rgba(${col},0)`],
       ]),
     );
-  function cutLight(target, night, L, U, R) {
-    const o = orb(L, U),
+  function cutLight(target, night, L, R) {
+    const o = orb(camera.x - viewW / 2, camera.y - viewH / 2),
       a = (o.sun ? clamp((250 - light[2]) / 60, 0, 1) : night) * clamp(Math.min(o.k, 1 - o.k) * 14, 0, 1),
       q = holeCtx,
       r = o.r / 0.45;
@@ -364,11 +341,8 @@ const AIR = (() => {
     q.globalAlpha = 1;
     q.globalCompositeOperation = 'destination-out';
     drawClouds(q, L, R, o.sun ? 0.85 : 0.6);
-    drawHills(q, L, R);
-    q.fillRect(L, SHORE, viewW, 1e4);
-    for (const p of PORTS) if (p.x < R && p.x + images[p.img].width > L) q.drawImage(images[p.img], p.x, p.y);
-    if (L < 820 && R > -910) q.drawImage(images.bigtree, -908, 0);
-    q.drawImage(shipCanvas, ship.x + SHIP_PIC_X, SHIP_PIC_Y + ship.bob);
+    for (const n of ['hills0', 'hills1', 'land', 'boat']) STAGE.lay(q, n);
+    q.fillRect(L, SHORE, R - L, 1e4);
     for (const r of ship.rooms)
       if (r.a < 1) {
         const f = DECOR.frame(r);
@@ -390,5 +364,5 @@ const AIR = (() => {
     SOUND.play('pip_lamp', { vol: 0.5, pitch: 1.12 });
     return true;
   }
-  return { now, paint, lit, css, orb, open, drawSky, showSky, drawHills, drawNight, drawMist, cutLight, update, tap, shoot, HOPES, get fall() { return fall; } }; // prettier-ignore
+  return { now, paint, lit, css, orb, open, drawSky, tintHills, hillsKey: () => hillsFor, drawHills, drawNight, drawMist, misty, cutLight, update, tap, shoot, HOPES, get fall() { return fall; } }; // prettier-ignore
 })();

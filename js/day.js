@@ -1062,6 +1062,10 @@ const DAY = (() => {
     get drift() {
       return drift;
     },
+    /* the tarp is coming down */
+    get falling() {
+      return tarp > 0;
+    },
     ENERGY,
     CRATE,
     STALL,

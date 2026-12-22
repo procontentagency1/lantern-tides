@@ -146,6 +146,9 @@ const FEEL = (() => {
     fly,
     update,
     draw,
+    get moving() {
+      return wobbles.size > 0;
+    },
     get flights() {
       return flights;
     },

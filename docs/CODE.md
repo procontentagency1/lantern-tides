@@ -8,10 +8,31 @@ For whoever changes the game. `AGENTS.md` has the rules; this file has the shape
 
 1. `update(dt)`: ship, helm, ladders, walking, jumping, clock. Then `DAY.tick`, particles, and `updateHero`.
 2. `moveCamera(dt)`.
-3. `draw()`: sky, far shore, clouds, sea, ports, boat, people, light, signs.
+3. `draw()`: works out the light and the view, then `STAGE.show(view)` slides every sheet and paints the few that need it.
 4. A few times per second `updateHud()`; every few seconds `saveGame()`.
 
 `update` is switched off for the world while a panel, Arrange, or Decorate is open.
+
+## The stage
+
+The picture is about 50 sheets lying on each other, like the glass of an old animation film. `js/stage.js` is the machine, `js/draw.js` the list from back to front: sky, two rows of hills, land, sea, mirror, ripples, boat, things on deck, doors, flag, Pip, hero, rails and vines, foam, wake, fish, people on land, gulls, smoke, mist, the open room, light, stars, halos, signs.
+
+| A sheet says | Meaning |
+|---|---|
+| `where(V)` | The box it fills, in world units, or null for nothing. `dx`, `dy` in it: how far it has moved along, so a sheet that rides on the boat or slides with the hills is not painted for that |
+| `paint(c, L, U, R, B)` | Paint that piece of the world |
+| `key(V)` | Paint now when this text changes |
+| `every`, `drift` | How long one picture may serve, or by how many pixels it is wrong by now |
+| `always(V)` | Paint in every frame, while something moves fast |
+| `small`, `loose`, `whole`, `margin`, `indoor`, `opaque`, `blend`, `skew` | See the top of `stage.js` |
+
+- **To add something that moves:** a sheet with the smallest box that holds it, in its place in the list. `around(boxes, V, step)` makes one box round many things, `aboard(f)` paints in the numbers of the boat, `shipBox` gives its box, `onSheet` serves old functions that only know `ctx`.
+- **Heavy sheets take turns:** one of those that can wait is painted in each frame. `small` ones wait for nobody.
+- **Light that is added** (halos, glitter, wake at night) uses `blend: 'plus-lighter'`; the light of the hour uses `multiply`.
+- **Indoors** the whole world outside is one picture (`outside`), painted a few times a second.
+- **The canvas `#game`** only takes the taps. It is empty and invisible. To see the whole picture in a test, use `STAGE.picture()`.
+- **The edge of an `opaque` sheet** may lie between two pixels. What it paints begins a little before its box, all layers of it, or a dark line stays. Only a real screenshot shows that, not `STAGE.picture()`.
+- **Mistakes to avoid:** a box that is too small cuts the picture off (the stage test paints every movement and creature and looks beyond the box). A canvas with an ordinary 2d context that stands in the page is copied by the browser in every frame, painted or not: sheets are painted on one shared canvas and handed over with `transferFromImageBitmap`. A box in steps of the world, on a boat that moves, changes all the time: give `around` the place of the boat. A phone may throw pictures away while the game is hidden: `STAGE.fresh()` paints all again.
 
 ## Coordinates
 
@@ -112,7 +133,7 @@ Things to make at a workbench or toolbox: `CRAFT`. What stands in a new room: `S
 ## The boat from outside
 
 - **What has a roof:** `hasRoof(room)` in `state.js`. Rooms with nothing standing higher and no ladder beside them get a roof; the others stay flat and one walks on them. `hasFloor` (paths), `platforms` (feet), gulls, smoke, and the pictures all ask this one function.
-- **Painted once:** `cacheShip` paints all rooms into `roomsCanvas`, as fine as the screen shows them at their nearest (`fineness`), and the whole boat into `shipCanvas` at one pixel a unit for the mirror and the moonlight. It runs when `shipDirty` is set, when a room closes, on a new day, and three times as night falls. Live on top of it: hull, mast, wheel, deck things, flag, and the vines, which sway.
+- **Painted once:** `cacheShip` paints rooms, hull, mast, and wheel on the sheet `boat`, as fine as the screen shows them at their nearest (`fineness`), and all of it once more into `shipCanvas` at one pixel a unit for the mirror and the moonlight. `shipKey` says when: `shipDirty` is set, a room closes, a new day, and three times as night falls. Rails, porch, and vines (`frontParts`) are sheets of their own in front of the hero; the vines sway because the card leans their sheet.
 - **Honest windows:** `viewOf(room)` draws the real room with `DECOR.inside`, small, behind the `panes` of the front. Anything that changes a room from outside must set `shipDirty`.
 - **Window light:** only when `DECOR.lights(room)` finds a burning lamp. It is painted into the light map in `draw.js`, with a pool on the boards and one in the water.
 - **Touch:** `tapHouse` answers for the chimney and the yellow vines. It must leave doors, walls, and flat roofs alone: those are walks.
@@ -123,7 +144,7 @@ Things to make at a workbench or toolbox: `CRAFT`. What stands in a new room: `S
 - **Sun and moon** are brighter than that light. `cutLight` puts a hole for them into the small light picture and cuts out all that stands in front (clouds, hills, trees, houses, boat).
 - **Strokes:** everything that glints is `TIDE.glint(c, kind, x, y, w, h)`, thick in the middle and nothing at the ends. No rectangles on water. Call `TIDE.plain(c)` after a group.
 - **Creatures:** a row in `KINDS` in `wild.js`: `often`, `when`, `come` (who arrives), `step` (true when gone), `draw`, `at`, `r`, `touch`. The scheduler keeps it to two groups at once. `WILD.call('dolphins')` brings one at once.
-- **What is kept instead of painted again:** the whole view above the shore for three frames while the camera stands still (`farCanvas`), the sky alone while sailing (`showSky`), the mirrors and the ripples for three frames each. While sailing, a kept picture stays at the place where it was made.
+- **How often:** clouds, sea, mirror, and ripples are painted about ten times a second, foam and flag twenty times, gulls and fish in every frame while they move ("The stage"). The mirror of the land is put together from the sheets that stand above the shore.
 - **Mistakes to avoid:** drawing from a *canvas* with `imageSmoothingQuality` 'medium' makes smaller copies of it again on every call: hills, clouds, and strokes use 'low'. Rows of a mirror laid one by one on the water leave lines, so they are joined in a canvas first. Setting `canvas.width` every frame throws its memory away: use `fitCanvas`.
 - **Measuring:** a screen read back with getImageData changes how the browser draws. Open every canvas with the option willReadFrequently, let old and new take turns, and compare blocks of frames, since many things happen only every third one.
 

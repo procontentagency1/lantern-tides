@@ -18,7 +18,8 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <canvas id="game" tabindex="0" aria-label="Lantern Tides, game area"></canvas>
+    <!-- js/stage.js puts the other sheets of the picture below and above this one -->
+    <div id="stage"><canvas id="game" tabindex="0" aria-label="Lantern Tides, game area"></canvas></div>
 
     <!-- what is always there: a pocket watch, a star, a bag, a menu. docs/UI.md says why -->
     <div id="hud">
@@ -143,6 +144,7 @@
     <script src="js/update.js"></script>
     <script src="js/settings.js"></script>
     <script src="js/camera.js"></script>
+    <script src="js/stage.js"></script>
     <script src="js/draw-ship.js"></script>
     <script src="js/draw-light.js"></script>
     <script src="js/sky.js"></script>

@@ -28,6 +28,7 @@ const VOYAGE = {
     v: 1,
     kitchen: 3,
     seen: { letter: 1, harvest: 1, water: 1 },
+    pip: { st: 3, fed: 1 }, // or he would introduce himself, and everything waits
     beds: [bed('radish', 2, 1), bed('lettuce', 3, 0), bed('potato', 5, 0), bed('radish', 1, 1), null, null],
   },
 };
@@ -49,7 +50,7 @@ const VOYAGE = {
   await p.waitForFunction(() => window.game && document.getElementById('load').classList.contains('off'));
   await p.evaluate(
     names => {
-      /* global step, player, camera, canvas, screenW, scale, ship, roomX, roomY, ROOMS, DECOR, HERO, moveCamera, tapWorld */
+      /* global step, player, camera, STAGE, screenW, scale, ship, roomX, roomY, ROOMS, DECOR, HERO, moveCamera, tapWorld */
       const W = 215,
         H = 330,
         out = document.createElement('canvas'),
@@ -77,12 +78,13 @@ const VOYAGE = {
         },
         Z = 2.35,
         shot = (i, r, text) => {
-          const k = canvas.width / viewW,
-            cx = (player.x + ship.x - camera.x) * k + canvas.width / 2,
-            cy = (player.y - 65 - camera.y) * k + canvas.height / 2,
+          const all = STAGE.picture(),
+            k = all.width / viewW,
+            cx = (player.x + ship.x - camera.x) * k + all.width / 2,
+            cy = (player.y - 65 - camera.y) * k + all.height / 2,
             w = (W / Z) * k,
             h = (H / Z) * k;
-          x.drawImage(canvas, cx - w / 2, cy - h / 2, w, h, i * W, r * H, W - 3, H - 3);
+          x.drawImage(all, cx - w / 2, cy - h / 2, w, h, i * W, r * H, W - 3, H - 3);
           x.fillStyle = '#fff';
           x.font = '14px sans-serif';
           x.fillText(text, i * W + 8, r * H + H - 12);

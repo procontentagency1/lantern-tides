@@ -171,7 +171,7 @@ The skeleton is built for a child in trousers with rolled sleeves. Skirts, long 
 
 ## Light at night
 
-- Night is one small light map (`lightCanvas`, a sixth of the screen) multiplied over the picture. Lamps paint warmth into the map, so the brightest thing only returns to its daytime colour and never burns out.
+- Night is one small light map (the sheet `light`, a sixth of the screen) multiplied over the picture. Lamps paint warmth into the map, so the brightest thing only returns to its daytime colour and never burns out.
 - Sun and moon get a hole in that map, cut out along whatever stands in front of them: `AIR.cutLight`, `docs/CODE.md`, "Sky and sea".
 - Do not add lamps with `lighter` over walls or people. That is only for the small glint in the bulb.
 - A new lamp in a room: `lamps` (from outside) and `in` (room open) in `ROOMS`. In town: `PORT_LAMPS`.

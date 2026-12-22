@@ -566,6 +566,22 @@ const PIP = (() => {
     c.restore();
   }
   /* where: 'land', 'deck', or the open room */
+  /* what draw() would fill: [x0, y0, x1, y1], or null when there is nothing of him; and whether he moves now */
+  function box(where) {
+    const room = where.k || null,
+      on = where === 'land' ? 'land' : 'ship',
+      g = on === 'ship' && giftAt(),
+      B = [];
+    if (room && scene && scene < 1.75) {
+      const f = DECOR.frame(where);
+      B.push([f.x, f.y, f.x + f.w, f.y + f.h]);
+    }
+    if (g && g.room === room) B.push([g.x - 24, g.y - 38, g.x + 24, g.y + 6]);
+    if (S().st >= 2 && me.on === on && me.room === room) B.push([me.x - 34, me.y - 56, me.x + 34, me.y + 8]);
+    return B.length ? [0, 1, 2, 3].map(i => Math[i < 2 ? 'min' : 'max'](...B.map(b => b[i]))) : null;
+  }
+  const lively = () =>
+    !!(me.pace || me.hop || me.joy > 0 || me.eat > 0 || me.blink < 0.2 || (scene > 0 && scene < 1.75));
   function draw(c, where) {
     const room = where.k || null,
       on = where === 'land' ? 'land' : 'ship';
@@ -597,6 +613,8 @@ const PIP = (() => {
     draw,
     light,
     settle,
+    box,
+    lively,
     dawn,
     goal,
     at,

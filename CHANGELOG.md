@@ -4,6 +4,8 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Much lighter, and it looks the same.** The picture is now a stack of sheets that the graphics card slides, instead of one that is painted anew sixty times a second. A frame paints a fifth to a thirteenth of what it did. On a PC without a graphics card the game went from 31 to 49 pictures a second to a steady 60. No effect was removed. Fewer hot phones and longer batteries are the aim; not measured on a real phone yet.
+- Fixed: now and then a falling star passed so close to the chimney that touching it made smoke instead.
 - **The boat painted anew,** three times as fine as before. Every room has a front of its own: stones and stacked firewood by the kitchen, books on the library's bench, flower boxes under the bedroom, a workshop of green boards, a storeroom like a little barn. A hull of planks with brass portholes, a proper wheel, and a flag that hangs on its mast.
 - **Roofs follow your arrangement.** The highest rooms get a roof of their own; where a ladder leads up, the top is a terrace with a railing and pots. Every arrangement looks like a house.
 - **Honest windows.** Through the glass one sees your real room, with the furniture where you put it. At night a window glows only if a lamp burns inside, and its light falls on the deck and the water.

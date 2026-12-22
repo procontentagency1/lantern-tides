@@ -82,10 +82,11 @@ test(
       window.kitchen = ship.rooms.find(r => r.t === 'kitchen');
       window.pane = () => {
         const q = ROOMS.kitchen.panes[0],
-          k = canvas.width / viewW,
+          all = STAGE.picture(),
+          k = all.width / viewW,
           x = (roomX(kitchen) + ship.x + q[0] - camera.x + viewW / 2) * k,
           y = (roomY(kitchen) - FLOOR + q[1] + ship.bob - camera.y + viewH / 2) * k,
-          D = ctx.getImageData(x, y, q[2] * k, q[3] * k).data;
+          D = all.getContext('2d').getImageData(x, y, q[2] * k, q[3] * k).data;
         let n = 0;
         for (let i = 0; i < D.length; i += 4) n += D[i];
         return (n / D.length) * 4;
@@ -102,7 +103,7 @@ test(
     await E(() => {
       const f = cacheShip;
       window.painted = 0;
-      cacheShip = () => (painted++, f());
+      cacheShip = c => (painted++, f(c));
       player.room = null;
       player.st = 'helm';
     });

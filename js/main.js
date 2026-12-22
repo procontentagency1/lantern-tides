@@ -6,7 +6,7 @@ let lastFrame = 0,
   saveTime = 0;
 function frame(now) {
   requestAnimationFrame(frame); // asked for first: one bad frame may never stop the game
-  const dt = Math.min(0.04, (now - lastFrame) / 1000 || 0);
+  const dt = clamp((now - lastFrame) / 1000 || 0, 0, 0.04);
   if (now - lastFrame < 250) pace += (now - lastFrame - pace) * 0.05;
   lastFrame = now;
   if ($('modal').hidden) {

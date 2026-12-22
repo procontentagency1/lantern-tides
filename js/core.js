@@ -2,8 +2,8 @@
 'use strict';
 
 const $ = id => document.getElementById(id);
-const canvas = $('game'),
-  ctx = canvas.getContext('2d');
+const canvas = $('game');
+let ctx = canvas.getContext('2d'); // the sheet that is painted on now (js/draw.js)
 const touch = matchMedia('(pointer: coarse)').matches;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SANDBOX = new URLSearchParams(location.search).has('sandbox'); // js/sandbox.js

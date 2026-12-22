@@ -94,15 +94,17 @@ const TIDE = (() => {
     const d = Math.min(...PORTS.map(q => Math.max(q.quay[0] - x, x - q.quay[1], 0)));
     return clamp(d / 1500, 0, 1);
   }
-  function drawWater(c, L, B) {
-    const G = c.createLinearGradient(0, SHORE, 0, Math.max(930, Math.min(1250, B)));
+  function drawWater(c, L, R, B) {
+    const G = c.createLinearGradient(0, SHORE, 0, Math.max(930, Math.min(1250, camera.y + viewH / 2)));
     G.addColorStop(0, AIR.paint(4));
     G.addColorStop(0.3, AIR.paint(5));
     G.addColorStop(1, AIR.paint(6));
     c.fillStyle = G;
-    c.fillRect(L, SHORE, viewW, Math.max(1, B - SHORE));
+    c.fillRect(L, SHORE - 2, R - L, Math.max(1, B - SHORE + 2)); // a little higher: the edge of its sheet may lie between two pixels
   }
-  function paintWaves(c, L, R, B) {
+  /* how fast the nearest waves in view drift, in units a second */
+  const waveSpeed = B => 9 * (0.4 + BANDS.findLast(([y]) => y < B)[1]);
+  function drawWaves(c, L, R, B) {
     const wild = 0.65 + 0.35 * openness(),
       slow = calm ? 0.2 : 1;
     c.imageSmoothingQuality = 'low';
@@ -123,96 +125,60 @@ const TIDE = (() => {
     c.imageSmoothingQuality = 'medium';
   }
 
-  /* the ripples drift slowly: they are painted for three frames at a time, a little coarser than the screen, and stay fixed to the sea meanwhile */
-  const rippleCanvas = document.createElement('canvas'),
-    rippleCtx = rippleCanvas.getContext('2d');
-  let ripples = { n: 0 };
-  function drawWaves(c, L, R, B) {
-    const u = scale * 0.8,
-      h = B - SHORE;
-    if (h < 2) return;
-    if (
-      Math.abs(L - ripples.L) > 14 ||
-      ripples.u !== u ||
-      ripples.B !== B ||
-      ripples.w !== viewW ||
-      ++ripples.n > (effects ? 2 : 5)
-    ) {
-      ripples = { n: 0, L, u, B, w: viewW };
-      fitCanvas(rippleCanvas, viewW * u, h * u);
-      rippleCtx.setTransform(1, 0, 0, 1, 0, 0);
-      rippleCtx.clearRect(0, 0, rippleCanvas.width, rippleCanvas.height);
-      rippleCtx.setTransform(u, 0, 0, u, -L * u, -SHORE * u);
-      paintWaves(rippleCtx, L, R, B);
-    }
+  /* A mirror picture, bent by the water: rows of the picture, upside down, each a little to the side, and fainter further out.
+     c is empty, one pixel a unit of its own; k: how many rows go together; h: how much the water shortens it */
+  function bend(c, from, rows, k, h, u, fade) {
+    const st = k * (effects ? 1 : 2),
+      t = calm ? 0 : time;
     c.imageSmoothingQuality = 'low';
-    c.drawImage(rippleCanvas, ripples.L, SHORE, rippleCanvas.width / u, rippleCanvas.height / u);
-    c.imageSmoothingQuality = 'medium';
+    for (let y = 0; y < rows; y += st) {
+      const sy = from.height - (y + st) * h;
+      if (sy < 0) break;
+      c.drawImage(from, 0, sy, from.width, st * h, sway(y, t, 1 / u) * (u === 1 ? 1 : u * 1.3), y, from.width, st);
+    }
+    const G = c.createLinearGradient(0, 0, 0, rows);
+    for (const [t, a] of fade) G.addColorStop(t, `rgba(0,0,0,${a})`);
+    c.globalCompositeOperation = 'destination-in';
+    c.fillStyle = G;
+    c.fillRect(0, 0, from.width, rows);
+    c.globalCompositeOperation = 'source-over';
   }
-
-  /* A mirror picture, bent by the water. It is put together in a small canvas of its own and laid on the water in one piece:
-     rows laid one by one on the water leave lines. It moves slowly, so three frames share one picture */
-  function mirrorOf(k, h, fade) {
-    const c = document.createElement('canvas'),
-      q = c.getContext('2d');
-    return (from, w, rows, wob, bend, fresh) => {
-      if (!fresh && c.width === w && c.height === rows) return c;
-      if (c.width !== w || c.height !== rows) {
-        c.width = w;
-        c.height = rows;
-      }
-      q.globalCompositeOperation = 'copy';
-      q.fillStyle = 'transparent';
-      q.fillRect(0, 0, w, rows);
-      q.globalCompositeOperation = 'source-over';
-      const st = k * (effects ? 1 : 2);
-      for (let y = 0; y < rows; y += st) {
-        const sy = from.height - (y + st) * h;
-        if (sy < 0) break;
-        q.drawImage(from, 0, sy, from.width, st * h, bend(y, wob), y, w, st);
-      }
-      const G = q.createLinearGradient(0, 0, 0, rows);
-      for (const [t, a] of fade) G.addColorStop(t, `rgba(0,0,0,${a})`);
-      q.globalCompositeOperation = 'destination-in';
-      q.fillStyle = G;
-      q.fillRect(0, 0, w, rows);
-      return c;
-    };
-  }
-  const land = mirrorOf(2, 1, [
+  const sway = (y, t, k) =>
+    (Math.sin(y * 0.16 * k - t * 1.7) * 1.3 + Math.sin(y * 0.047 * k + t * 0.9) * 2.4) *
+    Math.min(1, 0.25 + (y * k) / 60);
+  /* the scene above the shore, half as fine as the screen, put together from the sheets that stand there */
+  const above = document.createElement('canvas'),
+    aboveCtx = above.getContext('2d'),
+    below = document.createElement('canvas'),
+    belowCtx = below.getContext('2d');
+  function drawLandMirror(c, L, R) {
+    const u = scale * 0.5,
+      high = Math.min(SHORE - camera.y + viewH / 2, 250);
+    if (high * u < 2) return;
+    fitCanvas(above, (R - L) * u, high * u);
+    fitCanvas(below, above.width, above.height);
+    aboveCtx.setTransform(u, 0, 0, u, -L * u, (high - SHORE) * u);
+    aboveCtx.imageSmoothingQuality = 'low';
+    aboveCtx.fillStyle = AIR.paint(2);
+    aboveCtx.fillRect(L, SHORE - high, R - L, high);
+    for (const n of ['sky', 'hills0', 'hills1', 'flock', 'mist', 'land']) STAGE.lay(aboveCtx, n);
+    belowCtx.clearRect(0, 0, below.width, below.height);
+    bend(belowCtx, above, above.height, 2, 1, u, [
       [0, 0.66],
       [0.5, 0.42],
       [1, 0],
-    ]),
-    boat = mirrorOf(3, 1.04, [
+    ]);
+    c.imageSmoothingQuality = 'low';
+    c.drawImage(below, L, SHORE - 2, below.width / u, below.height / u); // as high as the water, see drawWater
+    c.imageSmoothingQuality = 'medium';
+  }
+  function drawBoatMirror(c, rows) {
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    bend(c, shipCanvas, rows, 3, 1.04, 1, [
       [0, 0.86],
       [0.45, 0.6],
       [1, 0],
     ]);
-  const sway = (y, t, k) =>
-    (Math.sin(y * 0.16 * k - t * 1.7) * 1.3 + Math.sin(y * 0.047 * k + t * 0.9) * 2.4) *
-    Math.min(1, 0.25 + (y * k) / 60);
-  /* the scene above the shore; the picture is half as fine as the screen. at: where the camera stood when it was copied */
-  function drawLandMirror(c, at, wob, fresh) {
-    const f = reflectionCanvas,
-      u = f.width / viewW; // pixels of the mirror per unit
-    const k = land(f, f.width, f.height, wob, (y, t) => sway(y, t, 1 / u) * u * 1.3, fresh);
-    c.imageSmoothingQuality = 'low';
-    c.drawImage(k, at, SHORE, viewW, f.height / u);
-    /* under way the picture lags a few units behind: its last column fills the gap at the edge */
-    const gap = camera.x - viewW / 2 - at,
-      h = f.height / u;
-    if (gap > 0.1) c.drawImage(k, k.width - 1, 0, 1, k.height, at + viewW - 0.3, SHORE, gap + 1, h);
-    else if (gap < -0.1) c.drawImage(k, 0, 0, 1, k.height, at + gap - 1, SHORE, 1.3 - gap, h);
-    c.imageSmoothingQuality = 'medium';
-  }
-  let boatTurn = 0;
-  function drawBoatMirror(c, wob, most) {
-    const rows = Math.round(most - KEEL + 4),
-      k = boat(shipCanvas, shipCanvas.width, rows, wob, (y, t) => sway(y, t, 1), ++boatTurn % (effects ? 3 : 5) === 1);
-    c.imageSmoothingQuality = 'low';
-    c.drawImage(k, ship.x + SHIP_PIC_X, KEEL - 4 + ship.bob);
-    c.imageSmoothingQuality = 'medium';
   }
 
   /* small lights below the sun or the moon, thick in the middle and thinner outward */
@@ -222,8 +188,8 @@ const TIDE = (() => {
     scatter() * 6.3,
     scatter(),
   ]);
-  function drawGlitter(c, L, U, R, B, moon) {
-    const o = AIR.orb(L, U);
+  function drawGlitter(c, L, R, B, moon) {
+    const o = AIR.orb(camera.x - viewW / 2, camera.y - viewH / 2);
     if (o.sun === !!moon) return;
     const low = 1 - Math.sin(Math.PI * clamp(o.k, 0, 1)),
       fade = clamp(Math.min(o.k, 1 - o.k) * 12, 0, 1) * (moon || 1),
@@ -343,6 +309,20 @@ const TIDE = (() => {
       });
     }
   }
+  function wakeBox(V) {
+    let a = 1e6,
+      b = 1e6,
+      c = -1e6,
+      d = -1e6;
+    for (const o of wake) {
+      const w = o.w * 1.9;
+      a = Math.min(a, o.x - w);
+      c = Math.max(c, o.x + w);
+      b = Math.min(b, o.y - 6);
+      d = Math.max(d, o.y + 6);
+    }
+    return a > c || a > V.R || c < V.L ? null : { x0: a, y0: b, x1: c, y1: d, dx: 0, dy: 0 };
+  }
   function drawWake(c, L, R, glow) {
     if (!wake.length || (!glow && nightNow() > 0.7)) return; // after dark only the glow
     wake.forEach((o, i) => {
@@ -364,11 +344,13 @@ const TIDE = (() => {
     glint,
     plain,
     drawWaves,
+    waveSpeed,
     drawLandMirror,
     drawBoatMirror,
     drawGlitter,
     drawFoam,
     drawWake,
+    wakeBox,
     drawPillars,
     drawReeds,
     REEDS,

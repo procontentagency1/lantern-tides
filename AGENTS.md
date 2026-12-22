@@ -71,7 +71,8 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `state.js`, `save.js`, `layout.js` | What is true now; saving; the rules for placing rooms |
 | `pictures.js`, `keys.js`, `interface.js` | Loading pictures; keyboard; signs and panels |
 | `actions.js`, `update.js`, `particles.js` | What can be done here; one step of the world; smoke and drops |
-| `camera.js`, `draw*.js` | Camera; light; the boat; the whole frame; the hero in the world |
+| `stage.js` | `STAGE`: the stack of sheets the picture is made of, who is painted when |
+| `camera.js`, `draw*.js` | Camera; light; the boat; every sheet from back to front (`draw.js`); the hero in the world |
 | `route.js`, `touch.js` | Finding a way over floors and ladders; fingers and mouse |
 | `decorate.js`, `arrange.js` | Moving things; moving rooms |
 | `main.js` | The loop, the start, and `window.game` for tests |
@@ -104,7 +105,11 @@ One voyage, in the browser, under `rumah-perahu-1` (the working title; changing 
 
 ### Speed
 
-Anything that does not change every frame is painted once on its own canvas and stamped (`roomsCanvas`, `shipCanvas`, `backdropCanvas`, the figure's parts). Set `shipDirty = true` when the boat changes. Respect reduced motion (`calm`). A costly effect gets a simpler form for `effects` 1 and 0, it is not removed. More in `docs/CODE.md`, "Sky and sea".
+The picture is a stack of sheets (`js/stage.js`, listed in `js/draw.js`): each is painted once, a little wider than the screen, and then only slid by the graphics card. **Whatever moves gets a small sheet of its own; whatever stands still is never painted again.** How: `docs/CODE.md`, "The stage".
+
+- Measure before and after: `node tests/speed.js <folder of the old version>`. A frame repaints less than one screen (`tests/stage.test.js`).
+- Set `shipDirty = true` when the boat changes. Respect reduced motion (`calm`).
+- A costly effect is made cheaper, or gets a simpler form for `effects` 1 and 0. It is not removed, and nothing lowers itself: the player chooses in Settings.
 
 ## Tests
 
@@ -115,6 +120,7 @@ node tests/day-1.test.js pc    one file on one device
 V=1 node tests/run.js doors    print passed checks too
 node tests/scenes.js beds pot  not a test: the hero at work in the game, eight moments in a row
 node tests/ui.js flat tall pc  not a test: every sign and page on one sheet per device
+node tests/speed.js ../old     not a test: what a frame costs, beside another version (only=night size=720x290 what=1)
 ```
 
 - They play the real game with taps and keys. Screenshots land in `tests/out/`: look at them after any visual change.

@@ -4,17 +4,10 @@
 const SHIP_PIC_X = 320,
   SHIP_PIC_Y = -40,
   shipCanvas = document.createElement('canvas'),
-  shipCtx = shipCanvas.getContext('2d'),
-  /* everything behind the hero is painted once, as fine as the screen shows it at its nearest */
-  roomsCanvas = document.createElement('canvas'),
-  roomsCtx = roomsCanvas.getContext('2d');
-let shipDirty = true,
-  shipNight = 0,
-  shipDay = 0;
+  shipCtx = shipCanvas.getContext('2d');
+let shipDirty = true;
 const nightStep = () => Math.round(nightNow() * 3);
 const fineness = () => clamp(Math.ceil(((screenH / VIEW_H) * (innerHeight < 520 ? 1.6 : 1.28)) / 0.2) * 0.2, 1, 2.4);
-const reflectionCanvas = document.createElement('canvas'),
-  reflectionCtx = reflectionCanvas.getContext('2d');
 const frontName = r =>
   r.t === 'ladder' || r.t === 'nook'
     ? r.t
@@ -169,24 +162,15 @@ function drawRooms(c) {
   drawEdges(c);
   for (const r of L) if (r.t === 'ladder') drawRoom(c, r);
 }
+/* everything of the boat that stands still behind the hero */
 function drawShipBody(c) {
-  c.imageSmoothingQuality = 'low';
-  c.drawImage(
-    roomsCanvas,
-    SHIP_PIC_X,
-    SHIP_PIC_Y,
-    roomsCanvas.width / roomsCanvas.k,
-    roomsCanvas.height / roomsCanvas.k,
-  );
-  c.imageSmoothingQuality = 'medium';
-  const r = DAY.state.kitchen > 2 && ship.rooms.find(r => r.t === 'kitchen');
-  if (r) DAY.drawKitchen(c, roomX(r), roomY(r), 1); // the tarp, while it falls
+  drawRooms(c);
   c.drawImage(images.crate, DAY.CRATE - 26, DECK - 39, 52, 40);
-  DECOR.draw(c, 'deck');
   drawPart(c, 'pole', extW());
   drawPart(c, 'helm', helmX() - 6, DECK);
   drawHull(c);
 }
+const drawOnDeck = c => DECOR.draw(c, 'deck');
 /* plants on the house: at the stern corner, up the free side of upper rooms, and over the free end of a flat roof */
 function vines() {
   const L = [];
@@ -202,54 +186,76 @@ function vines() {
   }
   return L;
 }
-function drawShipFront(c, still) {
-  for (const r of ship.rooms) if (r.t === 'greenhouse') drawPart(c, 'rail_greenhouse', roomX(r), roomY(r) - FLOOR);
-  drawPart(c, 'porch');
-  for (const [n, x, y] of vines()) {
-    if (calm || still || !effects) {
-      drawPart(c, n, x, y);
-      continue;
-    }
-    c.save();
-    c.translate(x, y);
-    c.transform(1, 0, Math.sin(time * 1.1 + x * 0.02) * 0.009 + Math.sin(time * 2.7 + y) * 0.004, 1, 0, 0);
-    drawPart(c, n);
-    c.restore();
-  }
-  drawPart(c, 'rail_bow', extW());
+/* what stands before the hero: [picture, x, y, does the wind move it]. Each is a sheet of its own, so nothing has to be painted for it */
+function frontParts() {
+  const L = [];
+  for (const r of ship.rooms) if (r.t === 'greenhouse') L.push(['rail_greenhouse', roomX(r), roomY(r) - FLOOR]);
+  L.push(['porch', 0, 0]);
+  for (const q of vines()) L.push([...q, 1]);
+  L.push(['rail_bow', extW(), 0]);
+  return L;
 }
-function cacheShip() {
-  const w = 880 + extW() + 20,
-    h = KEEL - SHIP_PIC_Y,
-    k = fineness();
-  shipNight = nightStep();
-  shipDay = DAY.state.n;
-  views.forEach(v => (v.fresh = false));
-  fitCanvas(roomsCanvas, w * k, h * k);
-  roomsCanvas.k = k;
-  roomsCtx.setTransform(1, 0, 0, 1, 0, 0);
-  roomsCtx.clearRect(0, 0, roomsCanvas.width, roomsCanvas.height);
-  roomsCtx.setTransform(k, 0, 0, k, -SHIP_PIC_X * k, -SHIP_PIC_Y * k);
-  roomsCtx.imageSmoothingQuality = 'medium';
-  drawRooms(roomsCtx);
-  /* the whole boat, one pixel a unit: for its mirror in the water and the shape it cuts from the light of the moon */
-  shipCanvas.width = w;
-  shipCanvas.height = h;
-  shipCtx.setTransform(1, 0, 0, 1, -SHIP_PIC_X, -SHIP_PIC_Y);
-  drawShipBody(shipCtx);
-  drawShipFront(shipCtx, true);
+const swayOf = ([, x, y, wind]) =>
+  wind && !calm && effects ? Math.sin(time * 1.1 + x * 0.02) * 0.009 + Math.sin(time * 2.7 + y) * 0.004 : 0;
+/* The boat as one sheet (js/draw.js). It is painted again only when something on it changed: never because the camera moved */
+let shipTurn = 0;
+function shipKey() {
+  if (shipDirty) shipTurn++;
   shipDirty = false;
+  return [shipTurn, nightStep(), DAY.state.n, fineness(), ship.ext].join();
+}
+function cacheShip(c) {
+  views.forEach(v => (v.fresh = false));
+  parts.clear();
+  c.save();
+  c.translate(ship.x, ship.bob);
+  drawShipBody(c);
+  c.restore();
+  /* once more, one pixel a unit: for its mirror in the water */
+  shipCanvas.width = 900 + extW();
+  shipCanvas.height = KEEL - SHIP_PIC_Y;
+  shipCtx.imageSmoothingQuality = 'low';
+  shipCtx.drawImage(c.canvas, 0, 0, c.canvas.width / fineness(), c.canvas.height / fineness());
+  shipCtx.setTransform(1, 0, 0, 1, -SHIP_PIC_X, -SHIP_PIC_Y);
+  shipCtx.imageSmoothingQuality = 'medium';
+  drawOnDeck(shipCtx);
+  for (const q of frontParts()) stampPart(shipCtx, ...q);
+}
+/* Rails, vines, and the flag come from copies in the size of the screen, not from the large pictures */
+const parts = new Map();
+function partOf(n) {
+  let p = parts.get(n);
+  if (p) return p;
+  const [a, b, w, h] = BOAT_ART.at[n],
+    k = fineness();
+  p = document.createElement('canvas');
+  p.width = Math.ceil((w - a) * k);
+  p.height = Math.ceil((h - b) * k);
+  const q = p.getContext('2d');
+  q.imageSmoothingQuality = 'medium';
+  q.drawImage(images[n], 0, 0, (w - a) * k, (h - b) * k);
+  parts.set(n, p);
+  return p;
+}
+function stampPart(c, n, x = 0, y = 0) {
+  const [a, b] = BOAT_ART.at[n],
+    p = partOf(n),
+    k = fineness();
+  c.drawImage(p, x + a, y + b, p.width / k, p.height / k);
 }
 function drawFlag(c) {
   const [, , w, h] = BOAT_ART.at.flag,
     x0 = 1038 - w + extW(),
-    K = BOAT_ART.k,
+    im = partOf('flag'),
+    K = im.width / w,
     wind = calm ? 0 : time * 4.2;
+  c.imageSmoothingQuality = 'low';
   for (let i = 0; i < w; i += 3) {
     const k = 1 - i / w,
       n = Math.min(3, w - i);
-    c.drawImage(images.flag, i * K, 0, n * K, h * K, x0 + i, 182 + Math.sin(wind + i * 0.07) * 5 * k, n + 0.15, h);
+    c.drawImage(im, i * K, 0, n * K, im.height, x0 + i, 182 + Math.sin(wind + i * 0.07) * 5 * k, n + 0.15, h);
   }
+  c.imageSmoothingQuality = 'medium';
 }
 /* a touch on the house itself: the chimney puffs, and leaves and petals shake loose from the plants that hang over an edge */
 function tapHouse(x, y) {

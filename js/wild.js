@@ -576,5 +576,5 @@ const WILD = (() => {
     KINDS[best.k].touch(best);
     return true;
   }
-  return { L, KINDS, splash, call, update, draw, lights, tap, groups, clear: () => (L.length = 0) };
+  return { L, KINDS, layer, splash, call, update, draw, lights, tap, groups, clear: () => (L.length = 0) };
 })();

@@ -19,7 +19,8 @@
 | UI dirombak: layar tenang, ikon lukisan, satu bentuk halaman, peta laut ([UI.md](UI.md)) | ✅ Selesai, menunggu penilaian Ardy di HP |
 | **Rilis 1a.** Suara, rasa kena, dan Pip | ✅ Selesai dibangun, menunggu penilaian Ardy di HP |
 | **Rilis 1a2.** Langit dan laut hidup | ✅ Selesai dibangun dan live, menunggu penilaian Ardy di HP |
-| **Rilis 1a3.** Kapal dilukis ulang | ✅ Selesai dibangun, menunggu penilaian Ardy |
+| **Rilis 1a3.** Kapal dilukis ulang | ✅ Live sejak 22 Desember 2026. Kata Ardy: jauh lebih indah |
+| **Optimalisasi besar.** Gambar jadi tumpukan lembar, tampilan tetap sama | ✅ Selesai dibangun, menunggu izin naik. Angkanya di bawah, "Optimalisasi besar" |
 | Mode sandbox (`?sandbox`): lompat ke momen, tempat, dan jam mana pun | ✅ Selesai |
 | Setelan baju kedua, lalu template orang dan bangunan | Pindah ke babak 3. Rencananya di bawah, "Sistem aset yang saling terhubung" |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
@@ -125,6 +126,32 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 **Urutan:** sesudah 1a2, sebelum 1b. Dua rilis gambar berturut-turut adalah batasnya; sesudah ini kembali ke isi permainan.
 
 **Diuji dengan:** 12 susunan ruangan difoto siang dan malam, waktu menggambar dan pemakaian memori di layar HP, tes pintu dan tangga yang ada. **Lulus kalau** Ardy menyusun ulang kapalnya dan setiap susunan tetap terlihat seperti rumah.
+
+## Optimalisasi besar
+
+**Permintaan Ardy, 22 Desember 2026:** sepuluh kali lebih ringan dan cepat, tanpa membuang efek atau keindahan. **Status: selesai dibangun, menunggu izin Ardy untuk naik ke situs.**
+
+**Masalahnya:** dulu seluruh gambar dilukis ulang enam puluh kali sedetik, lima sampai enam layar penuh tiap kali, padahal hampir semuanya diam.
+
+**Akalnya:** gambar dipecah jadi sekitar 50 lembar bertumpuk, seperti kaca film animasi lama. Tiap lembar dilukis sekali, sedikit lebih lebar dari layar, lalu hanya digeser oleh kartu grafis. Yang bergerak punya lembar kecil sendiri. Tidak ada efek yang dihapus atau dikecilkan.
+
+Komputer kerja tanpa kartu grafis, 720 x 290, versi live → versi baru:
+
+| Adegan | Dilukis tiap gambar | Perintah lukis | Kerja prosesor halaman | Kerja kartu grafis (di sini ditiru prosesor) | Gambar per detik |
+|---|---|---|---|---|---|
+| Geladak, siang | 5,1 → 0,6 layar | 598 → 162 | 25 → 9 ms | 2,5 → 7 ms | 43 → 60 |
+| Geladak, malam | 6,4 → 0,5 | 808 → 173 | 35 → 10 | 2,6 → 14 | 31 → 60 |
+| Berjalan, siang | 7,0 → 0,7 | 663 → 419 | 27 → 14 | 2,7 → 7 | 40 → 60 |
+| Berlayar, siang | 5,3 → 0,7 | 750 → 237 | 23 → 12 | 2,7 → 6 | 49 → 60 |
+| Berlayar, senja | 6,5 → 0,6 | 1013 → 281 | 30 → 12 | 2,8 → 12 | 36 → 60 |
+| Berlayar, malam | 6,5 → 0,6 | 1010 → 288 | 31 → 12 | 2,8 → 11 | 35 → 60 |
+| Di ruangan, malam | 6,3 → 1,4 | 420 → 105 | 23 → 11 | 2,5 → 9 | 47 → 60 |
+
+Layar tegak (360 x 670): 26 sampai 45 gambar per detik menjadi 60; yang dilukis turun 3 sampai 12 kali. 60 adalah batas atasnya. Mengukur ulang: `node tests/speed.js <folder versi lama>`.
+
+**Yang harus jujur dikatakan:** yang dilukis turun 5 sampai 13 kali (layar menyamping), tapi kerja prosesor turun sekitar 2 sampai 3,5 kali, bukan sepuluh, dan sebagian pindah ke kartu grafis. Di malam hari, kalau kerja kartu ikut dihitung di komputer ini, jumlahnya turun sekitar 1,5 kali. Komputer kerja tidak punya kartu grafis, jadi bagian "kartu" di sini dikerjakan prosesor dan terlihat berat. Di HP bagian itu dikerjakan kartu grafisnya. **Belum diukur di HP sungguhan.** Memori tambahan untuk lembar-lembarnya 22 sampai 47 MB.
+
+**Lulus kalau** di HP Ardy terasa lebih halus, HP tidak cepat panas, dan tidak ada yang terlihat berbeda.
 
 ## Turun ke darat: layar sendiri
 

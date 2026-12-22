@@ -114,10 +114,10 @@ test(
     await click('#bSet');
     await wait(400);
     await shot('settings');
-    const w = await E(() => canvas.width);
+    const w = await E(() => screenW);
     await click('[data-a="sharp 0.62"]');
     await click('[data-a="effects 0"]');
-    ok((await E(() => canvas.width)) < w * 0.7, 'a lower sharpness means fewer pixels');
+    ok((await E(() => screenW)) < w * 0.7, 'a lower sharpness means fewer pixels');
     ok(await page.isVisible('#pace'), 'the page tells how smooth it runs');
     ok((await page.locator('#mBody .on').count()) === 3, 'one choice is marked in each row');
     await page.reload();

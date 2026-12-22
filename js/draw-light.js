@@ -49,9 +49,7 @@ const lampHalo = lightBlob([
   [0.5, 'rgba(255,170,80,.1)'],
   [1, 'rgba(255,150,60,0)'],
 ]);
-const LIGHT_SCALE = 6,
-  lightCanvas = document.createElement('canvas'),
-  lightCtx = lightCanvas.getContext('2d');
+const LIGHT_SCALE = 6;
 const PORT_LAMPS = [
   [80, 527],
   [221, 534],

@@ -39,8 +39,31 @@ body {
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-#game {
+#stage {
   position: fixed;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+/* one picture of the stack: only the graphics card moves it (js/stage.js) */
+.sheet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+  pointer-events: none;
+}
+#shade {
+  position: absolute;
+  inset: 0;
+  background: #0e1a38;
+  pointer-events: none;
+}
+/* takes the taps; it holds no picture, so the card may skip it */
+#game {
+  opacity: 0;
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
