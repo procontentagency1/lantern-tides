@@ -28,7 +28,7 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 
 | Babak | Rilis | Lulus kalau |
 |---|---|---|
-| **1. Tujuh hari** | **1a** suara, rasa kena, dan Pip · **1b** tas, sabuk, kapak, Gullrest · **1c** cerita hari 1–7, papan permintaan, enam kejutan, kolam Shell Islet, pasar purnama | Setelah hari 7, Ardy membuka hari 8 tanpa disuruh |
+| **1. Tujuh hari** | **1a** suara, rasa kena, dan Pip · **1b** turun ke darat sebagai layar sendiri, lalu tas, sabuk, kapak, Gullrest · **1c** cerita hari 1–7, papan permintaan, enam kejutan, kolam Shell Islet, pasar purnama | Setelah hari 7, Ardy membuka hari 8 tanpa disuruh |
 | **2. Suar pertama** | **2a** memancing, Pell, lomba · **2b** hati, dua belas kisah, keahlian · **2c** rakit, ladang, Puffhen, pengaduk · **2d** kucing dan adopsi, Flower Festival, suar, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
 | **3. Rumahku** | Cat, motif, lukisan · Tinker dan mesin · kambing · ruangan tambahan dan palka · baju | Kapalmu berbeda dari kapal orang lain |
 | **4. Di bawah tebing** | Gua 10 lantai, dua senjata, pandai besi, alat Tembaga, Refit pertama | "Satu lantai lagi" |
@@ -47,6 +47,24 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 4. Rinci hanya untuk babak yang dekat.
 5. Selesai artinya: tes lolos, dokumen diperbarui, live, dan **Ardy sudah memainkannya di HP**.
 6. Poles gambar paling banyak seperlima dari satu rilis.
+
+## Turun ke darat: layar sendiri
+
+**Permintaan Ardy, 22 Desember 2026:** turun ke kota atau pulau lewat langkah keluar kapal yang terpisah, supaya tempatnya memenuhi layar. Rincian di bawah ini usulan, disetujui bersama lembar 1b.
+
+**Kenapa perlu.** Kapal menutupi bagian tengah kota, separuh layar HP berisi air, dan karakter yang berdiri di dermaga di belakang kapal terlihat seperti berada di dalam kapal.
+
+| Hal | Usulan |
+|---|---|
+| Turun | Saat merapat ada papan titian. Ketuk papan itu, tulisannya **Go ashore**. Mengetuk kota dari geladak tidak lagi membuatnya berjalan ke sana |
+| Di darat | Kapal tidak digambar. Kota lebih besar, air tinggal satu garis di bawah. Layar tetap tenang |
+| Kembali | Papan titian yang sama, dan tombol kapal di bawah tas yang hanya ada di darat |
+| Perpindahan | Kamera mendekat sambil layar meredup sebentar, kurang dari satu detik |
+| Berlaku untuk | Semua kota dan pulau |
+| Yang hilang | Mengait barang hanyut dari dermaga. Itu jadi kegiatan kapal |
+| Yang harus dibuat | Bagian tengah Lantern Harbor sekarang hanya semak, karena selalu tertutup kapal. Di situ tempat papan permintaan, rumah Mira, atau alun-alun |
+
+**Kenapa di awal 1b, sebelum kapak dan hutan:** semua isi kota dan pulau berikutnya berdiri di atas ini. Kalau dibuat belakangan, semuanya harus ditata ulang.
 
 ## Lembar rilis 1a: suara, rasa kena, dan Pip
 

@@ -6,6 +6,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| Turun ke kota atau pulau jadi langkah terpisah, dan tempatnya punya layar sendiri. Rinciannya di [PLAN.md](PLAN.md) | Kapal menutupi kota, dan tempatnya terasa kecil |
 | Urutan kerja per waktu bermain: tujuh hari, satu musim, lalu seterusnya. Tiap rilis punya lembar yang disetujui dulu. Menggantikan "rilis 1–7" dan "tahap 3–8" | Kerja sebelumnya mengejar yang sedang terlihat jelek. Gambarnya maju, isinya tetap tiga hari |
 | Pip masuk paling awal, sebagai pembuka cerita | Murah, dan memberi alasan main sejak hari pertama |
 | Sailing jadi **Voyaging** (berlayar, mengait, menebang, memungut), Diving jadi **Exploring** (gua, menyelam). Mengganti keputusan Halcyon | Menebang dan mengait tidak menaikkan keahlian apa pun |
