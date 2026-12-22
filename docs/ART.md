@@ -15,6 +15,13 @@ One style for people, rooms, and the world. The style is numbers in one file, so
 
 The numbers live in `art/kit/style.py`: 45 materials, the light, line, and shadows. One change there changes every painting.
 
+## Before you draw: the catalogue, and after: the guard
+
+- **`lab/kit.html`** (live: `/lab/kit.html`) shows every material, part, pattern, and painting there is, with a search box. `pack.py` writes it anew each time, so it is never out of date. **Borrow first.** A new part in `shapes.py` or `house.py` needs one line in `SAMPLES` (`book.py`), or nothing is packed.
+- **`npm run art:guard`** after any change to the kit, before packing: which paintings changed, by how much, and old beside new in `tests/out/changed.png`. What it does not name is the same, dot for dot. If it names something you did not mean to touch, stop.
+- A part that hangs in the air stops the packing, with its place in the picture.
+- A mistake that eyes find becomes a check here, if it can be measured. Then it cannot come back, in any painting.
+
 ## The painting kit (`art/kit/`)
 
 | File | Contents |
@@ -28,7 +35,7 @@ The numbers live in `art/kit/style.py`: 45 materials, the light, line, and shado
 | `seats.py`, `kitchen.py`, `library.py`, `bedroom.py`, `garden.py`, `workshop.py`, `items.py` | Recipes by place, and the icons of the bag |
 | `creatures.py` | Pip in five parts (body dark and lit, claw, leg, eye), his pot, his icons. `js/pip.js` puts the parts together and moves them |
 | `wild.py` | Gulls, fish, dolphin, turtle, small boat, leaves: one row on `img/wild.webp`, in the order of `WILD`, which must match `PICS` in `js/wild.js` |
-| `house.py` | Parts of a house from outside: walls, tiles, windows, doors, lanterns, chimneys, vines, flower boxes. Town houses can use the same |
+| `house.py` | Parts of a house from outside: walls, roofs, dormers, windows, doors, lanterns, chimneys, vines, flower boxes, railings, crates, barrels. The boat and the towns share them |
 | `boat.py` | The boat from outside, made of those parts: one `@part` for each room front, roof, edge, vine, hull, mast, and flag. `python3 art/kit/boat.py out.png roof_kitchen` shows one |
 | `signs.py` | The interface: icons, frames, buttons, the watch, the sea map (`docs/UI.md`) |
 | `inside.py`, `outside.py` | The empty rooms; stall, tarp, crate, boards, clouds, the moon, water plants |
@@ -37,6 +44,8 @@ The numbers live in `art/kit/style.py`: 45 materials, the light, line, and shado
 | `pictures.py` | Small paintings to hang: a scene, a subject, a frame |
 | `repaint.py` | Splits one painting so the game can give it any colour, and checks the result |
 | `check.py` | The style check: light, line, colour, edges |
+| `guard.py`, `prints.json` | What a change touched, and parts that float. The fingerprints are written by `pack.py` |
+| `book.py` | Writes the catalogue, `lab/kit.html` |
 | `sheet.py` | Look at paintings side by side. In the game: `node tests/look.js`, every room with the hero, by day and by night |
 
 Setup once: `pip install -r art/requirements.txt`.
@@ -44,7 +53,7 @@ Setup once: `pip install -r art/requirements.txt`.
 ### Put it into the game
 
 ```
-npm run art:pack      paints, checks, and writes (about 15 seconds)
+npm run art:pack      paints, checks, and writes (about 40 seconds)
 npm run look          pictures of every room with the hero, in tests/out/
 ```
 

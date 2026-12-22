@@ -24,46 +24,6 @@ def part(n, x0, y0, x1, y1, seed=1, colour=1.2):
     return g
 
 
-def corner(L, w, material='oak'):
-    """the posts at both ends of a wall"""
-    L.shade(rect(5, 36, 5, 122), 2.4, 0.3)
-    plank(L, 0, 35, 6.5, 123, material, 0.42, line=0.7)
-    plank(L, w - 6.5, 35, 6.5, 123, material, 0.6, line=0.7)
-
-
-def log_pile(L, x, y, n, rows):
-    """firewood, stacked; y is the ground"""
-    L.shade(rect(x - 6, y - rows * 8, n * 9.4, rows * 8 + 2), 3, 0.45)
-    for j in range(rows):
-        for i in range(n - j % 2):
-            a, b, r = x + 5 + i * 9.4 + (j % 2) * 4.7, y - 5 - j * 8, R(L, 4.2, 5.2)
-            L.shape(oval(a, b, r, r), 'walnut', 0.42, form='dome', line=0.7)
-            L.shape(oval(a + 0.2, b - 0.2, r * 0.76, r * 0.76), 'oak_light', 0.62 + R(L, -0.08, 0.08), line=0.25)
-            for k in (0.5, 0.26):
-                L.stroke(oval(a, b, r * k, r * k), 'oak', 0.4, 0.45, 0.7, False)
-            L.stroke(f'M{a} {b}L{a + r * 0.6} {b - r * 0.3}', 'walnut', 0.3, 0.4, 0.8)
-
-
-def crate(L, x, y, w, h):
-    L.shade(rect(x - 5, y - h + 4, w, h - 2), 3, 0.45)
-    for i in range(3):
-        plank(L, x, y - h + i * h / 3, w, h / 3, 'oak_light', 0.5 + 0.04 * i, line=0.6)
-    for q in (x, x + w - 4):
-        plank(L, q, y - h, 4, h, 'oak', 0.5, veins=False, line=0.6)
-    L.shape(f'M{x + 4} {y - 3}L{x + w - 7} {y - h + 1}H{x + w - 4}V{y - h + 4}L{x + 7} {y - 1}H{x + 4}Z', 'oak', 0.6, line=0.5)
-
-
-def barrel(L, x, y, w, h):
-    L.shade(rect(x - 5, y - h + 5, w, h - 4), 3, 0.45)
-    L.shape(f'M{x + 2} {y - h}H{x + w - 2}Q{x + w + 2.4} {y - h / 2} {x + w - 2} {y}H{x + 2}Q{x - 2.4} {y - h / 2} {x + 2} {y - h}Z', 'oak', 0.52, form='column', line=0.8)  # fmt: skip
-    for q in (0.25, 0.5, 0.75):
-        L.stroke(f'M{x + w * q} {y - h + 1}V{y - 1}', 'walnut', 0.2, 0.5, 0.7, False)
-    for q in (0.14, 0.42, 0.78):
-        L.shape(rect(x - 0.4 - (1 if q == 0.42 else 0), y - h + h * q, w + 0.8 + (2 if q == 0.42 else 0), 2.6), 'iron', 0.5, form='column', line=0.4)  # fmt: skip
-    L.shape(oval(x + w / 2, y - h, w / 2 - 1.6, 2.4), 'sea', 0.5, line=0.7)
-    L.stroke(f'M{x + w * 0.4} {y - h - 0.4}H{x + w * 0.72}', 'sea', 1, 0.6, 0.9)
-
-
 # ---------- the fronts ----------
 @part('front_kitchen', 0, 0, 275, 158, 5)
 def _(L):
@@ -152,17 +112,6 @@ def _(L):
     crate(L, 46, 157, 26, 20)
     crate(L, 20, 131, 25, 19)
     moss(L, 0, 157, 165, 0.7)
-
-
-def french(L, x, y, w, h, across=2, down=4, m='oak'):
-    """a tall glazed door or window, down to the floor"""
-    plank(L, x, y, 4, h, m, 0.44, line=0.6)
-    plank(L, x + w - 4, y, 4, h, m, 0.58, line=0.6)
-    plank(L, x, y, w, 4, m, 0.62, line=0.6)
-    panel(L, x + 3, y + h - 27, w - 6, 27, m, 0.52, 3)
-    glazing(L, rect(x + 4, y + 4, w - 8, h - 32), x + 4, y + 4, w - 8, h - 32)
-    bars(L, x + 4, y + 4, w - 8, h - 32, across, down, m, 1.9)
-    L.stroke(rect(x + 4, y + 4, w - 8, h - 32), 'walnut', 0.0, 0.8, 0.9, False)
 
 
 @part('front_greenhouse', -20, -72, 295, 158, 10)
@@ -265,63 +214,6 @@ def _(L):
 
 
 # ---------- the roofs: only on top rooms, each with a face of its own ----------
-def slope(L, w, top, inset, material, odd, hip='red_cloth', rows=11, out=13):
-    """a roof that leans back: tiles, hips, ridge, gutter. The eave lies at y = 31"""
-    d = f'M{-out} 31L{inset} {top}H{w - inset}L{w + out} 31Z'
-    L.shade(rect(-out, 33, w + 2 * out - 6, 8), 3.4, 0.5)
-    L.shape(d, material, 0.24, line=1)
-    high = (31 - top) / rows
-    tiles(L, d, -out - 11, 31, w + 2 * out + 22, rows + 1, high, 11, material, odd)
-    k = L.mask(d)
-    L.glow(f'M{w * 0.45} {top}H{w - inset}L{w + out} 31H{w * 0.7}Z', 16, 0.16, '#ffe9b0', k)
-    L.shade(f'M{-out} 31L{inset} {top}H{inset + 30}L{12} 31Z', 12, 0.34, clip=k)
-    for i in range(int(w / 34)):
-        x, y = R(L, 0, w), R(L, top + 34, 28)
-        for _ in range(3):
-            moss(L, x + R(L, -7, 7), y + R(L, -3, 3), 6, 1, 'leaf_green')
-    for a, b, v in ((-out, inset, 0.4), (w + out, w - inset, 0.62)):
-        n = 9
-        for i in range(n):
-            t, u = i / n, (i + 1) / n
-            x0, y0, x1, y1 = a + (b - a) * t, 31 + (top - 31) * t, a + (b - a) * u, 31 + (top - 31) * u
-            s_ = 1 if a < b else -1
-            L.shape(f'M{x0 - s_ * 3} {y0 - 1}Q{(x0 + x1) / 2 - s_ * 6} {(y0 + y1) / 2 - 3} {x1 - s_ * 2} {y1 - 1}L{x1 + s_ * 4} {y1 + 1}Q{(x0 + x1) / 2 + s_ * 4} {(y0 + y1) / 2 + 3} {x0 + s_ * 4.4} {y0 + 1}Z', hip, v + R(L, -0.05, 0.05), form='dome', line=0.7)  # fmt: skip
-    ridge(L, inset - 3, w - inset + 4, top, hip)
-    plank(L, -out - 2, 30, w + 2 * out + 4, 6, 'copper', 0.52, veins=False, form='roll', line=0.85)
-    L.stroke(f'M{-out} 31.4H{w + out}', 'copper', 0.98, 0.7, 0.6, False)
-
-
-def dormer(L, x, y, w, h, material='teal'):
-    """a small house on the roof with a lit window; y is its foot"""
-    L.shade(f'M{x - 14} {y + 4}L{x - 4} {y - h}H{x + w}V{y + 4}Z', 5, 0.55)
-    L.shape(rect(x, y - h, w, h), 'plaster', 0.6, line=0.8)
-    c = x + w / 2
-    L.shape(f'M{x} {y - h + 1}L{c} {y - h - w * 0.5}L{x + w} {y - h + 1}Z', 'plaster', 0.64, line=0.5)
-    r = w * 0.27
-    d = f'M{c - r} {y - 5}V{y - h + 6}Q{c - r} {y - h - 3} {c} {y - h - 3}Q{c + r} {y - h - 3} {c + r} {y - h + 6}V{y - 5}Z'
-    L.shape(shift(d, 0, 0), 'oak', 0.5, line=2.4)
-    pane(L, d, 2, 2, c - r, y - h - 3, 2 * r, h - 2, 'oak')
-    L.shade(
-        f'M{x - 2} {y - h + 5}L{c} {y - h - w * 0.5 + 5}L{x + w + 2} {y - h + 5}V{y - h}L{c} {y - h - w * 0.5 - 4}L{x - 2} {y - h}Z',
-        2,
-        0.4,
-    )
-    for s_, v in ((-1, 0.42), (1, 0.64)):
-        e = c + s_ * (w / 2 + 6)
-        L.shape(
-            f'M{c} {y - h - w * 0.5 - 6}L{e} {y - h + 1}L{e - s_ * 1} {y - h + 6}L{c} {y - h - w * 0.5 + 1}Z',
-            material,
-            v,
-            line=0.85,
-        )
-        for i in range(1, 5):
-            t = i / 5
-            a, b = c + (e - c) * t, y - h - w * 0.5 - 6 + (w * 0.5 + 7) * t
-            L.stroke(f'M{a} {b}L{a - s_ * 0.6} {b + 6}', material, 0.05, 0.7, 0.8, False)
-    L.shape(oval(c, y - h - w * 0.5 - 6, 3, 2.8), 'brass', 0.56, form='dome', line=0.6)
-    plank(L, x - 3, y - 4, w + 6, 4.4, 'oak_light', 0.62, veins=False, line=0.7)
-
-
 @part('roof_kitchen', -24, -128, 299, 48, 21)
 def _(L):
     chimney(L, 186, -38, 34, 56)
@@ -501,51 +393,6 @@ def _(L):
 
 
 # ---------- hull, rails, wheel, mast: in ship units ----------
-def porthole(L, x, y, r=11):
-    L.shade(oval(x - 3.4, y + 4, r + 1.4, r + 1.4), 2.6, 0.5)
-    L.shape(oval(x, y, r, r), 'brass', 0.5, form='dome', line=0.9)
-    d = oval(x, y, r - 3.4, r - 3.4)
-    k = L.mask(d)
-    L.shape(d, 'sea', 0.24, g=-0.2, line=0.8)
-    L.glow(f'M{x - 7} {y + 3}L{x + 2} {y - 9}H{x + 6}L{x - 5} {y + 7}Z', 0.8, 0.5, '#d8f6f4', k)
-    L.shade(f'M{x - r} {y - r}H{x + r}V{y - r + 7}H{x - r}Z', 2, 0.65, clip=k)
-    for i in range(8):
-        q = math.radians(i * 45 + 22)
-        L.shape(oval(x + math.cos(q) * (r - 1.7), y + math.sin(q) * (r - 1.7), 0.8, 0.8), 'brass', 0.95, line=0.25)
-
-
-def life_ring(L, x, y, r=27):
-    L.shade(oval(x - 6, y + 6, r * 0.8, r * 0.8), 3, 0.5, width=r * 0.42)
-    L.stroke(f'M{x} {y - r - 6}L{x - 13} {y - r + 6}M{x} {y - r - 6}L{x + 13} {y - r + 6}', 'rope', 0.5, 2, 1, False)
-    for i in range(4):
-        for m, a0, a1 in (('red_cloth', 14, 76), ('linen', -14, 14)):
-            P = [math.radians(i * 90 + a0 + (a1 - a0) * t / 8) for t in range(9)]
-            at = lambda t, k: f'{x + math.cos(t) * r * k:.2f} {y + math.sin(t) * r * k:.2f}'
-            q = 'M' + 'L'.join(at(t, 1) for t in P) + 'L' + 'L'.join(at(t, 0.6) for t in P[::-1]) + 'Z'
-            mid = math.radians(i * 90 + (a0 + a1) / 2)
-            L.shape(q, m, 0.58 + 0.18 * (math.cos(mid) * LIGHT[0] + math.sin(mid) * LIGHT[1]), form='dome', line=0.85)
-    L.glow(f'M{x + r * 0.3} {y - r * 0.92}Q{x + r * 0.86} {y - r * 0.7} {x + r * 0.92} {y - r * 0.2}L{x + r * 0.8} {y - r * 0.2}Q{x + r * 0.74} {y - r * 0.6} {x + r * 0.26} {y - r * 0.8}Z', 1.4, 0.5)  # fmt: skip
-    for i in range(4):  # the grab line, tied at the white bands
-        a, b = math.radians(i * 90), math.radians(i * 90 + 90)
-        m = (a + b) / 2
-        bent(L, f'M{x + math.cos(a) * r * 1.02} {y + math.sin(a) * r * 1.02}Q{x + math.cos(m) * r * 1.34} {y + math.sin(m) * r * 1.34} {x + math.cos(b) * r * 1.02} {y + math.sin(b) * r * 1.02}', 'rope', 1.4, 0.6)  # fmt: skip
-
-
-def rope(L, d, width=3.4):
-    """twisted: a round cord with slanting strands"""
-    bent(L, d, 'rope', width, 0.5)
-    P = path(d, 40)[0]
-    acc = 0
-    for p, q in zip(P, P[1:]):
-        acc += float(np.hypot(*(q - p)))
-        if acc > 2.3:
-            acc = 0
-            u = (q - p) / max(1e-3, float(np.hypot(*(q - p))))
-            n = np.array([-u[1], u[0]])
-            a, b = p - n * width * 0.42 - u * 0.9, p + n * width * 0.42 + u * 0.9
-            L.stroke(f'M{a[0]} {a[1]}L{b[0]} {b[1]}', 'rope', 0.0, 0.55, 0.75, False)
-
-
 HULL = (328, 568, 1178, 690)
 
 
@@ -668,28 +515,6 @@ def _(L):
         L.shape(f'M{x0} {y0 - 4}Q{x1 + 1} {y1 - 11} {x1 - 1} {y1 - 1}L{x1 + 0.4} {y1 + 8}L{x0} {y0 + 9}Z', 'red_cloth', 0.62 - 0.18 * a + R(L, -0.05, 0.05), form='dome', line=0.85)  # fmt: skip
     bent(L, 'M399 452V480', 'iron', 1.2, 0.5)
     lantern_hanging(L, 399, 493)
-
-
-def lantern_hanging(L, x, y):
-    L.shape(
-        f'M{x - 8} {y - 7}Q{x - 6} {y - 13} {x} {y - 14}Q{x + 6} {y - 13} {x + 8} {y - 7}Z', 'iron', 0.52, form='dome', line=0.7
-    )
-    L.shape(f'M{x - 6} {y - 7}H{x + 6}Q{x + 8.4} {y + 2} {x + 4.4} {y + 9}H{x - 4.4}Q{x - 8.4} {y + 2} {x - 6} {y - 7}Z', 'lampshade', 0.54, form='dome', line=0.7)  # fmt: skip
-    L.glow(oval(x + 2.4, y - 1.6, 1.6, 4), 0.8, 0.6, '#fffbe6')
-    for q in (-3, 3):
-        L.stroke(f'M{x + q} {y - 7}Q{x + q * 1.4} {y + 2} {x + q * 0.8} {y + 9}', 'ink', 0.3, 0.8, 1, False)
-    L.shape(rect(x - 5, y + 8.4, 10, 3.6), 'iron', 0.46, line=0.6)
-
-
-def railing(L, x0, x1, top, foot, step=27):
-    for y, h in ((top, 5.4), (top + (foot - top) * 0.5, 4)):
-        L.shade(rect(x0, y + h, x1 - x0, 2.6), 1.4, 0.4)
-        plank(L, x0, y, x1 - x0, h, 'oak', 0.6, form='roll', line=0.75)
-    n = max(1, round((x1 - x0 - 6) / step))
-    for i in range(n + 1):
-        x = x0 + 1 + (x1 - x0 - 7) * i / n
-        plank(L, x, top - 2, 5, foot - top + 2, 'oak', 0.52 + 0.1 * i / n, line=0.75)
-        L.shape(oval(x + 2.5, top - 2.4, 3.4, 2.3), 'oak_light', 0.7, form='dome', line=0.6)
 
 
 @part('rail_bow', 1014, 534, 1160, 592, 53)

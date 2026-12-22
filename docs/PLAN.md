@@ -489,10 +489,20 @@ Nilai 1 sampai 10 adalah penilaian yang mengerjakan, bukan ukuran.
 
 | Perbaikan | Kapan | Isinya | Terbukti kalau |
 |---|---|---|---|
-| **1. Penjaga dan katalog** | Awal 1b1 | Membandingkan semua lukisan sebelum dan sesudah, lalu memperlihatkan hanya yang berubah. Satu halaman berisi semua bagian, bahan, dan keluarga yang sudah ada, dibuat sendiri dari kode. Pemeriksa baru: bagian yang mengambang | Mengubah satu bahan memperlihatkan tepat benda yang ikut berubah |
+| **1. Penjaga dan katalog** ✅ | Awal 1b1 | Membandingkan semua lukisan sebelum dan sesudah, lalu memperlihatkan hanya yang berubah. Satu halaman berisi semua bagian, bahan, dan keluarga yang sudah ada, dibuat sendiri dari kode. Pemeriksa baru: bagian yang mengambang | Mengubah satu bahan memperlihatkan tepat benda yang ikut berubah |
 | **2. Bangunan dan pohon** | 1b1 dan 1b2 | Satu bangunan = satu baris, dari bagian kapal di `house.py`. Satu pohon = satu baris, dengan tahap tumbuh, retak, dan tunggul | Bangunan kelima Lantern Harbor dibuat hanya dengan baris baru |
 | **3. Orang** | 1c, dimajukan dari 2b | `hero.js` dipisah: gerak di satu tempat, badan dan baju di tempat lain. Tobi jadi orang pertama dari satu baris | Tobi memakai semua gerakan tanpa kode gerak baru, dan Ardy menilai setara karakter utama |
 | **4. Gerak bersama** | Kapak di 1b2, hewan di 2c | Ayunan kapak dibuat sebagai pola, supaya cangkul, sabit, dan palu tinggal angka. Satu kerangka unggas dan satu kerangka kaki empat | Cangkul tidak butuh gerakan baru. Kucing dan kambing memakai kerangka yang sama |
+
+**Hasil perbaikan 1, 22 Desember 2026:** warna tembaga diganti sementara, dan penjaga menyebut tepat 18 lukisan yang memakai tembaga, 180 lainnya sama. Selembar daun yang sengaja ditaruh di udara langsung ketahuan. Dua belas bagian kapal (atap miring, jendela atap, pagar, tong, peti, dan lainnya) pindah ke rak bersama tanpa mengubah satu titik pun. Katalognya di `/lab/kit.html`.
+
+**Template tidak boleh membuat semuanya seragam** (permintaan Ardy). Template hanya tata bahasanya, tiap tempat punya logatnya:
+
+1. **Tiap kota satu baris gaya:** bahan dinding, bentuk atap, bentuk jendela dan pintu, warna, hiasan, tanaman, dan **satu ciri khas yang tidak ada di kota lain**. Baru sesudah itu bangunannya.
+2. **Tiap bangunan berbeda di banyak sumbu:** siluet, jumlah dan tinggi lantai, atap, serambi, menara, tangga luar, warna, tanaman, dan barang di depannya yang bercerita siapa yang tinggal di sana.
+3. **Bangunan penting punya satu bagian yang dilukis khusus,** tidak dipinjam dari rak mana pun.
+4. **Diperiksa otomatis:** dua bangunan yang terlalu banyak persamaannya ditolak.
+5. **Kota dinilai utuh, bukan per bangunan:** garis atapnya di langit, celah tempat laut atau bukit terlihat, ruang kosong, dan pusatnya.
 
 **Supaya makin ditambah makin baik,** empat aturan:
 

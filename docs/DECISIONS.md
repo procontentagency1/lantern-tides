@@ -9,6 +9,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Kapal versi baru disetujui dan naik ke situs: "udah jauh lebih indah" | Rilis 1a3 dinilai Ardy dari gambarnya |
 | Game harus jauh lebih ringan **tanpa mengurangi keindahan**. Efek diakali, tidak dibuang | Tampilan seindah mungkin tidak boleh membebani HP |
 | Lembar rilis 1b disetujui: 1b1 turun ke darat dan Lantern Harbor dilukis ulang, lalu 1b2 Gullrest, kapak, tas | Kota terasa didatangi, dan layar darat dinilai dulu sebelum hutan dibangun di atasnya |
+| Template tidak boleh membuat kota terasa seragam: tiap kota punya gaya bangunan dan satu ciri khas sendiri, tiap bangunan berbeda di banyak sumbu, dan bangunan penting punya bagian yang dilukis khusus. Dua bangunan yang terlalu mirip ditolak otomatis | Permintaan Ardy: walau template, tiap bangunan dan desain kota secara utuh tetap unik, dan variasinya cukup dalam |
 | Sabuk barang muncul saat tas diketuk, tidak selalu terlihat | Layar HP tetap tenang. Menggantikan sabuk yang selalu terlihat di rancangan lama |
 | Bensin masuk babak 2: tangki, isi ulang, dan Turbo di 2b, jalur suar gratis di 2d | Tanpa Turbo dan tujuan yang cukup, bensin hanya terasa sebagai beban |
 | Sistem aset diperbaiki di dalam rilis yang membutuhkannya: katalog dan penjaga, bangunan dan pohon, orang (maju ke 1c), gerak bersama | Template yang dibuat sebelum ada pemakainya biasanya salah bentuk |

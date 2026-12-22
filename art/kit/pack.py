@@ -1,8 +1,9 @@
 """PACK: paints everything with the kit and puts it into the game: python3 art/kit/pack.py [check]
 
 Writes img/decor.webp with js/decor-art.js, img/items.webp, img/plants.webp, img/signs.webp, img/pip.webp, img/wild.webp, img/ui_*.webp, img/inside_*.webp, and the pictures of outside.py.
-Every painting must pass the style check, and every thing must keep the size it has in people's saved rooms (SIZES).
-With "check" it only checks. About half a minute."""
+It also writes the catalogue, lab/kit.html (book.py), and the fingerprints for the guard (guard.py).
+Every painting must pass the style check, no part may float in the air, and every thing must keep the size it has in people's saved rooms (SIZES).
+With "check" it only checks. About forty seconds."""
 
 import json, os, sys, time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
@@ -13,6 +14,7 @@ from PIL import Image
 from catalogue import THINGS, MARGIN, PIXELS
 from boat import BOAT, hull_section
 from check import FLAT_ART, MIXED, judge
+import book, guard
 from creatures import PIP
 from crops import CROPS
 from inside import STYLES, empty_room
@@ -134,18 +136,23 @@ def boat(P):
         )
 
 
-def main():
-    t = time.time()
-    names = [
+def names():
+    return [
         *THINGS,
         *('b_' + b for b in BOAT),
         *('inside_' + s for s in STYLES),
         *(g + '_night' for g in GLASS),
         *(f'room_{s}_night' for s in STYLES),
     ]
+
+
+def main():
+    t = time.time()
     with ProcessPoolExecutor(os.cpu_count()) as E:
-        R = list(E.map(paint, names))
+        R = list(E.map(paint, names()))
+    P = {n: z for n, z, _ in R}
     wrong = [f'{n}: {", ".join(s)}' for n, _, s in R if s]
+    wrong += [f'{n}: a part floats at {q[0][0]},{q[0][1]}' for n in P for q in [guard.floats(n, P[n])] if q]
     for n, (w, h, _) in THINGS.items():
         if n[:2] in ('o_', 'p_', 'i_', 'u_', 'n_', 'c_', 'w_'):
             continue
@@ -156,10 +163,9 @@ def main():
             wrong.append(f'{n}: painted {w} x {h}, but saved rooms expect {s[0]} x {s[1]}')
     if wrong:
         sys.exit('\n'.join(['NOT PACKED', *wrong]))
-    print(f'{len(names)} paintings pass, {time.time() - t:.0f} s')
+    print(f'{len(R)} paintings pass, {time.time() - t:.0f} s')
     if 'check' in sys.argv:
         return
-    P = {n: z for n, z, _ in R}
     furniture(P)
     save(np.hstack([frame(P['i_' + n]) for n in ORDER]), 'items')
     save(np.hstack([frame(P['u_' + n]) for n in SIGNS]), 'signs')
@@ -176,6 +182,8 @@ def main():
         z = frame(P['o_' + n])  # the painted sky has one pixel per unit
         save(np.array(Image.fromarray(z).resize((z.shape[1] // PIXELS, z.shape[0] // PIXELS), Image.LANCZOS)), n)
     boat(P)
+    guard.write(P)
+    book.main(P)
     [j.result() for j in JOBS]  # an error while writing shows here
     print(f'done, {time.time() - t:.0f} s')
 

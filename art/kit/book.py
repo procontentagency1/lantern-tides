@@ -1,0 +1,198 @@
+"""THE CATALOGUE TO LOOK AT: lab/kit.html, every material, part, pattern, and painting there is, made from the kit itself.
+pack.py writes it anew every time. python3 art/kit/book.py writes only the catalogue
+
+Look here before drawing anything: what exists is borrowed. A new part gets a line in SAMPLES, and the check insists on it."""
+
+import html, inspect, os, sys
+from concurrent.futures import ProcessPoolExecutor
+
+import cv2
+import numpy as np
+from PIL import Image
+
+import house, rooms, shapes
+from house import *
+from rooms import MOTIFS
+from style import MATERIALS
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+CELL = (168, 132)  # pixels of one picture in the catalogue
+ACROSS = 12
+
+# functions that shape paths or colours and paint nothing by themselves
+SILENT = set('curve shift thing lamp foliage rich part'.split())
+
+
+def plant(L, kind):
+    leaf(L, 30, 42, 34, 14, 'leaf_green', 0.5, 0.42, kind)
+
+
+# name of the part: (width, height, how to paint one). The name before a space is the function
+SAMPLES = {
+    'plank': (90, 40, lambda L: [plank(L, 6, 5 + i * 11, 78, 10, m) for i, m in enumerate(('oak', 'walnut', 'sage'))]),
+    'panel': (60, 50, lambda L: panel(L, 6, 5, 48, 40)),
+    'door': (50, 60, lambda L: door(L, 6, 5, 36, 50)),
+    'drawer': (60, 34, lambda L: drawer(L, 6, 6, 48, 20)),
+    'knob': (20, 16, lambda L: knob(L, 10, 8, 4)),
+    'stem': (40, 50, lambda L: stem(L, (12, 46), (14, 24), (30, 6), 3)),
+    'bush': (70, 60, lambda L: bush(L, 35, 56, 56, 46)),
+    'trailing': (50, 60, lambda L: trailing(L, 24, 8, 1, 40)),
+    'jar': (50, 40, lambda L: [jar(L, 6, 36, 15, 26, 'orange'), jar(L, 27, 36, 15, 26, 'plum', 'red_cloth')]),
+    'book_row': (90, 34, lambda L: book_row(L, 5, 30, 80, 26)),
+    'view': (80, 60, lambda L: view(L, 6, 6, 68, 48)),
+    'casement': (90, 74, lambda L: casement(L, 14, 12, 62, 44)),
+    'bent': (60, 40, lambda L: bent(L, 'M6 34Q30 -10 54 30', 'iron', 3)),
+    'bloom': (24, 20, lambda L: bloom(L, 12, 10, 7)),
+    'spray': (50, 40, lambda L: spray(L, 25, 20, 8, 4)),
+    'tail': (40, 60, lambda L: tail(L, 18, 6, 46)),
+    'ivy': (90, 100, lambda L: ivy(L, [(14, 92), (20, 40), (74, 20)])),
+    'shrub': (80, 44, lambda L: shrub(L, 40, 40, 64, 30, 'radish')),
+    'pot': (40, 36, lambda L: pot(L, 20, 32, 28, 26)),
+    'moss': (60, 14, lambda L: (L.shape(rect(2, 8, 56, 5), 'stone', 0.5), moss(L, 4, 8, 52, 2))),
+    'bricks': (80, 50, lambda L: bricks(L, rect(5, 5, 70, 40), 5, 45, 70, 40)),
+    'stones': (90, 40, lambda L: stones(L, 5, 36, 80, 3)),
+    'plaster': (110, 80, lambda L: plaster(L, 110, 4, 76, (20, 30, 40, 26))),
+    'boards': (110, 70, lambda L: boards(L, 110, 4, 66)),
+    'tiles': (100, 60, lambda L: tiles(L, rect(4, 4, 92, 50), 4, 54, 92, 6)),
+    'skirt': (110, 54, lambda L: skirt(L, 110, 4)),
+    'ridge': (90, 18, lambda L: ridge(L, 5, 85, 10)),
+    'chimney': (50, 90, lambda L: chimney(L, 10, 84)),
+    'glazing': (60, 50, lambda L: (L.shape(rect(3, 3, 54, 44), 'walnut', 0.4), glazing(L, rect(8, 8, 44, 34), 8, 8, 44, 34))),
+    'bars': (60, 50, lambda L: bars(L, 6, 6, 48, 38, 3, 3)),
+    'window': (120, 90, lambda L: window(L, 32, 18, 56, 46, 3, 2, shutters='teal')),
+    'round_window': (50, 50, lambda L: round_window(L, 25, 24, 16, room=True)),
+    'pane': (40, 44, lambda L: pane(L, rect(5, 5, 30, 34), 2, 2, 5, 5, 30, 34, curtain=True)),
+    'entrance arch': (90, 124, lambda L: entrance(L, 20, 66, 108, (60, 48), 'oak', 'arch', 118)),
+    'entrance round': (90, 124, lambda L: entrance(L, 20, 66, 108, (60, 48), 'teal', 'round', 118)),
+    'entrance panel': (90, 124, lambda L: entrance(L, 20, 66, 108, (60, 48), 'sage', 'panel', 118)),
+    'lantern': (30, 50, lambda L: lantern(L, 16, 30)),
+    'flower_box': (90, 50, lambda L: flower_box(L, 8, 24, 74)),
+    'corner': (110, 160, lambda L: corner(L, 110)),
+    'log_pile': (70, 34, lambda L: log_pile(L, 6, 30, 6, 3)),
+    'crate': (50, 44, lambda L: crate(L, 8, 40, 36, 32)),
+    'barrel': (44, 54, lambda L: barrel(L, 9, 50, 28, 42)),
+    'french': (60, 100, lambda L: french(L, 8, 4, 44, 92)),
+    'slope': (260, 110, lambda L: (setattr(L, 'o', (L.o[0] + 16, L.o[1] + 68)), slope(L, 228, -58, 34, 'teal', 'green', rows=9))),
+    'dormer': (70, 70, lambda L: dormer(L, 16, 62, 38, 34)),
+    'lantern_hanging': (30, 34, lambda L: lantern_hanging(L, 15, 18)),
+    'railing': (120, 44, lambda L: railing(L, 4, 116, 6, 42)),
+    'porthole': (34, 34, lambda L: porthole(L, 17, 17)),
+    'life_ring': (90, 90, lambda L: life_ring(L, 45, 48)),
+    'rope': (80, 40, lambda L: rope(L, 'M5 10Q40 50 75 10')),
+    'sign': (40, 32, lambda L: sign(L, 6, 5, 'book')),
+}
+for k in LEAVES:
+    SAMPLES[f'leaf {k}'] = (60, 50, lambda L, k=k: plant(L, k))
+for k in MOTIFS:
+    SAMPLES[f'motif {k}'] = (40, 40, lambda L, k=k: MOTIFS[k](L, 20, 20, 2.2, 1, 'red_cloth', 'green'))
+
+
+def missing():
+    """parts nobody would find in the catalogue"""
+    have = {n.split()[0] for n in SAMPLES} | SILENT
+    return [
+        f'{m.__name__}.{n}'
+        for m in (shapes, house)
+        for n, f in inspect.getmembers(m, inspect.isfunction)
+        if f.__module__ == m.__name__ and n[0] != '_' and n not in have and f.__name__ != '<lambda>'
+    ]
+
+
+def sample(n):
+    w, h, f = SAMPLES[n]
+    L = Board(-2, -2, w + 2, h + 2, seed=4)
+    f(L)
+    return small(L.finish(False))
+
+
+def small(z):
+    k = min((CELL[0] - 14) / z.shape[1], (CELL[1] - 14) / z.shape[0], 1)
+    q = z.astype(np.float32)
+    q[..., :3] *= q[..., 3:] / 255
+    q = cv2.resize(q, None, fx=k, fy=k, interpolation=cv2.INTER_AREA) if k < 1 else q
+    o = np.zeros((CELL[1], CELL[0], 4), np.float32)
+    y, x = (CELL[1] - q.shape[0]) // 2, (CELL[0] - q.shape[1]) // 2
+    o[y : y + q.shape[0], x : x + q.shape[1]] = q
+    o[..., :3] /= np.maximum(o[..., 3:] / 255, 1e-3)
+    return np.clip(o, 0, 255).astype(np.uint8)
+
+
+GROUPS = [  # what the letters before a name mean
+    ('b_', 'The boat and the town from outside'),
+    ('inside_', 'Empty rooms'),
+    ('i_', 'Things in the bag'),
+    ('p_', 'Crops, four stages each'),
+    ('o_', 'Out of doors'),
+    ('w_', 'Creatures of sky and sea'),
+    ('c_', 'Pip'),
+    ('u_', 'Signs'),
+    ('n_', 'Frames'),
+    ('', 'Furniture and things'),
+]
+
+
+def main(Z):
+    """Z: {name: picture} of everything"""
+    q = missing()
+    if q:
+        sys.exit('no line in SAMPLES (art/kit/book.py): ' + ', '.join(q))
+    P = [n for n in Z if not n.endswith(('_night', '_off'))]
+    parts = [n for n in SAMPLES if n.split()[0] not in ('leaf', 'motif')]
+    S = [
+        ('Parts', 'Functions in shapes.py and house.py. Borrow these first.', parts),
+        ('Leaves', "kind='...' of a plant, a vine, or a tree.", [n for n in SAMPLES if n.startswith('leaf ')]),
+        ('Patterns', 'For walls, rugs, cloth. MOTIFS in rooms.py.', [n for n in SAMPLES if n.startswith('motif ')]),
+    ]
+    rest = list(P)
+    for a, t in GROUPS:
+        q = [n for n in rest if n.startswith(a)]
+        rest = [n for n in rest if n not in q]
+        S.append((t, '', q))
+    order = [n for _, _, L in S for n in L]
+    with ProcessPoolExecutor(os.cpu_count()) as E:
+        A = dict(zip(SAMPLES, E.map(sample, SAMPLES)))
+    Z = [A[n] if n in A else small(Z[n]) for n in order]
+    w, h = CELL
+    sheet = np.zeros((-(-len(Z) // ACROSS) * h, ACROSS * w, 4), np.uint8)
+    for i, z in enumerate(Z):
+        sheet[i // ACROSS * h : i // ACROSS * h + h, i % ACROSS * w : i % ACROSS * w + w] = z
+    Image.fromarray(sheet).save(os.path.join(ROOT, 'lab', 'kit.webp'), quality=80, method=5)
+    i, body = 0, []
+    doc = {n: (f.__doc__ or '').strip().split('\n')[0] for m in (shapes, house) for n, f in inspect.getmembers(m, inspect.isfunction)}
+    body.append('<h2>Materials <i>%d</i></h2><p>Names in style.py: shadow, middle, light. Change one and everything made of it changes.</p><div>' % len(MATERIALS))
+    body += [f'<figure class="m"><b style="background:linear-gradient(100deg,{a} 18%,{b} 50%,{c} 82%)"></b><figcaption>{n}</figcaption></figure>' for n, (a, b, c) in MATERIALS.items()]
+    body.append('</div>')
+    for t, say, L in S:
+        body.append(f'<h2>{t} <i>{len(L)}</i></h2><p>{say}</p><div>')
+        for n in L:
+            d = html.escape(doc.get(n.split()[0], '') if n in SAMPLES else '')
+            body.append(f'<figure title="{d}"><b style="background-position:{-(i % ACROSS) * w}px {-(i // ACROSS) * h}px"></b><figcaption>{n}</figcaption></figure>')
+            i += 1
+        body.append('</div>')
+    with open(os.path.join(ROOT, 'lab', 'kit.html'), 'w') as f:
+        f.write(PAGE % (w, h, '\n'.join(body)))
+    print(f'lab/kit.html: {len(MATERIALS)} materials, {len(parts)} parts, {len(P)} paintings, {os.path.getsize(os.path.join(ROOT, "lab", "kit.webp")) // 1024} KB')
+
+
+PAGE = """<!doctype html>
+<!-- made by art/kit/book.py: do not edit -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lantern Tides: the kit</title>
+<style>
+body{margin:0;padding:16px;background:#a8cde2;color:#33233f;font:15px/1.4 system-ui,sans-serif}
+h1{margin:0 0 4px;font-size:22px}h2{margin:28px 0 0;font-size:18px}h2 i{font-style:normal;opacity:.55;font-size:14px}p{margin:2px 0 10px;opacity:.8}
+div{display:flex;flex-wrap:wrap;gap:8px}figure{margin:0;padding:4px;border-radius:8px;background:#ffffff40}
+figure b{display:block;width:%dpx;height:%dpx;background-image:url(kit.webp)}figcaption{text-align:center;font-size:12px}.m b{width:76px;height:44px;border-radius:5px}
+input{font:inherit;padding:8px 12px;border:0;border-radius:8px;width:min(320px,90%%)}
+</style>
+<h1>The kit</h1><p>Every material, part, and painting of the game. Look here before drawing: what exists is borrowed.</p>
+<input placeholder="Find a name" aria-label="Find a name" oninput="for(const f of document.querySelectorAll('figure'))f.hidden=!f.textContent.includes(this.value.toLowerCase().trim())">
+<style>figure[hidden]{display:none}</style>
+%s
+"""
+
+if __name__ == '__main__':
+    from pack import names, paint
+
+    with ProcessPoolExecutor(os.cpu_count()) as E:
+        ALL = {n: z for n, z, _ in E.map(paint, names())}
+    main(ALL)

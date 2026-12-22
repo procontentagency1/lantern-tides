@@ -9,6 +9,7 @@
     "format": "prettier --write js tests art index.html style.css",
     "art:check": "python3 art/kit/check.py",
     "art:pack": "python3 art/kit/pack.py",
+    "art:guard": "python3 art/kit/guard.py",
     "look": "node tests/look.js",
     "art:build": "python3 art/cutouts/build.py"
   },
