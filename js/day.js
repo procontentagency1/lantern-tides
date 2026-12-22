@@ -209,34 +209,38 @@ const DAY = (() => {
         {
           room: r,
           s: r.s,
-          x: Z.x0 + Math.max(26, Math.min(414, bedX(i) - side * 20)),
+          x: Z.x0 + Math.max(26, Math.min(414, bedX(i) - side * (k === 'water' ? 30 : 20))),
           f: () => {
             p.dir = side;
-            host.HERO.act(k === 'water' ? 'pour' : 'pluck', () => {
-              const wx = Z.x0 + bedX(i),
-                y = host.roomY(r) - 46;
-              if (k === 'water') {
-                state.beds[i].w = true;
-                spend(wet());
-                state.seen.water = 1;
-                host.drops(wx, y - 8, 14);
-              }
-              if (k === 'sow') {
-                take(seed);
-                state.beds[i] = bed(ITEMS[seed].seed);
-                spend(COST.sow);
-                host.dust(wx, y + 4);
-              }
-              if (k === 'pull') {
-                gain(state.beds[i].c, 1, wx, y - 20, 1);
-                state.beds[i] = null;
-                state.day.crop++;
-                state.seen.harvest = 1;
-                host.dust(wx, y + 4);
-              }
-              host.save();
-              go();
-            });
+            host.HERO.act(
+              k === 'water' ? 'pour' : 'pluck',
+              () => {
+                const wx = Z.x0 + bedX(i),
+                  y = host.roomY(r) - 46;
+                if (k === 'water') {
+                  state.beds[i].w = true;
+                  spend(wet());
+                  state.seen.water = 1;
+                  host.drops(wx, y - 8, 14);
+                }
+                if (k === 'sow') {
+                  take(seed);
+                  state.beds[i] = bed(ITEMS[seed].seed);
+                  spend(COST.sow);
+                  host.dust(wx, y + 4);
+                }
+                if (k === 'pull') {
+                  gain(state.beds[i].c, 1, wx, y - 20, 1);
+                  state.beds[i] = null;
+                  state.day.crop++;
+                  state.seen.harvest = 1;
+                  host.dust(wx, y + 4);
+                }
+                host.save();
+                go();
+              },
+              () => ({ x: Z.x0 + bedX(i) - p.x, u: 48 }),
+            );
           },
         },
         true,

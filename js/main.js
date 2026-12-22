@@ -50,6 +50,7 @@ Promise.all(PICTURES.map(loadPicture))
       toast,
       drops,
       night: nightNow,
+      perform,
       state: () => DAY.state,
       give: (k, n = 1) => (k === 'coins' ? (DAY.state.coins += n) : DAY.give(k, n)),
       take: DAY.take,

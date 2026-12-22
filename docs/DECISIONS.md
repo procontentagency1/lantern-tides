@@ -6,6 +6,9 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| Dari belakang, semua bagian ikut terbalik: siku, punggung tangan, tumit, topi. Acuannya gambar contoh dari Ardy (naik tangga dan buka pintu) | Potongan depan yang ditempel di badan yang berbalik terlihat rusak |
+| Tangan selalu punya sasaran: gagang pintu, lampu, tanaman | Air jatuh di luar pot dan tangan meraih udara |
+| Pintu terbuka sungguhan. Gerakan mengunci pintu dari contoh Ardy belum dibuat | Belum ada alasan mengunci pintu di game. Cocok kalau nanti ada malam badai |
 | Nama gamenya **Lantern Tides**. Sebelumnya Rumah Perahu | Dua kata Inggris, mudah diucapkan, dan cocok dengan cerita menyalakan suar sambil berlayar |
 | Repo publik di GitHub | Supaya GitHub Pages gratis dan bisa langsung dimainkan di HP |
 | Barang, perabot, dan kapal bisa dicat dan diubah, termasuk bentuk kapal. Semuanya dibuka lewat kemajuan | Seperti di Stardew, dan memberi alasan mengejar hal berikutnya |

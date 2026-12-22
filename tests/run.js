@@ -11,6 +11,7 @@ const DEVICES = {
     things: ['pc'],
     screens: ['any'],
     figure: ['any'],
+    aim: ['any'],
     keyboard: ['pc'],
     touch: ['phone', 'portrait'],
   },

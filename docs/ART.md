@@ -149,10 +149,13 @@ The skeleton is built for a child in trousers with rolled sleeves. Skirts, long 
 - **Turning:** head, then chest, then hips. The outer foot stays planted.
 - **Ladders:** hands hold the rails, not the rungs.
 - **Jumping:** push, fold, open, reach for the floor, then the knees take the weight.
-- **From behind:** hanging arms lie over the shirt. A hand that reaches forward is hidden by the body, so only the sleeve lies over the shirt (`ahead` in `draw`). A move done with the back turned should reach sideways, or its hand is never seen.
+- **From behind, everything turns round, not only the head.** Ardy caught this: front pieces on a turned body look broken. From behind you see the elbow, the **back** of the hand (knuckles, no thumb, fingers curling away), the heel of the shoe, the braces crossing over the shoulders on top of the sleeves, and the hat from above its brim, which covers most of the hair. Those pieces are drawn in `hero.js` under "seen from behind": `sleeveBehind`, `foreBehind`, `heel`, `hatBehind`.
+- **What he reaches for lies beyond him.** So the order is: forearm and hand, then the body, then the upper arm (`ahead` in `draw`). He turns about 158 degrees, not 180, toward the side of the thing, so arm and cheek are seen.
+- **On a ladder** the hands stay between shoulder and hat, the elbows hang down, one knee rises at a time.
+- **A hand meets the thing.** A gesture gets an aim, the place of the knob, lamp, or plant, and `meet` puts the hand there. He first walks to where his arm can reach. A gesture without an aim plays in the air, and people see it at once.
 - **Hair from the side and behind** is a shell round the head (`hairShell`). Each lock has its own place round the head, so the hair turns with him. Leave some neck between hair and collar.
 - **Habits** (`fold`, `braces`, `hip`, `glance`, `hat`, `stretch` in `ACTS`) start by themselves after about five seconds of standing, never twice in a row, and end at the first step. A habit nobody can read at phone size is worse than none: rubbing the neck was tried and thrown away.
-- Judge any move with `node tests/frames.js door`: eight moments in a row, larger than on a phone. `turn` shows him from all round, `head` comes closer, `-1` faces left.
+- Judge a move in the real game with `node tests/scenes.js door:library beds pot`: does the hand meet the thing? Judge the body with `node tests/frames.js door`: eight moments in a row, larger than on a phone. `turn` shows him from all round, `head` comes closer, `-1` faces left.
 
 ## Light at night
 

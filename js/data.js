@@ -14,12 +14,14 @@ const HULL_ADD = 165,
   BASE_CELLS = 11; // one extra hull section = 3 cells
 
 /* ---------- modules: add a room by adding a row and two pictures ---------- */
+/* leaf: the door in the front picture: left, right, height, where its knob is (across, up), and the step below it */
 const ROOMS = {
   kitchen: {
     name: 'Kitchen',
     w: 5,
     stock: 1,
     door: 232,
+    leaf: [207, 258, 111, 211, 48],
     lamps: [
       [115, 78],
       [187, 64],
@@ -30,24 +32,34 @@ const ROOMS = {
     w: 5,
     stock: 1,
     door: 66,
+    leaf: [37, 97, 110, 91, 46],
     lamps: [
       [18, 66],
       [157, 58],
     ],
   },
-  bedroom: { name: 'Bedroom', w: 5, stock: 2, door: 223, lamps: [[149, 74]] },
-  greenhouse: { name: 'Greenhouse', w: 5, stock: 1, door: 90, lamps: [[50, 68]], glass: true },
+  bedroom: { name: 'Bedroom', w: 5, stock: 2, door: 223, leaf: [201, 247, 116, 205, 56, 5], lamps: [[149, 74]] },
+  greenhouse: {
+    name: 'Greenhouse',
+    w: 5,
+    stock: 1,
+    door: 90,
+    leaf: [70, 111, 109, 71, 52],
+    lamps: [[50, 68]],
+    glass: true,
+  },
   workshop: {
     name: 'Workshop',
     w: 5,
     stock: 1,
     door: 232,
+    leaf: [202, 263, 110, 208, 46],
     lamps: [
       [87, 78],
       [180, 66],
     ],
   },
-  storeroom: { name: 'Storeroom', w: 3, stock: 2, door: 119, lamps: [] },
+  storeroom: { name: 'Storeroom', w: 3, stock: 2, door: 119, leaf: [95, 145, 110, 99, 48], lamps: [] },
   ladder: { name: 'Ladder', w: 1, stock: 4 },
   nook: { name: 'Window nook', w: 1, stock: 3, low: true },
 };

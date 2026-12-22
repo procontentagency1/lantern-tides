@@ -15,7 +15,7 @@
 | Penyimpanan mengingat bendanya utuh | ✅ Di game, simpanan lama tetap terbuka |
 | Uji cat di HP | ✅ Halamannya siap: `/lab/paint.html` di alamat game. Menunggu dicoba Ardy |
 | Lukisan kartun, dan satu gambar untuk semua warna | ✅ Terbukti di kit, belum di game |
-| Pose membelakangi (pintu, tangga, memasak) dan gerakan kecil saat diam | ✅ Di game, menunggu penilaian Ardy |
+| Pose membelakangi digambar ulang mengikuti contoh Ardy, tangan mengenai bendanya, pintu terbuka, siraman tepat, dan gerakan kecil saat diam | ✅ Selesai, menunggu penilaian Ardy di HP |
 | Setelan baju kedua, lalu template orang dan bangunan | 🔨 **Berikutnya.** Rencananya di bawah, "Sistem aset yang saling terhubung" |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
 | Naik ke GitHub | ✅ Sebagai Lantern Tides |

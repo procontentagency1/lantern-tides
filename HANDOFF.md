@@ -12,7 +12,7 @@
 
 1. **On Ardy's phone:** the game, and `/lab/paint.html` (says how many milliseconds one painted bed takes). Under 12 is good; above 40 the plan in `docs/CUSTOMIZE.md` must change.
 2. **Release 1B, body and clothes** (`docs/PLAN.md`), the rest of it: a second outfit for the hero, as proof that clothes can be a template. The first half is done: the hero from behind, and small habits while standing still.
-3. Ardy judges the hero from behind and the habits on a phone. Seen only in strips of frames so far, not in motion on a phone.
+3. Ardy judges the hero from behind (redrawn after the example Ardy sent), opening doors, watering, and the habits on a phone. Seen only in strips of frames so far, not in motion on a phone.
 
 ## Start a new conversation
 
@@ -50,6 +50,7 @@ Prompts Ardy can paste into any AI:
 - Tested in Chromium that imitates phones. **Not measured on a real phone:** frame rate, heat, battery.
 - iPhone Safari has not been tried.
 - No sound at all until release 2.
+- Gestures without an aim yet: picking a plant, stirring, the boat hook. They look right where he stands now, but nothing measures it.
 - The end of the content: after the first page the goal reads "Breakwater beacon · page 1 of 3 done", and there is no page 2.
 - Seen up close, the boat from outside and the townspeople are softer than the rooms: they come from the original picture at its own size.
 - Workshop and Storeroom are free in Arrange. In the design they are earned.

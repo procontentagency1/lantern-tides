@@ -4,6 +4,9 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Watering lands on the plant.** He stands beside the pot or bed, holds the can over it, and the water falls where the plant is. Before, he stood in front of the pot and poured on the floor beyond it, because the movement did not know where the plant was. High shelves get a jet from below. Tapping the watering can now sends him from pot to pot.
+- **Doors open.** His hand finds the knob, turns it, and the door swings into the room. It falls shut when he leaves. The same goes for lamps, jars, and drawers: he stands beside them and touches them.
+- **From behind he is a real back:** elbows, the backs of his hands, heels, crossed braces, and the hat seen from above its brim. On a ladder his hands stay on the rails near his head and his elbows hang down.
 - **The hero seen from behind** is drawn anew: hair that follows the head, a neck, braces that cross properly, trousers with a seam. When he opens a door or a drawer, the arm goes to the handle instead of lying on his own back. He looks at windows, maps, and paintings with his hands behind his back.
 - **Small habits while standing still:** he folds his arms, hooks his thumbs in his braces, puts a hand on his hip, or looks around.
 - **Release 1, one style.** All six rooms, every piece of furniture, all icons, the crops, Salma's stall, the tarp, and the broken kitchen are painted again, so they match the hero.

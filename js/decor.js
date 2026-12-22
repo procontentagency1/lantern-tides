@@ -530,11 +530,17 @@ const DECOR = (() => {
     }),
     canful: r => ({
       s: 'Water every pot here',
-      act: 'pour',
+      act: 'reach',
       f: () => {
-        const L = list(r).filter(o => D(o).do === 'plant' && o.w !== host.state().n);
-        if (!L.length) return host.toast('Nothing in here needs water.');
-        L.forEach(o => water(r, o));
+        // from pot to pot, the nearest first
+        const dry = () => list(r).filter(o => D(o).do === 'plant' && o.w !== host.state().n),
+          next = () => {
+            const x = host.player.x - zone(r).x0,
+              o = dry().sort((a, b) => Math.abs(mid(a) - x) - Math.abs(mid(b) - x))[0];
+            if (o) host.perform({ ...doing(r, o), f: () => (water(r, o), next()) });
+          };
+        if (!dry().length) return host.toast('Nothing in here needs water.');
+        next();
       },
     }),
     craft: () => ({ s: 'Make something', act: 'look', f: craft }),
@@ -599,10 +605,22 @@ const DECOR = (() => {
       s = Math.min(z / q[2], z / q[3]);
     return `<i class="th" style="width:${z}px;height:${z}px"><i style="width:${q[2]}px;height:${q[3]}px;background-position:${-q[0]}px ${-q[1]}px;transform:translate(-50%,-50%) scale(${s})"></i></i>`;
   };
+  /* how far beside a thing he stands to work on it, and how high the earth is in a pot */
+  const ASIDE = { pour: 30, reach: 18 },
+    SOIL = { tree: 0.33, bigplant: 0.38 };
   function doing(r, o) {
     const q = DO[D(o).do](r, o),
-      Z = zone(r);
-    return { ...q, at: Z.x0 + (q.x ?? mid(o)) };
+      Z = zone(r),
+      m = q.x ?? mid(o),
+      gap = q.act === 'pour' && o.y > 80 ? 42 : ASIDE[q.act] || 0, // a high shelf is watered from further off
+      away = host.player.x - Z.x0 < m ? -gap : gap,
+      fits = x => x > Z.a + 18 && x < Z.b - 18;
+    return {
+      ...q,
+      at: Z.x0 + (fits(m + away) ? m + away : m - away),
+      aside: !!gap,
+      aim: { x: Z.x0 + m, y: Z.y0 - o.y - h(o) * (q.act === 'pour' ? SOIL[o.i] || 0.45 : 0.5) },
+    };
   }
   /* the thing nearest to where the hero stands */
   function near(r, px, reach = 20) {

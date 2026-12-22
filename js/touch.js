@@ -100,8 +100,7 @@ function tapAt(cx, cy) {
         ? leave()
         : travel({ room: r, x: clamp(x, q.x + 26, q.x + q.w - 26), s: r.s });
     if (o.i === 'trough') return DAY.work(r, clamp(Math.round(((x - q.x - o.x) / DECOR.G - 15) / 19), 0, 5));
-    const d = DECOR.doing(r, o);
-    return travel({ room: r, x: clamp(d.at, q.x + 26, q.x + q.w - 26), s: r.s, f: () => perform(DECOR.doing(r, o)) });
+    return useThing(r, o);
   }
   const walkDeck = f => travel({ x: clamp(x, sternX + 6, bowX() - 6), s: 0, y: DECK, f });
   if (helm)
@@ -184,22 +183,43 @@ function tapAt(cx, cy) {
   }
   if (!ROOMS[r.t].door) return travel({ x: roomX(r) + (ROOMS[r.t].w * CELL) / 2, s: r.s });
   if (!onDoor(r, x, y)) return travel({ x: clamp(x, roomX(r) + 8, roomX(r) + ROOMS[r.t].w * CELL - 8), s: r.s }); // a wall or window: only walk there
+  openDoor(r);
+}
+/* walk to a thing in a room and use it */
+function useThing(r, o) {
+  const q = DECOR.frame(r),
+    d = DECOR.doing(r, o);
+  travel({ room: r, x: clamp(d.at, q.x + 26, q.x + q.w - 26), s: r.s, f: () => perform(DECOR.doing(r, o)) });
+}
+/* walk to a door and go in. He stands where his hand can reach the knob */
+function openDoor(r) {
+  const knob = knobAt(r, 0).x,
+    side = Math.sign(knob - roomX(r) - ROOMS[r.t].door);
   travel({
-    x: roomX(r) + ROOMS[r.t].door,
+    x: knob - side * 22,
     s: r.s,
-    f: () =>
-      HERO.act('door', () => {
-        enterRoom(r);
-        if (!roomTipShown) {
-          roomTipShown = true;
-          toast(
-            touch
-              ? 'Everything in here does something. Tap it. The door takes you out.'
-              : 'Everything in here does something. Click it, or press E.',
-            4.5,
-          );
-        }
-      }),
+    f: () => {
+      doorRoom = r;
+      HERO.act(
+        'door',
+        () => {
+          enterRoom(r);
+          if (!roomTipShown) {
+            roomTipShown = true;
+            toast(
+              touch
+                ? 'Everything in here does something. Tap it. The door takes you out.'
+                : 'Everything in here does something. Click it, or press E.',
+              4.5,
+            );
+          }
+        },
+        () => {
+          const k = knobAt(r);
+          return { x: k.x - player.x, u: player.y - k.y };
+        },
+      );
+    },
   });
 }
 let fullJumpTime = 0; // a swipe always gives the whole jump, not a key-tap hop

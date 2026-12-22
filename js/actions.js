@@ -97,18 +97,21 @@ function nearbyAction() {
     if (q) return { ...DECOR.doing('deck', q), x: player.x, y: player.y };
   }
   return (
-    r && {
-      x: player.x,
-      y: player.y,
-      door: true,
-      s: 'Enter the ' + ROOMS[r.t].name.toLowerCase(),
-      act: 'door',
-      f: () => enterRoom(r),
-    }
+    r && { x: player.x, y: player.y, door: true, s: 'Enter the ' + ROOMS[r.t].name.toLowerCase(), f: () => openDoor(r) }
   );
 }
 const greet = f => (f.who ? DAY.people[f.who]() : (speech = { x: f.x, y: 456, s: f.say, t: 3.5 }));
-const perform = o => (o.pre && !o.pre() ? 0 : o.act ? HERO.act(o.act, o.f) : o.f()); // the picture leads: the effect lands when the hand does
+/* the picture leads: the effect lands when the hand does. o.aim is where the hand goes, o.aside means he works from beside the thing */
+function perform(o) {
+  if (o.pre && !o.pre()) return;
+  if (!o.act) return o.f();
+  if (o.aside && Math.abs(player.x - o.at) > 6)
+    return travel(
+      { room: player.room, s: floorAt(player.y), x: o.at, y: DECK, f: () => perform({ ...o, aside: false }) },
+      true,
+    );
+  HERO.act(o.act, o.f, o.aim && (() => ({ x: o.aim.x - player.x, u: player.y - o.aim.y })));
+}
 const enterRoom = r => {
   player.dir = player.x < roomX(r) + (ROOMS[r.t].w * CELL) / 2 ? 1 : -1;
   player.room = r;

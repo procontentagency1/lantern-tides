@@ -94,6 +94,10 @@ Things to make at a workbench or toolbox: `CRAFT`. What stands in a new room: `S
 
 `HERO.act('pull', done)` plays a gesture and then calls `done`. The gestures are in `ACTS` in `hero.js`. `HERO.doing` tells which one runs, `HERO.cancel()` stops it.
 
+A third value says where the hand must go: `HERO.act('reach', done, () => ({ x, u }))`, across from the hero (left is negative) and up from his feet. It is asked again every frame, so the hand can follow a door that swings. Things in rooms get this by themselves: `doing` in `decor.js` returns `at` (where he stands), `aside` (he works from beside the thing), and `aim`, and `perform` in `actions.js` walks him there first. `ASIDE` and `SOIL` hold the distances. `tests/aim.test.js` measures whether hands and water arrive.
+
+A door is `leaf` in `ROOMS`: its edges, height, and knob in the front picture. `drawDoor` cuts it out of that picture and turns it on its hinge by `r.open` (0 to 1).
+
 Someone on a quay is a row in `FOLK`: x, one line, and for a real person an id and a name. The id is a function in `DAY.people`, which opens a panel.
 
 ## Panels, signs, messages
@@ -113,7 +117,7 @@ Player text is short, warm, plain English. A disabled button says why.
 
 **A thing.** A row in `THINGS`, its picture on the sheet (`docs/ART.md`), a way to get it (`CRAFT`, `GIFTS`, or a shop). Then `node tests/run.js things decorate`.
 
-**A room.** A row in `ROOMS` (width in cells, `door`, `lamps`), in `decor.js` its inside width and door in `ROOM` and its furniture in `START`, pictures `front_*` and `inside_*` in `PICTURES`. Then `node tests/run.js doors structure`.
+**A room.** A row in `ROOMS` (width in cells, `door`, `leaf`, `lamps`), in `decor.js` its inside width and door in `ROOM` and its furniture in `START`, pictures `front_*` and `inside_*` in `PICTURES`. Then `node tests/run.js doors structure`.
 
 **A place.** A row in `PORTS`: picture, x, `quay` where one can walk, `dock` where the ship stops. Gathering spots in `NODES`.
 

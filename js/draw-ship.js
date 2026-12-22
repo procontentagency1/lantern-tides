@@ -8,6 +8,69 @@ const SHIP_PIC_X = 320,
 let shipDirty = true;
 const reflectionCanvas = document.createElement('canvas'),
   reflectionCtx = reflectionCanvas.getContext('2d');
+const frontOf = r => images[r.t === 'kitchen' && DAY.state.kitchen < 2 ? 'front_kitchen_broken' : 'front_' + r.t];
+/* a door that stands open: r.open goes from 0 to 1. The painted door is cut into upright strips and turned on its hinge, into the room */
+const DOOR_TURN = 1.35;
+const hingeOf = L => (Math.abs(L[3] - L[0]) < Math.abs(L[3] - L[1]) ? L[1] : L[0]);
+const knobAt = (r, open = r.open || 0) => {
+  const L = ROOMS[r.t].leaf,
+    q = hingeOf(L);
+  return { x: roomX(r) + q + (L[3] - q) * Math.cos(open * DOOR_TURN), y: roomY(r) - L[4] };
+};
+function drawDoor(c, r) {
+  const L = ROOMS[r.t].leaf,
+    [a, b, top, , , step = 0] = L,
+    x = roomX(r),
+    y = roomY(r),
+    img = frontOf(r),
+    ox = r.t === 'greenhouse' ? 33 : 0,
+    q = hingeOf(L),
+    far = q === a ? b : a,
+    N = 16,
+    turn = r.open * DOOR_TURN,
+    eye = y - 62;
+  const g = c.createLinearGradient(0, y - top, 0, y);
+  g.addColorStop(0, '#1d1318');
+  g.addColorStop(0.75, '#38231d');
+  g.addColorStop(1, '#5b3b28');
+  c.fillStyle = g;
+  c.fillRect(x + a, y - top, b - a, top - step);
+  const at = k => {
+    const d = (far - q) * k,
+      z = 1 / (1 + (Math.abs(d) * Math.sin(turn)) / 230);
+    return [x + q + d * Math.cos(turn) * z, z];
+  };
+  for (let i = 0; i < N; i++) {
+    const [x0, z] = at(i / N),
+      [x1] = at((i + 1) / N),
+      s0 = q + ((far - q) * i) / N,
+      s1 = q + ((far - q) * (i + 1)) / N;
+    c.drawImage(
+      img,
+      Math.min(s0, s1) + ox,
+      img.height - top,
+      Math.abs(s1 - s0),
+      top - step,
+      Math.min(x0, x1) - 0.15,
+      eye - (eye - (y - top)) * z,
+      Math.abs(x1 - x0) + 0.3,
+      (top - step) * z,
+    );
+  }
+  /* less light on it the further it turns */
+  const [x1, z] = at(1);
+  c.beginPath();
+  c.moveTo(x + q, y - top);
+  c.lineTo(x1, eye - (eye - (y - top)) * z);
+  c.lineTo(x1, eye + (y - step - eye) * z);
+  c.lineTo(x + q, y - step);
+  c.closePath();
+  c.fillStyle = `rgba(24,14,22,${0.42 * r.open})`;
+  c.fill();
+  c.strokeStyle = '#1a0f10';
+  c.lineWidth = 0.8;
+  c.stroke();
+}
 function drawRoom(c, r, live) {
   const m = ROOMS[r.t],
     x = roomX(r),
@@ -16,14 +79,7 @@ function drawRoom(c, r, live) {
   if (r.t === 'ladder') return c.drawImage(images.ladder, x, y - 193);
   if (r.t === 'nook') return c.drawImage(images.nook, x, y - 98);
   if (r.t === 'greenhouse') c.drawImage(images.front_greenhouse, x - 33, y - 215);
-  else
-    c.drawImage(
-      images[r.t === 'kitchen' && DAY.state.kitchen < 2 ? 'front_kitchen_broken' : 'front_' + r.t],
-      x,
-      y - FLOOR,
-      m.w * CELL,
-      FLOOR,
-    );
+  else c.drawImage(frontOf(r), x, y - FLOOR, m.w * CELL, FLOOR);
   if (r.t === 'kitchen') DAY.drawKitchen(c, x, y, 1);
   if (r.t === 'bedroom' && !up) c.drawImage(images.roof_bedroom, x - 54, y - 273);
 }

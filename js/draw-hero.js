@@ -38,7 +38,18 @@ const addDust = (x, y, n, s) => {
     });
   }
 };
-let lastShipSpeed = 0;
+const smooth = k => ((k = clamp(k, 0, 1)), k * k * (3 - 2 * k));
+let lastShipSpeed = 0,
+  doorRoom = null; // the room whose door he is opening
+/* the door follows his hand, and falls shut behind him */
+function moveDoors(dt) {
+  for (const r of ship.rooms) {
+    if (r === doorRoom && HERO.doing === 'door') {
+      const t = HERO.s.pt;
+      r.open = 0.3 * smooth((t - 0.44) / 0.26) + 0.7 * smooth((t - 0.66) / 0.34);
+    } else if (r.open && player.room !== r) r.open = Math.max(0, r.open - dt * 2.6);
+  }
+}
 function updateHero(dt) {
   const a = dt ? (ship.v - lastShipSpeed) / dt : 0;
   lastShipSpeed = ship.v;
@@ -49,6 +60,7 @@ function updateHero(dt) {
       if (f) gaze = Math.sign(f.x - player.x);
     }
   }
+  moveDoors(dt);
   const lad = player.st === 'climb' && ladderAt();
   HERO.update(dt, player, ship, {
     calm,

@@ -126,6 +126,7 @@ function draw() {
     drawShipBody(ctx, true);
     drawFlag(ctx);
     if (!arranging) {
+      for (const r of ship.rooms) if (r.open > 0.01) drawDoor(ctx, r);
       if (player.on === 'ship' && !anyRoomOpen()) drawHero(player.x, player.y);
     }
     drawShipFront(ctx, true);

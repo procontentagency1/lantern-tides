@@ -100,6 +100,7 @@ node tests/run.js              everything: phone, small phone, portrait, PC
 node tests/run.js day touch    only files whose name contains a word
 node tests/day-1.test.js pc    one file on one device
 V=1 node tests/run.js doors    print passed checks too
+node tests/scenes.js beds pot  not a test: the hero at work in the game, eight moments in a row
 ```
 
 - They play the real game with taps and keys. Screenshots land in `tests/out/`: look at them after any visual change.
