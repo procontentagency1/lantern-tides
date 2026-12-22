@@ -115,7 +115,7 @@ Player text is short, warm, plain English. A disabled button says why.
 
 ## Recipes
 
-**A dish.** `ITEMS`: `porridge: { n: 'Oat porridge', sell: 40, eat: 26, dish: 1 }`. `DISHES`: what goes in. `ICONS`: its place in `img/items.webp`, and the picture there. Then `node tests/run.js day-2`.
+**A dish.** `ITEMS`: `porridge: { n: 'Oat porridge', sell: 40, eat: 26, dish: 1 }`. `DISHES`: what goes in. `ICONS`: its place in `img/items.webp`, and the picture there. Then `node tests/run.js kitchen`.
 
 **A thing.** A row in `THINGS`, its picture on the sheet (`docs/ART.md`), a way to get it (`CRAFT`, `GIFTS`, or a shop). Then `node tests/run.js things decorate`.
 

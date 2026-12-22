@@ -61,7 +61,7 @@ const HELP_TEXT = touch
 <dt>Swipe up</dt><dd>Jump. Again in the air: jump higher.</dd>
 <dt>Pinch</dt><dd>Zoom.</dd>
 <dt>Helm</dt><dd>Slide the lever left or right. The anchor stops the boat, the boots let go of the helm.</dd>
-<dt>Watch</dt><dd>The sun shows the time, the ring your energy. Tap it for numbers, and it keeps them open.</dd></dl>`
+<dt>Watch</dt><dd>The sun shows the time. Your energy and coins stand beside it. Tap it for the hour and the day.</dd></dl>`
   : `<h2>How to play</h2><dl>
 <dt>Click</dt><dd>Go there, or use it. Click a door to enter a room.</dd>
 <dt>A / D</dt><dd>Walk, or move the lever at the helm. Hold Shift to jog.</dd>
@@ -71,7 +71,7 @@ const HELP_TEXT = touch
 <dt>I / J / M</dt><dd>Bag, logbook, sea map.</dd>
 <dt>B</dt><dd>Rooms outside, Decorate inside.</dd>
 <dt>Wheel</dt><dd>Zoom.</dd>
-<dt>Watch</dt><dd>The sun shows the time, the ring your energy. Click it for numbers, and it keeps them open.</dd></dl>`;
+<dt>Watch</dt><dd>The sun shows the time. Your energy and coins stand beside it. Click it for the hour and the day.</dd></dl>`;
 
 /* ---------- the menu: everything that is not needed every minute ---------- */
 function openMenu() {
@@ -304,6 +304,11 @@ $('track').innerHTML =
   PORTS.map(q => `<b${q.short ? '' : ' class="small"'} style="left:${trackPercent(portX(q))}%">${q.short}</b>`).join(
     '',
   ) + '<i class="boat"></i>';
+function bump(b) {
+  b.classList.remove('bump');
+  void b.offsetWidth; // so that it starts again
+  b.classList.add('bump');
+}
 let shown = null; // what the watch and the star said last
 function updateHud() {
   $('track').lastChild.style.left = trackPercent(ship.x) + '%';
@@ -315,6 +320,7 @@ function updateHud() {
   $('clock').textContent = String(h | 0).padStart(2, '0') + ':' + String((((h % 1) * 6) | 0) * 10).padStart(2, '0');
   $('coins').textContent = S.coins;
   $('energyN').textContent = S.energy;
+  $('energyBar').style.width = e * 100 + '%';
   $('energy').classList.toggle('low', e < 0.25);
   $('energy').setAttribute('aria-label', `Energy ${S.energy} of ${DAY.ENERGY}`);
   drawDial(world.hour, e);
@@ -322,8 +328,10 @@ function updateHud() {
   if ($('modal').hidden && started) {
     // nobody reads a slip under an open panel, so news waits until it is closed
     if (!shown || shown.n !== S.n) showSlip('status', 6);
-    else if (shown.coins !== S.coins) showSlip('status', 3.5);
-    else if ((shown.e >= 0.25 && e < 0.25) || e > shown.e + 0.04) showSlip('status', 3.5);
+    else {
+      if (shown.coins !== S.coins) bump($('coins').parentElement);
+      if ((shown.e >= 0.25 && e < 0.25) || e > shown.e + 0.04) bump($('energy'));
+    }
     if (shown?.G !== G) {
       showSlip('goal', shown ? 6 : 9);
       $('goal').classList.remove('new');

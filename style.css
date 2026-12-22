@@ -187,10 +187,13 @@ button:focus-visible {
   padding: 0 16px 3px;
   border: 7px solid transparent;
   border-width: 7px 0;
+  /* the colour lies behind the slices: with a pixel ratio such as 2.6 they leave hairlines */
+  background: linear-gradient(#e2bd84, #e2bd84) center / calc(100% - 8px) calc(100% - 10px) no-repeat;
   border-image: url(img/ui_button.webp) 21 fill / 8px / 0 stretch;
   white-space: nowrap;
 }
 .plank.go {
+  background-image: linear-gradient(#3c8280, #3c8280);
   border-image-source: url(img/ui_go.webp);
   color: #fff8e4;
 }
@@ -200,6 +203,7 @@ button:focus-visible {
 }
 .sign {
   border: 15px solid transparent;
+  background: var(--cream) padding-box;
   border-image: url(img/ui_sign.webp) 36 fill / 15px / 0 stretch;
   filter: drop-shadow(0 4px 5px #0b1f3a66);
 }
@@ -265,12 +269,43 @@ button:focus-visible {
     visibility 0s;
   clip-path: inset(-6px -6px -6px 0);
 }
-button[aria-expanded='false'] > .slip {
+button[aria-expanded='false'] > .slip:not(#info) {
   clip-path: inset(-6px 100% -6px 0);
   visibility: hidden;
   transition:
     clip-path 0.22s ease-in,
     visibility 0s 0.22s;
+}
+/* energy and coins are always there. Asked for, the slip grows by the hour, the day, and the exact number */
+#info {
+  gap: 12px;
+}
+#energyN,
+.when {
+  overflow: hidden;
+  max-width: 130px;
+  transition:
+    max-width 0.25s,
+    margin 0.25s,
+    opacity 0.2s;
+}
+#status[aria-expanded='false'] :is(#energyN, .when) {
+  max-width: 0;
+  opacity: 0;
+}
+#status[aria-expanded='false'] #energyN {
+  margin-left: -5px;
+}
+#status[aria-expanded='false'] .when {
+  margin-left: -12px;
+}
+#info .bump {
+  animation: bump 0.45s;
+}
+@keyframes bump {
+  40% {
+    transform: scale(1.22);
+  }
 }
 .when {
   display: flex;
@@ -312,8 +347,14 @@ button[aria-expanded='false'] > .slip {
 .bar.low i {
   background: linear-gradient(#e08a68, var(--red)) !important;
 }
+#energy .bar {
+  width: 58px;
+}
 #energy.low b {
   color: var(--red);
+}
+#energy.low .bar i {
+  background: linear-gradient(#e08a68, var(--red));
 }
 #goal .slip {
   height: auto;
@@ -419,6 +460,7 @@ body.helming #toast {
   touch-action: none;
   cursor: grab;
   border: 7px solid transparent;
+  background: linear-gradient(#e2bd84, #e2bd84) center / calc(100% - 8px) calc(100% - 10px) no-repeat;
   border-image: url(img/ui_button.webp) 21 fill / 9px / 0 stretch;
   filter: drop-shadow(0 2px 2px #0b1f3a55);
 }
@@ -436,11 +478,16 @@ body.helming #toast {
   width: 48px;
   height: 48px;
   margin: -25px 0 0 -24px;
-  background:
-    radial-gradient(circle at 60% 36%, #e79873, #b9574e 34%, #8d3f48 54%, transparent 55%),
-    url(img/ui_disc.webp) center / 100% 100% no-repeat;
+  background: url(img/ui_disc.webp) center / 100% 100% no-repeat;
   filter: drop-shadow(0 2px 2px #0b1f3a66);
   pointer-events: none;
+}
+#knob::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 62% 32%, #efa57e, #c25e52 42%, #8d3f48 96%);
 }
 #voyage {
   position: fixed;
@@ -1106,8 +1153,8 @@ body.building :is(#hud, #btns, #menu, #helm, #voyage, #toast) {
     left: auto;
     right: calc(var(--right) + var(--disc) + 10px);
     transform: none;
-    width: min(400px, calc(100vw - 330px));
-    padding: 3px 46px 0;
+    width: clamp(270px, 100vw - 432px, 400px);
+    padding: 3px 42px 0;
   }
   body.helming #toast {
     bottom: calc(var(--bottom) + 66px);
@@ -1187,11 +1234,17 @@ body.building :is(#hud, #btns, #menu, #helm, #voyage, #toast) {
     flex: 1;
   }
   #info {
-    gap: 10px;
+    gap: 9px;
     padding-right: 11px;
   }
-  #energy {
-    display: none; /* the ring of the watch says it */
+  #status[aria-expanded='false'] .when {
+    margin-left: -9px;
+  }
+  /* open, the number says what the bar says, and the bag needs its place */
+  #energy .cup,
+  #status[aria-expanded='true'] .bar,
+  .when small {
+    display: none;
   }
   .pages {
     grid-template-columns: 1fr;
@@ -1202,6 +1255,22 @@ body.building :is(#hud, #btns, #menu, #helm, #voyage, #toast) {
     width: calc(100% + 8px);
   }
 }
+/* the smallest phones: an open watch gives up what can be guessed */
+@media (max-height: 520px) and (max-width: 690px) {
+  .when small {
+    display: none;
+  }
+}
+@media (max-width: 340px) {
+  #info {
+    gap: 6px;
+    padding-right: 8px;
+  }
+  #status[aria-expanded='true'] .ci {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

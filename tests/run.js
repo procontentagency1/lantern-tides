@@ -1,4 +1,4 @@
-/* node tests/run.js            everything, four at a time (about five minutes)
+/* node tests/run.js            everything, four at a time (about seven minutes)
    node tests/run.js day touch  only files whose name contains a word
    V=1 node tests/run.js day    also print every passed check */
 'use strict';
@@ -38,7 +38,7 @@ const next = () => {
   const [f, d] = jobs.shift();
   let out = '';
   running++;
-  const p = spawn('node', [path.join(__dirname, f), d], { timeout: 110000 });
+  const p = spawn('node', [path.join(__dirname, f), d], { timeout: 180000 });
   p.stdout.on('data', b => (out += b));
   p.stderr.on('data', b => (out += b));
   p.on('close', code => {

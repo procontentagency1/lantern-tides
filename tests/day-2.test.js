@@ -1,9 +1,8 @@
-/* The harbour, the end of the day, and the repaired kitchen. */
+/* The harbour and the end of the day. What the morning brings is in kitchen.test.js. */
 'use strict';
 const { test } = require('./helpers');
 test('day-2', async (t, open) => {
-  const { ok, eval: E, click, panel, state, tap, idle, wait, use, enter, put, shot } = t,
-    goal = () => t.page.textContent('#goalS');
+  const { ok, eval: E, click, panel, state, tap, idle, wait, use, enter, shot } = t;
   const land = async x => {
     for (let i = 0; i < 6; i++) {
       const me = await E(() => game.player.x + (game.player.on === 'ship' ? game.ship.x : 0));
@@ -15,17 +14,6 @@ test('day-2', async (t, open) => {
     }
     await tap(x, 540, true);
     await idle(160);
-  };
-  const bed = async i => {
-    const q = await E(() => {
-      const D = game.DECOR,
-        r = game.ship.rooms.find(r => r.t === 'greenhouse'),
-        o = D.list(r).find(o => o.i === 'trough'),
-        Z = D.zone(r);
-      return [Z.x0 + o.x, Z.y0 - 46];
-    });
-    await tap(q[0] + (15 + 19 * i) * 1.15, q[1]);
-    await idle();
   };
 
   await click('#mClose');
@@ -78,25 +66,4 @@ test('day-2', async (t, open) => {
   s = await state();
   ok(s.n === 2 && s.kitchen === 2, 'day two, the kitchen is ready');
   if (await panel()) await click('#mClose');
-
-  /* day two: the tarp, two dishes */
-  await E(() => {
-    const S = game.DAY.state;
-    S.inv = { radish: 2, kelp: 3 };
-    S.energy = 60;
-  });
-  await put({ x: 700 });
-  const k = await t.room('kitchen');
-  await tap(k.x + 110, k.y - 70);
-  await idle();
-  await wait(200);
-  ok((await state()).kitchen === 3, 'pull the tarp off');
-  await enter('kitchen');
-  for (const d of ['broth', 'soup']) {
-    await use('kitchen', 'stove');
-    ok(/Cook/.test(await panel()), 'the stove');
-    await t.act('cook ' + d);
-    await wait(2600);
-  }
-  ok((await state()).dishes.length === 2, 'two dishes');
 });

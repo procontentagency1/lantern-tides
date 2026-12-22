@@ -4,13 +4,14 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
-- **A quiet screen.** Four round signs instead of seven boards: a pocket watch, a star, a bag, and a menu. The watch shows the time by its sun and moon and energy by its ring; tap it for numbers. The star says the goal when it is new, then folds away.
+- **A quiet screen.** Four round signs instead of seven boards: a pocket watch, a star, a bag, and a menu. The watch shows the time by its sun and moon; energy and coins stand beside it, and a tap adds the hour and the day. The star says the goal when it is new, then folds away.
 - **Painted icons and frames** in the style of the rooms, instead of words on boards.
 - **One way to look at things.** Bag, shops, cooking, crates, seeds, and making things: pictures to choose from, and one card with what you can do. The X is always in the corner. Shops sell five seeds at once; the crate gives things back one kind at a time.
 - **A painted sea map** in the menu, with your boat on it and what you have found on each island.
 - Arranging and decorating: small icons that appear when they can do something, and a drawer that folds away, also while you drag.
 - The route and the lever show only at the helm. Stop is an anchor, letting go a pair of boots.
 - PC: I, J, and M open the bag, logbook, and map.
+- Fixed: the red knob of the lever was cut off square.
 - Fixed: a room dragged out of storage with a finger was always put back, because a touch reports the place where it began. Only tapping worked.
 - **Watering lands on the plant.** He stands beside the pot or bed, holds the can over it, and the water falls where the plant is. Before, he stood in front of the pot and poured on the floor beyond it, because the movement did not know where the plant was. High shelves get a jet from below. Tapping the watering can now sends him from pot to pot.
 - **Doors open.** His hand finds the knob, turns it, and the door swings into the room. It falls shut when he leaves. The same goes for lamps, jars, and drawers: he stands beside them and touches them.

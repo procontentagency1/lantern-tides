@@ -17,6 +17,14 @@ test(
       'watch and star fold away by themselves',
     );
     await t.wait(400);
+    const plain = await run(() => {
+      const seen = q => {
+        const r = document.querySelector(q).getBoundingClientRect();
+        return r.width > 6 && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('#status');
+      };
+      return !!seen('#energy .bar') && !!seen('#coins') && document.getElementById('coins').textContent === '200';
+    });
+    ok(plain, 'energy and coins can be read without a tap');
     const share = await run(() => {
       let hit = 0,
         n = 0;
@@ -24,7 +32,7 @@ test(
         for (let y = 4; y < innerHeight; y += 8) (n++, (hit += document.elementFromPoint(x, y)?.id !== 'game'));
       return hit / n;
     });
-    ok(share < 0.06, `signs cover ${(share * 100).toFixed(1)} % of the screen`);
+    ok(share < 0.08, `signs cover ${(share * 100).toFixed(1)} % of the screen`);
 
     await t.click('#status');
     ok(await open('status'), 'the watch opens');
@@ -92,10 +100,7 @@ test(
     await t.act('buyfive s_radish');
     ok((await t.state()).coins === 125 && (await t.state()).inv.s_radish === 7, 'five at once');
     await t.click('#mClose');
-    ok(
-      await t.until(() => document.getElementById('status').getAttribute('aria-expanded') === 'true'),
-      'money moved: the watch shows it',
-    );
+    ok(await t.until(() => document.getElementById('coins').textContent === '125'), 'money moved: the screen says so');
     await run(() => DAY.crate());
     await t.act('putall wood');
     await t.click('button[data-a="tab crate"]');

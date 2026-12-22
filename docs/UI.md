@@ -10,7 +10,7 @@ Ardy's words: too many signs, crowded, confusing, nothing hideable, everything a
 
 | Found | Now |
 |---|---|
-| Seven signs always on screen, five rows of them upright, over the hero | Four round signs in the corners: watch, star, bag, menu |
+| Seven signs always on screen, five rows of them upright, over the hero | Four round signs in the corners: watch, star, bag, menu. Energy and coins beside the watch |
 | Every sign had the same weight | Three weights: press, panel, tell (below) |
 | The route map was always there, but is only useful at the helm | Only at the helm. A real painted map is in the menu |
 | Full screen and Help were permanent and are used once | In the menu |
@@ -21,8 +21,8 @@ Ardy's words: too many signs, crowded, confusing, nothing hideable, everything a
 
 ## Rules
 
-1. **Quiet by default.** A walk on deck shows four round signs and nothing else. Under 6 % of the screen (`tests/ui.test.js` measures it).
-2. **News shows itself, then leaves.** The watch and the star slide out when something changes and fold away. A tap brings them back. The watch stays open for who wants it, remembered on the device (`lantern-tides-view`).
+1. **Quiet by default.** A walk on deck shows four round signs, and energy and coins beside the watch. Nothing else. Under 8 % of the smallest screen, about 5 % of Ardy's (`tests/ui.test.js` measures it).
+2. **News shows itself, then leaves.** The day and the goal slide out when they change and fold away. A tap brings them back. The watch stays open for who wants it, remembered on the device (`lantern-tides-view`).
 3. **Only when it is useful.** The lever and the route at the helm, Turn and Put away when a thing is chosen, Undo when there is something to undo.
 4. **Three weights.**
 
@@ -41,7 +41,9 @@ Ardy's words: too many signs, crowded, confusing, nothing hideable, everything a
 
 ## The pocket watch
 
-The sun, later the moon, crosses its sky from left (6:00) to right (18:30, then 2:00). The ring is energy: green, and red under a quarter. Open, it says the time, day, energy, and coins. It opens by itself for a new day, when money moves, when you eat, and when energy runs low.
+The sun, later the moon, crosses its sky from left (6:00) to right (18:30, then 2:00). The ring is energy: green, and red under a quarter. **A bar for energy and the number of coins always stand beside it.** They hop when they change. Open, the slip adds the hour, the day, and the exact energy. It opens by itself for a new day.
+
+The first version folded energy and coins away too. Ardy missed them within a day of seeing it: what a player weighs before every action must not be hidden.
 
 ## Where it is
 
