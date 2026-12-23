@@ -66,6 +66,7 @@ const DECOR = (() => {
     flowerbox: T('Flower box', 'top', 'plant'),
     pippot: T('Pip’s pot', 'front', 'pot', { off: 1, keep: 1 }),
   };
+  Object.assign(THINGS, FURNITURE.rows(THINGS)); // the same furniture in other styles
   const ROOM = {
       kitchen: [440, 380],
       library: [440, 60],
@@ -112,6 +113,7 @@ const DECOR = (() => {
     clock: { wood: 1, scrap: 2 },
     rugT: { kelp: 5 },
     bookcase: { wood: 6 },
+    ...FURNITURE.crafts(),
   };
   const GIFTS = ['toolbox', 'deckchair', 'lantern', 'flowerbox', 'stool', 'smallplant', 'hanglamp', 'telescope'];
   const BOOKS = [
@@ -162,6 +164,11 @@ const DECOR = (() => {
   };
   const everywhere = () => [...host.ship.rooms.filter(r => isRoom(r.t)), 'deck'];
   const has = (i, at) => (at ? [at] : everywhere()).some(r => list(r).some(o => o.i === i));
+  const bed = r => list(r).find(o => D(o).do === 'sleep');
+  const KIN = { rugR: 'rug', rugT: 'rug' }, // one kind of thing, in whichever style
+    kin = i => THINGS[i].kin || KIN[i] || i;
+  /* a room cannot do without some things: a bed, a stove. Any one of that kind will do */
+  const needed = (r, o) => !!THINGS[kin(o.i)]?.keep && !list(r).some(q => q !== o && kin(q.i) === kin(o.i));
 
   /* ---------- placing ---------- */
   const over = (a, b, c, d) => Math.min(b, d) - Math.max(a, c);
@@ -250,6 +257,18 @@ const DECOR = (() => {
       L.splice(L.indexOf(q), 1);
       put(q);
     }
+  }
+  /* another style for the thing o: the new one stands where the old one stood and takes over what was in it */
+  function swap(Z, o, i) {
+    const n = take(i),
+      { x, y, f, h: held, b, ...old } = o,
+      L = zones[Z.k];
+    if (!n) return null;
+    keepGoods(n);
+    Object.assign(n, { x: Math.max(Z.a, Math.min(Z.b - w(n), Math.round(mid(o) - w(n) / 2))), y }, f && { f }, held && { h: held }, b && { b }); // prettier-ignore
+    L.splice(L.indexOf(o), 1, n);
+    put(old);
+    return n;
   }
   function clearDeck() {
     const Z = zone('deck');
@@ -522,7 +541,7 @@ const DECOR = (() => {
       },
     }),
     chest: (r, o) => ({
-      s: 'Open ' + ({ nightstand: 'the drawer', basket: 'the basket' }[o.i] || 'the crate'),
+      s: 'Open ' + ({ basket: 'the basket' }[o.i] || 'the crate'),
       act: 'reach',
       f: () => {
         const B = (o.b ||= {});
@@ -603,19 +622,19 @@ const DECOR = (() => {
     }),
   };
   const saves = () => has('barrel', 'deck') || host.ship.rooms.some(r => r.t === 'greenhouse' && has('barrel', r));
+  const MAKE = [
+    ['plain', 'Plain'],
+    ['driftwood', 'Driftwood'],
+  ];
   function craft() {
     host.panel(
       'craft',
       () =>
-        `<h2>Make something</h2>${host.shelf(
+        `<h2>Make something ${host.tabs('craft', MAKE)}</h2>${host.shelf(
           'craft',
-          Object.keys(CRAFT).map(k => ({
-            k,
-            n: stock(k),
-            name: THINGS[k].n,
-            art: thumb(k, 40),
-            dim: !host.all(CRAFT[k]),
-          })),
+          Object.keys(CRAFT)
+            .filter(k => !!THINGS[k].kin === (host.tab('craft', MAKE) === 'driftwood'))
+            .map(k => ({ k, n: stock(k), name: THINGS[k].n, art: thumb(k, 40), dim: !host.all(CRAFT[k]) })),
           k =>
             host.about(
               k,
@@ -647,6 +666,9 @@ const DECOR = (() => {
     wait: 'Lets an hour go by',
     rug: 'By the bed: 3 more energy each morning',
     read: 'Tips from Wren’s books',
+    sleep: 'In place of your bed: pick the old one in Decorate, then this',
+    drawer: 'Two drawers for things from your bag',
+    journal: 'Read and write in the logbook here',
   };
   const thumb = (i, z) => {
     const q = ART[i],
@@ -748,6 +770,12 @@ const DECOR = (() => {
     has,
     saves,
     dawn,
+    bed,
+    needed,
+    kin,
+    swap,
+    hint: i => HINT[THINGS[i].do] || 'For a room or the deck',
+    add: i => put({ i }),
     thumb,
     w,
     h,

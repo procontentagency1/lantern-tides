@@ -142,6 +142,8 @@ A row in `THINGS`: `id: T(name, place, action, options)`.
 
 A new action is a function there that returns `{ s: sign text, act: gesture, f: what happens }`. It **must** change something or tell something. `tests/things.test.js` tries every thing.
 
+**Furniture in styles** (`js/furniture.js`): ten pieces in three styles, `chair_captain` and so on. Their rows are copies of the plain ones (`FURNITURE.rows`), so they behave the same; `kin` says what they can take the place of. `DECOR.swap` puts one where the old one stood, with everything that was in and on it. `FURNITURE.today(who, day)` is what a seller has: three of ten, others tomorrow. What a room needs (`keep`) may go into store once another of its kind stands there (`DECOR.needed`).
+
 Things to make at a workbench or toolbox: `CRAFT`. What stands in a new room: `START`.
 
 ## Sound, feel, and Pip
@@ -237,6 +239,8 @@ Player text is short, warm, plain English. A disabled button says why.
 **A dish.** `ITEMS`: `porridge: { n: 'Oat porridge', sell: 40, eat: 26, dish: 1 }`. `DISHES`: what goes in. `ICONS`: its place in `img/items.webp`, and the picture there. Then `node tests/run.js kitchen`.
 
 **A thing.** A row in `THINGS`, its picture on the sheet (`docs/ART.md`), a way to get it (`CRAFT`, `GIFTS`, or a shop). Then `node tests/run.js things decorate`.
+
+**A style of furniture.** A row in `MANNERS` and a branch in `post`, `rail`, `board`, `front`, and `cloth` (`art/kit/sets.py`), and a row in `STYLES` (`js/furniture.js`) with prices or recipes. Look at it with `art/kit/together.py`. Then `node tests/run.js furniture things decorate`.
 
 **A room.** A row in `ROOMS` (width in cells, `door`, `leaf`, `lamps`, `panes`), one in `ROOFS` (`data.js`), in `decor.js` its inside width and door in `ROOM` and its furniture in `START`, `inside_*` in `PICTURES`, and `front_*` and `roof_*` as parts in `art/kit/boat.py`. Then `node tests/run.js doors ship structure`.
 

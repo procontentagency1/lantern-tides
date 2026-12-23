@@ -29,7 +29,7 @@
 | **Rilis 1b1b: gerakan dan Sail here** | ✅ **Live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP |
 | **Rilis 1b1c: kota hidup** | 🔨 Selesai dibangun 23 Desember 2026. Menunggu Ardy menilai gambar dan kalimatnya, belum live |
 | **Rilis 1b1d: masuk ke bangunan** | 🔨 Selesai dibangun 23 Desember 2026: toko Marisol dan bengkel Tobi, berbelanja di dalam. Belum live |
-| **Rilis 1b1e: ragam** | Sedang dikerjakan: bahan, wallpaper, benda, dan bangunan dibuat lebih beragam, atas permintaan Ardy |
+| **Rilis 1b1e: ragam** ✅ | Selesai dibangun 23 Des 2026, belum di-push. 25 permukaan, 21 wallpaper, 8 kayu berserat sendiri, tiga gaya perabot, dinding-atap-pintu baru. Indah dulu, baru beragam |
 | Naik ke GitHub | ✅ Sebagai Lantern Tides |
 
 ## Urutan babak
@@ -305,6 +305,31 @@ Ardy menyerahkan keputusannya, 23 Desember 2026.
 **Dites:** masuk dan keluar di empat layar, toko tutup, Marisol menyusul, jual beli di dalam, bengkel tanpa Tobi, jam terus berjalan, kembali ke kapal dari dalam.
 
 **Lulus kalau** Ardy tidak mencari Marisol di luar lagi.
+
+### 1b1e. Ragam
+
+Permintaan Ardy, 23 Desember 2026: "Saya tidak mau ke depannya semuanya makin terlalu mirip." Dikerjakan **sebelum** Gullrest, supaya kota kedua langsung memakai bahan yang baru.
+
+**Auditnya**
+
+| Keluarga | Sebelum | Akibatnya | Sesudah |
+|---|---|---|---|
+| Serat kayu | 1 untuk semua kayu | Ek, walnut, dan pinus hanya beda warna | 8 kayu, masing-masing dengan seratnya: mata kayu, retak, garis, bercak |
+| Batu, bata, ubin, sirap | 1 pola tiap bahan | Rumah berbeda, dindingnya sama | Satu mesin pola: susunan × bahan × sentuhan akhir |
+| Wallpaper | 6 motif, 1 susunan | Terasa mirip walau gambarnya lain | 6 susunan, 20 motif lebih |
+| Lantai | 1 jenis | Semua ruangan berlantai sama | 8 jenis |
+| Perabot | 1 bentuk tiap benda | Kapal dua pemain akan sama | Gaya dengan potongan yang ditukar: kaki, sandaran, pinggiran, pegangan |
+| Rumah kota | 6 dinding, 6 atap, 5 jendela | Cukup untuk satu kota, kurang untuk lima | Dinding, atap, jendela, dan pintu baru |
+
+**Yang langsung terasa di game:** semua benda kayu lebih kaya · tiap ruangan di kapal punya lantai dan dinding sendiri · rumah Lantern Harbor memakai bahan baru · **tiga gaya perabot bisa didapat**: Driftwood dibuat di meja bengkel, Captain dibeli dari Tobi, Cottage dibeli dari Marisol. Tiga barang bergantian tiap hari, jadi ada alasan mampir.
+
+**Aturannya:** susunan dulu, gambar kemudian · ukuran benda lama tidak berubah · tiap yang baru dilihat di samping hero · wallpaper tetap tenang di belakang karakter · gambar paling besar 6 MB.
+
+**Yang tidak termasuk:** memilih cat, wallpaper, dan lantai sendiri (babak 3; polanya sudah siap di sini) · gaya Garden dan Tidefolk, yang datang bersama tempat dan orangnya.
+
+**Tambahan Ardy saat dikerjakan:** "Jangan asal tempel. Tujuan utamanya tetap keindahan." Setelah dilihat di ruangan berisi, empat hal diperbaiki: kayu apung dihangatkan, lantai catur dapur diganti ubin pucat, parket pecah diganti anyaman kayu, dan warna Cottage dipucatkan. Aturan dan alatnya: `docs/ART.md`, "Beauty first".
+
+**Dites:** gaya dan penjaga kit · tidak ada dua dinding atau perabot yang terlalu mirip (diukur) · beli, buat, pasang, pakai, dan simpan perabot baru · simpanan lama terbuka.
 
 ### 1b2. Gullrest, kapak, dan tas
 

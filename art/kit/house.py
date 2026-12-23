@@ -254,7 +254,11 @@ def boards(L, w, y0, y1, material='sage', high=9.4, v=0.5):
 # ---------- roofs ----------
 def tiles(L, d, x, y, w, rows, high=9, wide=11, material='teal', odd=None, v=0.5, round_=0.55, lit=0.1):
     """courses of tiles inside the outline d, laid from the gutter up as a roofer does. y is the lower edge, odd: the material of a stray tile.
-    With x a multiple of the tile, roofs of neighbouring rooms run on into each other"""
+    With x a multiple of the tile, roofs of neighbouring rooms run on into each other. 'scales/teal' and the like: another cover, from masonry.py"""
+    if d and ('/' in material or material in ('thatch', 'turf')):
+        from masonry import cover
+
+        return cover(L, d, x, y, w, rows * high, *(material.split('/') if '/' in material else ('', material)), odd)
     k = L.mask(d) if d else None
     n = int(math.ceil(w / wide)) + 1
     for j in range(rows):
@@ -377,6 +381,16 @@ def window(L, x, y, w, h, across=4, down=3, frame='oak', shutters=None, sill=Tru
         plank(L, x - f - 5, b, w + 2 * f + 10, 6, 'oak_light', 0.62, line=0.75)
 
 
+def lattice(L, x, y, w, h, m='iron', a=8, b=11):
+    """small diamonds of glass in lead"""
+    k = L.mask(rect(x, y, w, h))
+    for s in (-1, 1):
+        for i in range(-int(h / b) - 2, int(w / a) + int(h / b) + 3):
+            q = x + i * a
+            z = L.mask(f'M{q - 0.55} {y}L{q + s * h * a / b - 0.55} {y + h}H{q + s * h * a / b + 0.55}L{q + 0.55} {y}Z') * k
+            L.shape(rect(x, y, w, h), m, 0.45, line=0, clip=z, texture=0)
+
+
 def round_window(L, x, y, r, frame='teal', room=False):
     """room: nothing stands behind it in the game, so a dim attic is painted in"""
     L.shade(oval(x - 3, y + 4, r + 2, r + 2), 3, 0.45)
@@ -416,6 +430,17 @@ def entrance(L, a, b, high, knob_at, material='oak', kind='arch', ground=158, st
     plank(L, b - 0.4, t - 5, 6.4, foot - t + 5, 'walnut', 0.6, line=0.75)
     plank(L, a - 9, t - 10, w + 18, 6.6, 'walnut', 0.64, line=0.8)
     n = 5 if kind != 'panel' else 1
+    if kind == 'fan':  # above the door a window like an open fan
+        r, cy = w / 2 + 3, t - 8
+        o = lambda e: f'M{a - 3 - e} {cy + 1}C{a - 3 - e} {cy - r * 1.3 - e * 1.3} {b + 3 + e} {cy - r * 1.3 - e * 1.3} {b + 3 + e} {cy + 1}Z'
+        L.shade(o(7), 3, 0.4)
+        L.shape(o(6), 'walnut', 0.6, line=0.75)
+        pane(L, o(0), 1, 1, a, cy - r, w, r)
+        m_ = L.mask(o(0))
+        for q in range(1, 6):
+            e = math.pi * q / 6
+            L.stroke(f'M{(a + b) / 2} {cy}L{(a + b) / 2 - math.cos(e) * r * 1.2} {cy - math.sin(e) * r}', 'walnut', 0.55, 1.5, 1, False)
+        L.shape(f'M{(a + b) / 2 - 9} {cy + 1}Q{(a + b) / 2} {cy - 13} {(a + b) / 2 + 9} {cy + 1}Z', 'walnut', 0.62, line=0.5, clip=m_)
     if kind == 'panel':
         plank(L, a, t, w, foot - t, material, 0.5)
     for i in range(n if kind != 'panel' else 0):
@@ -428,6 +453,23 @@ def entrance(L, a, b, high, knob_at, material='oak', kind='arch', ground=158, st
         pane(L, o(r, 13), 3, 2, cx - r, cy - r, 2 * r, r + 13)
         for q in (0, 1):
             panel(L, a + 5 + q * (w / 2 - 4), foot - 50, w / 2 - 7, 40, material, 0.54, 2.6)
+    if kind == 'fan':  # six fields
+        for i in range(3):
+            for q in (0, 1):
+                panel(L, a + 4.6 + q * (w / 2 - 3.2), t + 6 + i * (foot - t - 9) / 3, w / 2 - 6, (foot - t - 9) / 3 - 4, material, 0.54, 2.6)
+    if kind == 'dutch':  # two halves: the upper one can stay open to talk
+        m = t + (foot - t) * 0.5
+        pane(L, rect(a + 7, t + 8, w - 14, m - t - 17), 3, 2, a + 7, t + 8, w - 14, m - t - 17, material, True)
+        L.stroke(rect(a + 7, t + 8, w - 14, m - t - 17), 'walnut', 0.1, 0.9, 0.9, False)
+        L.shade(rect(a, m, w, 3), 1, 0.6)
+        plank(L, a - 1, m - 4, w + 2, 4.4, material, 0.72, line=0.6)
+        L.shape(f'M{a + 5} {foot - 9}L{b - 9} {m + 6}H{b - 4}V{m + 9}L{a + 9} {foot - 5}H{a + 5}Z', material, 0.7, line=0.6)
+        for yy in (m + 6, foot - 8):
+            plank(L, a + 2, yy, w - 4, 4.4, material, 0.66, line=0.55)
+    if kind == 'glazed':  # small panes from top to bottom, for a shop
+        pane(L, rect(a + 6, t + 7, w - 12, foot - t - 34), 3, 5, a + 6, t + 7, w - 12, foot - t - 34, material, False)
+        L.stroke(rect(a + 6, t + 7, w - 12, foot - t - 34), 'walnut', 0.1, 0.9, 0.9, False)
+        panel(L, a + 5, foot - 23, w - 10, 18, material, 0.56, 2.6)
     if kind == 'round':
         r, cy = w * 0.29, t + 30
         L.shade(oval(cx - 2, cy + 2.6, r + 4, r + 4), 2, 0.5)
@@ -584,16 +626,19 @@ def slope(L, w, top, inset, material, odd, hip='red_cloth', rows=11, out=13):
     """a roof that leans back: tiles, hips, ridge, gutter. The eave lies at y = 31"""
     d = f'M{-out} 31L{inset} {top}H{w - inset}L{w + out} 31Z'
     L.shade(rect(-out, 33, w + 2 * out - 6, 8), 3.4, 0.5)
-    L.shape(d, material, 0.24, line=1)
+    L.shape(d, material.split('/')[-1], 0.24, line=1)
+    soft = material in ('thatch', 'turf')
     high = (31 - top) / rows
     tiles(L, d, -out - 11, 31, w + 2 * out + 22, rows + 1, high, 11, material, odd)
     k = L.mask(d)
     L.glow(f'M{w * 0.45} {top}H{w - inset}L{w + out} 31H{w * 0.7}Z', 16, 0.16, '#ffe9b0', k)
     L.shade(f'M{-out} 31L{inset} {top}H{inset + 30}L{12} 31Z', 12, 0.34, clip=k)
-    for i in range(int(w / 34)):
+    for i in range(0 if soft else int(w / 34)):
         x, y = R(L, 0, w), R(L, top + 34, 28)
         for _ in range(3):
             moss(L, x + R(L, -7, 7), y + R(L, -3, 3), 6, 1, 'leaf_green', k)  # only on the roof
+    if soft:
+        return thick(L, w, top, inset, material, out)
     for a, b, v in ((-out, inset, 0.4), (w + out, w - inset, 0.62)):
         n = 9
         for i in range(n):
@@ -606,8 +651,25 @@ def slope(L, w, top, inset, material, odd, hip='red_cloth', rows=11, out=13):
     L.stroke(f'M{-out} 31.4H{w + out}', 'copper', 0.98, 0.7, 0.6, False)
 
 
+def thick(L, w, top, inset, material, out):
+    """the edges of a roof of straw or grass: a soft rim below, a stitched ridge above"""
+    L.shade(rect(-out, 36, w + 2 * out - 6, 8), 3, 0.5)
+    edge = f'M{-out - 3} 27Q{w / 2} 22 {w + out + 3} 27Q{w + out + 6} 33 {w + out} 37Q{w / 2} 32 {-out} 37Q{-out - 6} 33 {-out - 3} 27Z'
+    L.shape(edge, material, 0.5, grain=88, reach=8, texture=0.12, form='roll', line=0.8)
+    for x in np.arange(-out, w + out, 2.6):
+        L.stroke(f'M{x} {28 + R(L, -1, 1)}L{x + R(L, -1, 1)} {35 + R(L, -1, 1)}', material, 0.1 if R(L, 0, 1) < 0.6 else 0.95, 0.6, 0.55)
+    a, b = inset - 5, w - inset + 5
+    L.shade(rect(a, top + 9, b - a, 5), 2, 0.4)
+    L.shape(f'M{a} {top + 10}Q{a - 3} {top - 5} {a + 8} {top - 6}H{b - 8}Q{b + 3} {top - 5} {b} {top + 10}' + ''.join(f'Q{b - (i + 0.5) * (b - a) / 7} {top + 15} {b - (i + 1) * (b - a) / 7} {top + 9.6}' for i in range(7)) + 'Z', material, 0.64, form='roll', grain=0, reach=20, texture=0.09, line=0.8)
+    n = int((b - a) / 9)
+    for i in range(n):  # the stitches
+        x = a + (i + 0.5) * (b - a) / n
+        L.stroke(f'M{x - 4} {top + 7}L{x} {top + 1}L{x + 4} {top + 7}', 'walnut', 0.35, 0.9, 0.85, False)
+
+
 def dormer(L, x, y, w, h, material='teal'):
     """a small house on the roof with a lit window; y is its foot"""
+    material = material.split('/')[-1]
     L.shade(f'M{x - 14} {y + 4}L{x - 4} {y - h}H{x + w}V{y + 4}Z', 5, 0.55)
     L.shape(rect(x, y - h, w, h), 'plaster', 0.6, line=0.8)
     c = x + w / 2

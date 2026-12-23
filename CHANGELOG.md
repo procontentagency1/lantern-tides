@@ -4,6 +4,11 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Furniture in three styles.** Ten pieces each. Driftwood, tied with rope, is made at the workbench. Tobi sells the Captain's set, dark wood with brass corners. Marisol sells the Cottage set, white with curved legs, hearts, and a patchwork bed. Three pieces a day, others tomorrow.
+- **Swap in place.** In Decorate, pick an old piece and touch a new one of the same kind: it takes its place, with everything that was in and on it. That goes for the bed too.
+- **Every room has its own floor and walls:** cherry paper and pale tiles in the kitchen, climbing flowers in the bedroom, a woven wooden floor in the library, honeycomb tiles in the greenhouse.
+- **Wood looks like wood.** Oak, pine, walnut, cherry, and driftwood each have their own grain, on everything made of them.
+- **Lantern Harbor in richer materials:** a tower of field stone, a thatched fisher's house on cobbles, brick between the beams of the post house, slates, leaded windows.
 - **Go inside.** Marisol's shop and Tobi's workshop open their doors. He walks on to the counter by himself; Marisol comes in behind him if she was out. Buying, selling, and gifts happen at her counter, from seven to seven.
 - **Tobi sells wood and scrap metal** in his workshop, until eight. When he is out, take what you need and leave the coins in the tin.
 - Whoever is in the shop at that hour is seen there and can be talked to. Fruit, seed drawers, the plan on the wall, and half a raft answer a touch.

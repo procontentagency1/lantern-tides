@@ -59,8 +59,10 @@ test('pip', async (t, open) => {
   ok((await near()) < 75, `he walks along (${Math.round(await near())})`);
   await tap((await t.room('ladder')).x + 27, 591 - 158 - 60);
   await idle();
-  await wait(1500);
-  ok(await E(() => game.player.y < 440 && Math.abs(game.PIP.me.y - game.player.y) < 20), 'he climbs the ladder');
+  ok(
+    await until(() => game.player.y < 440 && Math.abs(game.PIP.me.y - game.player.y) < 20, 0, 6000),
+    'he climbs the ladder',
+  );
   await shot('deck');
 
   /* stay, and follow again */

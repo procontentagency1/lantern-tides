@@ -2,14 +2,16 @@
 Every number counts from the foot of the building: x from its left corner, "up" from the ground. A floor is about 118 high at the ground and 96 above.
 
 w         width;  floors: heights from the ground up;  wall: one (kind, material) for all floors, or one for each
-          kinds: plaster, boards, brick, ashlar (cut stone), timber (beams and plaster), shingle
+          kinds: plaster, ashlar (plaster over cut stone), timber (beams; a third value fills them with a surface), shingle, or any surface of masonry.py.
+          material None: the surface's own mix
 base      rows of rough stones at the foot;  belt: what runs between two floors, 'wood', 'stone', or None
-roof      (kind, height, material, stray tile) and what the kind needs: hip, gable (at=where the ridge is, 0 to 1), mansard, cone, hull (a boat upside down), flat
+roof      (kind, height, material, stray tile) and what the kind needs: hip, gable (at_=where the ridge is, 0 to 1), gambrel (broken, like a barn), steps (a gable like stairs), mansard, cone, hull (a boat upside down), flat
 open      windows and doors: ('win', x, up, w, h, {shutters, box, frame, across, down}), ('round', x, up, r, frame), ('door', x, w, material, kind), ('french', x, up, w, h), ('shop', x, up, w, h)
 add       everything that hangs on it or stands before it, painted in this order: (name of a function below, its numbers ...)
 
 A row says what a building has in common with others. What makes it itself is a function of its own, named in add."""
 
+from masonry import SURFACES, surface
 from nature import *
 
 
@@ -32,9 +34,12 @@ def ashlar(L, w, y0, y1, material='honey', high=17):
         j += 1
 
 
-def timber(L, w, y0, y1, material='plaster', wood='walnut', bays=4):
+def timber(L, w, y0, y1, material='plaster', wood='walnut', bays=4, fill=None):
     """plaster between beams, with a slanting brace at each end"""
-    plaster(L, w, y0, y1, material=material)
+    if fill:
+        surface(L, fill, rect(0, y0, w, y1 - y0), 0, y0, w, y1 - y0, quiet=0.8)
+    else:
+        plaster(L, w, y0, y1, material=material)
     h = y1 - y0
     b = w / bays
     for i in range(bays):
@@ -51,17 +56,18 @@ def timber(L, w, y0, y1, material='plaster', wood='walnut', bays=4):
         plank(L, 0, y, w, 7, wood, 0.56, line=0.75)
 
 
-def wall(L, kind, material, w, y0, y1):
+def wall(L, kind, material, w, y0, y1, fill=None):
+    if kind in SURFACES:
+        mix = (material,) if isinstance(material, str) else material
+        surface(L, kind, rect(0, y0, w, y1 - y0), 0, y0, w, y1 - y0, mix=mix, quiet=0.85)
     if kind == 'plaster':
         plaster(L, w, y0, y1, material=material)
     if kind == 'boards':
         boards(L, w, y0, y1, material)
-    if kind == 'brick':
-        bricks(L, rect(0, y0, w, y1 - y0), 0, y1, w, y1 - y0, material, v=0.54)
     if kind == 'ashlar':
         ashlar(L, w, y0, y1, material)
     if kind == 'timber':
-        timber(L, w, y0, y1, material)
+        timber(L, w, y0, y1, material or 'plaster', fill=fill)
     if kind == 'shingle':
         L.shape(rect(0, y0, w, y1 - y0), material, 0.3, line=0)
         tiles(L, rect(0, y0, w, y1 - y0), 0, y1, w, int((y1 - y0) / 11) + 1, 11, 13, material, round_=0.4)
@@ -92,7 +98,11 @@ def gable(L, w, y, h, material, odd=None, at_=0.5, fill=('plaster', 'plaster'), 
     c, top = w * at_, y - h
     d = f'M0 {y + 1}L{c} {top}L{w} {y + 1}Z'
     kind, m = fill
-    if kind == 'boards':
+    soft, material = material in ('thatch', 'turf'), material.split('/')[-1]
+    if kind in SURFACES:
+        surface(L, kind, d, 0, top, w, h + 2, mix=(m,) if isinstance(m, str) else m, quiet=0.85)
+        k = L.mask(d)
+    elif kind == 'boards':
         L.shape(d, m, 0.4, line=0)
         k = L.mask(d)
         for i in range(int(w / 10) + 1):
@@ -107,6 +117,9 @@ def gable(L, w, y, h, material, odd=None, at_=0.5, fill=('plaster', 'plaster'), 
         g = h * run / max(1, run - out)
         foot = top + g
         L.shape(f'M{c} {top + 3}L{e} {foot}L{e} {foot + 6}L{c} {top + 11}Z', 'oak', v, reach=20, line=0.8)
+        if soft:
+            straw_edge(L, c, top, e, foot, s_, v, material)
+            continue
         n = max(6, round(math.hypot(run, g) / 12))
         for i in reversed(range(n)):
             a, b = i / n, (i + 1.14) / n
@@ -116,12 +129,70 @@ def gable(L, w, y, h, material, odd=None, at_=0.5, fill=('plaster', 'plaster'), 
     L.shape(f'M{c - 9} {top + 3}Q{c - 8} {top - 14} {c} {top - 16}Q{c + 8} {top - 14} {c + 9} {top + 3}Q{c} {top - 4} {c - 9} {top + 3}Z', material, 0.62, form='dome', line=0.9)  # fmt: skip
 
 
+def straw_edge(L, c, top, e, foot, s_, v, material):
+    """one side of a gable under thatch: a thick soft bolster"""
+    d = f'M{c - s_ * 5} {top - 13}Q{(c + e) / 2 + s_ * 7} {(top + foot) / 2 - 22} {e + s_ * 9} {foot - 5}Q{e + s_ * 10} {foot + 9} {e - s_ * 3} {foot + 10}Q{(c + e) / 2 - s_ * 1} {(top + foot) / 2 + 2} {c - s_ * 5} {top + 9}Z'
+    L.shape(d, material, v + 0.02, grain=math.degrees(math.atan2(foot - top, e - c)), reach=20, texture=0.12, line=0.9, form='dome')
+    k = L.mask(d)
+    for i in range(int(abs(e - c) / 1.5)):
+        t = R(L, 0, 1)
+        x, y = c + (e - c) * t, top - 9 + (foot - top) * t + R(L, -7, 14)
+        L.shape(f'M{x} {y - 0.5}L{x + s_ * 9} {y + 9 * (foot - top) / abs(e - c) + R(L, -1, 1)}L{x} {y + 0.6}Z', material, R(L, 0.08, 0.95), line=0, clip=k, a=0.7, texture=0, mottle=0, edge=0, shade=0)
+
+
+def gambrel(L, w, y, h, material, odd=None, fill=('boards', 'red_cloth'), out=12):
+    """a roof that breaks half way, like a barn's: room for a whole loft"""
+    c, top, m = w / 2, y - h, material.split('/')[-1]
+    b, z = w * 0.2, y - h * 0.62
+    d = f'M0 {y + 1}L{b} {z}L{c} {top}L{w - b} {z}L{w} {y + 1}Z'
+    if fill[0] in SURFACES:
+        surface(L, fill[0], d, 0, top, w, h + 2, mix=(fill[1],) if isinstance(fill[1], str) else fill[1], quiet=0.85)
+    else:
+        L.shape(d, fill[1], 0.6, g=0.14, grain=12, reach=26, mottle=0.07, line=0)
+    k = L.mask(d)
+    L.shade(f'M-6 {y + 14}L{b} {z + 13}L{c} {top + 14}L{w - b} {z + 13}L{w + 6} {y + 14}V{y - h * 0.4}L{w - b} {z - 4}L{c} {top - 4}L{b} {z - 4}L-6 {y - h * 0.4}Z', 4, 0.5, clip=k)
+    for s_, v in ((-1, 0.44), (1, 0.62)):
+        X = lambda t: c + s_ * t
+        P = [(X(0), top), (X(c - b), z), (X(c + out), y + 5)]
+        for (x0, y0), (x1, y1) in zip(P, P[1:]):
+            L.shape(f'M{x0} {y0 + 3}L{x1} {y1 + 3}V{y1 + 9}L{x0} {y0 + 10}Z', 'linen', v + 0.06, reach=20, line=0.8)
+            n = max(4, round(math.hypot(x1 - x0, y1 - y0) / 11))
+            for i in reversed(range(n)):
+                (ax, ay), (bx, by) = ((x0 + (x1 - x0) * t, y0 + (y1 - y0) * t) for t in (i / n, (i + 1.12) / n))
+                q = odd if odd and R(L, 0, 1) < 0.12 else m
+                L.shape(f'M{ax} {ay - 7}Q{bx - s_} {by - 12} {bx + s_ * 1.4} {by - 3}L{bx + s_ * 0.6} {by + 4.4}L{ax} {ay + 5}Z', q, v + R(L, -0.06, 0.08), form='dome', line=0.85)
+    L.shape(f'M{c - 9} {top + 3}Q{c - 8} {top - 13} {c} {top - 15}Q{c + 8} {top - 13} {c + 9} {top + 3}Q{c} {top - 4} {c - 9} {top + 3}Z', m, 0.62, form='dome', line=0.9)
+
+
+def steps(L, w, y, h, material='honey', odd=None, fill=('brick', None), n=5):
+    """a gable like stairs, each step under a flat stone; the roof lies behind it"""
+    P, c = [], w / 2
+    for i in range(n):
+        a, b = c * i / n * 0.86 - 4, y - h * (i + 1) / n
+        P += [(a, y - h * i / n), (a, b)]
+    Q = P + [(w - x, v) for x, v in reversed(P)]
+    d = 'M' + 'L'.join(f'{x} {v}' for x, v in Q) + 'Z'
+    L.shade(shift(d, -4, 6), 4, 0.35)
+    surface(L, fill[0], d, -4, y - h, w + 8, h, mix=(fill[1],) if isinstance(fill[1], str) else fill[1], quiet=0.85)
+    L.stroke(d, 'walnut', 0.1, 0.8, 0.85, False)
+    k = L.mask(d)
+    L.shade(f'M-4 {y}L{c} {y - h}H{c - 20}L-30 {y}Z', 10, 0.25, clip=k)
+    for i in range(n):
+        a, v = P[2 * i + 1]
+        b = P[2 * i + 3][0] if i < n - 1 else c + 1
+        for s_ in (0, 1):
+            x = a - 3 if not s_ else w - b - 3
+            L.shade(rect(x + 1, v + 3, b - a + 4, 5), 1.6, 0.4, clip=k)
+            plank(L, x, v - 4, b - a + 6, 7, material, 0.56 + 0.08 * s_, veins=False, form='roll', line=0.75)
+
+
 def mansard(L, w, y, h, material, odd=None, cap='copper'):
     """a steep skirt of tiles with rooms behind it, and a flat hat"""
     t, i = y - h * 0.78, w * 0.06
+    plain = material.split('/')[-1]
     d = f'M-9 {y}Q{i * 0.2} {y - h * 0.2} {i} {t}H{w - i}Q{w - i * 0.2} {y - h * 0.2} {w + 9} {y}Z'
     L.shade(rect(-9, y + 2, w + 14, 8), 3.4, 0.5)
-    L.shape(d, material, 0.24, line=1)
+    L.shape(d, plain, 0.24, line=1)
     tiles(L, d, -15, y, w + 30, int(h * 0.78 / 8.4) + 2, 8.4, 11, material, odd, round_=0.35)
     k = L.mask(d)
     L.shade(f'M-9 {y}L{i} {t}H{i + 24}L14 {y}Z', 9, 0.34, clip=k)
@@ -139,7 +210,7 @@ def cone(L, w, y, h, material, odd=None):
     """the hat of a round tower, with a ball and a bird that turns in the wind"""
     d = f'M-10 {y + 2}Q{w * 0.3} {y - h * 0.4} {w / 2} {y - h}Q{w * 0.7} {y - h * 0.4} {w + 10} {y + 2}Q{w / 2} {y + 11} -10 {y + 2}Z'
     L.shade(rect(-2, y + 6, w + 2, 9), 3, 0.5)
-    L.shape(d, material, 0.24, line=1)
+    L.shape(d, material.split('/')[-1], 0.24, line=1)
     tiles(L, d, -16, y + 7, w + 32, int(h / 8.6) + 2, 8.6, 10, material, odd, round_=0.4)
     k = L.mask(d)
     L.shade(f'M-10 {y + 4}L{w / 2} {y - h}L{w * 0.4} {y + 8}Z', 10, 0.42, clip=k)
@@ -180,7 +251,7 @@ def flat(L, w, y, h, material='honey', odd=None):
     plank(L, -5, y - h, w + 10, 6, material, 0.68, veins=False, form='roll', line=0.8)
 
 
-ROOFS = dict(hip=hip, gable=gable, mansard=mansard, cone=cone, hull=hull, flat=flat)
+ROOFS = dict(hip=hip, gable=gable, gambrel=gambrel, steps=steps, mansard=mansard, cone=cone, hull=hull, flat=flat)
 
 
 # ---------- openings ----------
@@ -211,7 +282,10 @@ def opening(L, q):
         _, x, up, w, h = q[:5]
         o = {**dict(shutters=None, box=None, frame='oak', across=2, down=3, curtain=0.24, hood=True), **(q[5] if len(q) > 5 else {})}
         y = -up - h
-        window(L, x, y, w, h, o['across'], o['down'], o['frame'], o['shutters'], hood=o['hood'])
+        lead = o['across'] == 'lattice'
+        window(L, x, y, w, h, 1 if lead else o['across'], 1 if lead else o['down'], o['frame'], o['shutters'], hood=o['hood'])
+        if lead:
+            lattice(L, x, y, w, h)
         dusk(L, x, y, w, h, o['curtain'])
         if o['box']:
             flower_box(L, x - 9, -up + 7, w + 18, o['box'], 3)
@@ -219,6 +293,27 @@ def opening(L, q):
         _, x, up, r, frame = q
         round_window(L, x, -up, r, frame)
         dusk(L, x - r, -up - r, 2 * r, 2 * r, 0)
+    if k == 'bay':  # a window that steps out of the wall on brackets, under a roof of its own
+        _, x, up, w, h, m, roof_ = q
+        y, s = -up - h, w * 0.2
+        L.shade(rect(x - 20, y - 6, w + 22, h + 34), 6, 0.5)
+        L.shape(f'M{x - 6} {-up + 16}H{x + w + 6}L{x + w - 12} {-up + 34}Q{x + w / 2} {-up + 40} {x + 12} {-up + 34}Z', m, 0.42, form='roll', line=0.8)
+        L.shape(rect(x - 8, -up, w + 16, 17), m, 0.52, line=0.8)
+        for i in range(3):
+            a, b = (x - 5, s) if i == 0 else (x + s, w - 2 * s) if i == 1 else (x + w - s + 5, s)
+            panel(L, a + 1, -up + 3, b - 2, 11, m, 0.46 + 0.08 * i, 2.2)
+        for i, (a, b) in enumerate(((x - 4, s), (x + s + 2, w - 2 * s - 4), (x + w - s + 4, s))):
+            glazing(L, rect(a, y, b, h), a, y, b, h)
+            bars(L, a, y, b, h, (1, 3, 1)[i], 3, m, 2)
+        dusk(L, x - 4, y, w + 8, h, 0.16)
+        for a in (x - 8, x + s - 3, x + w - s - 1, x + w + 4):
+            plank(L, a, y - 3, 4.6, h + 6, m, 0.4 + 0.24 * (a - x) / w, veins=False, line=0.65)
+        plank(L, x - 10, -up - 2, w + 20, 5, m, 0.68, line=0.75)
+        d = f'M{x - 14} {y - 2}Q{x + 2} {y - 10} {x + w * 0.24} {y - 26}H{x + w * 0.76}Q{x + w - 2} {y - 10} {x + w + 14} {y - 2}Z'
+        L.shape(d, roof_.split('/')[-1], 0.3, line=1)
+        tiles(L, d, x - 20, y - 2, w + 40, 4, 6.6, 9, roof_)
+        L.stroke(d, 'walnut', 0.05, 0.9, 0.8, False)
+        plank(L, x - 15, y - 4, w + 30, 4.4, 'copper', 0.54, veins=False, form='roll', line=0.7)
     if k == 'arch':  # a tall window with a round head
         _, x, up, w, h, frame = q
         y, r = -up - h, w / 2
@@ -426,8 +521,8 @@ def building(L, q):
     W = q['wall'] if isinstance(q['wall'][0], tuple) else (q['wall'],) * len(F)
     top = 0
     L.shade(rect(-12, -6, w + 6, 10), 4, 0.5)
-    for h, (kind, material) in zip(F, W):
-        wall(L, kind, material, w, -top - h, -top)
+    for h, (kind, material, *fill) in zip(F, W):
+        wall(L, kind, material, w, -top - h, -top, *fill)
         top += h
     if q.get('base'):
         stones(L, 0, 0, w, q['base'])

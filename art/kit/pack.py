@@ -24,6 +24,7 @@ import indoors
 from items import ORDER
 from outside import CLOUDS
 from people import everyone
+from together import calm
 from town import HARBOR, SHARP, TOWN, doors, for_game, paint_door
 from wild import WILD
 from style import MATERIALS
@@ -52,6 +53,11 @@ kettle 26x25,herbs 38x27,candle 15x20,vase 20x33,basket 44x33,telescope 52x76,pi
     )
 }
 
+
+import sets
+
+for s_ in sets.MANNERS:  # furniture in a style stands where the plain one stood
+    SIZES |= {f'{n}_{s_}': SIZES['rugR' if n == 'rug' else n] for n in sets.PIECES}
 
 GLASS = ('window', 'winK', 'winB')  # things with a view: they get a second picture for the night, laid over their glass
 
@@ -204,6 +210,7 @@ def main():
         elif max(abs(w - s[0]), abs(h - s[1])) > 0.7:
             wrong.append(f'{n}: painted {w} x {h}, but saved rooms expect {s[0]} x {s[1]}')
     wrong += [f'{a} and {b} look alike: they share {k:.0%} of what one notices' for a, b, k in too_alike(HARBOR)]
+    wrong += [f'inside_{s}: {q}' for s in STYLES for q in calm(s, P['inside_' + s])]
     if wrong:
         sys.exit('\n'.join(['NOT PACKED', *wrong]))
     print(f'{len(R)} paintings pass, {time.time() - t:.0f} s')

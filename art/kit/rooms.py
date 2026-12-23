@@ -1,12 +1,13 @@
 """ROOMS: walls and floors as rows of numbers. To restyle a room, change its row and paint it again. inside.py puts them together.
-kind     'paper': wallpaper;  'boards': wooden wall (light: how light);  'glass': the greenhouse
+kind     'paper': wallpaper;  'boards': wooden wall (light: how light);  'pieces': a surface from masonry.py;  'glass': the greenhouse
 wall     material of the wall;  stripe: (material, strength) or None
+layout   how the pattern lies: scatter, stripe, vine, net, band, mural (papers.py). Rooms differ by their layout first, by their motif second
 motif    a pattern from MOTIFS, or None;  colors: main and accent material;  size: 1 is about 10 units
 gap      distance between motifs: across, down;  strength: how clearly the pattern shows (walls stay quiet, people stand out)
-panel    material of the boards below, or None;  floor: material of the floor boards
+panel    material of the lower wall, or None;  below: 'boards', 'frames', or a surface;  floor: material of the floor boards, or a surface (laid: its materials)
 door     x of its middle, material, and glass: 'arch' or 'round'. x and width are ROOM in js/decor.js and must match it"""
 
-from shapes import *
+from papers import *
 
 
 def sprig(L, x, y, k, a, c, d):
@@ -78,19 +79,21 @@ def scallop(L, x, y, k, a, c, d):
         )
 
 
-MOTIFS = dict(sprig=sprig, star=star, anchor=anchor, branch=branch, diamond=diamond, scallop=scallop)
+MOTIFS |= dict(sprig=sprig, star=star, anchor=anchor, branch=branch, diamond=diamond, scallop=scallop)
 
 STYLES = {
     'bedroom': dict(
         kind='paper',
+        layout='vine',
         wall='plaster',
-        stripe=('cream', 0.3),
-        motif='sprig',
-        colors=('panelling', 'red_cloth'),
-        size=1,
-        gap=(22, 30),
+        stripe=None,
+        motif='daisy',
+        colors=('green', 'radish'),
+        size=0.92,
+        gap=(32, 0),
         strength=0.5,
         panel='panelling',
+        below='frames',
         floor='floorboards',
         width=440,
         door=(380, 'oak', 'arch'),
@@ -100,13 +103,15 @@ STYLES = {
         kind='paper',
         wall='cream',
         stripe=None,
-        motif='diamond',
-        colors=('orange', 'red_cloth'),
-        size=0.62,
-        gap=(20, 26),
-        strength=0.46,
+        motif='cherry',
+        colors=('leaf_green', 'red_cloth'),
+        size=0.86,
+        gap=(23, 27),
+        strength=0.5,
         panel='teal',
-        floor='floorboards',
+        below='lozenge',
+        floor='checker',
+        laid=('honey', 'canvas'),
         width=440,
         door=(380, 'oak', 'arch'),
         seed=4,
@@ -114,20 +119,23 @@ STYLES = {
     'library': dict(
         kind='paper',
         wall='sage',
-        stripe=('green', 0.12),
+        layout='net',
+        stripe=None,
         motif='branch',
-        colors=('cream', 'yellow'),
-        size=0.85,
-        gap=(28, 38),
-        strength=0.46,
+        colors=('green', 'cream'),
+        size=0.9,
+        gap=(22, 46),
+        strength=0.44,
         panel='walnut',
-        floor='floorboards',
+        below='frames',
+        floor='weave',
+        laid=('oak', 'oak'),
         width=440,
         door=(60, 'teal', 'round'),
         seed=6,
     ),
     'greenhouse': dict(
-        kind='glass', wall=None, panel='panelling', floor='floorboards', width=440, door=(60, 'green', 'round'), seed=3
+        kind='glass', wall=None, panel='panelling', floor='honeycomb', width=440, door=(60, 'green', 'round'), seed=3, laid=('honey', 'rose')
     ),
     'workshop': dict(
         kind='boards',
@@ -140,20 +148,12 @@ STYLES = {
         seed=5,
     ),
     'storeroom': dict(
-        kind='boards', wall='oak', light=0.52, panel='walnut', floor='oak', width=300, door=(250, 'oak', 'arch'), seed=7
+        kind='pieces', wall='batten', mix=('sage',), panel='walnut', floor='oak', width=300, door=(250, 'oak', 'arch'), seed=7
     ),
 }
 
 
 def wallpaper(L, W, q):
-    r = L.r
     quiet = dict(line=0, edge=0, shade=0, steps=0.2, texture=0.02)
     L.shape(rect(-4, -4, W + 8, 160), q['wall'], 0.5, g=0.12, grain=74, reach=9, mottle=0.035, **quiet)
-    if q['stripe']:
-        for x in range(14, W, 22):
-            L.shape(rect(x, 14, 10, 126), q['stripe'][0], 0.5, grain=88, reach=18, a=q['stripe'][1], mottle=0.03, **quiet)
-    if q['motif']:
-        gx, gy = q['gap']
-        for i, x in enumerate(range(8, W, gx)):
-            for y in range(26 + (i % 2) * (gy // 2), 134, gy):
-                MOTIFS[q['motif']](L, x, y, q['size'], q['strength'] * float(r.uniform(0.55, 1)), *q['colors'])
+    LAYOUTS[q.get('layout', 'scatter')](L, W, q)

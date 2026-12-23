@@ -225,7 +225,7 @@ const PIP = (() => {
   const giftAt = () => {
     if (!S().gift) return null;
     const r = ship.rooms.find(r => r.t === 'bedroom'),
-      b = r && DECOR.list(r).find(o => o.i === 'bed');
+      b = r && DECOR.bed(r);
     if (!r) return { room: null, x: 1040 + extW(), y: DECK };
     const Z = DECOR.zone(r);
     return { room: r.k, x: clamp(Z.x0 + (b ? b.x - 6 : 150), Z.x0 + 30, Z.x0 + Z.b - 30), y: roomY(r) };

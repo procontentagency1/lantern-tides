@@ -17,13 +17,13 @@ GROUND = 579  # world y where the houses stand; people walk in front of them at 
 # LANTERN HARBOR. Honey stone and lime plaster, red and slate tiles, much green. Its own: a turret of glass on the roofs, lit every night
 HARBOR = {
     'h_netloft': dict(
-        x=-604, w=172, floors=(122,), wall=('boards', 'slate'), base=2, roof=('gable', 112, 'terracotta', 'orange'), roof_=dict(fill=('boards', 'slate')),
+        x=-604, w=172, floors=(122,), wall=('batten', 'slate'), base=2, roof=('gable', 112, 'terracotta', 'orange'), roof_=dict(fill=('batten', 'slate')),
         open=[('door', 18, 62, 'oak', 'panel', 106), ('win', 104, 46, 46, 44, dict(frame='linen', across=2, down=2))],
         add=[('loft', 62, 126), ('hoist', 82, 200), ('nets', 90, 116, 74), ('crates', -26, 1), ('barrels', 138, 2), ('lamp_', 92, 92)],
     ),
     'h_tall': dict(
-        x=-396, w=134, floors=(116, 92, 84), wall=(('brick', 'terracotta'), ('plaster', 'rose'), ('plaster', 'rose')), base=2, belt='stone', roof=('hip', 74, 'teal', 'green'),
-        open=[('door', 74, 46, 'blue', 'panel'), ('win', 20, 44, 34, 44), ('win', 52, 142, 34, 46, dict(shutters='blue', box='yellow')), ('win', 26, 232, 26, 40), ('win', 82, 232, 26, 40)],
+        x=-396, w=134, floors=(116, 92, 84), wall=(('brick_flemish', None), ('plaster', 'rose'), ('plaster', 'rose')), base=2, belt='stone', roof=('hip', 74, 'scales/teal', 'green'),
+        open=[('door', 74, 46, 'blue', 'dutch'), ('win', 20, 44, 34, 44), ('win', 52, 142, 34, 46, dict(shutters='blue', box='yellow')), ('win', 26, 232, 26, 40), ('win', 82, 232, 26, 40)],
         add=[('lamp_', 64, 88), ('turret', 67, 364), ('pots', 8, 2), ('vine', [(132, 0), (128, 70), (134, 150), (120, 206)], 10, 10, 0.8, 5, 3)],
     ),
     'h_marisol': dict(
@@ -33,7 +33,7 @@ HARBOR = {
         add=[('attic', 98, 238, 42, 36, 'red_cloth'), ('awning', 6, 126, 224), ('name', 118, 138, 92, "Marisol's"), ('goods', 26, 112, 3), ('pots', 232, 1), ('lamp_', 154, 84)],
     ),
     'h_post': dict(
-        x=426, w=156, floors=(118, 88), wall=(('ashlar', 'honey'), ('timber', 'plaster')), base=0, belt='wood', roof=('mansard', 78, 'slate', 'teal'),
+        x=426, w=156, floors=(118, 88), wall=(('ashlar', 'honey'), ('timber', 'plaster', 'brick_herring')), base=0, belt='wood', roof=('mansard', 78, 'slates/slate', 'teal'),
         open=[('door', 20, 48, 'red_cloth', 'arch'), ('french', 92, 3, 46, 96, 'oak'), ('win', 14, 142, 30, 40, dict(frame='walnut', hood=False)), ('win', 112, 142, 30, 40, dict(frame='walnut', hood=False))],
         add=[('attic', 12, 216, 34, 28, 'slate'), ('attic', 108, 216, 34, 28, 'slate'), ('clock', 78, 164, 17), ('mailbox', 78), ('turret', 78, 282), ('balcony', 86, 112, 58, 'walnut')],
     ),
@@ -43,18 +43,18 @@ HARBOR = {
         add=[('catflap', 46), ('lamp_', 84, 90), ('birdhouse', 166), ('vine', [(-4, 0), (2, 56), (-6, 104)], 9, 9, 0.8, 3, 3, 'yellow')],
     ),
     'h_tower': dict(
-        x=1262, w=98, floors=(120, 104, 62), wall=('ashlar', 'honey'), base=3, belt='stone', roof=('cone', 104, 'slate', 'teal'),
+        x=1262, w=98, floors=(120, 104, 62), wall=('rubble', None), base=3, belt='stone', roof=('cone', 104, 'scales/slate', 'teal'),
         open=[('win', 34, 50, 28, 46, dict(frame='teal', hood=False)), ('arch', 34, 146, 28, 52, 'teal')],
         add=[('lamproom', 98, 224, 62), ('vine', [(4, 0), (10, 70), (2, 130), (18, 196)], 12, 11, 0.9, 6, 4, 'radish')],
     ),
     'h_guild': dict(
-        x=1352, w=252, floors=(126, 96), wall=('ashlar', 'honey'), base=3, belt='stone', roof=('hip', 92, 'slate', 'teal'), roof_=dict(cap='slate'),
+        x=1352, w=252, floors=(126, 96), wall=(('blocks', None), ('ashlar', 'honey')), base=3, belt='stone', roof=('hip', 92, 'slate', 'teal'), roof_=dict(cap='slate'),
         behind=[('stack', 204, 262, 28, 54)],
-        open=[('arch', 22, 44, 34, 60, 'teal'), ('arch', 198, 44, 34, 60, 'teal'), ('win', 26, 144, 34, 48, dict(frame='teal')), ('win', 192, 144, 34, 48, dict(frame='teal'))],
+        open=[('arch', 22, 44, 34, 60, 'teal'), ('arch', 198, 44, 34, 60, 'teal'), ('win', 26, 144, 34, 48, dict(frame='teal', across='lattice')), ('win', 192, 144, 34, 48, dict(frame='teal', across='lattice'))],
         add=[('gate', 126), ('name', 126, 146, 112, 'Beacon Guild', 10), ('window_star', 126, 188), ('lamp_', 80, 92), ('lamp_', 174, 92, -1), ('turret', 126, 308, 15), ('pots', 74, 1), ('pots', 178, 1, 'yellow')],
     ),
     'h_fisher': dict(
-        x=1950, w=138, floors=(108, 62), wall=(('ashlar', 'honey'), ('shingle', 'teal')), base=1, belt='wood', roof=('gable', 86, 'orange', 'red_cloth'), roof_=dict(at_=0.34, fill=('boards', 'teal')),
+        x=1950, w=138, floors=(108, 62), wall=(('cobble', None), ('scales', 'teal')), base=1, belt='wood', roof=('gable', 86, 'thatch'), roof_=dict(at_=0.34, fill=('scales', 'teal')),
         behind=[('stack', 98, 190, 22, 44)],
         open=[('door', 72, 46, 'teal', 'round'), ('win', 18, 44, 34, 40, dict(frame='linen')), ('round', 47, 190, 12, 'linen'), ('win', 76, 118, 32, 34, dict(frame='linen', hood=False))],
         add=[('log_pile', -4, 0, 5, 3), ('lamp_', 64, 86), ('ring', 126, 66), ('oars', 126)],

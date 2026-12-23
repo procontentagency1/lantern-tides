@@ -54,8 +54,19 @@ function fillShelf() {
   $('dUndo').disabled = !decorUndo.length;
   $('deco').style.setProperty('--shelf', $('dlist').offsetHeight + 'px');
 }
-/* out of store: into the free spot nearest the middle of the view */
+/* out of store: into the free spot nearest the middle of the view. If the same kind of thing is picked, the new one takes its place */
 function takeOut(i) {
+  const old = selectedThing;
+  if (old && old.i !== i && DECOR.kin(old.i) === DECOR.kin(i)) {
+    rememberDecor();
+    selectedThing = DECOR.swap(DECOR.zone(decorZone), old, i);
+    shipDirty = true;
+    decorMessage(
+      `${thingName(selectedThing)} takes its place. The ${DECOR.THINGS[old.i].n.toLowerCase()} is in store.`,
+    );
+    fillShelf();
+    return saveGame();
+  }
   const Z = DECOR.zone(decorZone),
     L = DECOR.list(decorZone),
     w = DECOR.w({ i }),
@@ -79,7 +90,9 @@ function takeOut(i) {
     return decorMessage(
       decorZone === 'deck' && 'wall ceil'.includes(DECOR.THINGS[i].t)
         ? 'That needs a wall. Try it in a room.'
-        : 'No free spot. Move something aside first.',
+        : DECOR.list(decorZone).some(o => DECOR.kin(o.i) === DECOR.kin(i))
+          ? 'No free spot. Pick the old one first, and this takes its place.'
+          : 'No free spot. Move something aside first.',
       true,
     );
   }
@@ -185,7 +198,7 @@ $('dTurn').onclick = () => {
 };
 $('dStore').onclick = () => {
   if (!selectedThing) return;
-  if (DECOR.THINGS[selectedThing.i].keep)
+  if (DECOR.needed(decorZone, selectedThing))
     return decorMessage(`The ${thingName(selectedThing).toLowerCase()} can move, but this room needs it.`, true);
   rememberDecor();
   DECOR.store(DECOR.zone(decorZone), selectedThing);

@@ -3,6 +3,67 @@
 from brush import *
 
 
+def grain(L, x, y, w, h, material, show=1.0, turn=None):
+    """how this wood grew (WOODS in style.py): lines that flow round knots, arches where the board was cut, cracks, marks. Its dice are its own,
+    so nothing that is painted later falls differently"""
+    q = WOODS.get(material)
+    long, across = max(w, h), min(w, h)
+    if not q or long < 16 or across < 3.4:
+        return
+    r = np.random.default_rng([int(abs(v) * 16) for v in (x + 400, y + 900, w, h)])
+    R = lambda a, b: float(r.uniform(a, b))
+    a0 = q['show'] * show
+
+    def at(u, v):  # u along the board, v across it
+        X, Y = (x + v, y + u) if h > w else (x + u, y + v)
+        if turn:
+            t, ox, oy = turn
+            c, s = math.cos(math.radians(t)), math.sin(math.radians(t))
+            X, Y = ox + (X - ox) * c - (Y - oy) * s, oy + (X - ox) * s + (Y - oy) * c
+        return f'{X:.2f} {Y:.2f}'
+
+    line = lambda P, v, width, a, taper=True: L.stroke('M' + 'L'.join(at(*p) for p in P), material, v, width, a, taper)
+    knots = [(R(0.1, 0.9) * long, R(0.3, 0.7) * across, min(across * 0.2, R(1.2, 2.5))) for _ in range(int(q['knots'] * long / 100 + R(0, 1)))] if across > 5 else []
+    n = max(1, int(across * q['lines'] / 10 + 0.5))
+    for i in range(n):
+        v0 = across * (i + R(0.25, 0.75)) / n
+        a, b = sorted((R(-0.1, 0.75), R(0.25, 1.1)))
+        if b - a < 0.25:
+            a, b = 0.04, 0.96
+        a, b = max(0.015, a) * long, min(0.985, b) * long
+        k, f = R(0, 6), R(0.03, 0.055)
+        P = []
+        m = max(4, int((b - a) / 5))
+        for j in range(m + 1):
+            u = a + (b - a) * j / m
+            v = v0 + q['wave'] * math.sin(u * f + k) * min(1, across / 12)
+            for ku, kv, s in knots:  # it gives way to a knot
+                d = math.exp(-(((u - ku) / (s * 3.2)) ** 2))
+                v += (1 if v >= kv else -1) * d * max(0, s * 1.5 - abs(v - kv) * 0.45)
+            P.append((u, min(across - 0.7, max(0.7, v))))
+        dark = R(0, 1) < 0.72
+        line(P, 0.08 if dark else 0.96, R(0.25, 0.55), a0 * (1 if dark else 0.8))
+    if q.get('arch') and across > 8 and long > 40 and R(0, 1) < q['arch']:
+        u, s, v, f = R(0.2, 0.8) * long, 1 if R(0, 1) < 0.5 else -1, across * R(0.4, 0.6), across * 0.3
+        for i in range(3):
+            e = f * (0.35 + 0.32 * i)
+            U = u + s * i * 6
+            line([(U - s * (26 - 7 * abs(t) ** 2.2 * 0 - 26 * (1 - t * t)), v + e * t) for t in (-1, -0.8, -0.5, 0, 0.5, 0.8, 1)], 0.1, 0.4, a0 * 0.85, False)
+    for u, v, s in knots:
+        ring = lambda k: 'M' + 'L'.join(at(u + math.cos(t * 0.6283) * s * 1.5 * k, v + math.sin(t * 0.6283) * s * k) for t in range(11))
+        L.shape(ring(1) + 'Z', material, 0.2, line=0, form='dome', a=min(1, a0 * 1.9), texture=0.02)
+        L.stroke(ring(1.35), material, 0.1, 0.4, a0, False)
+        L.shape(ring(0.42) + 'Z', material, 0.02, line=0, a=min(1, a0 * 1.7))
+    for _ in range(int(q.get('cracks', 0) * long / 60 + R(0, 1))):
+        u, v, t = (0.4 if R(0, 1) < 0.5 else R(0.1, 0.6) * long), R(0.2, 0.8) * across, R(9, 26)
+        P = [(min(long - 0.5, u + t * j / 4), min(across - 0.6, max(0.6, v + R(-0.5, 0.5)))) for j in range(5)]
+        line(P, 0.0, R(0.5, 0.95), min(1, a0 * 1.7))
+        line([(p, z + 0.5) for p, z in P], 0.98, 0.3, a0, True)
+    for _ in range(int(q.get('marks', 0) * long / 40)):
+        u, v, t = R(0.03, 0.97) * long, R(0.05, 0.7) * across, min(across * 0.45, R(1.4, 4.5))
+        line([(u, v), (u + R(-0.4, 0.4), min(across - 0.5, v + t))], 0.02, R(0.45, 1), min(1, a0 * 1.7))
+
+
 def plank(L, x, y, w, h, material='oak', v=0.55, veins=True, **k):
     """a board: grain follows the long side, corners slightly off, fine veins"""
     r = L.r
@@ -16,23 +77,19 @@ def plank(L, x, y, w, h, material='oak', v=0.55, veins=True, **k):
     p.update(k)
     L.shape(d, material, **p)
     if veins:
-        for i in range(max(1, int((w if upright else h) / 3.6))):
-            t = (i + float(r.uniform(0.2, 0.8))) / max(1, int((w if upright else h) / 3.6))
-            a, b = sorted(r.uniform(0.05, 0.95, 2))
-            if b - a < 0.15:
-                continue
-            c = float(r.uniform(-1, 1)) * 0.6
-            L.stroke(
-                (
-                    f'M{x + w * t} {y + h * a}Q{x + w * t + c} {y + h * (a + b) / 2} {x + w * t} {y + h * b}'
-                    if upright
-                    else f'M{x + w * a} {y + h * t}Q{x + w * (a + b) / 2} {y + h * t + c} {x + w * b} {y + h * t}'
-                ),
-                material,
-                0.1,
-                0.28,
-                0.38,
-            )
+        for i in range(max(1, int((w if upright else h) / 3.6))):  # the dice of the old veins: what comes later falls as it always did
+            r.uniform(0.2, 0.8)
+            a, b = r.uniform(0.05, 0.95, 2)
+            if abs(b - a) >= 0.15:
+                r.uniform(-1, 1)
+        if material in WOODS:
+            grain(L, x, y, w, h, material, turn=k.get('turn'))
+        else:  # painted boards: the grain shows a little through the paint
+            for i in range(max(1, int(min(w, h) / 5))):
+                q = np.random.default_rng([int(abs(v) * 16) for v in (x + 400, y + 900, w, i)])
+                t, a = float(q.uniform(0.2, 0.8)) * min(w, h), float(q.uniform(0.05, 0.4))
+                b = a + float(q.uniform(0.2, 0.5))
+                L.stroke(f'M{x + t} {y + h * a}V{y + h * b}' if upright else f'M{x + w * a} {y + t}H{x + w * b}', material, 0.08, 0.32, 0.4)
 
 
 def drawer(L, x, y, w, h, material='oak'):

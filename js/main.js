@@ -178,6 +178,36 @@ Promise.all(PICTURES.map(loadPicture))
       fading: () => !!fadeAction,
       still: () => SANDBOX && sandRules.clock,
       line: id => TALK.line(PEOPLE.who(id)),
+      /* the furniture a seller has today, and what happens to a piece once it is paid */
+      furniture: (who, S) =>
+        DAY.shelf(
+          who,
+          FURNITURE.today(who, S.n).map(([k, c]) => ({
+            k,
+            n: DECOR.stock(k),
+            name: DECOR.THINGS[k].n,
+            art: DECOR.thumb(k, 38),
+            dim: S.coins < c,
+          })),
+          k =>
+            DAY.about(
+              k,
+              `${DECOR.hint(k)}. Other pieces tomorrow`,
+              DAY.btn(
+                'home ' + k,
+                `Buy · ${FURNITURE.today(who, S.n).find(q => q[0] === k)[1]}`,
+                S.coins < FURNITURE.today(who, S.n).find(q => q[0] === k)[1],
+                true,
+              ),
+              '',
+              DECOR.THINGS[k].n,
+              DECOR.thumb(k, 64),
+            ),
+        ),
+      toHome: k => {
+        DECOR.add(k);
+        toast(`${DECOR.THINGS[k].n}: it waits aboard. Place it with Decorate, in the menu.`, 4.5);
+      },
       where: id => PEOPLE.where(id),
       fade: f => {
         fadeAction = f;
@@ -224,7 +254,7 @@ Promise.all(PICTURES.map(loadPicture))
         if (r) {
           player.room = r;
           r.a = 0;
-          const o = DECOR.list(r).find(o => o.i === 'bed');
+          const o = DECOR.bed(r);
           player.x = DECOR.zone(r).x0 + (o ? o.x + 60 : 240);
           landOn(roomY(r));
         } else {

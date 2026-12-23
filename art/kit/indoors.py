@@ -14,7 +14,7 @@ from rooms import *
 GROUND = 189  # where the feet of the furniture along the wall stand
 
 ROOMS = {
-    'marisol': dict(kind='paper', wall='cream', stripe=('orange', 0.16), motif='sprig', colors=('green', 'red_cloth'), size=0.9, gap=(26, 32), strength=0.42, panel='green', floor='floorboards', width=520, door=(58, 'green', 'arch'), seed=21),
+    'marisol': dict(kind='paper', wall='cream', stripe=('orange', 0.16), motif='sprig', colors=('green', 'red_cloth'), size=0.9, gap=(26, 32), strength=0.42, panel='green', floor='octagon', width=520, door=(58, 'green', 'arch'), seed=21),
     'netloft': dict(kind='boards', wall='oak', light=0.55, panel='slate', floor='oak', width=520, door=(462, 'walnut', 'round'), seed=22),
 }
 

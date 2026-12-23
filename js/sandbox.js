@@ -27,6 +27,7 @@ const SCENES = {
   star: { n: 'A falling star', icon: 'star', say: 'A clear night, a large moon, a small boat with a lantern. Touch what you see.', hour: 22, at: 'helm', life: () => ({ n: 2 }), sky: { x: 4200, call: ['sail'], star: true } }, // prettier-ignore
   home: { n: 'Lights at home', icon: 'coin', say: 'Night on deck. The windows show your own rooms: go in, put out a lamp, move something, and look again from outside.', hour: 21, at: 'deck', life: () => ({ n: 2, kitchen: 3 }) }, // prettier-ignore
   tower: { n: 'A taller house', icon: 'wood', say: 'Another arrangement, three floors high. Move the rooms in Arrange: the roofs follow. Touch the chimney.', hour: 15, at: 'deck', life: () => ({ n: 2, kitchen: 3 }), rooms: 'workshop 0 0,ladder 5 0,library 6 0,kitchen 0 1,ladder 5 1,storeroom 6 1,bedroom 0 2' }, // prettier-ignore
+  styles: { n: 'Furniture in three styles', icon: 'chair', say: 'Thirty new pieces wait in storage. Open Decorate, pick an old one, then touch a new one: it takes its place.', hour: 10, at: 'bedroom', store: 1, life: () => ({ n: 5, kitchen: 3, coins: 900 }) }, // prettier-ignore
   all: { n: 'Everything open', icon: 'star', say: 'All that exists so far, 2000 coins, and twenty of everything.', hour: 9, at: 'deck', life: () => ({ n: 8, coins: 2000, kitchen: 3, dishes: ['broth', 'soup', 'stew', 'salad', 'chowder'], gift: true, page: true, inv: EVERYTHING(20), seen: { ...AFTER_START.seen, salma: 1 } }) }, // prettier-ignore
 };
 
@@ -110,6 +111,7 @@ function playScene(k) {
   world.hour = c.hour;
   shipDirty = true;
   sandGo(c.at);
+  if (c.store) for (const i in DECOR.THINGS) if (DECOR.THINGS[i].kin && !DECOR.stock(i)) DECOR.add(i);
   DAY.begin();
   WILD.clear();
   if (c.sky) {

@@ -29,6 +29,10 @@ The numbers live in `art/kit/style.py`: 45 materials, the light, line, and shado
 | `style.py` | The rules as numbers |
 | `brush.py` | The brush: grain, mottling, soft steps between tones, line, shadow on the wall |
 | `shapes.py` | Ready-made parts: `plank`, `drawer`, `knob`, `leaf`, `stem`, `bush`, `trailing` |
+| `masonry.py` | Everything laid in rows or fitted together: brick, stone, tiles, shingles, slates, boards, parquet; thatch, turf, and sheets of metal. A row in `SURFACES`, a way of laying in `LAY` |
+| `papers.py` | Wallpaper: motifs, six layouts (`scatter`, `stripe`, `vine`, `net`, `band`, `mural`), and 21 finished papers |
+| `sets.py` | Furniture in styles: ten pieces built from `post`, `rail`, `board`, `front`, `cloth`, which every style makes in its own way |
+| `together.py` | **Is it beautiful side by side?** Rooms with furniture in every style; walls and floors that are too loud; surfaces that are too alike |
 | `things.py` | `@thing` and `@lamp`: how a recipe joins the list `THINGS` |
 | `furniture.py` | Families that rooms share: cupboards, tables, shelves, crates, rugs, windows |
 | `plants.py`, `rooms.py`, `crops.py` | Every plant, wall, floor, and crop as one row of numbers |
@@ -54,7 +58,7 @@ Setup once: `pip install -r art/requirements.txt`.
 ### Put it into the game
 
 ```
-npm run art:pack      paints, checks, and writes (about 40 seconds)
+npm run art:pack      paints, checks, and writes (about two minutes)
 npm run look          pictures of every room with the hero, in tests/out/
 ```
 
@@ -92,7 +96,21 @@ Change or add a row in `STYLES` (`rooms.py`), then `empty_room('name')` (`inside
 'workshop': dict(wall='paper', stripe=None, motif='anchor', colors=('blue', 'red_cloth'), size=1, gap=(30, 34), strength=0.6, panel='walnut', floor='floorboards')
 ```
 
-Patterns: `sprig`, `star`, `anchor`, `branch`, `diamond`, `scallop`. A new one is a small function in `MOTIFS`. Keep `strength` between 0.4 and 0.75: walls stay quiet, people stand out.
+`layout` chooses how the pattern is arranged, `below` what covers the lower wall (`frames`, or a surface), `floor` boards or a surface, `laid` the materials of that floor. Patterns are small functions in `MOTIFS` (`papers.py`). Keep `strength` between 0.4 and 0.75: walls stay quiet, people stand out.
+
+### Beauty first, then variety
+
+Ardy, 23 December 2026: the aim is beauty, not only being different. So nothing new is accepted from its sample alone.
+
+1. `python3 art/kit/together.py out.png bedroom,library plain,captain` puts it into rooms with furniture. For a house: `python3 art/kit/town.py out.png`, the whole quay. Look at the picture as a whole first, from afar.
+2. **One lively surface beside quiet ones.** A patterned floor wants a plain wall. On a house, one storey or the roof may be lively, not both.
+3. **Everything leans warm.** Grey and white carry a little cream or violet. The first driftwood was a cold grey and looked like another game; the first patchwork used seven full colours and shouted. What helped: colours that already live in the set, paler.
+4. **Small pieces turn to noise** when a floor is seen at a slant. Herringbone looked like splinters there; use `weave` or boards.
+5. `pack.py` measures what can be measured: `LOUD` (how much light and colour a wall and a floor may have) and `twins` (two surfaces or papers nobody could tell apart). Passing is not the same as beautiful.
+
+### Wood
+
+Every wood grows its own way: `WOODS` in `style.py` says how many lines, how wavy, how many knots, whether it has arches, cracks, or marks. `plank` draws it by itself. A new wood is a row in `MATERIALS` and one in `WOODS`.
 
 ### Change the material of anything
 
@@ -166,6 +184,7 @@ To add a person: a row in `PEOPLE`, `npm run art:pack`, the same name in `TOWNSF
 | `town.py` | What stands where in Lantern Harbor, and quay, steps, wall, hill, pump, bench, board, gazebo |
 
 - **Each town has its own dialect:** wall, roof, windows, colours, plants, and one mark no other town has. Lantern Harbor has the glass lantern on the roofs, lit at night.
+- **What a house can choose from:** walls `plaster`, `ashlar`, `timber` (a third value fills it, for instance with `brick_herring`), or any surface of `masonry.py`; roofs `hip`, `gable`, `gambrel`, `steps`, `mansard`, `cone`, `hull`, `flat`, covered with a colour (round tiles), `slates/slate`, `seams/copper`, `thatch`, or `turf`; windows with bars or `lattice`, `bay`, `arch`, `round`; doors `arch`, `round`, `panel`, `dutch`, `fan`, `glazed`.
 - **Judge the town, not the house:** its roofs against the sky, gaps where hills are seen, one empty place, one centre.
 - Pictures of a town have 2 pixels a unit, far hills fewer. `node tests/town.js` walks along the quay, by day and by night; `SHARP=2` in front of it gives sharp pictures.
 

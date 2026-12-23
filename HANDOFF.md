@@ -18,6 +18,7 @@
 - **Arms and hands are redone** (22 December 2026, after Ardy found holding and folding unnatural): a true elbow in the sleeve, a hand that closes, things held by one hand. `docs/ART.md`, "Movement". Tested, live since 22 December 2026. The rest of the gestures followed in 1b1b.
 - **1b1c, the living town, is built** (23 December 2026), not pushed: `js/town-life.js`, `js/town-talk.js`, `js/people.js`; `docs/CODE.md`, "People and gestures". In the sandbox: "The town wakes up", "Evening in town". Waiting for Ardy: his word on the lines (about 12 a person now, the rest after it) and on pushing. Then 1b1d, the insides of two buildings.
 - **1b1d, the insides of two houses, is built** (23 December 2026), not pushed: `js/indoors.js`, `art/kit/indoors.py`; `docs/CODE.md`, "Inside the houses of a town". In the sandbox: "Marisol’s shop, inside" and "Tobi’s workshop, inside".
+- **1b1e, variety, is built** (23 December 2026), not pushed: woods with their own grain, 25 surfaces (`art/kit/masonry.py`), 21 wallpapers (`art/kit/papers.py`), furniture in three styles (`art/kit/sets.py`, `js/furniture.js`), rooms and houses in new materials. Ardy's rule for it: beauty when put together, then variety (`docs/ART.md`, "Beauty first"). In the sandbox: "Furniture in three styles".
 - **1b1b is live** since 22 December 2026: "Sail here" on the sea map (`js/voyage.js`; `docs/CODE.md`, "Sailing"), the buoy and the shining anchor (repainted after Ardy found the flag ugly; that part is not live yet), and the last gestures. Not judged on the phone yet.
 
 ## Next

@@ -82,6 +82,8 @@ Enam motif dan enam pasang warna menghasilkan 36 wallpaper dalam 3 detik. Setela
 
 ### Enam susunan wallpaper
 
+**Sudah dibuat di 1b1e** (`art/kit/papers.py`): keenam susunan, 21 motif, 21 wallpaper jadi. Yang dipakai di kapal baru lima; memilih sendiri tetap babak 3.
+
 | Susunan | Rasanya | Contoh |
 |---|---|---|
 | **Tersebar** ✅ kit | Ringan | Ranting, bintang, jangkar |
@@ -121,6 +123,8 @@ Kursi, meja, ranjang, lemari, dan lainnya punya bentuk berbeda di tiap gaya. Bol
 | **Garden** | Rotan, teralis, bantal daun | Teman baik Nell |
 | **Tidefolk** | Lengkung kerang dan kaca laut | Desa Tidefolk |
 
+**Sudah bisa didapat sejak 1b1e:** Driftwood (bengkel), Captain (Tobi), dan Cottage (Marisol), masing-masing sepuluh benda. Asal di tabel di atas berlaku lagi saat Fernwick dan Breakwater punya toko.
+
 Kaki, sandaran, pegangan, dan sudut dibuat sebagai potongan yang bisa ditukar. Jadi 84 bentuk lahir dari sekitar 14 resep dan 6 set potongan, bukan 84 gambar satu per satu.
 
 ### Pernak-pernik
@@ -147,6 +151,7 @@ Enam tema, masing-masing sepuluh: **laut, kebun, dapur, perjalanan, musim, kenan
 
 ### Aturan menambah variasi
 
+0. **Indah saat digabung.** Dilihat di ruangan berisi perabot dan di kota utuh sebelum diterima (`docs/ART.md`, "Beauty first"). Satu permukaan yang ramai ditemani yang tenang.
 1. **Susunan dulu, gambar kemudian.** Tambah susunan baru sebelum menambah motif di susunan lama.
 2. **Harus terbedakan di HP** pada ukuran asli, tanpa membaca namanya. Kalau dua terlihat sama, satu dibuang.
 3. **Lolos kontras** (minimal 30) dan tetap tenang di belakang karakter.

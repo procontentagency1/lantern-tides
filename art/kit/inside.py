@@ -3,6 +3,7 @@ No ink on walls and floor and little contrast, so that people and things stand o
 
 import sys
 
+from masonry import *
 from rooms import *
 
 H = 210
@@ -20,11 +21,17 @@ def boards(L, W, q):
             L.shape(
                 rect(x, y, w, h), q['wall'], v, grain=0, reach=26, line=0, texture=0.04, edge=0.18, shade=0.26, g=0.05, steps=0.35
             )
+            grain(L, max(0, x), y, min(W, x + w) - max(0, x), h, q['wall'], 0.6)
             L.stroke(f'M{x} {y}V{y + h}', q['wall'], 0.04, 0.4, 0.5, False)
             [L.shape(oval(x + 3.4, y + k, 0.6, 0.6), 'iron', 0.4, line=0, a=0.6) for k in (3.4, h - 3.4)]
             x += w
         L.stroke(f'M0 {y + h}H{W}', q['wall'], 0.04, 0.5, 0.55, False)
         y += h
+
+
+def pieces(L, W, q):
+    """a wall of a surface from masonry.py: battens, logs, chalked brick"""
+    surface(L, q['wall'], rect(-2, 4, W + 4, 138), -2, 4, W + 4, 138, mix=q.get('mix'), quiet=0.5)
 
 
 def glass(L, W, q):
@@ -93,6 +100,25 @@ def the_door(L, door, material, light):
 
 
 def panelling(L, W, q):
+    """the lower wall. below: 'boards'; 'frames', panels in a frame; or a surface from masonry.py, for tiles"""
+    kind = q.get('below', 'boards')
+    if kind != 'boards':
+        if kind == 'frames':
+            L.shape(rect(-2, 138, W + 4, 46), q['panel'], 0.5, line=0, grain=0, reach=30, texture=0.04)
+            n = round(W / 48)
+            for i in range(n):
+                x, w = i * W / n + 6, W / n - 12
+                L.shade(rect(x - 1.6, 145.4, w + 3.2, 31.2), 0.8, 0.5)
+                L.shape(rect(x, 147, w, 28), q['panel'], 0.56, line=0, grain=90, reach=16, edge=0.3, shade=0.34, texture=0.045)
+                grain(L, x + 1, 148, w - 2, 26, q['panel'], 0.6)
+                L.stroke(f'M{x - 1.4} 176.400H{x + w + 1.2}V146', q['panel'], 0.94, 0.6, 0.6, False)
+        else:
+            surface(L, kind, rect(-2, 140, W + 4, 43), -2, 140, W + 4, 43, mix=q.get('tiles'), quiet=0.5)
+        L.shade(rect(0, 141, W, 5), 2.4, 0.5)
+        L.shape(rect(-2, 136.500, W + 4, 5.500), q['panel'], 0.74, line=0, grain=0, reach=20, edge=0.3, shade=0.5)
+        if kind == 'frames':
+            L.shape(rect(-2, 178, W + 4, 5), q['panel'], 0.62, line=0, grain=0, reach=20, edge=0.3, shade=0.4)
+        return
     r = L.r
     x = 0
     while x < W:
@@ -118,6 +144,18 @@ def panelling(L, W, q):
 
 
 def floor(L, W, q):
+    if q['floor'] in SURFACES:  # laid flat, then seen from the side: far pieces are lower and drawn together
+        D, c = 62, W / 2
+
+        def lean(z):
+            t = np.clip((z[:, 1] + 6) / (D + 12), 0, 1)
+            return np.stack([c + (z[:, 0] - c) * (0.84 + 0.16 * t), 180.4 + 26 * t**1.35], 1).astype(np.float32)
+
+        P = L.mask(rect(-2, 181, W + 4, 30))
+        x0, w = c - W * 0.62, W * 1.24
+        flat(L, q['floor'], x0, w, D, lean, P, q.get('laid'))
+        L.shade(rect(0, 180, W, 5), 3, 0.5)
+        return
     r = L.r
     for i, (y0, y1, n) in enumerate(
         [(181, 187, 9), (187, 195.500, 7), (195.500, 206, 6)]
@@ -137,6 +175,7 @@ def floor(L, W, q):
                 shade=0.3,
                 g=0.05,
             )
+            grain(L, max(0, x), y0, min(W, x + w) - max(0, x), y1 - y0, q['floor'], 0.7)
             L.stroke(f'M{x} {y0}V{y1}', q['floor'], 0.02, 0.5, 0.8, False)
             x += w
         L.stroke(f'M0 {y1}H{W}', q['floor'], 0.02, 0.55, 0.7, False)
@@ -147,7 +186,7 @@ def bare(q):
     """wall, floor, door, and beams, still wet: indoors.py goes on painting on it"""
     W = q['width']
     L = Painting(W, H, 0, q['seed'])
-    dict(paper=wallpaper, boards=boards, glass=glass)[q['kind']](L, W, q)
+    dict(paper=wallpaper, boards=boards, glass=glass, pieces=pieces)[q['kind']](L, W, q)
     if q['kind'] != 'glass':
         L.shade(rect(-9, 0, W + 18, 18), 9, 0.36)
         L.shade(rect(-9, 0, 14, H), 8, 0.3)

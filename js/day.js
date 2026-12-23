@@ -412,7 +412,10 @@ const DAY = (() => {
       goods = () => sellable().filter(k => !salma || ITEMS[k].dish),
       T = () =>
         tobi
-          ? [['buy', 'Wood and scrap']]
+          ? [
+              ['buy', 'Wood and scrap'],
+              ['home', 'Furniture'],
+            ]
           : salma
             ? [
                 ['sell', 'Sell dishes'],
@@ -422,10 +425,12 @@ const DAY = (() => {
               ? [
                   ['sell', 'Sell'],
                   ['buy', 'Seeds'],
+                  ['home', 'Furniture'],
                 ]
               : [
                   ['buy', 'Seeds'],
                   ['sell', 'Sell'],
+                  ['home', 'Furniture'],
                 ];
     delete chosen[who + ' tab']; // every visit opens on what is most useful now
     if (at) chosen[who + ' tab'] = at;
@@ -463,21 +468,23 @@ const DAY = (() => {
                   '',
                   'A bowl of whatever is hot',
                 )
-              : shelf(
-                  who,
-                  Object.keys(ITEMS)
-                    .filter(k => (tobi ? k === 'wood' || k === 'scrap' : ITEMS[k].seed))
-                    .map(k => ({ ...count(k), dim: state.coins < ITEMS[k].buy })),
-                  k =>
-                    about(
-                      k,
-                      tobi
-                        ? `${has(k)} in your bag`
-                        : `Ripe after ${CROPS[ITEMS[k].seed]} watered nights · sells for ${ITEMS[ITEMS[k].seed].sell}`,
-                      btn('buy ' + k, `Buy · ${ITEMS[k].buy}`, state.coins < ITEMS[k].buy, true) +
-                        (state.coins >= ITEMS[k].buy * 5 ? btn('buyfive ' + k, `Five · ${ITEMS[k].buy * 5}`) : ''),
-                    ),
-                );
+              : on === 'home'
+                ? host.furniture(who, state)
+                : shelf(
+                    who,
+                    Object.keys(ITEMS)
+                      .filter(k => (tobi ? k === 'wood' || k === 'scrap' : ITEMS[k].seed))
+                      .map(k => ({ ...count(k), dim: state.coins < ITEMS[k].buy })),
+                    k =>
+                      about(
+                        k,
+                        tobi
+                          ? `${has(k)} in your bag`
+                          : `Ripe after ${CROPS[ITEMS[k].seed]} watered nights · sells for ${ITEMS[ITEMS[k].seed].sell}`,
+                        btn('buy ' + k, `Buy · ${ITEMS[k].buy}`, state.coins < ITEMS[k].buy, true) +
+                          (state.coins >= ITEMS[k].buy * 5 ? btn('buyfive ' + k, `Five · ${ITEMS[k].buy * 5}`) : ''),
+                      ),
+                  );
         return `<h2>${salma ? 'Salma’s night stall' : tobi ? 'Tobi’s workshop' : 'Marisol’s'} ${tabs(who, first)}${coins(state.coins)}</h2>${
           gift
             ? `<div class="job line"><div class="now">${icon(FAVOURITE, 34)}Her favourite dish is in your bag.</div><div class="do">${btn('gift', 'Give her the stew', false, true)}</div></div>`
@@ -499,6 +506,11 @@ const DAY = (() => {
           state.coins -= ITEMS[k].buy * n;
           host.sound('coin', { pitch: 0.75 });
           give(k, n);
+        }
+        if (v === 'home') {
+          state.coins -= FURNITURE.today(who, state.n).find(q => q[0] === k)[1];
+          host.sound('coin', { pitch: 0.75 });
+          host.toHome(k);
         }
         if (v === 'sell' || v === 'sellall') {
           const n = v === 'sell' ? 1 : has(k),

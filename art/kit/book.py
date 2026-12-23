@@ -10,8 +10,11 @@ import cv2
 import numpy as np
 from PIL import Image
 
-import buildings, house, nature, rooms, shapes
+import buildings, house, masonry, nature, papers, rooms, sets, shapes
 from buildings import *
+from masonry import SURFACES, cover, surface
+from papers import PAPERS
+from together import twins
 from rooms import MOTIFS
 from style import MATERIALS
 
@@ -22,7 +25,7 @@ ACROSS = 12
 # functions that shape paths or colours and paint nothing by themselves
 SILENT = set('curve shift thing lamp foliage rich part at limb_shape building features too_alike part_of_town thread'.split())
 # parts of a building that are shown as walls, roofs, and openings, or that only put an older part in its place
-SILENT |= set('trunk wall ashlar timber belt hip gable mansard cone hull flat dusk lamp_ vine'.split())
+SILENT |= set('gambrel steps_ thick straw_edge trunk wall ashlar timber belt hip gable mansard cone hull flat dusk lamp_ vine'.split())
 
 
 def plant(L, kind):
@@ -101,6 +104,21 @@ SAMPLES['hedge'] = (150, 40, lambda L: hedge(L, 6, 144, 36, 28, flower='radish')
 SAMPLES['grown'] = (60, 80, lambda L: grown(L, ['M24 78L28 30H36L40 78Z', limb_shape((31, 40), (24, 20), (8, 10), 9, 4), limb_shape((33, 40), (40, 22), (54, 8), 8, 4)]))
 for k in LEAVES:
     SAMPLES[f'leaf {k}'] = (60, 50, lambda L, k=k: plant(L, k))
+for k in SURFACES:
+    SAMPLES[f'surface {k}'] = (110, 80, lambda L, k=k: surface(L, k, rect(0, 0, 110, 80), 0, 0, 110, 80))
+for k, q in dict(gambrel=(84, 'red_cloth'), steps=(84, 'honey')).items():
+    SAMPLES[f'roof {k}'] = (170, 120, lambda L, k=k, q=q: on(L, 26, 112, lambda: ROOFS[k](L, 118, 0, *q)))
+for k in ('thatch', 'turf', 'seams/copper', 'slates/slate', 'darts/red_cloth', 'shakes/driftwood'):
+    SAMPLES[f'roof {k}'] = (170, 90, lambda L, k=k: on(L, 26, 76, lambda: hip(L, 118, 0, 62, k)))
+for k in PAPERS:
+    SAMPLES[f'paper {k}'] = (150, 110, lambda L, k=k: rooms.wallpaper(L, 150, PAPERS[k]))
+for k in ('dutch', 'fan', 'glazed'):
+    SAMPLES[f'opening door {k}'] = (120, 150, lambda L, k=k: on(L, 0, 144, lambda: opening(L, ('door', 34, 50, 'blue', k))))
+SAMPLES['opening bay'] = (120, 124, lambda L: on(L, 0, 84, lambda: opening(L, ('bay', 26, 0, 66, 46, 'linen', 'copper'))))
+SAMPLES['grain'] = (110, 60, lambda L: [plank(L, 4, 4 + i * 13, 102, 12, m) for i, m in enumerate(('pine', 'cherry', 'driftwood', 'mahogany'))])
+SAMPLES['lattice'] = (60, 60, lambda L: (L.shape(rect(6, 6, 48, 48), 'glaze', 0.6), lattice(L, 6, 6, 48, 48)))
+SAMPLES['straw'] = (110, 60, lambda L: masonry.straw(L, rect(4, 2, 102, 52), 4, 54, 102, 52))
+SAMPLES['seams'] = (110, 60, lambda L: masonry.seams(L, rect(4, 4, 102, 52), 4, 56, 102, 52))
 for k in MOTIFS:
     SAMPLES[f'motif {k}'] = (40, 40, lambda L, k=k: MOTIFS[k](L, 20, 20, 2.2, 1, 'red_cloth', 'green'))
 
@@ -161,11 +179,13 @@ def main(Z):
     if q:
         sys.exit('no line in SAMPLES (art/kit/book.py): ' + ', '.join(q))
     P = [n for n in Z if not n.endswith(('_night', '_off'))]
-    parts = [n for n in SAMPLES if n.split()[0] not in ('leaf', 'motif', 'tree', 'wall', 'roof', 'opening')]
+    parts = [n for n in SAMPLES if n.split()[0] not in ('leaf', 'motif', 'tree', 'wall', 'roof', 'opening', 'surface', 'paper')]
     S = [
         ('Parts', 'Functions in shapes.py, house.py, nature.py, and buildings.py. Borrow these first.', parts),
         ('Trees', 'TREES in nature.py. One row, one tree.', [n for n in SAMPLES if n.startswith('tree ')]),
         ('Buildings', 'What the row of a building can choose from: buildings.py.', [n for n in SAMPLES if n.split()[0] in ('wall', 'roof', 'opening')]),
+        ('Surfaces', 'Brick, stone, wood, and tiles: rows in masonry.py. A quiet one goes beside a lively one: see together.py.', [n for n in SAMPLES if n.startswith('surface ')]),
+        ('Wallpaper', 'PAPERS in papers.py.', [n for n in SAMPLES if n.startswith('paper ')]),
         ('Leaves', "kind='...' of a plant, a vine, or a tree.", [n for n in SAMPLES if n.startswith('leaf ')]),
         ('Patterns', 'For walls, rugs, cloth. MOTIFS in rooms.py.', [n for n in SAMPLES if n.startswith('motif ')]),
     ]
@@ -177,6 +197,10 @@ def main(Z):
     order = [n for _, _, L in S for n in L]
     with ProcessPoolExecutor(os.cpu_count()) as E:
         A = dict(zip(SAMPLES, E.map(sample, SAMPLES)))
+    for g in ('surface ', 'paper '):
+        q = twins({n: z[20:-20, 24:-24] for n, z in A.items() if n.startswith(g)})
+        if q:
+            sys.exit('\n'.join(q))
     Z = [A[n] if n in A else small(Z[n]) for n in order]
     w, h = CELL
     sheet = np.zeros((-(-len(Z) // ACROSS) * h, ACROSS * w, 4), np.uint8)

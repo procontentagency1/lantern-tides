@@ -52,7 +52,27 @@ MATERIALS = {
     'honey': ('#a07a66', '#dcb98a', '#f8e3b4'),  # the stone of Lantern Harbor
     'wood_far': ('#4c8c96', '#79b39c', '#bcdca8'),  # wooded hills, the farther the bluer
     'wood_mid': ('#2f6d70', '#5b9c70', '#b4d482'),
+    'pine': ('#8a6257', '#d9a968', '#f7dda0'),  # young and yellow, with large knots
+    'cherry': ('#4f2732', '#9c4f3f', '#dc9268'),  # smooth, almost red
+    'driftwood': ('#6b5560', '#b59f88', '#ecdcbf'),  # bleached and cracked by the sea
+    'birch': ('#8b7a86', '#e0cfae', '#fdf3d8'),  # pale, with short dark marks across
+    'mahogany': ('#331d2a', '#653434', '#a7664c'),  # the dark wood of a captain's cabin
+    'thatch': ('#6f5247', '#c49a56', '#f0d692'),
+    'turf': ('#2c4a43', '#6b9450', '#c3d27c'),
+    'chalk': ('#a79aa6', '#e6dfd0', '#fffaec'),  # limewashed stone and brick
     'rose': ('#a8757a', '#e2a990', '#fbdcb8'),  # walls washed with red chalk
+}
+# how each wood grows: lines across 10 units, how far they wander, knots on 100 units of a board, dark cracks, marks across, and how clearly all this shows
+WOODS = {
+    'oak': dict(lines=3.4, wave=0.7, knots=0.7, arch=0.5, show=0.42),
+    'oak_light': dict(lines=3.0, wave=0.5, knots=0.4, arch=0.4, show=0.36),
+    'walnut': dict(lines=3.8, wave=1.3, knots=0.25, arch=0.7, show=0.42),
+    'pine': dict(lines=1.9, wave=0.9, knots=1.9, arch=0.5, show=0.46),
+    'cherry': dict(lines=2.4, wave=0.5, knots=0.12, arch=0.9, show=0.3),
+    'driftwood': dict(lines=4.4, wave=0.8, knots=0.5, cracks=1.6, show=0.5),
+    'birch': dict(lines=1.0, wave=0.3, knots=0.2, marks=5, show=0.42),
+    'mahogany': dict(lines=4.6, wave=0.25, knots=0, arch=0.8, show=0.36),
+    'floorboards': dict(lines=3.2, wave=0.7, knots=0.6, arch=0.5, show=0.36),
 }
 LIGHT = (
     0.62,

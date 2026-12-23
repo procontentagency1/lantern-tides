@@ -64,6 +64,7 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `wardrobe.js`, `people.js` | `WARDROBE`: hair, hats, and clothes on the hero's joints. `PEOPLE`: everyone on the quays, alive |
 | `indoors.js` | `INDOORS`: inside the houses of a town, where one trades |
 | `ashore.js`, `town.js` | `ASHORE`: the gangplank, land and back. `TOWN`: a town of the kit, and what answers on its square |
+| `furniture.js` | `FURNITURE`: the same ten pieces in three styles, who sells them, how they are made |
 | `decor.js` | `DECOR`: every thing in rooms and on deck, how it is placed, what it does |
 | `day.js` | `DAY`: the day, energy, coins, beds, cooking, people, shops, goals, logbook |
 | `core.js`, `data.js` | Helpers; sizes, `ROOMS`, `PORTS`, `FOLK` |
@@ -98,6 +99,7 @@ Shapes, names, and step-by-step recipes are in `docs/CODE.md`. Good to know:
 | To add | Do |
 |---|---|
 | A thing | A row in `THINGS` (`decor.js`) **with what it does**, and its picture (`docs/ART.md`) |
+| A wall, floor, wood, or furniture style | A row in the kit, judged **together** with its neighbours, beauty before variety (`docs/ART.md`, "Beauty first") |
 | A room | A row in `ROOMS` and `ROOFS` (`data.js`), parts `front_*` and `roof_*` (`art/kit/boat.py`), picture `inside_*` (`docs/CODE.md`, "Recipes") |
 | A picture | A row in an existing family first (`docs/ART.md`); a new drawing only when no family fits |
 | A place | A row in `PORTS` (`data.js`), its people in `FOLK`; its houses are rows too (`docs/ART.md`, "A town") |
