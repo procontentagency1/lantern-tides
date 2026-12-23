@@ -536,13 +536,27 @@ Tidak diambil dari Halcyon: layar penuh bawah laut, tuas kedalaman, tombol besar
 
 #### Satu gerakan untuk semuanya
 
-| Jari | Kail |
-|---|---|
-| **Tahan** | Naik |
-| **Lepas** | Turun pelan |
-| **Ketuk** | Berkedut dan berkilau |
+**Disetujui Ardy, 23 Desember 2026:** *tahan = tarik ke atas, lepas = kendurkan.* Di mana saja di layar, tanpa tombol. Papan ketik: Spasi.
 
-Rencana pertama saya adalah menyeret kail dengan jari. **Saya ganti:** jarinya menutupi ikan, dan menyeret lalu menahan berarti dua cara. Dengan ini, menurunkan kail, membujuk, dan menarik ikan memakai gerakan yang sama dengan yang sudah dipelajari. Papan ketik: Spasi.
+| Jari | Kail di air | Ikan sudah terkait |
+|---|---|---|
+| **Tahan** | Naik | Menarik ikan mendekat |
+| **Lepas** | Turun **pelan**, sampai menyentuh dasar atau talinya habis | Tali mengendur |
+| **Ketuk** | Naik sedikit dan berkilau | – |
+
+- **Kenapa bukan kontrol di pinggir:** mata harus bolak-balik antara ikan dan kontrol, dan menarik ikan menjadi cara kedua. Kalau di HP cara tahan terasa susah, kontrol di pinggir dicoba.
+- **Lebih adil:** kail tidak bisa diparkir di depan ikan, iramanya harus dijaga. Tetap santai, karena turunnya pelan.
+- **Akibatnya:** kail tidak bisa diam di tengah air. Tidak ada ikan yang boleh menuntutnya; diam hanya mungkin di dasar.
+
+**Saat umpan digigit:**
+
+| Yang terjadi | Jarinya |
+|---|---|
+| Tali tersentak, tanda **!**, bunyi, dan getar kalau HP mendukung | **Tahan** untuk mengait. Sekitar 2 detik untuk ikan biasa, 1,3 detik untuk yang langka. Kalau sedang menahan, langsung terkait |
+| Ikan ditarik | **Terus tahan** |
+| Ikan melawan, tali memerah | **Lepas**, lalu tahan lagi setelah tenang |
+
+**Kalau gagal:** telat mengait, ikannya melepas umpan dan pergi, dan kailnya tetap di air. Tali terlalu tegang: ikan biasa hanya menjauh sedikit, ikan langka bisa lepas. Tenaga hanya terpakai kalau ikannya didapat. Ikan pertama menunggu 9 detik dan tidak bisa lepas.
 
 #### Satu lemparan, 15 sampai 30 detik
 
@@ -564,12 +578,12 @@ Ini intinya. Pemandangan yang indah cepat biasa kalau semua ikan bertingkah sama
 | **Glassfin** | Berkawan, penasaran | Mendekati apa pun. Ikan pertama semua orang |
 | **Puffcod** | Rakus dan canggung | Mengejar kail mana pun, sering mendahului ikan yang sebenarnya diincar. Angkat kail untuk menghindarinya |
 | **Ribbon** | Suka menari | Mengikuti kail yang sedang naik |
-| **Mossback** | Bersembunyi di rumput laut | Diamkan kail di dekatnya |
+| **Mossback** | Bersembunyi di rumput laut | Letakkan kail di dasar, dekat rumputnya |
 | **Wrasse** | Menjaga karangnya | Berkedut dua kali di depan pintunya |
 | **Eel** | Hanya matanya terlihat di lubang | Letakkan kail di dasar, angkat saat ia keluar |
 | **Sunsnapper** | Pemburu cepat | Angkat tinggi, lalu jatuhkan |
 | **Ray** | Meluncur di dasar | Letakkan kail di jalannya. Kedutan mengejutkannya |
-| **Bream** | Pemalu, hanya di cahaya bulan | Diam di dalam berkas cahayanya |
+| **Bream** | Pemalu, hanya di cahaya bulan | Jaga kail di dalam berkas cahayanya dengan ketukan kecil. Tantangan khusus ikan langka |
 
 **Buku ikan mencatat yang ditemukan:** mulanya satu petunjuk ("It seems to like things that rise"), lalu caranya setelah berhasil. Salah cara tidak menghukum: ikannya hanya melirik dan pergi, lalu kembali.
 

@@ -9,7 +9,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Tiap hewan punya satu kemampuan yang bisa disuruh, semua bisa ikut, paling banyak satu sekaligus | Ide Ardy. Hewan jadi teman yang berbuat sesuatu, dan memilihnya tiap pagi jadi keputusan kecil yang seru |
 | Memancing digabung: pemain dan kota di atas, laut bening dengan ikannya di bawah, dalam satu gambar | Koreksi Ardy: dari Halcyon hanya inspirasinya, bukan tiruannya. Suasana rumah perahu tetap ada |
 | Memancing dicoba di bawah air, di sandbox dulu | Ide Ardy. Lebih seru karena ikannya dipilih, tetapi mahal; satu tempat dan tiga ikan cukup untuk menilainya |
-| *(usulan saya)* Kail dikendalikan dengan tahan, lepas, dan ketuk, bukan diseret | Jari tidak menutupi ikan, dan cukup satu cara dari melempar sampai menarik |
+| Kail: tahan untuk naik, lepas untuk turun pelan, di mana saja di layar; gigitan dikait dengan menahan *(disetujui Ardy)* | Satu aturan dari melempar sampai menarik, mata tetap di ikan, dan lebih adil karena kail tidak bisa diparkir |
 | *(usulan saya)* Joran Pell mencapai lapisan gelap, bukan menaikkan peluang | Upgrade harus membuka sesuatu, bukan menambah angka |
 | Tidak memakai Three.js | Itu untuk dunia 3D. Game ini lukisan 2D berlapis, dan kartu grafis sudah dipakai langsung lewat WebGL (`js/glass.js`) |
 | Sea pea berbuah enam kali lalu habis, sampai musim dibangun | Tanpa batas ia mengalahkan semua tanaman lain |
