@@ -64,7 +64,7 @@ Karena bedanya kecil, memilih benih kembali soal **alasan khususnya** ([SYSTEMS.
 
 | Hari | Hewan | Rumah + seekor | Hasil bersih seekor sehari | Tentangnya |
 |---|---|---|---|---|
-| **9** | **Puffhen** | Kandang 500, ayam pertamanya pemberian Mira. Yang kedua 250 | 78, custard | Menyembunyikan telurnya, tiap pagi di tempat lain |
+| **9** | **Puffhen** | Kandang 500, ayam pertama 100 (harga kenalan dari Mira). Berikutnya 250 | 78, custard | Menyembunyikan telurnya, tiap pagi di tempat lain |
 | **18** | **Siput laut** | 800, siputnya datang saat hujan | 51, sabun | Wangi sabun mengikuti bunga yang kamu tanam |
 | **28** | **Kambing** | 1.500 + 600 | 90, keju | Memanjat, diperah mengikuti irama |
 | **38** | **Berang-berang** | Kolam 1.800, setelah ditolong dari jaring | 85, kerang dan kadang mutiara | Bermain lempar-tangkap |
@@ -72,6 +72,9 @@ Karena bedanya kecil, memilih benih kembali soal **alasan khususnya** ([SYSTEMS.
 | **62** | **Manatee** | Padang lamun 2.400, lalu datang sendiri | 90, pakan dan kompos | Bagian di sebelahnya lebih subur |
 
 - **Tidak pernah lebih dari 14 hari tanpa hewan baru.** Puffhen emas tetap kejutan yang sangat jarang.
+- **Urutannya selalu sama, seperti di Stardew:** bangun rumahnya di Tobi (koin dan kayu, jadi besok pagi), beli hewannya dari Mira, beri nama, rawat, olah hasilnya.
+- **Saat membeli, pilih satu dari tiga** dengan warna berbeda. Ayam pertama didiskon dari 250 jadi 100, sekali saja: *"First one's always special. Pay me what you can."*
+- **Siput, berang-berang, dan manatee tidak dibeli.** Bangun tempatnya, lalu mereka datang lewat kejadian.
 - **Seekor dulu, lalu dua:** memperbesar rumah 500 koin, ditambah hewan keduanya.
 - **Mesin pertamanya datang bersama rumahnya**, jadi tidak ada telur yang menunggu pengaduk. Keahlian membuka mesin kedua dan resep lain.
 - **Hati lima tingkat:** dielus tiap pagi. Hati menaikkan bintang hasilnya, membuka satu tingkah baru, dan di hati penuh memberi hasil besar.
@@ -91,7 +94,7 @@ Karena bedanya kecil, memilih benih kembali soal **alasan khususnya** ([SYSTEMS.
 | **4** | Kapak dari Gullrest: kayu pertamanya untuk rakit |
 | **5** | Tobi menyambungnya semalam. Ladang Kakek dibersihkan sendiri, dan kacang liarnya memberi tiga benih sea pea |
 | **6** | Corong lebar dijual |
-| **9** | Mira menitipkan seekor Puffhen yang butuh rumah. Kandangnya dibangun Tobi |
+| **9** | Kandang pertama dari Tobi, lalu Puffhen pertama dibeli dari Mira dengan diskon |
 
 Harinya paling cepat, bukan batas. Pemain yang lambat mendapatkannya dengan urutan yang sama, dan simpanan lama yang sudah lewat hari ke-3 menemukan rakitnya di pagi berikutnya.
 
@@ -100,7 +103,7 @@ Tiap bagian punya tiga tempat di geladak, satu di garis air, satu di bawah air.
 | Satu tempat di geladak | Koin sehari | Detik sehari | Modal | Kembali |
 |---|---|---|---|---|
 | Ladang, 8 bak | 141 | 22 | 900 | 7 hari |
-| Puffhen, 2 ekor | 156 | 28 | 1.250 | 9 hari |
+| Puffhen, 2 ekor | 156 | 28 | 1.350 | 9 hari |
 | Siput, 2 ekor | 102 | 18 | 1.300 | 13 hari |
 | Kambing, 2 ekor | 180 | 30 | 3.200 | 18 hari |
 | Kelinci, 2 ekor | 194 | 26 | 3.300 | 18 hari |
@@ -135,7 +138,7 @@ Ladang cepat kembali tetapi **tidur di musim dingin**. Ternak mahal tetapi mengh
 | Rilis | Isinya |
 |---|---|
 | **2a+** | Ikan diseimbangkan, isi bak 2, dan **dua tanaman baru**: sea pea dan mist tulip. Benih menunjukkan hari matangnya |
-| **2c** | Rakit pertama, ladang, corong lebar, Puffhen dan pengaduk, panen satu baris, tiga tanaman semi terakhir, raksasa, halaman panen. Dibangun setelah rakit pertama: apakah kapal yang menariknya tetap indah saat berlayar? |
+| **2a+c**, langsung setelah 2a+ | Rakit pertama, ladang, corong lebar, Puffhen dan pengaduk, panen satu baris, tiga tanaman semi terakhir, raksasa, halaman panen. Yang dinilai: apakah kapal yang menariknya tetap indah saat berlayar? |
 | **Babak 3** | Siput, kambing, rakit kedua, pohon buah, kompos |
 | **Babak 5** | Tanaman musim panas, penyiram ladang, berang-berang, kelinci |
 | **Babak 6–8** | Tanaman gugur, rakit ketiga, manatee, pameran |

@@ -48,7 +48,7 @@ Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah ada
 | **6** | Setengah peta lagi di kolam pasang surut Shell Islet. Petanya menunjuk Breakwater | Apa yang disembunyikan Kakek? |
 | **7** | Pasar bulan purnama. Malamnya lentera Pip berkedip, dan **dari laut ada cahaya yang membalas** | Pip mengenalnya? |
 | **8–10** | Pell memberi joran lama Kakek. Kucing pelabuhan mulai mengikuti | |
-| **9** | Mira menitipkan seekor Puffhen yang butuh rumah | |
+| **9** | Puffhen pertama, dibeli dari Mira dengan harga kenalan | |
 | **14** | Flower Festival | |
 | **15–20** | Tiga halaman selesai, suar menyala, dan anak paus muncul membawa pesan Kakek | Kenapa Kakek menitipkannya padaku? |
 
@@ -199,7 +199,7 @@ Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah ada
 
 | Hewan | Cara mendapatkannya | Harga | Hasil | Jadi apa |
 |---|---|---|---|---|
-| **Puffhen** | Pemberian Mira, setelah rakit diperbaiki, sekitar hari 9 | Kandang 500, yang kedua 250 | Telur, kadang bulu | Custard, kue. Bulu jadi bantal |
+| **Puffhen** | Mira, setelah rakit diperbaiki, sekitar hari 9 | Kandang 500, yang pertama 100, berikutnya 250 | Telur, kadang bulu | Custard, kue. Bulu jadi bantal |
 | **Kambing** | Mira, sekitar hari 28 | Rumah 1.500, seekor 600 | Susu | Yoghurt, mentega, keju yang matang di palka |
 | **Siput laut** | Datang sendiri saat hujan kalau ada rumahnya, mulai hari 18 | Rumah 800 | Lendir | Sabun dan losion, wanginya dari bungamu |
 | **Kelinci** | Mira, sekitar hari 48 | Rumah 1.600, seekor 600 | Wol | Benang, lalu kain berwarna dari tanamanmu |

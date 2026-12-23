@@ -43,7 +43,7 @@ for (const w in WATER) console.log(' ', pad(w, 18), 'sekarang (30 ikan):', pad(R
 const PLACE = [
   // nama, koin sehari, detik sehari, modal, catatan
   ['Ladang 8 bak', 8 * rate.panas, 22, 900, 'corong lebar'],
-  ['Puffhen, 2 ekor, custard', 2 * 28 * 3 - 12, 28, 500 + 250 + 500, ''],
+  ['Puffhen, 2 ekor, custard', 2 * 28 * 3 - 12, 28, 500 + 100 + 250 + 500, ''],
   ['Siput, 2 ekor, sabun', 2 * 55 - 8, 18, 800 + 500, 'datang sendiri'],
   ['Kambing, 2 ekor, keju', 2 * 70 * 1.9 * 0.75 - 20, 30, 1500 + 2 * 600 + 500, 'susu tiga dari empat hari'],
   ['Kelinci, 2 ekor, kain', 2 * 105 - 16, 26, 1600 + 2 * 600 + 500, ''],
@@ -55,7 +55,7 @@ for (const [n, v, t, c, x] of PLACE) console.log(' ', pad(n, 26), pad(R(v) + ' k
 /* 4. Setahun, empat cara main. b: bak, w: harga, a: hewan (koin, detik) */
 const BUY = [
   ['Corong lebar', 6, 150, { can: 3 }], ['Rakit dan ladang 1', 5, 0, { beds: 8, deck: 1 }], 
-  ['Puffhen', 9, 500, { v: 78, t: 14, deck: 1 }], ['Joran Pell', 10, 400, { rod: 1 }], ['Ladang 2', 16, 900, { beds: 8, deck: 1 }, 'f'], ['Rumah siput', 18, 800, { v: 51, t: 9, deck: 1 }, 'r'],
+  ['Puffhen', 9, 600, { v: 78, t: 14, deck: 1 }], ['Joran Pell', 10, 400, { rod: 1 }], ['Ladang 2', 16, 900, { beds: 8, deck: 1 }, 'f'], ['Rumah siput', 18, 800, { v: 51, t: 9, deck: 1 }, 'r'],
   ['Pohon buah', 26, 900, { v: 60, t: 5, deck: 1 }], ['Rakit 2', 24, 2200, { room: 3 }], ['Kambing', 28, 2100, { v: 90, t: 15, deck: 1 }, 'r'], ['Puffhen kedua', 21, 750, { v: 78, t: 14 }, 'r'],
   ['Penyiram ladang', 34, 1200, { auto: 8 }, 'f'], ['Kolam berang-berang', 38, 1800, { v: 85, t: 12 }], ['Ladang 3', 42, 1400, { beds: 8, deck: 1 }, 'f'], ['Kelinci', 48, 2200, { v: 97, t: 13, deck: 1 }, 'r'],
   ['Kambing kedua', 46, 1100, { v: 90, t: 15 }, 'r'], ['Rakit 3', 55, 3800, { room: 3 }], ['Penyiram ladang 2', 52, 1500, { auto: 8 }, 'f'], ['Padang lamun, manatee', 62, 2400, { v: 90, t: 10 }], ['Ladang 4', 58, 1800, { beds: 8, deck: 1 }, 'f'],
