@@ -250,7 +250,7 @@ Satu-satunya lapis yang mengubah kegunaan. Dibuat di meja bengkel, paling banyak
 |---|---|
 | Bisakah satu gambar memakai semua warna? | ✅ **Ya.** Beda dengan lukisan aslinya rata-rata 0,3 dari 255, tidak terlihat. Dicoba di ranjang dan meja kecil, empat warna (`art/kit/repaint.py`) |
 | Jalan di browser, juga saat dibuka langsung dari berkas? | ✅ Ya. Satu ranjang 3 milidetik di komputer kerja |
-| Berapa besar berkasnya? | Sekitar **4–5 kali** gambar biasa. Impas mulai warna kelima. Untuk 43 benda kira-kira 1–1,4 MB, masih di bawah batas 6 MB |
+| Berapa besar berkasnya? | Sekitar **4–5 kali** gambar biasa. Impas mulai warna kelima. Untuk 43 benda kira-kira 1–1,4 MB |
 | Bisakah lambung dicat, padahal bukan buatan kit? | ✅ Garisnya bisa. Pelampungnya ikut berubah, jadi butuh batas area yang digambar tangan |
 | Bisakah lukisan kartun dibuat dari resep? | ✅ Ya. Delapan lukisan dalam 1,2 detik |
 | Berapa besar lukisan susun? Tokoh 3,5 KB, latar 2,7 KB. Jadi 40 tokoh dan 12 latar sekitar **0,2 MB**. Kalau tiap pasangan disimpan utuh, sekitar 3,4 MB |
@@ -315,7 +315,7 @@ own = { color: [], motif: [], floor: [], style: [], subject: [], scene: [], part
 | Ruangan jadi ramai dan karakter tenggelam | Kekuatan motif dibatasi, tiap warna diperiksa di samping karakter |
 | Terlalu banyak pilihan | Aturan "dua terdekat", dan satu lapis baru pada satu waktu |
 | Bahan cat bersaing dengan perbaikan | Meja cat baru muncul setelah dapur selesai |
-| Unduhan membesar | Batas 6 MB diperiksa tes. Lapis cat dan gaya perabot hanya dimuat kalau dimiliki pemain |
+| Unduhan membesar | Tidak menurunkan kualitas (PLAN.md). Lapis cat dan gaya perabot hanya dimuat kalau dimiliki pemain |
 | HP lambat saat masuk ruangan penuh cat | Diwarnai beberapa benda per bingkai, lalu disimpan |
 
 **Sudah diputuskan Ardy, 22 Desember 2026:**

@@ -40,7 +40,7 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
   - [ ] `npm run art:pack` once more (only the picture of the play ship was repainted alone after the last pack, so its fingerprint is old), then `npm run art:guard`
   - [ ] `node tests/card.js` (scene 'in the park')
 - [x] **1c1** (sheet in `docs/PLAN.md`): `js/story.js`, `js/board.js`, `js/surprise.js`, Salma and Mira, `tests/story.test.js`, sandbox, documents
-- [x] **1c2**: Shell Islet, the inside of Wren's hut, the moon market, the light from the sea (`js/shell.js`, `js/market.js`, `tests/shell.test.js`). `img/` is at 5.99 of 6 MB: 2a needs room first
+- [x] **1c2**: Shell Islet, the inside of Wren's hut, the moon market, the light from the sea (`js/shell.js`, `js/market.js`, `tests/shell.test.js`). `img/` is at 5.99 MB
 - [x] the whole suite, before the push of 23 December: three runs failed; one was a real fault (menu over the watch, repaired), two passed twice alone
 - [x] a sign on every house, and rooms painted to fit what they are for (rule in `docs/ART.md`)
 - [x] **2a1** fishing (sheet in `docs/PLAN.md`)
@@ -109,7 +109,7 @@ Prompts Ardy can paste into any AI:
 - Closing the page under way stops the boat where she is; the goal is not saved.
 - The end of the content: after the first page the goal reads "Breakwater beacon · page 1 of 3 done", and there is no page 2.
 - Curtains do not sway yet; vines and flag do. All pictures together take about 132 MB of memory once open (74 before the new boat, 106 before the new town); not tried on a phone with little memory.
-- `img/` is at its limit of 6 MB. Shell Islet, the Breakwater, and Fernwick free about 0.5 MB when they are painted anew.
+- `img/` is at 5.9 MB. The 6 in `tests/structure.test.js` is only a reminder: **raise it when good pictures need it; quality is never cut for file size** (Ardy). What counts is that the game runs lightly: painting time and the memory of open pictures.
 - Fernwick, the Breakwater, and Shell Islet still show the original picture, with its seams, and the people at Fernwick are painted into it. Seen from land, one and a half times as large, that is plain. Each is painted anew in its own release.
 - The harbour costs more than the open sea: about 5 ms of work a picture instead of 3, with an imitated card. Not measured on a phone.
 - Mira's house, the Guild, the tea house, and the homes cannot be entered yet (1c and 2b). Inside a house nobody walks about, except the seller coming in.

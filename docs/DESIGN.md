@@ -319,8 +319,10 @@ Disetujui Ardy, 23 Desember 2026. Versi 2 pernah punya tiga tingkat yang hanya s
 **Aturannya:**
 - Urutannya sama dengan 7.1: incar, kumpulkan, Tobi bekerja semalam, tarik terpalnya sendiri.
 - **Hiasan pemain tidak pernah berubah.** Naik level hanya menambah benda baru; wallpaper, lantai, dan letak perabot tetap. Kalau tempat benda baru terisi, perabot itu digeser, bukan dihapus.
-- **Gambar secukupnya:** ruangan yang sama ditambah benda baru dari kit, bukan tiga lukisan penuh.
-- Dari luar terlihat juga, lewat bagian kecil seperti cerobong oven, tong hujan, atau balkon.
+- **Makin luas dari dalam:** lebar 440 → 490 → 540 (gudang 300 → 335 → 370). Angkanya usulan, dinilai di HP bersama dapur level 2: di level 3 kamera mungkin harus mengikuti pemain.
+- **Yang bertambah punya wujud**, bukan lantai kosong: sudut oven, ceruk baca, teras kaca. Ruangannya memanjang ke sisi yang jauh dari pintu, jadi semua perabot tetap di tempatnya.
+- **Dari luar ukurannya tetap**, hanya bentuknya yang berubah: cerobong oven, tong hujan, lalu balkon, jendela menonjol, atau atap baru di level 3. Susunan kapal tidak terganggu.
+- **Cara melukis:** satu lukisan terlebar tiap ruangan, dan level di bawahnya menampilkan sebagian. Kalau tiap level lebih indah dilukis sendiri, lukis sendiri.
 - Ruangan tambahan (kamar tamu, beranda, palka) mendapat tabelnya sendiri saat dibangun.
 
 **Supaya tidak menumpuk:** 12 upgrade ini **menggantikan**, bukan menambah. Tong air, mesin pertama bengkel, peti yang terhubung, dan koleksi perpustakaan yang tadinya berdiri sendiri pindah ke sini. Batasnya tetap sekitar 46 upgrade sedang dan besar setahun (7.8).
