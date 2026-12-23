@@ -56,9 +56,9 @@ for (const [n, v, t, c, x] of PLACE) console.log(' ', pad(n, 26), pad(R(v) + ' k
 const BUY = [
   ['Corong lebar', 6, 150, { can: 3 }], ['Rakit dan ladang 1', 5, 0, { beds: 8, deck: 1 }], 
   ['Puffhen', 9, 600, { v: 78, t: 14, deck: 1 }], ['Joran Pell', 10, 400, { rod: 1 }], ['Ladang 2', 16, 900, { beds: 8, deck: 1 }, 'f'], ['Rumah siput', 18, 800, { v: 51, t: 9, deck: 1 }, 'r'],
-  ['Pohon buah', 26, 900, { v: 60, t: 5, deck: 1 }], ['Rakit 2', 24, 2200, { room: 3 }], ['Kambing', 28, 2100, { v: 90, t: 15, deck: 1 }, 'r'], ['Puffhen kedua', 21, 750, { v: 78, t: 14 }, 'r'],
+  ['Pohon buah', 26, 900, { v: 60, t: 5, deck: 1 }], ['Rakit 2', 24, 2800, { room: 3 }], ['Kambing', 28, 2100, { v: 90, t: 15, deck: 1 }, 'r'], ['Puffhen kedua', 21, 750, { v: 78, t: 14 }, 'r'],
   ['Penyiram ladang', 34, 1200, { auto: 8 }, 'f'], ['Kolam berang-berang', 38, 1800, { v: 85, t: 12 }], ['Ladang 3', 42, 1400, { beds: 8, deck: 1 }, 'f'], ['Kelinci', 48, 2200, { v: 97, t: 13, deck: 1 }, 'r'],
-  ['Kambing kedua', 46, 1100, { v: 90, t: 15 }, 'r'], ['Rakit 3', 55, 3800, { room: 3 }], ['Penyiram ladang 2', 52, 1500, { auto: 8 }, 'f'], ['Padang lamun, manatee', 62, 2400, { v: 90, t: 10 }], ['Ladang 4', 58, 1800, { beds: 8, deck: 1 }, 'f'],
+  ['Kambing kedua', 46, 1100, { v: 90, t: 15 }, 'r'], ['Rakit 3', 55, 6500, { room: 3 }], ['Penyiram ladang 2', 52, 1500, { auto: 8 }, 'f'], ['Padang lamun, manatee', 62, 2400, { v: 90, t: 10 }], ['Ladang 4', 58, 1800, { beds: 8, deck: 1 }, 'f'],
 ];
 const STYLE = { 'petani': [0.25, 'f'], 'peternak': [0.25, 'r'], 'nelayan': [0.6, '-'], 'campuran': [0.45, 'fr'] };
 const S = d => ['semi', 'panas', 'gugur', 'dingin'][Math.min(3, Math.floor((d - 1) / 21))];

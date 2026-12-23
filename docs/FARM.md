@@ -83,7 +83,7 @@ Karena bedanya kecil, memilih benih kembali soal **alasan khususnya** ([SYSTEMS.
 
 ## 6. Rakit: pilihan, bukan daftar belanja
 
-**Tiga bagian**, disambung seperti gerbong di belakang kapal: hari ke-5 (rakit Kakek, gratis), 24 (2.200), dan 55 (3.800). Rakit keempat hanya untuk akhir permainan, dan dirancang nanti setelah yang ini jadi.
+**Tiga bagian**, disambung seperti gerbong di belakang kapal: hari ke-5 (rakit Kakek, gratis), 24 (2.800), dan 55 (6.500). Rakit keempat hanya untuk akhir permainan, dan dirancang nanti setelah yang ini jadi.
 
 **Dikenalkan secepatnya**, karena mulai bertani dan beternak adalah bagian yang paling disukai Ardy di Stardew:
 
@@ -122,7 +122,7 @@ Ladang cepat kembali tetapi **tidur di musim dingin**. Ternak mahal tetapi mengh
 | Cara main | Hari 7 | Hari 21 | Hari 42 | Hari 63 | Setahun |
 |---|---|---|---|---|---|
 | **Petani** | 235 | 595 | 1.416 | 2.179 | 107 ribu |
-| **Peternak** | 235 | 643 | 1.438 | 2.060 | 108 ribu |
+| **Peternak** | 235 | 643 | 1.438 | 2.060 | 107 ribu |
 | **Nelayan** | 381 | 798 | 1.248 | 1.558 | 100 ribu |
 | **Campuran** | 319 | 753 | 1.621 | 2.302 | 124 ribu |
 | *Sasaran Halcyon* | *150* | *600* | *1.400* | *2.600* | |
@@ -147,12 +147,28 @@ Aturan Ardy, 23 Desember 2026. Berlaku untuk semua sumber uang, termasuk warung 
 | **Impian** | Proyek kota, cabang warung, rakit keempat | 7 hari atau lebih, boleh dicicil |
 
 1. **Selalu ada satu dari tiap ukuran yang terlihat dan belum terbeli.** Kalau yang terakhir terbeli, yang berikutnya sudah terbuka.
-2. **Tidak semuanya terbeli di tahun pertama.** Digabung dengan level ruangan (harganya masih usulan): 58 barang, sekitar 126 ribu, sedangkan pendapatan sekitar 122 ribu. Simulasinya (`docs/calc/economy.js`): santai membeli 44 dari 58, campuran 53, rajin 57, tidak pernah lebih dari 3 hari tanpa pembelian, dan uang menganggur paling banyak 5 hari kerja. Bahan, perabot satu per satu, dan proyek kota belum dihitung.
-   **Belum sesuai tabel di atas:** Rakit 2 seharga 2,5 hari kerja, Rakit 3 1,9, Lambung 1 1,0, Lambung 2 1,8, dan Refit Tembaga 2,5. Untuk ukuran besar itu terlalu murah.
+2. **Tidak semuanya terbeli di tahun pertama.** Digabung dengan level ruangan (harganya masih usulan): 58 barang, sekitar 132 ribu, sedangkan pendapatan sekitar 122 ribu. Simulasinya (`docs/calc/economy.js`): santai membeli 44 dari 58, campuran 52, rajin 56, tidak pernah lebih dari 3 hari tanpa pembelian, dan uang menganggur paling banyak 5 hari kerja. Bahan, perabot satu per satu, dan proyek kota belum dihitung.
 3. **Setelah tahun pertama** tujuannya proyek kota, gaya kapal, dan koleksi, yang terus ditambah lewat data.
 4. **Tidak ada jalan pintas:** satu kegiatan tidak boleh menghasilkan lebih dari sekitar satu setengah kali kegiatan lain dengan waktu yang sama, dan tidak ada lingkaran beli lalu jual yang untung.
 5. **Bahan ikut menahan.** Yang sedang dan besar juga butuh kayu, logam, atau hasil olahan, jadi koin saja tidak cukup.
 6. **Kalau ternyata terlalu mudah,** tambah barang yang diinginkan dulu, lalu harga barang yang belum terbuka. Uang dan barang milik pemain tidak pernah dikurangi, dan harga tidak naik diam-diam karena pemain kaya.
+
+### Impian: tujuan uang yang besar
+
+Permintaan Ardy: walau banyak yang bisa dibeli, selalu ada yang besar untuk ditabung. Kira-kira satu tiap dua sampai tiga minggu.
+
+| Terbuka | Impian | Harga | Yang berubah selamanya |
+|---|---|---|---|
+| Hari 11 | **Lambung pertama** | 500, sengaja murah | Tempat untuk ruangan baru |
+| Hari 24 | **Rakit kedua** | 2.800 | Kambing dan ladang yang lebih luas |
+| Hari 36 | **Refit Tembaga** | 4.500 | Kapal, mesin, dan rupanya berubah dalam satu pagi |
+| Hari 44 | **Lambung kedua** | 5.000 | Tempat lebih banyak lagi |
+| Hari 55 | **Rakit ketiga** | 6.500 | Manatee, kebun air |
+| Hari 57 | **Refit Besi** | 7.000 | Rupa dan mesin kapal naik lagi |
+| Hari 76 | **Refit Perak** | 11.000 | Kapal paling indah tahun ini |
+| Tahun kedua | **Proyek kota**, cabang warung, rakit keempat | Belum dihitung | Kotanya berubah |
+
+**Stoples tabungan** di kamar tidur: pilih satu impian, lalu masukkan koin kapan saja. Stoplesnya terlihat makin penuh, dan gambar impiannya ditempel di situ. Koinnya boleh diambil lagi.
 
 **Diperiksa tiap rilis** dengan simulasi (`docs/calc/farm.js`), lalu dengan simpanan Ardy: pemain tidak boleh memegang lebih dari sekitar lima hari pendapatan tanpa ada yang ingin dibeli.
 

@@ -54,6 +54,30 @@ Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah ada
 
 **Aturan:** pertanyaan dijawab dalam tujuh hari, lalu diganti pertanyaan lain. Tidak ada tanggal yang menghukum. Kalau pemain lambat, urutannya tetap dan harinya bergeser.
 
+### Pelajaran dari Kakek: tujuh misi utama di minggu pertama
+
+Permintaan Ardy, 23 Desember 2026: misi utama dan acara di awal mengenalkan mekanisme dan barangnya, supaya pemain selalu terpandu. Contoh yang harus diperbaiki: joran sekarang hanya dikenalkan lewat satu pesan tujuh detik, dan **Ardy sendiri tidak tahu cara memancing**.
+
+| Hari | Misi (★) | Yang dipelajari | Hadiahnya |
+|---|---|---|---|
+| **1** | Beri makan kucing, siram kebun, berlayar sebentar | Memberi, menyiram, kemudi | Benih |
+| **2** | Tangkap ikan pertama dengan joran Kakek | Memancing | Buku ikan |
+| **3** | Tarik terpal dapur, masak ikannya | Memasak, makan, tenaga | Resep |
+| **4** | Ambil kapak di Gullrest | Menebang, tas | Kayu untuk rakit |
+| **5** | Perbaiki rakit, tanam delapan bak | Rakit dan ladang | Benih sea pea |
+| **6** | Cari setengah peta di Shell Islet | Menjelajah, memungut | Pip |
+| **7** | Jual hasil di pasar bulan purnama | Peti kirim, harga, menabung | Impian pertama dipilih |
+
+Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), Flower Festival (14), suar pertama (15–20).
+
+**Aturannya:**
+1. **Satu hal baru tiap misi**, dan langsung dilakukan, bukan dibaca. Paling banyak satu kalimat tiap langkah.
+2. Petunjuknya **tinggal di layar sampai langkahnya dilakukan**, dan tempatnya ditandai di dunia. Tidak ada pesan yang hilang sendiri.
+3. **Percobaan pertama tidak bisa gagal.**
+4. Bisa dibaca lagi kapan saja di Logbook, halaman **How to**.
+5. Pemain boleh mengabaikannya. Harinya bergeser, tidak ada yang hangus.
+6. Setelah minggu pertama, tiap mesin, alat, dan hewan baru memakai cara yang sama.
+
 ## 3. Misi
 
 ### Lima jenis, dan masing-masing punya rasa sendiri
@@ -104,9 +128,9 @@ Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah ada
 | 3 | Rak pengering | Pengasap | **Turbo** | Penanda lubang turun | Peralatan pet |
 | 4 | Stoples selai, panci sabun | Pelampung tenang | Pohon bisa ditanam | Cincin pertama | Masak dua porsi |
 | **5** | **Tiller** atau **Rancher** *(tetap)* | **Angler** atau **Trapper** | **Woodwright** atau **Beachcomber** | **Delver** atau **Diver** | **Chef** atau **Tinkerer** |
-| 6 | Penyiram satu baris, pemeras keju dan minyak | Pemoles mutiara | Peta menandai kawanan ikan | Kantong bijih | Resep perabot kedua |
+| 6 | Penyiram satu baris, pemeras | Pemoles mutiara | Peta menandai kawanan ikan | Kantong bijih | Resep perabot kedua |
 | 7 | Alat tenun | Umpan aroma | Batang keras sekali angkut | Lompat dua lantai turun | Bumbu: masakan naik bintang |
-| 8 | Pemeras jus | Ikan kecil langsung tertangkap | Kapal berbelok tajam | Cincin kedua | Mesin menerima sepuluh |
+| 8 | Resep jus dan teh | Ikan kecil langsung tertangkap | Kapal berbelok tajam | Cincin kedua | Mesin menerima sepuluh |
 | 9 | Penyiram otomatis penuh | Petunjuk ikan legenda | Suar kilat pulang | Tahan arus dalam | Barang buatan bertanda namamu |
 | **10** | Empat jalan akhir *(tetap)* | Empat jalan akhir | Empat jalan akhir | Empat jalan akhir | Empat jalan akhir |
 
@@ -134,7 +158,7 @@ Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah ada
 2. **Bahan mengubah hasil.** Kursi dari kayu hanyut, kayu keras, atau bambu berbeda rupa. Lampu dari kaca hijau bersinar hijau. Satu resep memberi banyak hasil, dan kit lukis sudah bisa menggantinya.
 3. **Rantai.** Hasil kerajinan dipakai kegiatan lain: perangkap memberi udang, udang jadi masakan, masakan untuk masuk gua.
 
-**Delapan puluh resep, di luar perabot:**
+**Sekitar tujuh puluh resep, di luar perabot:**
 
 | Keluarga | Jumlah | Contoh |
 |---|---|---|
@@ -146,7 +170,7 @@ Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah ada
 | Luar ruangan | 12 | Jalan setapak, pagar, jembatan, papan nama |
 | Cincin | 10 | Kaca laut, tembaga, mutiara. Enam lagi hanya ditemukan |
 | Bekal | 5 | Biskuit, buah kering |
-| Mesin | 14 | Tiga belas olahan dan tungku |
+| Mesin | 7 | Enam olahan dan tungku |
 
 **Sumber resep:** keahlian sekitar 30, Tinker 20, orang 18, buku dan legenda 12. Musim pertama memuat 24 resep.
 
@@ -216,6 +240,35 @@ Semua harga dihitung bersama di `docs/calc/farm.js`, dan belum diuji dengan berm
 - Rantai paling panjang dua langkah *(tetap)*.
 
 **Batas waktu:** pekerjaan rutin paling banyak 35% dari sehari. Hitungan terbaru: 29% di hari tersibuk ([FARM.md](FARM.md)). Karena itu **alat harus datang sebelum ladang kedua**.
+
+### Mesin olahan: enam, dan masing-masing paling baik untuk sesuatu
+
+Menggantikan tiga belas mesin. Disetujui Ardy, dengan syarat seimbang.
+
+**Yang ditiru dari Stardew:** satu panen punya **dua jawaban yang sama-sama benar**. Stoples cepat dan menambah jumlah tetap, jadi baik untuk yang murah. Tong lambat dan mengalikan harga, jadi baik untuk yang mahal. **Yang tidak ditiru:** puluhan mesin yang diisi satu per satu.
+
+| Mesin | Untuk | Kelebihannya | Usulan angka |
+|---|---|---|---|
+| **Pengaduk** | Telur dan susu: custard, mentega, yoghurt | Bahan masakan terbaik | Datang bersama Puffhen |
+| **Stoples** | Sayur dan buah: selai, acar | **Cepat.** Terbaik untuk panen murah | 1 malam, harga + 20 |
+| **Pemeras** | Jus, minyak, keju | **Lambat tetapi mahal.** Terbaik untuk panen mahal | 3 malam, harga × 1,9 |
+| **Pengering** | Ikan asap, buah kering, teh | **Bekal:** tahan lama dan memberi tenaga untuk gua | 2 malam |
+| **Panci sabun** | Lendir, bunga | **Hadiah**, wanginya dari bungamu | 2 malam |
+| **Alat tenun** | Wol | **Gaya:** kain untuk baju dan perabot | 2 malam |
+
+- Titik imbang stoples dan pemeras ada di harga sekitar 67 koin, jadi pilihannya bergantung pada panennya.
+- Lima barang sekali isi, paling banyak dua mesin per ruangan (bengkel tiga). Mesin tidak pernah merusak isinya.
+- Menjual mentah tetap berguna untuk uang cepat, dan yang mentah dipakai memasak, hadiah, dan pesanan.
+- Mesin kelewat tidak rugi: hasilnya menunggu.
+- **Dihitung sebelum dibangun:** tidak ada mesin yang untungnya per malam lebih dari satu setengah kali mesin lain pada panen yang cocok untuknya, dan olahan paling banyak sekitar sepertiga pendapatan.
+
+### Penyederhanaan lain, disetujui Ardy
+
+- **Jenis bonus di tahun pertama enam**, dikenalkan satu per satu: bintang, kompos, Refit, level ruangan, ruangan bersebelahan, keahlian. **Sisipan alat** menunggu tahun kedua. **Cincin** hanya berguna di gua.
+- **Bintang tiga tingkat:** biasa, perak, emas. Semua tingkat memakai satu slot tas. Yang dipakai dan dijual lebih dulu selalu yang terendah, kecuali pemain memilih sendiri.
+- **Tiga kartu upgrade:** yang murah, yang berguna, dan yang diimpikan. Sisanya di "See all".
+- **Tiap barang di tas menjawab satu hal:** "Good for: cooking, gift for Mira, sell 32."
+- **Kartu upgrade** menunjukkan gambar sebelum dan sesudah, bukan persen.
 
 ## 7b. Warung terapung, kru, dan membangun kota
 

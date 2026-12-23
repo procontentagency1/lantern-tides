@@ -489,6 +489,13 @@ Obrolan cerita tetap di panel berwajah. Dites: di semua tempat dan ukuran layar,
 | **Ikan** | 5 tenaga per ikan · lima ekor pertama tiap jenis sehari berharga penuh, sisanya setengah · joran lama jarang memikat ikan besar |
 | **Kebun** | Satu bak berisi dua, sea pea tiga dan berbuah lagi · tanaman baru sea pea dan mist tulip · benih menunjukkan hari matangnya |
 
+**5. Pelajaran memancing.** Ardy tidak tahu caranya, padahal jorannya sudah ada: hanya satu pesan tujuh detik yang mengenalkannya. Tahap pertama dari "Pelajaran dari Kakek" ([SYSTEMS.md](SYSTEMS.md) bagian 2).
+
+- Joran terlihat di belakang peti dan **diambil sendiri**, bukan tiba-tiba dimiliki.
+- Empat langkah, satu kalimat tiap langkah, dan tinggal di layar sampai dilakukan: *Touch a shadow* · *Wait for the float to go under, then touch* · *Hold to reel* · *Let go while the line is red*.
+- Satu bayangan pertama datang mendekat dan ditandai. Ikan pertama tidak bisa lepas.
+- Buku ikan mendapat halaman **How to**. Yang sudah punya joran tetapi belum pernah menangkap ikan juga mendapat pelajarannya.
+
 Dites: simpanan lama terbuka, bak yang sedang tumbuh tetap tumbuh, harga di warung dan peti kirim sama, dan harga setengah tertulis sebelum menjual.
 
 ### 2a+c. Rakit, ladang, Puffhen, dan kucing Kakek

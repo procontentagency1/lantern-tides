@@ -30,6 +30,10 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Warung terapung di babak 3, kru dari penumpang, dan membangun kota sebagai tujuan uang jangka panjang | Ide Ardy. Setelah tahun pertama uang kehilangan tujuan. Syaratnya: seru, tidak membuat kewalahan, dan semuanya boleh diabaikan |
 | Kru digaji sekali seminggu. Gaji kurang menurunkan hati, dan dua minggu tanpa gaji membuatnya pulang sebentar | Permintaan Ardy: harus ada dinamikanya, tetapi sederhana |
 | Uang tidak boleh terlalu mudah, dan selalu ada yang bisa dibeli atau dinaikkan. Harga diukur dengan hari kerja | Aturan Ardy ([FARM.md](FARM.md) bagian 8) |
+| Enam mesin olahan, bukan tiga belas. Stoples cepat untuk yang murah, pemeras lambat untuk yang mahal | Ardy: yang penting seimbang. Tiap mesin paling baik untuk sesuatu |
+| Tujuh misi utama di minggu pertama, satu mekanisme tiap misi, dan percobaan pertama tidak bisa gagal | Permintaan Ardy: pemain harus terpandu. Ia sendiri tidak tahu cara memancing |
+| Satu impian besar tiap dua sampai tiga minggu, dan stoples tabungan | Permintaan Ardy. Rakit 2.800 dan 6.500, Lambung kedua 5.000, Refit Tembaga 4.500 |
+| Enam jenis bonus di tahun pertama, bintang tiga tingkat, tiga kartu upgrade | Supaya mudah dipahami |
 | Tiga rakit. Yang keempat untuk akhir permainan dan dirancang nanti | Ardy: ladang Stardew jauh lebih luas, dan layar bisa di-zoom out. Yang penting rakitnya jadi dulu |
 | Satu rilis beres-beres sebelum 2b | File terbesar dan tes yang lama memperlambat tiap rilis |
 

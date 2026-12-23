@@ -354,7 +354,7 @@ Saya mencoba ini dengan aturan tumpu kita. Dengan 7 ruangan di lambung 14 petak,
 
 ### 7.6 Memodifikasi barang
 
-- **Sisipan alat, ditunda sampai musim kedua:** mulai tingkat Tembaga, tiap alat punya **satu** tempat sisipan. Ini memperluas aturan joran Halcyon ke semua alat. Menukarnya gratis di meja bengkel.
+- **Sisipan alat, ditunda sampai tahun kedua:** mulai tingkat Tembaga, tiap alat punya **satu** tempat sisipan. Ini memperluas aturan joran Halcyon ke semua alat. Menukarnya gratis di meja bengkel.
 
 | Alat | Pilihan sisipan |
 |---|---|
@@ -365,7 +365,7 @@ Saya mencoba ini dengan aturan tumpu kita. Dengan 7 ruangan di lambung 14 petak,
 | Senjata | Dorongan kuat · Memulihkan sedikit tenaga |
 
 - **Barang olahan membawa jejak kebunmu** (keputusan Halcyon): sabun memakai wangi bungamu, kain memakai warna tanamanmu, dan namanya ikut berubah.
-- **Bintang kualitas** dari biasa, perak, emas, sampai mutiara. Bahan bagus menghasilkan olahan bagus.
+- **Bintang kualitas** tiga tingkat: biasa, perak, emas. Bahan bagus menghasilkan olahan bagus.
 - **Dua cincin** yang bisa dipakai bersamaan.
 - **Setiap barang punya minimal tiga kegunaan**, jadi tidak ada sampah.
 
@@ -401,7 +401,7 @@ Ini hitungan kasar: bahan dianggap cukup dan barang kerajinan kecil belum dihitu
 ### 7.9 Batas supaya tidak membingungkan
 
 1. **Satu ★** di layar utama.
-2. **Tiga kartu** di tiap tempat upgrade: satu yang disarankan dan dua lainnya. Sisanya di balik "See all".
+2. **Tiga kartu** di tiap tempat upgrade: yang murah, yang berguna, dan yang diimpikan. Sisanya di balik "See all".
 3. **Satu jenis upgrade baru pada satu waktu.** Yang belum waktunya tidak ditampilkan.
 4. **Tiap kartu menjawab empat hal saja:** jadi apa, butuh apa, berapa malam, dan apa yang berubah.
 5. **"Buy what's missing"** membeli kekurangan bahan biasa dengan satu ketukan.
@@ -414,7 +414,7 @@ Ini hitungan kasar: bahan dianggap cukup dan barang kerajinan kecil belum dihitu
 | Minggu 2 | Puffhen dan pengaduk, memanjangkan lambung, cat kapal |
 | Minggu 3 | Ladang kedua, siput, alat Tembaga, suar pertama |
 | Minggu 4–6 | Refit pertama |
-| Sesudahnya | Mesin olahan, sonar, cincin. Sisipan di musim kedua |
+| Sesudahnya | Mesin olahan, sonar, cincin. Sisipan di tahun kedua |
 
 ### 7.10 Sistem RPG: karaktermu ikut tumbuh
 
@@ -484,7 +484,7 @@ Pet tidak memberi bonus angka. Gunanya kasih sayang, hadiah kecil, dan trik.
 | Perabot | 150 |
 | Makhluk gua, senjata, cincin | 24, 15, 16 |
 | Alat | 6 alat, 5 tingkat |
-| Mesin olahan | 13 |
+| Mesin olahan | 6 ([SYSTEMS.md](SYSTEMS.md) bagian 7) |
 
 Jumlahnya dicapai bertahap. Senjata berjumlah 15 karena lima jenisnya punya beberapa bentuk.
 
@@ -643,7 +643,7 @@ Babak, rilis, dan syarat lulusnya ada di [PLAN.md](PLAN.md). Angka babak di bagi
 **Saya kembalikan ke keputusan Halcyon**, karena versi 2 mengubahnya tanpa alasan kuat:
 - Satu hari **12 menit**, bukan 10.
 - Laut berbentuk **cincin**. Lantern Harbor, Breakwater, dan Fernwick dulu, lalu Saltmarrow menyambung kedua ujungnya di babak 6.
-- Empat tempat upgrade, satu Refit per logam, pekerjaan yang jadi keesokan paginya, dan 13 mesin olahan.
+- Empat tempat upgrade, satu Refit per logam, pekerjaan yang jadi keesokan paginya, dan mesin olahan (di kita enam).
 - Pasar Bulan saat purnama.
 
 **Diubah, dengan buktinya:**
