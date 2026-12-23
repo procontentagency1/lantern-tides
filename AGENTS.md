@@ -75,6 +75,8 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `hen.js` | `HEN`: the coop, the Puffhen, her hidden egg, the churn |
 | `shell.js` | `SHELLS`: Shell Islet, its tide, the pool, the castle |
 | `market.js` | `MARKET`: the moon market every seventh evening, the light from the sea |
+| `bird.js` | `BIRD`: the sea parrot, a courier, and Auntie Ondo |
+| `leap.js` | `LEAP`: reasons to jump: the wind, awnings, wind bells, boughs |
 | `board.js`, `surprise.js` | `BOARD`: notes that ask for something. `SURPRISE`: small things nobody planned |
 | `bag.js`, `friends.js` | `BAG`: sixteen squares, the belt, the thing in his hand. `FRIENDS`: hearts, gifts, everybody's card |
 | `furniture.js` | `FURNITURE`: the same ten pieces in three styles, who sells them, how they are made |

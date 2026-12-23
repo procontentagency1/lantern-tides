@@ -37,6 +37,7 @@ function frame(now) {
     updateHero(dt);
     PIP.update(dt);
     CAT.update(dt);
+    BIRD.update(dt);
     HEN.update(dt);
     FEEL.update(dt);
     FRIENDS.update(dt);
@@ -104,6 +105,7 @@ Promise.all(FIRST.map(loadPicture))
       usePot: PIP.usePot,
       dress: OPENING.clothes,
       finds: () => DAY.journal('finds'),
+      ribbon: CONTEST.ribbon,
       night: nightNow,
       perform,
       state: () => DAY.state,
@@ -203,6 +205,7 @@ Promise.all(FIRST.map(loadPicture))
       stillness: () => FEEL.still,
       pip: PIP,
       CAT,
+      BIRD,
       puff,
       redraw: () => (shipDirty = true),
       fading: () => !!fadeAction,
@@ -214,6 +217,8 @@ Promise.all(FIRST.map(loadPicture))
       raft: RAFT,
       hen: HEN,
       cat: CAT,
+      bird: BIRD,
+      contest: CONTEST,
       company: COMPANY,
       opening: OPENING,
       errand: ERRAND,

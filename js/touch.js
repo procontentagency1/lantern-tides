@@ -65,6 +65,7 @@ function tapAshore(wx, y, finger) {
     !q &&
     !INDOORS.now() &&
     (PARK.tap(wx, y) ||
+      LEAP.tap(wx, y, finger) ||
       TOWN.tap(wx, y, finger) ||
       ISLE.tap(wx, y, finger) ||
       WILD.tap(wx, y, finger) ||
@@ -80,7 +81,7 @@ function tapAshore(wx, y, finger) {
       : INDOORS.now()
         ? INDOORS.target(wx)
         : (PARK.target(wx, y) ?? DAY.landTarget(wx, y) ?? MARKET.target(wx, y) ?? TOWN.target(wx, y)),
-    isle = f || INDOORS.now() ? null : (ISLE.target(wx, y) ?? SHELLS.target(wx, y)),
+    isle = f || INDOORS.now() ? null : (ISLE.target(wx, y) ?? SHELLS.target(wx, y) ?? MOLE.target(wx, y)),
     t = first ?? isle;
   if (q) PEOPLE.hail(q, 9); // he sees you coming, and waits
   if (f)
@@ -98,7 +99,7 @@ function tapAshore(wx, y, finger) {
       (() => {
         const o =
           (t === DAY.STALL.x && DAY.stallOpen() && toSalma()) ||
-          (first == null && (ISLE.option(player.x) || SHELLS.option(player.x))) || // what was touched goes before what lies next to it
+          (first == null && (ISLE.option(player.x) || SHELLS.option(player.x) || MOLE.option(player.x))) || // what was touched goes before what lies next to it
           INDOORS.option(player.x) ||
           PARK.option(player.x) ||
           DAY.landOption(player.x) ||
@@ -128,8 +129,11 @@ function tapAt(cx, cy) {
   if (F) return hookDrift(F);
   if (SURPRISE.touchBow(wx, y)) return;
   const finger = clamp((9 * screenW) / innerWidth / scale, 5, 14);
+  if (LEAP.tapWind(wx, y, finger)) return;
   if (player.st !== 'helm' && player.on === 'ship' && PIP.tapGift(x, y)) return; // it lies where the cat likes to sleep
+  if (land && MOLE.press(wx, y)) return; // while the kite is up, a touch pulls its line
   if (land && ERRAND.tap(wx, y, finger / 2)) return; // a paw goes first, also with the friend sitting before it
+  if (player.st !== 'helm' && BIRD.at(wx, y, finger)) return BIRD.call();
   if (player.st !== 'helm' && PIP.at(wx, y, finger)) return PIP.call();
   if (player.st !== 'helm' && CAT.at(wx, y, finger)) return CAT.call();
   if (land) return tapAshore(wx, y, finger);

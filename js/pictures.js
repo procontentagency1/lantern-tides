@@ -2,16 +2,18 @@
 'use strict';
 
 const PICTURES =
-  'cl1 cl2 cl3 cl4 cl5 far isle_a isle_b hero people town_pumparm town_doors indoor_marisol indoor_marisol_front indoor_netloft indoor_netloft_front inside_kitchen inside_library inside_bedroom inside_greenhouse inside_workshop inside_storeroom decor items plants crate stall_shut stall_open tarp indoor_hut pip cat scarf hen wild cl6 cl7 cl8 moon reeds1 reeds2 lily1 lily2 lily3'
+  'cl1 cl2 cl3 cl4 cl5 far isle_a hero people town_pumparm town_doors indoor_marisol indoor_marisol_front indoor_netloft indoor_netloft_front inside_kitchen inside_library inside_bedroom inside_greenhouse inside_workshop inside_storeroom decor items plants crate stall_shut stall_open tarp indoor_hut pip cat scarf windbell bird hen wild cl6 cl7 cl8 moon reeds1 reeds2 lily1 lily2 lily3'
     .split(' ')
     .concat(
       Object.keys(BOAT_ART.at),
       TOWN_ART.harbour.order.map(q => q[0]),
       TOWN_ART.gullrest.order.map(q => q[0]),
       TOWN_ART.shell.order.map(q => q[0]),
+      TOWN_ART.mole.order.map(q => q[0]),
       Object.keys(TOWN_ART.harbour.parts).map(n => 'town_' + n),
       Object.keys(TOWN_ART.gullrest.parts).map(n => 'town_gull_' + n),
       Object.keys(TOWN_ART.shell.parts).map(n => 'town_shell_' + n),
+      Object.keys(TOWN_ART.mole.parts).map(n => 'town_mole_' + n),
     );
 /* What belongs to one place comes while he already plays, the nearest place first. Everything else is there before the first picture. */
 const gull = n => n.startsWith('town_gull_') || n === 'indoor_hut',
@@ -19,7 +21,7 @@ const gull = n => n.startsWith('town_gull_') || n === 'indoor_hut',
     gullrest: PICTURES.filter(n => gull(n) || TOWN_ART.gullrest.order.some(q => q[0] === n)),
     shell: PICTURES.filter(n => n.startsWith('town_shell_') || TOWN_ART.shell.order.some(q => q[0] === n)),
     isle_a: ['isle_a'],
-    isle_b: ['isle_b'],
+    mole: PICTURES.filter(n => n.startsWith('town_mole_') || n === 'town_h_pell'),
     indoors: PICTURES.filter(n => n.startsWith('indoor_') && !gull(n)),
   };
 /* a picture that two places share, or the harbour too, is needed at once */

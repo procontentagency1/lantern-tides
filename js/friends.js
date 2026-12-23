@@ -45,7 +45,7 @@ const FRIENDS = (() => {
     },
     edda: {
       love: ['broth', 'feather'],
-      like: ['posy', 'soup', 'lettuce', 'glass', 'stew', 'tulip', 'cauliflower', 'berry', 'custard'],
+      like: ['posy', 'goldleaf', 'soup', 'lettuce', 'glass', 'stew', 'tulip', 'cauliflower', 'berry', 'custard'],
       meh: ['clam', 'wood', 'log'],
       no: ['scrap'],
     },
@@ -56,7 +56,7 @@ const FRIENDS = (() => {
       no: ['salad'],
     },
     kiki: {
-      love: ['feather', 'chowder'],
+      love: ['feather', 'chowder', 'goldleaf'],
       like: ['glass', 'clam', 'soup', 'scrap', 'stew', 'berry', 'custard'],
       meh: ['kelp', 'lettuce'],
       no: ['broth'],
@@ -133,6 +133,7 @@ const FRIENDS = (() => {
   };
   /* the neighbours have no hearts yet: they look at it, and give it back */
   const KEEPS = {
+    pell: 'Good hands bring things. Put it in your own boat, though. Mine is full of rope.',
     otto: 'Very fine! But my arms are full. My pockets, too. And my hat.',
     ivy: 'Oh, it suits you much better. Keep it near a window.',
     percy: 'A gift? I should have to fill in form nine. Keep it, please, keep it.',
@@ -222,6 +223,22 @@ const FRIENDS = (() => {
         updateHud();
       },
     };
+  }
+  /* by courier (js/bird.js): the same rules, six tenths of the points, and the answer comes back with her */
+  const BY_AIR = 0.6;
+  const mayGive = id => has(id) && rec(id).met && rec(id).gift !== DAY.state.n && inWeek(rec(id)) < WEEKLY;
+  function sent(id, k) {
+    if (!mayGive(id) || !DAY.has(k)) return null;
+    const f = rec(id),
+      l = level(id, k),
+      L = SAYS[id];
+    DAY.take(k);
+    f.gift = DAY.state.n;
+    f.wk = [weekNow(), inWeek(f) + 1];
+    learn(id, k);
+    add(id, Math.round(LEVEL[l] * (LEVEL[l] > 0 ? BY_AIR : 1)));
+    BAG.drawBelt();
+    return { love: l === 'love', says: L[k] || L[l][(DAY.state.n + k.length) % L[l].length] };
   }
   /* the stew, given across the counter */
   function feasted() {
@@ -333,6 +350,8 @@ const FRIENDS = (() => {
     share,
     learn,
     offer,
+    mayGive,
+    sent,
     feasted,
     dawn,
     page,

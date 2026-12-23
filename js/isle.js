@@ -93,6 +93,19 @@ const ISLE = (() => {
     SOUND.play('crack');
     updateHud();
   }
+  /* his head in the crown (js/leap.js): leaves, and once a day a nut from a beech */
+  function bump(x) {
+    const t = near() && TREES.find(t => Math.abs(t.x - x) < 46 && stands(t) && !t.shake);
+    if (!t) return;
+    t.shake = 0.8;
+    leaves(t, 4);
+    startle(t);
+    SOUND.play('leaf');
+    const got = DAY.state.leap.got;
+    if (t.k !== 'beech' || got.includes('beech') || DAY.crammed('nut')) return;
+    got.push('beech');
+    DAY.gain('nut', 1, x, DECK - 170, 0);
+  }
   const HEIGHT = { beech: 290, birch: 290, pine: 270 },
     LEAF = { beech: ['#4b8348', '#7fb04a', '#b9d064'], birch: ['#7fb04a', '#b9d064', '#dcea8a'], pine: ['#2f6b4f', '#3f8258', '#5f9a5c'] }; // prettier-ignore
   function leaves(t, n, along = 0) {
@@ -480,6 +493,7 @@ const ISLE = (() => {
     axe,
     lit,
     startle,
+    bump,
     peckerTree,
     get job() {
       return job;

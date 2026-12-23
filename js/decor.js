@@ -36,6 +36,7 @@ const DECOR = (() => {
     pegs: T('Clothes pegs', 'wall', 'dress', { keep: 1 }),
     lostshelf: T('Shelf for lost things', 'wall', 'lost'),
     photoframe: T('Frame for a photograph', 'wall', 'photo'),
+    rosette: T('Ribbon of the longest fish', 'wall', 'ribbon'),
     cutlamp: T('Lamp with cut-out pictures', 'top', 'light', { off: 1, glow: [17, 21, 104] }),
     globe: T('Globe', 'top', 'map'),
     desk: T('Desk', 'floor', 'journal', { top: 1 }),
@@ -583,6 +584,7 @@ const DECOR = (() => {
         host.toast(`+${D(o).eat} energy.`);
       },
     }),
+    ribbon: () => ({ s: 'Look at the ribbon', act: 'reach', f: host.ribbon }),
     lost: () => ({ s: 'Look at the lost things', act: 'reach', f: host.finds }),
     photo: (r, o) => ({ s: 'Another picture', act: 'reach', f: () => host.sail.turn(o) }),
     dress: () => ({ s: 'Change clothes', act: 'reach', f: host.dress }),
@@ -781,6 +783,7 @@ const DECOR = (() => {
     drawer: 'Two drawers for things from your bag',
     photo: 'Shows a picture from your album; touch it for the next',
     lost: 'Everything Wren ever lost, and who found it',
+    ribbon: 'First prize. It remembers which fish it was',
     dress: 'Your clothes hang here: shirt, trousers, hat',
     journal: 'Read and write in the logbook here',
   };

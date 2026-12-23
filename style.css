@@ -996,7 +996,7 @@ body.building :is(#hud, #btns, #menu, #helm, #voyage, #toast) {
   flex-direction: column;
   animation: rise 0.18s ease-out;
 }
-#modal > div:has(.shelf, .pages, .chart, dl) {
+#modal > div:has(.shelf, .pages, .chart, .fishes, dl) {
   width: min(680px, 100%);
 }
 @keyframes rise {
@@ -1397,6 +1397,56 @@ body.helming #belt {
   font-weight: 700;
 }
 /* the sea map */
+.scope {
+  display: grid;
+  place-items: center;
+  margin: 2px 0 10px;
+}
+.scope canvas {
+  width: min(280px, calc(100vh - 230px));
+  width: min(280px, calc(100dvh - 230px));
+  min-width: 130px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 6px solid #8a5a2c;
+  box-shadow:
+    0 0 0 2px #4a2c1f,
+    inset 0 0 0 2px #e6b866;
+}
+.fishes {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  counter-reset: place;
+}
+.fishes li {
+  display: grid;
+  grid-template-columns: 1.4em 34px 6.5em 1fr 5.4em;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  counter-increment: place;
+}
+.fishes li::before {
+  content: counter(place);
+  font-weight: 700;
+  color: #8a5a2c;
+}
+.fishes li.me {
+  background: #ffe9ae;
+}
+.fishes span {
+  height: 8px;
+  width: calc(var(--cm) * 2.6%);
+  max-width: 100%;
+  border-radius: 4px;
+  background: #5b9aa6;
+}
+.fishes em {
+  font-style: normal;
+  text-align: right;
+}
 .chart {
   position: relative;
   width: min(100%, calc((100vh - 126px) * 2.5));

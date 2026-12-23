@@ -32,7 +32,7 @@ const MARKET = (() => {
     salma: [2006, -1, 'ladle'],
   };
   const rows = {};
-  const row = id => (on() && (id !== 'salma' || !DAY.state.page) ? (rows[id] ??= { at: FROM, hold: STANDS[id][2], do: [{ x: STANDS[id][0], dir: STANDS[id][1], sec: 1e4 }] }) : null); // prettier-ignore
+  const row = id => BIRD.row(id) || CONTEST.row(id) || (on() && (id !== 'salma' || !DAY.state.page) ? (rows[id] ??= { at: FROM, hold: STANDS[id][2], do: [{ x: STANDS[id][0], dir: STANDS[id][1], sec: 1e4 }] }) : null); // prettier-ignore
 
   /* ---------- swaps: [this many of that, for this many of this] ---------- */
   const SWAPS = [
@@ -46,7 +46,7 @@ const MARKET = (() => {
     ['log', 2, 'glass', 3],
   ];
   const offers = () => {
-    const n = DAY.state.n / EVERY;
+    const n = Math.floor(DAY.state.n / EVERY);
     return [0, 1, 2].map(i => SWAPS[(n * 3 + i * 3) % SWAPS.length]);
   };
   const thing = (k, n) => `<span class="need ok">${DAY.icon(k, 30)}${n}</span>`;
@@ -54,7 +54,7 @@ const MARKET = (() => {
     DAY.panel(
       'swaps',
       () =>
-        `<h2>Kiki and Bas</h2><p class="quote">“Too much of this? We have that! Bas counted twice.”</p>${offers()
+        `<h2>${BIRD.here() ? 'Auntie Ondo’s cart' : 'Kiki and Bas'}</h2><p class="quote">“${BIRD.here() ? 'What is common here is rare in the south. So: what is common here?' : 'Too much of this? We have that! Bas counted twice.'}”</p>${offers()
           .map(([a, n, b, m], i) => {
             const done = S().done[a + b];
             return `<div class="deal">${thing(a, n)}<span>${DAY.ITEMS[a].n}</span><b>for</b>${thing(b, m)}<span>${DAY.ITEMS[b].n}</span>${DAY.btn('swap ' + i, done ? 'Swapped' : 'Swap', !!done || DAY.has(a) < n, true)}</div>`; // prettier-ignore
@@ -99,11 +99,14 @@ const MARKET = (() => {
     { x: SWAP, s: 'Swap something', f: swaps },
     { x: FLOWERS, s: 'Seeds at half price', f: flowers },
   ];
+  const open = () => (on() ? spots() : BIRD.here() ? spots().slice(0, 1) : []);
   function option(x) {
-    const o = on() && spots().find(o => Math.abs(o.x - x) < 44);
+    const o = open().find(o => Math.abs(o.x - x) < 44);
+    if (!o) return CONTEST.option(x);
     return o ? { s: o.s, f: o.f, far: Math.abs(o.x - x) * 0.4 } : null;
   }
-  const target = (x, y) => (on() && y > 455 && y < DECK + 8 ? spots().find(o => Math.abs(o.x - x) < 62)?.x : undefined);
+  const target = (x, y) =>
+    (y > 455 && y < DECK + 8 ? open().find(o => Math.abs(o.x - x) < 62)?.x : undefined) ?? CONTEST.target(x, y);
 
   /* ---------- how it looks ---------- */
   const lamps = () => {
@@ -121,7 +124,10 @@ const MARKET = (() => {
     c.drawImage(images['town_' + n], x + x0, y + y0, x1 - x0, y1 - y0);
   };
   function draw(c, L, R, T) {
-    if (!on() || L > 2100 || R < 1100) return;
+    if (L > 2100 || R < 1100) return;
+    if (BIRD.here()) pic(c, 'm_swap', BIRD.CART, 583);
+    if (CONTEST.here()) pic(c, 'm_contest', CONTEST.TABLE, 583);
+    if (!on()) return;
     c.strokeStyle = '#4a3428';
     c.lineWidth = 1.5;
     c.beginPath();

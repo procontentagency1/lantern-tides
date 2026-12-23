@@ -31,6 +31,7 @@ function setArrange(on) {
   } else {
     PIP.settle();
     CAT.settle();
+    BIRD.settle();
     if (player.on === 'ship') {
       player.x = 1077 + extW();
       landOn(DECK);

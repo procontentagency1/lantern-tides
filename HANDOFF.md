@@ -38,7 +38,7 @@
 ## If the work stopped halfway
 
 1. **2a+p1, 2a+e, 2a+q** (what Ardy reported on 23 December), **and 2a+d** lie on `claude/living-town`. The whole suite has to pass on that commit; then it goes to `main` (Ardy's leave), and the site is looked at. If `origin/main` is that commit already, this is done.
-2. Then the night plan below, from step 8.
+2. Then the night plan below, from step 10.
 
 Delete this part when it is no longer true.
 
@@ -58,7 +58,7 @@ Ardy sleeps and approves everything in this order: go on without asking, decide 
 6. ✅ **2a+e** sailing for its own sake
    - ✅ then **2a+q**, what Ardy reported after playing: the cat's walk and run, follow or stay, a page for pets, the raft, where to fish, the sandbox, how much to test
 7. ✅ **2a+d** the wardrobe, and a scarf for the cat and for Pip
-8. **2a+b** reasons to jump
+8. ✅ **2a+b** reasons to jump
 9. **2a2** the Breakwater and Pell, then **2a3** the contest, then **2a++** the kitchen, level 2
 10. **2b1** the beacon pages and a path of one's own (Ardy, 23 December: stronger than now, and every player with a goal of his own)
 11. tidying, and faster tests. After that **2c**, which waits for Ardy's four answers
@@ -88,11 +88,11 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
 - [x] **2a+i** the small things polished: only what is weak, painted again only what is truly ugly (Ardy, 23 December; sheet in `docs/PLAN.md`)
 - [ ] **2a+c** (c1, raft and field, and c2, Puffhen and garden, are built; c3 is not) the raft, its field, the first Puffhen (`docs/FARM.md`), and the wreck of Wren's raft to clear from day one, the first week's goals in three sizes with folding side goals, Wren's cat as the companion from day one, with Pip found on day 6 (`docs/SYSTEMS.md` 8), right after 2a+
 - [ ] **2a+f** a trial of fishing with the sea below the waterline in sight, hero and town above, not a copy of Halcyon: one place, three fish, in the sandbox only (sheet in `docs/PLAN.md`; Ardy's idea, order proposed)
-- [ ] **2a+p** one companion at a time, each with an ability: Wren's cat, Pip, and the sea parrot as a courier (`docs/SYSTEMS.md` 8, sheet in `docs/PLAN.md`; Ardy's idea, order proposed)
+- [x] **2a+p** one companion at a time, each with an ability: Wren's cat, Pip, and the sea parrot as a courier (`docs/SYSTEMS.md` 8, sheet in `docs/PLAN.md`; Ardy's idea, order proposed)
 - [ ] **2c** courting and marriage, after this queue (Ardy, 23 December; design in `docs/PEOPLE.md`, four questions open)
 - [x] **2a+e** sailing for its own sake: wind, whistle, album, a seat at the bow (sheet in `docs/PLAN.md`)
 - [x] **2a+d** a simple wardrobe, and a scarf for the cat (sheet in `docs/PLAN.md`)
-- [ ] **2a+b** reasons to jump, and a touch that jumps by itself (sheet in `docs/PLAN.md`)
+- [x] **2a+b** reasons to jump, and a touch that jumps by itself (sheet in `docs/PLAN.md`)
 - [ ] **2a2** the Breakwater painted anew, Pell, kite, telescope. Started on the branch `claude/breakwater`: the kit file for the Breakwater (all pictures done and good) and Pell's row in `art/kit/people.py`. Missing: its pictures in pack.py, pictures.js, and data.js, a script for the place like `js/shell.js`, Pell's day and lines, `PEOPLE.update` out there, tests. Remove `img/isle_b.webp` then
 - [ ] **2a3** the contest
 - [ ] **2a++** the kitchen, level 2: an oven (three levels for every room: `docs/DESIGN.md` 7.5)

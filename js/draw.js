@@ -149,13 +149,15 @@ STAGE.sheet('quay', {
     inSight(V).length
       ? across(DECK - (ISLE.near() ? 400 : PARK.near() || MARKET.on() ? 212 : 170), ISLE.near() ? SHORE + 4 : DECK + 24)
       : null, // whole trees stand on Gullrest
-  key: () => DAY.state.n + '' + DAY.state.page + MARKET.on() + SHELLS.low() + SHELLS.built(),
+  key: () =>
+    DAY.state.n + '' + DAY.state.page + MARKET.on() + CONTEST.here() + SHELLS.low() + SHELLS.built() + !!MOLE.kite,
   every: 0.066,
   always: () => ISLE.near() && ISLE.moving(),
   paint(c, L, U, R) {
     TOWN.draw(c, L, R, time);
     ISLE.draw(c, L, R, time);
     SHELLS.draw(c, L, R, time);
+    MOLE.draw(c, L, R);
     MARKET.draw(c, L, R, time);
     PARK.draw(c, L, R, time);
     DAY.drawLand(c, L, R, time);
@@ -175,6 +177,15 @@ STAGE.sheet('indoors', {
   },
 });
 /* what moves in the park, each thing by itself: small pictures, painted only while they are in sight */
+STAGE.sheet('windbells', {
+  flat: true,
+  loose: true,
+  small: true,
+  where: V => (INDOORS.now() || V.R < 680 || V.L > 860 ? null : { x0: 684, y0: 354, x1: 856, y1: 440 }),
+  always: () => LEAP.moving(),
+  every: 0.05,
+  paint: c => LEAP.drawBells(c),
+});
 STAGE.sheet('fountain', {
   flat: true,
   loose: true,
@@ -430,10 +441,7 @@ function people(place, here, room, extra = {}) {
       const [x, y] = o();
       c.translate(x, y);
     };
-  for (const [name, who] of [
-    ['cat', () => CAT],
-    ['pip', () => PIP],
-  ])
+  const small = (name, who) =>
     STAGE.sheet(name + '-' + place, {
       flat: true,
       loose: true,
@@ -454,6 +462,8 @@ function people(place, here, room, extra = {}) {
         who().draw(c, room ? room() : place);
       },
     });
+  small('cat', () => CAT);
+  small('pip', () => PIP);
   STAGE.sheet('hero-' + place, {
     figure: true,
     loose: true,
@@ -487,6 +497,7 @@ function people(place, here, room, extra = {}) {
       onSheet(c, () => drawHero(player.x, player.y));
     },
   });
+  small('bird', () => BIRD); // she sits on his shoulder
 }
 /* the hen, her egg, and the crank of the churn: three small sheets, so that a step of hers paints nothing else */
 for (const [name, box, always, paint] of [
@@ -669,6 +680,18 @@ STAGE.sheet('pigeons', {
   always: () => true,
   paint: c => TOWN.aloft().forEach(b => TOWN.drawBird(c, b, time)),
 });
+/* the kite over the Breakwater, its line, its tail */
+STAGE.sheet('kite', {
+  flat: true,
+  loose: true,
+  small: true,
+  where() {
+    const b = MOLE.kiteBox();
+    return b && { x0: b[0], y0: b[1], x1: b[2], y1: b[3], dx: 0, dy: 0 };
+  },
+  always: () => true,
+  paint: c => MOLE.kite && MOLE.drawKite(c),
+});
 STAGE.sheet('landing', {
   flat: true,
   loose: true,
@@ -701,6 +724,19 @@ for (let i = 0; i < 6; i++) {
   });
 }
 people('land', () => player.on === 'land');
+/* what drifts by on the wind (js/leap.js) */
+STAGE.sheet('wind', {
+  flat: true,
+  loose: true,
+  small: true,
+  where() {
+    const g = LEAP.gift;
+    return g && !arranging && { x0: g.x - 26, y0: g.y - 26, x1: g.x + 26, y1: g.y + 26, dx: g.x, dy: g.y };
+  },
+  always: () => true,
+  every: 0.05,
+  paint: c => LEAP.draw(c),
+});
 /* what a morning left on deck */
 STAGE.sheet('left', {
   flat: true,
@@ -1021,6 +1057,14 @@ function paintLight(c, L, U, R, B) {
   if (ISLE.near()) {
     for (const [x, y] of ISLE.A.lamps) if (!hidden(x, y)) lamp(x, y, 72, n);
     for (const [x, y] of ISLE.lamps()) if (!hidden(x, y)) lamp(x, y, 190, n);
+  }
+  if (MOLE.near()) {
+    for (const [x, y] of MOLE.A.lamps) if (!hidden(x, y)) lamp(x, y, 72, n);
+    if (PEOPLE.lit('pell'))
+      for (const [x, y, w, h] of MOLE.A.windows) {
+        pool(x + w / 2, y + h / 2, w * 1.1, h * 1.1, n * 0.8);
+        if (x > ex && x < ey) bulbs.push([x + w / 2, y + h / 2, n * WINDOW, false]);
+      }
   }
   if (MARKET.on()) for (const [x, y] of MARKET.lamps()) if (!hidden(x, y)) lamp(x, y + 14, 88, n);
   if (MARKET.shine()) pool(R - 60, SHORE - 60, 1300, 620, n * MARKET.shine());

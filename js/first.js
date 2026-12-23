@@ -237,6 +237,7 @@ const OPENING = (() => {
     $('mClose').hidden = false;
     CAT.settle();
     PIP.settle();
+    BIRD.settle();
     put();
     done();
   }

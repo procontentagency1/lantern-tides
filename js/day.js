@@ -11,7 +11,8 @@ const DAY = (() => {
     glass: { n: 'Sea glass', sell: 30 },
     log: { n: 'Good log', sell: 16 },
     nut: { n: 'Beech nut', sell: 8 },
-    feather: { n: 'Woodpecker feather', sell: 26 },
+    feather: { n: 'Feather', sell: 26 },
+    goldleaf: { n: 'Golden leaf', sell: 34 },
     posy: { n: 'Posy', sell: 22 },
     glassfin: { n: 'Glassfin', sell: 14, fish: 1 },
     ribbon: { n: 'Ribbon minnow', sell: 24, fish: 1 },
@@ -43,6 +44,7 @@ const DAY = (() => {
     s_moonbean: { n: 'Moonbean seeds', buy: 50, seed: 'moonbean' },
     s_cauliflower: { n: 'Coral cauliflower seeds', buy: 70, seed: 'cauliflower' },
     s_berry: { n: 'Pearlberry seeds', seed: 'berry' }, // nobody sells them
+    s_mystery: { n: 'Mystery seed', seed: '?' }, // comes on the wind: js/leap.js
     broth: { n: 'Kelp broth', sell: 24, eat: 22, dish: 1 },
     soup: { n: 'Radish soup', sell: 92, eat: 34, dish: 1 },
     peasoup: { n: 'Sea pea soup', sell: 94, eat: 36, dish: 1 },
@@ -55,7 +57,7 @@ const DAY = (() => {
     bake: { n: 'Cauliflower bake', sell: 370, eat: 60, dish: 1 },
   };
   const ICONS =
-    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod pea tulip s_pea s_tulip peasoup moonbean cauliflower berry s_moonbean s_cauliflower s_berry egg custard dew omelette bake'.split(
+    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod pea tulip s_pea s_tulip peasoup moonbean cauliflower berry s_moonbean s_cauliflower s_berry egg custard dew omelette bake s_mystery goldleaf float'.split(
       ' ',
     );
   const CROPS = { radish: 4, lettuce: 5, potato: 6, pea: 6, tulip: 5, moonbean: 9, cauliflower: 11, berry: 7 }, // watered nights until ripe
@@ -159,6 +161,7 @@ const DAY = (() => {
     crateWorth = () => Object.entries(state.crate).reduce((s, [k, n]) => s + worthOf(k, n), 0);
   /* a seed answers what one asks before buying it */
   const sowing = k => {
+    if (ITEMS[k].seed === '?') return 'Nobody can say what it is, until it sprouts';
     const c = ITEMS[k].seed,
       again = AGAIN[c];
     return `Ripe on day ${state.n + CROPS[c]} if watered daily · ${YIELD[c]} in a bed${again ? `, and again every ${again.nights} days, ${again.times} times` : ''}${c === RICH ? ', and the bed is better afterwards' : ''}${c === GIANT.of ? ' · three side by side on the raft may do something odd' : ''} · sells for ${ITEMS[c].sell} each`;
@@ -277,6 +280,8 @@ const DAY = (() => {
     rowOf = r => (r.beds ? r : house(r)),
     need = b => (!b ? 'sow' : ripe(b) ? 'pull' : b.w ? '' : 'water');
   const first = beds => ['pull', 'water', 'sow'].find(k => beds.some(b => need(b) === k)) || '';
+  /* what a mystery seed becomes: anything of the season, and one time in eight what nobody sells */
+  const riddle = () => (Math.random() < 0.12 ? 'berry' : COMMON[(Math.random() * COMMON.length) | 0]);
   const seeds = () => Object.keys(state.inv).filter(k => ITEMS[k].seed);
   /* what a ripe bed gives goes into the bag. quick: in passing, without a pose */
   const yields = b => (b.g != null ? GIANT.holds : YIELD[b.c]);
@@ -366,7 +371,7 @@ const DAY = (() => {
                   take(seed);
                   const at = state.rich?.indexOf(F.key + i) ?? -1;
                   if (at >= 0) state.rich.splice(at, 1);
-                  B[i] = bed(ITEMS[seed].seed, at >= 0 ? 1 : 0);
+                  B[i] = ITEMS[seed].seed === '?' ? { ...bed(riddle()), q: 1 } : bed(ITEMS[seed].seed, at >= 0 ? 1 : 0);
                   spend(COST.sow);
                   if (F.key === 'field') state.seen.field = 1;
                   host.hit('sow', F.x(i), F.y + 4, { key: F.key + i });
@@ -888,7 +893,9 @@ const DAY = (() => {
         return `<h2>${{ log: state.me?.boat ? `Logbook of the ${state.me.boat}` : 'Logbook', asks: 'Questions', harvest: 'Harvest book', fish: 'Fish book', finds: 'Found by small friends', album: 'Album', people: 'People', pets: 'Pets' }[on]} ${tabs('journal', T)}</h2>${{ log, asks: host.story.page, finds: host.errand.page, album: host.sail.page, harvest, fish: FISH.page, people: host.people, pets: host.company.page }[on]()}`;
       },
       (a, k) =>
-        a === 'names' ? host.opening.names() : void (['come', 'go', 'scarf'].includes(a) && host.company.ask(a, k)),
+        a === 'names'
+          ? host.opening.names()
+          : void (['come', 'go', 'scarf', 'send'].includes(a) && host.company.ask(a, k)),
     );
   }
   /* the one star on the screen: always something that can be done now */
@@ -926,6 +933,8 @@ const DAY = (() => {
       met = all9.filter(id => FRIENDS.rec(id).met).length,
       wreck = host.raft.side(),
       kinds = COMMON.filter(c => state.harvest?.[c]).length;
+    if (host.bird.side()) L.push(host.bird.side());
+    if (host.contest.goal()) L.push(host.contest.goal());
     if (wreck) L.push(wreck);
     else if (met < all9.length) L.push(`Get to know everybody in town · ${met}/${all9.length}`);
     else if (kinds < COMMON.length) L.push(`Harvest every kind of spring · ${kinds}/${COMMON.length}`);
@@ -942,11 +951,17 @@ const DAY = (() => {
     if (state.kitchen === 1) L.push(['star', 'Tobi finishes the kitchen']);
     if (state.raft?.st === 1) L.push(['star', 'Tobi finishes the raft']);
     L.push(...host.hen.waiting());
+    if (host.bird.soon()) L.push(host.bird.soon());
+    if (host.contest.soon()) L.push(host.contest.soon());
     if (trios().length) L.push([GIANT.of, 'Three cauliflowers lean on each other. Leave them, and who knows']);
     if (state.n % 7 === 0 && everyBed().some(b => ripe(b) || (b?.w && b.d === CROPS[b.c] - 1)))
       L.push(['dew', 'Full moon tonight. What is ripe may shine in the morning']);
     for (const b of everyBed())
       if (b && !ripe(b)) {
+        if (b.q) {
+          if (b.w) L.push(['s_mystery', 'The mystery seed may sprout']);
+          continue;
+        }
         const left = CROPS[b.c] - b.d;
         if (b.w && left === 1) c[b.c] = (c[b.c] || 0) + 1;
         else soon[b.c] = Math.min(soon[b.c] || 99, left);
@@ -1027,6 +1042,10 @@ const DAY = (() => {
       if (b && b.w) {
         b.d = Math.min(CROPS[b.c], b.d + 1);
         b.w = false;
+        if (b.q) {
+          delete b.q;
+          odd.push([b.c, `The mystery seed has sprouted: ${ITEMS[b.c].n.toLowerCase()}`]);
+        }
       }
     if (state.kitchen === 1) state.kitchen = 2;
     if (state.n % 7 === 0) odd.push(...moonlight());
@@ -1044,6 +1063,7 @@ const DAY = (() => {
     host.bed();
     host.pip.settle();
     host.cat.settle();
+    host.bird.settle();
     host.hen.settle();
     host.save();
     host.sound('morning');
@@ -1329,6 +1349,7 @@ const DAY = (() => {
       host.raft.fresh();
       host.pip.settle();
       host.cat.settle();
+      host.bird.settle();
       host.hen.settle();
       host.story.fresh();
       host.opening.put();
@@ -1398,6 +1419,9 @@ const DAY = (() => {
     GIANT,
     today,
     dawn,
+    sowing,
+    chosen: name => chosen[name],
+    packets: () => Object.keys(ITEMS).filter(k => ITEMS[k].seed && ITEMS[k].buy),
     get state() {
       return state;
     },

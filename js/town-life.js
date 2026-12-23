@@ -16,6 +16,8 @@ const TOWNSFOLK = {
   mira: { name: 'Mira', house: 'mira', lane: 587.5, pace: 50, up: 21.5 },
   bas: { name: 'Bas', house: 'fisher', lane: 588.5, pace: 74, up: 21 },
   kiki: { name: 'Kiki', house: 'fisher', lane: 589, pace: 80, up: 21 },
+  pell: { name: 'Pell', house: 'pell', lane: 585, pace: 46, up: 24 }, // on the Breakwater: js/breakwater.js
+  ondo: { name: 'Auntie Ondo', house: 'fisher', lane: 586.5, pace: 50, up: 0 }, // every ninth day: js/bird.js. She sleeps on Salma’s floor
 };
 
 /* What is behind a door when one knocks (those one can enter: js/indoors.js). The first line that fits: [who must be home, or '' for nobody, what one hears] */
@@ -208,6 +210,16 @@ const ROUTINE = (() => {
       { at: 16.8, hold: 'boat', do: [ship('bow'), swing(0), at(2170, 1, 16)] },
       { at: 18.4, hold: 'boat', do: [stay('fisher')] },
     ],
+    pell: [
+      { at: 6, hold: '', do: [stay('pell')] },
+      { at: 7, hold: 'broom', do: [into('pell', 2, 'broom'), at(15470, 1, 16, 'sweep'), at(15540, 1, 14, 'sweep')] },
+      { at: 9, hold: '', do: [into('pell', 5, ''), at(15230, -1, 40), at(15560, 1, 26), at(15900, 1, 18)] },
+      { at: 12, hold: 'cup', do: [into('pell', 20, 'cup'), at(15440, 1, 60)] },
+      { at: 14, hold: '', do: [into('pell', 4, ''), at(16360, -1, 34), at(16190, 1, 22), at(15900, -1, 16)] },
+      { at: 18, hold: 'cup', do: [into('pell', 12, 'cup'), at(15610, 1, 60)] }, // he looks up at the light
+      { at: 20.6, hold: '', do: [stay('pell')] },
+    ],
+    ondo: [{ at: 6, hold: '', do: [stay('fisher')] }],
     kiki: [
       { at: 6, hold: '', do: [stay('fisher')] },
       { at: 7.6, hold: '', do: [into('fisher', 3), at(1976, -1, 6), at(1864, 1, 8)] },
@@ -236,6 +248,10 @@ const QUARTERS = [
   [1786, 'tea', 'at the tea house'],
   [2096, 'east', 'at the east end of the quay'],
   [9999, 'park', 'in the little park'],
+  [15440, 'pell', 'by his cottage on the Breakwater'],
+  [15800, 'light', 'at the lighthouse on the Breakwater'],
+  [30000, 'hill', 'on the kite hill, the Breakwater'],
+  [99999, 'park', 'in the little park'],
 ];
 const HOUSE_NAMES = {
   netloft: 'the net loft, far west',
@@ -245,4 +261,5 @@ const HOUSE_NAMES = {
   guild: 'the Beacon Guild',
   fisher: 'the green house, far east',
   mira: 'the upturned boat',
+  pell: 'the cottage on the Breakwater',
 };

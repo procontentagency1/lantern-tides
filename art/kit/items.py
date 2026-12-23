@@ -2,10 +2,12 @@
 Bowls, seed packets, and leafy bunches are families: one row each. ORDER is the order on the sheet and must match ICONS in js/day.js.
 """
 
+import math
+
 from things import *
 from crops import tulip_head, pod, coral
 
-ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod pea tulip s_pea s_tulip peasoup moonbean cauliflower berry s_moonbean s_cauliflower s_berry egg custard dew omelette bake'.split()
+ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod pea tulip s_pea s_tulip peasoup moonbean cauliflower berry s_moonbean s_cauliflower s_berry egg custard dew omelette bake s_mystery goldleaf float'.split()
 
 
 RECIPE = {}  # the drawing alone: art/kit/deep.py paints the same fish larger
@@ -253,6 +255,52 @@ def _(L):
     leaf(L, 15.6, 15, 4.6, -62, 'leaf_green', 0.56, 0.42), leaf(L, 16, 15, 4.6, 58, 'leaf_green', 0.64, 0.42)
     for x in (11, 20):
         L.stroke(f'M{x} 6.500Q{x - 2} 4.500 {x} 3T{x + 0.4} 0.600', 'cloud', 1, 1, 0.6)
+
+
+@item('s_mystery')
+def _(L):
+    """a seed with a sail of down, as the wind carries it"""
+    rays = []
+    for a, b in ((4, 11), (8, 7.4), (12.2, 5.8), (16.6, 5.2), (21, 6), (25, 8), (28.2, 11.6)):
+        rays.append(f'M16 19.600Q{(16 + a) / 2 + (a - 16) * 0.16:.2f} {(19 + b) / 2 + 1.4:.2f} {a} {b}')
+        for t in (-34, 0, 34):
+            r = math.radians(t)
+            x, y = (a - 16) * math.cos(r) - (b - 19.6) * math.sin(r), (a - 16) * math.sin(r) + (b - 19.6) * math.cos(r)
+            k = 2.8 / (x * x + y * y) ** 0.5
+            rays.append(f'M{a} {b}L{a + x * k:.2f} {b + y * k:.2f}')
+    L.stroke(''.join(rays), 'wisteria', 0.34, 2.3, 0.9, False)  # so the down shows on paper too
+    L.stroke(''.join(rays), 'cloud', 1, 1, 1, False)
+    L.stroke('M16 18.600V23', 'bark', 0.4, 1, 1, False)
+    L.shape(hewn('M16 21.600L19 23.400L19.600 26.400L17.800 29.400L16 30.800L14 29L12.600 26L13.400 23.200Z', 0.06, 0.3), 'wisteria', 0.5, form='dome', line=0.6)
+    L.glow('M14.400 24L15.600 23L15.400 27L14.400 26.600Z', 0.9, 0.3, '#fff0d8')
+
+
+@item('goldleaf')
+def _(L):
+    """a leaf that has turned before its time"""
+    d = hewn('M16 2.400L18.600 8L23.600 5.800L22.800 11.400L29.400 11L26.200 15.600L30 19.400L23.400 20.200L22.600 24.600L17.200 22.600L16 26L14.800 22.600L9.400 24.600L8.600 20.200L2 19.400L5.800 15.600L2.600 11L9.200 11.400L8.400 5.800L13.400 8Z', 0.05, 0.28)
+    L.shape(d, 'yellow', 0.66, form='dome', line=0.6, mottle=0.08)
+    k = L.mask(d)
+    L.shape('M16 3L30 12L29 20L16 26Z', 'orange', 0.6, line=0, a=0.4, clip=k)
+    L.stroke('M16 6V30.600', 'copper', 0.5, 1.1, 0.95)
+    for q in ('M16 19L8 13.400M16 15L10.400 8.600M16 19L24 13.400M16 15L21.600 8.600M16 22L8.600 18.600M16 22L23.400 18.600',):
+        L.stroke(q, 'copper', 0.5, 0.7, 0.8, False)
+
+
+@item('float')
+def _(L):
+    """a cork float: red above, cork below, a quill through the middle"""
+    L.stroke('M20.400 1.600L11.200 30.400', 'walnut', 0.24, 2.5, 1, False)
+    L.stroke('M20.400 1.600L11.200 30.400', 'cream', 0.78, 1.3, 1, False)
+    d = hewn('M18.800 6.200L23.400 9L24.200 14.200L21 20.400L14.600 25.200L11.600 24.200L9.600 18.200L11.400 11.600Z', 0.08, 0.4)
+    L.shape(d, 'oak_light', 0.64, form='dome', line=0.7, mottle=0.1)
+    k = L.mask(d)
+    L.shape('M10 1H28V18.500L22.500 17.600L9 13.200Z', 'red_cloth', 0.6, form='dome', line=0.4, clip=k)
+    L.stroke('M10 13.300L23.200 17.700', 'cream', 0.86, 1.7, 1, False)
+    for x, y in ((13, 20), (16, 22), (15.600, 18.400), (12.400, 17.400)):
+        L.shape(oval(x, y, 0.7, 0.5), 'oak', 0.3, line=0)
+    L.glow('M20.600 8.600Q22.400 10.600 21.600 13.400L20.200 12.800Q20.800 10.600 19.600 9.200Z', 0.7, 0.7, '#fff2dc')
+    L.stroke('M11.200 30.400Q15 31.600 19 29.400', 'slate', 0.4, 0.7, 0.9, False)
 
 
 # ---------- seed packets ----------

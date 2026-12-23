@@ -62,6 +62,9 @@ HARBOR = {
 }  # fmt: skip
 
 
+ELSEWHERE = {}  # houses on the islands whose doors people use: art/kit/breakwater.py adds its own
+
+
 # ---------- parts of one building alone ----------
 def bracket(L, x, y, a, w):
     """an iron arm with a curl under it; what hangs from it hangs on two short chains"""
@@ -116,6 +119,17 @@ def shingle(L, x, up, what, a=1):
         for e, m in ((-10, 'yellow'), (10, 'red_cloth')):
             L.stroke(f'M{c + e} {t + 15}V{t + 24}', 'iron', 0.34, 0.9, 1, False)
             fish(c + e, t + 27, 0.56, m)
+    elif what == 'light':  # a lighthouse, and a fish that swims round it
+        d = f'M{c - 7} {t + 34}L{c - 4.500} {t + 11}H{c + 4.500}L{c + 7} {t + 34}Z'
+        back(d), L.shape(d, 'cream', 0.8, line=0.95, form='column')
+        k = L.mask(d)
+        for e in (15, 25):
+            L.shape(rect(c - 9, t + e, 18, 5), 'red_cloth', 0.56, line=0.3, clip=k)
+        L.shape(rect(c - 4, t + 3, 8, 8), 'yellow', 0.8, line=0.8)
+        L.shape(f'M{c - 6} {t + 3.500}L{c} {t - 3}L{c + 6} {t + 3.500}Z', 'red_cloth', 0.5, line=0.8)
+        d = f'M{c - 17} {t + 38}Q{c - 4} {t + 29} {c + 8} {t + 36}L{c + 17} {t + 31}Q{c + 14} {t + 38} {c + 17} {t + 45}L{c + 8} {t + 40}Q{c - 4} {t + 47} {c - 17} {t + 38}Z'
+        back(d), L.shape(d, 'blue', 0.6, line=0.95, form='dome')
+        L.shape(oval(c - 10, t + 37, 1.5, 1.5), 'cream', 0.9, line=0.4)
     elif what == 'radish':
         d = f'M{c - 14} {t + 17}Q{c - 13} {t + 8} {c} {t + 9}Q{c + 13} {t + 8} {c + 14} {t + 17}Q{c + 12} {t + 29} {c + 2} {t + 32}L{c} {t + 40}L{c - 2} {t + 32}Q{c - 12} {t + 29} {c - 14} {t + 17}Z'
         for q in (-50, 0, 48):
@@ -705,7 +719,7 @@ def for_game():
 def doors():
     """[house, x of the left edge, width, height, height of the step, arch?] in the order of img/town_doors.webp. Every door has its hinge at the left; a gate has two leaves"""
     L = []
-    for n, q in HARBOR.items():
+    for n, q in (HARBOR | ELSEWHERE).items():
         L += [[n[2:], q['x'] + o[1], o[2], o[5] if len(o) > 5 else 104, 3, 0] for o in q['open'] if o[0] == 'door']
         L += [[n[2:], q['x'] + a[1] - 31, 62, 106, 2, 74] for a in q.get('add', ()) if a[0] == 'gate']
     return L
@@ -713,7 +727,7 @@ def doors():
 
 def paint_door(n, k=2):
     """two pictures side by side, k pixels a unit: the leaf by itself, and what hangs or grows before it (an awning, a vine, a pot), which stays when it opens"""
-    q = HARBOR['h_' + n]
+    q = (HARBOR | ELSEWHERE)['h_' + n]
     _, x, w, h, step, arch = next(d for d in doors() if d[0] == n)
     x0, y0, x1, y1 = TOWN['h_' + n][0]
     box = (x0, y0 - GROUND, x1, y1 - GROUND)

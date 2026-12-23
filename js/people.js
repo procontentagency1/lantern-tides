@@ -43,6 +43,8 @@ const PEOPLE = (() => {
       inside: f.house, // which house, when he is in one
       depth: 1, // 0 on the quay, 1 behind the door
       high: 0,
+      rise: 0, // a small jump, because the hero jumped: hop counts down to it and through it
+      hop: 0,
       leg: '',
       t: 0,
       left: 0,
@@ -60,7 +62,7 @@ const PEOPLE = (() => {
   const who = id => lives.find(q => q.id === id),
     outside = q => q.st !== 'in' && q.depth < 0.5,
     seen = q => q.st !== 'in' && Math.abs(q.x - camera.x) < viewW / 2 + 80,
-    footY = q => q.lane + (INSIDE - q.lane) * q.depth - q.high,
+    footY = q => q.lane + (INSIDE - q.lane) * q.depth - q.high - q.rise,
     swing = q => (q.st === 'stay' && q.spot?.swing != null ? PARK.SWINGS[q.spot.swing] : null),
     /* he lets go of what he was playing with */
     release = q => {
@@ -277,9 +279,22 @@ const PEOPLE = (() => {
       }
   }
 
+  /* the children jump when he does */
+  const HOP = 0.55;
+  const copy = x => {
+    for (const q of lives)
+      if (q.id === 'kiki' || q.id === 'bas')
+        if (!q.hop && outside(q) && Math.abs(q.x - x) < 170 && /stay|walk/.test(q.st) && !q.high && q.spot?.swing == null && !q.spot?.seat && !q.spot?.act) q.hop = HOP + 0.15 + Math.random() * 0.3; // prettier-ignore
+  };
   /* ---------- how it looks ---------- */
   function move(q, dt) {
     const { body, env } = q;
+    q.hop = Math.max(0, q.hop - dt);
+    const u = q.hop && q.hop < HOP ? 1 - q.hop / HOP : 0;
+    q.rise = calm ? 0 : 4 * u * (1 - u) * 30;
+    body.ground = !u;
+    body.vy = u ? (u - 0.5) * 420 : 0;
+    if (q.hop) q.busy = 0.3;
     if (!q.fig) {
       q.fig = make(q.id);
       carry(q, q.hold);
@@ -477,7 +492,7 @@ const PEOPLE = (() => {
     INDOORS.again(); // whoever was with him in a room
   }
   function update(dt) {
-    if (!TOWN.near() && !INDOORS.now()) {
+    if (!TOWN.near() && !INDOORS.now() && !MOLE.near()) {
       last = -1;
       return;
     }
@@ -605,6 +620,7 @@ const PEOPLE = (() => {
         .filter(q => outside(q) && Math.abs(q.x - x) < 28 && y > footY(q) - 125 * q.size && y < DECK + 10)
         .sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0],
     /* is somebody of this house in, and up? */
+    copy,
     home: (house, id) => lives.some(q => q.st === 'in' && q.inside === house && (!id || q.id === id)),
     lit: house => lives.some(q => q.house === house && q.st === 'in' && q.inside === house && world.hour < q.up && world.hour > 5.5), // prettier-ignore
     /* "by the old steps" */

@@ -49,6 +49,7 @@ addEventListener('keydown', e => {
   if (e.target.closest?.('button') && (e.code === 'Enter' || e.code === 'Space')) return;
   e.preventDefault();
   if (FISH.st && /act|jump/.test(k)) return void (e.repeat || FISH.press(true));
+  if (MOLE.kite && /left|right/.test(k)) return void (e.repeat || MOLE.pull(k === 'left' ? -1 : 1));
   if (!e.repeat) pressKey(k);
 });
 addEventListener('keyup', e => {

@@ -71,6 +71,10 @@ const SCENES = {
   bridge: { n: 'The mended bridge', icon: 'log', say: 'The wood is open: fell a tree, plant a nut in the bare earth, look into the nest, sit on the swing and touch it as it goes forward.', hour: 9, at: 'wood', life: () => ({ n: 5, kitchen: 3, axe: 1, inv: { nut: 2, wood: 2 }, isle: { bridge: 1, t: { 1: [3], 3: [2], 0: [4] } } }) }, // prettier-ignore
   camp: { n: 'A fire on the beach', icon: 'wood', say: 'Evening at Gullrest. Light the fire and sit down on a log.', hour: 19.6, at: 'gullrest', life: () => ({ n: 5, kitchen: 3, inv: { wood: 2 } }) }, // prettier-ignore
   styles: { n: 'Furniture in three styles', icon: 'chair', say: 'Thirty new pieces wait in storage. Open Decorate, pick an old one, then touch a new one: it takes its place.', hour: 10, at: 'bedroom', store: 1, life: () => ({ n: 5, kitchen: 3, coins: 900 }) }, // prettier-ignore
+  ondo: { n: 'A bird with a sentence', icon: 'feather', say: 'Day nine. Auntie Ondo stands before the Guild with her cart, and somebody on her shoulder. Talk to her, then touch the bird and send her off with a present or for seeds. An hour later she is back.', hour: 10, at: 'guild', life: () => ({ n: 9, coins: 300, kitchen: 3, gift: true, page: true, inv: { stew: 1, glass: 2, feather: 1 }, folk: MET() }) }, // prettier-ignore
+  pell: { n: 'Pell keeps the stairs', icon: 'rod', say: 'The Breakwater, nine in the morning. Say hello to Pell twice, and he shows his rods. Ring the bell, fly the kite on the hill, look through the telescope.', hour: 9, at: 'breakwater', life: () => ({ n: 8, coins: 700, kitchen: 3, gift: true, page: true, fish: { rod: 1, float: 0, book: {} }, folk: { ...MET(), pell: undefined } }) }, // prettier-ignore
+  contest: { n: 'The longest fish', icon: 'puffcod', say: 'Day twelve, ten in the morning. Fish from the quay until four; the table tells who leads. Afterwards Percy has something for you.', hour: 10.2, at: 'guild', life: () => ({ n: 12, coins: 100, kitchen: 3, gift: true, page: true, fish: { rod: 1, float: 0, book: { puffcod: [2, 22] } }, seen: { ...AFTER_START.seen, salma: 1, fish: 1 }, folk: MET() }) }, // prettier-ignore
+  leap: { n: 'Reasons to jump', icon: 'goldleaf', say: 'Three wind bells hang in the plane tree. Ring all three, and the wind brings something. Jump twice above Marisol’s awning, and it throws you. Then the cherry tree. A touch does it all as well.', hour: 10, at: 'square', life: () => ({ n: 6, kitchen: 3, gift: true, page: true, inv: { s_mystery: 1 }, folk: MET() }) }, // prettier-ignore
   all: { n: 'Everything open', icon: 'star', say: 'All that exists so far, 2000 coins, and twenty of everything.', hour: 9, at: 'deck', life: () => ({ n: 8, coins: 2000, kitchen: 3, dishes: ['broth', 'soup', 'stew', 'salad', 'chowder'], gift: true, page: true, inv: EVERYTHING(20), seen: { ...AFTER_START.seen, salma: 1 } }) }, // prettier-ignore
 };
 
@@ -114,7 +118,8 @@ const PLACES = () => {
       },
       shell: { n: 'Shell Islet', land: SHELLS.X(440), dock: portX(PORTS.find(q => q.img === 'shell')) },
       hut: { n: 'Wren’s hut, inside', land: 44400, dock: portX(PORTS.find(q => q.img === 'gullrest')) },
-      breakwater: isle('The Breakwater'),
+      breakwater: { n: 'The Breakwater', land: MOLE.X(420), dock: portX(PORTS.find(q => q.img === 'mole')) },
+      hill: { n: 'The kite hill', land: MOLE.X(1000), dock: portX(PORTS.find(q => q.img === 'mole')) },
     },
   };
 };
@@ -145,6 +150,7 @@ function sandGo(k) {
   if (p.over) (DAY.state.isle ??= { t: {} }).bridge = 1; // nobody gets there without it
   PIP.settle();
   CAT.settle();
+  BIRD.settle();
   HEN.settle();
   closeModal();
   moveCamera(0, true);

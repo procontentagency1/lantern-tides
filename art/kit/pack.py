@@ -18,7 +18,7 @@ import raft  # its pictures join BOAT
 from buildings import too_alike
 from check import FLAT_ART, MIXED, judge
 import book, guard
-from creatures import CAT, CATS, CAT_LEGS, HEN, HENS, PIP, SCARF, SCARVES
+from creatures import CAT, CATS, CAT_LEGS, HEN, HENS, PIP, SCARF, SCARVES, WINDBELLS, BIRD
 from crops import CROPS
 from inside import STYLES, empty_room
 import indoors
@@ -26,7 +26,7 @@ from items import ORDER
 from outside import CLOUDS
 from people import everyone
 from together import calm
-import far, gullrest, market, park, shell
+import breakwater, far, gullrest, market, park, shell
 from town import HARBOR, SHARP, TOWN, doors, for_game, paint_door
 from wild import WILD
 from style import MATERIALS
@@ -49,7 +49,7 @@ jars 96.6x27.6,smallcrate 34.5x26.4,globe 23x25.3,can 32.2x23,fruit 27.6x20.7,to
 blueprint 55.2x12.6,plank 85.1x12.6,openbook 29.9x11.5,bread 29.9x10.3
 kettle 26x25,herbs 38x27,candle 15x20,vase 20x33,basket 44x33,telescope 52x76,pippot 35x29
 lampstring 70x34,lampion1 13x21,lampion2 13x21,lampion3 13x21
-longbench 146x52,hookshelf 96x44,birdhouse 40x112,pegs 66x50,lostshelf 74x62,cutlamp 34x42,photoframe 64x46""".replace(
+longbench 146x52,hookshelf 96x44,birdhouse 40x112,pegs 66x50,lostshelf 74x62,cutlamp 34x42,photoframe 64x46,rosette 28x44""".replace(
             '\n', ','
         ).split(
             ','
@@ -187,7 +187,7 @@ def town(P):
         f.write(
             '/* made by art/kit/pack.py. For every town: order is what is painted from back to front: [picture, x, y, width, height in the world, how often it repeats];\n'
             '   doors: [house, x, width, height, step, height of the straight side if it is a gate with two leaves], their pictures on img/town_doors.webp. lamps and windows shine at night. FOLK_ART: one row for every person, his colours and what he wears, and where his parts start on img/people.webp */\n'
-            f'const TOWN_ART = {{ harbour: {json.dumps(for_game() | dict(parts=park.park_game()))}, gullrest: {json.dumps(gullrest.gull_game())}, shell: {json.dumps(shell.shell_game())} }};\nconst FOLK_ART = {json.dumps(folk)};\n'
+            f'const TOWN_ART = {{ harbour: {json.dumps(for_game() | dict(parts=park.park_game()))}, gullrest: {json.dumps(gullrest.gull_game())}, shell: {json.dumps(shell.shell_game())}, mole: {json.dumps(breakwater.mole_game())} }};\nconst FOLK_ART = {json.dumps(folk)};\n'
         )
 
 
@@ -240,6 +240,8 @@ def main():
     save(np.vstack([np.hstack([frame(P[f'c_{k}_{n}']) for n in HEN]) for k in HENS]), 'hen')
     cat_sheet(P)
     save(np.vstack([np.hstack([frame(P[f'c_scarf_{k}_{n}']) for n in SCARF]) for k in SCARVES]), 'scarf')
+    save(np.hstack([frame(P['c_bird_' + n]) for n in BIRD]), 'bird')
+    save(np.hstack([frame(P['c_windbell_' + n]) for n in WINDBELLS]), 'windbell')
     save(np.hstack([frame(P['w_' + n]) for n in WILD]), 'wild')
     for n in PANELS:
         save(frame(P['n_' + n]), 'ui_' + n, 92)

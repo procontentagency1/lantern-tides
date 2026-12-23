@@ -436,6 +436,105 @@ for n, q in SCARVES.items():
         thing(f'c_scarf_{n}_{p}', 40, 40, None, False, 5, 1.16)(lambda L, f=f, q=q: f(L, *q))
 
 
+# ---------- the sea parrot, seen from the side, looking right: js/bird.js joins the parts ----------
+BIRD = 'perch fly head tail wing far'.split()
+
+
+def bird(n):
+    return thing('c_bird_' + n, 40, 40, None, False, 5, 1.16)
+
+
+@bird('perch')
+def _(L):
+    """sits upright on 20, 37; the neck is at 23, 12, the tail hangs from 13, 28"""
+    for x in (18, 22.4):
+        L.stroke(f'M{x} 32.400L{x + 0.8} 36.400M{x - 1.4} 37H{x + 3.4}', 'orange', 0.42, 1.5, 1, False)
+    d = hewn('M23 8.600L28 11.400L30 16.400L29.400 23L26.400 29.400L21.400 33.200L15.600 32.400L12.600 28.400L12.800 21.600L15.400 14.400L18.800 10Z', 0.05, 0.3)
+    L.shape(d, 'red_cloth', 0.6, form='dome', line=0.7, mottle=0.05)
+    k = L.mask(d)
+    tufts(L, k, 26.4, 22, 4.4, 8.6, 'yellow', 0.76, 16, 3)
+    w = hewn('M17.400 13L21.600 14.400L23.400 19L22.200 25L18 30.400L12.200 34.400L8.800 35.200L11 29.400L12.400 22L14.400 16.400Z', 0.05, 0.3)
+    L.shape(w, 'teal', 0.52, form='dome', line=0.65)
+    q = L.mask(w)
+    inside(L, q, 'M13.600 19Q18 22.400 23.400 20', 'yellow', 0.7, 2, 0.95)
+    L.shape('M8 36L12.400 24Q17 27 22 25.400L18 31Z', 'blue', 0.44, line=0, a=0.85, clip=q)
+    for e in ('M14.600 26L11 33.400', 'M17.600 26.600L13.400 32.600', 'M20.200 26.200L17 30.600'):
+        inside(L, q, e, 'blue', 0.18, 0.7, 0.8)
+
+
+@bird('fly')
+def _(L):
+    """the body stretched out in the air: neck at 31, 17, tail from 9, 21, the wings at 21, 17"""
+    L.stroke('M15 25L11.600 27.600M18 25.600L14.800 28.400', 'orange', 0.42, 1.4, 1, False)
+    d = hewn('M8 20.400L13 16.400L20 13.800L27.600 13L33 15L33.400 19.600L29.400 24L22.400 26.600L14.600 25.600L9.600 23.200Z', 0.05, 0.3)
+    L.shape(d, 'red_cloth', 0.6, form='dome', line=0.7, mottle=0.05)
+    tufts(L, L.mask(d), 23.6, 23.4, 8, 3, 'yellow', 0.76, 14, 3)
+
+
+@bird('head')
+def _(L):
+    """turns about 18, 26"""
+    L.shape(hewn('M26.600 15.400L30.600 16L32.800 19L32.400 23.400L30.600 26.200L29.400 23L26 22.400Z', 0.04, 0.24), 'orange', 0.62, form='dome', line=0.6)
+    L.shape(hewn('M25 22.600L29 23L28.600 25.200L25.600 25.400Z', 0.04, 0.24), 'orange', 0.36, line=0.5)
+    d = hewn('M12.600 27.600L11.200 21.600L12.800 15.600L17 11.800L22.600 11.400L26.800 14.400L28.200 19L26.600 23.400L24.400 27.800L18.400 29.400Z', 0.05, 0.3)
+    L.shape(d, 'red_cloth', 0.66, form='dome', line=0.7)
+    k = L.mask(d)
+    L.shape('M9 9H29V13.600Q21 13.400 17.400 17.600Q14.600 20 10 19.600Z', 'blue', 0.5, line=0, a=0.95, clip=k)
+    L.shape(oval(23, 18.6, 3.7, 3.5), 'cream', 0.9, line=0.3)
+    L.shape(hewn('M13.400 15L9.400 11.600L14.600 12L13.400 7.800L18 11.400Z', 0.05, 0.24), 'blue', 0.62, line=0.5)
+
+
+@bird('tail')
+def _(L):
+    """hangs from 20, 5"""
+    for d, m, v in (
+        ('M17.600 5L20.400 5L18.600 20L15.400 31L13.400 20Z', 'blue', 0.4),
+        ('M20.200 5L23 5L25.400 19L23.600 29L20.600 20Z', 'teal', 0.5),
+        ('M18 4.400L22.400 4.400L22.600 22L19.600 37L17 22Z', 'red_cloth', 0.6),
+    ):
+        L.shape(hewn(d, 0.05, 0.3), m, v, form='column', line=0.6)
+
+
+def wing(L, dark):
+    """open and lifted: the shoulder is at 24, 33, and js/bird.js folds it down through the middle"""
+    d = hewn('M20 34.600L28.400 33.400L30 27.600L28 19.600L23 12.600L16 7.400L6.400 3.600L9.200 8.400L6.600 9.600L10.600 13.600L8.600 15.400L12.800 18.800L11.200 21.200L15 24L14.600 27L17.200 29.800Z', 0.05, 0.26)
+    L.shape(d, 'teal', 0.52 - dark, form='dome', line=0.7)
+    k = L.mask(d)
+    L.shape('M4 2L24 12Q17 13.600 17.400 20Q17 26 20 31L15 32L4 14Z', 'blue', 0.46 - dark, line=0, a=0.9, clip=k)
+    for q in ('M9.200 8.400L21.400 17.400', 'M10.600 13.600L21.400 21.600', 'M12.800 18.800L21.600 25.400', 'M15 24L22 28.600'):
+        inside(L, k, q, 'blue', 0.16, 0.8, 0.8)
+    inside(L, k, 'M20.400 11Q27.400 20 26 32', 'yellow', 0.72 - dark, 2, 0.95)
+
+
+bird('wing')(lambda L: wing(L, 0))
+bird('far')(lambda L: wing(L, 0.16))
+
+
+# ---------- wind bells of glass: they hang in the plane tree, and js/leap.js swings them from 13, 0 ----------
+WINDBELLS = 'blue radish yellow'.split()
+
+
+def windbell(L, m):
+    L.stroke('M13 0V9', 'bark', 0.34, 1, 1, False)
+    d = hewn('M13 7.600L17.600 8.800L21 12L22.600 16.400L21.600 20.800L18.400 23.200L7.600 23.200L4.400 20.800L3.400 16.400L5 12L8.400 8.800Z', 0.05, 0.3)
+    L.shape(d, m, 0.68, form='dome', line=0.6)
+    k = L.mask(d)
+    L.shape('M2 17.600Q13 21 24 17.600V24H2Z', m, 0.46, line=0, a=0.55, clip=k)
+    L.stroke('M4 18Q13 21 22 18', 'cream', 0.95, 1, 0.9, False)
+    L.glow('M7.400 12.400L10 10L9.200 16.400L6.600 17Z', 1, 0.3)
+    L.shape(oval(13, 23.4, 6, 1.3), m, 0.3, line=0.4, a=0)
+    L.stroke('M13 19V30', 'linen', 0.5, 0.8, 1, False)
+    L.shape(oval(13, 25.4, 1.7, 1.7), 'brass', 0.66, line=0.4)
+    p = hewn('M9.800 29.600L16 29.200L16.600 42L10.200 42.600Z', 0.05, 0.3)
+    L.shape(p, 'paper', 0.82, form='roll', line=0.5)
+    q = L.mask(p)
+    inside(L, q, 'M9 38.800L18 38.400', m, 0.56, 1.8, 0.9)
+
+
+for n in WINDBELLS:
+    thing('c_windbell_' + n, 26, 44, None, False, 5, 1.1)(lambda L, n=n: windbell(L, n))
+
+
 # ---------- the same crab as an icon, and the print of his claw ----------
 def flip(p):
     """the same path in a mirror that stands at x = 20"""

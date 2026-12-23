@@ -53,7 +53,7 @@ Karena bedanya kecil, memilih benih kembali soal **alasan khususnya** ([SYSTEMS.
 | **Panen satu baris** | Tahan dan berjalan: tiap petikan melompat ke tas dengan nada yang naik |
 | **Raksasa** | Tiga bak sejenis berdampingan (cauliflower, sunmelon, pumpkin): peluang satu dari empat tiap malam saat matang. Isinya lima, dan bisa dipotret untuk Logbook |
 | **Moonlit** | Yang matang saat purnama kadang berkilau: harga dua kali, dan hadiah yang disukai semua orang |
-| **Benih misteri** | Ditemukan saat memungut. Baru ketahuan isinya setelah bertunas |
+| **Benih misteri** ✅ | Terbawa angin, ditangkap dengan melompat (`js/leap.js`). Baru ketahuan isinya setelah bertunas; satu dari delapan adalah mutiara beri, yang tidak dijual siapa pun |
 | **Rekor** | Halaman panen di Logbook, seperti buku ikan: jenis, jumlah, yang terbesar |
 | **Kompos, tiga pilihan** | Bintang lebih tinggi, tumbuh lebih cepat, atau tetap basah dua hari. Satu per bak |
 | **Pergantian musim** | Hari ke-21 ladang berganti. Benih yang tidak sempat matang diberi tahu sebelum dibeli |

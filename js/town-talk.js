@@ -10,6 +10,37 @@
 'use strict';
 
 const LINES = {
+  ondo: {
+    first: 'Ah. The one with the third step. Come here, let her look at you.',
+    say: [
+      ['I sleep on Salma’s floor and I pay in stories. She says I owe her change.'],
+      ['Everything on this cart has been somewhere. That is what you pay for.'],
+      ['In the south they ask me about this harbour. I tell them the lamps are out. I can stop now.', { page: 1 }],
+      ['Nine days I go round, nine harbours. Somebody always asks after Wren.'],
+      ['A cart is a shop that is not afraid of the road.'],
+      ['Does she still snore? In my voice? I do not snore. She made that up.'],
+    ],
+    aside: ['Rare things! Rare where I come from.', 'No, that one bites.'],
+  },
+  pell: {
+    first: 'Pell. I keep the light. It is out, so I keep the stairs. You have Wren’s walk.',
+    say: [
+      ['A hundred and twelve steps. I go up every evening. Somebody has to tell her good night.'],
+      ['The old rod in your boat? I sold it to him. He never paid. He sang instead.'],
+      ['People ask if it is lonely here. Then they stay until dark and forget to ask.'],
+      ['Big fish are like big waves. Let them have the first word.'],
+      ['The kite is anybody’s. The wind is mine. No, that is a joke.', { at: 'hill' }],
+      ['Look long enough through that glass, and it starts looking back.', { at: 'hill' }],
+      ['Listen. When the bell hums and nobody rang it, it rains tomorrow. Sometimes.', { at: 'light' }],
+      ['She was the brightest on the coast. One could read a letter by her in Lantern Harbor.', { at: 'light' }],
+      ['Sweep a wall, and the sea throws more on it. We have an understanding.', { holds: 'broom' }],
+      ['Tea with salt in it. You stop noticing after thirty years.', { holds: 'cup' }],
+      ['Salma’s lamps are on again? I saw a crumb of light, south. I thought it was my eyes.', { page: 1 }],
+      ['Early. Good. The sea tells the truth before nine.', { h: [6, 9] }],
+      ['Stay for the snapper. They come when the sun gets tired.', { h: [14, 18] }],
+    ],
+    aside: ['Evening, old girl.', 'Easy. Easy. Let it run.', 'One hundred and nine. One hundred and ten.'],
+  },
   marisol: {
     first: 'You stand like Wren. As if the floor might move. Coffee?',
     say: [

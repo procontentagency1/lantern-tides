@@ -179,7 +179,7 @@ const PORTS = [
   },
   { name: 'Lantern Harbor', short: 'Lantern Harbor', img: 'harbour', x: -760, y: 60, quay: [-640, 3070] },
   { name: 'Shell Islet', short: '', img: 'shell', x: 7330, y: 60, quay: [7410, 8290], dock: 6330, ground: 'sand' },
-  { name: 'The Breakwater', short: 'Breakwater', img: 'isle_b', x: 15100, y: 60, quay: [15150, 16350], dock: 14330 },
+  { name: 'The Breakwater', short: 'Breakwater', img: 'mole', x: 15060, y: 60, quay: [15150, 16350], dock: 14330 },
 ];
 /* who stands in the older pictures: x, what they say. The people of Lantern Harbor are alive: js/people.js, js/town-life.js, js/town-talk.js */
 const FOLK = [

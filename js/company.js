@@ -184,7 +184,7 @@ const COMPANY = (() => {
       me.hid = clamp((me.hid || 0) + (((o.hide ?? me.hid ?? 0) > 0.5 ? 1 : -1) * dt) / 0.35, 0, 1);
       if ((o.wait = (o.wait || 0) - dt) <= 0) steps.shift();
     }
-    const update = dt => q.friend() && (me.job ? work(dt) : S().home ? stroll(dt) : follow(dt));
+    const update = dt => q.friend() && (me.job ? work(dt) : S().home ? stroll(dt) : (q.follow || follow)(dt));
 
     const tell = other => {
       toast(`${q.name()} comes along.${other ? ` ${other} goes home.` : ''}${DAY.state.seen.pets ? '' : ' The logbook has a page for small friends.'}`, 4); // prettier-ignore
@@ -210,7 +210,7 @@ const COMPANY = (() => {
       if (!q.friend()) return `<div class="hen unmet"><i>?</i><div><h3>Somebody small</h3><small>${q.unmet()}</small></div></div>`; // prettier-ignore
       const home = S().home,
         r = home && roomOf(home.k);
-      return `<div class="hen">${q.face()}<div><h3>${q.name()}</h3><p>${home ? `At home, ${r ? `in the ${ROOMS[r.t].name.toLowerCase()}` : 'on deck'}` : '<b>Walks with you</b>'}</p><small>${q.can}</small></div><div class="do">${DAY.btn(`${home ? 'come' : 'go'} ${q.who}`, home ? 'Come with me' : 'Go home', false, !!home)}</div></div><div class="hues scarves"><div class="hue"><b>Scarf</b><div>${Object.entries(LOOKS.CLOTH).map(([k, v]) => `<button data-a="scarf ${q.who}-${k}" aria-label="scarf: ${k}" aria-pressed="${S().scarf === k}" style="--c:${v}"></button>`).join('')}<button class="word" data-a="scarf ${q.who}-" aria-pressed="${!S().scarf}">None</button></div></div></div>`; // prettier-ignore
+      return `<div class="hen">${q.face()}<div><h3>${q.name()}</h3><p>${home ? `At home, ${r ? `in the ${ROOMS[r.t].name.toLowerCase()}` : 'on deck'}` : '<b>Walks with you</b>'}</p><small>${q.can}</small></div><div class="do">${DAY.btn(`${home ? 'come' : 'go'} ${q.who}`, home ? 'Come with me' : 'Go home', false, !!home)}${q.more?.() || ''}</div></div><div class="hues scarves"><div class="hue"><b>Scarf</b><div>${Object.entries(LOOKS.CLOTH).map(([k, v]) => `<button data-a="scarf ${q.who}-${k}" aria-label="scarf: ${k}" aria-pressed="${S().scarf === k}" style="--c:${v}"></button>`).join('')}<button class="word" data-a="scarf ${q.who}-" aria-pressed="${!S().scarf}">None</button></div></div></div>`; // prettier-ignore
     };
     /* right after a greeting: whether he comes along */
     function option() {
@@ -284,7 +284,7 @@ const COMPANY = (() => {
   /* ---------- a scarf ----------
      On img/scarf.webp: a row for each cloth, and in it the wrap for the cat, the wrap for Pip, and an end that hangs from the knot at 20, 8 */
   const SCARF = 40,
-    WRAP = { cat: 0, pip: 1, end: 2 };
+    WRAP = { cat: 0, pip: 1, end: 2 }; // the bird wears what the cat wears, smaller
   function scarf(c, who, x, y, k = 1, sway = 0) {
     const w = ALL.find(w => w.who === who).scarf(),
       row = Object.keys(LOOKS.CLOTH).indexOf(w);
@@ -294,16 +294,17 @@ const COMPANY = (() => {
     c.translate(x, y);
     c.scale(k, k);
     c.save();
-    c.translate(who === 'cat' ? -6 : 9, who === 'cat' ? 5 : 1.5);
+    c.translate(...(who === 'pip' ? [9, 1.5] : [-6, 5]));
     c.rotate(sway);
     one('end', 20, 8);
     c.restore();
-    one(who, 20, 20);
+    one(who === 'pip' ? who : 'cat', 20, 20);
     c.restore();
   }
   const WORN = {
     cat: 'She looks at it, and then at you. It may stay.',
     pip: 'He turns round twice, to see the back of it.',
+    bird: '“Very smart!” she says, in somebody’s voice.',
   };
   function wear(who, k) {
     const w = ALL.find(w => w.who === who);
@@ -314,7 +315,7 @@ const COMPANY = (() => {
   /* the page in the logbook */
   const page = () =>
     `<p>One small friend walks with you, the others keep house. Touch a friend to pet them and to ask, or choose here.</p>${ALL.map(w => w.card()).join('')}${HEN.card()}`;
-  const ask = (v, who) => (v === 'scarf' ? wear(...who.split('-')) : ALL.find(w => w.who === who)?.call(v === 'come')); // prettier-ignore
+  const ask = (v, who) => (v === 'send' ? BIRD.page() : v === 'scarf' ? wear(...who.split('-')) : ALL.find(w => w.who === who)?.call(v === 'come')); // prettier-ignore
   return {
     walker,
     along,

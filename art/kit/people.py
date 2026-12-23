@@ -93,6 +93,16 @@ PEOPLE = {
         size=0.92, leg=1.0, back=0.98, girth=0.94, broad=0.86, limb=0.88, head=1.0, face=1.0, skin='tan', hair='brown', cut='bob', mood=0.35, brow=0.9,
         top='cream', bib='green', legs='green', scarf='mustard', shoes='tan', lashes=1, freckles=1, hold='bowl', habits=['glance'],
     ),
+    'ondo': dict(  # broad and unhurried, wears the whole south at once
+        size=0.96, leg=0.92, back=1.02, girth=1.26, belly=0.06, broad=1.08, limb=1.08, calf=0.7, head=1.02, face=1.06, skin='deep', hair='grey', cut='bun', mood=0.9,
+        hat=('kerchief', 'mustard'), top='red', long=1, skirt=('plum', 33), shawl='teal', legs='ink', shoes='tan', lashes=1, ring='#f2c14e', stand='hip',
+        habits=['glance', 'fold', 'glance'],
+    ),
+    'pell': dict(  # the keeper: tall, a little bent, yellow oilskin, and a beard one could hide a gull in
+        size=1.0, leg=1.02, back=1.04, girth=1.12, broad=1.08, limb=1.02, calf=0.96, head=1.0, face=1.0, skin='tan', hair='grey', cut='crop', beard=1, moustache=1,
+        mood=0.2, brow=1.1, hat=('cap', 'navy'), top='navy', stripes='white', long=1, coat=('mustard', 26), under='navy', legs='slate', shoes='ink', hold='',
+        habits=['glance', 'stretch', 'glance'],
+    ),
 }  # fmt: skip
 
 

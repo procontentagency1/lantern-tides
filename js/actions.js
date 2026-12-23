@@ -49,7 +49,10 @@ function whatIsHere() {
     return o && { x: player.x, y: player.y, ...o };
   }
   const small =
-    (!FRIENDS.calling() && (PIP.option() || CAT.option())) || PIP.giftNear() || HEN.eggNear() || SURPRISE.option();
+    (!FRIENDS.calling() && (PIP.option() || CAT.option() || BIRD.option())) ||
+    PIP.giftNear() ||
+    HEN.eggNear() ||
+    SURPRISE.option();
   if (small) return small;
   const way = player.on === 'land' || player.ground ? ASHORE.option() : null;
   if (player.on === 'land') {
@@ -67,6 +70,7 @@ function whatIsHere() {
         TOWN.option(player.x) ||
         ISLE.option(player.x) ||
         SHELLS.option(player.x) ||
+        MOLE.option(player.x) ||
         ERRAND.option(player.x),
       q = PEOPLE.near(player.x, INDOORS.now() ? 58 : 34) || (!o && PEOPLE.near(player.x, 34, true));
     /* somebody stands here too: he goes first, unless the hero is right in front of the thing */
@@ -85,7 +89,7 @@ function whatIsHere() {
         ...FRIENDS.offer(q), // with something in his hand he gives it
       };
     if (o) return { x: player.x, y: player.y, ...o };
-    return PIP.nearby() || CAT.nearby();
+    return PIP.nearby() || CAT.nearby() || BIRD.nearby();
   }
   if (player.room) {
     const r = player.room,
@@ -105,7 +109,7 @@ function whatIsHere() {
           player.st = 'walk';
         },
       };
-    return PIP.nearby() || CAT.nearby();
+    return PIP.nearby() || CAT.nearby() || BIRD.nearby();
   }
   if (!player.ground) return null;
   if (way) return way;
@@ -146,7 +150,7 @@ function whatIsHere() {
   }
   return r
     ? { x: player.x, y: player.y, door: true, s: 'Enter the ' + ROOMS[r.t].name.toLowerCase(), f: () => openDoor(r) }
-    : PIP.nearby() || CAT.nearby();
+    : PIP.nearby() || CAT.nearby() || BIRD.nearby();
 }
 const toSalma = () => FRIENDS.offer({ id: 'salma', name: 'Salma', x: DAY.STALL.x });
 const KNOWN = ['marisol', 'tobi']; // Wren wrote about them
@@ -154,6 +158,8 @@ const KNOWN = ['marisol', 'tobi']; // Wren wrote about them
 function greet(f) {
   if (f.say) return void (speech = { x: f.x, y: 456, s: f.say, t: 3.5 });
   if (FRIENDS.rec(f.id).met && STORY.speaks(f)) return;
+  if (f.id === 'ondo' && BIRD.meet()) return;
+  if (f.id === 'percy' && CONTEST.due()) return CONTEST.prize();
   if (PARK.shares(f)) return;
   PEOPLE.greet(f);
   if (f.id === 'salma' && f.spot?.counter) return DAY.people.salma();
@@ -161,6 +167,7 @@ function greet(f) {
   if (INDOORS.now()?.host === f.id) return DAY.people.trade(f.id);
   if (f.id === 'mira' && HEN.sells()) return HEN.shop();
   const s = TALK.line(f);
+  if (!s && f.id === 'pell') return MOLE.shop(); // first a word, then the rods
   if (s) PEOPLE.speak(f, s, Math.max(3.5, 2 + s.length * 0.055));
   updateHud();
 }

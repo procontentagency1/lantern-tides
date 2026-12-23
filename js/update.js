@@ -34,6 +34,9 @@ function update(dt) {
   RAFT.update(dt);
   STORY.update();
   SURPRISE.update(dt);
+  LEAP.update(dt);
+  MOLE.update(dt);
+  CONTEST.update();
   const blown = SAIL.push(); // the sail helps for a moment, and hands her back gently
   ship.v += clamp(ship.thr * 330 * (1 + blown) - ship.v, -dt * 95, dt * (95 + 260 * blown));
   ship.x += ship.v * dt;
@@ -162,6 +165,7 @@ function update(dt) {
   const o = nearbyAction();
   if (held.left || held.right || held.up || held.down || pressed.jump) stopTrip();
   followTrip(dt);
+  LEAP.steer(dt);
   const up = held.up || stick.up,
     down = held.down || stick.down;
   const jog = player.ground && !player.room ? held.run || stick.run : player.jog;
@@ -269,7 +273,7 @@ function update(dt) {
     player.jumps = 2;
     jumpBuffer = 0;
   }
-  if (!held.jump && !stick.jump && player.vy < -190) player.vy = Math.min(-190, player.vy + 2600 * dt);
+  if (!held.jump && !stick.jump && player.vy < -190 && !LEAP.row) player.vy = Math.min(-190, player.vy + 2600 * dt);
   if (pressed.down && player.ground && !player.room && player.on === 'ship' && player.y < DECK - 3) {
     player.drop = 0.2;
     player.ground = false;
@@ -309,6 +313,7 @@ function update(dt) {
     if (p && ax * p.side > 0 && (player.x - p.x) * p.side >= ASHORE.LONG - 15) ASHORE.goAshore();
   } else {
     const floor = PARK.floor();
+    LEAP.bounce(oy);
     if (player.y >= floor) landOn(floor);
     else player.ground = false;
     const room = INDOORS.now(),

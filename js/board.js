@@ -143,6 +143,17 @@ const BOARD = (() => {
       },
     };
   }
+  /* the same, by courier (js/bird.js): paid at once, and the thanks come back with her */
+  function sent(o) {
+    DAY.take(o.k, o.n);
+    S().notes = S().notes.filter(p => p !== o);
+    S().done++;
+    DAY.state.coins += pay(o);
+    DAY.state.day.coins += pay(o);
+    if (FRIENDS.WHO[o.id]) FRIENDS.add(o.id, Math.round(POINTS * 0.6));
+    BAG.drawBelt();
+    return { says: THANKS[o.id] };
+  }
   const left = o => {
     const d = o.to - DAY.state.n;
     return d ? `${d + 1} days left` : 'last day';
@@ -172,5 +183,18 @@ const BOARD = (() => {
     return S().read !== DAY.state.n && notes().length ? 'New notes on the board, on the square' : null;
   }
   const fresh = () => open() && notes().length > 0 && S().read !== DAY.state.n;
-  return { NOTES, THANKS, notes, offer, show, goal, fresh, pay, has, open };
+  return {
+    NOTES,
+    THANKS,
+    notes,
+    offer,
+    show,
+    goal,
+    fresh,
+    pay,
+    has,
+    open,
+    sent,
+    ready: () => (open() ? notes().filter(has) : []),
+  };
 })();

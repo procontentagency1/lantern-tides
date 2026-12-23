@@ -37,7 +37,10 @@ const pictures = read('js/pictures.js')
       Object.keys(JSON.parse(read('js/town-art.js').match(/gullrest: (\{.*\}), shell:/)[1]).parts).map(
         n => 'town_gull_' + n,
       ),
-      Object.keys(JSON.parse(read('js/town-art.js').match(/shell: (\{.*\}) \};/)[1]).parts).map(n => 'town_shell_' + n),
+      Object.keys(JSON.parse(read('js/town-art.js').match(/shell: (\{.*\}), mole:/)[1]).parts).map(
+        n => 'town_shell_' + n,
+      ),
+      Object.keys(JSON.parse(read('js/town-art.js').match(/mole: (\{.*\}) \};/)[1]).parts).map(n => 'town_mole_' + n),
     ),
   deep = Object.keys(JSON.parse(read('js/deep-art.js').match(/= (\{.*\});/)[1])).map(n => 'deep_' + n), // the trial of js/deep.js
   drawn = fs

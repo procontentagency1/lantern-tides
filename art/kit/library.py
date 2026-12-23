@@ -84,6 +84,21 @@ def _(L):
     L.stroke('M16 4V11.6', 'yellow', 0.6, 1, 0.95, False)
 
 
+@thing('rosette', 28, 44)
+def _(L):
+    """first prize: a rosette of blue cloth, two tails, and a brass fish in the middle"""
+    for d, v in (('M11 18L5 41.500L9.600 38.600L12.600 42.800L16 20Z', 0.46), ('M13 20L16 42.800L18.800 38.600L23.400 41.500L17.400 18Z', 0.56)):
+        L.shape(d, 'blue', v, line=0.5, grain=80)
+    import math as m
+    for r, n, v in ((13, 15, 0.48), (9.6, 13, 0.62)):
+        for i in range(n):
+            a, b = 2 * m.pi * i / n, 2 * m.pi * (i + 1) / n
+            c = (a + b) / 2
+            L.shape(f'M14 14L{14 + m.cos(a) * r * 0.93:.2f} {14 + m.sin(a) * r * 0.93:.2f}Q{14 + m.cos(c) * r * 1.1:.2f} {14 + m.sin(c) * r * 1.1:.2f} {14 + m.cos(b) * r * 0.93:.2f} {14 + m.sin(b) * r * 0.93:.2f}Z', 'blue', v + 0.05 * (i % 2), line=0.4)
+    L.shape(oval(14, 14, 6.4, 6.4), 'cream', 0.8, form='dome', line=0.5)
+    L.shape('M9.600 14Q13 10.600 16.600 13.200L19 11.400L18.400 14.200L19 17L16.600 15.200Q13 17.600 9.600 14Z', 'brass', 0.6, form='dome', line=0.4)
+
+
 @thing('photoframe', 64, 46)
 def _(L):
     """a frame with a clean mount; the game lays the photograph in it, 54 by 36 at (5, 5)"""

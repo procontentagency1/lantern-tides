@@ -810,6 +810,8 @@ Semua tanda disembunyikan, kecuali tenaga. **Tidak ada** meteran tali, tombol be
 
 **Dibagi dua, 23 Desember 2026,** supaya yang mahal tidak menahan yang siap: **p1** kucing dan Pip (dibangun, `js/errand.js`), **p2** nuri dan Ondo (sesudahnya, karena sayap dan terbang belum punya rangka).
 
+**p2 dibangun, 23 Desember 2026** (`js/bird.js`). Yang ternyata berbeda: *Fetch* mengambil benih dari Marisol, bukan barang dari peti kapal, karena kapal belum punya peti. Tidak ada daftar kecil dua ketukan; sentuh burungnya, dan halamannya terbuka. Ondo datang tiap hari kesembilan, menginap di rumah Salma, dan gerobaknya memakai penukaran pasar bulan. Mengambil yang terlihat tetapi tidak terjangkau menunggu rute atap (2b).
+
 **Lembar p1:**
 
 | Bagian | Isi |
@@ -941,7 +943,9 @@ Disetujui Ardy, 23 Desember 2026. Setelah rakit. Dimajukan dari babak 3, karena 
 
 Hanya gaya, tidak memberi bonus. Dites: tiap topi dan warna dilihat di semua gerakan, juga dari belakang.
 
-### 2a+b. Lompat yang ada gunanya
+### 2a+b. Lompat yang ada gunanya ✅ bagian 1–3 dibangun
+
+**Yang ternyata berbeda:** loncengnya tiga lonceng angin dari kaca di pohon platan; kalau ketiganya berbunyi dalam 7 detik, angin membawa sesuatu, jadi ada gunanya. Genangan belum ada, karena gimnya belum punya hujan. Lima benda melayang sehari paling banyak, mulai hari ke-2. Bagian 4–6 tetap menunggu 2b.
 
 Disetujui Ardy, 23 Desember 2026. Setelah rakit, sebelum 2a2. Belum dibangun. Sekarang lompat ganda sudah ada, tetapi tidak ada yang membutuhkannya sampai gua di babak 4.
 

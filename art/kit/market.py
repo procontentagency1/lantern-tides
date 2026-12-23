@@ -90,6 +90,33 @@ def _(L):
     paperlamp(L, -40, -90, 8, 'blossom'), paperlamp(L, 40, -88)
 
 
+@apart('m_contest', -66, -128, 66, 6, 84)
+def _(L):
+    """the longest fish: a table with a ruler as long as an eel, a scale, a jar of ribbons, and a pennant"""
+    for x in (-50, 46):
+        L.shape(f'M{x} 0L{x + 3} -40H{x + 8}L{x + 7} 0Z', 'oak', 0.42, line=0.7)
+    L.stroke('M-46 -12H52', 'oak', 0.36, 3.4, 1, False)
+    L.stroke('M-57 0V-122', 'walnut', 0.2, 4.4, 1, False), L.stroke('M-57 0V-122', 'oak', 0.6, 2.8, 1, False)
+    L.shape('M-56 -121Q-40 -125 -24 -117T4 -116L-10 -107L5 -97Q-12 -95 -26 -99T-56 -98Z', 'blue', 0.52, line=0.8, texture=0.08)
+    L.shape('M-46 -110Q-37 -118 -27 -111L-20 -115L-22 -109L-20 -103L-27 -107Q-37 -101 -46 -110Z', 'cream', 0.82, line=0.5)
+    d = 'M-58 -42H56L58 -30Q50 -25 44 -30T30 -30T16 -30T2 -30T-12 -30T-26 -30T-40 -30T-60 -30Z'
+    L.shade(shift(d, 0, 4), 3, 0.4)
+    plank(L, -60, -46, 118, 6, 'oak_light', 0.6, line=0.7)
+    L.shape(d, 'linen', 0.76, line=0.7, texture=0.06)
+    for i in range(7):
+        L.stroke(f'M{-50 + i * 16} -41V-30', 'red_cloth', 0.6, 3, 0.8, False)
+    plank(L, -52, -51, 74, 5, 'yellow', 0.66, line=0.6, veins=False)
+    for i in range(15):
+        L.stroke(f'M{-49 + i * 5} -51V{-47.5 if i % 5 else -46}', 'ink', 0.3, 0.8, 0.9, False)
+    fish_ = 'M-42 -56Q-24 -67 -4 -58L8 -64L6 -56L8 -49L-4 -54Q-24 -47 -42 -56Z'
+    L.shape(fish_, 'sage', 0.5, form='dome', line=0.8, mottle=0.12)
+    L.shape(oval(-35, -57.5, 1.6, 1.6), 'cream', 0.9, line=0.5)
+    L.stroke('M-29 -61Q-26 -56 -29 -52', 'ink', 0.4, 0.9, 0.8, False)
+    L.shape('M30 -47V-62Q30 -65 33 -65H45Q48 -65 48 -62V-47Z', 'glass' if 'glass' in MATERIALS else 'cloud', 0.6, line=0.7, a=0.85)
+    for a, m in ((33, 'blue'), (38, 'red_cloth'), (43, 'yellow')):
+        L.stroke(f'M{a} -49Q{a - 3} -58 {a + 1} -68Q{a + 6} -73 {a + 3} -66', m, 0.6, 2.6, 1, False)
+
+
 for n_, m_ in (('m_lamp', 'lampshade'), ('m_lamp2', 'orange'), ('m_lamp3', 'blossom')):
 
     def _(L, m=m_):
@@ -99,7 +126,7 @@ for n_, m_ in (('m_lamp', 'lampshade'), ('m_lamp2', 'orange'), ('m_lamp3', 'blos
     apart(n_, -11, 0, 11, 25, 83)(_)
 
 
-SHARP |= {'m_swap': 1.6, 'm_flowers': 1.6}
+SHARP |= {'m_contest': 1.6, 'm_swap': 1.6, 'm_flowers': 1.6}
 
 if __name__ == '__main__':
     k = float(next((a[2:] for a in sys.argv if a.startswith('k=')), 2))

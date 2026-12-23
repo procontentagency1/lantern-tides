@@ -332,7 +332,7 @@ const SAIL = (() => {
             HERO.act('sit');
             sat = 0.001;
             SOUND.play('chair', { vol: 0.6 });
-            for (const q of [CAT, PIP]) q.WALK.come?.();
+            for (const q of [CAT, PIP, BIRD]) q.WALK.come?.();
             meet('bow', 'Nothing to do here but look. It gives a little energy back.');
           },
         }

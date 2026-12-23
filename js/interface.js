@@ -46,6 +46,7 @@ function openPanel(html, f, close) {
   PEOPLE.portraits(m);
   HEN.portraits(m);
   CAT.portraits(m);
+  BIRD.portraits(m);
   ERRAND.portraits(m);
   for (const q of m.querySelectorAll('canvas[data-pip]')) PIP.portrait(q);
   m.onclick = e => {
