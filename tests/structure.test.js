@@ -37,6 +37,7 @@ const pictures = read('js/pictures.js')
       Object.keys(JSON.parse(read('js/town-art.js').match(/gullrest: (\{.*\}), shell:/)[1]).parts).map(
         n => 'town_gull_' + n,
       ),
+      Object.keys(JSON.parse(read('js/town-art.js').match(/shell: (\{.*\}) \};/)[1]).parts).map(n => 'town_shell_' + n),
     ),
   drawn = fs
     .readdirSync(path.join(ROOT, 'img'))

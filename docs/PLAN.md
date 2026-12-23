@@ -428,6 +428,41 @@ Disetujui lewat urutan babak 1 dan perintah Ardy, 23 Desember 2026, untuk terus 
 
 **Dites:** tiap bab terbuka sekali dan pada waktunya, juga untuk pemain yang lambat · simpanan lama tetap terbuka dan tidak menerima semua bab sekaligus · permintaan selalu bisa dipenuhi · percakapan dengan ketukan dan papan ketik.
 
+### 2a. Memancing, Pell, dan lomba
+
+Lembar ini ditulis agen pada 23 Desember 2026 dengan izin Ardy untuk memutuskan sendiri. Dibangun dalam tiga bagian; tiap bagian disimpan sendiri dan bisa dinilai sendiri.
+
+**Yang dikejar:** "satu lemparan lagi". Ikan kecil hampir selalu dapat, ikan besar membuat jantung berdebar, dan tidak ada yang hilang kalau lepas.
+
+#### 2a1. Memancing (`js/fish.js`)
+
+| Hal | Isinya |
+|---|---|
+| **Di mana** | Dari geladak saat kapal diam atau pelan, dan dari tepi dermaga serta pantai. Bayangan ikan terlihat di air: sentuh bayangannya, dan dia melempar ke sana |
+| **Menunggu** | Pelampung digigit satu sampai tiga kali kecil, lalu tenggelam. Sentuh saat tenggelam. Terlalu cepat hanya membuat ikannya kembali sebentar lagi |
+| **Menarik** | Tahan untuk menggulung. Saat ikan melawan, talinya memerah: lepas dulu. Ikan biasa tidak pernah memutus tali |
+| **Sembilan ikan** | Menurut tempat dan jam. Nama dan sifatnya dari Halcyon, milik Ardy sendiri |
+| **Buku ikan** | Halaman di Logbook: bayangan sampai tertangkap, petunjuk tempat dan jam, ukuran terbesar |
+| **Dua masakan** | Ikan bakar dan pai ikan |
+| **Tenaga** | 2 per lemparan yang mendapat ikan. Lepas tidak memakan tenaga |
+
+#### 2a2. Breakwater dan Pell
+
+| Hal | Isinya |
+|---|---|
+| **Breakwater dilukis ulang** | Pemecah gelombang dari granit, mercusuar putih yang padam, pondok Pell beratap rumput, bukit angin. Gambar lama dihapus |
+| **Pell** | Penjaga suar. Memberi joran lama Kakek saat pertama bertemu. Menjual umpan dan joran yang lebih baik |
+| **Layang-layang** | Di bukit: sentuh kiri atau kanan supaya dia menukik dan berputar |
+| **Teropong** | Satu pandangan sehari: paus, perahu Salma, cahaya di laut |
+
+#### 2a3. Lomba
+
+Hari ke-14, lalu tiap 28 hari, jam 10 sampai 16, di dermaga Lantern Harbor. Yang diukur ikan terpanjang. Semua yang ikut mendapat sesuatu; juara mendapat pita untuk dipajang. Tanpa uang pendaftaran dan tanpa taruhan.
+
+**Tidak termasuk:** ikan legenda (babak cuaca), perangkap dan umpan aroma (2b), hati dan kisah Pell (2b), menyalakan suar (2d).
+
+**Dites:** tiap ikan bisa didapat di tempat dan jam yang ditulis bukunya · tarik-ulur menang dengan jari yang sabar, dan ikan biasa tidak pernah lepas karena tali putus · papan ketik dan sentuhan · simpanan lama terbuka tanpa joran · peserta lomba menurut benih hari, jadi tidak bisa diulang dengan memuat simpanan.
+
 ### Dites
 
 - Turun dan kembali di kelima tempat, di empat ukuran layar, dengan ketukan dan papan ketik. Pip tidak tertinggal.
