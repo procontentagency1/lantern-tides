@@ -42,7 +42,7 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 | Babak | Rilis | Lulus kalau |
 |---|---|---|
 | **1. Tujuh hari** | **1a** suara, rasa kena, dan Pip · **1a2** langit dan laut hidup *(dibangun)* · **1a3** kapal dilukis ulang *(dibangun)* · **1b** turun ke darat sebagai layar sendiri, lalu tas, sabuk, kapak, Gullrest · **1c** cerita hari 1–7, papan permintaan, enam kejutan, kolam Shell Islet, pasar purnama | Setelah hari 7, Ardy membuka hari 8 tanpa disuruh |
-| **2. Suar pertama** | **2a** memancing, Pell, lomba *(2a1 dibangun)* · **2a+** pesan yang tidak menutupi, bisa dipasang, muat bertahap · **2a+c** rakit, ladang, Puffhen, pengaduk · **2a+d** lemari sederhana · **2a+b** lompat yang ada gunanya · **2a++** dapur level 2 · **beres-beres** · **2b** hati, dua belas kisah, keahlian, bensin dan Turbo · **2d** adopsi, Flower Festival, suar dan jalurnya yang gratis bensin, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
+| **2. Suar pertama** | **2a** memancing, Pell, lomba *(2a1 dibangun)* · **2a+** pesan yang tidak menutupi, bisa dipasang, muat bertahap · **2a+c** rakit, ladang, Puffhen, pengaduk · **2a+e** berlayar karena enak · **2a+d** lemari sederhana · **2a+b** lompat yang ada gunanya · **2a++** dapur level 2 · **beres-beres** · **2b** hati, dua belas kisah, keahlian, bensin dan Turbo · **2d** adopsi, Flower Festival, suar dan jalurnya yang gratis bensin, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
 | **3. Rumahku** | **Tiga level tiap ruangan** (DESIGN 7.5) · Cat, motif, lukisan · Tinker dan mesin · kambing · ruangan tambahan dan palka · baju | Kapalmu berbeda dari kapal orang lain |
 | **4. Di bawah tebing** | Gua 10 lantai, dua senjata, pandai besi, alat Tembaga, Refit pertama | "Satu lantai lagi" |
 | **5. Musim panas dan Fernwick** | Musim berganti, delapan tanaman, suar kedua, dua festival, penumpang Nell | Pergantian musim ditunggu |
@@ -494,6 +494,28 @@ Dites: simpanan lama terbuka, bak yang sedang tumbuh tetap tumbuh, harga di waru
 ### 2a+c. Rakit, ladang, Puffhen, dan kucing Kakek
 
 Urutannya disetujui Ardy, 23 Desember 2026: langsung setelah 2a+. Isi dan angkanya di [FARM.md](FARM.md), kucingnya di [SYSTEMS.md](SYSTEMS.md) bagian 8. Lembar lengkapnya ditulis sebelum dibangun.
+
+### 2a+e. Berlayar karena enak
+
+Disetujui Ardy, 23 Desember 2026. Setelah rakit, tidak menunggu 2b. Lembar lengkapnya, dengan teks dan angkanya, ditulis sebelum dibangun.
+
+**Masalahnya:** lautnya sudah hidup, tetapi tangan pemain menganggur sampai tiba. **Yang dikejar:** gerakannya enak, ada yang ditemukan, dan kapalnya terasa rumah.
+
+| Bagian | Isinya | Kapan |
+|---|---|---|
+| **Angin dan rantainya** | Garis angin terlihat. Buka layar saat lewat, kapal melesat gratis. Berturut-turut menambah nada musik satu per satu. Putus tidak ada ruginya | Rilis ini, paling penting |
+| **Ombak besar** | Ketuk di puncaknya untuk meluncur | Rilis ini |
+| **Peluit kapal** | Perahu lain membalas, lumba-lumba datang | Rilis ini |
+| **Album laut** | Memotret paus, pelangi, atau bulan di air. Fotonya dipajang di dinding | Rilis ini |
+| **Duduk di haluan** | Kaki menjuntai, minum teh, kucing ikut duduk, kamera menjauh pelan | Rilis ini |
+| **Merapat mulus** | Pujian kecil | Rilis ini |
+| **Sesuatu di cakrawala** | Siluet pulau kecil, perahu mogok, rakit kosong. Mampir atau lewat | 2b |
+| **Laut yang berbeda tiap hari** | Jalur berpendar, kawanan ubur-ubur, hamparan bunga, hanya hari itu | 2b |
+| **Lagu laut Kakek** | Potongannya di dalam botol, dinyanyikan di kemudi | 2b |
+
+**Aturan:** "Sail here" selalu cukup, kemudi sendiri lebih cepat dan lebih kaya · tidak ada hukuman · paling banyak dua hal menarik terlihat bersamaan, dan laut kosong sesekali tetap boleh.
+
+**Dites:** tangkapan angin dengan sentuhan dan papan ketik · foto tersimpan di simpanan lama dan baru · kapal dengan rakit tetap enak dikemudikan · waktu menggambar sebelum dan sesudah. **Lulus kalau** Ardy berlayar memutar hanya karena enak.
 
 ### 2a+d. Lemari sederhana
 

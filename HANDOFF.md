@@ -46,6 +46,7 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
 - [x] **2a1** fishing (sheet in `docs/PLAN.md`)
 - [ ] **2a+, next** (sheet in `docs/PLAN.md`): 1. a message never covers the sign of an action, 2. the game can be installed, 3. pictures load by place, 4. fish and garden in balance (`docs/FARM.md`). **Ardy said: plan only for now, build when he says so**
 - [ ] **2a+c** the raft, its field, the first Puffhen (`docs/FARM.md`), and Wren's cat as the companion from day one, with Pip found on day 6 (`docs/SYSTEMS.md` 8), right after 2a+
+- [ ] **2a+e** sailing for its own sake: wind, whistle, album, a seat at the bow (sheet in `docs/PLAN.md`)
 - [ ] **2a+d** a simple wardrobe, and a scarf for the cat (sheet in `docs/PLAN.md`)
 - [ ] **2a+b** reasons to jump, and a touch that jumps by itself (sheet in `docs/PLAN.md`)
 - [ ] **2a2** the Breakwater painted anew, Pell, kite, telescope. Started on the branch `claude/breakwater`: the kit file for the Breakwater (all pictures done and good) and Pell's row in `art/kit/people.py`. Missing: its pictures in pack.py, pictures.js, and data.js, a script for the place like `js/shell.js`, Pell's day and lines, `PEOPLE.update` out there, tests. Remove `img/isle_b.webp` then
