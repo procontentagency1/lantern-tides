@@ -8,10 +8,10 @@ const TOWN = (() => {
     FINGER = 34;
   const near = () => camera.x > A.ends[0] - 1200 && camera.x < A.ends[1] + 1200;
   /* the left and the right end of a port in the world */
-  const ends = q => (q.img === 'harbour' ? A.ends : [q.x, q.x + images[q.img].width]);
+  const ends = q => TOWN_ART[q.img]?.ends ?? [q.x, q.x + images[q.img].width];
   function drawPort(c, q, L, R) {
-    if (q.img !== 'harbour') return c.drawImage(images[q.img], q.x, q.y);
-    for (const [n, x, y, w, h, times = 1] of A.order)
+    if (!TOWN_ART[q.img]) return c.drawImage(images[q.img], q.x, q.y);
+    for (const [n, x, y, w, h, times = 1] of TOWN_ART[q.img].order)
       for (let i = 0; i < times; i++) {
         const a = x + i * w;
         if (a < R && a + w > L) c.drawImage(images[n], a, y, w + (times > 1 ? 0.6 : 0), h); // a hair wider, so no seam shows

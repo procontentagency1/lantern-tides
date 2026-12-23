@@ -137,11 +137,14 @@ STAGE.sheet('quay', {
   flat: true,
   loose: true,
   margin: 0.1,
-  where: V => (inSight(V).length ? across(DECK - 170, DECK + 12) : null),
+  where: V =>
+    inSight(V).length ? across(DECK - (ISLE.near() ? 400 : 170), ISLE.near() ? SHORE + 4 : DECK + 12) : null, // whole trees stand on Gullrest
   key: () => DAY.state.n + '' + DAY.state.page,
   every: 0.066,
+  always: () => ISLE.near() && ISLE.moving(),
   paint(c, L, U, R) {
     TOWN.draw(c, L, R, time);
+    ISLE.draw(c, L, R, time);
     DAY.drawLand(c, L, R, time);
   },
 });
@@ -372,11 +375,12 @@ function people(place, here, room, extra = {}) {
       if (!here() || arranging || (room && decorZone) || player.on !== on) return null;
       const [x, y] = o(),
         X = x + player.x,
-        Y = y + player.y;
+        Y = y + player.y,
+        swung = SWING.mine() ? 90 : 0;
       return {
-        x0: X - 100,
+        x0: X - 100 - swung,
         y0: Y - 190,
-        x1: X + 100,
+        x1: X + 100 + swung,
         y1: Y + Math.max(40, HERO.s.ground - player.y + 12),
         dx: X,
         dy: Y,
@@ -814,6 +818,10 @@ function paintLight(c, L, U, R, B) {
       if (x > ex && x < ey) bulbs.push([x, y, n * WINDOW, false]);
     }
   }
+  if (ISLE.near()) {
+    for (const [x, y] of ISLE.A.lamps) if (!hidden(x, y)) lamp(x, y, 72, n);
+    for (const [x, y] of ISLE.lamps()) if (!hidden(x, y)) lamp(x, y, 190, n);
+  }
   if (DAY.stallOpen()) for (const d of [-46, 0, 46]) lamp(DAY.STALL.x + d, DECK - 95, 70, n);
 }
 
@@ -934,7 +942,7 @@ function signsNow(V) {
       !atHelm()
         ? [o.x + (player.on === 'ship' ? ship.x : 0), o.y - 142, touch ? '' : 'E', o.s]
         : null,
-    busy = arranging || (trip && !calm) || FEEL.flights.length > 0 || fade > 0;
+    busy = arranging || (trip && !calm) || FEEL.flights.length > 0 || FRIENDS.rising.length > 0 || fade > 0;
   if (!label) {
     actionChip = null;
     signTurn++; // the next one is painted anew, and with it the place that answers a finger
@@ -954,7 +962,10 @@ function signsNow(V) {
   return {
     label,
     way,
-    band: arranging || FEEL.flights.length || fade > 0 ? [-FAR, FAR] : [Math.min(...Y), Math.max(...Y)],
+    band:
+      arranging || FEEL.flights.length || FRIENDS.rising.length || fade > 0
+        ? [-FAR, FAR]
+        : [Math.min(...Y), Math.max(...Y)],
     busy: !!busy,
     key: [
       signTurn,
@@ -974,6 +985,7 @@ function paintSigns(c, L, U, R, B) {
       k = screenW / innerWidth / scale;
     FEEL.draw(c, ship.x, ship.bob, { x: view0.L + (q.left + q.width / 2) * k, y: view0.U + (q.top + q.height / 2) * k }, 22 * k); // prettier-ignore
   }
+  FRIENDS.draw(c);
   if (arranging) drawArrange();
   else {
     drawTapMarker();

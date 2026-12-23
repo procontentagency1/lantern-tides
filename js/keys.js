@@ -29,12 +29,23 @@ addEventListener('keydown', e => {
   const k = KEY_MAP[e.code];
   if (PANEL_KEYS[e.code] && !e.ctrlKey && !e.metaKey && !e.altKey && $('modal').hidden && !arranging && !decorZone)
     return PANEL_KEYS[e.code]();
+  if (
+    /^Digit[1-8]$/.test(e.code) &&
+    !e.ctrlKey &&
+    !e.metaKey &&
+    !e.altKey &&
+    $('modal').hidden &&
+    !arranging &&
+    !decorZone
+  )
+    return BAG.choose(BAG.belt()[e.code[5] - 1]);
   if (!k || e.ctrlKey || e.metaKey || e.altKey) return;
   if (!$('modal').hidden) {
     if (k === 'esc') closeModal();
     return;
   }
   if (k === 'esc' && !$('menu').hidden) return closeMenu();
+  if (k === 'esc' && BAG.shown()) return BAG.show(false);
   if (e.target.closest?.('button') && (e.code === 'Enter' || e.code === 'Space')) return;
   e.preventDefault();
   if (!e.repeat) pressKey(k);

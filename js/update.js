@@ -23,6 +23,7 @@ function update(dt) {
   /* ship */
   ASHORE.update(dt);
   TOWN.update(dt);
+  ISLE.update(dt);
   INDOORS.update(dt);
   PEOPLE.update(dt);
   VOYAGE.update();
@@ -292,7 +293,8 @@ function update(dt) {
         ? { quay: [room.x0 + 12, room.x1 - 12] }
         : quayAt(player.x) ||
           PORTS.reduce((a, b) => (Math.abs(portX(a) - player.x) < Math.abs(portX(b) - player.x) ? a : b));
-    player.x = clamp(player.x, q.quay[0] + 14, q.quay[1] - 14);
+    const [a, b] = ISLE.bounds(q.quay, player.x);
+    player.x = clamp(player.x, a + 14, b - 14);
   }
   if (
     !player.room &&

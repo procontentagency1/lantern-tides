@@ -72,6 +72,18 @@ test('pip', async (t, open) => {
   if (process.env.V) console.log('  he came after', (await E(() => Date.now())) - from[0], 'ms, from', from.slice(1));
   ok(came, 'he comes into the room');
   await E(() => (game.DAY.state.pip.fed = game.DAY.state.n));
+  ok(
+    await E(() => {
+      DAY.give('glass');
+      BAG.hold('glass');
+      Object.assign(PIP.me, { x: player.x + 20, y: player.y });
+      const o = PIP.nearby();
+      o?.f();
+      BAG.hold('glass');
+      return /Show Pip/.test(o?.s) && DAY.has('glass') > 0;
+    }),
+    'he is shown what the hero holds, and hands it back',
+  );
   await tapPip();
   await wait(300);
   const chip = await E(() => nearbyAction()?.s);

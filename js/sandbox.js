@@ -27,6 +27,10 @@ const SCENES = {
   star: { n: 'A falling star', icon: 'star', say: 'A clear night, a large moon, a small boat with a lantern. Touch what you see.', hour: 22, at: 'helm', life: () => ({ n: 2 }), sky: { x: 4200, call: ['sail'], star: true } }, // prettier-ignore
   home: { n: 'Lights at home', icon: 'coin', say: 'Night on deck. The windows show your own rooms: go in, put out a lamp, move something, and look again from outside.', hour: 21, at: 'deck', life: () => ({ n: 2, kitchen: 3 }) }, // prettier-ignore
   tower: { n: 'A taller house', icon: 'wood', say: 'Another arrangement, three floors high. Move the rooms in Arrange: the roofs follow. Touch the chimney.', hour: 15, at: 'deck', life: () => ({ n: 2, kitchen: 3 }), rooms: 'workshop 0 0,ladder 5 0,library 6 0,kitchen 0 1,ladder 5 1,storeroom 6 1,bedroom 0 2' }, // prettier-ignore
+  present: { n: 'A gift in his hands', icon: 'heart', say: 'Touch the bag once: the belt. Choose something, and he holds it. Then touch somebody, or put it on a table. A second touch on the bag opens the whole bag.', hour: 10, at: 'marisol', life: () => ({ n: 3, kitchen: 3, inv: { glass: 1, soup: 1, clam: 3, radish: 4, scrap: 2, stew: 1 } }) }, // prettier-ignore
+  axe: { n: 'The axe in the stump', icon: 'axe', say: 'Gullrest, the beach. Pull the axe out, fell the two trees on this side, and mend the bridge.', hour: 9, at: 'gullrest', life: () => ({ n: 3 }) }, // prettier-ignore
+  bridge: { n: 'The mended bridge', icon: 'log', say: 'The wood is open: fell a tree, plant a nut in the bare earth, look into the nest, sit on the swing and touch it as it goes forward.', hour: 9, at: 'wood', life: () => ({ n: 5, axe: 1, inv: { nut: 2, wood: 2 }, isle: { bridge: 1, t: { 1: [3], 3: [2], 0: [4] } } }) }, // prettier-ignore
+  camp: { n: 'A fire on the beach', icon: 'wood', say: 'Evening at Gullrest. Light the fire and sit down on a log.', hour: 19.6, at: 'gullrest', life: () => ({ n: 5, inv: { wood: 2 } }) }, // prettier-ignore
   styles: { n: 'Furniture in three styles', icon: 'chair', say: 'Thirty new pieces wait in storage. Open Decorate, pick an old one, then touch a new one: it takes its place.', hour: 10, at: 'bedroom', store: 1, life: () => ({ n: 5, kitchen: 3, coins: 900 }) }, // prettier-ignore
   all: { n: 'Everything open', icon: 'star', say: 'All that exists so far, 2000 coins, and twenty of everything.', hour: 9, at: 'deck', life: () => ({ n: 8, coins: 2000, kitchen: 3, dishes: ['broth', 'soup', 'stew', 'salad', 'chowder'], gift: true, page: true, inv: EVERYTHING(20), seen: { ...AFTER_START.seen, salma: 1 } }) }, // prettier-ignore
 };
@@ -58,7 +62,13 @@ const PLACES = () => {
     },
     'Along the coast': {
       fernwick: isle('Fernwick'),
-      gullrest: isle('Gullrest Islet'),
+      gullrest: { n: 'Gullrest, the beach', land: ISLE.X(500), dock: portX(PORTS.find(q => q.img === 'gullrest')) },
+      wood: {
+        n: 'Gullrest, the wood',
+        land: ISLE.X(1010),
+        dock: portX(PORTS.find(q => q.img === 'gullrest')),
+        over: 1,
+      },
       shell: isle('Shell Islet'),
       breakwater: isle('The Breakwater'),
     },
@@ -88,6 +98,7 @@ function sandGo(k) {
     player.x = q.x + q.w / 2;
     landOn(roomY(p.room));
   } else player.x = p.land ?? p.deck;
+  if (p.over) (DAY.state.isle ??= { t: {} }).bridge = 1; // nobody gets there without it
   PIP.settle();
   closeModal();
   moveCamera(0, true);

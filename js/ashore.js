@@ -15,8 +15,10 @@ const ASHORE = (() => {
       [1, bowX()],
       [-1, sternX],
     ]) {
-      const port = quayAt(at + x + side * (LONG - 10));
-      if (port) return { side, x, port, land: clamp(at + x + side * LONG, port.quay[0] + 60, port.quay[1] - 60) };
+      const port = quayAt(at + x + side * (LONG - 10)),
+        [a, b] = port ? ISLE.moorings(port) : [];
+      if (port && at + x + side * (LONG - 10) < b)
+        return { side, x, port, land: clamp(at + x + side * LONG, a + 60, b - 60) };
     }
     return null;
   }
@@ -25,8 +27,9 @@ const ASHORE = (() => {
     if (!docked() || onLand() || plank()) return;
     const q = PORTS.find(q => q.quay[0] - 240 < ship.x + bowX() && q.quay[1] + 240 > ship.x + sternX);
     if (!q) return;
-    const bow = q.quay[1] - 80 - bowX() - LONG, // farthest right with the bow still at the quay
-      stern = q.quay[0] + 80 - sternX + LONG,
+    const [a, b] = ISLE.moorings(q),
+      bow = b - 80 - bowX() - LONG, // farthest right with the bow still at the quay
+      stern = a + 80 - sternX + LONG,
       d = Math.abs(bow - ship.x) < Math.abs(stern - ship.x) ? bow - ship.x : stern - ship.x;
     ship.x += Math.sign(d) * Math.min(Math.abs(d), 55 * dt);
   }

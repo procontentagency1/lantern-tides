@@ -153,7 +153,32 @@ const PIP = (() => {
     saveGame();
   }
   /* what a tap on him, or E beside him, does */
-  const doing = () => ({
+  /* he holds something out: Pip takes it between two claws, turns it round, and hands it back. He is a crab of principles */
+  const THINKS = {
+    clam: 'Pip knocks on it, and waits politely. Nobody is home.',
+    glass: 'He looks at you through it. One of his eyes is green now, and enormous.',
+    feather: 'It tickles. He sneezes, and pretends that was the feather.',
+    nut: 'He tries it on. It is much too small a house.',
+    log: 'Pip lifts one end. He would like you to have seen that.',
+    wood: 'He taps it twice. Ship’s wood. He approves.',
+    scrap: 'Pip salutes it. Metal always gets a salute.',
+    mushroom: 'He stands under it. It is not raining, but one never knows.',
+    dish: 'Both claws go up. Then he remembers his manners, and gives it back.',
+    seed: 'He counts them. All there. He counts them again.',
+    '': 'Pip turns it round, looks at the back, and hands it over again. It passes.',
+  };
+  const shown = k => ({
+    s: `Show Pip the ${DAY.ITEMS[k].n.toLowerCase()}`,
+    act: 'offer',
+    aim: { x: me.x, y: me.y - 24 },
+    f: () => {
+      me.hop = 1;
+      SOUND.play('pip_click');
+      toast(THINKS[k] || THINKS[DAY.ITEMS[k].dish ? 'dish' : k.startsWith('s_') ? 'seed' : ''], 4);
+    },
+  });
+  const doing = () => (friend() && BAG.held() && !(hungry() && DAY.has('kelp')) ? shown(BAG.held()) : petting());
+  const petting = () => ({
     s: hungry() && DAY.has('kelp') ? 'Give Pip some kelp' : S().st === 2 ? 'Look at the crab' : 'Pet Pip',
     act: 'pet',
     aim: { x: me.x, y: me.y - 24 },
@@ -204,7 +229,7 @@ const PIP = (() => {
   }
   /* the last thing the action key offers, so he is never in the way of a door or a stove */
   const nearby = () =>
-    awake() && Math.abs(player.x - me.x) < 60 && Math.abs(player.y - me.y) < 12 && (S().st === 2 || S().pet !== DAY.state.n || (hungry() && DAY.has('kelp'))) // prettier-ignore
+    awake() && Math.abs(player.x - me.x) < 60 && Math.abs(player.y - me.y) < 12 && (S().st === 2 || BAG.held() || S().pet !== DAY.state.n || (hungry() && DAY.has('kelp'))) // prettier-ignore
       ? { ...doing(), x: player.x, y: player.y }
       : null;
 
@@ -236,7 +261,7 @@ const PIP = (() => {
   };
   function takeGift(g) {
     const k = S().gift;
-    if (!k) return;
+    if (!k || DAY.crammed(k)) return;
     S().gift = null;
     FEEL.hit('pick', g.x, g.y - 8, { quiet: k !== 'mushroom' });
     DAY.gain(k, 1, g.x, g.y - 30, 1);

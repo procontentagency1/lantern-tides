@@ -448,6 +448,43 @@ const PEOPLE = (() => {
     });
     carry(q, q.hold);
   }
+  /* faces for the cards in the logbook: <canvas data-face="tobi">. Each is painted by a figure of its own, that nobody else moves */
+  const heads = {};
+  function portraits(el) {
+    for (const c of el.querySelectorAll('canvas[data-face]')) {
+      const id = c.dataset.face,
+        z = c.width,
+        g = c.getContext('2d'),
+        size = FOLK_ART[id].look.size;
+      const f = (heads[id] ??= (() => {
+        const f = make(id),
+          body = { st: 'walk', on: 'land', x: 0, y: DECK, vx: 0, vy: 0, dir: 1, ground: true, jumps: 0 };
+        for (let i = 0; i < 40; i++)
+          f.update(0.03, body, STILL, { ...quietly, calm: true, want: 0, gaze: null, hold: true });
+        return f;
+      })());
+      const k = z / 46 / size;
+      g.clearRect(0, 0, z, z);
+      g.save();
+      g.beginPath();
+      g.arc(z / 2, z / 2, z / 2 - 1, 0, 7);
+      g.fillStyle = '#a9cfc4';
+      g.fill();
+      g.clip();
+      g.translate(z / 2 - 1.5 * k * size, z * 0.93 + 66 * size * k);
+      g.scale(k, k);
+      f.draw(g);
+      g.restore();
+      if (!DAY.state.folk[id]?.met) {
+        g.globalCompositeOperation = 'source-atop';
+        g.fillStyle = '#6d5646';
+        g.globalAlpha = 0.93;
+        g.fillRect(0, 0, z, z);
+        g.globalAlpha = 1;
+        g.globalCompositeOperation = 'source-over';
+      }
+    }
+  }
   const sign = (x, s) => (speech = { x, y: 452, s, t: Math.max(4, long(s)) }); // words that belong to a thing
   const quarter = x => INDOORS.now()?.part || QUARTERS.find(([b]) => x < b)[1];
   return {
@@ -467,6 +504,7 @@ const PEOPLE = (() => {
     send,
     keep,
     sign,
+    portraits,
     quarter,
     frozen: false,
     /* the nearest one within reach. Whoever only passes by does not count */

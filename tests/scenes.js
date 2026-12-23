@@ -3,6 +3,7 @@
    node tests/scenes.js beds pot           watering the trough, watering a pot
    node tests/scenes.js door:library ladder
    node tests/scenes.js harvest hook gather pump sit sleep
+   node tests/scenes.js chop heave mend swing campfire   on Gullrest
    The sheet is tests/out/scenes.png */
 'use strict';
 const { chromium } = require('playwright'),
@@ -81,8 +82,11 @@ const VOYAGE = {
         shot = (i, r, text) => {
           const all = STAGE.picture(),
             k = all.width / viewW,
-            cx = (player.x + (player.on === 'land' ? 0 : ship.x) - camera.x) * k + all.width / 2,
-            cy = (player.y - 65 - camera.y) * k + all.height / 2,
+            q = SWING.mine(),
+            cx =
+              (player.x + (q ? Math.sin(q.a) * 110 : 0) + (player.on === 'land' ? 0 : ship.x) - camera.x) * k +
+              all.width / 2,
+            cy = (player.y - 65 - (q ? (1 - Math.cos(q.a)) * 110 : 0) - camera.y) * k + all.height / 2,
             w = (W / Z) * k,
             h = (H / Z) * k;
           x.drawImage(all, cx - w / 2, cy - h / 2, w, h, i * W, r * H, W - 3, H - 3);
@@ -141,15 +145,34 @@ const VOYAGE = {
             on: 'land',
             st: 'walk',
             y: DECK,
-            x: k === 'pump' ? 703 : -7135,
+            x: k === 'pump' ? 703 : -7340,
             dir: -1,
           });
-          if (k === 'gather') ship.x = -8740;
+          if (k === 'gather') ship.x = -9525;
           for (const q of ship.rooms) q.a = 1;
           HERO.cancel();
           moveCamera(0, true);
           step(60);
           perform(nearbyAction());
+        } else if (['chop', 'heave', 'mend', 'swing', 'campfire'].includes(k)) {
+          Object.assign(DAY.state, {
+            axe: k === 'heave' ? 0 : 1,
+            isle: { t: {}, bridge: k === 'swing' ? 1 : 0, fire: DAY.state.n },
+          });
+          DAY.state.inv.log = 6;
+          const at = { chop: 655, heave: 705, mend: 714, swing: 1424, campfire: 180 }[k];
+          HERO.cancel();
+          Object.assign(player, { room: null, on: 'land', st: 'walk', y: DECK, x: ISLE.X(at), dir: 1, vx: 0 });
+          ship.x = -9525;
+          for (const q of ship.rooms) q.a = 1;
+          moveCamera(0, true);
+          step(60);
+          const o = nearbyAction();
+          perform(o);
+          if (k === 'swing') {
+            for (let i = 0; i < 500; i++) (step(1), i % 60 === 0 && SWING.mine()?.v > 0 && SWING.push());
+            every = 22;
+          }
         } else if (k === 'sit' || k === 'sleep') {
           const r = room(k === 'sit' ? 'library' : 'bedroom');
           ship.x = 0;
@@ -157,7 +180,7 @@ const VOYAGE = {
           act(r, k === 'sit' ? 'armchair' : 'bed');
         }
         if (k !== 'ladder') for (let i = 0; i < 600 && !HERO.doing; i++) step(1);
-        const d = HERO.doing ? Math.min(HERO.ACTS[HERO.doing].d, 2) * 60 : 0;
+        const d = HERO.doing && k !== 'swing' ? Math.min(HERO.ACTS[HERO.doing].d, 2) * 60 : 0;
         for (let i = 0; i < 8; i++) {
           step(d ? Math.max(1, Math.round(d / 8.5)) : every);
           shot(i, row, `${n} ${i}`);

@@ -4,7 +4,7 @@ Bowls, seed packets, and leafy bunches are families: one row each. ORDER is the 
 
 from things import *
 
-ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw'.split()
+ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather'.split()
 
 
 def item(n, floor=None, seed=3):
@@ -284,3 +284,87 @@ def _(L):
         L.stroke(f'M16 17L{16 + (P[i][0] - 16) * 0.8:.2f} {17 + (P[i][1] - 17) * 0.8:.2f}', 'gold', 1, 0.7, 0.6)
         j = i + 1
         L.stroke(f'M16 17L{16 + (P[j][0] - 16) * 0.8:.2f} {17 + (P[j][1] - 17) * 0.8:.2f}', 'gold', 0.12, 0.45, 0.5)
+
+
+# ---------- friendship, and the forest ----------
+def turned(d, a, x, y):
+    """a path of M, L, Q, and C only, turned a degrees round x, y"""
+    c, s, n = math.cos(math.radians(a)), math.sin(math.radians(a)), []
+
+    def f(m):
+        n.append(float(m[0]))
+        if len(n) % 2:
+            return ''
+        p, q = n[-2] - x, n[-1] - y
+        return f'{x + p * c - q * s:.2f} {y + p * s + q * c:.2f} '
+
+    return re.sub(r'-?\d*\.?\d+', f, d)
+
+
+HEART = 'M16 28.500C10 23.500 3 18.500 3 11.500C3 6.500 6.800 3.800 10.400 3.800C13 3.800 15 5.300 16 7.600C17 5.300 19 3.800 21.600 3.800C25.200 3.800 29 6.500 29 11.500C29 18.500 22 23.500 16 28.500Z'
+
+
+@item('heart')
+def _(L):
+    """a friend: how many of them, his card says"""
+    L.shape(HEART, 'radish', 0.5, form='dome', line=0.6, mottle=0.08)
+    L.shade('M4 15Q12 24 28 14Q24 24 16 28.500Q7 22 4 15Z', 2, 0.28, clip=L.mask(HEART))
+    L.stroke('M7 12.500Q6.800 8.200 10.200 7.200', 'cream', 1, 1.9, 0.85)
+
+
+@item('hollow')
+def _(L):
+    """a heart still to win: an empty mould of it"""
+    L.shape(HEART, 'canvas', 0.5, line=0.6, mottle=0.06)
+    L.shape(at(HEART, 3.2, 3.2, 0.8), 'canvas', 0.3, line=0.3)
+    L.shade(at(HEART, 3.2, 3.2, 0.8), 1.6, 0.34)
+
+
+@item('axe', (9, 30.4, 7, 1.4))
+def _(L):
+    """Wren's: a handle worn smooth, a head that has been sharpened for forty years, and a strip of blue cloth so that it is found again"""
+    haft = 'M6 30.500Q4.400 29.600 5.200 27.800Q12.500 17 21.200 3.200Q22.600 1.800 24 2.900Q24.900 4 24.100 5.400Q16 19 8.400 29.900Q7.200 31.200 6 30.500Z'
+    L.shape(haft, 'cherry', 0.6, grain=57, line=0.6)
+    L.stroke('M7.500 27.500Q14.500 17.500 21.500 5.500', 'cherry', 0.95, 0.8, 0.6)
+    for i in range(3):
+        L.stroke(f'M{8.2 + i * 1.3} {23.6 - i * 2.1}L{11.6 + i * 1.3} {25.2 - i * 2.1}', 'blue', 0.62 - 0.1 * (i % 2), 1.9, 1)
+    L.shape('M17.500 4.500L25.500 9.200L22.200 14.200L18.200 11.800Q11.500 13.800 5.600 10.600Q9.200 4.600 17.500 4.500Z', 'steel', 0.5, form='roll', line=0.65)
+    L.shape('M9.600 6.600Q7.200 8 5.600 10.600Q7.600 11.900 10.400 12.300Q8.800 9.600 9.600 6.600Z', 'steel', 0.88, line=0.35)
+    L.stroke('M12 6.600Q16 5.600 19 6.900', 'steel', 1, 0.7, 0.8)
+
+
+@item('log', (18, 26.2, 12, 1.8))
+def _(L):
+    """a piece of a tree: bark round it, rings at the end"""
+    L.shape('M8.500 9.500L25 5.500Q30.500 6 30.500 14Q30.500 20.500 27 22L10.500 27Z', 'walnut', 0.5, form='roll', grain=-14, line=0.65, mottle=0.12)
+    for d in ('M14 11.500L20 10M23 9L27.500 8M13.500 16.500L18 15.300M20.500 14.700L28.500 12.700M14 21.500L22 19.200M24.500 18.500L28 17.500',):
+        L.stroke(d, 'walnut', 0.08, 0.6, 0.7)
+    L.shape(oval(9.6, 18.2, 6.6, 9), 'pine', 0.62, line=0.6)
+    for a, b in ((4.6, 6.4), (2.8, 4), (1.1, 1.6)):
+        L.stroke(oval(9.8, 18.3, a, b), 'oak', 0.4, 0.55, 0.75)
+    L.stroke('M9.800 18.300L14 13.500', 'oak', 0.2, 0.5, 0.7)
+    L.shape('M22 6.200Q22.400 2.800 25.600 2.400Q26 4.800 24.400 6Z', 'walnut', 0.62, line=0.5)
+    leaf(L, 25, 3.4, 7, 58, 'leaf_green', 0.6, 0.5)
+
+
+@item('nut', (16, 29.6, 9, 1.5))
+def _(L):
+    """a beech nut in its opened husk. Whoever plants it has a tree in four days"""
+    for a in (-52, 52, -24, 24):
+        L.shape(turned('M16 30Q9.500 22 12.500 12Q16 16 19.500 12Q22.500 22 16 30Z', a, 16, 28), 'oak', 0.44 + 0.002 * a, line=0.55, mottle=0.1)
+    L.shape('M16 5Q24.500 13 22.600 22.500Q19 27 16 27Q13 27 9.400 22.500Q7.500 13 16 5Z', 'cherry', 0.55, form='column', line=0.65)
+    L.stroke('M16 6.500Q14.600 16 16 26', 'cherry', 0.12, 0.6, 0.7)
+    L.stroke('M12.400 20Q11.500 14.500 14.200 10.500', 'cherry', 1, 1.1, 0.7)
+    leaf(L, 16.4, 5.6, 9, 48, 'leaf_green', 0.62, 0.5)
+
+
+@item('feather', (9, 29.6, 6, 1.2))
+def _(L):
+    """left behind by somebody who knocks on trees"""
+    vane = 'M7 27Q3.500 15 13 7Q19.500 2 27.500 2.500Q29.500 12 23.500 19Q17 26 7 27Z'
+    L.shape(vane, 'ink', 0.62, line=0.6, grain=40)
+    k = L.mask(vane)
+    for x, y in ((9, 19), (14, 13), (20, 7)):
+        L.shape(turned(f'M{x - 6} {y - 1.8}L{x + 16} {y - 1.8}L{x + 16} {y + 1.8}L{x - 6} {y + 1.8}Z', 42, x + 5, y), 'cream', 0.72, line=0, clip=k)
+    L.shape('M20 3.400Q24 2.300 27.500 2.500Q28.400 6.500 27.300 10.500Q22.500 8.500 20 3.400Z', 'red_cloth', 0.6, line=0, clip=k)
+    L.stroke('M4 30Q12 18 26 4', 'cream', 0.9, 1, 1)

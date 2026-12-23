@@ -193,3 +193,64 @@ def _(L, on):
     L.shape(rect(3, 24, 24, 3), 'iron', 0.5, line=0.4)
     L.shape('M2 8.500Q8 6 10 2H20Q22 6 28 8.500Z', 'iron', 0.5, form='dome')
     L.stroke('M12 2.500Q12 0.600 15 0.600T18 2.500', 'iron', 0.5, 1, 1, False)
+
+
+# ---------- made of the good logs from Gullrest ----------
+@thing('longbench', 146, 52, (73, 51.4, 66, 2.6), seed=12)
+def _(L):
+    """half a trunk, laid flat: the bark is still on it below"""
+    for x in (20, 118):
+        L.shape(f'M{x - 3} 51L{x} 33H{x + 9}L{x + 13} 51H{x + 7}L{x + 4.500} 42L{x + 2} 51Z', 'walnut', 0.45, grain=88, line=0.6)
+    for x in (30, 73, 116):  # the back
+        plank(L, x - 2.500, 4, 5, 28, 'walnut', 0.46)
+    L.shape('M9 4.500Q40 1 73 2.500T138 4L137 12.500Q104 10.500 73 12T10 13.500Z', 'oak', 0.6, grain=1, reach=26, line=0.6, texture=0.06)
+    L.stroke('M16 8Q46 5.500 74 7T130 8', 'oak', 0.2, 0.5, 0.6)
+    L.shape('M3 28Q36 25 73 26T143 27.500L144 32H2Z', 'pine', 0.7, grain=1, reach=26, line=0.5)
+    L.shape('M2 31.500H144Q143 40 134 40.500Q110 42 73 41T12 40.500Q3 40 2 31.500Z', 'walnut', 0.46, form='roll', grain=2, reach=18, line=0.6, texture=0.08)
+    for i in range(26):
+        x = 8 + i * 5 + float(L.r.uniform(-1.5, 1.5))
+        L.stroke(f'M{x} {34 + i % 3}q3 {float(L.r.uniform(-0.8, 0.8))} {float(L.r.uniform(4, 9))} 0', 'walnut', 0.16 if i % 2 else 0.8, 0.8, 0.6)
+    L.shape(oval(37, 28.600, 3, 0.9), 'oak', 0.4, line=0.2)
+    L.shade(rect(20, 41, 108, 3), 1.4, 0.45)
+
+
+@thing('hookshelf', 96, 44, seed=13)
+def _(L):
+    """a board with hooks below it, and the bark left on its front edge"""
+    for x in (14, 78):
+        L.shape(f'M{x} 6H{x + 4.500}V27Q{x + 1} 26 {x} 17Z', 'walnut', 0.42, grain=90, line=0.5)
+    L.shape('M4 1H92L95.200 6H0.8Z', 'pine', 0.72, grain=0, reach=20, line=0.4)
+    L.shape('M0.6 5.500H95.400Q94 10.500 84 10.200T48 10.800T10 10.200Q2 10 0.6 5.500Z', 'walnut', 0.48, form='roll', grain=2, line=0.5, texture=0.08)
+    plank(L, 10, 15, 76, 7, 'pine', 0.56)
+    for x in (21, 39, 57, 75):
+        bent(L, f'M{x} 19V24Q{x} 28 {x + 4} 27.500T{x + 5.500} 23.500', 'brass', 1.7, 0.6)
+    L.shape('M35.500 25Q40 23.500 45.500 25L47 41Q44 43 41 41.500T35 42Q34 33 35.500 25Z', 'red_cloth', 0.55, line=0.5, folds=[('M39 26L38.500 41', 1.2, -0.16), ('M43 26L44 41', 1, 0.14)])
+    for y in (29, 33, 37):
+        L.stroke(f'M35.200 {y}Q41 {y + 1} 46.500 {y}', 'cream', 0.7, 0.8, 0.8)
+    L.shape('M71 28Q78 26.500 83 28.500L84 33Q83 38 77.500 38T71 33Z', 'rope', 0.56, form='dome', line=0.5)  # a small net bag
+    for x in (74, 77.500, 81):
+        L.stroke(f'M{x} 28.500L{x - 0.6} 37', 'oak', 0.3, 0.5, 0.6)
+
+
+@thing('birdhouse', 40, 112, (20, 111.4, 11, 2), seed=14)
+def _(L):
+    """a house for birds on a birch pole, with a landing board and a roof of shingles"""
+    L.shape('M16.500 44H23L24 111H15.500Z', 'birch', 0.6, form='column', grain=90, line=0.6)
+    for y in (56, 66, 79, 90, 101):
+        L.stroke(f'M{17 + y % 3} {y}h0', 'ink', 0.4, 1, 0.7) if False else L.stroke(f'M{17 + y % 3} {y}L{21 + y % 2} {y + 0.4}', 'ink', 0.4, 1.2, 0.7)
+    L.shape('M11 111Q15 104 16 97L23.500 97Q24.500 104 29 111Z', 'birch', 0.5, line=0.5)
+    plank(L, 5, 44, 30, 4, 'oak', 0.6)
+    L.shape('M8 18H32V45H8Z', 'cream', 0.62, form='column', grain=90, line=0.6, texture=0.05)
+    for x in (14, 20, 26):
+        L.stroke(f'M{x} 19V44', 'oak', 0.4, 0.5, 0.5)
+    L.shape('M8 19L20 5L32 19Z', 'cream', 0.56, line=0.5)
+    L.shape(oval(20, 28, 5, 5.400), 'ink', 0.24, line=0.7)
+    L.stroke('M15.200 28.800Q15.600 33 20 33.300T24.800 28.800', 'oak', 0.8, 1, 0.8)
+    plank(L, 18.700, 36, 2.600, 9, 'walnut', 0.5, veins=False)
+    L.shape('M20 0.800L1.500 20.500L5.500 24L20 8.500L34.500 24L38.500 20.500Z', 'teal', 0.5, line=0.7)
+    for i in range(5):
+        t = i / 5
+        for s_ in (-1, 1):
+            x, y = 20 + s_ * (2 + 15.500 * t), 4.500 + 16 * t
+            L.stroke(f'M{x} {y}L{x + s_ * 2.400} {y + 4.400}', 'teal', 0.15 if s_ < 0 else 0.8, 0.7, 0.7)
+    leaf(L, 9, 45, 6, 120, 'leaf_green', 0.5), leaf(L, 11, 45, 6, 160, 'leaf_green', 0.6)

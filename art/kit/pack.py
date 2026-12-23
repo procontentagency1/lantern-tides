@@ -25,6 +25,7 @@ from items import ORDER
 from outside import CLOUDS
 from people import everyone
 from together import calm
+import far, gullrest
 from town import HARBOR, SHARP, TOWN, doors, for_game, paint_door
 from wild import WILD
 from style import MATERIALS
@@ -45,7 +46,8 @@ barrel 36.8x46,nightstand 57.5x43.7,bigcrate 46x40.3,flowerbox 62.1x39.1,hanglam
 trough 143.8x36.8,tablelamp 27.6x32.2,jarshelf 85.1x32.2,hood 75.9x29.9,pans 34.5x29.9,stool 34.5x29.9,painting 36.8x29.9,crock 23x28.7
 jars 96.6x27.6,smallcrate 34.5x26.4,globe 23x25.3,can 32.2x23,fruit 27.6x20.7,toolbox 23x19.5,books 18.4x14.9,rugR 105.8x13.8,rugT 119.6x13.8
 blueprint 55.2x12.6,plank 85.1x12.6,openbook 29.9x11.5,bread 29.9x10.3
-kettle 26x25,herbs 38x27,candle 15x20,vase 20x33,basket 44x33,telescope 52x76,pippot 35x29""".replace(
+kettle 26x25,herbs 38x27,candle 15x20,vase 20x33,basket 44x33,telescope 52x76,pippot 35x29
+longbench 146x52,hookshelf 96x44,birdhouse 40x112""".replace(
             '\n', ','
         ).split(
             ','
@@ -126,7 +128,7 @@ def furniture(P):
     sheet = np.zeros((y + row, WIDE, 4), np.uint8)
     for n, (x, y, w, h, *_) in at.items():
         sheet[y : y + h, x : x + w] = cut[n][0]
-    save(sheet, 'decor')
+    save(sheet, 'decor', 87)
     with open(os.path.join(ROOT, 'js', 'decor-art.js'), 'w') as f:
         f.write(
             '/* made by art/kit/pack.py. at: [x, y, width, height on the sheet, width, height in the world, where the picture starts beside and above the thing];\n'
@@ -159,7 +161,7 @@ def town(P):
     """the houses of a town, its people on one sheet, and js/town-art.js"""
     for n, ((x0, y0, x1, y1), _) in TOWN.items():
         k = SHARP.get(n, 2)
-        save(np.array(Image.fromarray(P['t_' + n]).resize((round((x1 - x0) * k), round((y1 - y0) * k)), Image.LANCZOS)), 'town_' + n, 86)
+        save(np.array(Image.fromarray(P['t_' + n]).resize((round((x1 - x0) * k), round((y1 - y0) * k)), Image.LANCZOS)), 'town_' + n, 74 if n.endswith('hill') else 80 if n.startswith('gull_') else 86)  # what is far away is soft already
     D = [P[f'door_{d[0]}'] for d in doors()]  # leaves above, what stays before them below
     sheet = np.zeros((2 * max(a.shape[0] for a, _ in D), sum(a.shape[1] for a, _ in D), 4), np.uint8)
     x = 0
@@ -175,7 +177,7 @@ def town(P):
         f.write(
             '/* made by art/kit/pack.py. For every town: order is what is painted from back to front: [picture, x, y, width, height in the world, how often it repeats];\n'
             '   doors: [house, x, width, height, step, height of the straight side if it is a gate with two leaves], their pictures on img/town_doors.webp. lamps and windows shine at night. FOLK_ART: one row for every person, his colours and what he wears, and where his parts start on img/people.webp */\n'
-            f'const TOWN_ART = {{ harbour: {json.dumps(for_game())} }};\nconst FOLK_ART = {json.dumps(folk)};\n'
+            f'const TOWN_ART = {{ harbour: {json.dumps(for_game())}, gullrest: {json.dumps(gullrest.gull_game())} }};\nconst FOLK_ART = {json.dumps(folk)};\n'
         )
 
 
@@ -234,6 +236,7 @@ def main():
     for r in indoors.ROOMS:
         save(leaves['indoor_' + r], 'indoor_' + r, 86)
         save(frame(leaves[f'indoor_{r}_front']), f'indoor_{r}_front', 88)
+    save(np.array(far.paint()), 'far', 84)
     boat(P)
     town(P | leaves)
     guard.write(P)

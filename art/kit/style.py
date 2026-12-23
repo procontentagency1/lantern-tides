@@ -51,6 +51,13 @@ MATERIALS = {
     'slate': ('#333c58', '#6b7f98', '#b4c8cc'),
     'honey': ('#a07a66', '#dcb98a', '#f8e3b4'),  # the stone of Lantern Harbor
     'wood_far': ('#4c8c96', '#79b39c', '#bcdca8'),  # wooded hills, the farther the bluer
+    'crown': ('#143c40', '#448c47', '#d2e473'),  # the crown of a tree near us, from its dark inside to the leaves in the sun
+    'crown_light': ('#2b6644', '#86b84b', '#eef29a'),  # the same for a birch
+    'bark': ('#33282c', '#7d6350', '#dcc092'),
+    'deep': ('#0c2b36', '#1c5557', '#3f8d7c'),  # the inside of a wood: blue in the shade
+    'deep_leaf': ('#123f40', '#2b7350', '#9fce5c'),  # leaves in there, where some light reaches them
+    'sun_leaf': ('#2f7a45', '#86bd48', '#e6f08c'),  # leaves and grass in a pool of light
+    'bark_deep': ('#16262c', '#46453c', '#b9ab74'),  # old bark in the shade; its light is yellow
     'wood_mid': ('#2f6d70', '#5b9c70', '#b4d482'),
     'pine': ('#8a6257', '#d9a968', '#f7dda0'),  # young and yellow, with large knots
     'cherry': ('#4f2732', '#9c4f3f', '#dc9268'),  # smooth, almost red

@@ -48,21 +48,24 @@ function nearbyAction() {
     if (way) return way;
     const f = FOLK.find(f => Math.abs(f.x - player.x) < 34);
     if (f) return { x: player.x, y: player.y, s: 'Say hello', act: 'wave', f: () => greet(f) };
-    const o = INDOORS.option(player.x) || DAY.landOption(player.x) || TOWN.option(player.x),
+    const salma = DAY.stallOpen() && Math.abs(player.x - DAY.STALL.x) < 60 && toSalma();
+    if (salma) return { x: player.x, y: player.y, ...salma };
+    const o = INDOORS.option(player.x) || DAY.landOption(player.x) || TOWN.option(player.x) || ISLE.option(player.x),
       q = PEOPLE.near(player.x, INDOORS.now() ? 58 : 34) || (!o && PEOPLE.near(player.x, 34, true));
     /* somebody stands here too: he goes first, unless the hero is right in front of the thing */
     if (q && (INDOORS.now()?.host === q.id || !(o && (o.far ?? 20) < Math.abs(q.x - player.x) - 6)))
       return {
         x: player.x,
         y: player.y,
+        act: 'wave',
+        f: () => greet(q),
         s:
           INDOORS.now()?.host === q.id
             ? 'Trade with ' + q.name
             : TALK.met(q.id) || KNOWN.includes(q.id)
               ? 'Talk to ' + q.name
               : 'Say hello',
-        act: 'wave',
-        f: () => greet(q),
+        ...FRIENDS.offer(q), // with something in his hand he gives it
       };
     if (o) return { x: player.x, y: player.y, ...o };
     return PIP.nearby();
@@ -122,6 +125,7 @@ function nearbyAction() {
     ? { x: player.x, y: player.y, door: true, s: 'Enter the ' + ROOMS[r.t].name.toLowerCase(), f: () => openDoor(r) }
     : PIP.nearby();
 }
+const toSalma = () => FRIENDS.offer({ id: 'salma', name: 'Salma', x: DAY.STALL.x });
 const KNOWN = ['marisol', 'tobi']; // Wren wrote about them
 /* somebody spoken to: whoever stands behind his counter trades, Tobi mends wherever he is; otherwise a line, and later in the day a nod */
 function greet(f) {
@@ -142,6 +146,7 @@ function perform(o) {
       { room: player.room, s: floorAt(player.y), x: o.at, y: DECK, f: () => perform({ ...o, aside: false }) },
       true,
     );
+  if (o.act === 'offer') HERO.s.show = BAG.inHand();
   HERO.act(o.act, o.f, o.aim && (() => ({ x: o.aim.x - player.x, u: player.y - o.aim.y })));
 }
 const enterRoom = r => {

@@ -57,7 +57,10 @@ const DECOR = (() => {
     barrel: T('Rain barrel', 'floor', 'barrel', { top: 1 }),
     ring: T('Life ring', 'wall', 'ring'),
     trough: T('Planting trough', 'floor', 'grow', { keep: 1 }),
-    plank: T('Wall shelf', 'wall', 'put', { top: 1 }),
+    plank: T('Wall shelf', 'wall', 'put', { top: 1, board: 9 }),
+    longbench: T('Long bench', 'floor', 'sit', { seat: 20 }),
+    hookshelf: T('Shelf with hooks', 'wall', 'put', { top: 1, board: 40 / 1.15 }),
+    birdhouse: T('Birdhouse', 'floor', 'birds'),
     can: T('Watering can', 'top', 'canful'),
     bigplant: T('Potted bush', 'floor', 'plant'),
     smallplant: T('Potted plant', 'top', 'plant'),
@@ -113,6 +116,9 @@ const DECOR = (() => {
     clock: { wood: 1, scrap: 2 },
     rugT: { kelp: 5 },
     bookcase: { wood: 6 },
+    longbench: { log: 3 },
+    hookshelf: { log: 2, scrap: 1 },
+    birdhouse: { log: 2, wood: 1 },
     ...FURNITURE.crafts(),
   };
   const GIFTS = ['toolbox', 'deckchair', 'lantern', 'flowerbox', 'stool', 'smallplant', 'hanglamp', 'telescope'];
@@ -183,7 +189,7 @@ const DECOR = (() => {
     if (t === 'wall') return Math.max(18, Math.min(TALL - 2 - h(o), o.y));
     let y = 0;
     for (const s of surfaces(Z, skip)) {
-      const top = s.y + h(s) - (s.i === 'plank' ? 9 : 1);
+      const top = s.y + h(s) - (D(s).board || 1);
       if (mid(o) > s.x && mid(o) < s.x + w(s) && top <= o.y + 14 && top > y) y = top;
     }
     return y;
@@ -224,7 +230,7 @@ const DECOR = (() => {
   }
   const riders = (Z, s) => {
     if (!D(s).top) return [];
-    const top = s.y + h(s) - (s.i === 'plank' ? 9 : 1),
+    const top = s.y + h(s) - (D(s).board || 1),
       L = zones[Z.k].filter(
         o => o !== s && D(o).t === 'top' && Math.abs(o.y - top) < 2 && mid(o) > s.x && mid(o) < s.x + w(s),
       );
@@ -552,7 +558,7 @@ const DECOR = (() => {
             const inside = Object.keys(B).map(k => ({ k, n: B[k] })),
               mine = host.goods(true).map(k => ({ k, n: host.has(k) }));
             const part = (L, v, s, none) =>
-              `${L.length ? host.shelf('chest', L, k => host.about(k, s === 'Take' ? `${B[k]} in here` : `${host.has(k)} in your bag`, host.btn(`${v} ${k}`, s, false, true))) : `<p>${none}</p>`}`;
+              `${L.length ? host.shelf('chest', L, k => host.about(k, s === 'Take' ? `${B[k]} in here` : `${host.has(k)} in your bag`, s === 'Take' && !host.room(k, B[k]) ? '<small>Your bag is full.</small>' : host.btn(`${v} ${k}`, s, false, true))) : `<p>${none}</p>`}`;
             return `<h2>${D(o).n} ${host.tabs('chest', TABS)}</h2>${
               host.tab('chest', TABS) === 'in'
                 ? part(inside, 'out', 'Take', 'Empty. Put something in from your bag.')
@@ -615,6 +621,23 @@ const DECOR = (() => {
         ),
     }),
     pot: () => host.usePot(),
+    /* o.n: the day somebody looked in. A bird has been here every other morning, if it stands under the open sky */
+    birds: (r, o) => ({
+      s: 'Look into the birdhouse',
+      act: 'look',
+      f: () => {
+        const n = host.state().n;
+        if (r !== 'deck') return host.toast('Birds do not knock. It wants the open sky: put it on deck.', 4);
+        if (o.n === n) return host.toast('Nobody home. A bit of down, still warm.', 4);
+        const k = n % 2 ? 'nut' : n % 4 ? 'feather' : 's_lettuce';
+        if (!host.room(k, 1)) return host.toast('Something lies inside, but your bag is full.');
+        o.n = n;
+        host.give(k);
+        host.sound('soft');
+        host.save();
+        host.toast(k === 'nut' ? 'Somebody has paid the rent: a nut.' : k === 'feather' ? 'A feather, laid down as neatly as a letter.' : 'Seeds. They were his breakfast, and he shares.', 4); // prettier-ignore
+      },
+    }),
     ring: () => ({
       s: 'Life ring',
       act: 'look',
@@ -626,13 +649,15 @@ const DECOR = (() => {
     ['plain', 'Plain'],
     ['driftwood', 'Driftwood'],
   ];
+  /* what one knows how to make: some things want the good logs from behind the bridge of Gullrest */
+  const makes = () => Object.keys(CRAFT).filter(k => !CRAFT[k].log || host.state().isle?.bridge);
   function craft() {
     host.panel(
       'craft',
       () =>
         `<h2>Make something ${host.tabs('craft', MAKE)}</h2>${host.shelf(
           'craft',
-          Object.keys(CRAFT)
+          makes()
             .filter(k => !!THINGS[k].kin === (host.tab('craft', MAKE) === 'driftwood'))
             .map(k => ({ k, n: stock(k), name: THINGS[k].n, art: thumb(k, 40), dim: !host.all(CRAFT[k]) })),
           k =>
@@ -657,6 +682,7 @@ const DECOR = (() => {
     ['bag', 'Your bag'],
   ];
   const HINT = {
+    birds: 'On deck: birds come by in the morning, and some leave something',
     sit: 'Rest here to get energy back',
     put: 'Holds things; a dish on a table is breakfast',
     chest: 'Keeps things from your bag',
@@ -741,6 +767,7 @@ const DECOR = (() => {
     }
   };
   return {
+    makes,
     THINGS,
     CRAFT,
     FRONT,

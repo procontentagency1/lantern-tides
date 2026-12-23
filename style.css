@@ -166,13 +166,13 @@ body {
 .ic.ci {
   width: 22px;
   height: 22px;
-  background-size: 462px 22px;
+  background-size: calc(var(--icons) * 22px) 22px; /* how many icons the sheet has: js/interface.js */
   background-position: -374px 0;
 }
 .ic.st {
   width: 30px;
   height: 30px;
-  background-size: 630px 30px;
+  background-size: calc(var(--icons) * 30px) 30px;
   background-position: -540px 0;
 }
 .coin {
@@ -213,6 +213,7 @@ button:focus-visible {
   flex: none;
   display: grid;
   place-items: center;
+  justify-content: center; /* where the column makes it a flex box */
   background: url(img/ui_disc.webp) center / 100% 100% no-repeat;
   filter: drop-shadow(0 2px 2px #0b1f3a55);
 }
@@ -965,6 +966,43 @@ body.building :is(#hud, #btns, #menu, #helm, #voyage, #toast) {
 .job.line .do {
   flex: 1 1 150px;
 }
+/* the belt: what lies in the first eight squares, for a moment, under his thumb */
+body.helming #belt {
+  bottom: calc(var(--bottom) + 122px);
+}
+#belt {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--bottom) + 8px);
+  translate: -50% 0;
+  z-index: 3;
+  width: min(520px, 100vw - 24px);
+  padding: 7px 9px;
+  background: var(--cream);
+  border: 2px solid var(--wood);
+  border-radius: 14px;
+  box-shadow: 0 3px 8px #0b1f3a55;
+  animation: belt 0.2s ease-out;
+}
+@keyframes belt {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+/* what he holds shows on the bag */
+#bBag > span {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff4d6;
+  border: 2px solid var(--wood);
+}
 /* pictures on the left, everything about the chosen one on the right */
 .shelf {
   display: grid;
@@ -1012,6 +1050,60 @@ body.building :is(#hud, #btns, #menu, #helm, #voyage, #toast) {
 .slot.on {
   box-shadow: 0 0 0 3px var(--teal);
   border-radius: 8px;
+}
+/* on the belt: a strip of brass under it. In his hand: a warm glow */
+.slot.belt::after {
+  content: '';
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 2px;
+  background: #d9a441;
+}
+.slot.held {
+  filter: drop-shadow(0 0 5px #ffb733);
+}
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* somebody's card: face, hearts, what he likes */
+.slot canvas {
+  width: 86% !important;
+  height: auto !important;
+}
+/* faces want more room than things */
+.slots:has(canvas) {
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+}
+.slot.dim > canvas {
+  opacity: 0.75;
+}
+.about > canvas {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.5px var(--wood);
+}
+.hearts {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0 2px;
+}
+.bio {
+  grid-column: 1 / -1;
+}
+.taste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  margin: 3px 0 !important;
+}
+.taste small {
+  margin-right: 4px;
 }
 .about {
   position: sticky;
@@ -1248,7 +1340,7 @@ body.building :is(#hud, #btns, #menu, #helm, #voyage, #toast) {
   .ic.st {
     width: 26px;
     height: 26px;
-    background-size: 546px 26px;
+    background-size: calc(var(--icons) * 26px) 26px;
     background-position: -468px 0;
   }
   .slip,

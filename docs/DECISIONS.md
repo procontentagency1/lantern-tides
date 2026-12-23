@@ -91,6 +91,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Bengkel Tobi tanpa penjaga: ambil sendiri, bayar di kaleng | Tobi sering pergi, dan pemain tidak boleh menunggu. Kota kecil yang saling percaya |
 | **Indah dulu, baru beragam** (Ardy, 23 Des 2026): kecocokan warna dan tekstur diperhatikan saat digabungkan | Tujuannya keindahan, bukan sekadar unik. Bahan baru dinilai di ruangan berisi dan di kota utuh, bukan dari contohnya. Alatnya `art/kit/together.py` |
 | Rilis 1b1e "Ragam" disisipkan sebelum Gullrest | Permintaan Ardy. Kota kedua langsung memakai bahan yang baru |
+| Rilis 1b3 "Kota untuk bersantai" disisipkan sesudah 1b2: taman, ayunan, pancuran, dan benda santai yang berbeda di tiap tempat | Permintaan Ardy (23 Des 2026). Warga yang hidup butuh sesuatu untuk dikerjakan bersama, bukan hanya jalan dan toko |
 | Tiga gaya perabot dimajukan dari babak 3: Driftwood, Captain, Cottage. Garden dan Tidefolk tetap menunggu tempatnya | Ragam harus bisa dirasakan di game, bukan hanya di kit. Koin juga mendapat tujuan |
 | Captain dijual Tobi, Cottage dijual Marisol; tiga dari sepuluh tiap hari | Breakwater dan Fernwick belum punya toko. Pilihan yang berganti memberi alasan mampir besok |
 | Perabot baru langsung menggantikan yang lama kalau yang lama dipilih dulu | Tidak perlu membongkar kamar. Isi laci ikut pindah |

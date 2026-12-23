@@ -21,6 +21,27 @@
 - **1b1e, variety, is built** (23 December 2026), not pushed: woods with their own grain, 25 surfaces (`art/kit/masonry.py`), 21 wallpapers (`art/kit/papers.py`), furniture in three styles (`art/kit/sets.py`, `js/furniture.js`), rooms and houses in new materials. Ardy's rule for it: beauty when put together, then variety (`docs/ART.md`, "Beauty first"). In the sandbox: "Furniture in three styles".
 - **1b1b is live** since 22 December 2026: "Sail here" on the sea map (`js/voyage.js`; `docs/CODE.md`, "Sailing"), the buoy and the shining anchor (repainted after Ardy found the flag ugly; that part is not live yet), and the last gestures. Not judged on the phone yet.
 
+## The queue
+
+Ardy approved this order on 23 December 2026: go on without asking, decide alone, write every decision in `docs/DECISIONS.md`. **Quality before speed**, in Ardy's words. The work lies on the branch `claude/living-town`; `main` is published at once, so it waits for Ardy's word. Tick a line here when it is done.
+
+- [x] 1b1c the living town, 1b1d the insides of two houses, 1b1e variety
+- [ ] **1b2, bag, axe, Gullrest** (sheet in `docs/PLAN.md`), under way:
+  - [x] bag, belt, a thing in his hands, gifts, hearts, cards (`js/bag.js`, `js/friends.js`, `tests/bag.test.js`)
+  - [x] Gullrest painted anew, twice, the second time after five forest pictures Ardy likes: deep blue-green shade, few pools of light, leaves as dabs, broken rocks, wildflowers (`art/kit/gullrest.py`; `leafage`, `grown_tree`, `bole`, `boulder`, `wildflowers` in `nature.py`)
+  - [ ] the isle in play: `js/isle.js`, `js/swing.js`, the movements `chop`, `heave`, `mend` in `js/hero.js`; written, now being tested with `tests/isle.test.js`; look at real frames of every movement
+  - [ ] three things made of logs (long bench, shelf with hooks, birdhouse): painted and coded, not looked at in a room
+  - [ ] Pip answers to a thing held out to him; lines that open with hearts and hints about favourite gifts; more lines a person (Marisol and Tobi toward 40, the others 15 more), none about faith
+  - [ ] pictures at most 6 MB in all; `npm run art:pack`, `art:check`, `art:guard`
+  - [ ] speed with an imitated card at Gullrest (`node tests/card.js`)
+  - [ ] documents: CODE, UI, ART, PEOPLE, PLAN, AGENTS (rows for the four new scripts), CHANGELOG
+  - [ ] the whole suite, commit, push the branch
+- [ ] **1b3, a town to relax in** (sheet in `docs/PLAN.md`): swings, fountain, climbing ship, draughts, flower bed, leisure in everybody's day
+- [ ] **1c** (`docs/PLAN.md`): the story of days 1 to 7, request board, surprises, Shell Islet, full moon market, the inside of Wren's hut
+- [ ] **2a**: write its sheet first, then fishing, Pell, the contest, the Breakwater painted anew
+- [ ] Then tell Ardy plainly what is done and what was not checked, with pictures, and ask about `main`
+- Waiting for Ardy, blocking nothing: lines that touch faith (`HOPES` in `js/sky.js` too), judging the earlier releases on the phone
+
 ## Next
 
 1. **Ardy judges 1b1 on the phone:** is the harbour as smooth as before? Does he go ashore without asking how? Do the people stand beside the hero as equals? In the sandbox: "Lantern Harbor". Then he judges **1b1b**: sail somewhere from the map while doing something else; in the sandbox "The boat knows the way". Then **1b2** (Gullrest, axe, trees, bag, belt; sheet in `docs/PLAN.md`).

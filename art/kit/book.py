@@ -100,6 +100,12 @@ for k, (w_, h_, q) in dict(
 ).items():
     SAMPLES[k] = (w_, h_, lambda L, k=k, h_=h_, q=q: on(L, 0, h_ - 2, lambda: PARTS[k](L, *q)))
 SAMPLES['cushion'] = (90, 70, lambda L: cushion(L, 45, 36, 34, 26))
+SAMPLES['boulder'] = (120, 60, lambda L: (nature.boulder(L, 34, 54, 56, 40, 'stone'), nature.boulder(L, 88, 56, 44, 26, 'chalk')))
+SAMPLES['leafage'] = (110, 60, lambda L: (nature.leafage(L, 30, 30, 22, 16), nature.leafage(L, 78, 30, 26, 18, 'crown_light', 0.46, sun=0.7)))
+SAMPLES['bole'] = (50, 90, lambda L: nature.bole(L, 'M12 88Q18 74 17 6H33Q32 74 40 88Z', box=(12, 6, 40, 88)))
+for k_, m_, w_ in (('grown_tree', 'crown', 'bark'), ('grown_tree birch', 'crown_light', 'birch')):
+    SAMPLES[k_] = (250, 270, lambda L, m_=m_, w_=w_: nature.grown_tree(L, 125, 262, 200, 170, 96, 20, 4, m_, w_, 3.8))
+SAMPLES['wildflowers'] = (120, 40, lambda L: nature.wildflowers(L, 6, 114, 36, n=26))
 SAMPLES['hedge'] = (150, 40, lambda L: hedge(L, 6, 144, 36, 28, flower='radish'))
 SAMPLES['grown'] = (60, 80, lambda L: grown(L, ['M24 78L28 30H36L40 78Z', limb_shape((31, 40), (24, 20), (8, 10), 9, 4), limb_shape((33, 40), (40, 22), (54, 8), 8, 4)]))
 for k in LEAVES:

@@ -8,6 +8,8 @@ function toast(s, sec = 3.2) {
   toastTime = sec;
 }
 
+document.documentElement.style.setProperty('--icons', DAY.ICONS.length);
+
 /* ---------- panels ---------- */
 /* no label: a round X in the corner that is always in sight. A label: one plank at the foot, for a page that wants an answer */
 function openModal(html, close) {
@@ -37,6 +39,7 @@ function openPanel(html, f, close) {
     if (y2) m.querySelector('.slots').scrollTop = y2;
     m.parentElement.style.animation = 'none';
   } else m.parentElement.style.animation = '';
+  PEOPLE.portraits(m);
   m.onclick = e => {
     const b = e.target.closest('button[data-a]');
     if (b && f) f(b.dataset.a);
@@ -61,6 +64,7 @@ const HELP_TEXT = touch
 <dt>Hold</dt><dd>Follow your finger. Farther away is faster. Point up at a ladder to climb.</dd>
 <dt>Swipe up</dt><dd>Jump. Again in the air: jump higher.</dd>
 <dt>Pinch</dt><dd>Zoom.</dd>
+<dt>Bag</dt><dd>One tap shows your belt: pick what he holds in his hand. A second tap opens the whole bag.</dd>
 <dt>Helm</dt><dd>Slide the lever left or right. The anchor stops the boat, the boots let go of the helm. She comes to rest where the lantern buoy floats. When its lamp burns, stop, and you are at the quay.</dd>
 <dt>Watch</dt><dd>The sun shows the time. Your energy and coins stand beside it. Tap it for the hour and the day.</dd></dl>`
   : `<h2>How to play</h2><dl>
@@ -69,6 +73,7 @@ const HELP_TEXT = touch
 <dt>W / S</dt><dd>Climb. W at a door enters, S at the helm stops the boat. She comes to rest where the lantern buoy floats. When its lamp burns, stop, and you are at the quay.</dd>
 <dt>Space</dt><dd>Jump. Again in the air: jump higher.</dd>
 <dt>E</dt><dd>Use what is near.</dd>
+<dt>1 to 8</dt><dd>Take a thing from your belt in hand, or put it back. Walk up to somebody to give it.</dd>
 <dt>I / J / M</dt><dd>Bag, logbook, sea map.</dd>
 <dt>B</dt><dd>Rooms outside, Decorate inside.</dd>
 <dt>Wheel</dt><dd>Zoom.</dd>
@@ -122,7 +127,7 @@ $('under').onclick = pickMenu(() => {
   mapPick = PORTS.indexOf(VOYAGE.to);
   openMap();
 });
-$('bBag').onclick = pickMenu(() => DAY.bag());
+$('bBag').onclick = pickMenu(() => BAG.touched());
 $('bBuild').onclick = pickMenu(() => setArrange(true));
 $('bDeco').onclick = pickMenu(() => setDecorate(player.room || 'deck'));
 /* one sign that changes with the place, for what is worth a single touch there. A new use: a row here. No row: no sign.
@@ -388,6 +393,7 @@ function updateHud() {
   $('energy').setAttribute('aria-label', `Energy ${S.energy} of ${DAY.ENERGY}`);
   drawDial(world.hour, e);
   if ($('goalS').textContent !== G) $('goalS').textContent = G;
+  BAG.follow();
   if ($('modal').hidden && started) {
     // nobody reads a slip under an open panel, so news waits until it is closed
     if (!shown || shown.n !== S.n) showSlip('status', 6);

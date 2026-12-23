@@ -1,0 +1,281 @@
+/* Friendship: hearts, gifts, what each one likes, and the page with everybody's card. The numbers are those of Stardew Valley (docs/PEOPLE.md, part 2):
+   one heart is 250 points, ten hearts at most; the first talk of a day gives 20; a day without a word takes 2, unless all ten are full.
+   One gift a day and two a week each. Hearts can go down, but nothing that was won is taken away.
+   What is kept: DAY.state.folk[id] = { met, day, n, said (js/town-talk.js), p: points, hi: day of the last talk, gift: day of the last gift,
+   wk: [week, gifts in it], likes: { item: level } as far as he knows them } */
+'use strict';
+const FRIENDS = (() => {
+  const HEART = 250,
+    MOST = 10,
+    TALK_POINTS = 20,
+    AWAY = 2,
+    WEEKLY = 2,
+    SECOND = 10; // on top, for the second gift of a week
+  const LEVEL = { love: 80, like: 45, ok: 20, meh: -20, no: -40 };
+  const LIKES = { love: 'Loves', like: 'Likes', ok: 'Takes it kindly', meh: 'Does not care for', no: 'Cannot stand' };
+  /* Everybody with hearts. What is not named here goes by OTHERS. at: what a number of hearts brings (only what is built) */
+  const WHO = {
+    marisol: {
+      love: ['stew', 'soup'],
+      like: ['clam', 'chowder', 'broth', 'salad', 'mushroom', 'radish', 'potato'],
+      meh: ['wood', 'log'],
+      no: ['scrap'],
+      at: { 3: 'She pays a tenth more for what the sea gives.' },
+    },
+    tobi: {
+      love: ['glass', 'log'],
+      like: ['wood', 'scrap', 'broth', 'stew', 'nut'],
+      meh: ['lettuce', 'radish'],
+      no: ['salad'],
+      at: { 3: 'His wood, his scrap, and his furniture cost a fifth less.' },
+    },
+    salma: {
+      name: 'Salma',
+      love: ['radish', 'mushroom'],
+      like: ['clam', 'kelp', 'potato', 'lettuce', 's_radish'],
+      meh: ['wood', 'log'],
+      no: ['scrap'],
+    },
+    edda: {
+      love: ['broth', 'feather'],
+      like: ['soup', 'lettuce', 'glass', 'stew'],
+      meh: ['clam', 'wood', 'log'],
+      no: ['scrap'],
+    },
+    bas: {
+      love: ['clam', 'nut'],
+      like: ['glass', 'feather', 'wood', 'soup', 'log'],
+      meh: ['lettuce', 'broth'],
+      no: ['salad'],
+    },
+    kiki: {
+      love: ['feather', 'chowder'],
+      like: ['glass', 'clam', 'soup', 'scrap', 'stew'],
+      meh: ['kelp', 'lettuce'],
+      no: ['broth'],
+    },
+  };
+  const OTHERS = k => (DAY.ITEMS[k].dish ? 'like' : k === 'kelp' || k === 'scrap' ? 'meh' : 'ok');
+  /* what they say to a gift. A line of its own for one thing goes first */
+  const SAYS = {
+    marisol: {
+      love: ['Oh, you. Sit. No, you sit. I am going to eat this very slowly.', 'You remembered. I shall pretend I have something in my eye.'], // prettier-ignore
+      like: ['For me? Then you leave with an orange. That is the rule.', 'Look at that. I had only just decided today was dull.'], // prettier-ignore
+      ok: ['Thank you, dear. I will find the right shelf for it.', 'That is kind. I will not ask what I am to do with it.'], // prettier-ignore
+      meh: ['Oh. It is... heavy. I shall put it somewhere. Else.', 'Wood. For the counter Tobi built. He will be jealous.'], // prettier-ignore
+      no: ['Rust, on my table. You are lucky I like you.'],
+      clam: 'Still talking of the sea, this one. Lovely. Off to the cold shelf.',
+      soup: 'Radish soup. Wren burned his every time. Do not tell him I said so.',
+    },
+    tobi: {
+      love: ['Hm.  That goes on the windowsill. The good one.', 'You could have sold that. ...Hm. Thank you.'],
+      like: ['Useful. Good.', 'Hm. Somebody raised you right.'],
+      ok: ['Hm. All right.', 'I will find a nail for it.'],
+      meh: ['Leaves. Rusty might want it.', 'Hm. It is very... green.'],
+      no: ['Cold leaves in a bowl. What did I do to you?'],
+      glass: 'Look what the sea did with a bottle. Took its time. That is the trick.',
+      log: 'Straight grain. No knots. Hear that? ...I could knock on this all day.',
+      scrap: 'Everybody else calls that rubbish. Hm. Not in here.',
+    },
+    salma: {
+      love: ['Now that is worth lighting the big pot for.', 'You picked this with me in mind. The soup will know it too.'], // prettier-ignore
+      like: ['Good. Supper has just become longer.', 'Give it here before I start crying into the onions.'], // prettier-ignore
+      ok: ['Somebody taught you to come with full hands. Good.', 'I will think of a pot for it. There is always a pot.'], // prettier-ignore
+      meh: ['Wet wood, beside my soup. Put it down there. Further.', 'I do not cook that. Yet.'],
+      no: ['I will not ask where this has been.'],
+      radish: 'A fresh one. Hear it snap? That is the sound of spring.',
+    },
+    edda: {
+      love: ['Well. You do have manners. I had begun to give up on boats.', 'I shall write the date of this down. In ink.'], // prettier-ignore
+      like: ['Very proper. Wren brought me a pebble once. A pebble.', 'Thank you. You may carry my basket as far as the post.'], // prettier-ignore
+      ok: ['How thoughtful. I will find out what it is.', 'One says thank you. So: thank you.'],
+      meh: ['I am seventy-one. What am I to do with this, child?', 'Perhaps Tobi has a corner for it.'],
+      no: ['Is it finished falling apart, or does it want an audience?'],
+      feather: 'Woodpecker. The third stripe is always crooked. I shall write with it.',
+      broth: 'Warm, plain, and on time. If only people were like that.',
+    },
+    bas: {
+      love: ['For ME? To keep? For always, or until supper?', 'I am going to show the Admiral. She has never seen one.'], // prettier-ignore
+      like: ['It fits in my pocket! Nearly! It fits in my hat!', 'I have a thing for you too. It is a secret. It is a button.'], // prettier-ignore
+      ok: ['Thank you. I will give it a name. Gerald.', 'What does it do? ...Oh. I like that.'],
+      meh: ['It is a leaf you can eat. I know about those. No thank you.', 'I will plant it. Then it is far away.'],
+      no: ['That is only garden with a spoon.'],
+      clam: 'If I plant it, there is a beach on Friday. I will let you know.',
+      nut: 'There is a whole tree in there? Folded up? How does it breathe?',
+    },
+    kiki: {
+      love: ['YES. This makes me faster. I can feel it already.', 'You win today. Only today. I am writing it down.'], // prettier-ignore
+      like: ['I wanted one before Bas knew he wanted one.', 'Quick, before he sees! ...Too late. We will share. Mostly.'], // prettier-ignore
+      ok: ['How far do you think I can throw it? Not that I would.', 'Thanks! Bye! Thanks!'],
+      meh: ['It is slow food. You can tell by the colour.', 'Bas will take it. He takes everything. He is nice like that.'], // prettier-ignore
+      no: ['Soup with nothing in it. Somebody ate the good part!'],
+      feather: 'A FEATHER. Everybody knows feathers are the fast part of a bird.',
+    },
+  };
+  /* the neighbours have no hearts yet: they look at it, and give it back */
+  const KEEPS = {
+    otto: 'Very fine! But my arms are full. My pockets, too. And my hat.',
+    ivy: 'Oh, it suits you much better. Keep it near a window.',
+    percy: 'A gift? I should have to fill in form nine. Keep it, please, keep it.',
+    rosa: 'Put that away, you. In here it is me who hands things over.',
+  };
+
+  const rec = id => (DAY.state.folk[id] ??= { met: 0, day: 0, n: 0, said: {} }),
+    has = id => id in WHO,
+    name = id => WHO[id]?.name || TOWNSFOLK[id].name,
+    hearts = id => Math.floor((rec(id).p || 0) / HEART),
+    at = (id, n) => hearts(id) >= n,
+    level = (id, k) => Object.keys(LEVEL).find(l => WHO[id][l]?.includes(k)) || OTHERS(k),
+    weekNow = () => Math.floor((DAY.state.n - 1) / 7),
+    inWeek = f => (f.wk?.[0] === weekNow() ? f.wk[1] : 0);
+
+  /* ---------- hearts that rise over a head ---------- */
+  const rising = [];
+  const rise = (k, x, y, n = 1) => {
+    for (let i = 0; i < n; i++) rising.push({ k, x: x + (i - (n - 1) / 2) * 17, y: y - (i % 2) * 7, t: -i * 0.13 });
+  };
+  function add(id, d) {
+    const f = rec(id),
+      was = hearts(id);
+    f.p = Math.max(0, Math.min(MOST * HEART, (f.p || 0) + d));
+    if (hearts(id) <= was) return false;
+    SOUND.play('goal');
+    toast(`${name(id)} is glad you are here. ${hearts(id)} heart${hearts(id) > 1 ? 's' : ''}.`, 4);
+    return true;
+  }
+  /* spoken to. The first word of a day counts */
+  function hello(id) {
+    if (!has(id)) return;
+    const f = rec(id);
+    if (f.hi === DAY.state.n) return;
+    f.hi = DAY.state.n;
+    if (!LINES[id]) f.met ||= DAY.state.n; // the others count as met once they have said their first line
+    add(id, TALK_POINTS);
+  }
+  const learn = (id, k) => (rec(id).likes ??= {})[k] = level(id, k); // prettier-ignore
+
+  /* what the hero can do with the thing in his hand beside this person: { id, name, x }. null: nothing, he only talks */
+  function offer(q) {
+    const k = BAG.held(),
+      f = rec(q.id);
+    if (!k || !f.met) return null;
+    const thing = DAY.ITEMS[k].n.toLowerCase(),
+      y = 452;
+    if (KEEPS[q.id]) return { s: `Show ${q.name} the ${thing}`, act: 'offer', f: () => say(q, KEEPS[q.id]) };
+    if (!has(q.id) || f.gift === DAY.state.n || inWeek(f) >= WEEKLY) return null;
+    return {
+      s: `Give ${q.name} the ${thing}`,
+      act: 'offer',
+      f: () => {
+        if (!DAY.has(k)) return;
+        const l = level(q.id, k),
+          story = DAY.favour(q.id, k); // the dish the logbook asks for is a gift as well
+        if (!story) DAY.take(k);
+        f.gift = DAY.state.n;
+        f.wk = [weekNow(), inWeek(f) + 1];
+        learn(q.id, k);
+        hello(q.id);
+        const up = add(q.id, LEVEL[l] + (f.wk[1] === WEEKLY && LEVEL[l] > 0 ? SECOND : 0));
+        if (LEVEL[l] > 0) rise('heart', q.x, y - 26, l === 'love' ? 3 : l === 'like' ? 2 : 1);
+        if (!up) SOUND.play(l === 'love' ? 'dish' : LEVEL[l] > 0 ? 'soft' : 'wood');
+        BAG.drawBelt();
+        if (story) story();
+        else {
+          const L = SAYS[q.id];
+          say(q, L[k] || L[l][(DAY.state.n + k.length) % L[l].length]);
+        }
+        saveGame();
+        updateHud();
+      },
+    };
+  }
+  /* the stew, given across the counter */
+  function feasted() {
+    const f = rec('marisol');
+    f.gift = DAY.state.n;
+    f.wk = [weekNow(), inWeek(f) + 1];
+    learn('marisol', 'stew');
+    add('marisol', LEVEL.love);
+  }
+  /* who is one of the townspeople answers with a gesture, Salma from behind her pots */
+  function say(q, s) {
+    const sec = Math.max(3.5, 2 + s.length * 0.055),
+      p = PEOPLE.who(q.id);
+    if (p) {
+      PEOPLE.greet(p);
+      PEOPLE.speak(p, s, sec);
+    } else speech = { x: q.x, y: 440, s, t: sec, who: 1 };
+  }
+  /* a night went by: whoever heard nothing from him yesterday */
+  function dawn() {
+    for (const id in WHO) {
+      const f = DAY.state.folk[id];
+      if (f?.p && f.p < MOST * HEART && f.hi !== DAY.state.n - 1) f.p = Math.max(0, f.p - AWAY);
+    }
+  }
+
+  /* ---------- everybody's card, in the logbook ---------- */
+  const row = n =>
+    `<span class="hearts" aria-label="${n} of ${MOST} hearts">${Array.from({ length: MOST }, (_, i) => DAY.icon(i < n ? 'heart' : 'hollow', 20)).join('')}</span>`; // prettier-ignore
+  const face = (id, z) =>
+    PEOPLE.who(id)
+      ? `<canvas data-face="${id}" width="${z * 2}" height="${z * 2}" style="width:${z}px;height:${z}px"></canvas>`
+      : DAY.icon('chowder', z);
+  function card(id) {
+    const f = rec(id);
+    if (!f.met) return DAY.about(id, 'You have not met yet.', '', '', 'Somebody at the harbor', face(id, 74));
+    const L = Object.entries(f.likes || {}),
+      told = ['love', 'like', 'meh', 'no']
+        .map(l => [l, L.filter(q => q[1] === l).map(q => q[0])])
+        .filter(q => q[1].length)
+        .map(([l, K]) => `<p class="taste"><small>${LIKES[l]}</small>${K.map(k => DAY.icon(k, 26)).join('')}</p>`)
+        .join(''),
+      next = Object.entries(WHO[id].at || {}).map(
+        ([n, s]) => `<p class="taste"><small>${at(id, +n) ? '' : `At ${n} hearts: `}${s}</small></p>`,
+      ),
+      where = PEOPLE.who(id) ? PEOPLE.where(id) : DAY.stallOpen() ? 'at her stall, far east' : 'home until 17:00';
+    return `<div class="about person">${face(id, 74)}<div><h3>${name(id)}</h3><small>Now ${where}</small></div>${row(hearts(id))}<div class="bio">${told || '<p class="taste"><small>Listen, or give something, and you find out what is liked.</small></p>'}${next.join('')}<p class="taste"><small>${f.gift === DAY.state.n ? 'Had a gift today' : 'No gift today yet'} · ${inWeek(f)} of ${WEEKLY} this week</small></p></div></div>`;
+  }
+  const page = () => {
+    const L = Object.keys(WHO)
+      .filter(id => id !== 'salma' || DAY.state.page)
+      .map(id => ({ k: id, name: rec(id).met ? name(id) : 'Somebody', dim: !rec(id).met, art: face(id, 48) }));
+    return DAY.shelf('journal', L, card);
+  };
+
+  function update(dt) {
+    for (let i = rising.length; i--; ) if ((rising[i].t += dt) > 1.5) rising.splice(i, 1);
+  }
+  function draw(c) {
+    for (const o of rising) {
+      if (o.t < 0) continue;
+      const k = Math.min(1, o.t / 0.3),
+        z = 21 * (calm ? 1 : k < 1 ? 1.25 * Math.sin(k * 1.9) + 0.02 : 1);
+      c.globalAlpha = Math.min(1, (1.5 - o.t) * 2.2);
+      DAY.pic(c, o.k, o.x + (calm ? 0 : Math.sin(o.t * 3 + o.x) * 2.5), o.y - 34 * (1 - (1 - o.t / 1.5) ** 2), z);
+      c.globalAlpha = 1;
+    }
+  }
+  return {
+    WHO,
+    SAYS,
+    KEEPS,
+    LEVEL,
+    HEART,
+    level,
+    hearts,
+    at,
+    add,
+    hello,
+    learn,
+    offer,
+    feasted,
+    dawn,
+    page,
+    name,
+    rising,
+    update,
+    draw,
+    rec,
+  };
+})();

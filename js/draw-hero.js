@@ -15,7 +15,9 @@ function drawHero(x, y) {
     ctx.globalAlpha = 1;
   }
   seatLift += ((HERO.doing === 'sit' ? seatTarget : 0) - seatLift) * 0.16;
+  const q = SWING.mine();
   ctx.save();
+  if (q) SWING.lean(ctx, q);
   ctx.translate(x, y - seatLift);
   HERO.draw(ctx);
   ctx.restore();
@@ -83,6 +85,8 @@ function updateHero(dt) {
     shipA: a,
     gaze,
     hold: !!hold,
+    item: BAG.inHand(),
+    axe: ISLE.axe,
     want: player.st === 'walk' && !HERO.busy() ? player.want || 0 : 0,
     jog: !!player.jog,
     skid: q => addDust(q.x + Math.sign(q.vx) * 12, q.y, 2, 0.7),

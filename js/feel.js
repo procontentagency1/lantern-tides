@@ -11,11 +11,15 @@ const FEEL = (() => {
     pick: { stop: 0.06, jolt: 0.8, sound: 'pick', rises: 1, bits: [[7, ['#7fb04a', '#4b8348', '#b9d064'], 60, 110, 3]] },
     dig: { stop: 0.06, jolt: 0.8, sound: 'pick', rises: 1, bits: [[9, ['#f0d6a8', '#dcbc85', '#fff0c8'], 60, 100, 3]] },
     snag: { stop: 0.06, jolt: 1.2, sound: 'snag', bits: [[8, ['#e9fbff', '#a6e6f7'], 70, 110, 3]] },
+    chop: { stop: 0.06, jolt: 2, sound: 'chop', bits: [[8, ['#f0cf96', '#dcae6c', '#8b6448'], 90, 120, 3], [3, ['#5b3f38'], 60, 80, 2]] },
     tarp: { stop: 0.09, jolt: 2, sound: 'tarp', bits: [] },
   }; // prettier-ignore
   /* how each find sounds as it lands in the bag; a dish has a tune of its own */
   const MADE_OF = {
     wood: 'wood',
+    log: 'wood',
+    nut: 'shell',
+    feather: 'leaf',
     kelp: 'leaf',
     scrap: 'metal',
     glass: 'glass',
@@ -159,6 +163,9 @@ const FEEL = (() => {
     },
     get jolt() {
       return jolt;
+    },
+    set jolt(k) {
+      if (!calm) jolt = k;
     },
   };
 })();

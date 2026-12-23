@@ -1,6 +1,12 @@
 /* The loop, the start, and the handle for tests (window.game). */
 'use strict';
 
+/* what a piece costs today: a friend of Tobi pays a fifth less */
+const furniturePrice = (who, k) =>
+  Math.round(
+    FURNITURE.today(who, DAY.state.n).find(q => q[0] === k)[1] * (who === 'tobi' && FRIENDS.at(who, 3) ? 0.8 : 1),
+  );
+
 let lastFrame = 0,
   hudTime = 0,
   saveTime = 0,
@@ -17,6 +23,8 @@ function frame(now) {
     updateHero(dt);
     PIP.update(dt);
     FEEL.update(dt);
+    FRIENDS.update(dt);
+    BAG.update(dt);
     AIR.update(dt);
     TIDE.update(dt);
     WILD.update(dt);
@@ -86,6 +94,7 @@ Promise.all(PICTURES.map(loadPicture))
       has: DAY.has,
       gain: DAY.gain,
       panel: DAY.panel,
+      room: BAG.room,
       shelf: DAY.shelf,
       about: DAY.about,
       tabs: DAY.tabs,
@@ -178,27 +187,29 @@ Promise.all(PICTURES.map(loadPicture))
       fading: () => !!fadeAction,
       still: () => SANDBOX && sandRules.clock,
       line: id => TALK.line(PEOPLE.who(id)),
+      bag: BAG,
+      hello: FRIENDS.hello,
+      fond: FRIENDS.at,
+      feasted: FRIENDS.feasted,
+      nightfall: FRIENDS.dawn,
+      people: FRIENDS.page,
+      furniturePrice,
       /* the furniture a seller has today, and what happens to a piece once it is paid */
       furniture: (who, S) =>
         DAY.shelf(
           who,
-          FURNITURE.today(who, S.n).map(([k, c]) => ({
+          FURNITURE.today(who, S.n).map(([k]) => ({
             k,
             n: DECOR.stock(k),
             name: DECOR.THINGS[k].n,
             art: DECOR.thumb(k, 38),
-            dim: S.coins < c,
+            dim: S.coins < furniturePrice(who, k),
           })),
           k =>
             DAY.about(
               k,
               `${DECOR.hint(k)}. Other pieces tomorrow`,
-              DAY.btn(
-                'home ' + k,
-                `Buy · ${FURNITURE.today(who, S.n).find(q => q[0] === k)[1]}`,
-                S.coins < FURNITURE.today(who, S.n).find(q => q[0] === k)[1],
-                true,
-              ),
+              DAY.btn('home ' + k, `Buy · ${furniturePrice(who, k)}`, S.coins < furniturePrice(who, k), true),
               '',
               DECOR.THINGS[k].n,
               DECOR.thumb(k, 64),

@@ -661,6 +661,21 @@ const makeFigure = ART => {
     for (const n of [0, 1]) meet(o, n, s.side * cl(abs(to.x), 14, 25), to.u + 2 + tug, null, 74, c, n ? 4.5 : -4.5);
     o.g0 = o.g1 = mix(0.3, 0.75, c);
   };
+  /* where the axe is in a swing: f, u: his lower hand; a: which way the handle points (0 up, 1.6 forward); w: how far wound up, h: how deep in the blow */
+  const swingAt = t => {
+    const w = sm(t / 0.27) * (1 - sm((t - 0.33) / 0.1)),
+      h = sm((t - 0.33) / 0.11) * (1 - sm((t - 0.66) / 0.3)),
+      out = 0.05 * bell((t - 0.44) / 0.12);
+    return { w, h, f: 9 - 13 * w + 5 * h, u: 55 + 20 * w - 9 * h, a: 0.55 - 1.45 * w + 1.12 * h + out };
+  };
+  /* the same for knocking: four blows; w: how high the axe is, h: it has just met the plank */
+  const knockAt = t => {
+    const p = cl((t - 0.17) / 0.68, 0, 0.9999) * 4,
+      q = p % 1,
+      on = t > 0.17 && t < 0.85 ? 1 : 0,
+      w = on * sm(q / 0.5) * (1 - sm((q - 0.58) / 0.15));
+    return { w, h: on * bell((q - 0.7) / 0.25), a: 1.86 - 1.3 * w };
+  };
   const ACTS = {
     door: {
       d: 0.95,
@@ -765,6 +780,20 @@ const makeFigure = ART => {
         o.nod += 0.12 * up;
       },
     },
+    /* both hands reach out with what he holds, wait until it is taken, and come back empty. s.show draws it */
+    offer: {
+      d: 1.15,
+      at: 0.6,
+      yaw: 72,
+      prop: 'gift',
+      f(o, t) {
+        const e = sm(t / 0.34) * (1 - sm((t - 0.66) / 0.3)),
+          c = 1 - sm((t - 0.62) / 0.3);
+        for (const i of [0, 1]) fore(o, i, mix(11.5, 21, e), i ? 4 : -4, mix(52.5, 57, e), c, 0.2, 0.75);
+        o.lean += 0.07 * e;
+        o.nod += 0.05 * bell((t - 0.55) / 0.35);
+      },
+    },
     /* quick versions for working along a row, and the throw of the boat hook */
     pour: {
       d: 0.95,
@@ -845,6 +874,85 @@ const makeFigure = ART => {
         o.nod += 0.08 * c;
       },
     },
+    /* one swing of the axe: up over the shoulder, a short rest, and round into the trunk with the whole back behind it */
+    chop: {
+      d: 0.62,
+      at: 0.44,
+      yaw: 78,
+      side: true,
+      prop: 'axe',
+      f(o, t) {
+        const q = swingAt(t),
+          i = near(),
+          j = 1 - i,
+          all = sm(t / 0.08) * (1 - sm((t - 0.94) / 0.06)) * 0.4 + 0.6;
+        // both hands on the handle: the far one at its end, the near one slides toward the head as it goes up
+        const gap = mix(8, 13, q.w),
+          c = cos(q.a),
+          z = sin(q.a);
+        fore(o, j, q.f, j ? 3 : -3, q.u, 1, 0.3, 0.95);
+        fore(o, i, q.f + z * gap, i ? 3 : -3, q.u + c * gap, 1, 0.45, 0.95);
+        o.lean += (-0.17 * q.w + 0.3 * q.h) * all;
+        o.hf += -3 * q.w + 3.5 * q.h;
+        o.hu -= 0.6 * q.w + 3.2 * q.h;
+        o.twist += (i ? -1 : 1) * (16 * q.w - 14 * q.h);
+        o.nod += 0.06 * q.h - 0.08 * q.w;
+        o[`a${j}f`] += 9;
+        o[`a${i}f`] -= 8;
+        o[`a${i}u`] += 1.6 * q.h;
+      },
+    },
+    /* something sits fast: both hands on it, and he leans away from it with all his weight */
+    heave: {
+      d: 1.05,
+      at: 0.62,
+      yaw: 76,
+      side: true,
+      f(o, t) {
+        const c = sm(t / 0.26) * (1 - sm((t - 0.76) / 0.24)),
+          p = sm((t - 0.26) / 0.3) * (1 - sm((t - 0.66) / 0.14)),
+          to = s.aim || { x: 26 * s.side, u: 50 },
+          shake = sin(t * 60) * 0.6 * p;
+        for (const n of [0, 1])
+          meet(
+            o,
+            n,
+            s.side * (cl(abs(to.x), 14, 26) - 3 * p) + shake,
+            to.u + 2 * p + (n ? 3 : -3),
+            null,
+            76,
+            c,
+            n ? 4 : -4,
+          );
+        o.lean += (0.16 - 0.44 * p) * c;
+        o.hf -= 7 * p;
+        o.hu -= 2 * c + 3 * p;
+        o.a0f += 9 * c;
+        o.a1f -= 5 * c;
+        o.nod += 0.1 * p;
+        o.g0 = o.g1 = mix(0.3, 0.95, c);
+      },
+    },
+    /* down on one knee, one hand holds the plank, and the back of the axe drives it home with four good blows */
+    mend: {
+      d: 2.6,
+      at: 0.9,
+      yaw: 74,
+      side: true,
+      prop: 'axe',
+      f(o, t) {
+        const c = sm(t / 0.13) * (1 - sm((t - 0.88) / 0.12)),
+          q = knockAt(t),
+          i = near(),
+          j = 1 - i;
+        stoop(o, c, 0);
+        fore(o, i, 13 + 4 * q.w, i ? 4 : -4, 23 + 26 * q.w, c, 0.5, 0.95);
+        o.lean -= (0.16 * q.w + 0.08) * c;
+        o.twist += (i ? -1 : 1) * (9 * q.w - 6 * q.h) * c;
+        o.hu += 1.5 * q.w * c;
+        o.nod += 0.1 * c - 0.05 * q.h;
+      },
+    },
     /* the same strength without a line: a tarp */
     haul: {
       d: 1.25,
@@ -899,6 +1007,17 @@ const makeFigure = ART => {
           o[`h${i}u`] = mix(o[`h${i}u`], s.seat + 5, e);
           o[`g${i}`] = mix(o[`g${i}`], 0.2, e);
         }
+        if (!s.ride) return;
+        /* on a swing (js/swing.js): a hand on each rope, his legs out as it goes forward and under him as it comes back */
+        const v = cl(s.ride.v / 1.1, -1, 1) * e;
+        s.kick = mix(s.kick || 0, v, 0.14);
+        for (const i of [0, 1]) {
+          fore(o, i, 1.5 + 1.5 * s.kick, (i ? 1 : -1) * 14.5, s.seat + 31, e, 0.7, 0.95);
+          o[`a${i}f`] += 7 * s.kick - 1;
+          o[`a${i}u`] += (6 + 7 * s.kick + (i ? 1.2 : 0)) * e;
+        }
+        o.lean -= 0.13 * s.kick;
+        o.nod += 0.09 * s.kick;
       },
     },
     wave: {
@@ -1255,7 +1374,8 @@ const makeFigure = ART => {
     if (g0 || p.st === 'climb') s.ground = p.y;
     s.wasG = g0 || p.st === 'climb' || p.st === 'helm';
     /* looking alive: blink, glance, shift weight, now and then a small habit */
-    if (kind === 'wIdle' && !cur && !env.hold) s.still += dt;
+    s.axe = env.axe;
+    if (kind === 'wIdle' && !cur && !env.hold && !env.item) s.still += dt;
     else {
       s.still = 0;
       if (kind !== 'wIdle') s.fidget = null;
@@ -1332,9 +1452,12 @@ const makeFigure = ART => {
                 ? helm(ship.thr)
                 : idle(s.t);
     if (W && kind !== 'wIdle' && kind !== 'wClimb' && kind !== 'wHelm') W.carry(o, (o.hu - HIP) * 1.6);
+    /* what he took from his bag rides before his chest in both hands; for work, a ladder, or the helm it is put away */
+    s.carry = !wear && env.item && !cur && kind !== 'wClimb' && kind !== 'wHelm' ? env.item : null;
+    if (s.carry) for (const i of [0, 1]) fore(o, i, 11.5, i ? 4.2 : -4.2, 52.5 + (o.hu - HIP) * 1.3, 1, 0.3, 0.75);
     if (cur && cur.aim) s.aim = cur.aim();
     if (ac) ac.A.f(o, cl(ac.t, 0, 1));
-    const tag = kind + (ac ? ac.A.d : ''),
+    const tag = kind + (ac ? ac.A.d : '') + (s.carry ? 'c' : ''),
       om = kind === 'wAir' ? 24 : kind === 'wStop' ? 26 : kind === 'wIdle' ? 17 : 20,
       dec = exp(-om * dt);
     if (tag !== s.tag && base) {
@@ -1401,7 +1524,7 @@ const makeFigure = ART => {
     pose = o;
     s.last = kind;
     s.calm = calm;
-    s.prop = cur ? cur.A.prop : null;
+    s.prop = cur ? cur.A.prop : s.carry ? 'carry' : null;
     if (cur?.name !== 'sweep') s.sweep = 0;
     if (cur?.name !== 'hammer') s.strike = s.hammering = 0;
     s.pt = cur ? cur.t : 0;
@@ -3543,6 +3666,21 @@ const makeFigure = ART => {
       c.rotate(a);
       tin(c);
     }
+    if (s.prop === 'axe' && s.axe) {
+      const knock = cur?.name === 'mend',
+        h = H[knock ? near() : 1 - near()],
+        k = knock ? sm(t / 0.1) * (1 - sm((t - 0.9) / 0.1)) : 1;
+      c.translate(h[0], h[1]);
+      c.scale(d, 1);
+      c.rotate((knock ? knockAt(t) : swingAt(t)).a - PI / 2);
+      if (knock) c.scale(k * 0.94, -k * 0.94); // the blunt side looks down
+      c.translate(knock ? -9 : -7, 0);
+      s.axe(c);
+    }
+    if (s.prop === 'carry' || (s.prop === 'gift' && s.show && t < 0.6)) {
+      c.translate((H[0][0] + H[1][0]) / 2 + d * 1.5, (H[0][1] + H[1][1]) / 2 - 5.5);
+      (s.carry || s.show)(c, 17);
+    }
     if (s.prop === 'find' && s.show && t > 0.42 && t < 0.93) {
       c.translate((H[0][0] + H[1][0]) / 2 + d * 2, (H[0][1] + H[1][1]) / 2 - 4);
       s.show(c, 15);
@@ -3598,6 +3736,10 @@ const makeFigure = ART => {
     cancel: () => (cur = null),
     get acting() {
       return !!cur;
+    },
+    /* how far along it is, 0 to 1 */
+    get along() {
+      return cur ? cur.t : 0;
     },
     get doing() {
       return cur ? cur.name : '';

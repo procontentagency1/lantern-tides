@@ -347,6 +347,36 @@ Permintaan Ardy, 23 Desember 2026: "Saya tidak mau ke depannya semuanya makin te
 
 **Yang tidak termasuk:** misi, cerita gubuk, papan permintaan, dan musik (1c) · cangkul, sabit, dan joran (babak 2) · tingkat alat (babak 4) · tas yang lebih besar · masuk ke rumah orang.
 
+### 1b3. Kota untuk bersantai
+
+Permintaan Ardy, 23 Desember 2026: tempat yang berpenduduk punya benda untuk bersantai dan beraktivitas, "misalnya taman bermain atau ayunan atau pancuran". Dikerjakan sesudah 1b2, sebelum 1c.
+
+**Aturan tiap benda:** kamu bisa memakainya, warga memakainya di jadwalnya, dan ada sesuatu yang lebih kalau berdua. Tidak ada yang wajib, tidak ada yang bisa gagal.
+
+| Hal | Isinya |
+|---|---|
+| **Taman kecil di Lantern Harbor** | Sebidang tanah baru di dermaga, dilukis dari kit: pagar rendah, rumput, pohon peneduh |
+| **Ayunan** | Dua papan di satu dahan. Kamu duduk dan berayun, makin tinggi kalau diketuk seirama. Kiki dan Bas memakainya sepulang bermain; ketuk mereka untuk mendorong |
+| **Pancuran** | Minum, membasuh muka. Merpati mandi di tepinya. Bas melayarkan perahu kertas di kolamnya, dan kamu boleh melipat satu |
+| **Kapal panjat** | Kapal kayu kecil dengan tangga, kemudi, dan perosotan. Anak-anak berlayar ke mana saja, dan kadang kamu diangkat jadi awak |
+| **Meja dam** | Edda dan Otto bermain sore hari. Duduk di depannya: satu soal kecil tiap hari, tiga langkah, tanpa taruhan apa pun |
+| **Petak bunga bersama** | Siapa saja boleh menyiram. Makin banyak hari disiram, makin penuh mekarnya, dan Ivy membagi bunganya |
+| **Warga** | Jadwal tiap orang mendapat satu waktu santai di taman, dengan gerakan sendiri dan kalimat baru |
+| **Hati** | Bersantai bersama seseorang dihitung seperti obrolan hangat: +10, sekali sehari per orang |
+
+**Tempat lain, masing-masing dengan cirinya sendiri,** dibangun saat tempatnya dilukis:
+
+| Tempat | Benda |
+|---|---|
+| Gullrest (1b2) | Ayunan tali di dahan besar, lingkaran api unggun |
+| Shell Islet (1c) | Istana pasir, kolam pasang untuk merendam kaki |
+| Breakwater (2a) | Bukit layang-layang, teropong |
+| Fernwick (babak 5) | Rendaman kaki air hangat, ayunan jaring |
+
+**Tidak termasuk:** permainan dengan taruhan, koin permohonan di pancuran, skor atau lomba (lomba ada di 2a).
+
+**Dites:** tiap benda dengan ketukan dan papan ketik; warga benar-benar sampai dan memakainya; dua orang di satu ayunan tidak bertumpuk; kelancaran kota sebelum dan sesudah.
+
 ### Dites
 
 - Turun dan kembali di kelima tempat, di empat ukuran layar, dengan ketukan dan papan ketik. Pip tidak tertinggal.

@@ -60,18 +60,24 @@ function hookDrift(o) {
 function tapAshore(wx, y, finger) {
   if (ASHORE.hit(0, wx, y, finger)) return ASHORE.home();
   const q = PEOPLE.hit(wx, y); // whoever stands before a pot or a pigeon goes first
-  if (!q && !INDOORS.now() && (TOWN.tap(wx, y, finger) || WILD.tap(wx, y, finger) || AIR.tap(wx, y) || TIDE.tap(wx, y)))
+  if (
+    !q &&
+    !INDOORS.now() &&
+    (TOWN.tap(wx, y, finger) || ISLE.tap(wx, y, finger) || WILD.tap(wx, y, finger) || AIR.tap(wx, y) || TIDE.tap(wx, y))
+  )
     return;
   if (y < 330 || y > SHORE + 60) return;
   const f = q || (y > 440 && FOLK.find(f => Math.abs(f.x - wx) < 30)),
-    t = f ? null : INDOORS.now() ? INDOORS.target(wx) : (DAY.landTarget(wx, y) ?? TOWN.target(wx, y));
+    first = f ? null : INDOORS.now() ? INDOORS.target(wx) : (DAY.landTarget(wx, y) ?? TOWN.target(wx, y)),
+    isle = f || INDOORS.now() ? null : ISLE.target(wx, y),
+    t = first ?? isle;
   if (q) PEOPLE.hail(q, 9); // he sees you coming, and waits
   if (f)
     return travel({
       land: f.x + (player.x < f.x ? -1 : 1) * (INDOORS.now() ? 44 : 30), // there a counter lies between them
       f: () => {
         player.dir = Math.sign(f.x - player.x) || 1;
-        HERO.act('wave', () => greet(f));
+        perform((q && FRIENDS.offer(q)) || { act: 'wave', f: () => greet(f) });
       },
     });
   travel({
@@ -79,7 +85,13 @@ function tapAshore(wx, y, finger) {
     f:
       t != null &&
       (() => {
-        const o = INDOORS.option(player.x) || DAY.landOption(player.x) || TOWN.option(player.x);
+        const o =
+          (t === DAY.STALL.x && DAY.stallOpen() && toSalma()) ||
+          (first == null && ISLE.option(player.x)) || // what was touched goes before what lies next to it
+          INDOORS.option(player.x) ||
+          DAY.landOption(player.x) ||
+          TOWN.option(player.x) ||
+          ISLE.option(player.x);
         if (o) perform(o);
       }),
   });

@@ -9,6 +9,9 @@ const DAY = (() => {
     kelp: { n: 'Kelp', sell: 5, eat: 4 },
     scrap: { n: 'Scrap metal', sell: 12, buy: 28 },
     glass: { n: 'Sea glass', sell: 30 },
+    log: { n: 'Good log', sell: 16 },
+    nut: { n: 'Beech nut', sell: 8 },
+    feather: { n: 'Woodpecker feather', sell: 26 },
     mushroom: { n: 'Mushroom', sell: 18, eat: 6 },
     clam: { n: 'Clam', sell: 20 },
     radish: { n: 'Bubble radish', sell: 32, eat: 8 },
@@ -24,7 +27,7 @@ const DAY = (() => {
     chowder: { n: 'Clam chowder', sell: 140, eat: 48, dish: 1 },
   };
   const ICONS =
-    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw'.split(
+    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather'.split(
       ' ',
     );
   const CROPS = { radish: 4, lettuce: 5, potato: 6 }; // watered nights until ripe
@@ -47,12 +50,13 @@ const DAY = (() => {
     // things that grow back on the islands
     ...[-15180, -14960, -14620, -14520].map(x => [x, 'mushroom']),
     ...[15600, 15800, 16010, 16230].map(x => [x, 'clam']),
-    [-7600, 'wood'],
-    [-7370, 'mushroom'],
-    [-7150, 'wood'],
+    [-7798, 'wood'],
+    [-7340, 'mushroom'],
+    [-7930, 'wood'],
     [7480, 'glass'],
     [7660, 'clam'],
     [7830, 'scrap'],
+    [-7056, 'mushroom'], // new ones go last: a voyage remembers them by their number
   ].map(([x, k], id) => ({ id, x, k }));
   const CRATE = 380; // ship-local x of the shipping crate
 
@@ -63,6 +67,7 @@ const DAY = (() => {
     coins: 60,
     energy: ENERGY,
     inv: { s_radish: 3 },
+    hold: '', // what he holds in his hand: js/bag.js
     beds: [bed('radish', 4), bed('radish', 3), bed('radish', 3), null, null, null],
     crate: {},
     kitchen: 0,
@@ -72,7 +77,7 @@ const DAY = (() => {
     gift: false,
     page: false,
     seen: {},
-    folk: {}, // whom he met, and what they said lately: js/town-talk.js
+    folk: {}, // whom he met, what they said lately, and how fond they are of him: js/friends.js
     pip: { st: 0 }, // 0 not heard yet, 1 scratching, 2 out and hungry, 3 a friend; home, gift, fed, pet, dry, finds: js/pip.js
     day: { got: {}, crop: 0, coins: 0 },
   });
@@ -98,6 +103,12 @@ const DAY = (() => {
   function tired(n) {
     if (state.energy >= n) return false;
     host.toast('Too tired for that. Eat something from your bag, or go to bed.');
+    return true;
+  }
+  /* no room for this: it stays where it is */
+  function crammed(k, n = 1) {
+    if (host.bag.room(k, n)) return false;
+    host.bag.full();
     return true;
   }
   const spend = n => {
@@ -156,7 +167,7 @@ const DAY = (() => {
   };
   function hook(o) {
     const p = host.player;
-    if (o.st || tired(COST.hook)) return;
+    if (o.st || crammed(o.k) || tired(COST.hook)) return;
     if (Math.abs(o.x - heroX()) > reach())
       return host.toast(p.st === 'helm' ? 'Sail a little closer first.' : 'That is too far to hook from here.');
     if (p.st === 'helm') {
@@ -212,6 +223,7 @@ const DAY = (() => {
       if (i == null || id !== chain) return;
       if (k === 'sow' && !has(seed)) return;
       if (k !== 'pull' && tired(k === 'water' ? wet() : COST[k])) return;
+      if (k === 'pull' && crammed(state.beds[i].c)) return;
       host.travel(
         {
           room: r,
@@ -311,7 +323,7 @@ const DAY = (() => {
     const k = L.some(q => q.k === chosen[name]) ? chosen[name] : (L.find(q => !q.dim) || L[0])?.k;
     return `<div class="shelf"><div class="slots">${L.map(
       q =>
-        `<button data-a="pick ${q.k}" class="slot${q.k === k ? ' on' : ''}${q.dim ? ' dim' : ''}" aria-label="${q.name || ITEMS[q.k].n}">${q.art || icon(q.k, 36)}${q.n > 1 ? `<small>${q.n}</small>` : ''}${q.dot ? '<em></em>' : ''}</button>`,
+        `<button data-a="pick ${q.k}" class="slot${q.k === k ? ' on' : ''}${q.dim ? ' dim' : ''}${q.belt ? ' belt' : ''}${q.held ? ' held' : ''}" aria-label="${q.name || ITEMS[q.k].n}">${q.art || icon(q.k, 36)}${q.n > 1 ? `<small>${q.n}</small>` : ''}${q.dot ? '<em></em>' : ''}</button>`,
     ).join('')}${'<span class="slot"></span>'.repeat(Math.max(0, least - L.length))}</div>${k ? card(k) : ''}</div>`;
   }
   const about = (k, line, buttons = '', more = '', name, art) =>
@@ -334,24 +346,41 @@ const DAY = (() => {
       .replace(/^./, c => c.toUpperCase());
   };
 
+  /* sixteen squares: the first eight are the belt (js/bag.js) */
   function bag() {
+    const B = host.bag;
     panel(
       'bag',
-      () =>
-        `<h2>Bag ${energyBar()}${coins(state.coins)}</h2>${shelf(
+      () => {
+        const h = B.held(),
+          front = B.belt(),
+          L = B.squares();
+        return `<h2>Bag ${energyBar()}${coins(state.coins)}</h2>${shelf(
           'bag',
-          Object.keys(state.inv).map(count),
+          L.map(q => ({ ...q, held: q.k === h, belt: front.includes(q.k) })),
           k =>
             about(
               k,
               facts(k),
-              ITEMS[k].eat
-                ? btn('eat ' + k, state.energy >= ENERGY ? 'Not hungry' : 'Eat', state.energy >= ENERGY, true)
-                : '',
+              btn('hold ' + k, k === h ? 'Put back' : 'Hold', false, !ITEMS[k].eat || state.energy >= ENERGY) +
+                (ITEMS[k].eat && state.energy < ENERGY ? btn('eat ' + k, 'Eat', false, true) : '') +
+                (front[0] === k ? '' : btn('front ' + k, 'To the front')),
             ),
-          16,
-        )}`,
-      (v, k) => swallow(k),
+          B.SQUARES,
+        )}${L.length >= B.SQUARES ? '<p>Every square is taken. What you leave lying waits for you.</p>' : ''}${
+          state.axe ? `<p class="tool">${icon('axe', 30)}Wren’s axe. He takes it out by himself, at a tree.</p>` : ''
+        }`;
+      },
+      (v, k) => {
+        if (v === 'eat') swallow(k);
+        if (v === 'front') B.first(k);
+        if (v !== 'hold') return;
+        const had = B.held() === k;
+        B.hold(k);
+        if (had) return;
+        host.closeModal();
+        return true;
+      },
     );
   }
   function swallow(k) {
@@ -404,11 +433,17 @@ const DAY = (() => {
       },
     );
   }
+  const FULL = '<small>Your bag is full.</small>';
+  /* a dish needs a square, or the one an ingredient leaves behind */
+  const roomFor = k => host.bag.room(k) || Object.entries(DISHES[k]).some(([i, n]) => has(i) === n);
+  const SEA = ['kelp', 'clam', 'glass']; // a friend of Marisol gets more for these
   /* alone: the seller is out, and the tin takes the coins. at: which side is open first */
   function market(who, { alone = false, at = '' } = {}) {
     const salma = who === 'salma',
       tobi = who === 'tobi',
-      price = k => Math.round(ITEMS[k].sell * (salma ? 1.25 : 1)),
+      fond = !alone && host.fond(who, 3),
+      price = k => Math.round(ITEMS[k].sell * (salma ? 1.25 : fond && SEA.includes(k) ? 1.1 : 1)),
+      cost = k => (tobi && fond ? Math.round(ITEMS[k].buy * 0.8) : ITEMS[k].buy),
       goods = () => sellable().filter(k => !salma || ITEMS[k].dish),
       T = () =>
         tobi
@@ -432,6 +467,7 @@ const DAY = (() => {
                   ['sell', 'Sell'],
                   ['home', 'Furniture'],
                 ];
+    if (!alone) host.hello(who);
     delete chosen[who + ' tab']; // every visit opens on what is most useful now
     if (at) chosen[who + ' tab'] = at;
     const first = T(),
@@ -474,15 +510,19 @@ const DAY = (() => {
                     who,
                     Object.keys(ITEMS)
                       .filter(k => (tobi ? k === 'wood' || k === 'scrap' : ITEMS[k].seed))
-                      .map(k => ({ ...count(k), dim: state.coins < ITEMS[k].buy })),
+                      .map(k => ({ ...count(k), dim: state.coins < cost(k) || !host.bag.room(k) })),
                     k =>
                       about(
                         k,
                         tobi
                           ? `${has(k)} in your bag`
                           : `Ripe after ${CROPS[ITEMS[k].seed]} watered nights · sells for ${ITEMS[ITEMS[k].seed].sell}`,
-                        btn('buy ' + k, `Buy · ${ITEMS[k].buy}`, state.coins < ITEMS[k].buy, true) +
-                          (state.coins >= ITEMS[k].buy * 5 ? btn('buyfive ' + k, `Five · ${ITEMS[k].buy * 5}`) : ''),
+                        host.bag.room(k)
+                          ? btn('buy ' + k, `Buy · ${cost(k)}`, state.coins < cost(k), true) +
+                              (state.coins >= cost(k) * 5 && host.bag.room(k, 5)
+                                ? btn('buyfive ' + k, `Five · ${cost(k) * 5}`)
+                                : '')
+                          : FULL,
                       ),
                   );
         return `<h2>${salma ? 'Salma’s night stall' : tobi ? 'Tobi’s workshop' : 'Marisol’s'} ${tabs(who, first)}${coins(state.coins)}</h2>${
@@ -493,6 +533,7 @@ const DAY = (() => {
       },
       (v, k) => {
         if (v === 'gift') {
+          host.feasted();
           feast();
           return true;
         }
@@ -503,12 +544,12 @@ const DAY = (() => {
         }
         if (v === 'buy' || v === 'buyfive') {
           const n = v === 'buy' ? 1 : 5;
-          state.coins -= ITEMS[k].buy * n;
+          state.coins -= cost(k) * n;
           host.sound('coin', { pitch: 0.75 });
           give(k, n);
         }
         if (v === 'home') {
-          state.coins -= FURNITURE.today(who, state.n).find(q => q[0] === k)[1];
+          state.coins -= host.furniturePrice(who, k);
           host.sound('coin', { pitch: 0.75 });
           host.toHome(k);
         }
@@ -529,6 +570,7 @@ const DAY = (() => {
       .reduce((s, [k, n]) => s + (n - has(k)) * ITEMS[k].buy, 0);
   function tobi() {
     const hello = state.folk.tobi?.met ? '' : host.line('tobi') + ' ';
+    host.hello('tobi');
     if (state.kitchen === 0) {
       const m = missing(),
         ok = all(REPAIR);
@@ -572,7 +614,7 @@ const DAY = (() => {
             about(
               k,
               `${state.dishes.includes(k) ? '' : 'New · '}${ITEMS[k].eat} energy · sells for ${ITEMS[k].sell}`,
-              btn('cook ' + k, 'Cook', !all(DISHES[k]), true),
+              roomFor(k) ? btn('cook ' + k, 'Cook', !all(DISHES[k]), true) : FULL,
               parts(DISHES[k]),
             ),
         )}`,
@@ -620,7 +662,9 @@ const DAY = (() => {
                   k,
                   `${ITEMS[k].sell} coins each`,
                   inside
-                    ? btn('back ' + k, 'Take back', false, true)
+                    ? host.bag.room(k, state.crate[k])
+                      ? btn('back ' + k, 'Take back', false, true)
+                      : FULL
                     : btn('put ' + k, 'Put in', false, true) + (has(k) > 1 ? btn('putall ' + k, `All ${has(k)}`) : ''),
                 ),
               )
@@ -645,6 +689,9 @@ const DAY = (() => {
     [`Cook two different dishes`, Math.min(2, state.dishes.length), 2],
     [`Bring Marisol her favourite dish`, state.gift ? 1 : 0, 1],
   ];
+  /* a gift the logbook asks for: what happens instead of a word of thanks, or null */
+  const favour = (who, k) =>
+    who === 'marisol' && k === FAVOURITE && state.kitchen === 3 && !state.gift ? feast : null;
   function feast() {
     take(FAVOURITE);
     state.gift = true;
@@ -677,10 +724,15 @@ const DAY = (() => {
     return L.slice(0, 3);
   }
   function journal() {
-    const li = (s, done) => `<li class="${done ? 'ok' : ''}">${s}</li>`,
+    const T = [
+        ['log', 'Logbook'],
+        ['people', 'People'],
+      ],
+      li = (s, done) => `<li class="${done ? 'ok' : ''}">${s}</li>`,
       done = state.page ? 1 : 0;
-    open(
-      `<h2>Logbook</h2><div class="pages"><div><h3>Now</h3><p class="now">${icon('star', 26)}${goal()}</p><h3>Today</h3><ul>${today()
+    delete chosen['journal tab'];
+    const log = () =>
+      `<div class="pages"><div><h3>Now</h3><p class="now">${icon('star', 26)}${goal()}</p><h3>Today</h3><ul>${today()
         .map(s => li(s))
         .join(
           '',
@@ -688,7 +740,14 @@ const DAY = (() => {
         .map(q => li(q[0] + (q[2] > 1 ? ` · ${q[1]}/${q[2]}` : ''), q[1] >= q[2]))
         .join(
           '',
-        )}</ul><h3>This season</h3><p>The Breakwater beacon: ${done} of 3 pages. ${done ? 'The next pages are still being written.' : 'Every finished page brings something at the harbor back to life.'}</p></div></div>`,
+        )}</ul><h3>This season</h3><p>The Breakwater beacon: ${done} of 3 pages. ${done ? 'The next pages are still being written.' : 'Every finished page brings something at the harbor back to life.'}</p></div></div>`;
+    panel(
+      'journal',
+      () => {
+        const on = tab('journal', T);
+        return `<h2>${on === 'log' ? 'Logbook' : 'People'} ${tabs('journal', T)}</h2>${on === 'log' ? log() : host.people()}`;
+      },
+      () => {},
     );
   }
   /* the one star on the screen: always something that can be done now */
@@ -772,6 +831,7 @@ const DAY = (() => {
       }
     if (state.kitchen === 1) state.kitchen = 2;
     state.n++;
+    host.nightfall();
     state.got = [];
     state.day = { got: {}, crop: 0, coins: 0 };
     const morning = DECOR.dawn();
@@ -986,6 +1046,7 @@ const DAY = (() => {
         f: () => {
           if (!stallOpen()) return host.toast('Salma sets up her stall at 17:00.');
           state.seen.salma = 1;
+          host.hello('salma');
           market('salma');
         },
       };
@@ -996,7 +1057,7 @@ const DAY = (() => {
       o && {
         s: `Gather the ${ITEMS[o.k].n.toLowerCase()}`,
         act: 'pluck',
-        pre: () => !tired(COST.pick),
+        pre: () => !crammed(o.k) && !tired(COST.pick),
         f: () => {
           if (!nodeUp(o)) return;
           spend(COST.pick);
@@ -1058,6 +1119,10 @@ const DAY = (() => {
     hook,
     near,
     /* something adrift that the goal asks for, near enough to see */
+    favour,
+    crammed,
+    tired,
+    spend,
     wantedNear: far => drift.find(o => !o.st && wanted(o.k) && Math.abs(o.x - heroX()) < far),
     glint,
     snack,
@@ -1069,6 +1134,7 @@ const DAY = (() => {
     goal,
     breakChain,
     ITEMS,
+    ICONS,
     pic,
     give,
     take,
