@@ -45,7 +45,7 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
 - [x] a sign on every house, and rooms painted to fit what they are for (rule in `docs/ART.md`)
 - [x] **2a1** fishing (sheet in `docs/PLAN.md`)
 - [ ] **2a+, next** (sheet in `docs/PLAN.md`): 1. a message never covers the sign of an action, 2. the game can be installed, 3. pictures load by place, 4. fish and garden in balance (`docs/FARM.md`). **Ardy said: plan only for now, build when he says so**
-- [ ] **2a+c** the raft, its field, the first Puffhen (`docs/FARM.md`), and Wren's cat as the companion from day one, with Pip found on day 6 (`docs/SYSTEMS.md` 8), right after 2a+
+- [ ] **2a+c** the raft, its field, the first Puffhen (`docs/FARM.md`), and the wreck of Wren's raft to clear from day one, the first week's goals in three sizes with folding side goals, Wren's cat as the companion from day one, with Pip found on day 6 (`docs/SYSTEMS.md` 8), right after 2a+
 - [ ] **2a+, part 5** the fishing lesson: Ardy did not know how to fish (sheet in `docs/PLAN.md`)
 - [ ] **2a+e** sailing for its own sake: wind, whistle, album, a seat at the bow (sheet in `docs/PLAN.md`)
 - [ ] **2a+d** a simple wardrobe, and a scarf for the cat (sheet in `docs/PLAN.md`)

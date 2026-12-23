@@ -79,7 +79,7 @@
 ### Ternak
 - **Rakit ternak dan ladang** diikat di buritan dan disusun dengan **sistem petak yang sama** seperti ruangan (bagian 7.4).
 - Puffhen (telur), siput laut (sabun), kambing (susu), kelinci (wol), lalu berang-berang dan manatee di bawah air.
-- **Rakit Kakek ditemukan hari ke-3 dan jadi ladang di hari ke-5, Puffhen pertama sekitar hari ke-9.** Tobi memasang pengaduk bersama kandangnya, supaya telurnya langsung berharga.
+- **Rakit Kakek terbengkalai di samping kapal sejak hari pertama dan jadi ladang di hari ke-5, Puffhen pertama sekitar hari ke-9.** Tobi memasang pengaduk bersama kandangnya, supaya telurnya langsung berharga.
 - **Tiap hewan punya gerakan sendiri:** Puffhen menyembunyikan telur, kambing diperah mengikuti irama, kelinci disikat searah bulunya, berang-berang diajak lempar-tangkap. Tidak ada yang bisa gagal.
 - **Anak hewan mewarisi warna dan sifat**, lalu bisa diberikan ke warga dan ditemui lagi di kota mereka.
 - **Pameran musim gugur** menjadi tujuan setahun: hewan paling disayang, keju terbaik, tanaman terbesar.
@@ -409,8 +409,8 @@ Ini hitungan kasar: bahan dianggap cukup dan barang kerajinan kecil belum dihitu
 
 | Waktu | Yang diperkenalkan |
 |---|---|
-| Hari 1–3 | Memperbaiki rumah kaca dan dapur |
-| Hari 3–7 | Rakit Kakek dan ladang pertama, meja bengkel dan peti |
+| Hari 1–3 | Memperbaiki rumah kaca dan dapur, membersihkan rakit Kakek |
+| Hari 3–7 | Ladang pertama, meja bengkel dan peti |
 | Minggu 2 | Puffhen dan pengaduk, memanjangkan lambung, cat kapal |
 | Minggu 3 | Ladang kedua, siput, alat Tembaga, suar pertama |
 | Minggu 4–6 | Refit pertama |

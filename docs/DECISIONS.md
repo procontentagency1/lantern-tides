@@ -34,6 +34,8 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Tujuh misi utama di minggu pertama, satu mekanisme tiap misi, dan percobaan pertama tidak bisa gagal | Permintaan Ardy: pemain harus terpandu. Ia sendiri tidak tahu cara memancing |
 | Satu impian besar tiap dua sampai tiga minggu, dan stoples tabungan | Permintaan Ardy. Rakit 2.800 dan 6.500, Lambung kedua 5.000, Refit Tembaga 4.500 |
 | Enam jenis bonus di tahun pertama, bintang tiga tingkat, tiga kartu upgrade | Supaya mudah dipahami |
+| Rakit Kakek terbengkalai di samping kapal sejak hari pertama, dan dibersihkan sedikit demi sedikit | Hal barunya cukup, tetapi tangan pemain menganggur di sela-selanya |
+| Tiga ukuran tujuan sejak hari pertama. Layar utama tetap satu ★, misi sampingan dilipat dan dibuka dengan satu ketukan | Ardy: awal Stardew membuat semangat karena beberapa misi terlihat |
 | Tiga rakit. Yang keempat untuk akhir permainan dan dirancang nanti | Ardy: ladang Stardew jauh lebih luas, dan layar bisa di-zoom out. Yang penting rakitnya jadi dulu |
 | Satu rilis beres-beres sebelum 2b | File terbesar dan tes yang lama memperlambat tiap rilis |
 

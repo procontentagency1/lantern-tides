@@ -500,7 +500,7 @@ Dites: simpanan lama terbuka, bak yang sedang tumbuh tetap tumbuh, harga di waru
 
 ### 2a+c. Rakit, ladang, Puffhen, dan kucing Kakek
 
-Urutannya disetujui Ardy, 23 Desember 2026: langsung setelah 2a+. Isi dan angkanya di [FARM.md](FARM.md), kucingnya di [SYSTEMS.md](SYSTEMS.md) bagian 8. Lembar lengkapnya ditulis sebelum dibangun.
+Urutannya disetujui Ardy, 23 Desember 2026: langsung setelah 2a+. Isi dan angkanya di [FARM.md](FARM.md), kucingnya di [SYSTEMS.md](SYSTEMS.md) bagian 8. **Ditambahkan:** rakit terbengkalai sejak hari pertama (FARM bagian 6), jadwal minggu pertama dan tiga ukuran tujuan (SYSTEMS bagian 2), dan misi sampingan yang dilipat ([UI.md](UI.md)). Lembar lengkapnya ditulis sebelum dibangun.
 
 ### 2a+e. Berlayar karena enak
 

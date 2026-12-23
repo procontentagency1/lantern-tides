@@ -89,14 +89,31 @@ Karena bedanya kecil, memilih benih kembali soal **alasan khususnya** ([SYSTEMS.
 
 | Hari | Yang terjadi |
 |---|---|
-| **1** | Rumah kaca, enam bak: menanam pertama, seperti sekarang |
-| **3** | Rakit tua Kakek tersangkut di dekat dermaga. Papannya patah, tetapi di atasnya masih tumbuh kacang liar |
+| **1** | Rumah kaca, enam bak: menanam pertama, seperti sekarang. **Rakit Kakek sudah terikat di samping kapal**, setengah tenggelam dan berantakan, dan boleh mulai dibersihkan. Di atasnya masih tumbuh kacang liar |
 | **4** | Kapak dari Gullrest: kayu pertamanya untuk rakit |
-| **5** | Tobi menyambungnya semalam. Ladang Kakek dibersihkan sendiri, dan kacang liarnya memberi tiga benih sea pea |
+| **5** | Tobi menyambungnya semalam. Sisa kotorannya dibereskan Tobi, dan kacang liarnya memberi tiga benih sea pea |
 | **6** | Corong lebar dijual |
 | **9** | Kandang pertama dari Tobi, lalu Puffhen pertama dibeli dari Mira dengan diskon |
 
-Harinya paling cepat, bukan batas. Pemain yang lambat mendapatkannya dengan urutan yang sama, dan simpanan lama yang sudah lewat hari ke-3 menemukan rakitnya di pagi berikutnya.
+Harinya paling cepat, bukan batas. Pemain yang lambat mendapatkannya dengan urutan yang sama, dan simpanan lama menemukan rakitnya, masih berantakan, di pagi berikutnya.
+
+### Rakit terbengkalai: tangan selalu punya kerjaan
+
+Disetujui Ardy, 23 Desember 2026. Hal baru di minggu pertama sudah cukup; yang kurang adalah kesibukan kecil di sela-selanya.
+
+| Yang dibersihkan | Jadi apa |
+|---|---|
+| **Rumput laut liar** | Kelp, kadang benih |
+| **Papan lapuk** | Kayu |
+| **Teritip dan kerang** | Kerang, kadang mutiara kecil |
+| **Jaring kusut** | Tali, logam, kadang barang Kakek |
+| **Peti tertutup lumut** | Satu kejutan |
+
+- Usulan: sekitar 24 gumpalan, satu tenaga tiap gumpalan, sekitar enam sehari. Satu ketukan satu hasil, dengan suara dan serpihannya sendiri.
+- **Perubahannya terlihat:** tiap gumpalan yang hilang menampakkan papan bersih, dan rakitnya makin terangkat. Hari ke-1 rongsokan, hari ke-5 ladang sendiri.
+- Tidak diajarkan dan tidak wajib. Yang tersisa di hari ke-5 dibereskan Tobi, dan bahannya tetap diberikan.
+- Kayunya dihitung bersama dapur dan perbaikan rakit, supaya kapak di hari ke-4 tetap perlu.
+- **Yang harus dilukis:** rakit rusak, setengah bersih, dan jadi, ditambah lima jenis gumpalan.
 
 Tiap bagian punya tiga tempat di geladak, satu di garis air, satu di bawah air.
 

@@ -43,7 +43,7 @@ Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah ada
 | **1** | Surat Kakek. Di rumah kaca **kucing kapal Kakek** sudah menunggu, dan lapar. Saat pertama berlayar, bayangan besar lewat di bawah kapal | Apa itu tadi? |
 | **2** | Penny mengantar surat pertama. Tobi bersedia memperbaiki dapur, tetapi tidak mau naik ke kapal | Kenapa Tobi tidak mau naik? |
 | **3** | Terpal dapur ditarik. Kucingnya pulang membawa **setengah peta** yang sobek | Di mana setengahnya lagi? |
-| **4** | Gubuk Kakek di Gullrest. Kapaknya masih menancap di tunggul. Kayunya untuk memperbaiki rakit Kakek, yang muncul di dekat dermaga di hari ke-3 | Untuk siapa Kakek menebang kayu sebanyak itu? |
+| **4** | Gubuk Kakek di Gullrest. Kapaknya masih menancap di tunggul. Kayunya untuk memperbaiki rakit Kakek, yang terbengkalai di samping kapal sejak hari pertama | Untuk siapa Kakek menebang kayu sebanyak itu? |
 | **5** | Warung Salma. Rumor: ada yang bernyanyi di bawah tebing Breakwater | Siapa yang bernyanyi? |
 | **6** | Setengah peta lagi di kolam pasang surut Shell Islet, dan di sebelahnya **Pip**, dengan lentera yang padam. Petanya menunjuk Breakwater | Apa yang disembunyikan Kakek? |
 | **7** | Pasar bulan purnama. Malamnya lentera Pip berkedip, dan **dari laut ada cahaya yang membalas** | Pip mengenalnya? |
@@ -58,15 +58,29 @@ Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah ada
 
 Permintaan Ardy, 23 Desember 2026: misi utama dan acara di awal mengenalkan mekanisme dan barangnya, supaya pemain selalu terpandu. Contoh yang harus diperbaiki: joran sekarang hanya dikenalkan lewat satu pesan tujuh detik, dan **Ardy sendiri tidak tahu cara memancing**.
 
-| Hari | Misi (★) | Yang dipelajari | Hadiahnya |
-|---|---|---|---|
-| **1** | Beri makan kucing, siram kebun, berlayar sebentar | Memberi, menyiram, kemudi | Benih |
-| **2** | Tangkap ikan pertama dengan joran Kakek | Memancing | Buku ikan |
-| **3** | Tarik terpal dapur, masak ikannya | Memasak, makan, tenaga | Resep |
-| **4** | Ambil kapak di Gullrest | Menebang, tas | Kayu untuk rakit |
-| **5** | Perbaiki rakit, tanam delapan bak | Rakit dan ladang | Benih sea pea |
-| **6** | Cari setengah peta di Shell Islet | Menjelajah, memungut | Pip |
-| **7** | Jual hasil di pasar bulan purnama | Peti kirim, harga, menabung | Impian pertama dipilih |
+| Hari | Misi (★) | Yang dipelajari | Bebas dikerjakan | Kenapa ingin besok |
+|---|---|---|---|---|
+| **1** | Beri makan kucing, siram kebun, tanam benih pertama | Memberi, menyiram | Bersihkan rakit, coba berlayar, sapa warga | Bayangan besar di bawah kapal |
+| **2** | Tangkap ikan pertama dengan joran Kakek | Memancing | Rakit, bahan dapur, kenalan | Tobi mulai memperbaiki dapur |
+| **3** | Tarik terpal dapur, masak ikannya | Memasak, makan, tenaga | Masak untuk warga, memancing sore | Kucing membawa setengah peta |
+| **4** | Ambil kapak di Gullrest | Menebang, tas | Menebang, mencari jamur | Tinggal beberapa kayu lagi |
+| **5** | Panen pertama, rakit jadi, tanam delapan bak | Rakit dan ladang | Warung Salma malamnya | Ada yang bernyanyi di bawah tebing |
+| **6** | Cari setengah peta di Shell Islet, bertemu Pip | Menjelajah, memungut | Menyiram ladang. Hari yang lebih tenang | Petanya menunjuk Breakwater |
+| **7** | Jual hasil di pasar bulan purnama | Peti kirim, harga, menabung | Memilih impian pertama | Cahaya dari laut membalas Pip |
+
+**Hari ke-5 sengaja jadi puncak kecil.** Yang wajib satu per hari; yang ditambah hanya kesibukan bebas. Berlayar boleh sejak hari pertama, tetapi tidak diwajibkan.
+
+**Kesibukan di sela-selanya: rakit terbengkalai** ([FARM.md](FARM.md) bagian 6). Di Stardew lahan yang berantakan membuat tangan sibuk tanpa misi apa pun. Di kita tugas itu milik rakit Kakek.
+
+**Tiga ukuran tujuan sejak hari pertama:**
+
+| Ukuran | Contoh | Selesai |
+|---|---|---|
+| **Hari ini** ★ | Tangkap ikan pertama | 5–10 menit |
+| **Minggu ini** | Berkenalan dengan semua warga, perbaiki rakit | Hari 5–7 |
+| **Musim ini** | Nyalakan suar Breakwater, yang gelap di kejauhan | Hari 15–20 |
+
+**Misi sampingan dilipat** (permintaan Ardy): layar utama hanya ★, dan ketukan membuka atau menyembunyikan sisanya ([UI.md](UI.md)). Misinya datang dari orang, surat, atau barang Kakek, bukan dari menu.
 
 Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), Flower Festival (14), suar pertama (15–20).
 
@@ -76,7 +90,8 @@ Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), 
 3. **Percobaan pertama tidak bisa gagal.**
 4. Bisa dibaca lagi kapan saja di Logbook, halaman **How to**.
 5. Pemain boleh mengabaikannya. Harinya bergeser, tidak ada yang hangus.
-6. Setelah minggu pertama, tiap mesin, alat, dan hewan baru memakai cara yang sama.
+6. Main di HP sering hanya 5–10 menit: tiap setengah hari ada satu hal yang bisa selesai.
+7. Setelah minggu pertama, tiap mesin, alat, dan hewan baru memakai cara yang sama.
 
 ## 3. Misi
 
