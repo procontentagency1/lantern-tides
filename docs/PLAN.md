@@ -515,6 +515,20 @@ Disetujui Ardy, 23 Desember 2026. Setelah rakit, tidak menunggu 2b. Lembar lengk
 
 **Aturan:** "Sail here" selalu cukup, kemudi sendiri lebih cepat dan lebih kaya · tidak ada hukuman · paling banyak dua hal menarik terlihat bersamaan, dan laut kosong sesekali tetap boleh.
 
+**Kontrolnya tetap satu tombol** (Ardy: harus tetap intuitif). Di kemudi hanya ada tuas dan **satu tombol yang berganti menurut keadaan**; tidak ada tombol baru yang menetap.
+
+| Yang terjadi | Tombolnya menjadi | Kalau dibiarkan |
+|---|---|---|
+| Garis angin mendekat | Buka layar | Anginnya lewat |
+| Ombak besar | Meluncur | Kapal naik turun biasa |
+| Ada yang indah terlihat | Foto: satu ketukan, bingkainya diatur sendiri, langsung masuk album | Tidak ada yang hilang, lain kali muncul lagi |
+| Tidak ada apa-apa | Peluit | – |
+
+- Kalau dua hal datang bersamaan, yang lebih cepat lewat didahulukan: ombak, angin, lalu foto. Tombolnya tidak pernah berganti tepat saat jari turun.
+- Mengetuk hewannya sendiri tetap seperti sekarang (lumba-lumba melompat, camar terbang), jadi tidak tertukar dengan memotret.
+- Tiap hal dikenalkan satu per satu, pada pelayaran yang berbeda, dengan satu kalimat pendek.
+- Saat "Sail here" berjalan dan pemain berada di geladak, tombol foto tetap muncul.
+
 **Dites:** tangkapan angin dengan sentuhan dan papan ketik · foto tersimpan di simpanan lama dan baru · kapal dengan rakit tetap enak dikemudikan · waktu menggambar sebelum dan sesudah. **Lulus kalau** Ardy berlayar memutar hanya karena enak.
 
 ### 2a+d. Lemari sederhana
