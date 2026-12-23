@@ -5,6 +5,7 @@ Newest first. Add an entry in the same commit as the change: what the player not
 ## Unreleased
 
 - **The cat walks and runs like a cat.** Four legs with knees, elbows, and paws; a quiet walk, a trot, and a gallop in which her back bends and stretches. A paw on the ground stays where it is. Before she sits down she stands for a moment.
+- **Long pages can be read to their end on a large screen.** Pages are shown a quarter larger there, and the limit of their height had not been told.
 - **The logbook fits a phone held upright.** With many tabs it had grown wider than the screen, and the way out lay outside. The tabs take a second row now.
 - **Cleaning Grandpa’s raft is easier.** Touch several things quickly, and he does them one after the other. What sits fast can be pulled free now, with three pulls and three times the energy; the tide still loosens some every night. Before, a second touch cancelled the first, and stuck things did nothing.
 - **A page “Pets” in the logbook:** who walks with you, who keeps house, what each is good at, and a button for “Come with me” or “Go home” from anywhere. The sign after petting names the friend, and stays twice as long.

@@ -13,6 +13,7 @@ test(
       Object.assign(DAY.state, { n: 9, coins: 300 });
       world.hour = 10;
       Object.assign(player, { on: 'land', room: null, st: 'walk', x: 1340, y: DECK, dir: 1 });
+      PEOPLE.settle(); // she has walked there already
     });
     ok(await until(() => BIRD.here() && Math.abs(PEOPLE.who('ondo').x - BIRD.CART) < 90, null, 25000), 'Ondo stands beside her cart'); // prettier-ignore
     ok(/stranger/.test(await E(() => BIRD.side())), 'and the list says that somebody is there');
@@ -79,6 +80,7 @@ test(
 
     /* home, the page, and a scarf */
     await E(() => DAY.journal('pets'));
+    ok(await until(() => $('modal').firstElementChild.getBoundingClientRect().bottom <= innerHeight, null, 2000), 'the page ends above the edge of the screen'); // prettier-ignore
     await click('#modal [data-a="scarf bird-rose"]');
     await shot('page');
     await click('#modal [data-a="go bird"]');

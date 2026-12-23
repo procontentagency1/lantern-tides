@@ -84,7 +84,7 @@ const PEOPLE = (() => {
   const free = (x, me) =>
     !lives.some(q => q !== me && !q.spot?.counter && ((outside(q) && Math.abs(q.x - x) < ROOM) || (/walk|wait|leave/.test(q.st) && q.spot && !q.spot.house && Math.abs(q.spot.x - x) < ROOM))); // prettier-ignore
   const wants = (q, s) =>
-    s.house || s.counter || (free(s.x, q) && (s.swing == null || !PARK.SWINGS[s.swing].who) && !(s.ship && lives.some(o => o !== q && (o.st === 'play' || (o.spot?.ship === s.ship && o.st !== 'in'))))); // prettier-ignore
+    s.house || s.counter || s.own || (free(s.x, q) && (s.swing == null || !PARK.SWINGS[s.swing].who) && !(s.ship && lives.some(o => o !== q && (o.st === 'play' || (o.spot?.ship === s.ship && o.st !== 'in'))))); // prettier-ignore
   /* what he holds at spot i of a row: whatever the last door before it gave him */
   function holdAt(row, i) {
     for (let k = 1; k <= row.do.length; k++) {

@@ -108,11 +108,11 @@ const BIRD = (() => {
     }
     delete S().job;
     me.love = 1.5;
-    WALK_CALL();
+    coo();
     saveGame();
     updateHud();
   }
-  const WALK_CALL = () => SOUND.play('coo', { pitch: 1.5 });
+  const coo = () => SOUND.play('coo', { pitch: 1.5 });
 
   const goods = () => Object.keys(DAY.state.inv).filter(k => !DAY.ITEMS[k].seed);
   const to = k => Object.keys(FRIENDS.WHO).filter(id => FRIENDS.mayGive(id, k));
@@ -182,7 +182,7 @@ const BIRD = (() => {
     me.love = 1.5;
     me.ask = 12;
     S().pet = DAY.state.n;
-    WALK_CALL();
+    coo();
     toast(`“${S().heard || WREN}”`, 3);
   }
   const doing = () => ({ s: `Pet ${name()}`, act: 'pet', aim: { x: me.x, y: me.y - 14 }, f: pet });
@@ -213,7 +213,6 @@ const BIRD = (() => {
     if (j && me.away) {
       if (!due(j) || arranging || !$('modal').hidden) return;
       Object.assign(me, { away: 0, on: player.on, room: player.room ? player.room.k : null, x: player.x - player.dir * (player.room ? 90 : viewW / 2 + 40), y: player.y - (player.room ? 120 : 260), vx: 0, vy: 0, way: player.dir }); // prettier-ignore
-      if (S().home) me.home = 1; // she looks for him first, and then goes home
     }
     if (j) {
       beside(dt);
@@ -319,7 +318,7 @@ const BIRD = (() => {
   /* ---------- Auntie Ondo: every ninth day her cart stands before the Guild ---------- */
   const visit = () => DAY.state.n % EVERY === 0,
     here = () => visit() && world.hour >= FROM && world.hour < TO;
-  const ROW = { at: FROM, hold: '', do: [{ x: CART + 62, dir: -1, sec: 1e4 }] };
+  const ROW = { at: FROM, hold: '', do: [{ x: CART + 62, dir: -1, sec: 1e4, own: true }] }; // her own cart: she needs no free place
   const row = id => (id === 'ondo' && here() ? ROW : null);
   /* the first talk. true: she has said what she came for */
   function meet() {
@@ -355,7 +354,7 @@ const BIRD = (() => {
     closeModal();
     COMPANY.along(WALK);
     Object.assign(me, { on: player.on, room: player.room ? player.room.k : null, x: player.x + 60, y: player.y - 80, vx: 0, vy: 0, open: 1, love: 1.5 }); // prettier-ignore
-    WALK_CALL();
+    coo();
     toast(`${name()}. Touch her to send her somewhere: with a present, with an order, or for seeds.`, 5);
     saveGame();
     updateHud();

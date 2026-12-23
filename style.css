@@ -1553,6 +1553,10 @@ body.helming #belt {
   #modal > div {
     zoom: 1.25;
   }
+  #modal > div {
+    max-height: calc((100vh - 20px) / 1.25); /* lengths of the screen do not grow with it */
+    max-height: calc((100dvh - 20px) / 1.25);
+  }
   #menu {
     right: calc(var(--right) / 1.25);
     top: calc((var(--top) + var(--disc) + 6px) / 1.25);
