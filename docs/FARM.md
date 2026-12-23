@@ -147,7 +147,8 @@ Aturan Ardy, 23 Desember 2026. Berlaku untuk semua sumber uang, termasuk warung 
 | **Impian** | Proyek kota, cabang warung, rakit keempat | 7 hari atau lebih, boleh dicicil |
 
 1. **Selalu ada satu dari tiap ukuran yang terlihat dan belum terbeli.** Kalau yang terakhir terbeli, yang berikutnya sudah terbuka.
-2. **Tidak semuanya terbeli di tahun pertama.** Sekarang: pendapatan sekitar 124 ribu, belanja sekitar 113 ribu ditambah perabot. Level ruangan dan proyek kota belum dihitung, dan keduanya menambah belanja.
+2. **Tidak semuanya terbeli di tahun pertama.** Digabung dengan level ruangan (harganya masih usulan): 58 barang, sekitar 126 ribu, sedangkan pendapatan sekitar 122 ribu. Simulasinya (`docs/calc/economy.js`): santai membeli 44 dari 58, campuran 53, rajin 57, tidak pernah lebih dari 3 hari tanpa pembelian, dan uang menganggur paling banyak 5 hari kerja. Bahan, perabot satu per satu, dan proyek kota belum dihitung.
+   **Belum sesuai tabel di atas:** Rakit 2 seharga 2,5 hari kerja, Rakit 3 1,9, Lambung 1 1,0, Lambung 2 1,8, dan Refit Tembaga 2,5. Untuk ukuran besar itu terlalu murah.
 3. **Setelah tahun pertama** tujuannya proyek kota, gaya kapal, dan koleksi, yang terus ditambah lewat data.
 4. **Tidak ada jalan pintas:** satu kegiatan tidak boleh menghasilkan lebih dari sekitar satu setengah kali kegiatan lain dengan waktu yang sama, dan tidak ada lingkaran beli lalu jual yang untung.
 5. **Bahan ikut menahan.** Yang sedang dan besar juga butuh kayu, logam, atau hasil olahan, jadi koin saja tidak cukup.
