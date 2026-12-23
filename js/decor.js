@@ -124,7 +124,7 @@ const DECOR = (() => {
   const GIFTS = ['toolbox', 'deckchair', 'lantern', 'flowerbox', 'stool', 'smallplant', 'hanglamp', 'telescope'];
   const BOOKS = [
     'Tides for Beginners: “What the sea takes from one quay it leaves by another. Look again every morning.”',
-    'The Patient Gardener: “A radish wants four wet nights, a lettuce five, a potato six. None of them minds waiting a day.”',
+    'The Patient Gardener: “A radish wants four wet nights, a lettuce five, a potato six. Sea peas want six as well, and then they thank you every third day. None of them minds waiting a day.”',
     'Harbor Kitchens: “Two mushrooms and one radish. That is all a good stew asks for.”',
     'Boats and Balance: “Three floors and no more. The fourth one is for gulls.”',
     'Shell Islet, a Short Guide: “Clams along the sand, and nobody to argue over them.”',
@@ -427,7 +427,7 @@ const DECOR = (() => {
     host.hit('water', Z.x0 + mid(o), Z.y0 - o.y - h(o) * (SOIL[o.i] || 0.45), { key: o }); // where the water lands
     if (o.g >= 3) {
       o.g = 0;
-      const k = ['s_radish', 's_lettuce', 's_potato'][(S.n + Math.round(o.x)) % 3];
+      const k = ['s_radish', 's_lettuce', 's_potato', 's_tulip'][(S.n + Math.round(o.x)) % 4];
       host.gain(k, 1, Z.x0 + mid(o), Z.y0 - o.y - h(o) - 14, 1);
       host.toast('It has gone to seed. You save the seeds.');
     } else

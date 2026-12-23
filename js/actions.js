@@ -127,6 +127,8 @@ function whatIsHere() {
     if (k) return { x: player.x, y: player.y, door: true, ...k };
   }
   if (!r && Math.abs(player.y - DECK) < 3) {
+    if (Math.abs(player.x - DAY.CRATE) < 34 && FISH.goal() && !FISH.rod())
+      return { x: player.x, y: player.y, s: 'Take Grandpa’s old rod', f: FISH.take };
     if (Math.abs(player.x - DAY.CRATE) < 34) return { x: player.x, y: player.y, s: 'Shipping crate', f: DAY.crate };
     const o = Math.abs(ship.v) < 140 && DAY.near();
     if (o && Math.abs(o.x - player.x - ship.x) < 170)

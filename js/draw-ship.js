@@ -178,6 +178,7 @@ function drawRooms(c) {
 /* everything of the boat that stands still behind the hero */
 function drawShipBody(c) {
   drawRooms(c);
+  FISH.drawRod(c);
   c.drawImage(images.crate, DAY.CRATE - 26, DECK - 39, 52, 40);
   drawPart(c, 'pole', extW());
   drawPart(c, 'helm', helmX() - 6, DECK);

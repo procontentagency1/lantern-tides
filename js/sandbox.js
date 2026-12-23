@@ -236,7 +236,7 @@ const SAND_ACTS = {
   },
   ripen: () => DAY.state.beds.forEach(b => b && (b.d = 99)),
   sowall: () => {
-    DAY.state.beds = ['radish', 'lettuce', 'potato'].flatMap(c => [0, 1].map(() => ({ c, d: 0, w: false })));
+    DAY.state.beds = ['radish', 'lettuce', 'potato', 'pea', 'pea', 'tulip'].map(c => ({ c, d: 0, w: false }));
   },
   regrow: () => {
     Object.assign(DAY.state, { got: [], picked: {} });

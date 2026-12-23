@@ -72,7 +72,7 @@ const MARKET = (() => {
       },
     );
   }
-  const HALF = ['s_radish', 's_lettuce', 's_potato'],
+  const HALF = ['s_radish', 's_lettuce', 's_potato', 's_pea', 's_tulip'],
     MOST = 8,
     half = k => Math.round(DAY.ITEMS[k].buy / 2);
   function flowers() {

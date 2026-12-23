@@ -16,7 +16,18 @@ test(
           !FISH.tap(player.x, 684),
       ),
     );
-    is('an old save finds the rod on deck, and an empty book', await until(() => FISH.S().rod === 1 && !Object.keys(FISH.S().book).length, null, 9000).then(() => true, () => false)); // prettier-ignore
+    await E(
+      () => (
+        closeModal(), // the sandbox opens with its page
+        (DAY.state.n = 3),
+        (DAY.state.seen.fish = 0),
+        Object.assign(player, { on: 'ship', room: null, st: 'walk', x: DAY.CRATE + 60, y: DECK, vx: 0 })
+      ),
+    );
+    is('the star sends him to the old rod', await E(() => /old rod/.test(FISH.goal())));
+    await t.tap(364, 500);
+    is('an old save finds the rod on deck, takes it, and has an empty book', await until(() => FISH.S().rod === 1 && !Object.keys(FISH.S().book).length, null, 9000)); // prettier-ignore
+    is('the lesson begins, and marks an easy shadow near him', await until(() => /shadow/.test(FISH.advice()) && document.getElementById('lesson').classList.contains('on') && FISH.shadows.some(o => FISH.KINDS[o.k].easy && Math.abs(o.x - player.x - ship.x) < 260), null, 9000)); // prettier-ignore
     is(
       'every fish bites somewhere, at an hour the game has',
       await E(() => {
@@ -72,7 +83,7 @@ test(
     const top = await reel(true);
     is(`a patient finger wins, and the line stays loose enough (${top})`, top < 1);
     is('it is in the bag and in the book', await E(() => DAY.has('puffcod') === 1 && FISH.S().book.puffcod[0] === 1));
-    is('it cost two energy', (await E(() => DAY.state.energy)) === before - 2);
+    is('it cost five energy', (await E(() => DAY.state.energy)) === before - 5);
 
     await until(() => !HERO.busy && FISH.can(), null, 8000);
     await place('glassfin', -90);

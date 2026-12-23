@@ -28,6 +28,8 @@ const FEEL = (() => {
     radish: 'crop',
     lettuce: 'crop',
     potato: 'crop',
+    pea: 'crop',
+    tulip: 'leaf',
   };
   const LEAP = 0.4,
     HOME = 0.46;

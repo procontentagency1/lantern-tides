@@ -503,6 +503,42 @@ button[aria-expanded='false'] > .slip:not(#info) {
   transform: translate(-50%, 0);
 }
 
+/* a lesson stands above the scene, away from the thumbs, and does not leave by itself */
+#lesson {
+  position: fixed;
+  left: 50%;
+  top: calc(var(--top) + 6px);
+  translate: -50% 0;
+  opacity: 0;
+  width: max-content;
+  max-width: min(300px, 60vw);
+  text-align: center;
+  font-weight: 700;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+#lesson.on {
+  opacity: 1;
+}
+@media (max-width: 760px) {
+  #lesson {
+    top: calc(var(--top) + 108px);
+  }
+}
+.fishes ~ details,
+#mBody details {
+  margin: 0 0 8px;
+}
+#mBody summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 6px 0;
+}
+#mBody details ol {
+  margin: 0 0 4px;
+  padding-left: 22px;
+}
+
 /* under way by herself */
 #under {
   place-content: center;
@@ -1291,6 +1327,10 @@ body.helming #belt {
   height: 100%;
   width: 0;
   background: #ffd84a;
+}
+#load.dark {
+  background: #14121c;
+  transition: opacity 0.25s;
 }
 #load.off {
   opacity: 0;

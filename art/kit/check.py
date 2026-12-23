@@ -9,7 +9,7 @@ import sys, numpy as np, cv2
 from style import LIT_SIDE
 
 # judged by eye for line and light: patterned or flat, a picture, glowing by itself, hollow, or too slender to measure
-FLAT_ART = set('rugR rugT blueprint painting hanglamp hanglamp_off floorlamp floorlamp_off pans kettle flowerbox rug_driftwood rug_captain rug_cottage bench_captain tablelamp_captain tablelamp_captain_off'.split())
+FLAT_ART = set('rugR rugT blueprint painting hanglamp hanglamp_off floorlamp floorlamp_off pans kettle flowerbox rug_driftwood rug_captain rug_cottage bench_captain tablelamp_captain tablelamp_captain_off i_ribbon i_mossback i_rod'.split())
 
 # the measure groups colours, and these groups cut through one gradient: over the whole picture their shadows are the coolest part
 MIXED = {'candle', 'candle_off', 'i_star', 'tablelamp_captain'}

@@ -187,6 +187,7 @@ function tapAt(cx, cy) {
     /* the town is a place of its own: first over the gangplank */
     return quayAt(wx) && y > 330 && y < SHORE + 40 ? ASHORE.hint() : walkDeck();
   }
+  if (FISH.tapRod(x, y)) return FISH.walkToRod();
   if (Math.abs(x - DAY.CRATE) < 34 && y > DECK - 60 && y < DECK + 10)
     return travel({ x: DAY.CRATE + 14, s: 0, y: DECK, f: DAY.crate });
   {

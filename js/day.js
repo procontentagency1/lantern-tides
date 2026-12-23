@@ -27,11 +27,16 @@ const DAY = (() => {
     radish: { n: 'Bubble radish', sell: 32, eat: 8 },
     lettuce: { n: 'Kelp lettuce', sell: 55, eat: 10 },
     potato: { n: 'Tide potato', sell: 68 },
+    pea: { n: 'Sea peas', sell: 22, eat: 5 },
+    tulip: { n: 'Mist tulip', sell: 48 },
     s_radish: { n: 'Bubble radish seeds', buy: 15, seed: 'radish' },
     s_lettuce: { n: 'Kelp lettuce seeds', buy: 30, seed: 'lettuce' },
     s_potato: { n: 'Tide potato seeds', buy: 40, seed: 'potato' },
+    s_pea: { n: 'Sea pea seeds', buy: 36, seed: 'pea' },
+    s_tulip: { n: 'Mist tulip bulbs', buy: 24, seed: 'tulip' },
     broth: { n: 'Kelp broth', sell: 24, eat: 22, dish: 1 },
     soup: { n: 'Radish soup', sell: 92, eat: 34, dish: 1 },
+    peasoup: { n: 'Sea pea soup', sell: 94, eat: 36, dish: 1 },
     stew: { n: 'Mushroom stew', sell: 96, eat: 40, dish: 1 },
     salad: { n: 'Harbor salad', sell: 120, eat: 38, dish: 1 },
     chowder: { n: 'Clam chowder', sell: 140, eat: 48, dish: 1 },
@@ -39,13 +44,18 @@ const DAY = (() => {
     pie: { n: 'Harbor fish pie', sell: 165, eat: 52, dish: 1 },
   };
   const ICONS =
-    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod'.split(
+    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod pea tulip s_pea s_tulip peasoup'.split(
       ' ',
     );
-  const CROPS = { radish: 4, lettuce: 5, potato: 6 }; // watered nights until ripe
+  const CROPS = { radish: 4, lettuce: 5, potato: 6, pea: 6, tulip: 5 }, // watered nights until ripe
+    YIELD = { radish: 2, lettuce: 2, potato: 2, pea: 3, tulip: 2 }, // what one bed gives
+    AGAIN = { pea: { nights: 3, times: 6 } }; // these stay in the bed and give again, so many times in all
+  /* the market likes it fresh: so many of each fish a day at the full price, the rest at half (docs/FARM.md, 3) */
+  const FRESH = 5;
   const DISHES = {
     broth: { kelp: 2 },
     soup: { radish: 2, kelp: 1 },
+    peasoup: { pea: 3, kelp: 1 },
     stew: { mushroom: 2, radish: 1 },
     salad: { lettuce: 1, radish: 1 },
     chowder: { clam: 2, potato: 1 },
@@ -96,7 +106,7 @@ const DAY = (() => {
     had: { radish: 1 }, // what he has ever had in his hands: the notice board asks for nothing else
     day: { got: {}, crop: 0, coins: 0 },
   });
-  const bed = (c, d = 0) => ({ c, d, w: false });
+  const bed = (c, d = 0) => ({ c, d, w: false }); // and p: how often it was picked already
   let state = fresh(),
     host = null,
     drift = [],
@@ -111,6 +121,26 @@ const DAY = (() => {
     if (k === 'coins') return void (state.coins -= n);
     state.inv[k] -= n;
     if (state.inv[k] <= 0) delete state.inv[k];
+  };
+  /* what n of a thing bring together, at a price for one; and how many of this fish still go at the full price today */
+  const fresh5 = k => Math.max(0, FRESH - (state.day.sold?.[k] || 0)),
+    worthOf = (k, n, one = ITEMS[k].sell) => {
+      if (!ITEMS[k].fish) return one * n;
+      const full = Math.min(n, fresh5(k));
+      return one * full + Math.round(one / 2) * (n - full);
+    },
+    freshness = k =>
+      !ITEMS[k].fish
+        ? ''
+        : fresh5(k)
+          ? ` · full price for ${fresh5(k)} more today, then half`
+          : ' · enough of these today, so half price until tomorrow',
+    crateWorth = () => Object.entries(state.crate).reduce((s, [k, n]) => s + worthOf(k, n), 0);
+  /* a seed answers what one asks before buying it */
+  const sowing = k => {
+    const c = ITEMS[k].seed,
+      again = AGAIN[c];
+    return `Ripe on day ${state.n + CROPS[c]} if watered daily · ${YIELD[c]} in a bed${again ? `, and again every ${again.nights} days` : ''} · sells for ${ITEMS[c].sell} each`;
   };
   const all = need => Object.entries(need).every(([k, n]) => has(k) >= n);
   const ripe = b => b && b.d >= CROPS[b.c];
@@ -239,7 +269,7 @@ const DAY = (() => {
       if (i == null || id !== chain) return;
       if (k === 'sow' && !has(seed)) return;
       if (k !== 'pull' && tired(k === 'water' ? wet() : COST[k])) return;
-      if (k === 'pull' && crammed(state.beds[i].c)) return;
+      if (k === 'pull' && crammed(state.beds[i].c, YIELD[state.beds[i].c])) return;
       host.travel(
         {
           room: r,
@@ -272,9 +302,13 @@ const DAY = (() => {
                 }
                 if (k === 'pull') {
                   host.hit('pull', wx, y + 2);
-                  if (host.HERO.doing === 'pick') gain(state.beds[i].c, 1, p.x + side * 17, y - 18, 1, 0.6);
-                  else gain(state.beds[i].c, 1, wx, y - 20, 1);
-                  state.beds[i] = null;
+                  const b = state.beds[i],
+                    again = AGAIN[b.c];
+                  if (host.HERO.doing === 'pick') gain(b.c, YIELD[b.c], p.x + side * 17, y - 18, 1, 0.6);
+                  else gain(b.c, YIELD[b.c], wx, y - 20, 1);
+                  if (again && (b.p || 0) + 1 < again.times)
+                    Object.assign(b, { d: CROPS[b.c] - again.nights, w: false, p: (b.p || 0) + 1 });
+                  else state.beds[i] = null;
                   state.day.crop++;
                   state.seen.harvest = 1;
                 }
@@ -353,11 +387,7 @@ const DAY = (() => {
   const count = k => ({ k, n: has(k) });
   const facts = k => {
     const I = ITEMS[k];
-    return [
-      I.eat && `${I.eat} energy`,
-      I.seed && `ripe after ${CROPS[I.seed]} watered nights`,
-      I.sell && `sells for ${I.sell}`,
-    ]
+    return [I.eat && `${I.eat} energy`, I.seed && sowing(k), I.sell && `sells for ${I.sell}`]
       .filter(Boolean)
       .join(' · ')
       .replace(/^./, c => c.toUpperCase());
@@ -433,11 +463,7 @@ const DAY = (() => {
       'seeds',
       () =>
         `<h2>What to plant?</h2>${shelf('seeds', seeds().map(count), k =>
-          about(
-            k,
-            `Ripe after ${CROPS[ITEMS[k].seed]} watered nights · sells for ${ITEMS[ITEMS[k].seed].sell}`,
-            btn('sow ' + k, 'Plant', false, true),
-          ),
+          about(k, sowing(k), btn('sow ' + k, 'Plant', false, true)),
         )}`,
       (v, k) => {
         host.closeModal();
@@ -485,31 +511,36 @@ const DAY = (() => {
                   ['home', 'Furniture'],
                 ];
     if (!alone) host.hello(who);
+    if (who === 'marisol' && !alone && sellable().some(k => ITEMS[k].fish)) setTimeout(() => (state.seen.fresh = 1));
     delete chosen[who + ' tab']; // every visit opens on what is most useful now
     if (at) chosen[who + ' tab'] = at;
     const first = T(),
       /* the story first; else what she has to say today, one line for the whole visit */
       story = who === 'marisol' && state.kitchen === 3 && !state.gift,
+      /* told once, before the first fish is sold */
+      fishy = who === 'marisol' && !alone && !state.seen.fresh && sellable().some(k => ITEMS[k].fish),
       said = alone ? 'Out. Take what you need. Coins in the tin. T.' : !salma && !story && host.line(who);
     panel(
       who,
       () => {
         const on = tab(who, first),
           gift = story && has(FAVOURITE);
-        const say = salma
-          ? 'Nobody sails home hungry while my lamps are lit.'
-          : story
-            ? 'You fixed the kitchen! I love mushroom stew, just so you know. Mushrooms grow on Fernwick.'
-            : said || (tobi ? 'Hm. Good wood today.' : 'Back again? Good. What have you got for me?');
+        const say = fishy
+          ? 'Fish! Five of a kind a day at the full price, love. After that the whole quay smells of it, and I pay half.'
+          : salma
+            ? 'Nobody sails home hungry while my lamps are lit.'
+            : story
+              ? 'You fixed the kitchen! I love mushroom stew, just so you know. Mushrooms grow on Fernwick.'
+              : said || (tobi ? 'Hm. Good wood today.' : 'Back again? Good. What have you got for me?');
         const body =
           on === 'sell'
             ? goods().length
               ? shelf(who, goods().map(count), k =>
                   about(
                     k,
-                    `${price(k)} coins each${salma ? ', a quarter more than by day' : ''}`,
-                    btn('sell ' + k, `Sell · ${price(k)}`, false, true) +
-                      (has(k) > 1 ? btn('sellall ' + k, `All ${has(k)} · ${price(k) * has(k)}`) : ''),
+                    `${price(k)} coins each${salma ? ', a quarter more than by day' : freshness(k)}`,
+                    btn('sell ' + k, `Sell · ${worthOf(k, 1, price(k))}`, false, true) +
+                      (has(k) > 1 ? btn('sellall ' + k, `All ${has(k)} · ${worthOf(k, has(k), price(k))}`) : ''),
                   ),
                 )
               : `<p>${salma ? 'No cooked dishes in your bag.' : 'Nothing in your bag to sell.'}</p>`
@@ -531,9 +562,7 @@ const DAY = (() => {
                     k =>
                       about(
                         k,
-                        tobi
-                          ? `${has(k)} in your bag`
-                          : `Ripe after ${CROPS[ITEMS[k].seed]} watered nights · sells for ${ITEMS[ITEMS[k].seed].sell}`,
+                        tobi ? `${has(k)} in your bag` : sowing(k),
                         host.bag.room(k)
                           ? btn('buy ' + k, `Buy · ${cost(k)}`, state.coins < cost(k), true) +
                               (state.coins >= cost(k) * 5 && host.bag.room(k, 5)
@@ -572,7 +601,8 @@ const DAY = (() => {
         }
         if (v === 'sell' || v === 'sellall') {
           const n = v === 'sell' ? 1 : has(k),
-            c = price(k) * n;
+            c = worthOf(k, n, price(k));
+          if (ITEMS[k].fish) (state.day.sold ??= {})[k] = (state.day.sold[k] || 0) + n;
           take(k, n);
           state.coins += c;
           host.sound('coin');
@@ -672,7 +702,7 @@ const DAY = (() => {
       'crate',
       () => {
         const C = Object.keys(state.crate),
-          sum = C.reduce((s, k) => s + ITEMS[k].sell * state.crate[k], 0),
+          sum = crateWorth(),
           inside = tab('crate', T) === 'crate',
           L = inside ? C.map(k => ({ k, n: state.crate[k] })) : sellable().map(count);
         return `<h2>Shipping crate ${tabs('crate', T)}${sum ? `<b class="coin">${icon('coin', 20)}+${sum}</b>` : ''}</h2><p class="quote">${sum ? `Penny sells this for ${sum} coins at dawn.` : 'Put things in here and Penny sells them for you at dawn.'}</p>${
@@ -680,7 +710,7 @@ const DAY = (() => {
             ? shelf('crate', L, k =>
                 about(
                   k,
-                  `${ITEMS[k].sell} coins each`,
+                  `${ITEMS[k].sell} coins each${freshness(k)}`,
                   inside
                     ? host.bag.room(k, state.crate[k])
                       ? btn('back ' + k, 'Take back', false, true)
@@ -784,8 +814,9 @@ const DAY = (() => {
       return all(REPAIR)
         ? `You have it all. See Tobi, ${host.where('tobi')}`
         : `Kitchen · driftwood ${Math.min(4, has('wood'))}/4 · scrap ${Math.min(2, has('scrap'))}/2 · coins ${Math.min(40, state.coins)}/40`;
-    if (state.kitchen === 1) return 'The kitchen is ready tomorrow. Sleep when you like';
     if (state.kitchen === 2) return 'Pull the tarp off the kitchen';
+    if (host.fishing() && state.kitchen) return host.fishing();
+    if (state.kitchen === 1) return 'The kitchen is ready tomorrow. Sleep when you like';
     if (!state.page)
       return state.dishes.length < 2
         ? `Cook two different dishes · ${state.dishes.length}/2`
@@ -811,7 +842,7 @@ const DAY = (() => {
         else soon[b.c] = Math.min(soon[b.c] || 99, left);
       }
     for (const k in c) L.push([k, `${c[k]} ${ITEMS[k].n.toLowerCase()} will be ripe`]);
-    const sum = Object.entries(state.crate).reduce((s, [k, n]) => s + ITEMS[k].sell * n, 0);
+    const sum = crateWorth();
     if (sum) L.push(['coin', `Penny sells your crate for ${sum} coins`]);
     if (NODES.some(o => o.k === 'mushroom' && state.picked[o.id] === state.n - 1))
       L.push(['mushroom', 'New mushrooms on Fernwick']);
@@ -844,7 +875,7 @@ const DAY = (() => {
   }
   function dawn(late) {
     const sold = Object.entries(state.crate),
-      sum = sold.reduce((s, [k, n]) => s + ITEMS[k].sell * n, 0);
+      sum = crateWorth();
     state.coins += sum;
     state.crate = {};
     for (const b of state.beds)
@@ -1026,7 +1057,7 @@ const DAY = (() => {
       c.ellipse(q, 3.6, 7.6, 1.7, 0, 0, 7);
       c.fill();
       if (!b) return;
-      const s = ripe(b) ? 3 : b.d >= CROPS[b.c] - 1 ? 2 : b.d > 0 ? 1 : 0;
+      const s = ripe(b) ? 3 : b.p || b.d >= CROPS[b.c] - 1 ? 2 : b.d > 0 ? 1 : 0;
       host.sway(c, 'bed' + i, q, 3, () =>
         c.drawImage(host.images.plants, s * 72, Object.keys(CROPS).indexOf(b.c) * 132, 72, 132, q - 12, -39.5, 24, 44),
       );
@@ -1209,6 +1240,11 @@ const DAY = (() => {
       return tarp > 0;
     },
     ENERGY,
+    CROPS,
+    YIELD,
+    AGAIN,
+    FRESH,
+    worthOf,
     CRATE,
     STALL,
     stallOpen,

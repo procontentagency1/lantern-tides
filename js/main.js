@@ -17,6 +17,7 @@ function frame(now) {
   const gap = now - lastFrame,
     began = performance.now();
   lastFrame = now;
+  if (ARRIVALS.wait()) return;
   if ($('modal').hidden) {
     checkHold();
     update(dt);
@@ -60,10 +61,10 @@ function frame(now) {
   }
 }
 addEventListener('pagehide', saveGame);
-Promise.all(PICTURES.map(loadPicture))
+Promise.all(FIRST.map(loadPicture))
   .then(() => {
     /* what the card will paint with is handed over now, behind the loading screen */
-    if (GLASS) for (const n of PICTURES) GLASS.load(images[n]);
+    if (GLASS) for (const n of FIRST) GLASS.load(images[n]);
     HERO.setArt(images.hero);
     DECOR.init({
       player,
@@ -190,6 +191,7 @@ Promise.all(PICTURES.map(loadPicture))
       bag: BAG,
       hello: FRIENDS.hello,
       story: STORY,
+      fishing: () => FISH.goal(),
       board: BOARD,
       bottle: SURPRISE.open,
       fond: FRIENDS.at,
@@ -281,7 +283,9 @@ Promise.all(PICTURES.map(loadPicture))
     loadGame();
     moveCamera(0, true);
     updateHud();
+    INSTALL.start();
     $('load').classList.add('off');
+    ARRIVALS.start();
     started = true;
     canvas.focus();
     toast(

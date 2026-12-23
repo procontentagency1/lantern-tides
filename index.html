@@ -12,6 +12,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Lantern Tides" />
     <meta name="theme-color" content="#1287d4" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="img/icon.png" />
     <link rel="icon" href="img/icon.png" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&display=swap" />
@@ -57,6 +58,7 @@
       <button id="bBuild"><i class="sg house"></i>Rooms</button>
       <button id="bSound"></button>
       <button id="bFull" hidden><i class="sg full"></i>Full screen</button>
+      <button id="bInstall" hidden><i class="sg home"></i>Install the game</button>
       <button id="bSet"><i class="sg gear"></i>Settings</button>
       <button id="bHelp"><i class="sg help"></i>Help</button>
     </nav>
@@ -64,6 +66,8 @@
     <!-- the first eight squares of the bag: js/bag.js -->
     <div id="belt" class="slots" hidden aria-label="Belt"></div>
     <div id="toast" class="say" role="status"></div>
+    <!-- one step of a lesson: stays until it is done -->
+    <div id="lesson" class="say" role="status"></div>
     <div id="meter" hidden aria-hidden="true"></div>
 
     <div id="voyage" class="say" hidden aria-label="Boat position"><div id="track"></div></div>
@@ -192,6 +196,7 @@
     <script src="js/decorate.js"></script>
     <script src="js/arrange.js"></script>
     <script src="js/sandbox.js"></script>
+    <script src="js/install.js"></script>
     <script src="js/main.js"></script>
   </body>
 </html>

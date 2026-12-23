@@ -25,11 +25,11 @@ const FISH = (() => {
     return !p ? 'sea' : { harbour: 'harbor', gullrest: 'gullrest', shell: 'shell' }[p.img] || (p.short === 'Fernwick' ? 'fernwick' : 'breakwater'); // prettier-ignore
   }
   const bites = (place = waters(), h = world.hour) => Object.entries(KINDS).filter(([, q]) => q.where.split(' ').includes(place) && h >= q.h[0] && h < q.h[1]); // prettier-ignore
-  function pick() {
-    const L = bites(),
-      all = L.reduce((n, [, q]) => n + q.w, 0);
-    let v = Math.random() * all;
-    return (L.find(([, q]) => (v -= q.w) < 0) || L[0])[0];
+  function pick(easy) {
+    const L = bites().filter(([, q]) => q.easy || !easy),
+      often = q => q.w * (q.easy || rod() > 1 ? 1 : OLD);
+    let v = Math.random() * L.reduce((n, [, q]) => n + often(q), 0);
+    return (L.find(([, q]) => (v -= often(q)) < 0) || L[0])[0];
   }
   const can = () =>
     !!rod() &&
@@ -41,6 +41,12 @@ const FISH = (() => {
     !decorZone &&
     !PARK.aloft() &&
     (land() ? !!quayAt(player.x) : Math.abs(player.y - DECK) < 3 && Math.abs(ship.v) < 40);
+  const PULL = 5, // energy for a fish on deck
+    OLD = 0.3; // how much rarer the three great ones come to Wren's old rod
+  /* the first fish is a lesson: it says one thing at a time, until it is done, and the fish waits for him */
+  const lesson = () => !!rod() && !DAY.state.seen.fish,
+    waits = () => !rod() && DAY.state.n >= 2, // the old rod stands behind the crate
+    ROD = [DAY.CRATE + 8, DAY.CRATE - 24]; // on the boat: its foot, and its tip
   const LEVEL = () => (land() ? [672, 696] : [742, 790]); // where the shadows swim: before the quay, or before the hull
 
   /* ---------- the shadows ---------- */
@@ -66,8 +72,13 @@ const FISH = (() => {
         if (o.t > o.turn) Object.assign(o, { dir: -o.dir, turn: o.t + 4 + Math.random() * 6 });
       }
       if (Math.abs(o.x - X) > 640) o.st = 'gone';
+      if (lesson() && o.to == null && Math.abs(o.x - X) > 150) o.dir = Math.sign(X - o.x); // it stays where he sees it
     }
     for (let i = shadows.length; i--; ) if (shadows[i].st === 'gone' && !shadows[i].a) shadows.splice(i, 1);
+    if (lesson() && see && !shadows.some(o => KINDS[o.k].easy && Math.abs(o.x - X) < 190)) {
+      const [a, b] = LEVEL();
+      shadows.push({ k: pick(true), x: X + 170 * (player.dir || 1), y: (a + b) / 2, dir: -(player.dir || 1), v: 9, t: 0, turn: 99, a: 0, st: '' }); // prettier-ignore
+    }
     if (!see || shadows.length > 2 || (next -= dt) > 0 || !bites().length) return;
     next = 2 + Math.random() * 4;
     const [y0, y1] = LEVEL(),
@@ -112,7 +123,6 @@ const FISH = (() => {
     Object.assign(f, { t: 0, dist: 1, strain: 0, fights: false, turn: 0.7, cm: Math.round(q.cm[0] + (q.cm[1] - q.cm[0]) * Math.random() ** 1.6) }); // prettier-ignore
     SOUND.play('splash', { vol: 0.5 });
     FEEL.buzz?.(12);
-    if (!DAY.state.seen.fish) toast('Hold to reel it in. Let go while the line is red.', 6);
   }
   function splash(x, y, n = 6) {
     for (let i = 0; i < n; i++) addParticle({ x, y, vx: -40 + Math.random() * 80, vy: -50 - Math.random() * 60, g: 260, life: 0.6, r: 1.6, c: '#dff6ff', loc: 0 }); // prettier-ignore
@@ -121,10 +131,11 @@ const FISH = (() => {
     const { k, cm, x, y } = f,
       B = S().book,
       had = B[k],
-      long = !had || cm > had[1];
+      long = !had || cm > had[1],
+      first = lesson();
     B[k] = [(had?.[0] || 0) + 1, Math.max(cm, had?.[1] || 0)];
     DAY.state.seen.fish = 1;
-    DAY.spend(2, 1);
+    DAY.spend(PULL);
     splash(x, y, 12);
     SOUND.play('splash', { vol: 0.6, pitch: 1.2 });
     SOUND.play(had ? 'soft' : 'dish');
@@ -136,21 +147,85 @@ const FISH = (() => {
       DAY.gain(k, 1, x, y, 0);
       say(`${DAY.ITEMS[k].n}, ${cm} cm!${had && long ? ' Your longest.' : ''}`);
     }
-    if (!had) toast(`New in your fish book: ${DAY.ITEMS[k].n}`);
+    if (first) toast('Your first fish! How it is done stands in the fish book, in the logbook.', 6);
+    else if (!had) toast(`New in your fish book: ${DAY.ITEMS[k].n}`);
     CONTEST.caught(k, cm);
     updateHud();
     saveGame();
   }
-  /* from the second day on the rod turns up on deck; Pell will have a better one (2a2) */
-  function find() {
-    if (rod() || DAY.state.n < 2 || player.on !== 'ship' || player.room || player.st !== 'walk' || !$('modal').hidden || STORY.talking) return; // prettier-ignore
+  /* from the second day on Wren's old rod stands behind the crate, and he takes it himself; Pell will have a better one (2a2) */
+  function take() {
+    if (!waits()) return;
     give(1);
-    toast('Behind the crate: Grandpa Wren’s old rod. Touch a shadow in the water to cast.', 7);
+    shipDirty = true;
+    HERO.s.show = DAY.shown('rod');
+    HERO.act('pick');
+    SOUND.play('dish');
+    toast('Grandpa Wren’s old rod. The line is still good.', 4);
     saveGame();
   }
+  const tapRod = (x, y) => waits() && x > ROD[1] - 16 && x < ROD[0] + 16 && y > DECK - 135 && y < DECK + 6,
+    walkToRod = () => travel({ x: DAY.CRATE + 14, s: 0, y: DECK, f: take });
+  function drawRod(c) {
+    if (!waits()) return;
+    const [a, b] = ROD,
+      line = (w, s, P) => {
+        c.lineWidth = w;
+        c.strokeStyle = s;
+        c.beginPath();
+        c.moveTo(...P[0]);
+        c.quadraticCurveTo(...P[1], ...P[2]);
+        c.stroke();
+      },
+      foot = [a, DECK - 2],
+      mid = [a - 12, DECK - 60],
+      top = [b, DECK - 126];
+    c.save();
+    c.lineCap = 'round';
+    line(5.4, '#4a2c1f', [foot, mid, top]);
+    line(3, '#b98a4e', [foot, mid, top]);
+    line(1, '#ecd09a', [[a - 1, DECK - 30], [a - 12, DECK - 66], [b + 1, DECK - 122]]); // prettier-ignore
+    line(1.1, '#f4f1e6', [top, [b - 12, DECK - 100], [b - 7, DECK - 74]]);
+    for (const [y, r, s] of [
+      [-72, 4.4, '#4a2c1f'],
+      [-72, 3.4, '#fbf7ea'],
+      [-74, 2.8, '#d8483f'],
+    ]) {
+      // prettier-ignore
+      c.fillStyle = s;
+      c.beginPath();
+      c.arc(b - 7, DECK + y, r, 0, 7);
+      c.fill();
+    }
+    c.restore();
+  }
+  /* what the star says until the first fish is caught */
+  const goal = () =>
+    waits()
+      ? 'Take Grandpa’s old rod, behind the crate on deck'
+      : lesson() && DAY.state.n >= 2
+        ? 'Catch your first fish, from the deck or a quay'
+        : '';
+  /* the one thing to do now, while he learns */
+  function advice() {
+    if (!lesson() || !$('modal').hidden || STORY.talking) return '';
+    if (!st) return can() && shadows.some(o => o.a > 0.3 && !o.st) ? 'Touch a shadow in the water' : '';
+    if (st === 'cast' || st === 'wait') return 'Wait until the float goes under';
+    if (st === 'bite') return 'Now! Touch anywhere';
+    return f.fights ? 'It pulls. Let go!' : 'Hold to reel it in';
+  }
+  let told = '';
+  function teach() {
+    const s = advice();
+    if (s === told) return;
+    told = s;
+    if (s) $('lesson').textContent = s;
+    $('lesson').classList.toggle('on', !!s);
+    $('lesson').classList.toggle('bad', s.startsWith('It pulls'));
+  }
   function update(dt) {
-    find();
     swim(dt);
+    teach();
     if (!st) return;
     if (HERO.doing !== 'fish' || Math.abs(heroX() - from) > 14 || player.st !== 'walk' || !$('modal').hidden)
       return stop('');
@@ -172,7 +247,7 @@ const FISH = (() => {
         SOUND.play('soft', { pitch: 1.8, vol: 0.6 });
       } else {
         st = 'bite';
-        f.open = KINDS[f.k].easy ? 1.9 : 1.3;
+        f.open = lesson() ? 9 : KINDS[f.k].easy ? 1.9 : 1.3;
         splash(f.x, f.y, 4);
         SOUND.play('splash', { vol: 0.5, pitch: 1.1 });
         FEEL.buzz?.(20);
@@ -236,14 +311,14 @@ const FISH = (() => {
     const o = shadows.filter(o => o.a > 0.3 && !o.st && Math.abs(o.x - x) < 34 + finger && Math.abs(o.y - y) < 20 + finger).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0]; // prettier-ignore
     if (!o) return false;
     if (Math.abs(o.x - heroX()) > REACH) return false;
-    if (DAY.state.energy < 2) return (DAY.tired(), true);
+    if (DAY.tired(PULL)) return true;
     cast(o);
     return true;
   }
   function option() {
     if (!can() || st) return null;
     const o = shadows.filter(o => o.a > 0.5 && !o.st && Math.abs(o.x - heroX()) < 200)[0];
-    return o && { x: player.x, y: player.y, quiet: true, s: 'Cast a line', f: () => (DAY.state.energy < 2 ? DAY.tired() : cast(o)) }; // prettier-ignore
+    return o && { x: player.x, y: player.y, quiet: true, s: 'Cast a line', f: () => DAY.tired(PULL) || cast(o) }; // prettier-ignore
   }
 
   /* ---------- how it looks ---------- */
@@ -269,6 +344,23 @@ const FISH = (() => {
     const a = lean() + bend() * 0.55;
     return [heroX() + player.dir * (HAND[0] + Math.sin(a) * LONG), player.y - HAND[1] - Math.cos(a) * LONG + (land() ? 0 : ship.bob)]; // prettier-ignore
   };
+  function arrow(c, x, y) {
+    c.beginPath();
+    c.moveTo(x, y);
+    c.lineTo(x - 10, y - 12);
+    c.lineTo(x - 4, y - 12);
+    c.lineTo(x - 4, y - 24);
+    c.lineTo(x + 4, y - 24);
+    c.lineTo(x + 4, y - 12);
+    c.lineTo(x + 10, y - 12);
+    c.closePath();
+    c.lineJoin = 'round';
+    c.lineWidth = 4;
+    c.strokeStyle = '#4a2c1f';
+    c.stroke();
+    c.fillStyle = '#ffd25e';
+    c.fill();
+  }
   function draw(c, T) {
     for (const o of shadows) {
       if (!o.a || (o === f?.o && st === 'cast' && f.t > 9)) continue;
@@ -280,6 +372,10 @@ const FISH = (() => {
       shape(c, o.k);
       c.restore();
     }
+    /* during the lesson an arrow shows which shadow is meant */
+    const near = !st && lesson() && can() && shadows.filter(o => o.a > 0.3 && !o.st).sort((p, q) => Math.abs(p.x - heroX()) - Math.abs(q.x - heroX()))[0]; // prettier-ignore
+    if (near) arrow(c, near.x, near.y - 16 + (calm ? 0 : Math.sin(T * 4) * 4));
+    if (waits() && player.on === 'ship' && !player.room) arrow(c, ROD[1] + ship.x, DECK - 136 + ship.bob + (calm ? 0 : Math.sin(T * 4) * 4)); // prettier-ignore
     if (!st) return;
     const [x0, y0] = tip(),
       t = st === 'cast' ? clamp((f.t - 0.3) / 0.45, 0, 1) : 1,
@@ -350,7 +446,8 @@ const FISH = (() => {
     }
   }
   const box = () => {
-    const L = shadows.filter(o => o.a).map(o => [o.x - 55, o.y - 22, o.x + 55, o.y + 26]);
+    const L = shadows.filter(o => o.a).map(o => [o.x - 55, o.y - (lesson() ? 50 : 22), o.x + 55, o.y + 26]);
+    if (waits() && player.on === 'ship') L.push([ROD[1] + ship.x - 14, DECK - 175, ROD[1] + ship.x + 14, DECK - 120]);
     if (st) {
       const [x, y] = tip();
       L.push([
@@ -367,7 +464,8 @@ const FISH = (() => {
   function page() {
     const B = S().book,
       n = Object.keys(B).length;
-    return `<p>${n ? `${n} of ${Object.keys(KINDS).length} kinds` : 'Nothing yet. Shadows in the water are a good sign.'}</p><div class="fishes">${Object.entries(
+    const how = `<details${n ? '' : ' open'}><summary>How to fish</summary><ol><li>Stand on deck or at the edge of a quay, and touch a shadow in the water.</li><li>Wait until the float goes under, then touch anywhere.</li><li>Hold to reel it in.</li><li>Let go while the line is red. Common fish never break it.</li></ol><p>A catch takes ${PULL} energy. Five of a kind a day sell at the full price, the rest at half.</p></details>`;
+    return `${how}<p>${n ? `${n} of ${Object.keys(KINDS).length} kinds` : 'Nothing yet. Shadows in the water are a good sign.'}</p><div class="fishes">${Object.entries(
       KINDS,
     )
       .map(([k, q]) =>
@@ -378,5 +476,5 @@ const FISH = (() => {
       .join('')}</div>`;
   }
   const give = n => (S().rod = Math.max(S().rod, n));
-  return { KINDS, S, rod, give, waters, bites, shadows, can, cast, stop, press, tap, option, update, draw, box, page, lean, bend, HAND, LONG, get st() { return st; }, get f() { return f; } }; // prettier-ignore
+  return { KINDS, PULL, S, rod, give, take, tapRod, walkToRod, drawRod, goal, advice, waters, bites, shadows, can, cast, stop, press, tap, option, update, draw, box, page, lean, bend, HAND, LONG, get st() { return st; }, get f() { return f; } }; // prettier-ignore
 })();

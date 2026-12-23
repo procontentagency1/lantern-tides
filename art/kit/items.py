@@ -3,8 +3,9 @@ Bowls, seed packets, and leafy bunches are families: one row each. ORDER is the 
 """
 
 from things import *
+from crops import tulip_head
 
-ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod'.split()
+ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod pea tulip s_pea s_tulip peasoup'.split()
 
 
 def item(n, floor=None, seed=3):
@@ -80,8 +81,37 @@ item('radish', (16, 30.5, 6, 1.2))(radish)
 item('lettuce', (16, 29.4, 13, 1.6))(lettuce)
 item('potato', (17, 28, 13, 1.6))(potato)
 
+def pea(L, x=0, y=0, k=1.0):
+    """two closed pods and an open one"""
+    line = LINE if k > 0.7 else 0.35
+    for d, v in (('M3 9Q12 3 22 9Q28 13 29.6 19Q20 20 12 15.6Q5 13 3 9Z', 0.42), ('M2 17Q8 12.6 17 16Q25 20 28 28Q18 29.4 10 25Q3.600 21 2 17Z', 0.56)):
+        L.shape(at(d, x, y, k), 'lettuce', v, form='roll', line=line, grain=24)
+    L.shape(at('M4.600 17.600Q10 15.600 16.400 18.400Q22.600 21.600 25.600 26.400Q18 26.400 11.400 23Q6.600 20.600 4.600 17.600Z', x, y, k), 'leaf_green', 0.4, line=0.2)
+    for a, b, r in ((8.6, 18.8, 2), (12.8, 20.2, 2.5), (17.2, 22.4, 2.5), (21.2, 24.4, 2)):
+        L.shape(oval(x + a * k, y + b * k, r * k, r * k), 'lettuce', 0.74, form='dome', line=line * 0.6)
+    for d in ('M3 9Q1.600 6.600 3.600 4.600', 'M2 17Q0.800 14.600 2.600 12.800'):
+        L.stroke(at(d, x, y, k), 'leaf_green', 0.45, 1.4 * k)
+
+
+def tulip(L, x=0, y=0, k=1.0):
+    """three in a bunch"""
+    for a, b, q in ((8.6, 13, -1), (23.4, 12, 1), (16, 10, 0)):
+        L.stroke(at(f'M{a} {b}Q{16 + q * 4} 22 {16 + q * 0.9} 30', x, y, k), 'leaf_green', 0.45, 1.5 * k)
+    for a, l, v in ((-34, 15, 0.42), (32, 15, 0.52), (-8, 13, 0.6)):
+        leaf(L, x + 16 * k, y + 30 * k, l * k, a, 'sage', v, 0.3, 'long')
+    for a, b, q in ((8.6, 14, -14), (23.4, 13, 14), (16, 11.6, 0)):
+        tulip_head(L, x + a * k, y + b * k, 5.4 * k, 'wisteria', q)
+
+
+item('pea', (16, 29.4, 12, 1.5))(pea)
+item('tulip', (16, 30.6, 7, 1.3))(tulip)
+
+
 # ---------- seed packets ----------
-PACKETS = {'s_radish': ('red_cloth', radish), 's_lettuce': ('leaf_green', lettuce), 's_potato': ('yellow', potato)}
+PACKETS = {
+    's_pea': ('sage', pea),
+    's_tulip': ('wisteria', tulip),
+    's_radish': ('red_cloth', radish), 's_lettuce': ('leaf_green', lettuce), 's_potato': ('yellow', potato)}
 
 
 def packet(L, band, what):
@@ -111,6 +141,12 @@ BOWLS = {
         soup='orange',
         bits=[(9.6, 13.8, 2.1, 'radish'), (15.6, 15.8, 2.2, 'radish'), (21, 13.4, 2.1, 'radish')],
         leaves=[(13, 13.4, 60), (18, 13.6, -50)],
+    ),
+    'peasoup': dict(
+        bowl='yellow',
+        soup='lettuce',
+        bits=[(9.8, 13.6, 1.7, 'lettuce'), (13.4, 15.8, 1.7, 'lettuce'), (21.6, 13.8, 1.7, 'lettuce'), (17.6, 13, 1.9, 'cream')],
+        leaves=[(20, 16, 60)],
     ),
     'stew': dict(
         bowl='blue',

@@ -18,7 +18,7 @@ const FRIENDS = (() => {
   const WHO = {
     marisol: {
       love: ['stew', 'soup'],
-      like: ['clam', 'chowder', 'broth', 'salad', 'mushroom', 'radish', 'potato'],
+      like: ['clam', 'chowder', 'broth', 'salad', 'mushroom', 'radish', 'potato', 'tulip'],
       meh: ['wood', 'log'],
       no: ['scrap'],
       at: { 3: 'She pays a tenth more for what the sea gives.' },
@@ -33,19 +33,19 @@ const FRIENDS = (() => {
     salma: {
       name: 'Salma',
       love: ['radish', 'mushroom'],
-      like: ['posy', 'clam', 'kelp', 'potato', 'lettuce', 's_radish'],
+      like: ['posy', 'clam', 'kelp', 'potato', 'lettuce', 's_radish', 'pea', 'tulip'],
       meh: ['wood', 'log'],
       no: ['scrap'],
     },
     mira: {
       love: ['lettuce', 'clam'],
-      like: ['nut', 'kelp', 'mushroom', 'posy', 'wood', 'radish'],
+      like: ['nut', 'kelp', 'mushroom', 'posy', 'wood', 'radish', 'pea'],
       meh: ['chowder', 'stew'],
       no: ['scrap'],
     },
     edda: {
       love: ['broth', 'feather'],
-      like: ['posy', 'soup', 'lettuce', 'glass', 'stew'],
+      like: ['posy', 'soup', 'lettuce', 'glass', 'stew', 'tulip'],
       meh: ['clam', 'wood', 'log'],
       no: ['scrap'],
     },

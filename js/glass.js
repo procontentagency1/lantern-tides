@@ -146,14 +146,15 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
     setUp();
   });
   /* The picture as the card has it. A canvas that was painted anew says so by counting up its v */
-  function textureOf(im) {
+  function textureOf(im, from = im) {
     if (im.layer) return im;
     let q = textures.get(im);
     if (q && q.v === im.v) return q;
     if (!q) textures.set(im, (q = { tex: gl.createTexture() }));
     gl.bindTexture(gl.TEXTURE_2D, q.tex);
-    if (q.w === im.width && q.h === im.height) gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, im);
-    else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+    if (q.w === im.width && q.h === im.height)
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, from);
+    else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, from);
     q.w = im.width;
     q.h = im.height;
     q.v = im.v;
@@ -1170,7 +1171,8 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
     layer,
     figure,
     paint,
-    load: im => lost || void textureOf(im),
+    /* from: the same picture, unpacked beforehand on another thread, so the game does not wait for it */
+    load: (im, from) => lost || void textureOf(im, from),
     /* after a loss every layer is empty */
     layers: () => layers,
   };

@@ -34,7 +34,7 @@ test('day-1', async (t, open) => {
   await wait(300);
   await enter('greenhouse');
   await bed(0);
-  ok((await state()).inv.radish === 1, 'harvest a radish');
+  ok((await state()).inv.radish === 2, 'harvest two radishes from one bed');
   await bed(1);
   ok((await state()).beds.filter(b => b && b.w).length === 2, 'one tap waters the row');
   await bed(3);

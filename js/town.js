@@ -8,7 +8,7 @@ const TOWN = (() => {
     FINGER = 34;
   const near = () => camera.x > A.ends[0] - 1200 && camera.x < A.ends[1] + 1200;
   /* the left and the right end of a port in the world */
-  const ends = q => TOWN_ART[q.img]?.ends ?? [q.x, q.x + images[q.img].width];
+  const ends = q => TOWN_ART[q.img]?.ends ?? [q.x, q.x + (images[q.img]?.width ?? q.quay[1] - q.x)];
   function drawPort(c, q, L, R) {
     if (!TOWN_ART[q.img]) return c.drawImage(images[q.img], q.x, q.y);
     for (const [n, x, y, w, h, times = 1] of TOWN_ART[q.img].order)

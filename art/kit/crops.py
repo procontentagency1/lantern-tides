@@ -1,6 +1,6 @@
 """THE GARDEN BED: four stages of growth from one row. A new vegetable is a new row, in the order of CROPS in js/day.js.
 stages   height in units after sprouting, half grown, nearly ripe, ripe (the picture is 24 x 44)
-habit    'stem': leaves along a stalk;  'head': leaves folded into a ball;  'tuft': leaves straight from the root
+habit    'vine': up a stick, with pods;  'bulb': blades and a flower on each stalk;  'stem': leaves along a stalk;  'head': leaves folded into a ball;  'tuft': leaves straight from the root
 fruit    what shows when it is ripe: (material, half width) of a root in the soil, or None;  flower: material, or None"""
 
 from things import *
@@ -27,8 +27,52 @@ CROPS = {
         flower='linen',
         seed=8,
     ),
+    'pea': dict(
+        habit='vine',
+        stages=(6, 18, 32, 38),
+        leaf=('leaf_green', 'round', 0.56),
+        leaves=(2, 5, 8, 9),
+        fruit=('lettuce', 6.4),
+        flower='blossom',
+        seed=11,
+    ),
+    'tulip': dict(
+        habit='bulb',
+        stages=(6, 15, 23, 29),
+        leaf=('sage', 'long', 0.3),
+        leaves=(2, 3, 5, 5),
+        fruit=None,
+        flower='wisteria',
+        seed=4,
+    ),
 }
 Y = 43  # the soil
+
+
+def pod(L, x, y, l, a, m='lettuce'):
+    """a pea pod hanging from (x, y), turned by a degrees"""
+    t = math.radians(a)
+    at = lambda u, v: (x + u * math.cos(t) - v * math.sin(t), y + u * math.sin(t) + v * math.cos(t))
+    P = [at(u * l, v * l) for u, v in ((0, 0), (0.34, 0.2), (0.36, 0.7), (0.06, 1.12), (-0.16, 0.7), (-0.16, 0.24))]
+    d = 'M%.2f %.2fQ%.2f %.2f %.2f %.2fQ%.2f %.2f %.2f %.2f' % sum(((*P[0],), (*P[1],), (*P[2],), (*at(0.3 * l, 0.98 * l),), (*P[3],)), ())
+    d += 'Q%.2f %.2f %.2f %.2fQ%.2f %.2f %.2f %.2fZ' % sum(((*at(-0.1 * l, 0.96 * l),), (*P[4],), (*P[5],), (*P[0],)), ())
+    L.shape(d, m, 0.6, form='roll', line=0.34)
+    for v in (0.34, 0.56, 0.78):
+        L.shape(oval(*at(0.1 * l, v * l), 0.12 * l, 0.11 * l), m, 0.76, form='dome', line=0.12)
+
+
+def tulip_head(L, x, y, r, m, a=0):
+    """a closed cup of three petals; its foot is at (x, y)"""
+    for d, v in ((-1, 0.46), (1, 0.58), (0, 0.7)):
+        w = 0.62 if d else 0.56
+        L.shape(
+            [q + np.float32((x, y)) for q in path(f'M0 0Q{(d - w) * r:.2f} {-r * 0.7:.2f} {d * r * 0.72:.2f} {-r * (1.9 if d else 1.75):.2f}Q{(d * 0.8 + w) * r:.2f} {-r * 0.7:.2f} 0 0Z')],
+            m,
+            v,
+            turn=(a, x, y),
+            form='dome',
+            line=0.3,
+        )
 
 
 def crop(L, s, habit, stages, leaf_, leaves, fruit, flower):
@@ -102,7 +146,37 @@ def crop(L, s, habit, stages, leaf_, leaves, fruit, flower):
                         oval(px + math.sin(q) * 1.7, py - 4.4 - math.cos(q) * 1.6, 1.4, 1.4), flower, 0.68, form='dome', line=0.22
                     )
                 L.shape(oval(px, py - 4.4, 0.9, 0.9), 'yellow', 0.7, line=0.12)
-    if fruit and s == 3:  # the shoulder of the root looks out of the soil
+    if habit == 'vine':  # it winds round a stick, and the pods hang from it
+        if s > 0:
+            plank(L, x - 0.7, Y - max(h, 24) - 3, 1.6, max(h, 24) + 3, 'oak_light', 0.5, veins=False)
+        turns = lambda t: (x + math.sin(t * 9.4 + 0.6) * (3.6 - 1.2 * t), Y - h * t)
+        L.stroke('M' + 'L'.join('%.2f %.2f' % turns(i / 24) for i in range(25)), 'leaf_dark', 0.55, 1.3, 1, False)
+        for i in range(n):
+            t = 0.1 + 0.88 * i / (n - 1)
+            px, py = turns(t)
+            d = -1 if i % 2 else 1
+            for g in (24, 78):
+                leaf(L, px, py, 7.6 - 2.4 * t, d * g, m, 0.4 + 0.18 * t + (0.08 if d > 0 else 0), plump, kind)
+        if s == 2:
+            for t, d in ((0.42, -1), (0.62, 1), (0.84, -1)):
+                px, py = turns(t)
+                for k in (-0.9, 0.9):
+                    L.shape(oval(px + d * 3.4 + k, py - 0.4, 1.7, 2), flower, 0.66 + 0.06 * k, form='dome', line=0.25)
+        if s == 3:
+            f, r = fruit
+            for t, d in ((0.3, 1), (0.42, -1), (0.6, 1), (0.74, -1), (0.9, 1)):
+                px, py = turns(t)
+                pod(L, px + d * 2.6, py, r * 1.18, d * 14, f)
+    if habit == 'bulb':
+        for i in range(n):
+            q = (i - (n - 1) / 2) / ((n - 1) / 2)
+            leaf(L, x + q * 2.4, Y, h * (0.62 - 0.12 * abs(q)), q * 40, m, 0.42 + 0.1 * (1 - abs(q)), plump, kind)
+        if s > 1:
+            for d, k in ((-1, 0.74), (1, 0.82), (0, 1)):
+                px, py = x + d * 5.6, Y - h * k + 5
+                L.stroke(f'M{x + d * 1.6} {Y}Q{x + d * 2.4} {Y - h * k * 0.5:.2f} {px} {py:.2f}', 'leaf_green', 0.55, 1.3, 1, False)
+                tulip_head(L, px, py + 1, 4.4 if s == 3 else 2.8, flower if s == 3 else 'sage', d * 9)
+    if fruit and s == 3 and habit != 'vine':  # the shoulder of the root looks out of the soil
         f, r = fruit
         L.shape(
             f'M{x - r} {Y}Q{x - r * 1.1} {Y - r * 1.15} {x} {Y - r * 1.25}Q{x + r * 1.1} {Y - r * 1.15} {x + r} {Y}Q{x} {Y + 1.4} {x - r} {Y}Z',
