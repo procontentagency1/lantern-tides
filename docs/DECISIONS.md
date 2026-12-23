@@ -22,6 +22,10 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | *(keputusan saya)* Gambar percobaan bawah laut dimuat hanya saat adegannya dibuka | Yang tidak mencobanya tidak menunggu apa pun |
 | *(keputusan saya, malam hari)* Tali lampion tergantung sendiri di antara dua tiang, tidak ditarik dengan tangan | Satu gerakan di HP, dan talinya tidak pernah menggantung di udara |
 | *(keputusan saya, malam hari)* Lomba mancing pindah ke hari ke-12 | Hari ke-14 sudah milik Flower Festival |
+| *(keputusan saya, malam hari)* Dapur level 2 melebar 440 → 530, bukan 490 | Oven selebar 86 tidak muat di 490 tanpa menggeser perabot pemain |
+| *(keputusan saya, malam hari)* Oven hanya tiga loyang sehari, dan roti murah | Tepung selalu bisa dibeli. Tanpa batas, roti jadi mesin uang |
+| *(keputusan saya, malam hari)* Cook mendapat porsi tambahan dua kali sehari, bukan dari tiap masakan | Satu porsi dari tiap masakan melipatduakan penghasilan, jauh lewat batas seperlima |
+| *(keputusan saya, malam hari)* Tiga halaman penuh belum menyalakan suar | Menyalakannya adegan besar dengan cerita anak paus, babak 2d. Permainan mengatakannya terus terang |
 | Tiap hewan punya satu kemampuan yang bisa disuruh, semua bisa ikut, paling banyak satu sekaligus | Ide Ardy. Hewan jadi teman yang berbuat sesuatu, dan memilihnya tiap pagi jadi keputusan kecil yang seru |
 | Memancing digabung: pemain dan kota di atas, laut bening dengan ikannya di bawah, dalam satu gambar | Koreksi Ardy: dari Halcyon hanya inspirasinya, bukan tiruannya. Suasana rumah perahu tetap ada |
 | Memancing dicoba di bawah air, di sandbox dulu | Ide Ardy. Lebih seru karena ikannya dipilih, tetapi mahal; satu tempat dan tiga ikan cukup untuk menilainya |

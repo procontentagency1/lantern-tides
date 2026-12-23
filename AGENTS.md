@@ -75,6 +75,10 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `hen.js` | `HEN`: the coop, the Puffhen, her hidden egg, the churn |
 | `shell.js` | `SHELLS`: Shell Islet, its tide, the pool, the castle |
 | `market.js` | `MARKET`: the moon market every seventh evening, the light from the sea |
+| `breakwater.js` | `MOLE`: Pell's shop, the bell, the kite, the telescope |
+| `contest.js` | `CONTEST`: the longest fish, once a season |
+| `oven.js` | `OVEN`: the kitchen, level 2 |
+| `beacon.js` | `BEACON`: the pages of the beacon, and the four paths |
 | `bird.js` | `BIRD`: the sea parrot, a courier, and Auntie Ondo |
 | `leap.js` | `LEAP`: reasons to jump: the wind, awnings, wind bells, boughs |
 | `board.js`, `surprise.js` | `BOARD`: notes that ask for something. `SURPRISE`: small things nobody planned |

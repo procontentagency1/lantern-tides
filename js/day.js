@@ -75,7 +75,7 @@ const DAY = (() => {
     COMMON = Object.keys(CROPS).filter(c => c !== 'berry'); // all of them in the harvest book: Wren's pearlberry seeds
   /* the market likes it fresh: so many of each fish a day at the full price, the rest at half (docs/FARM.md, 3) */
   const FRESH = 5,
-    fresh = () => (host.beacon.whole('sea') ? 8 : FRESH);
+    fullPrice = () => (host.beacon.whole('sea') ? 8 : FRESH);
   const DISHES = {
     broth: { kelp: 2 },
     soup: { radish: 2, kelp: 1 },
@@ -152,7 +152,7 @@ const DAY = (() => {
     if (state.inv[k] <= 0) delete state.inv[k];
   };
   /* what n of a thing bring together, at a price for one; and how many of this fish still go at the full price today */
-  const fresh5 = k => Math.max(0, fresh() - (state.day.sold?.[k] || 0)),
+  const fresh5 = k => Math.max(0, fullPrice() - (state.day.sold?.[k] || 0)),
     worthOf = (k, n, one = ITEMS[k].sell) => {
       if (!ITEMS[k].fish) return one * n;
       const full = Math.min(n, fresh5(k));
