@@ -4,6 +4,7 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Lamps outside, as many as you like.** Decorate now reaches over the whole raft, too: look along it with a finger. New: a string of lamps, made of kelp and sea glass, that hangs from one lantern post to the next and follows when you move them. In the light the Puffhen stays up longer, and at night more fish come.
 - **Shapes with more character.** The cat, the Puffhen, Pip, gulls, pigeons, the turtle, and six fish are drawn anew, with shoulders, tufts, and feathers instead of smooth curves. Every soup has a bowl of its own, and lettuce, potatoes, mushrooms, pie, and pillows have lost their roundness too.
 - **Grandpa Wren's cat.** Two eyes wait behind the plants in the greenhouse. After the first harvest, open the one tin of sardines: she comes into the light, and you choose her fur, one of four, and her name. She walks along, sits, washes, and sleeps by the bed. Hand her a fish, and some mornings she drops something at your feet.
 - **Pip is found, not given.** The old pot is empty now and has a name scratched inside. Whose it is, Shell Islet answers around the sixth day. Whoever has Pip already keeps him.

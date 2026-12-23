@@ -337,7 +337,7 @@ STAGE.sheet('ondeck', {
   where() {
     const Z = DECOR.zone('deck'),
       up = Math.min(DECK - 60, ...DECOR.list('deck').map(o => Z.y0 - o.y - DECOR.h(o) - 14));
-    return shipBox(sternX - 10, up, bowX() + 40, DECK + 10);
+    return shipBox(Math.min(sternX, ...DECOR.list('deck').map(o => o.x)) - 10, up, bowX() + 40, DECK + 10);
   },
   key: () => shipTurn + '' + fineness(),
   always: () => FEEL.moving,

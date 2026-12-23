@@ -543,11 +543,7 @@ Ada di [PLAN.md](PLAN.md): babak, lembar rilis, dan cara kerja.
 
 ### Kotak ide
 
-- **Lampu di sepanjang luar** (Ardy, 23 Desember 2026: bisa tidak menaruh lampu di luar seperti di Stardew?). Belum diputuskan. **Sekarang:** tiang lentera bisa dibuat dan ditaruh di geladak dengan Decorate, sebanyak yang dipunya, dan menyala saat malam. Di rakit hanya ada satu lampu bawaan, dan di kota lampunya tetap. Usulan:
-  - *Rakit ikut bisa ditata* dengan Decorate: tiang lentera di antara ladang dan kandang.
-  - *Tali lampion,* benda baru: dipasang dari satu tiang ke tiang berikutnya, melengkung sendiri. Talinya sudah ada di pasar bulan.
-  - *Ada gunanya, bukan hiasan saja:* Puffhen berani keluar lebih lama di dekat cahaya, dan ikan malam mendekat ke lampu.
-  - *Kota:* lampu jalan sudah masuk rencana membangun kota, satu proyek pada satu waktu.
+- **Lampu di sepanjang luar** (Ardy, 23 Desember 2026): **dibangun**, lihat [PLAN.md](PLAN.md) (2a+l). Yang tersisa dari ide itu: lampu jalan di kota, bersama rencana membangun kota.
 - **Memasak sebagai permainan kecil** (Ardy, 23 Desember 2026). Belum diputuskan. Sekarang memasak hanya: pilih hidangan, "Cook", satu gerakan mengaduk, jadi. Usulan:
   - *Di dapurnya sendiri, tanpa layar baru,* 8 sampai 10 detik, tiga langkah dengan bahasa jari yang sama dengan memancing: **ketuk** untuk memasukkan atau memotong bahan · **tahan** untuk mengaduk, lepas saat hampir meluap · **ketuk** untuk mengangkat saat uapnya keemasan.
   - *Tiap jenis punya satu langkah khas:* sup diaduk, ikan dibalik, salad dipotong, pai dilipat pinggirnya.

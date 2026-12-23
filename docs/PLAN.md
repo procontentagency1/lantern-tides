@@ -602,6 +602,23 @@ Permintaan Ardy, 23 Desember 2026: *"bentuk hewan, objek, dan item banyak yang t
 | Enam mangkuk, kini lima bentuk; piring, pai, telur dadar, puding, selada, kentang, jamur, polong bulan, beri mutiara, kerang, enam ikan | Telur, koin, hati, embun, akar radish, bibit, kayu, alat, peta, botol, belut, pari, ikan pita |
 | Bantal di keempat gaya tempat tidur | Semua perabot lain: sudutnya sudah jelas |
 
+#### 2a+l. Lampu di sepanjang luar *(dibangun 23 Desember 2026, di cabang)*
+
+Pertanyaan Ardy, 23 Desember 2026: *"bisa ga sih kita naruh lampu di sepanjang outdoor seperti Stardew?"*
+
+**Tujuan:** malam di kapal jadi waktu yang ingin dilihat, dan deretan lampunya buatan sendiri.
+
+| Bagian | Isi |
+|---|---|
+| Rakit ikut ditata | Decorate di geladak sekarang menjangkau rakit yang sudah utuh. Gambarnya digeser dengan jari. Ladang, kandang, tong, dan lampu bawaan tidak bisa ditutupi |
+| Tali lampion | Benda baru, 3 kelp dan 2 sea glass. Tergantung di antara dua tiang lentera yang bersebelahan, paling jauh 340 satuan. Tiangnya digeser, talinya ikut. Tiangnya disimpan, talinya masuk gudang |
+| Sakelar | Satu sentuhan pada tali untuk tali itu saja. Sentuhan pada tiang membawa semua tali yang terikat padanya |
+| Gunanya | Puffhen begadang dua jam lebih lama di dekat cahaya. Malam hari, ikan datang lebih sering dan lebih banyak ke dekat lampu |
+
+**Tidak dikerjakan:** lampu kota (masuk rencana membangun kota), warna lampion pilihan sendiri (bersama cat perabot, tahap 3).
+
+**Dinilai:** apakah pemain memasang tiang kedua sesudah yang pertama? Apakah malamnya indah dan tidak silau?
+
 ### 2a+i. Barang kecil dipoles *(dibangun)*
 
 Masukan Ardy, 23 Desember 2026: botol, benda bulat, makanan, minuman, dan ikan perlu diperiksa dan diperindah. **Batasnya, kata Ardy: "gausah dirombak ulang semuanya, cukup dipoles dan diperbaiki yang jelek. Kalau jeleknya kebangetan baru diubah."** Alat lukis dan gambar yang sudah baik tidak disentuh.

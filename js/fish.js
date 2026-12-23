@@ -56,6 +56,8 @@ const FISH = (() => {
     f = null, // what hangs on, or comes near: { k, cm, x, y, t, left, dist, strain, fights, turn }
     down = false,
     from = 0;
+  /* at night fish come to a light: more of them, and sooner */
+  const lamplit = () => !land() && night > 0.4 && DECOR.bright(player.x, 170);
   function swim(dt) {
     const X = heroX(),
       see = can() || st;
@@ -79,8 +81,8 @@ const FISH = (() => {
       const [a, b] = LEVEL();
       shadows.push({ k: pick(true), x: X + 170 * (player.dir || 1), y: (a + b) / 2, dir: -(player.dir || 1), v: 9, t: 0, turn: 99, a: 0, st: '' }); // prettier-ignore
     }
-    if (!see || shadows.length > 2 || (next -= dt) > 0 || !bites().length) return;
-    next = 2 + Math.random() * 4;
+    if (!see || shadows.length > (lamplit() ? 4 : 2) || (next -= dt) > 0 || !bites().length) return;
+    next = (2 + Math.random() * 4) * (lamplit() ? 0.45 : 1);
     const [y0, y1] = LEVEL(),
       k = pick();
     shadows.push({ k, x: X + (Math.random() < 0.5 ? -1 : 1) * (70 + Math.random() * 190), y: y0 + Math.random() * (y1 - y0), dir: Math.random() < 0.5 ? -1 : 1, v: 12 + Math.random() * 12, t: 0, turn: 4 + Math.random() * 5, a: 0, st: '' }); // prettier-ignore
@@ -476,5 +478,5 @@ const FISH = (() => {
       .join('')}</div>`;
   }
   const give = n => (S().rod = Math.max(S().rod, n));
-  return { KINDS, PULL, S, rod, give, take, tapRod, walkToRod, drawRod, goal, advice, waters, bites, shadows, can, cast, stop, press, tap, option, update, draw, box, page, lean, bend, HAND, LONG, get st() { return st; }, get f() { return f; } }; // prettier-ignore
+  return { KINDS, PULL, S, rod, lamplit, give, take, tapRod, walkToRod, drawRod, goal, advice, waters, bites, shadows, can, cast, stop, press, tap, option, update, draw, box, page, lean, bend, HAND, LONG, get st() { return st; }, get f() { return f; } }; // prettier-ignore
 })();

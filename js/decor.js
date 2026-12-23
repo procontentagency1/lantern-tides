@@ -46,6 +46,7 @@ const DECOR = (() => {
     tablelamp: T('Table lamp', 'top', 'light', { off: 1, glow: [14, 11, 74] }),
     candle: T('Candle', 'top', 'light', { off: 1, glow: [6.5, 4, 62] }),
     lantern: T('Lantern post', 'floor', 'light', { off: 1, glow: [15, 15, 92] }),
+    lampstring: T('String of lamps', 'string', 'light', { off: 1 }), // from one lantern post to the next
     workbench: T('Workbench', 'floor', 'craft', { top: 1, keep: 1 }),
     toolboard: T('Tool board', 'wall', 'craft'),
     toolbox: T('Toolbox', 'top', 'craft'),
@@ -113,6 +114,7 @@ const DECOR = (() => {
     basket: { kelp: 4 },
     telescope: { wood: 3, scrap: 2, glass: 2 },
     lantern: { wood: 2, scrap: 1, glass: 1 },
+    lampstring: { kelp: 3, glass: 2 },
     clock: { wood: 1, scrap: 2 },
     rugT: { kelp: 5 },
     bookcase: { wood: 6 },
@@ -148,10 +150,10 @@ const DECOR = (() => {
   const isRoom = t => !!ROOM[t],
     roomW = t => ROOM[t][0],
     left = r => host.roomX(r) + host.ROOMS[r.t].door - ROOM[r.t][1];
-  /* a zone is a place that holds things: one room, or the deck */
+  /* a zone is a place that holds things: one room, or the deck, and with the deck the raft, once it is whole */
   const zone = r =>
     r === 'deck'
-      ? { k: 'deck', deck: true, x0: 0, y0: host.DECK - 1, a: host.sternX + 4, b: host.bowX() - 8 }
+      ? { k: 'deck', deck: true, x0: 0, y0: host.DECK - 1, a: host.tail() + 6, b: host.bowX() - 8 }
       : { k: r.k, r, x0: left(r), y0: host.roomY(r) - FOOT, a: 8, b: roomW(r.t) - 8, door: ROOM[r.t][1] };
   const list = r => {
     const k = r === 'deck' ? 'deck' : r.k;
@@ -179,11 +181,48 @@ const DECOR = (() => {
   /* ---------- placing ---------- */
   const over = (a, b, c, d) => Math.min(b, d) - Math.max(a, c);
   const surfaces = (Z, skip) => (zones[Z.k] || []).filter(o => D(o).top && !skip.includes(o));
+  /* ---------- a string of lamps hangs between two lantern posts that stand next to each other ---------- */
+  const SPAN = 340, // as far as a string reaches
+    HOOK = 79; // so high above the boards it is tied
+  const spans = Z => {
+    const P = (Z.deck ? zones[Z.k] || [] : []).filter(o => kin(o.i) === 'lantern').sort((a, b) => a.x - b.x);
+    return P.slice(1)
+      .map((q, i) => ({ a: mid(P[i]), b: mid(q), posts: [P[i], q] }))
+      .filter(s => s.b - s.a <= SPAN && s.b - s.a > 40);
+  };
+  const spanAt = (Z, x) => spans(Z).find(s => x > s.a && x < s.b);
+  const sag = s => 5 + (s.b - s.a) * 0.04,
+    hang = (s, x) => HOOK - 4 * sag(s) * ((x - s.a) / (s.b - s.a)) * ((s.b - x) / (s.b - s.a)); // height of the string at x
+  /* its lamps: [x, height] */
+  const lampsOf = s => {
+    const n = Math.max(2, Math.round((s.b - s.a) / 27));
+    return Array.from({ length: n }, (_, i) => s.a + ((i + 0.5) / n) * (s.b - s.a)).map(x => [x, hang(s, x)]);
+  };
+  /* after posts were moved: every string finds the nearest free pair of posts, or goes into store */
+  function restring() {
+    const Z = zone('deck'),
+      taken = new Set();
+    for (const o of list('deck').filter(o => D(o).t === 'string')) {
+      const s = spans(Z)
+        .filter(s => !taken.has(s.a))
+        .sort((p, q) => Math.abs((p.a + p.b) / 2 - mid(o)) - Math.abs((q.a + q.b) / 2 - mid(o)))[0];
+      if (!s || Math.abs((s.a + s.b) / 2 - mid(o)) > SPAN) store(Z, o);
+      else {
+        taken.add(s.a);
+        o.x = (s.a + s.b) / 2 - w(o) / 2;
+        o.y = rest(Z, o);
+      }
+    }
+  }
   function rest(Z, o, skip = [o]) {
     // the height a thing comes to rest at
     const t = D(o).t;
     if (t === 'floor') return 0;
     if (t === 'rug') return -11;
+    if (t === 'string') {
+      const s = spanAt(Z, mid(o));
+      return s ? hang(s, mid(o)) - h(o) / 2 : 60;
+    }
     if (t === 'front') return FRONT;
     if (t === 'ceil') return TALL - h(o);
     if (t === 'wall') return Math.max(18, Math.min(TALL - 2 - h(o), o.y));
@@ -198,6 +237,11 @@ const DECOR = (() => {
     const t = D(o).t,
       a = o.x,
       b = o.x + w(o);
+    if (t === 'string') {
+      const s = spanAt(Z, mid(o));
+      if (!s) return 'It hangs between two lantern posts on deck, not too far apart.';
+      return zones[Z.k].some(q => q !== o && D(q).t === 'string' && spanAt(Z, mid(q))?.a === s.a) ? 'A string hangs there already.' : ''; // prettier-ignore
+    }
     if (a < Z.a - 1 || b > Z.b + 1) return 'That is outside the walls.';
     if (Z.deck) {
       if (t === 'wall' || t === 'ceil') return 'That needs a wall. Try it in a room.';
@@ -207,17 +251,18 @@ const DECOR = (() => {
       return 'Keep the door clear.';
     for (const q of zones[Z.k]) {
       if (skip.includes(q)) continue;
-      const u = D(q).t,
-        x = over(a, b, q.x, q.x + w(q)),
+      const u = D(q).t;
+      if (u === 'string') continue;
+      const x = over(a, b, q.x, q.x + w(q)),
         y = over(o.y, o.y + h(o), q.y, q.y + h(q)),
-        hang = s => s === 'wall' || s === 'ceil';
+        high = s => s === 'wall' || s === 'ceil';
       if (
-        hang(t) && hang(u)
+        high(t) && high(u)
           ? x > 2 && y > 2
           : t === 'rug' && u === 'rug'
             ? x > 6
-            : !hang(t) &&
-              !hang(u) &&
+            : !high(t) &&
+              !high(u) &&
               t !== 'rug' &&
               u !== 'rug' &&
               (t === 'front') === (u === 'front') &&
@@ -284,6 +329,7 @@ const DECOR = (() => {
         store(Z, o);
         n++;
       }
+    restring();
     return n;
   }
 
@@ -308,9 +354,25 @@ const DECOR = (() => {
     spr(c, n, x, y, flip);
     c.globalAlpha = a;
   };
-  const RANK = { rug: 0, wall: 1, ceil: 2, floor: 3, top: 4, front: 5 };
+  const RANK = { rug: 0, string: 0.5, wall: 1, ceil: 2, floor: 3, top: 4, front: 5 };
   const order = L => [...L].sort((a, b) => RANK[D(a).t] - RANK[D(b).t] || a.y - b.y);
+  function drawString(c, Z, o) {
+    const s = spanAt(Z, mid(o));
+    if (!s) return spr(c, 'lampstring', Z.x0 + o.x, Z.y0 - o.y - h(o)); // still on his finger
+    c.strokeStyle = '#4a3428';
+    c.lineWidth = 1.4;
+    c.beginPath();
+    c.moveTo(Z.x0 + s.a, Z.y0 - HOOK);
+    for (let i = 1; i <= 16; i++) {
+      const x = s.a + ((s.b - s.a) * i) / 16;
+      c.lineTo(Z.x0 + x, Z.y0 - hang(s, x));
+    }
+    c.stroke();
+    for (const [i, [x, y]] of lampsOf(s).entries())
+      spr(c, `lampion${(i % 3) + 1}${o.off ? '_off' : ''}`, Z.x0 + x - 6.5, Z.y0 - y - 1.5);
+  }
   function one(c, Z, o) {
+    if (D(o).t === 'string') return drawString(c, Z, o);
     const x = Z.x0 + o.x,
       y = Z.y0 - o.y - h(o);
     spr(c, o.off && D(o).off ? o.i + '_off' : o.i, x, y, o.f);
@@ -390,10 +452,12 @@ const DECOR = (() => {
   const lights = r => {
     const Z = zone(r);
     return list(r)
-      .filter(o => lit(o) && D(o).glow)
-      .map(o => {
-        const g = D(o).glow;
-        return [Z.x0 + o.x + g[0], Z.y0 - o.y - h(o) + g[1], g[2]];
+      .filter(o => lit(o) && (D(o).glow || D(o).t === 'string'))
+      .flatMap(o => {
+        const g = D(o).glow,
+          s = !g && spanAt(Z, mid(o));
+        if (g) return [[Z.x0 + o.x + g[0], Z.y0 - o.y - h(o) + g[1], g[2]]];
+        return s ? lampsOf(s).map(([x, y]) => [Z.x0 + x, Z.y0 - y + 8, 40]) : [];
       });
   };
 
@@ -403,9 +467,15 @@ const DECOR = (() => {
       L = order(list(r)).reverse(),
       lx = x - Z.x0,
       ly = Z.y0 - y;
+    const on = (o, m) => {
+      const s = D(o).t === 'string' && spanAt(Z, mid(o));
+      return s ? lx > s.a + 12 && lx < s.b - 12 && ly < hang(s, lx) + 6 + m && ly > hang(s, lx) - 17 - m : null;
+    };
     const hit = m =>
       L.find(
-        o => lx > o.x - m && lx < o.x + w(o) + m && ly > o.y - m && ly < o.y + h(o) + m + (o.i === 'trough' ? 42 : 0),
+        o =>
+          on(o, m) ??
+          (lx > o.x - m && lx < o.x + w(o) + m && ly > o.y - m && ly < o.y + h(o) + m + (o.i === 'trough' ? 42 : 0)),
       );
     return hit(0) || hit(slack);
   }
@@ -448,7 +518,11 @@ const DECOR = (() => {
       s: o.off ? 'Light the lamp' : 'Put out the lamp',
       act: 'reach',
       f: () => {
+        const turn = q => (o.off ? (q.off = 1) : delete q.off);
         o.off ? delete o.off : (o.off = 1);
+        /* a post takes the strings along that are tied to it */
+        if (r === 'deck' && kin(o.i) === 'lantern')
+          for (const q of list(r)) if (D(q).t === 'string' && spanAt(zone(r), mid(q))?.posts.includes(o)) turn(q);
         host.sound(o.off ? 'lamp_off' : 'lamp_on');
         if (r === 'deck') host.redraw();
         host.save();
@@ -662,7 +736,7 @@ const DECOR = (() => {
           k =>
             host.about(
               k,
-              HINT[THINGS[k].do] || 'For a room or the deck',
+              HINT[THINGS[k].t] || HINT[THINGS[k].do] || 'For a room or the deck',
               host.btn('make ' + k, 'Make', !host.all(CRAFT[k]), true),
               host.parts(CRAFT[k]),
               THINGS[k].n,
@@ -681,6 +755,7 @@ const DECOR = (() => {
     ['bag', 'Your bag'],
   ];
   const HINT = {
+    string: 'Hangs between two lantern posts, on deck or on the raft',
     birds: 'On deck: birds come by in the morning, and some leave something',
     sit: 'Rest here to get energy back',
     put: 'Holds things; a dish on a table is breakfast',
@@ -724,7 +799,7 @@ const DECOR = (() => {
       m = 1e9;
     for (const o of list(r)) {
       const t = D(o).t;
-      if (t === 'rug' || t === 'ceil') continue;
+      if (t === 'rug' || t === 'ceil' || t === 'string') continue;
       const d =
         Math.max(0, Math.abs(px - Z.x0 - mid(o)) - Math.max(0, w(o) / 2 - 16)) +
         (D(o).do === 'sleep' || D(o).do === 'cook' || D(o).do === 'grow' ? -4 : 0) +
@@ -785,6 +860,9 @@ const DECOR = (() => {
     stock,
     take,
     clearDeck,
+    restring,
+    /* does a lamp on deck burn within so many steps of x? */
+    bright: (x, d) => lights('deck').some(q => Math.abs(q[0] - x) < d),
     draw,
     one,
     inside,
@@ -800,7 +878,7 @@ const DECOR = (() => {
     needed,
     kin,
     swap,
-    hint: i => HINT[THINGS[i].do] || 'For a room or the deck',
+    hint: i => HINT[THINGS[i].t] || HINT[THINGS[i].do] || 'For a room or the deck',
     add: i => put({ i }),
     thumb,
     w,

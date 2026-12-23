@@ -35,8 +35,9 @@ function moveCamera(dt, snap) {
   } else if (decorZone === 'deck') {
     const top = 60,
       low = drawerHeight('deco', 'dlist') + 14;
+    /* boat and raft together are too long to work on: the picture follows him, and then the finger */
     z = Math.min(1.5, fit(bowX() - sternX + 70));
-    tx = mid;
+    tx = decorAt == null ? mid : ship.x + clamp(decorAt, tail() + 260, bowX() - 260);
     ty = DECK + 40 - ((innerHeight / 2 - low) * px0) / (s0 * z);
     if (innerHeight - low - top < 200) ty += 14;
   } else if (decorZone || player.room) {

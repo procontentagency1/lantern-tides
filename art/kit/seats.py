@@ -195,6 +195,49 @@ def _(L, on):
     L.stroke('M12 2.500Q12 0.600 15 0.600T18 2.500', 'iron', 0.5, 1, 1, False)
 
 
+# a string of small lamps for between two posts: js/decor.js hangs the three lamps in turn; the whole string is only its picture in the drawer
+LAMPIONS = (('red_cloth', 'round'), ('yellow', 'long'), ('teal', 'wide'))
+
+
+def lampion(L, x, y, color, cut, on, k=1.0):
+    """paper over ribs, a wooden cap and foot, a tassel; it hangs from x, y"""
+    p = lambda d: at_(d, x - 6.5 * k, y, k)
+    L.stroke(p('M6.500 0L6.500 4'), 'walnut', 0.2, 0.8 * k, 1, False)
+    d = {
+        'round': 'M4 4.600L9 4.600L11.600 7.600L12 11L10.600 14L8.800 15.600L4.200 15.600L2.400 14L1 11L1.400 7.600Z',
+        'long': 'M3.800 4.600L9.200 4.600L10.400 7L10 10L10.600 13.400L9.200 16.600L3.800 16.600L2.400 13.400L3 10L2.600 7Z',
+        'wide': 'M4.200 4.600L8.800 4.600L12.400 8.800L11 13L8.600 14.800L4.400 14.800L2 13L0.600 8.800Z',
+    }[cut]
+    d = hewn(p(d), 0.03, 0.26)
+    L.shape(d, color, 0.78 if on else 0.42, form='dome', line=0.45, texture=0.02)
+    m = L.mask(d)
+    if on:
+        L.glow(p('M4.600 8Q6.500 5.600 8.600 8.400Q9 12.600 6.500 14Q4 12.600 4.600 8Z'), 1.5 * k, 0.9, '#fff0b4', m)
+    for q in ('M4.600 5L3.600 9.600L4.800 15', 'M8.400 5L9.400 9.600L8.200 15', 'M2.800 9.800L6.500 10.600L10.200 9.800' if cut == 'long' else 'M1.600 9.400L6.500 10.400L11.600 9.400'):
+        L.stroke(p(q), color, 0.16, 0.4 * k, 0.6)
+    foot = 16.600 if cut == 'long' else 15.400 if cut == 'round' else 14.600
+    L.shape(p('M4 3.600L9 3.600L9.400 5.200L3.600 5.200Z'), 'walnut', 0.4, line=0.3)
+    L.shape(p(f'M4.200 {foot - 0.6}L8.800 {foot - 0.6}L8.400 {foot + 0.9}L4.600 {foot + 0.9}Z'), 'walnut', 0.4, line=0.3)
+    L.stroke(p(f'M6.500 {foot + 0.8}L6.500 {foot + 3.4}'), color, 0.3, 1 * k, 1)
+
+
+def at_(d, x, y, k):
+    from items import at
+
+    return at(d, x, y, k)
+
+
+for i, (color, cut) in enumerate(LAMPIONS):
+    lamp(f'lampion{i + 1}', 13, 21, None, False, 7)(lambda L, on, color=color, cut=cut: lampion(L, 6.5, 0.4, color, cut, on))
+
+
+@lamp('lampstring', 70, 34, None, False, 7)
+def _(L, on):
+    L.stroke('M2 3Q35 21 68 3', 'walnut', 0.2, 1.2, 1, False)
+    for i, (x, y) in enumerate(((13, 7.6), (35, 11.6), (57, 7.6))):
+        lampion(L, x, y, *LAMPIONS[i], on)
+
+
 # ---------- made of the good logs from Gullrest ----------
 @thing('longbench', 146, 52, (73, 51.4, 66, 2.6), seed=12)
 def _(L):

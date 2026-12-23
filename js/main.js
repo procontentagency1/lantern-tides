@@ -120,7 +120,9 @@ Promise.all(FIRST.map(loadPicture))
         S.energy = Math.min(DAY.ENERGY, S.energy + n);
         return true;
       },
+      tail: () => (RAFT.whole() ? tail() : sternX - 2),
       lanes: () => [
+        ...RAFT.lanes(),
         [helmX(), 36, 'helm'],
         [DAY.CRATE, 30, 'shipping crate'],
         ...ship.rooms

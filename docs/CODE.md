@@ -151,6 +151,10 @@ A new action is a function there that returns `{ s: sign text, act: gesture, f: 
 
 Things to make at a workbench or toolbox: `CRAFT`. What stands in a new room: `START`.
 
+### Lamps outside
+
+A string of lamps (`lampstring`, type `string` in `THINGS`) has no place of its own: `spanAt` in `js/decor.js` finds the two neighbouring lantern posts around its middle, `hang` how high it is at a point, `lampsOf` its lamps. After anything on deck was moved, taken away, or put up, call `DECOR.restring()`: strings follow their posts or go into store. `DECOR.bright(x, d)` says if a lamp burns near a place; the hen's bedtime and the fish ask it. The deck and the whole raft are **one zone** (`host.tail`), and `RAFT.lanes()` names what must stay free there.
+
 ### Old cards
 
 A card that is asked for more than its largest picture (`MAX_TEXTURE_SIZE`; 4096 on many older phones, 2048 at the least) says nothing and paints **black boxes**. `img/items.webp` and `img/wild.webp` are wider. So `drawImage` and `load` in `js/glass.js` cut such a picture into overlapping pieces (`inPieces`), and a picture for which memory runs out is halved. `?gl=on&glmax=2048` imitates such a card; `tests/oldcard.test.js` compares every icon and creature with a plain canvas. Black boxes are never a failed download: a picture that failed to arrive is asked for again and holds the dark screen.

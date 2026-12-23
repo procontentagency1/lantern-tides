@@ -124,14 +124,15 @@ const RAFT = (() => {
       .sort((a, b) => loose(b) - loose(a) || Math.abs(at(a) - player.x) - Math.abs(at(b) - player.x))[0];
     if (near != null) return lumpOption(near);
     if (onField(player.x, 8)) return { x: player.x, y: player.y, ...DAY.doing(plot()) };
-    if (whole() && free(player.x) != null) return { x: player.x, y: player.y, quiet: true, s: 'A free place', f: spot };
+    if (whole() && free(player.x) != null && !DECOR.near('deck', player.x))
+      return { x: player.x, y: player.y, quiet: true, s: 'A free place', f: spot };
     return null;
   }
   /* a touch: true if it was meant for the raft */
   function tap(x, y, finger) {
     if (!here() || player.room || x > sternX - 6 || x < LEFT - 10) return false;
     const d = deckAt(x);
-    if (y > KEEL || y < d - 74 - finger) return false;
+    if (y > KEEL || y < d - (whole() ? 112 : 74) - finger) return false;
     if (player.st === 'helm') player.st = 'walk';
     const i = left()
       .filter(i => Math.abs(at(i) - x) < 22 + finger && y > d - 40 - finger)
@@ -139,6 +140,16 @@ const RAFT = (() => {
     if (i != null) {
       const side = player.x < at(i) ? -1 : 1;
       travel({ x: clamp(at(i) + side * 24, LEFT + 14, bowX()), s: 0, y: DECK, f: () => perform(lumpOption(i)) });
+      return true;
+    }
+    const o = whole() && DECOR.find('deck', x, y, finger);
+    if (o) {
+      travel({
+        x: clamp(DECOR.doing('deck', o).at, LEFT + 14, bowX() - 6),
+        s: 0,
+        y: DECK,
+        f: () => perform(DECOR.doing('deck', o)),
+      });
       return true;
     }
     if (onField(x)) {
@@ -318,6 +329,8 @@ const RAFT = (() => {
     at,
     here,
     whole,
+    /* where nothing may stand: [middle, half its width, what is there] */
+    lanes: () => (whole() ? [[PLACES[0], STEP * 4 + 4, 'field'], [LAMP[0], 16, 'lamp'], ...(HEN.stands() ? HEN.LANES : [])] : []), // prettier-ignore
     /* it is in the picture: he is on the boat, and not in a room */
     seen: () => here() && player.on === 'ship' && !player.room,
     left,

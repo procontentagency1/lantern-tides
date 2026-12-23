@@ -8,6 +8,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 |---|---|
 | Bentuk hewan, benda, dan item tidak boleh serba bulat; aturannya di [ART.md](ART.md) | Ardy: karakter kita punya lekuk dan sudut, jadi yang di sekelilingnya harus sebahasa |
 | *(keputusan saya, malam hari)* Kucing ditemui setelah panen pertama, dan pot Pip kosong sejak awal | Hari pertama tetap satu hal pada satu waktu, dan potnya menjadi pertanyaan yang dijawab di hari keenam |
+| *(keputusan saya, malam hari)* Tali lampion tergantung sendiri di antara dua tiang, tidak ditarik dengan tangan | Satu gerakan di HP, dan talinya tidak pernah menggantung di udara |
 | *(keputusan saya, malam hari)* Lomba mancing pindah ke hari ke-12 | Hari ke-14 sudah milik Flower Festival |
 | Tiap hewan punya satu kemampuan yang bisa disuruh, semua bisa ikut, paling banyak satu sekaligus | Ide Ardy. Hewan jadi teman yang berbuat sesuatu, dan memilihnya tiap pagi jadi keputusan kecil yang seru |
 | Memancing digabung: pemain dan kota di atas, laut bening dengan ikannya di bawah, dalam satu gambar | Koreksi Ardy: dari Halcyon hanya inspirasinya, bukan tiruannya. Suasana rumah perahu tetap ada |

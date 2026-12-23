@@ -6,7 +6,9 @@
 let decorZone = null,
   selectedThing = null,
   thingDrag = null,
-  decorUndo = [];
+  decorUndo = [],
+  decorAt = null, // the middle of the view on deck, when the raft makes it too long for one picture
+  decorPan = null;
 const decorMessage = (s, bad) => {
   $('dMsg').textContent = s;
   $('dMsg').classList.toggle('bad', !!bad);
@@ -24,6 +26,8 @@ function setDecorate(r) {
   document.body.classList.toggle('building', !!r);
   $('deco').hidden = !r;
   $('deco').classList.remove('folded', 'moving');
+  decorPan = null;
+  decorAt = r === 'deck' && RAFT.whole() ? player.x : null;
   if (r) {
     DECOR.list(r);
     toastTime = 0.01;
@@ -74,7 +78,7 @@ function takeOut(i) {
   let best = null;
   rememberDecor();
   for (const y0 of [150, 104, 40]) {
-    for (let d = 0; d < 460 && !best; d += 6)
+    for (let d = 0; d < 1200 && !best; d += 6)
       for (const s of [1, -1]) {
         const o = { i, x: Math.round((mid + d * s) / 2) * 2, y: y0 };
         o.y = DECOR.rest(Z, o);
@@ -90,14 +94,17 @@ function takeOut(i) {
     return decorMessage(
       decorZone === 'deck' && 'wall ceil'.includes(DECOR.THINGS[i].t)
         ? 'That needs a wall. Try it in a room.'
-        : DECOR.list(decorZone).some(o => DECOR.kin(o.i) === DECOR.kin(i))
-          ? 'No free spot. Pick the old one first, and this takes its place.'
-          : 'No free spot. Move something aside first.',
+        : DECOR.THINGS[i].t === 'string'
+          ? 'It hangs between two lantern posts on deck. Put up two of them first.'
+          : DECOR.list(decorZone).some(o => DECOR.kin(o.i) === DECOR.kin(i))
+            ? 'No free spot. Pick the old one first, and this takes its place.'
+            : 'No free spot. Move something aside first.',
       true,
     );
   }
   best = { ...DECOR.take(i), ...best };
   L.push(best);
+  if (decorZone === 'deck') DECOR.restring();
   selectedThing = best;
   shipDirty = true;
   decorMessage(`${thingName(best)} is out. Drag it where you like.`);
@@ -105,6 +112,9 @@ function takeOut(i) {
   saveGame();
 }
 function moveThing(cx, cy) {
+  /* at the edge of the screen the picture comes along */
+  if (decorAt != null && Math.abs(cx - innerWidth / 2) > innerWidth / 2 - 80)
+    decorAt = clamp(decorAt + 9 * Math.sign(cx - innerWidth / 2), tail() + 260, bowX() - 260);
   const [x, y] = toShip(cx, cy),
     Z = DECOR.zone(decorZone),
     o = thingDrag.o;
@@ -142,7 +152,15 @@ canvas.addEventListener('pointerdown', e => {
     o = DECOR.find(decorZone, x, y, clamp((12 * screenW) / innerWidth / scale, 6, 20));
   selectedThing = o || null;
   fillShelf();
-  if (!o) return decorMessage('Drag anything to move it.');
+  if (!o) {
+    if (decorAt != null) {
+      canvas.setPointerCapture(e.pointerId);
+      decorPan = { sx: e.clientX, at: decorAt };
+    }
+    return decorMessage(
+      decorAt == null ? 'Drag anything to move it.' : 'Drag a thing to move it, or the picture to look along the boat.',
+    );
+  }
   canvas.setPointerCapture(e.pointerId);
   rememberDecor();
   decorMessage(`${thingName(o)} selected.`);
@@ -157,6 +175,12 @@ canvas.addEventListener('pointerdown', e => {
   };
 });
 canvas.addEventListener('pointermove', e => {
+  if (decorPan && e.isPrimary)
+    decorAt = clamp(
+      decorPan.at - ((e.clientX - decorPan.sx) * screenW) / innerWidth / scale,
+      tail() + 260,
+      bowX() - 260,
+    );
   if (
     thingDrag &&
     e.isPrimary &&
@@ -165,6 +189,7 @@ canvas.addEventListener('pointermove', e => {
     moveThing(e.clientX, e.clientY);
 });
 const dropThing = e => {
+  decorPan = null;
   if (!thingDrag || !e.isPrimary) return;
   const d = thingDrag;
   thingDrag = null;
@@ -182,7 +207,10 @@ const dropThing = e => {
     decorUndo.pop();
     decorMessage(`${d.err} Back where it was.`, true);
   } else decorMessage(`${thingName(d.o)} is in place.`);
-  if (decorZone === 'deck') shipDirty = true;
+  if (decorZone === 'deck') {
+    DECOR.restring();
+    shipDirty = true;
+  }
   fillShelf();
   saveGame();
 };
@@ -202,6 +230,7 @@ $('dStore').onclick = () => {
     return decorMessage(`The ${thingName(selectedThing).toLowerCase()} can move, but this room needs it.`, true);
   rememberDecor();
   DECOR.store(DECOR.zone(decorZone), selectedThing);
+  if (decorZone === 'deck') DECOR.restring();
   decorMessage(`${thingName(selectedThing)} is in store.`);
   selectedThing = null;
   shipDirty = true;

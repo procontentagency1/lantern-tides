@@ -127,10 +127,11 @@ function tapAt(cx, cy) {
   if (F) return hookDrift(F);
   if (SURPRISE.touchBow(wx, y)) return;
   const finger = clamp((9 * screenW) / innerWidth / scale, 5, 14);
+  if (player.st !== 'helm' && player.on === 'ship' && PIP.tapGift(x, y)) return; // it lies where the cat likes to sleep
   if (player.st !== 'helm' && PIP.at(wx, y, finger)) return PIP.call();
   if (player.st !== 'helm' && CAT.at(wx, y, finger)) return CAT.call();
   if (land) return tapAshore(wx, y, finger);
-  if (player.st !== 'helm' && (PIP.tapGift(x, y) || SURPRISE.tap(x, y))) return;
+  if (player.st !== 'helm' && SURPRISE.tap(x, y)) return;
   if (!player.room && ASHORE.hit(x, wx, y, finger)) {
     if (player.st === 'helm') player.st = 'walk';
     return ASHORE.leave();

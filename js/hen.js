@@ -15,7 +15,11 @@ const HEN = (() => {
     BED = 20,
     COOP = RAFT.PLACES[1],
     DOOR = COOP - 47,
-    CHURN = COOP + 65;
+    CHURN = COOP + 65,
+    LANES = [
+      [COOP - 14, 74, 'coop'],
+      [CHURN, 20, 'churn'],
+    ];
   const KINDS = {
     dandelion: { n: 'Dandelion', names: ['Butter', 'Dumpling', 'Sunday'], is: 'She wants to be where you are. All the time.', pet: ['She climbs onto your foot, so that you stay.', 'She leans on you until you lean back.'] }, // prettier-ignore
     biscuit: { n: 'Biscuit', names: ['Pepper', 'Mischief', 'Ginger'], is: 'She has opinions about shoelaces.', pet: ['She undoes your shoelace while you are busy.', 'She looks innocent. Something is missing.'] }, // prettier-ignore
@@ -48,7 +52,10 @@ const HEN = (() => {
   const FOOT = DOOR - 30, // the lower end of the ramp
     TOP = 19; // and how high the upper one lies
   const height = x => DECK - TOP * clamp((x - FOOT) / 26, 0, 1);
-  const asleep = () => world.hour >= BED || world.hour < 5.5;
+  /* near a lamp she stays up two hours longer */
+  const LIGHT = 2,
+    bed = () => BED + (DECOR.bright(COOP, 190) ? LIGHT : 0),
+    asleep = () => world.hour >= bed() || world.hour < 5.5;
   function settle() {
     Object.assign(me, { pace: 0, aim: null, rest: 1, peck: 0, puff: 0, love: 0, wait: 0, tell: 0, near: false });
     if (lives() && petted() && S().egg != null) me.tell = 1e9;
@@ -323,6 +330,7 @@ const HEN = (() => {
     if (!q) return [];
     if (q.st === 1) {
       q.st = 2;
+      DECOR.clearDeck(); // what stood in the way goes into store
       shipDirty = true;
       return [['star', 'Tobi is done: a coop on the raft, and a churn beside it']];
     }
@@ -523,6 +531,7 @@ const HEN = (() => {
   }
   const churnBox = () => (stands() && RAFT.seen() ? [CHURN - 24, DECK - 98, CHURN + 26, DECK - 14] : null);
   return {
+    LANES,
     KINDS,
     HIDES,
     PRICE,
@@ -557,6 +566,7 @@ const HEN = (() => {
     eggBox,
     drawCrank,
     churnBox,
+    asleep,
     turning: () => !!mix(),
     glows: () => me.tell > 0,
   };
