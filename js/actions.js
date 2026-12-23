@@ -38,6 +38,10 @@ const docked = () => Math.abs(ship.v) < 3 && ship.thr === 0;
 
 /* ---------- what E would do here ---------- */
 function nearbyAction() {
+  if (FISH.st) return null;
+  return whatIsHere() || FISH.option();
+}
+function whatIsHere() {
   if (player.st === 'helm') return { x: player.x, y: player.y, s: 'Let go of the helm', f: () => (player.st = 'walk') };
   if (player.st === 'climb' || PARK.leg === 'slide' || STORY.talking) return null;
   if (PARK.aloft()) {

@@ -119,9 +119,11 @@ function tapAt(cx, cy) {
   }
   const [x, y] = toShip(cx, cy),
     wx = x + ship.x,
+    wet = FISH.tap(wx, y, clamp((14 * screenW) / innerWidth / scale, 6, 20)),
     land = player.on === 'land',
     F =
       !player.room && !land && y > KEEL - 24 && DAY.driftAt(wx, y, clamp((30 * screenW) / innerWidth / scale, 36, 80));
+  if (wet) return;
   if (F) return hookDrift(F);
   if (SURPRISE.touchBow(wx, y)) return;
   const finger = clamp((9 * screenW) / innerWidth / scale, 5, 14);
@@ -279,6 +281,7 @@ const jumpNow = dx => {
 canvas.addEventListener('pointerdown', e => {
   if (arranging || decorZone || !$('modal').hidden) return;
   canvas.setPointerCapture(e.pointerId);
+  if (FISH.press(true)) return;
   fingers.set(e.pointerId, {
     x: e.clientX,
     y: e.clientY,
@@ -325,6 +328,7 @@ canvas.addEventListener('pointermove', e => {
   }
 });
 const liftFinger = e => {
+  FISH.press(false);
   const f = fingers.get(e.pointerId);
   if (!f) return;
   fingers.delete(e.pointerId);

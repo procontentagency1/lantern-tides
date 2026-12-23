@@ -4,7 +4,7 @@ Bowls, seed packets, and leafy bunches are families: one row each. ORDER is the 
 
 from things import *
 
-ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map'.split()
+ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod'.split()
 
 
 def item(n, floor=None, seed=3):
@@ -417,3 +417,156 @@ def _(L):
     L.shape(oval(24.8, 20, 3.4, 3.4), 'yellow', 0.62, form='dome', line=0.6)
     L.shape(oval(24.8, 20, 1.4, 1.4), 'cream', 0.6, line=0.45)
     L.shape('M24 23L25.700 23L25.700 30L28 30L28 28.600L26.600 28.600L26.600 27L24 27Z', 'yellow', 0.55, line=0.5)
+
+
+# ---------- fish: one row each. how they are built, their colours (back, belly, fins), and what only they have ----------
+def slim(L, a, b, c, deep=5.6, long=1.0):
+    d = f'M2.600 17Q9 {17 - deep * 1.25} 17 {17 - deep}Q22 {16.500 - deep * 0.5} 24 15.600L29.600 {17 - deep * 1.15}Q27.600 17 29.800 {17 + deep * 1.1}L24 18.600Q18 {17 + deep * 1.2} 10 {17 + deep * 0.9}Q5 {17 + deep * 0.6} 2.600 17Z'
+    L.shape(f'M12 {17.500 - deep}Q15 {11 - deep} 21 {13.500 - deep * 0.7}L19 {17.500 - deep * 0.8}Z', c, 0.56, line=0.55)
+    L.shape(f'M13 {16 + deep}Q15 {21 + deep * 0.8} 18.500 {20 + deep * 0.6}L17 {16 + deep * 0.8}Z', c, 0.5, line=0.55)
+    L.shape(d, a, 0.58, form='dome', line=0.7, texture=0.04)
+    k = L.mask(d)
+    L.shape(f'M2 18Q12 {18.500 + deep * 0.3} 24 17.600V30H2Z', b, 0.82, line=0, clip=k)
+    return k
+
+
+def eye(L, x, y, r=1.7):
+    L.shape(oval(x, y, r, r), 'cloud', 0.95, line=0.45)
+    L.shape(oval(x - 0.2, y + 0.1, r * 0.55, r * 0.6), 'ink', 0.1, line=0)
+    L.glow(oval(x - 0.6, y - 0.5, 0.45, 0.45), 0.2, 1, '#ffffff')
+
+
+def scales(L, k, m, v=0.4, x0=11, x1=22, y0=12, y1=20):
+    for j in range(int((y1 - y0) / 2.6)):
+        for i in range(int((x1 - x0) / 3)):
+            x, y = x0 + i * 3 + (j % 2) * 1.5, y0 + j * 2.6
+            L.stroke(f'M{x} {y}Q{x + 1.8} {y + 1.3} {x} {y + 2.6}', m, v, 0.6, 0.55)
+
+
+@item('glassfin')
+def _(L):
+    k = slim(L, 'sea', 'cloud', 'sea', 4.4)
+    L.glow('M6 16Q14 13 22 16L20 17.500Q12 15.500 6 16Z', 0.8, 0.8, '#f2ffff', k)
+    L.stroke('M9 18Q16 19 23 17.200', 'blue', 0.5, 0.7, 0.8)
+    eye(L, 7, 15.6)
+
+
+@item('puffcod')
+def _(L):
+    k = slim(L, 'orange', 'cream', 'yellow', 8.2)
+    for x, y, r in ((13, 11, 1.5), (18, 13, 1.7), (15.500, 15.500, 1.2), (10, 13.500, 1), (21, 16, 1)):
+        L.shape(oval(x, y, r, r * 0.8), 'terracotta', 0.46, line=0, clip=k)
+    L.stroke('M4 19.500Q5.500 20.600 7.600 20', 'terracotta', 0.24, 0.8, 1)
+    eye(L, 7.4, 14.6, 2)
+
+
+@item('ribbon')
+def _(L):
+    k = slim(L, 'blossom', 'cloud', 'radish', 3.6)
+    L.stroke('M29 12Q31 9 28 6M29.500 21.500Q31.500 25 28.500 27.500', 'radish', 0.6, 1.3, 1)
+    L.stroke('M8 16.500Q16 14.600 24 16.600', 'radish', 0.6, 1.5, 0.95)
+    eye(L, 6.6, 16.2, 1.4)
+
+
+@item('mossback')
+def _(L):
+    k = slim(L, 'leaf_green', 'cream', 'deep_leaf', 7.2)
+    scales(L, k, 'deep_leaf', 0.3)
+    for i in range(9):  # it carries its own little meadow
+        x = 9.500 + i * 1.4
+        L.stroke(f'M{x} {11.6 - 1.6 * math.sin(i * 0.38)}l{-0.6 + (i % 3) * 0.6} {-2.6 - (i % 2)}', 'leaf_green', 0.72, 1, 1)
+    eye(L, 7, 15, 1.8)
+
+
+@item('eel')
+def _(L):
+    d = 'M4 24Q2.500 20.500 6 19Q12 17.500 13 12Q14 5 21 5Q28 5.500 28.500 13Q29 22 22 27Q26 19 23.500 13.500Q22 10.500 20 13Q19.500 22 11 25.500Q6.500 27 4 24Z'
+    L.shape(d, 'blue', 0.44, form='dome', line=0.7)
+    k = L.mask(d)
+    for x, y in ((10.500, 21), (14.500, 17.500), (16.500, 12.500), (20, 8.4), (25, 10), (26, 16), (24.500, 21)):
+        L.glow(oval(x, y, 2.6, 2.6), 1, 0.6, '#ffe48a')
+        L.shape(oval(x, y, 1, 1), 'yellow', 0.85, line=0.2)
+    eye(L, 6.8, 21.6, 1.5)
+
+
+@item('wrasse')
+def _(L):
+    k = slim(L, 'orange', 'blossom', 'teal', 5.6)
+    for x in (10.500, 14.500, 18.500):
+        L.shape(f'M{x} 8L{x + 2.2} 8L{x + 1.6} 26L{x - 0.6} 26Z', 'teal', 0.6, line=0, clip=k)
+    eye(L, 6.8, 15.6)
+
+
+@item('sunsnapper')
+def _(L):
+    k = slim(L, 'yellow', 'cream', 'red_cloth', 7.6)
+    L.shape('M2 16Q8 9 9.500 8L12 9Q11 17 12 25L8 24Q3 20 2 16Z', 'orange', 0.62, line=0, clip=k)
+    scales(L, k, 'orange', 0.46, 13)
+    for i in range(5):
+        L.stroke(f'M{13 + i * 1.8} {9.600 + i * 0.3}L{13.600 + i * 2} {6.4 + i * 0.7}', 'red_cloth', 0.5, 1.1, 1)
+    eye(L, 7.4, 14.8, 1.9)
+
+
+@item('ray')
+def _(L):
+    L.stroke('M20 20Q25 25 29.500 28', 'wisteria', 0.4, 1.8, 1, False)
+    d = 'M5.500 5.500Q12 3.500 17 6.500Q25 7.500 29 3.500Q28 13 23 18.500Q19.500 23 14 23Q5 24.500 2.500 28.500Q3 20 6 14.500Q4.500 9.500 5.500 5.500Z'
+    L.shape(d, 'wisteria', 0.5, form='dome', line=0.7, texture=0.04)
+    k = L.mask(d)
+    for x, y, r in ((14, 14, 1.4), (18.500, 12, 1.1), (12, 18, 1), (22, 13.500, 0.9), (17, 17.500, 0.9)):
+        L.shape(oval(x, y, r, r), 'blossom', 0.85, line=0, clip=k)
+    L.stroke('M8 9Q13 13 19 19', 'wisteria', 0.8, 1, 0.7)
+    eye(L, 7.6, 9.6, 1.3), eye(L, 10.8, 7.8, 1.3)
+
+
+@item('bream')
+def _(L):
+    k = slim(L, 'slate', 'cloud', 'blue', 7.4)
+    L.shape('M20 9Q14 11 14 17Q14 23 19.500 25Q10 25.500 9.600 17Q10 9.500 20 9Z', 'cream', 0.9, line=0, clip=k)
+    L.glow('M20 9Q14 11 14 17Q14 23 19.500 25Q10 25.500 9.600 17Q10 9.500 20 9Z', 1.4, 0.5, '#e6f4ff', k)
+    scales(L, k, 'blue', 0.4, 16, 24)
+    eye(L, 6.8, 15, 1.8)
+
+
+@item('grill')
+def _(L):
+    """a fish from the pan, a leaf, a slice of something sour"""
+    L.shape(oval(16, 22, 14, 5.6), 'cream', 0.72, line=0.7, form='dome')
+    L.shape(oval(16, 21.4, 11, 3.8), 'cream', 0.9, line=0.35)
+    leaf(L, 23, 21, 9, -40, 'leaf_green', 0.55), leaf(L, 25, 22, 7, -5, 'leaf_green', 0.48)
+    d = 'M4 18.500Q8 12.500 15 13Q20 13.500 22 16L27 12.500Q26 17 27.500 21.500L22 19.500Q18 23 11 22.500Q6 22 4 18.500Z'
+    L.shape(d, 'orange', 0.42, form='dome', line=0.7)
+    k = L.mask(d)
+    for x in (9, 12.500, 16, 19.500):
+        L.stroke(f'M{x + 1.6} 13.500L{x - 0.8} 22', 'walnut', 0.24, 1.3, 0.8)
+    L.shape(oval(7, 17.4, 0.9, 0.9), 'cream', 0.9, line=0.3)
+    L.shape(oval(20.500, 23.600, 3, 1.9), 'yellow', 0.74, line=0.5)
+    for x in (13, 19):
+        L.stroke(f'M{x} 10Q{x - 2} 7.500 {x} 5.500T{x + 0.6} 1.800', 'cloud', 1, 1.2, 0.6)
+
+
+@item('pie')
+def _(L):
+    """a crust with a fish cut into it"""
+    L.shape('M3.500 17H28.500L26 26Q16 29.500 6 26Z', 'teal', 0.56, line=0.7, form='column')
+    L.shape('M2 17.500Q3 9 16 8.500Q29 9 30 17.500Q23 21 16 20.500Q9 21 2 17.500Z', 'oak_light', 0.66, form='dome', line=0.7)
+    for i in range(9):
+        L.shape(oval(4 + i * 3, 18.200 + 1.4 * math.sin(i * 0.39), 1.9, 1.5), 'oak_light', 0.78, form='dome', line=0.45)
+    L.shape('M9 13.500Q13 10.500 18 12.600L22.500 10.800L21.800 16L18 14.400Q13 16.600 9 13.500Z', 'cream', 0.9, line=0.55)
+    L.shape(oval(11.4, 13.200, 0.6, 0.6), 'walnut', 0.2, line=0)
+    for x in (12, 18):
+        L.stroke(f'M{x} 7Q{x - 2} 5 {x} 3.400T{x + 0.4} 0.800', 'cloud', 1, 1.1, 0.6)
+
+
+@item('rod')
+def _(L):
+    """Wren's old rod: cork, a brass reel, a red float"""
+    L.stroke('M4 29L25 5Q27 3 28 3.500', 'walnut', 0.2, 3.4, 1, False)
+    L.stroke('M4 29L25 5Q27 3 28 3.500', 'oak', 0.6, 2, 1, False)
+    L.stroke('M3.500 29.500L9.500 22.600', 'oak_light', 0.7, 4, 1, False)
+    L.shape(oval(12.500, 23, 3.4, 3.4), 'brass', 0.6, form='dome', line=0.7)
+    L.shape(oval(12.500, 23, 1.2, 1.2), 'walnut', 0.3, line=0.3)
+    L.stroke('M28 3.500Q28.500 12 26 17', 'cloud', 0.95, 0.7, 0.95, False)
+    L.shape(oval(25.800, 19.500, 2.7, 3.1), 'red_cloth', 0.6, form='dome', line=0.6)
+    L.shape('M23.200 19.500H28.400Q28.200 22.600 25.800 22.700Q23.400 22.600 23.200 19.500Z', 'cloud', 0.92, line=0.45)
+

@@ -67,6 +67,8 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `swing.js`, `isle.js` | `SWING`: a board on two ropes, for any place. `ISLE`: Gullrest, its axe, trees, bridge, fire |
 | `park.js` | `PARK`: the little park of Lantern Harbor: swings, fountain, the ship on dry land, draughts, everybody's flower bed |
 | `story.js` | `STORY`: talks, the chapters of the first days, the questions in the logbook, the scenes of the second heart |
+| `fish.js` | `FISH`: the nine fish, shadows, one cast from throw to catch, the fish book |
+| `contest.js` | `CONTEST`: the longest fish of the season (2a3) |
 | `shell.js` | `SHELLS`: Shell Islet, its tide, the pool, the castle |
 | `market.js` | `MARKET`: the moon market every seventh evening, the light from the sea |
 | `board.js`, `surprise.js` | `BOARD`: notes that ask for something. `SURPRISE`: small things nobody planned |

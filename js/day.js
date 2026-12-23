@@ -13,6 +13,15 @@ const DAY = (() => {
     nut: { n: 'Beech nut', sell: 8 },
     feather: { n: 'Woodpecker feather', sell: 26 },
     posy: { n: 'Posy', sell: 22 },
+    glassfin: { n: 'Glassfin', sell: 14, fish: 1 },
+    ribbon: { n: 'Ribbon minnow', sell: 24, fish: 1 },
+    puffcod: { n: 'Puffcod', sell: 28, fish: 1 },
+    mossback: { n: 'Mossback', sell: 36, fish: 1 },
+    wrasse: { n: 'Coral wrasse', sell: 46, fish: 1 },
+    eel: { n: 'Lantern eel', sell: 62, fish: 1 },
+    sunsnapper: { n: 'Sunsnapper', sell: 88, fish: 1 },
+    ray: { n: 'Velvet ray', sell: 125, fish: 1 },
+    bream: { n: 'Moonscale bream', sell: 140, fish: 1 },
     mushroom: { n: 'Mushroom', sell: 18, eat: 6 },
     clam: { n: 'Clam', sell: 20 },
     radish: { n: 'Bubble radish', sell: 32, eat: 8 },
@@ -26,9 +35,11 @@ const DAY = (() => {
     stew: { n: 'Mushroom stew', sell: 96, eat: 40, dish: 1 },
     salad: { n: 'Harbor salad', sell: 120, eat: 38, dish: 1 },
     chowder: { n: 'Clam chowder', sell: 140, eat: 48, dish: 1 },
+    grill: { n: 'Grilled glassfin', sell: 44, eat: 24, dish: 1 },
+    pie: { n: 'Harbor fish pie', sell: 165, eat: 52, dish: 1 },
   };
   const ICONS =
-    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map'.split(
+    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod'.split(
       ' ',
     );
   const CROPS = { radish: 4, lettuce: 5, potato: 6 }; // watered nights until ripe
@@ -38,6 +49,8 @@ const DAY = (() => {
     stew: { mushroom: 2, radish: 1 },
     salad: { lettuce: 1, radish: 1 },
     chowder: { clam: 2, potato: 1 },
+    grill: { glassfin: 1, kelp: 2 },
+    pie: { puffcod: 2, lettuce: 1 },
   };
   const REPAIR = { coins: 40, wood: 4, scrap: 2 };
   const COST = { hook: 3, pick: 3, water: 1, sow: 1 };
@@ -238,7 +251,7 @@ const DAY = (() => {
               host.sound('tug');
               host.wobble('bed' + i, 0.5); // it gives a little before it comes
               const c = state.beds[i].c;
-              host.HERO.s.show = (g, z) => pic(g, c, 0, 0, z * 1.5);
+              host.HERO.s.show = shown(c);
             }
             host.HERO.act(
               k === 'water' ? 'pour' : k === 'pull' && !L.length ? 'pick' : 'pluck', // the last of the row is worth a look
@@ -289,6 +302,7 @@ const DAY = (() => {
   };
 
   /* ---------- the panels ---------- */
+  const shown = k => (g, z) => pic(g, k, 0, 0, z * 1.5);
   const icon = (k, z = 34) =>
     `<i class="ic" style="width:${z}px;height:${z}px;background-position:${-ICONS.indexOf(k) * z}px 0;background-size:${ICONS.length * z}px ${z}px"></i>`;
   const coins = n => `<b class="coin">${icon('coin', 20)}${n}</b>`;
@@ -734,6 +748,7 @@ const DAY = (() => {
     const T = [
         ['log', 'Logbook'],
         ['asks', 'Questions'],
+        ...(FISH.rod() ? [['fish', 'Fish']] : []),
         ['people', 'People'],
       ],
       li = (s, done) => `<li class="${done ? 'ok' : ''}">${s}</li>`,
@@ -753,7 +768,7 @@ const DAY = (() => {
       'journal',
       () => {
         const on = tab('journal', T);
-        return `<h2>${{ log: 'Logbook', asks: 'Questions', people: 'People' }[on]} ${tabs('journal', T)}</h2>${{ log, asks: host.story.page, people: host.people }[on]()}`;
+        return `<h2>${{ log: 'Logbook', asks: 'Questions', fish: 'Fish book', people: 'People' }[on]} ${tabs('journal', T)}</h2>${{ log, asks: host.story.page, fish: FISH.page, people: host.people }[on]()}`;
       },
       () => {},
     );
@@ -1163,6 +1178,7 @@ const DAY = (() => {
     give,
     take,
     has,
+    shown,
     gain,
     icon,
     panel,

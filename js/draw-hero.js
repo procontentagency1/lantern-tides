@@ -87,6 +87,7 @@ function updateHero(dt) {
     hold: !!hold,
     item: BAG.inHand(),
     axe: ISLE.axe,
+    rod: FISH.st ? { lean: FISH.lean(), bend: FISH.bend(), long: FISH.LONG, pull: FISH.st === 'pull' ? 1 : 0 } : null,
     want: player.st === 'walk' && !HERO.busy() ? player.want || 0 : 0,
     jog: !!player.jog,
     skid: q => addDust(q.x + Math.sign(q.vx) * 12, q.y, 2, 0.7),

@@ -457,7 +457,7 @@ Lembar ini ditulis agen pada 23 Desember 2026 dengan izin Ardy untuk memutuskan 
 
 #### 2a3. Lomba
 
-Hari ke-14, lalu tiap 28 hari, jam 10 sampai 16, di dermaga Lantern Harbor. Yang diukur ikan terpanjang. Semua yang ikut mendapat sesuatu; juara mendapat pita untuk dipajang. Tanpa uang pendaftaran dan tanpa taruhan.
+Hari ke-14, lalu tiap 28 hari, jam 10 sampai 16, di dermaga Lantern Harbor (`js/contest.js`). Yang diukur ikan terpanjang. Semua yang ikut mendapat sesuatu; juara mendapat pita untuk dipajang. Tanpa uang pendaftaran dan tanpa taruhan.
 
 **Tidak termasuk:** ikan legenda (babak cuaca), perangkap dan umpan aroma (2b), hati dan kisah Pell (2b), menyalakan suar (2d).
 

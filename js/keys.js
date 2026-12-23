@@ -48,10 +48,12 @@ addEventListener('keydown', e => {
   if (k === 'esc' && BAG.shown()) return BAG.show(false);
   if (e.target.closest?.('button') && (e.code === 'Enter' || e.code === 'Space')) return;
   e.preventDefault();
+  if (FISH.st && /act|jump/.test(k)) return void (e.repeat || FISH.press(true));
   if (!e.repeat) pressKey(k);
 });
 addEventListener('keyup', e => {
   const k = KEY_MAP[e.code];
+  if (/act|jump/.test(k)) FISH.press(false);
   if (k) held[k] = false;
 });
 addEventListener('blur', () => {

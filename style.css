@@ -1710,6 +1710,24 @@ body.talking #voyage {
 .note.old {
   opacity: 0.6;
 }
+.fishes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.fishes div {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 8px;
+  align-items: center;
+}
+.fishes .ic {
+  grid-row: span 2;
+}
+.fishes .dim .ic {
+  filter: brightness(0);
+  opacity: 0.35;
+}
 .deal {
   display: flex;
   align-items: center;

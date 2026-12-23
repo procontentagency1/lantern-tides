@@ -875,6 +875,29 @@ const makeFigure = ART => {
         o.nod += 0.08 * c;
       },
     },
+    /* he stands with the rod, for as long as it takes; js/fish.js says how it leans (s.rod) */
+    fish: {
+      d: 9000,
+      at: 0.00001,
+      yaw: 74,
+      side: true,
+      prop: 'rod',
+      f(o, t) {
+        const e = sm((t * 9000) / 0.22),
+          i = near(),
+          a = s.rod ? s.rod.lean : 0.85,
+          pull = s.rod ? s.rod.pull : 0,
+          back = max(0, 0.6 - a);
+        fore(o, i, 15 - 9 * back, i ? 3 : -3, 56 + 10 * back, e, 0.3, 0.95);
+        fore(o, 1 - i, 8 - 8 * back, i ? -3 : 3, 48 + 11 * back, e, 0.3, 0.95);
+        o.lean += (0.03 - 0.16 * pull - 0.08 * back + 0.008 * sin(s.t * 1.7)) * e;
+        o.hf += -5 * pull * e;
+        o.hu -= 2.6 * pull * e;
+        o[`a${1 - i}f`] += 6 * e;
+        o[`a${i}f`] -= 5 * e;
+        o.nod += 0.06 * e;
+      },
+    },
     /* one swing of the axe: up over the shoulder, a short rest, and round into the trunk with the whole back behind it */
     chop: {
       d: 0.62,
@@ -1419,6 +1442,7 @@ const makeFigure = ART => {
     s.wasG = g0 || p.st === 'climb' || p.st === 'helm' || p.st === 'wheel';
     /* looking alive: blink, glance, shift weight, now and then a small habit */
     s.axe = env.axe;
+    s.rod = env.rod;
     if (kind === 'wIdle' && !cur && !env.hold && !env.item) s.still += dt;
     else {
       s.still = 0;
@@ -3711,6 +3735,31 @@ const makeFigure = ART => {
       }
       c.rotate(a);
       tin(c);
+    }
+    if (s.prop === 'rod' && s.rod) {
+      const h = H[near()],
+        { lean, bend, long } = s.rod,
+        stick = (w, col, from, to) => {
+          c.beginPath();
+          for (let i = 0; i <= 8; i++) {
+            const k = from + ((to - from) * i) / 8,
+              a = lean + bend * 0.55 * max(0, k) * k;
+            c.lineTo(sin(a) * long * k, -cos(a) * long * k);
+          }
+          c.lineWidth = w;
+          c.strokeStyle = col;
+          c.stroke();
+        };
+      c.save();
+      c.translate(h[0], h[1]);
+      c.scale(d, 1);
+      c.lineCap = 'round';
+      stick(4, LINE, -0.24, 0.5);
+      stick(2.8, LINE, 0.5, 1);
+      stick(2.2, '#b9793f', -0.05, 0.5);
+      stick(1.3, '#d9a05f', 0.5, 1);
+      stick(3.1, '#e2b87c', -0.23, 0.04);
+      c.restore();
     }
     if (s.prop === 'axe' && s.axe) {
       const knock = cur?.name === 'mend',

@@ -42,7 +42,7 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
 - [x] **1c2**: Shell Islet, the inside of Wren's hut, the moon market, the light from the sea (`js/shell.js`, `js/market.js`, `tests/shell.test.js`). `img/` is at 5.99 of 6 MB: 2a needs room first
 - [ ] the whole suite on 1c1, 1b2, and 1b3 together (the run on 1b3 alone: 78 of 84; five of the other six passed when run alone, `isle small` needed a repair of the test itself)
 - [x] a sign on every house, and rooms painted to fit what they are for (rule in `docs/ART.md`)
-- [ ] **2a1** fishing (sheet in `docs/PLAN.md`)
+- [x] **2a1** fishing (sheet in `docs/PLAN.md`)
 - [ ] **2a2** the Breakwater painted anew, Pell, kite, telescope
 - [ ] **2a3** the contest
 - [ ] Then tell Ardy plainly what is done and what was not checked, with pictures, and ask about `main`

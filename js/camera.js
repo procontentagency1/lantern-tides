@@ -82,7 +82,7 @@ function moveCamera(dt, snap) {
       w = screenW / (s0 * z),
       [a, b] = (quayAt(player.x) || PORTS[0]).quay;
     tx = b - a > w - 240 ? clamp(px + player.dir * 30, a + w / 2 - 120, b - w / 2 + 120) : (a + b) / 2;
-    ty = Math.max(h / 2, SHORE + 44 - h / 2);
+    ty = Math.max(h / 2, SHORE + (FISH.st ? 96 : FISH.rod() ? 62 : 44) - h / 2);
   } else {
     z = Math.min(small ? 1.6 : 1.28, fit(520));
     tx = px + player.dir * 30 + ship.v * 0.22;

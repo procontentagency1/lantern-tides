@@ -624,6 +624,16 @@ STAGE.sheet('drift', {
   every: 0.08,
   paint: (c, L, U, R) => DAY.drawSea(c, L, R, time),
 });
+/* shadows in the water, the line, and the float (js/fish.js) */
+STAGE.sheet('fish', {
+  flat: true,
+  loose: true,
+  small: true,
+  margin: 0.05,
+  where: V => (arranging ? null : around(FISH.box(), V, 20)),
+  always: () => true,
+  paint: c => FISH.draw(c, time),
+});
 STAGE.sheet('float', {
   flat: true,
   loose: true,
