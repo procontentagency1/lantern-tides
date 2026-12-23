@@ -12,6 +12,7 @@ const DAY = (() => {
     log: { n: 'Good log', sell: 16 },
     nut: { n: 'Beech nut', sell: 8 },
     feather: { n: 'Woodpecker feather', sell: 26 },
+    posy: { n: 'Posy', sell: 22 },
     mushroom: { n: 'Mushroom', sell: 18, eat: 6 },
     clam: { n: 'Clam', sell: 20 },
     radish: { n: 'Bubble radish', sell: 32, eat: 8 },
@@ -27,7 +28,7 @@ const DAY = (() => {
     chowder: { n: 'Clam chowder', sell: 140, eat: 48, dish: 1 },
   };
   const ICONS =
-    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather'.split(
+    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy'.split(
       ' ',
     );
   const CROPS = { radish: 4, lettuce: 5, potato: 6 }; // watered nights until ripe

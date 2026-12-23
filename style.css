@@ -1539,3 +1539,59 @@ body.helming #belt {
 #meter[hidden] {
   display: none;
 }
+
+/* the draughts puzzle in the park */
+.draughts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+}
+.draughts .side {
+  flex: 1 1 170px;
+}
+.draughts .board {
+  --z: clamp(38px, 11.5vmin, 50px);
+  display: grid;
+  grid-template-columns: repeat(6, var(--z));
+  grid-auto-rows: var(--z);
+  border: 5px solid #7a4a2c;
+  border-radius: 8px;
+  background: #f3dcb0;
+  box-shadow: 0 3px 0 #54301d;
+}
+.board .sq {
+  background: #b98253;
+  border: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.board .sq i {
+  width: 74%;
+  height: 74%;
+  border-radius: 50%;
+  border: 2px solid #4a2f24;
+  background: radial-gradient(circle at 42% 34%, #fffaf0, #f1d9ab 62%);
+  box-shadow:
+    0 3px 0 #4a2f24,
+    inset 0 0 0 4px rgba(120, 74, 44, 0.18);
+}
+.board .p2 i {
+  background: radial-gradient(circle at 42% 34%, #b8644e, #7a3326 66%);
+}
+.board .on i {
+  box-shadow:
+    0 3px 0 #4a2f24,
+    0 0 0 4px #ffe07a;
+}
+.board .to::after {
+  content: '';
+  width: 38%;
+  height: 38%;
+  border-radius: 50%;
+  background: #ffe07a;
+  box-shadow: 0 0 0 2px #7a4a2c;
+}

@@ -20,6 +20,7 @@ const FEEL = (() => {
     log: 'wood',
     nut: 'shell',
     feather: 'leaf',
+    posy: 'leaf',
     kelp: 'leaf',
     scrap: 'metal',
     glass: 'glass',

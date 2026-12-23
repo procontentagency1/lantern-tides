@@ -138,13 +138,16 @@ STAGE.sheet('quay', {
   loose: true,
   margin: 0.1,
   where: V =>
-    inSight(V).length ? across(DECK - (ISLE.near() ? 400 : 170), ISLE.near() ? SHORE + 4 : DECK + 12) : null, // whole trees stand on Gullrest
+    inSight(V).length
+      ? across(DECK - (ISLE.near() ? 400 : PARK.near() ? 212 : 170), ISLE.near() ? SHORE + 4 : DECK + 12)
+      : null, // whole trees stand on Gullrest
   key: () => DAY.state.n + '' + DAY.state.page,
   every: 0.066,
   always: () => ISLE.near() && ISLE.moving(),
   paint(c, L, U, R) {
     TOWN.draw(c, L, R, time);
     ISLE.draw(c, L, R, time);
+    PARK.draw(c, L, R, time);
     DAY.drawLand(c, L, R, time);
   },
 });
@@ -161,6 +164,31 @@ STAGE.sheet('indoors', {
     INDOORS.draw(c);
   },
 });
+/* what moves in the park, each thing by itself: small pictures, painted only while they are in sight */
+STAGE.sheet('fountain', {
+  flat: true,
+  loose: true,
+  small: true,
+  margin: 0.2,
+  where: V => {
+    const x = PARK.X.fountain,
+      y = TOWN.GROUND;
+    return V.L < x + 70 && V.R > x - 70 ? { x0: x - 62, y0: y - 122, x1: x + 62, y1: y + 6, dx: x, dy: y } : null;
+  },
+  every: 0.05,
+  paint: c => PARK.drawFountain(c, time),
+});
+for (const [i, q] of PARK.SWINGS.entries())
+  STAGE.sheet('swing-' + i, {
+    flat: true,
+    loose: true,
+    small: true,
+    margin: 0.2,
+    where: V => (q.who || q.a) && V.L < q.x + 130 && V.R > q.x - 130 ? { x0: q.x - 120, y0: q.top - 4, x1: q.x + 120, y1: DECK, dx: q.x, dy: DECK } : null, // prettier-ignore
+    always: () => true,
+    paint: c => SWING.draw(c, q),
+  });
+
 /* everyone on the quay, each on a sheet of his own like the hero, painted more often while he moves */
 for (const [i, q] of PEOPLE.lives.entries())
   STAGE.sheet('folk-' + q.id, {
@@ -170,8 +198,11 @@ for (const [i, q] of PEOPLE.lives.entries())
     small: true,
     margin: 1,
     marginY: 1,
-    where: () =>
-      q.fig && PEOPLE.seen(q) && { x0: q.x - 44, y0: DECK - 134, x1: q.x + 44, y1: DECK + 5, dx: q.x, dy: DECK },
+    where() {
+      if (!q.fig || !PEOPLE.seen(q)) return null;
+      const [x0, y0, x1, y1] = PEOPLE.box(q);
+      return { x0, y0, x1, y1, dx: q.x, dy: DECK - q.high };
+    },
     always: () => q.busy > 0,
     every: 0.125 + i * 0.004,
     pace: () => (player.on === 'land' ? 1 : 2), // seen from the boat they are small
@@ -530,7 +561,7 @@ STAGE.sheet('pigeons', {
   where: V =>
     TOWN.near() &&
     around(
-      TOWN.aloft().map(b => [b.x - 30, DECK + b.y - 40, b.x + 30, DECK + b.y + 14]),
+      TOWN.aloft().map(b => [b.x - 30, DECK - b.up + b.y - 40, b.x + 30, DECK - b.up + b.y + 14]),
       V,
       60,
     ),

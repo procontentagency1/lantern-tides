@@ -68,6 +68,7 @@ MATERIALS = {
     'turf': ('#2c4a43', '#6b9450', '#c3d27c'),
     'chalk': ('#a79aa6', '#e6dfd0', '#fffaec'),  # limewashed stone and brick
     'rose': ('#a8757a', '#e2a990', '#fbdcb8'),  # walls washed with red chalk
+    'wisteria': ('#4b3f7c', '#9685c6', '#e7dcf3'),  # hanging flowers of the park
 }
 # how each wood grows: lines across 10 units, how far they wander, knots on 100 units of a board, dark cracks, marks across, and how clearly all this shows
 WOODS = {

@@ -5,7 +5,7 @@ let seatLift = 0,
   seatTarget = 0;
 function drawHero(x, y) {
   const up = Math.max(0, HERO.s.ground - y),
-    k = player.st === 'climb' ? 0 : clamp(1 - up / 130, 0, 1);
+    k = player.st === 'climb' || PARK.leg === 'slide' ? 0 : clamp(1 - up / 130, 0, 1);
   if (k) {
     ctx.fillStyle = '#20130a';
     ctx.globalAlpha = 0.26 * k;
@@ -59,7 +59,7 @@ function moveDoors(dt) {
 /* what is under his feet */
 const footing = q =>
   q.on === 'land'
-    ? 'step_' + (INDOORS.now()?.step || quayAt(q.x)?.ground || 'stone')
+    ? 'step_' + ((PARK.aloft() && 'wood') || INDOORS.now()?.step || quayAt(q.x)?.ground || 'stone')
     : q.room
       ? 'step_floor'
       : 'step_wood';
@@ -77,7 +77,7 @@ function updateHero(dt) {
   moveDoors(dt);
   const lad = player.st === 'climb' && ladderAt(),
     rung = Math.round(player.y / 21.3);
-  if (lad && rung !== lastRung) SOUND.play('rung');
+  if (player.st === 'climb' && rung !== lastRung) SOUND.play('rung');
   lastRung = rung;
   HERO.update(dt, player, ship, {
     calm,
@@ -90,8 +90,13 @@ function updateHero(dt) {
     want: player.st === 'walk' && !HERO.busy() ? player.want || 0 : 0,
     jog: !!player.jog,
     skid: q => addDust(q.x + Math.sign(q.vx) * 12, q.y, 2, 0.7),
-    rail: lad && !ship.rooms.some(r => r.t === 'ladder' && r.c === lad.c && r.s === lad.s + 1) ? 184 : 0,
-    ladder: lad ? roomY(lad) : 0,
+    rail:
+      lad && !ship.rooms.some(r => r.t === 'ladder' && r.c === lad.c && r.s === lad.s + 1)
+        ? 184
+        : PARK.aloft()
+          ? 106
+          : 0,
+    ladder: lad ? roomY(lad) : PARK.aloft() ? DECK + 1.25 : 0,
     step: (q, run) => {
       SOUND.play(footing(q), { vol: 0.75 + 0.35 * run });
       if (run > 0.7 && !q.room) addDust(q.x - q.dir * 6, q.y, 1, 0.5);

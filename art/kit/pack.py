@@ -25,7 +25,7 @@ from items import ORDER
 from outside import CLOUDS
 from people import everyone
 from together import calm
-import far, gullrest
+import far, gullrest, park
 from town import HARBOR, SHARP, TOWN, doors, for_game, paint_door
 from wild import WILD
 from style import MATERIALS
@@ -95,7 +95,7 @@ WRITER = ThreadPoolExecutor(4)
 
 def save(a, name, q=90):
     """in the background; main waits for all of them at the end"""
-    JOBS.append(WRITER.submit(Image.fromarray(a.copy()).save, IMG + name + '.webp', quality=q, method=5, alpha_quality=100))
+    JOBS.append(WRITER.submit(Image.fromarray(a.copy()).save, IMG + name + '.webp', quality=q, method=6, alpha_quality=100))
 
 
 def furniture(P):
@@ -177,7 +177,7 @@ def town(P):
         f.write(
             '/* made by art/kit/pack.py. For every town: order is what is painted from back to front: [picture, x, y, width, height in the world, how often it repeats];\n'
             '   doors: [house, x, width, height, step, height of the straight side if it is a gate with two leaves], their pictures on img/town_doors.webp. lamps and windows shine at night. FOLK_ART: one row for every person, his colours and what he wears, and where his parts start on img/people.webp */\n'
-            f'const TOWN_ART = {{ harbour: {json.dumps(for_game())}, gullrest: {json.dumps(gullrest.gull_game())} }};\nconst FOLK_ART = {json.dumps(folk)};\n'
+            f'const TOWN_ART = {{ harbour: {json.dumps(for_game() | dict(parts=park.park_game()))}, gullrest: {json.dumps(gullrest.gull_game())} }};\nconst FOLK_ART = {json.dumps(folk)};\n'
         )
 
 

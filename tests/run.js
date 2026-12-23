@@ -11,6 +11,7 @@ const DEVICES = {
     sky: ['phone', 'pc'],
     stage: ['phone', 'pc'],
     glass: ['phone'],
+    brush: ['phone'],
     ship: ['phone', 'pc'],
     saves: ['any'],
     things: ['pc'],

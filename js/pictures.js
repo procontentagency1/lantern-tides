@@ -8,6 +8,7 @@ const PICTURES =
       Object.keys(BOAT_ART.at),
       TOWN_ART.harbour.order.map(q => q[0]),
       TOWN_ART.gullrest.order.map(q => q[0]),
+      Object.keys(TOWN_ART.harbour.parts).map(n => 'town_' + n),
       Object.keys(TOWN_ART.gullrest.parts).map(n => 'town_gull_' + n),
     );
 const images = {};

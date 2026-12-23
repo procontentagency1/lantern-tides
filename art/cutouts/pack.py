@@ -13,4 +13,4 @@ for f in sorted(glob.glob(os.path.join(HERE, 'work', '*.png'))):
     if name not in PARTS:
         Image.open(f).convert('RGBA').save(IMG + name + '.webp', lossless=name not in PAINTED, quality=92, method=6)
 boat = Image.open(os.path.join(HERE, '..', 'sources', 'boat.png'))
-boat.crop((395, 155, 1055, 815)).resize((360, 360), Image.LANCZOS).save(IMG + 'icon.png')
+boat.crop((395, 155, 1055, 815)).resize((256, 256), Image.LANCZOS).quantize(160, dither=1).save(IMG + 'icon.png', optimize=True)  # a browser shows it small

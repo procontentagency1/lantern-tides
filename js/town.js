@@ -182,7 +182,8 @@ const TOWN = (() => {
   const target = (x, y) => TOUCH.find(([a, b, top]) => x > a && x < b && y > top && y < DECK + 6)?.[3];
 
   /* ---------- pigeons ---------- */
-  const BIRDS = [600, 668, 792, 902, 930].map((home, i) => ({ home, x: home, y: 0, dir: i % 2 ? 1 : -1, st: 'walk', t: i * 0.7, wait: 0 })), // prettier-ignore
+  /* two of them bathe on the rim of the fountain in the park: up is how high they stand */
+  const BIRDS = [600, 668, 792, 902, 930, 2174, 2256].map((home, i) => ({ home, up: i > 4 ? 40 : 0, x: home, y: 0, dir: i % 2 ? 1 : -1, st: 'walk', t: i * 0.7, wait: 0 })), // prettier-ignore
     SIZE = 0.36;
   function scare(b, from) {
     if (b.st === 'up') return false;
@@ -216,7 +217,7 @@ const TOWN = (() => {
         }
         if (b.st === 'walk') {
           b.x += b.dir * 9 * dt;
-          if (Math.abs(b.x - b.home) > 34) b.dir = Math.sign(b.home - b.x);
+          if (Math.abs(b.x - b.home) > (b.up ? 7 : 34)) b.dir = Math.sign(b.home - b.x);
         }
         if (b.t > 1.4) {
           b.t = Math.random() * 0.8;
@@ -231,7 +232,7 @@ const TOWN = (() => {
     const flying = b.st === 'up' || b.st === 'down',
       n = flying ? (Math.sin(t * 26 + b.home) > 0 ? 'pigeon_up' : 'pigeon_down') : b.st === 'peck' && Math.sin(b.t * 11) > 0 ? 'pigeon_peck' : 'pigeon', // prettier-ignore
       hop = b.st === 'walk' && !calm ? Math.abs(Math.sin(b.t * 9)) * 0.8 : 0;
-    WILD.pic(c, n, b.x, DECK - 33 * SIZE + b.y - hop, SIZE, b.dir);
+    WILD.pic(c, n, b.x, DECK - b.up - 33 * SIZE + b.y - hop, SIZE, b.dir);
   }
   const aloft = () => BIRDS.filter(b => b.st === 'up' || b.st === 'down');
 
@@ -305,7 +306,7 @@ const TOWN = (() => {
   }
   /* a finger on a bird sends the whole flock up */
   function tap(x, y, slack = 0) {
-    const b = BIRDS.find(b => b.st !== 'away' && Math.abs(b.x - x) < 12 + slack * 0.6 && Math.abs(DECK - 10 + b.y - y) < 14 + slack * 0.6); // prettier-ignore
+    const b = BIRDS.find(b => b.st !== 'away' && Math.abs(b.x - x) < 12 + slack * 0.6 && Math.abs(DECK - 10 - b.up + b.y - y) < 14 + slack * 0.6); // prettier-ignore
     if (!b || !scare(b, x)) return false;
     SOUND.play('puff', { vol: 0.5, pitch: 1.5 });
     for (const o of BIRDS) if (o !== b && Math.abs(o.x - b.x) < 160) scare(o, x);

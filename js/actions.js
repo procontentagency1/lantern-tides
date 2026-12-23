@@ -39,7 +39,11 @@ const docked = () => Math.abs(ship.v) < 3 && ship.thr === 0;
 /* ---------- what E would do here ---------- */
 function nearbyAction() {
   if (player.st === 'helm') return { x: player.x, y: player.y, s: 'Let go of the helm', f: () => (player.st = 'walk') };
-  if (player.st === 'climb') return null;
+  if (player.st === 'climb' || PARK.leg === 'slide') return null;
+  if (PARK.aloft()) {
+    const o = PARK.option(player.x);
+    return o && { x: player.x, y: player.y, ...o };
+  }
   if (PIP.showing) return null;
   const small = PIP.option() || PIP.giftNear();
   if (small) return small;
@@ -50,7 +54,12 @@ function nearbyAction() {
     if (f) return { x: player.x, y: player.y, s: 'Say hello', act: 'wave', f: () => greet(f) };
     const salma = DAY.stallOpen() && Math.abs(player.x - DAY.STALL.x) < 60 && toSalma();
     if (salma) return { x: player.x, y: player.y, ...salma };
-    const o = INDOORS.option(player.x) || DAY.landOption(player.x) || TOWN.option(player.x) || ISLE.option(player.x),
+    const o =
+        INDOORS.option(player.x) ||
+        PARK.option(player.x) ||
+        DAY.landOption(player.x) ||
+        TOWN.option(player.x) ||
+        ISLE.option(player.x),
       q = PEOPLE.near(player.x, INDOORS.now() ? 58 : 34) || (!o && PEOPLE.near(player.x, 34, true));
     /* somebody stands here too: he goes first, unless the hero is right in front of the thing */
     if (q && (INDOORS.now()?.host === q.id || !(o && (o.far ?? 20) < Math.abs(q.x - player.x) - 6)))
@@ -130,6 +139,7 @@ const KNOWN = ['marisol', 'tobi']; // Wren wrote about them
 /* somebody spoken to: whoever stands behind his counter trades, Tobi mends wherever he is; otherwise a line, and later in the day a nod */
 function greet(f) {
   if (f.say) return void (speech = { x: f.x, y: 456, s: f.say, t: 3.5 });
+  if (PARK.shares(f)) return;
   PEOPLE.greet(f);
   if (f.id === 'tobi' && DAY.state.kitchen < (INDOORS.now() ? 1 : 3)) return DAY.people.tobi();
   if (INDOORS.now()?.host === f.id) return DAY.people.trade(f.id);

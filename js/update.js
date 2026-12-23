@@ -24,6 +24,7 @@ function update(dt) {
   ASHORE.update(dt);
   TOWN.update(dt);
   ISLE.update(dt);
+  PARK.update(dt);
   INDOORS.update(dt);
   PEOPLE.update(dt);
   VOYAGE.update();
@@ -157,6 +158,11 @@ function update(dt) {
   coyoteTime = player.ground ? 0.1 : coyoteTime - dt;
   jumpBuffer = pressed.jump ? 0.13 : jumpBuffer - dt;
 
+  if (PARK.step(dt, ax)) {
+    clearPressed();
+    return;
+  }
+
   /* ladder */
   const lad = !player.room && player.on === 'ship' && ladderAt();
   if (
@@ -286,14 +292,15 @@ function update(dt) {
     player.x = clamp(player.x, sternX - far(-1), bowX() + far(1));
     if (p && ax * p.side > 0 && (player.x - p.x) * p.side >= ASHORE.LONG - 15) ASHORE.goAshore();
   } else {
-    if (player.y >= DECK) landOn(DECK);
+    const floor = PARK.floor();
+    if (player.y >= floor) landOn(floor);
     else player.ground = false;
     const room = INDOORS.now(),
       q = room
         ? { quay: [room.x0 + 12, room.x1 - 12] }
         : quayAt(player.x) ||
           PORTS.reduce((a, b) => (Math.abs(portX(a) - player.x) < Math.abs(portX(b) - player.x) ? a : b));
-    const [a, b] = ISLE.bounds(q.quay, player.x);
+    const [a, b] = ISLE.bounds(PARK.bounds(q.quay), player.x);
     player.x = clamp(player.x, a + 14, b - 14);
   }
   if (

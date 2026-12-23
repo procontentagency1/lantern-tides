@@ -597,10 +597,11 @@ const makeFigure = ART => {
     o.g1 = mix(0.95, 0.15, r1);
     return o;
   }
-  function helm(thr, acc) {
+  /* low: how far below the wheel of the boat this one stands */
+  function helm(thr, low = 0) {
     const o = blank(),
       a = -0.35 + thr * 0.75,
-      C = [20, 57],
+      C = [20 + low * 0.14, 57 - low],
       R = 9;
     for (const i of [0, 1]) {
       const q = a + (i ? 0.5 : 2.1);
@@ -613,7 +614,7 @@ const makeFigure = ART => {
     o.a0l = -5.5;
     o.a1l = 5.5;
     o.hu = HIP - 2 + sin(s.t * 1.9) * 0.2;
-    o.lean = 0.07 + sin(s.t * 1.9) * 0.006 + thr * 0.035;
+    o.lean = 0.07 + low * 0.006 + sin(s.t * 1.9) * 0.006 + thr * 0.035;
     o.roll = thr * 0.03;
     o.grip = 1;
     o.g0 = o.g1 = 0.95;
@@ -1020,6 +1021,49 @@ const makeFigure = ART => {
         o.nod += 0.09 * s.kick;
       },
     },
+    /* down a slide: his feet lie on it before him (s.slope: where, from where he sits), the body stays upright, both arms reach ahead */
+    slide: {
+      d: 9000,
+      at: 0.00001,
+      yaw: 66,
+      f(o, t) {
+        const e = sm((t * 9000) / 0.22),
+          b = sin(s.t * 9) * 1.2,
+          to = s.slope || { x: 30, u: 0 },
+          a = Math.atan2(-to.u, to.x); // how steep it is there
+        o.hu = mix(o.hu, 5.5, e);
+        o.hf = mix(o.hf, -3, e);
+        o.lean = mix(o.lean, -0.2, e);
+        o.bend = mix(o.bend, 0.16, e);
+        o.nod += 0.08 * e;
+        o.hl *= 1 - e;
+        o.roll *= 1 - e;
+        for (const i of [0, 1]) {
+          const q = i ? 1 : -1;
+          o[`a${i}f`] = mix(o[`a${i}f`], to.x + 4 * sin(a) + (i ? 1.5 : -1.5), e);
+          o[`a${i}l`] = mix(o[`a${i}l`], q * 4.5, e);
+          o[`a${i}u`] = mix(o[`a${i}u`], to.u + 4 * cos(a) + (i ? 1 : 0), e);
+          o[`a${i}p`] = mix(o[`a${i}p`], 0.62 + (i ? 0.1 : 0), e); // on his heels, toes up
+          fore(o, i, 23 + b * 0.6, q * 9, 38 + b * q + 3 * i, e, 0.5, -0.6);
+        }
+      },
+    },
+    /* both hands on somebody's back, and off he goes (js/park.js) */
+    shove: {
+      d: 0.8,
+      at: 0.42,
+      yaw: 74,
+      f(o, t) {
+        const e = sm(t / 0.24) * (1 - sm((t - 0.66) / 0.34)),
+          p = sm((t - 0.24) / 0.24) * (1 - sm((t - 0.6) / 0.36));
+        for (const i of [0, 1]) fore(o, i, mix(12, 25, p), i ? 5 : -5, mix(54, 57, p), e, 0.4, -0.5);
+        o.lean += (0.16 * p - 0.05 * e) * e;
+        o.hf += 3.5 * p;
+        o.a1f += 9 * e;
+        o.a0f -= 6 * e;
+        o.hu -= 1.4 * p;
+      },
+    },
     wave: {
       d: 1.5,
       at: 0.3,
@@ -1257,7 +1301,7 @@ const makeFigure = ART => {
       g0 = p.ground,
       calm = env.calm,
       kind =
-        p.st === 'helm'
+        p.st === 'helm' || p.st === 'wheel'
           ? 'wHelm'
           : p.st === 'climb'
             ? 'wClimb'
@@ -1372,7 +1416,7 @@ const makeFigure = ART => {
     s.jumps = p.jumps;
     if (s.spin > 0) s.spin = max(0, s.spin - dt / 0.42);
     if (g0 || p.st === 'climb') s.ground = p.y;
-    s.wasG = g0 || p.st === 'climb' || p.st === 'helm';
+    s.wasG = g0 || p.st === 'climb' || p.st === 'helm' || p.st === 'wheel';
     /* looking alive: blink, glance, shift weight, now and then a small habit */
     s.axe = env.axe;
     if (kind === 'wIdle' && !cur && !env.hold && !env.item) s.still += dt;
@@ -1449,7 +1493,9 @@ const makeFigure = ART => {
             : kind === 'wClimb'
               ? climb((env.ladder || p.y) - p.y, env.rail)
               : kind === 'wHelm'
-                ? helm(ship.thr)
+                ? p.st === 'wheel'
+                  ? helm(sin(s.t * 0.7) * 0.7, wear ? 0 : 14)
+                  : helm(ship.thr)
                 : idle(s.t);
     if (W && kind !== 'wIdle' && kind !== 'wClimb' && kind !== 'wHelm') W.carry(o, (o.hu - HIP) * 1.6);
     /* what he took from his bag rides before his chest in both hands; for work, a ladder, or the helm it is put away */

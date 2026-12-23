@@ -28,6 +28,7 @@ const SCENES = {
   home: { n: 'Lights at home', icon: 'coin', say: 'Night on deck. The windows show your own rooms: go in, put out a lamp, move something, and look again from outside.', hour: 21, at: 'deck', life: () => ({ n: 2, kitchen: 3 }) }, // prettier-ignore
   tower: { n: 'A taller house', icon: 'wood', say: 'Another arrangement, three floors high. Move the rooms in Arrange: the roofs follow. Touch the chimney.', hour: 15, at: 'deck', life: () => ({ n: 2, kitchen: 3 }), rooms: 'workshop 0 0,ladder 5 0,library 6 0,kitchen 0 1,ladder 5 1,storeroom 6 1,bedroom 0 2' }, // prettier-ignore
   present: { n: 'A gift in his hands', icon: 'heart', say: 'Touch the bag once: the belt. Choose something, and he holds it. Then touch somebody, or put it on a table. A second touch on the bag opens the whole bag.', hour: 10, at: 'marisol', life: () => ({ n: 3, kitchen: 3, inv: { glass: 1, soup: 1, clam: 3, radish: 4, scrap: 2, stew: 1 } }) }, // prettier-ignore
+  park: { n: 'The little park', icon: 'posy', say: 'Afternoon in the park at the east end. Climb the ship, take the wheel, slide down; swing, and push whoever swings; water everybody’s flowers; one puzzle a day at the draughts table.', hour: 13.6, at: 'park', life: () => ({ n: 4, kitchen: 3, park: { bed: 6, cut: 1 }, folk: Object.fromEntries(Object.keys(TOWNSFOLK).map(k => [k, { met: 1, day: 0, n: 0, said: {} }])) }) }, // prettier-ignore
   axe: { n: 'The axe in the stump', icon: 'axe', say: 'Gullrest, the beach. Pull the axe out, fell the two trees on this side, and mend the bridge.', hour: 9, at: 'gullrest', life: () => ({ n: 3, kitchen: 3 }) }, // prettier-ignore
   bridge: { n: 'The mended bridge', icon: 'log', say: 'The wood is open: fell a tree, plant a nut in the bare earth, look into the nest, sit on the swing and touch it as it goes forward.', hour: 9, at: 'wood', life: () => ({ n: 5, kitchen: 3, axe: 1, inv: { nut: 2, wood: 2 }, isle: { bridge: 1, t: { 1: [3], 3: [2], 0: [4] } } }) }, // prettier-ignore
   camp: { n: 'A fire on the beach', icon: 'wood', say: 'Evening at Gullrest. Light the fire and sit down on a log.', hour: 19.6, at: 'gullrest', life: () => ({ n: 5, kitchen: 3, inv: { wood: 2 } }) }, // prettier-ignore
@@ -59,6 +60,8 @@ const PLACES = () => {
       square: { n: 'The square', land: 780, dock: 0 },
       guild: { n: 'Beacon Guild', land: 1505, dock: 0 },
       salma: { n: 'Salma’s stall', land: DAY.STALL.x, dock: 0 },
+      park: { n: 'The little park', land: 2300, dock: 0 },
+      swings: { n: 'The swings and the ship', land: 2690, dock: 0 },
     },
     'Along the coast': {
       fernwick: isle('Fernwick'),

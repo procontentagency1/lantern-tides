@@ -48,7 +48,12 @@ const ROUTINE = (() => {
     stay = house => ({ house, sec: Infinity }), // until his next row
     BENCH_SEAT = 870, // the right half; the left one is free for the hero
     bench = (dir = -1) => sit(BENCH_SEAT, 21, dir),
-    stool = (n, dir = 1) => sit([1640, 1686, 1732][n], 34, dir);
+    stool = (n, dir = 1) => sit([1640, 1686, 1732][n], 34, dir),
+    /* in the little park (js/park.js): the rim of the fountain, the stumps at the draughts table, the swings, the ship on dry land */
+    rim = (n, sec = 30) => sit([2188, 2244][n], 29, [-1, 1][n], sec),
+    stump = (n, sec = 60) => sit([2389, 2475][n], 28, [1, -1][n], sec),
+    swing = (n, sec = 26) => ({ x: [2555, 2755][n], dir: 1, sec, seat: 24, swing: n }),
+    ship = (post, sec = 16) => ({ x: post === 'wheel' ? 2930 : 2886, dir: post === 'wheel' ? 1 : -1, sec, ship: post });
 
   return {
     marisol: [
@@ -70,9 +75,9 @@ const ROUTINE = (() => {
         hold: 'broom',
         do: [into('marisol', 5, 'broom'), at(182, -1, 14, 'sweep'), at(138, -1, 14, 'sweep')],
       },
-      { at: 19, hold: '', do: [into('marisol', 5, ''), at(676, -1, 14), at(912, -1, 30)] },
+      { at: 19, hold: '', do: [into('marisol', 5, ''), rim(0, 24), at(2296, 1, 12)] },
       { at: 19, hold: '', page: true, do: [into('marisol', 5, ''), at(1772, 1, 40), at(1744, 1, 20)] },
-      { at: 21, hold: '', do: [stay('marisol')] },
+      { at: 20.6, hold: '', do: [stay('marisol')] },
     ],
     tobi: [
       { at: 6, hold: '', do: [stay('netloft')] },
@@ -82,7 +87,13 @@ const ROUTINE = (() => {
       {
         at: 12.8,
         hold: 'wrench',
-        do: [into('netloft', 2, 'wrench'), at(1318, -1, 26), at(1540, -1, 14), at(1424, 1, 12)],
+        do: [
+          into('netloft', 2, 'wrench'),
+          at(1318, -1, 26),
+          at(1540, -1, 14),
+          at(2812, 1, 18, 'peer'),
+          at(1424, 1, 12),
+        ],
       },
       { at: 17, hold: '', do: [into('netloft', 3, ''), bench(), at(676, -1, 14)] },
       { at: 19.6, hold: '', page: true, do: [at(1908, -1, 60), at(1934, -1, 12)] },
@@ -95,7 +106,7 @@ const ROUTINE = (() => {
       { at: 10.4, hold: 'basket', do: [bench(), at(676, -1, 16)] },
       { at: 12, hold: 'basket', do: [stool(0), at(1770, -1, 14)] },
       { at: 13, hold: 'basket', do: [stay('tall')] },
-      { at: 15, hold: 'basket', do: [into('tall', 2), at(302, -1, 14), bench(), at(676, -1, 12)] },
+      { at: 14.8, hold: 'basket', do: [into('tall', 2), stump(0)] },
       { at: 18, hold: 'basket', do: [stay('tall')] },
       { at: 18.2, hold: 'basket', page: true, do: [at(1806, 1, 60)] },
       { at: 19.6, hold: 'basket', do: [stay('tall')] },
@@ -106,7 +117,8 @@ const ROUTINE = (() => {
       { at: 10, hold: '', do: [into('post', 4, 'crate'), into('guild', 7, ''), at(1560, -1, 12, 'stretch')] },
       { at: 12.2, hold: '', do: [stool(2), at(1772, -1, 10)] },
       { at: 13.6, hold: '', do: [into('post', 4, 'crate'), into('marisol', 7, ''), at(56, 1, 12), into('post', 4, 'crate'), into('guild', 7, '')] }, // prettier-ignore
-      { at: 17, hold: '', do: [at(676, -1, 12), at(940, 1, 12), stool(1)] },
+      { at: 16, hold: '', do: [stump(1)] },
+      { at: 18, hold: '', do: [at(940, 1, 12), stool(1)] },
       { at: 18.6, hold: '', page: true, do: [at(1876, -1, 60), at(1850, -1, 14)] },
       { at: 20.4, hold: '', do: [stay('post')] },
     ],
@@ -121,12 +133,13 @@ const ROUTINE = (() => {
           at(606, 1, 7, 'water', [26, 24]),
           at(1068, 1, 7, 'water', [26, 46]),
           at(1402, 1, 7, 'water', [24, 24]),
+          at(2292, 1, 9, 'water', [26, 14]),
           at(1286, 1, 10),
         ],
       },
       { at: 10, hold: 'flowers', do: [into('marisol', 5, 'flowers'), at(908, -1, 24), at(1286, 1, 30)] },
       { at: 13, hold: 'flowers', do: [stool(0), at(1770, -1, 12)] },
-      { at: 14, hold: 'flowers', do: [at(1284, 1, 26), at(1094, -1, 12), at(908, -1, 24)] },
+      { at: 14, hold: 'flowers', do: [at(2368, -1, 40), at(1284, 1, 20), at(1094, -1, 12), at(908, -1, 24)] },
       { at: 17.4, hold: 'flowers', do: [at(1284, 1, 12), at(676, -1, 12), at(302, -1, 14)] },
       { at: 18.8, hold: 'flowers', do: [stay('marisol')] },
     ],
@@ -136,8 +149,8 @@ const ROUTINE = (() => {
       { at: 9.6, hold: 'book', do: [into('guild', 2), at(1540, -1, 14, 'peer'), at(1400, 1, 16), stay('guild')] },
       { at: 12, hold: 'book', do: [stool(1), at(1560, -1, 10)] },
       { at: 13.2, hold: 'book', do: [stay('guild')] },
-      { at: 15.4, hold: 'book', do: [into('guild', 2), at(1540, -1, 16), at(1400, 1, 14, 'peer')] },
-      { at: 16.4, hold: 'book', do: [stay('guild')] },
+      { at: 15.4, hold: 'book', do: [into('guild', 2), rim(1, 24), at(1540, -1, 16)] },
+      { at: 16.8, hold: 'book', do: [stay('guild')] },
       { at: 17.8, hold: 'book', do: [at(1772, -1, 16), stool(1), at(676, -1, 14)] },
       { at: 19, hold: 'book', do: [stay('tall')] },
     ],
@@ -145,16 +158,17 @@ const ROUTINE = (() => {
       { at: 6, hold: 'cup', do: [stay('tall')] },
       { at: 6.9, hold: 'cup', do: [into('tall', 2), at(700, 1, 10), at(1608, 1, 30)] },
       { at: 8, hold: 'cup', do: [at(1608, 1, 26), at(1758, -1, 20), at(1608, -1, 22)] },
-      { at: 18.4, hold: 'cup', do: [at(940, -1, 20), at(676, -1, 14)] },
-      { at: 19.4, hold: 'cup', do: [stay('tall')] },
+      { at: 18.4, hold: 'cup', do: [rim(1, 30), at(2118, 1, 8)] },
+      { at: 19.6, hold: 'cup', do: [stay('tall')] },
     ],
     bas: [
       { at: 6, hold: 'boat', do: [stay('fisher')] },
       { at: 7.6, hold: 'boat', do: [into('fisher', 2), at(1940, -1, 9), at(1902, -1, 9)] },
       { at: 8.4, hold: 'boat', do: [run(956, -1), run(642, 1), run(812, -1, 5), run(566, 1, 4), at(780, 1, 12)] },
       { at: 12, hold: 'boat', do: [stay('fisher')] },
-      { at: 13, hold: 'boat', do: [into('fisher', 2), at(1354, -1, 24), run(1574, -1, 4), at(1246, 1, 14)] },
-      { at: 15.6, hold: 'boat', do: [run(812, -1, 4), run(956, -1), run(566, 1, 6), at(780, 1, 14)] },
+      { at: 13, hold: 'boat', do: [into('fisher', 2), at(2170, 1, 26), swing(0), ship('wheel')] },
+      { at: 15.6, hold: 'boat', do: [run(956, -1), run(642, 1), run(812, -1, 4), at(780, 1, 14)] },
+      { at: 16.8, hold: 'boat', do: [ship('bow'), swing(0), at(2170, 1, 16)] },
       { at: 18.4, hold: 'boat', do: [stay('fisher')] },
     ],
     kiki: [
@@ -162,8 +176,9 @@ const ROUTINE = (() => {
       { at: 7.6, hold: '', do: [into('fisher', 3), at(1976, -1, 6), at(1864, 1, 8)] },
       { at: 8.4, hold: '', do: [run(920, 1), run(604, 1), run(776, 1, 5), run(530, 1, 4), at(816, -1, 12)] },
       { at: 12, hold: '', do: [stay('fisher')] },
-      { at: 13, hold: '', do: [into('fisher', 3), at(1390, -1, 14), run(1610, -1, 4), run(1210, 1, 10)] },
-      { at: 15.6, hold: '', do: [run(776, 1, 4), run(920, 1), run(530, 1, 6), at(816, -1, 14)] },
+      { at: 13, hold: '', do: [into('fisher', 3), swing(1), ship('bow'), run(2360, -1, 3)] },
+      { at: 15.6, hold: '', do: [run(920, 1), run(604, 1), run(776, 1, 4), at(816, -1, 14)] },
+      { at: 16.8, hold: '', do: [ship('wheel'), swing(1), run(2610, 1, 3)] },
       { at: 18.5, hold: '', do: [stay('fisher')] },
     ],
   };
@@ -182,7 +197,8 @@ const QUARTERS = [
   [1372, 'boat', 'by the blossom tree'],
   [1590, 'guild', 'in front of the Beacon Guild'],
   [1786, 'tea', 'at the tea house'],
-  [9999, 'east', 'at the east end of the quay'],
+  [2096, 'east', 'at the east end of the quay'],
+  [9999, 'park', 'in the little park'],
 ];
 const HOUSE_NAMES = {
   netloft: 'the net loft, far west',

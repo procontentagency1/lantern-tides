@@ -35,7 +35,9 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
   - [x] pictures 6.0 MB, no older painting changed, speed with an imitated card 2.5 ms a picture in the wood
   - [x] `tests/brush.test.js`: every scene and place painted by the card. It found an error that would have stopped the picture on a real phone
   - [ ] the whole suite
-- [ ] **1b3, a town to relax in** (sheet in `docs/PLAN.md`): swings, fountain, climbing ship, draughts, flower bed, leisure in everybody's day
+- [ ] **1b3, a town to relax in** (sheet in `docs/PLAN.md`), built: `js/park.js`, `art/kit/park.py`, `tests/park.test.js`, documents, sandbox. Still to do:
+  - [ ] `npm run art:pack` once more (only the picture of the play ship was repainted alone after the last pack, so its fingerprint is old), then `npm run art:guard`
+  - [ ] `node tests/run.js park life brush structure`, then `node tests/card.js` (new scene 'in the park'), then the whole suite, for 1b2 as well
 - [ ] **1c** (`docs/PLAN.md`): the story of days 1 to 7, request board, surprises, Shell Islet, full moon market, the inside of Wren's hut
 - [ ] **2a**: write its sheet first, then fishing, Pell, the contest, the Breakwater painted anew
 - [ ] Then tell Ardy plainly what is done and what was not checked, with pictures, and ask about `main`

@@ -300,18 +300,18 @@ def _(L):
 
 
 def rocks(L, x0, x1):
-    """where the quay ends, big stones go down into the water"""
-    w = x1 - x0
-    for j, (y, r) in enumerate(((4, 15), (22, 18), (44, 20), (66, 22))):
-        for i in range(6):
-            x = x0 + w * (i + 0.5 + R(L, -0.2, 0.2)) / 6
-            a, b = r * R(L, 0.9, 1.25), r * R(L, 0.7, 0.95)
-            d = f'M{x - a} {y + b * 0.5}Q{x - a * 1.05} {y - b * 0.5} {x - a * 0.4} {y - b * 0.9}T{x + a * 0.5} {y - b * 0.8}Q{x + a * 1.1} {y - b * 0.3} {x + a} {y + b * 0.5}Q{x} {y + b * 1.1} {x - a} {y + b * 0.5}Z'
-            L.shade(d, 3, 0.4)
-            L.shape(d, 'stone', 0.5 - 0.03 * j + R(L, -0.06, 0.06), form='dome', line=0.7, texture=0.07)
-            if R(L, 0, 1) < 0.5:
-                moss(L, x - a * 0.6, y - b * 0.7, a, 1.6)
-    L.shade(rect(x0, 58, w, 26), 6, 0.45, '#3f6a72')
+    """where the quay ends, big stones go down into the water: large ones with small ones about them"""
+    w, Z = x1 - x0, []
+    for y, big, n in ((14, 34, 4), (34, 44, 4), (54, 50, 4), (74, 54, 3), (82, 26, 6)):
+        for i in range(n):
+            k = big * R(L, 0.8, 1.2)
+            x = min(x1 - k / 2 - 2, max(x0 + k / 2 + 2, x0 + w * (i + 0.5 + R(L, -0.28, 0.28)) / n))
+            Z.append((y + R(L, -5, 4), x, k, k * R(L, 0.6, 0.82)))
+    for foot, x, k, h in sorted(Z):
+        boulder(L, x, foot, k, h, 'chalk' if R(L, 0, 1) < 0.18 else 'stone', 0.46 + R(L, -0.05, 0.06), wet=max(0, foot - 60), line=0.5)
+        if k > 32 and foot < 60 and R(L, 0, 1) < 0.7:
+            moss(L, x - k * 0.24, foot - h * 0.86, k * 0.5, 1.6)
+    L.shade(rect(x0, 62, w, 26), 6, 0.35, '#3f6a72')
 
 
 PAVE = 320  # the quay repeats after this much
@@ -595,7 +595,7 @@ def for_game():
         if n not in APART:
             L.append(['town_' + n, QUAY[0] if n == 'quay' else x0, y0, x1 - x0, y1 - y0, *([QUAY[1]] if n == 'quay' else [])])
     lamps, windows = lights()
-    return dict(ends=[-790, 2240], order=L, arm=TOWN['pumparm'][0], doors=doors(), lamps=lamps, windows=windows)
+    return dict(ends=[TOWN[ORDER[2]][0][0], TOWN['shoreend'][0][2]], order=L, arm=TOWN['pumparm'][0], doors=doors(), lamps=lamps, windows=windows)
 
 
 # ---------- doors that open ----------

@@ -177,7 +177,7 @@ const PORTS = [
     dock: -9525,
     ground: 'sand',
   },
-  { name: 'Lantern Harbor', short: 'Lantern Harbor', img: 'harbour', x: -760, y: 60, quay: [-640, 2110] },
+  { name: 'Lantern Harbor', short: 'Lantern Harbor', img: 'harbour', x: -760, y: 60, quay: [-640, 3070] },
   { name: 'Shell Islet', short: '', img: 'islet_b', x: 7400, y: 60, quay: [7410, 7890], dock: 6330, ground: 'sand' },
   { name: 'The Breakwater', short: 'Breakwater', img: 'isle_b', x: 15100, y: 60, quay: [15150, 16350], dock: 14330 },
 ];

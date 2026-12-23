@@ -4,6 +4,14 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **A little park at the east end of Lantern Harbor.** A rose arch, an old wisteria, a white fence, and lupins. Everything in it can be used, and the townspeople use it too.
+- **Two swings** under the wisteria. Bas and Kiki swing after lunch; touch them and he gives them a push.
+- **A ship on dry land.** Up the ladder, take the wheel, call out, down the slide. With Bas or Kiki on board he is made crew.
+- **A fountain.** Wash your face once a day for 3 energy, sit on the rim, fold a paper boat and watch it go round. Bas brings two of his own, and pigeons bathe.
+- **Draughts.** Edda and Otto play in the afternoon. For you there is one small puzzle a day: three jumps, one way that works, nothing to lose.
+- **Everybody's flower bed.** Water it once a day and it fills up over a week. In full bloom it gives a posy every second day, and Ivy shares some.
+- **Company counts.** To sit, swing, or sail beside somebody is worth ten points of a heart, once a day for each.
+- 14 new lines and three new talks in the park.
 - **Gullrest is a place of its own now.** Painted anew: a beach with Grandpa Wren's locked hut, a creek with a broken bridge, and a deep wood under a white cliff.
 - **Wren's axe** sticks in a stump by the hut. Three pulls and it is yours. Touch a tree: he swings until it falls, and three logs leap into the bag. A tree is back after four days, and a beech nut in bare earth becomes one.
 - **Mend the bridge** with six logs and cross into the wood. A swing hangs from the old oak (touch it as it goes forward), there is a nest, a hollow, mushrooms behind the trunks, and some mornings a woodpecker.

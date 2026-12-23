@@ -92,6 +92,10 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | **Indah dulu, baru beragam** (Ardy, 23 Des 2026): kecocokan warna dan tekstur diperhatikan saat digabungkan | Tujuannya keindahan, bukan sekadar unik. Bahan baru dinilai di ruangan berisi dan di kota utuh, bukan dari contohnya. Alatnya `art/kit/together.py` |
 | Rilis 1b1e "Ragam" disisipkan sebelum Gullrest | Permintaan Ardy. Kota kedua langsung memakai bahan yang baru |
 | Rilis 1b3 "Kota untuk bersantai" disisipkan sesudah 1b2: taman, ayunan, pancuran, dan benda santai yang berbeda di tiap tempat | Permintaan Ardy (23 Des 2026). Warga yang hidup butuh sesuatu untuk dikerjakan bersama, bukan hanya jalan dan toko |
+| Petak bunga bersama tidak pernah layu | Bersantai tidak boleh berubah jadi kewajiban |
+| Dam: satu soal sehari, satu jawaban, tanpa hadiah selain hati kalau ada temannya | Alasan kecil untuk mampir, tanpa taruhan apa pun |
+| Berjalan melewati ujung geladak kapal kayu berarti meluncur atau turun tangga | Ketukan di mana pun tetap bekerja, tanpa tombol baru |
+| Bersantai berdua +10 hati, sekali sehari per orang | Setengah dari obrolan pertama, jadi melengkapi, bukan menggantikan |
 | Pulau Gullrest dilukis ulang mengikuti lima gambar hutan pilihan Ardy: teduh biru kehijauan, cahaya hanya di beberapa tempat, daun sebagai sapuan | Versi pertama jelek (Ardy, 23 Des 2026). Cara melukisnya sekarang ada di alat gambar, jadi hutan berikutnya langsung begini |
 | Satu ketukan menebang satu pohon sampai tumbang | Di HP, mengetuk tiap ayunan melelahkan. Rasanya tetap ada di tiap pukulan |
 | Dua pohon berdiri di sisi pantai | Kayunya pas untuk jembatan. Tidak ada yang bisa tersangkut |

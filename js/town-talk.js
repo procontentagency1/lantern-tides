@@ -13,6 +13,7 @@ const LINES = {
     first: 'You stand like Wren. As if the floor might move. Coffee?',
     say: [
       ['Seeds before noon, gossip after. I run a strict shop.'],
+      ['An hour with my feet up, and nobody asks me the price of anything.', { at: 'park' }],
       ['That bench has heard more secrets than I have. And I have heard plenty.'],
       ['Eaten yet? That was not a question. Here, smell this orange.'],
       ['Tobi says he hates my coffee. He is on his third cup.'],
@@ -57,6 +58,7 @@ const LINES = {
     first: 'Hm. Wren’s boat. She was quieter with him.',
     say: [
       ['Wood tells you. People mostly don’t.'],
+      ['That slide. My father built it. I only built it again.', { at: 'park' }],
       ['Measure twice. Drink the coffee. Measure again.'],
       ['Marisol’s coffee is terrible. When does she open?'],
       ['Good light. Don’t waste it on talking.', { h: [6, 9.5] }],
@@ -104,6 +106,8 @@ const LINES = {
       ['Percy plays the same waltz every night. Last night he found the ending.'],
       ['I am here early, before everyone’s thumbs have been on the oranges.', { at: 'shop' }],
       ['This bench is two planks younger than I am.', { at: 'square' }],
+      ['Otto cheats by smiling. I cheat by thinking.', { at: 'park', near: 'otto' }],
+      ['Seventeen moves ahead, and he has not noticed the first.', { at: 'park' }],
       ['At three I walk. The quay would worry otherwise.', { h: [15, 18] }],
       ['Ivy gives away half her flowers and calls it a shop.', { near: 'ivy' }],
       ['Bas reads the last page first. He says it saves worrying.', { near: 'bas' }],
@@ -132,6 +136,8 @@ const LINES = {
     first: 'Welcome to the quay! I am Otto. Mind the third stone. No, the other third.',
     say: [
       ['Penny’s mail boat is late, so I carry everybody else’s things.'],
+      ['Edda has me where she wants me. It is very comfortable here.', { at: 'park', near: 'edda' }],
+      ['Sit, sit! Nobody ever carried a thing while sitting. I have tried.', { at: 'park' }],
       ['Heavy? No. It only looks heavy because I am sweating.'],
       ['I live over the post office. The clock and I have stopped arguing.'],
       ['If you ever move a piano, do not ask me. Well. Ask me twice.'],
@@ -163,6 +169,8 @@ const LINES = {
     first: 'Oh! A garden with a boat under it. I’m Ivy. I have been admiring it all day.',
     say: [
       ['The blossom tree sells nothing. It is still my best colleague.'],
+      ['Everybody’s bed is the only one that is never lonely.', { at: 'park' }],
+      ['The wisteria is older than the quay. They built the quay round her manners.', { at: 'park' }],
       ['Red for sorry, yellow for hello. White if you forgot and need it today.'],
       ['I talk to seedlings. They are very good at not interrupting.'],
       ['Water the feet, not the hats. That goes for most of us.', { holds: 'can' }],
@@ -194,6 +202,7 @@ const LINES = {
     first: 'Percy, Beacon Guild. Have you an appointment? No? Splendid. Nobody has.',
     say: [
       ['Form eleven is for lamps. Form twelve is for finding form eleven.'],
+      ['I came to read. I have read this sentence nine times. The water is better written.', { at: 'park' }],
       ['A busy day at the Guild. I have sharpened every pencil.'],
       ['The tower has one hundred and four steps. I keep a cushion on the fiftieth.'],
       ['The hall opens when there is a light to write down. The page is ready.', { at: 'guild' }],
@@ -225,6 +234,7 @@ const LINES = {
     first: 'You are new, so the first cup is mint. I’m Rosa. Everyone’s first is mint.',
     say: [
       ['Tea takes its time here. So does Percy.'],
+      ['All day I pour. Here it pours itself.', { at: 'park' }],
       ['The kettle hums in G. Percy checked.'],
       ['They come for the tea and stay because my stools are hard to get out of.'],
       ['If somebody sits and says nothing, I pour and say nothing. It works.'],
@@ -260,6 +270,8 @@ const LINES = {
       ['If you plant a shell you get a beach. It takes a while.'],
       ['Kiki let me win again. She thinks I don’t see it. Don’t say.', { near: 'kiki' }],
       ['Your boat has a ladder AND a chimney. That is nearly a castle.', { at: 'boat' }],
+      ['This ship has been everywhere. She only never told anyone.', { at: 'park' }],
+      ['The fish in the fountain has never once had a dry day.', { at: 'park' }],
       ['Mum gets up when the sun gets tired. Then it is breakfast and supper.', { h: [15.5, 26] }],
       ['Tobi says glue has no feelings. He had to think first.', { near: 'tobi' }],
       ['It smells like soup on your boat. I was just standing here. By accident.', { k: 3 }],
@@ -290,6 +302,8 @@ const LINES = {
       ['I am older than Bas. Four minutes. That is a lot when you are waiting.'],
       ['Nobody has beaten my record for standing still. It is nine.'],
       ['Pigeons only respect speed.', { at: 'square' }],
+      ['From up here I am the tallest person in town. Do not measure.', { at: 'park' }],
+      ['Bas swings slowly. He says he is reading the leaves.', { at: 'park', near: 'bas' }],
       ['Bas is slow on purpose, I think. He looks at everything.', { near: 'bas' }],
       ['How fast does she go? Faster than me? Show me. Tomorrow. I am busy.', { at: 'boat' }],
       ['Mum works at night. I am training for it. I got to nine o’clock.', { h: [15.5, 26] }],
@@ -319,6 +333,9 @@ const LINES = {
 
 /* Two who stand together. The first name begins; the lines take turns. A third part, if there is one, holds conditions */
 const DUETS = [
+  ['edda otto', ['Your move.', 'I know. I am enjoying the one before it.'], { at: 'park' }],
+  ['otto edda', ['Is that allowed?', 'It has been allowed since 1804.', 'Hm!'], { at: 'park' }],
+  ['rosa marisol', ['Listen.', 'I hear nothing.', 'Yes. Isn’t it good?'], { at: 'park' }],
   ['tobi marisol', ['Your shelf is crooked.', 'You built it.', 'Hm. The floor is crooked.']],
   ['marisol tobi', ['Sugar?', 'No.', 'You always say no.', 'And you always put it in.']],
   ['edda marisol', ['These are smaller than last week.', 'You said that last week.', 'And I was right.']],

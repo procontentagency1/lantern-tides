@@ -31,6 +31,9 @@ const pictures = read('js/pictures.js')
     .concat(
       [...read('js/boat-art.js').matchAll(/"?(\w+)"?: ?\[/g)].map(m => m[1]),
       [...new Set(read('js/town-art.js').match(/town_\w+/g))],
+      Object.keys(JSON.parse(read('js/town-art.js').match(/harbour: (\{.*\}), gullrest:/)[1]).parts).map(
+        n => 'town_' + n,
+      ),
       Object.keys(JSON.parse(read('js/town-art.js').match(/gullrest: (\{.*\}) \};/)[1]).parts).map(
         n => 'town_gull_' + n,
       ),

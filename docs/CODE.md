@@ -192,9 +192,9 @@ A door is `leaf` in `ROOMS`: its edges, height, and knob in the front picture. `
 | Where | What |
 |---|---|
 | `TOWNSFOLK` in `js/town-life.js` | Name, house, lane (how far in front he walks), pace, until when his window is lit |
-| `ROUTINE` | His day: `{ at: hour, hold, do: [spots] }`. The last row whose hour has come applies, and he goes round its spots. `page: true`: only once Salma cooks again. Spots are made with `at`, `sit`, `bench`, `stool`, `run`, `into(house)`, `stay(house)` |
+| `ROUTINE` | His day: `{ at: hour, hold, do: [spots] }`. The last row whose hour has come applies, and he goes round its spots. `page: true`: only once Salma cooks again. Spots are made with `at`, `sit`, `bench`, `stool`, `rim`, `stump`, `swing`, `ship`, `run`, `into(house)`, `stay(house)` |
 | `LINES`, `DUETS` in `js/town-talk.js` | What they say, with conditions (listed at the top of the file). `TALK.line(q)` takes the line that fits most closely and remembers it in `state.folk` |
-| `PEOPLE` in `js/people.js` | The machine: walks them, takes them through doors, lets them meet and talk. States: walk, enter, in, wait, leave, stay |
+| `PEOPLE` in `js/people.js` | The machine: walks them, takes them through doors, lets them meet and talk. States: walk, enter, in, wait, leave, stay, play (on the ship in the park) |
 
 - The town is only alive while it is near. When the clock jumps (sleep, voyage, sandbox) `PEOPLE.settle()` puts everyone where he belongs.
 - What is in a hand changes only behind a door: a row with something new begins with `into`.
@@ -225,6 +225,19 @@ A door is `leaf` in `ROOMS`: its edges, height, and knob in the front picture. `
 - `option`, `target`, `tap` answer the same questions as in `js/town.js`. What was touched goes before what lies next to it.
 
 **Swings** (`js/swing.js`) belong to no place: `SWING.add({ x, top, seat })`, then `SWING.sit(q)`. It swings by weight and length of rope. A push fits best in the middle of the way forward, and a missed one costs nothing. While he sits, `HERO.s.ride` is the swing, and his hands and legs follow it.
+
+A row may say `most`, how far it goes: two swings under one tree must not meet. Whoever sits there is `who`, `'hero'` or the id of somebody.
+
+## The little park
+
+`js/park.js` owns the east end of the quay, painted by `art/kit/park.py`: swings, fountain, ship, draughts, flower bed. `spots()` lists what the hero can do; `target` says where a finger sends him.
+
+- **The ship on dry land.** `PARK.step(dt, ax)` takes the hero's step while he is on the ladder or the slide, and `me.leg` says where he is: `up`, `deck`, `slide`, `down`. On her deck he walks as always, only the floor (`PARK.floor`) and the ends (`PARK.bounds`) are hers. Walking past an end takes the slide or the ladder, so every tap elsewhere simply works.
+- **Townspeople use the same things.** A spot with `swing: 0` or `ship: 'wheel'` in `ROUTINE` is enough. In `js/people.js` they are then in the state `play`, and `q.high` is how far above the ground they are.
+- **On a slide the legs follow the slide.** `PARK.feetAt(x)` gives the place of the feet, `HERO.s.slope` receives it. The body is never turned as a whole.
+- **Everybody's bed.** `DAY.state.park.bed` counts the days it was watered, `NEEDS` says from how many it looks like `bloom_1` to `bloom_4`. It never withers. When full it gives a posy every second day.
+- **Draughts.** `puzzle(n)` deals from a pack of 160, each with exactly one way to take all three dark pieces. The answer is built first, then checked with `chains`.
+- **Company.** `FRIENDS.share(q)`: something enjoyed side by side is worth ten points, once a day for each.
 
 **What can be made after the bridge:** whatever in `CRAFT` takes a `log` (`DECOR.makes`).
 

@@ -188,6 +188,8 @@ To add a person: a row in `PEOPLE`, `npm run art:pack`, the same name in `TOWNSF
 - **Judge the town, not the house:** its roofs against the sky, gaps where hills are seen, one empty place, one centre.
 - Pictures of a town have 2 pixels a unit, far hills fewer. `node tests/town.js` walks along the quay, by day and by night; `SHARP=2` in front of it gives sharp pictures.
 
+The **little park** (`art/kit/park.py`) shows how a town grows: pieces of its own put into the town's `ORDER`, and `apart` for what changes in play (`bloom_1` to `bloom_4`). `python3 art/kit/park.py out.png k=1.6` paints only this end. What a figure holds or stands on must fit the figure: rungs every 10.65 units, the posts of a ladder 31 apart, as wide as his two hands.
+
 ### A wild place
 
 Gullrest (`art/kit/gullrest.py`) is the pattern: a list of pieces from back to front (`isle`), and single pictures that stand on their own foot (`alone`), because they fall, grow, or are taken away by `js/isle.js`. `python3 art/kit/gullrest.py out.png 2 woods oak` paints only what you name; `whole=1` shows the mended bridge.

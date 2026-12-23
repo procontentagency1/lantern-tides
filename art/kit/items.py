@@ -4,7 +4,7 @@ Bowls, seed packets, and leafy bunches are families: one row each. ORDER is the 
 
 from things import *
 
-ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather'.split()
+ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy'.split()
 
 
 def item(n, floor=None, seed=3):
@@ -356,6 +356,26 @@ def _(L):
     L.stroke('M16 6.500Q14.600 16 16 26', 'cherry', 0.12, 0.6, 0.7)
     L.stroke('M12.400 20Q11.500 14.500 14.200 10.500', 'cherry', 1, 1.1, 0.7)
     leaf(L, 16.4, 5.6, 9, 48, 'leaf_green', 0.62, 0.5)
+
+
+@item('posy', (16, 30, 7, 1.4))
+def _(L):
+    """cut from everybody's bed: a lupin, two daisies, a poppy, tied with a ribbon"""
+    for x, y, b in ((11, 9, 1), (16, 5, 0), (21.5, 9.5, -1), (15, 13, 0), (19, 14, -0.5)):
+        L.stroke(f'M{x} {y}Q{x + b * 3} 18 {16 - b * 1.4} 29.500', 'leaf_green', 0.4, 1.5)
+    for x, y, a in ((7.5, 19, -52), (24.5, 19, 52), (10, 22, -38), (22, 22, 38)):
+        leaf(L, 16, 23.5, 11, a, 'leaf_green', 0.5 + 0.004 * a, 0.42)
+    for i in range(7):
+        t = i / 6
+        for s in (-1, 0, 1):
+            L.shape(oval(16.5 + s * (0.5 + 1.8 * t), 2.6 + t * 9.5, 1.3 + 0.5 * t, 1.3 + 0.3 * t), 'wisteria', 0.5 + 0.16 * s + 0.12 * (1 - t), line=0.3, texture=0, mottle=0)
+    for x, y, r, m, v in ((8.6, 10, 4.4, 'cloud', 0.95), (23.6, 11, 4.2, 'radish', 0.62), (13, 15.4, 4.2, 'blossom', 0.7), (20.4, 16.6, 4, 'cloud', 0.95)):
+        for k in range(6):
+            a = k * 60 + 10 * r
+            L.shape(turned(f'M{x} {y}Q{x - r * 0.62} {y - r * 0.7} {x} {y - r}Q{x + r * 0.62} {y - r * 0.7} {x} {y}Z', a, x, y), m, v - 0.05 * (k % 2), line=0.4, texture=0, mottle=0)
+        L.shape(oval(x, y, r * 0.32, r * 0.32), 'yellow', 0.7, form='dome', line=0.3)
+    L.shape('M12.800 23.500Q16 22 19.200 23.500L18.800 26Q16 25 13.200 26Z', 'red_cloth', 0.6, line=0.5)
+    L.stroke('M17 25L20.500 29.500M15.500 25L12.500 29', 'red_cloth', 0.55, 1.4)
 
 
 @item('feather', (9, 29.6, 6, 1.2))

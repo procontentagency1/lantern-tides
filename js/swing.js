@@ -1,5 +1,5 @@
 /* Swings: a board on two ropes under a branch. He sits down, the swing finds its own time, and a touch while it goes forward sends it higher.
-   A place adds a row to SWING.L: { x, top: where the ropes are tied, seat: how high the board hangs }. Whoever sits on it: 'hero', or the id of somebody (js/people.js). */
+   A place adds a row to SWING.L: { x, top: where the ropes are tied, seat: how high the board hangs, most: how far it goes }. Whoever sits on it: 'hero', or the id of somebody (js/people.js). */
 'use strict';
 const SWING = (() => {
   const L = [],
@@ -47,7 +47,7 @@ const SWING = (() => {
         continue;
       }
       const e = q.v * q.v * 0.5 + (G / long(q)) * (1 - Math.cos(q.a)),
-        most = (G / long(q)) * (1 - Math.cos(MOST)),
+        most = (G / long(q)) * (1 - Math.cos(q.most || MOST)),
         soft = (G / long(q)) * (1 - Math.cos(SOFT));
       q.v -= (G / long(q)) * Math.sin(q.a) * dt;
       if (q.who && e < soft)

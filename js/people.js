@@ -4,7 +4,8 @@
 
    Someone is always in one of these states:
      walk    on the way to his spot          stay    there, busy with what the spot says
-     enter   knob, step inside, door shuts   in      behind the door      leave   the other way round */
+     enter   knob, step inside, door shuts   in      behind the door      leave   the other way round
+     play    on the ship in the park: up her ladder, over the deck, down the slide (q.leg; q.high is how far above the ground) */
 'use strict';
 
 const PEOPLE = (() => {
@@ -41,6 +42,8 @@ const PEOPLE = (() => {
       st: 'in',
       inside: f.house, // which house, when he is in one
       depth: 1, // 0 on the quay, 1 behind the door
+      high: 0,
+      leg: '',
       t: 0,
       left: 0,
       row: null,
@@ -57,16 +60,27 @@ const PEOPLE = (() => {
   const who = id => lives.find(q => q.id === id),
     outside = q => q.st !== 'in' && q.depth < 0.5,
     seen = q => q.st !== 'in' && Math.abs(q.x - camera.x) < viewW / 2 + 80,
-    footY = q => q.lane + (INSIDE - q.lane) * q.depth,
+    footY = q => q.lane + (INSIDE - q.lane) * q.depth - q.high,
+    swing = q => (q.st === 'stay' && q.spot?.swing != null ? PARK.SWINGS[q.spot.swing] : null),
+    /* he lets go of what he was playing with */
+    release = q => {
+      for (const o of PARK.SWINGS)
+        if (o.who === q.id) {
+          o.who = '';
+          if (q.fig) q.fig.s.ride = null;
+        }
+    },
+    UP = q => q.lane - PARK.HIGH,
     top = q => footY(q) - 112 * q.size - 27; // where his words hang
 
   /* ---------- the day ---------- */
   const rowNow = q =>
     ROUTINE[q.id].filter(r => r.at <= world.hour && (!r.page || DAY.state.page)).at(-1) || ROUTINE[q.id][0];
-  const place = s => (s.house ? TOWN.doors[s.house].x : s.x);
+  const place = s => (s.house ? TOWN.doors[s.house].x : s.ship ? PARK.LADDER : s.x);
   const free = (x, me) =>
     !lives.some(q => q !== me && ((outside(q) && Math.abs(q.x - x) < ROOM) || (/walk|wait|leave/.test(q.st) && q.spot && !q.spot.house && Math.abs(q.spot.x - x) < ROOM))); // prettier-ignore
-  const wants = (q, s) => s.house || free(s.x, q);
+  const wants = (q, s) =>
+    s.house || (free(s.x, q) && (s.swing == null || !PARK.SWINGS[s.swing].who) && !(s.ship && lives.some(o => o !== q && (o.st === 'play' || (o.spot?.ship === s.ship && o.st !== 'in'))))); // prettier-ignore
   /* what he holds at spot i of a row: whatever the last door before it gave him */
   function holdAt(row, i) {
     for (let k = 1; k <= row.do.length; k++) {
@@ -81,7 +95,10 @@ const PEOPLE = (() => {
     talk = null;
     for (const q of lives) q.lane = TOWNSFOLK[q.id].lane;
     for (const d of Object.values(TOWN.doors)) Object.assign(d, { open: 0, by: null });
-    for (const q of lives) Object.assign(q, { st: 'in', inside: q.house, spot: null, pause: 0, v: 0 });
+    for (const q of lives) {
+      release(q);
+      Object.assign(q, { st: 'in', inside: q.house, spot: null, pause: 0, v: 0, high: 0 });
+    }
     for (const q of lives) {
       const row = rowNow(q),
         n = row.do.length,
@@ -91,7 +108,7 @@ const PEOPLE = (() => {
       for (let k = 0; k < n; k++) {
         const j = (from + k) % n,
           s = row.do[j];
-        if (s.sec === Infinity || (!s.house && free(s.x, q))) {
+        if ((s.sec === Infinity && s.house) || (!s.house && wants(q, s))) {
           i = j;
           break;
         }
@@ -99,11 +116,12 @@ const PEOPLE = (() => {
       const s = row.do[i] || { house: q.house, sec: 4 }; // no room anywhere: he is still at home
       q.i = i;
       q.spot = s;
-      q.x = place(s);
+      q.x = s.house ? place(s) : s.x;
       q.t = 0;
       q.left = calmly(s) * Math.random();
       if (s.house) Object.assign(q, { st: 'in', inside: s.house, depth: 1 });
-      else Object.assign(q, { st: 'stay', inside: null, depth: 0, dir: s.dir });
+      else Object.assign(q, { st: 'stay', inside: null, depth: 0, dir: s.dir, high: s.ship ? UP(q) : 0 });
+      if (swing(q)) swing(q).who = q.id;
       carry(q, s.house && s.hold != null ? s.hold : holdAt(row, Math.max(0, i)));
       q.fig?.cancel();
     }
@@ -131,7 +149,9 @@ const PEOPLE = (() => {
     q.spot = s;
     q.t = 0;
     q.fig?.cancel();
+    release(q);
     if (q.st === 'in') q.st = 'wait';
+    else if (q.high > 1) Object.assign(q, { st: 'play', leg: 'off' });
     else q.st = 'walk';
     carry(q, q.hold);
   }
@@ -186,8 +206,11 @@ const PEOPLE = (() => {
       }
       q.x = to;
       q.v = 0;
+      if (q.spot.ship) return void Object.assign(q, { st: 'play', leg: 'up', t: 0, dir: 1 });
       if (!q.spot.house) {
+        if (q.spot.swing != null && PARK.SWINGS[q.spot.swing].who) return void next(q); // somebody was faster
         Object.assign(q, { st: 'stay', t: 0, left: calmly(q.spot), dir: q.spot.dir });
+        if (swing(q)) Object.assign(swing(q), { who: q.id, v: swing(q).v + 0.35 });
         carry(q, q.hold);
         return;
       }
@@ -206,9 +229,39 @@ const PEOPLE = (() => {
         Object.assign(q, { st: 'in', inside: q.spot.house, depth: 1, left: calmly(q.spot) });
         if (q.spot.hold != null) carry(q, q.spot.hold);
       }
-    } else if (q.st === 'stay') {
+    } else if (q.st === 'play') play(q, dt);
+    else if (q.st === 'stay') {
       q.left -= dt;
+      if (swing(q) && Math.abs(swing(q).a) > 0.09 && q.left < 1) return; // first the swing comes back to the middle
       if (q.left <= 0 || (rowNow(q) !== q.row && q.left > 6)) next(q);
+    }
+  }
+  /* on the ship in the park */
+  function play(q, dt) {
+    if (q.leg === 'up') {
+      q.high = Math.min(UP(q), q.high + 62 * dt);
+      if (q.high < UP(q)) return;
+      q.leg = 'deck';
+    }
+    if (q.leg === 'slide') {
+      const there = PARK.glide(q, dt);
+      q.high = Math.max(0, q.lane - q.y);
+      if (there) Object.assign(q, { st: 'walk', high: 0, v: 60, t: 0 });
+      return;
+    }
+    const to = q.leg === 'deck' ? q.spot.x : PARK.DECKS[1],
+      d = to - q.x;
+    if (Math.abs(d) > 2) {
+      q.dir = Math.sign(d);
+      q.gait = q.v = 52;
+      q.x += q.dir * Math.min(Math.abs(d), q.v * dt);
+      return;
+    }
+    q.v = 0;
+    if (q.leg === 'off') Object.assign(q, { leg: 'slide', dir: 1, v: 40 });
+    else {
+      Object.assign(q, { st: 'stay', t: 0, left: calmly(q.spot), dir: q.spot.dir });
+      carry(q, q.hold);
     }
   }
   const pan = q => Math.max(-0.8, Math.min(0.8, (q.x - camera.x) / 500)),
@@ -237,7 +290,15 @@ const PEOPLE = (() => {
     body.x = q.x;
     body.y = footY(q);
     body.vx = (q.gait * q.dir) / q.size; // a short leg makes more steps
-    if (q.st === 'stay' && close && !work && !seated && !q.pause && Math.abs(d) > 8) {
+    const ride = swing(q),
+      wheel = q.st === 'stay' && spot.ship === 'wheel',
+      climbs = q.st === 'play' && q.leg === 'up',
+      slides = q.st === 'play' && q.leg === 'slide';
+    body.st = climbs ? 'climb' : wheel ? 'wheel' : 'walk';
+    env.ladder = climbs ? body.y + (q.high + DECK + 1.25 - q.lane) / q.size : 0;
+    env.rail = climbs ? 106 / q.size : 0;
+    if (climbs || slides || ride) q.busy = 0.3;
+    if (q.st === 'stay' && close && !work && !wheel && !seated && !q.pause && Math.abs(d) > 8) {
       if (q.dir !== Math.sign(d)) q.busy = 0.8;
       q.dir = Math.sign(d);
     }
@@ -245,7 +306,7 @@ const PEOPLE = (() => {
     env.calm = calm;
     env.want = q.gait > 12 ? q.dir : 0;
     env.gaze = q.face ? Math.sign(q.face.x - q.x) : close ? Math.max(-1, Math.min(1, d / 40)) : null;
-    env.hold = close || !!q.pause || !!work; // no yawning in your face
+    env.hold = close || !!q.pause || !!work || q.high > 0; // no yawning in your face
     if (q.st === 'enter') {
       if (!q.way) {
         const o = TOWN.doors[spot.house];
@@ -270,9 +331,14 @@ const PEOPLE = (() => {
       if (seated && q.v < 1) {
         if (fig.doing !== 'sit' && !fig.acting) {
           fig.s.seat = spot.seat / q.size;
+          fig.s.ride = ride;
           fig.act('sit', () => {});
         }
-      } else if (fig.doing === 'sit') fig.cancel();
+      } else if (slides) {
+        const f = PARK.feetAt(q.x, 31 * q.size);
+        fig.s.slope = { x: f.x / q.size, u: f.u / q.size };
+        if (fig.doing !== 'slide') fig.act('slide', () => {});
+      } else if (fig.doing === 'sit' || fig.doing === 'slide') fig.cancel();
       else if (work && !q.pause && !fig.acting && q.t > (q.again || 0)) {
         fig.act(work, () => {}, spot.aim && (() => ({ x: spot.aim[0], u: spot.aim[1] })));
         q.again = q.t + fig.ACTS[work].d + { sweep: 0, hammer: 0.7, water: 1.2 }[work] || 5;
@@ -283,11 +349,13 @@ const PEOPLE = (() => {
     fig.update(dt, body, STILL, env);
     q.busy = Math.max(0, q.busy - dt);
     if (q.gait || q.st === 'enter' || q.st === 'leave') q.busy = Math.max(q.busy, 0.25);
+    if (wheel) q.busy = Math.max(q.busy, 0.05);
     if ((fig.acting && fig.doing !== 'sit') || fig.s.fidget || fig.s.blink) q.busy = Math.max(q.busy, 0.15);
   }
   /* with his feet at x, footY. Behind a door he is seen only through it, darker, and the door closes before him */
   function draw(c, q) {
-    if (q.depth < 0.5) {
+    const ride = swing(q);
+    if (q.depth < 0.5 && !(q.st === 'play' && q.high > 1)) {
       c.fillStyle = `rgba(32,19,10,${(0.26 * (1 - q.depth * 2)).toFixed(3)})`;
       c.beginPath();
       c.ellipse(q.x, footY(q) + 1, 16 * q.size, 2.4, 0, 0, 7);
@@ -304,6 +372,7 @@ const PEOPLE = (() => {
       c.clip();
     }
     c.save();
+    if (ride) SWING.lean(c, ride);
     c.translate(q.x, footY(q));
     c.scale(k, k);
     q.fig.draw(c);
@@ -416,7 +485,9 @@ const PEOPLE = (() => {
   function put(id, x, dir = 1, hold = '') {
     arrive(); // else the next frame would send him where he belongs
     const q = who(id);
+    release(q);
     Object.assign(q, {
+      high: 0,
       st: 'stay',
       inside: null,
       depth: 0,
@@ -433,10 +504,13 @@ const PEOPLE = (() => {
     return q;
   }
   /* inside a house (js/indoors.js): he walks to x and stays; afterwards he is behind that door for a while */
-  const send = (q, x, dir) => Object.assign(q, { st: 'walk', spot: { x, dir, sec: 1e9, pace: 105 }, t: 0 });
+  const send = (q, x, dir) =>
+    release(q) || Object.assign(q, { st: 'walk', spot: { x, dir, sec: 1e9, pace: 105 }, t: 0 });
   function keep(q, house, sec) {
     q.fig?.cancel();
+    release(q);
     Object.assign(q, {
+      high: 0,
       st: 'in',
       inside: house,
       depth: 1,
@@ -492,6 +566,11 @@ const PEOPLE = (() => {
     lives,
     who,
     seen,
+    /* the part of the world he may be painted in: wider on a swing, higher on the ship */
+    box(q) {
+      const y = footY(q);
+      return swing(q) ? [q.x - 140, DECK - 210, q.x + 140, DECK + 5] : q.high ? [q.x - 66, y - 118, q.x + 66, Math.min(DECK, y + 40) + 5] : [q.x - 44, DECK - 134, q.x + 44, DECK + 5]; // prettier-ignore
+    },
     outside,
     footY,
     update,

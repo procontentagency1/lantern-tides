@@ -65,6 +65,7 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `indoors.js` | `INDOORS`: inside the houses of a town, where one trades |
 | `ashore.js`, `town.js` | `ASHORE`: the gangplank, land and back. `TOWN`: a town of the kit, and what answers on its square |
 | `swing.js`, `isle.js` | `SWING`: a board on two ropes, for any place. `ISLE`: Gullrest, its axe, trees, bridge, fire |
+| `park.js` | `PARK`: the little park of Lantern Harbor: swings, fountain, the ship on dry land, draughts, everybody's flower bed |
 | `bag.js`, `friends.js` | `BAG`: sixteen squares, the belt, the thing in his hand. `FRIENDS`: hearts, gifts, everybody's card |
 | `furniture.js` | `FURNITURE`: the same ten pieces in three styles, who sells them, how they are made |
 | `decor.js` | `DECOR`: every thing in rooms and on deck, how it is placed, what it does |

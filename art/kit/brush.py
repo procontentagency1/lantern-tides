@@ -9,8 +9,8 @@ ss = lambda x: x * x * (3 - 2 * x)
 
 
 def path(d, n=14):
-    """an SVG path (M L H V C Q T Z, capitals, and q: a bend measured from where one is) to lists of points"""
-    T = re.findall(r'[MLHVCQTZq]|-?\d*\.?\d+(?:e-?\d+)?', d)
+    """an SVG path (M L H V C Q T Z, and l h v q measured from where one is) to lists of points"""
+    T = re.findall(r'[MLHVCQTZlhvq]|-?\d*\.?\d+(?:e-?\d+)?', d)
     out, cur, i, p = [], [], 0, (0, 0)
     num = lambda k: [float(T[i + j]) for j in range(k)]
     while i < len(T):
@@ -35,6 +35,11 @@ def path(d, n=14):
             i += 2
             cur.append((x, y))
             p = (x, y)
+        elif c in 'lhv':
+            x, y = num(2) if c == 'l' else (num(1)[0], 0) if c == 'h' else (0, num(1)[0])
+            i += 1 + (c == 'l')
+            p = (p[0] + x, p[1] + y)
+            cur.append(p)
         elif c == 'H':
             p = (num(1)[0], p[1])
             i += 1

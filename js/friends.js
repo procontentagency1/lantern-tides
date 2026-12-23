@@ -8,6 +8,7 @@ const FRIENDS = (() => {
   const HEART = 250,
     MOST = 10,
     TALK_POINTS = 20,
+    FUN = 10, // something enjoyed side by side
     AWAY = 2,
     WEEKLY = 2,
     SECOND = 10; // on top, for the second gift of a week
@@ -32,13 +33,13 @@ const FRIENDS = (() => {
     salma: {
       name: 'Salma',
       love: ['radish', 'mushroom'],
-      like: ['clam', 'kelp', 'potato', 'lettuce', 's_radish'],
+      like: ['posy', 'clam', 'kelp', 'potato', 'lettuce', 's_radish'],
       meh: ['wood', 'log'],
       no: ['scrap'],
     },
     edda: {
       love: ['broth', 'feather'],
-      like: ['soup', 'lettuce', 'glass', 'stew'],
+      like: ['posy', 'soup', 'lettuce', 'glass', 'stew'],
       meh: ['clam', 'wood', 'log'],
       no: ['scrap'],
     },
@@ -64,6 +65,7 @@ const FRIENDS = (() => {
       ok: ['Thank you, dear. I will find the right shelf for it.', 'That is kind. I will not ask what I am to do with it.'], // prettier-ignore
       meh: ['Oh. It is... heavy. I shall put it somewhere. Else.', 'Wood. For the counter Tobi built. He will be jealous.'], // prettier-ignore
       no: ['Rust, on my table. You are lucky I like you.'],
+      posy: 'Flowers! For the counter. No, for upstairs. ...No. The counter. Everybody should see.',
       clam: 'Still talking of the sea, this one. Lovely. Off to the cold shelf.',
       soup: 'Radish soup. Wren burned his every time. Do not tell him I said so.',
     },
@@ -91,6 +93,7 @@ const FRIENDS = (() => {
       ok: ['How thoughtful. I will find out what it is.', 'One says thank you. So: thank you.'],
       meh: ['I am seventy-one. What am I to do with this, child?', 'Perhaps Tobi has a corner for it.'],
       no: ['Is it finished falling apart, or does it want an audience?'],
+      posy: 'From the bed by the fountain. I water it on Thursdays. I did not think anyone knew.',
       feather: 'Woodpecker. The third stripe is always crooked. I shall write with it.',
       broth: 'Warm, plain, and on time. If only people were like that.',
     },
@@ -151,6 +154,19 @@ const FRIENDS = (() => {
     f.hi = DAY.state.n;
     if (!LINES[id]) f.met ||= DAY.state.n; // the others count as met once they have said their first line
     add(id, TALK_POINTS);
+  }
+  /* they enjoyed something side by side (js/park.js). Once a day for each. true: it was the first time today */
+  function share(q) {
+    const f = rec(q.id);
+    if (!f.met || f.fun === DAY.state.n) return false;
+    f.fun = DAY.state.n;
+    if (has(q.id)) {
+      add(q.id, FUN);
+      rise('heart', q.x, 452 - (q.high || 0));
+      SOUND.play('soft');
+    }
+    saveGame();
+    return true;
   }
   const learn = (id, k) => (rec(id).likes ??= {})[k] = level(id, k); // prettier-ignore
 
@@ -267,6 +283,7 @@ const FRIENDS = (() => {
     at,
     add,
     hello,
+    share,
     learn,
     offer,
     feasted,

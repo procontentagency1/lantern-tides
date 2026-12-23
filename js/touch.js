@@ -59,16 +59,26 @@ function hookDrift(o) {
 /* on land: the plank, people, what lies or grows there, and otherwise only the way */
 function tapAshore(wx, y, finger) {
   if (ASHORE.hit(0, wx, y, finger)) return ASHORE.home();
-  const q = PEOPLE.hit(wx, y); // whoever stands before a pot or a pigeon goes first
+  let q = PEOPLE.hit(wx, y); // whoever stands before a pot or a pigeon goes first
+  if (q && (PARK.aloft() || q.high || q.spot?.swing != null)) q = null; // on a swing he is pushed, on the ship one climbs after him
   if (
     !q &&
     !INDOORS.now() &&
-    (TOWN.tap(wx, y, finger) || ISLE.tap(wx, y, finger) || WILD.tap(wx, y, finger) || AIR.tap(wx, y) || TIDE.tap(wx, y))
+    (PARK.tap(wx, y) ||
+      TOWN.tap(wx, y, finger) ||
+      ISLE.tap(wx, y, finger) ||
+      WILD.tap(wx, y, finger) ||
+      AIR.tap(wx, y) ||
+      TIDE.tap(wx, y))
   )
     return;
   if (y < 330 || y > SHORE + 60) return;
   const f = q || (y > 440 && FOLK.find(f => Math.abs(f.x - wx) < 30)),
-    first = f ? null : INDOORS.now() ? INDOORS.target(wx) : (DAY.landTarget(wx, y) ?? TOWN.target(wx, y)),
+    first = f
+      ? null
+      : INDOORS.now()
+        ? INDOORS.target(wx)
+        : (PARK.target(wx, y) ?? DAY.landTarget(wx, y) ?? TOWN.target(wx, y)),
     isle = f || INDOORS.now() ? null : ISLE.target(wx, y),
     t = first ?? isle;
   if (q) PEOPLE.hail(q, 9); // he sees you coming, and waits
@@ -89,6 +99,7 @@ function tapAshore(wx, y, finger) {
           (t === DAY.STALL.x && DAY.stallOpen() && toSalma()) ||
           (first == null && ISLE.option(player.x)) || // what was touched goes before what lies next to it
           INDOORS.option(player.x) ||
+          PARK.option(player.x) ||
           DAY.landOption(player.x) ||
           TOWN.option(player.x) ||
           ISLE.option(player.x);

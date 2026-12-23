@@ -48,6 +48,8 @@ test(
         ),
       ],
       ['the swing', () => (sandGo('wood'), (player.x = ISLE.board.x), SWING.sit(ISLE.board))],
+      ['on the ship in the park', () => (sandGo('swings'), (player.x = PARK.LADDER), perform(PARK.option(player.x)))],
+      ['paper boats and swings', () => (sandGo('park'), (DAY.state.park = { boat: DAY.state.n, bed: 9, cut: 0 }), (world.hour = 13.5), PEOPLE.settle())], // prettier-ignore
       ['the axe', () => (sandGo('gullrest'), HERO.act('chop'))],
       ['the hammer', () => (sandGo('gullrest'), HERO.act('mend'))],
       ['hearts', () => (sandGo('marisol'), DAY.give('clam'), BAG.held() || BAG.hold('clam'), FRIENDS.rising.push({ k: 'heart', x: player.x, y: 440, t: 0 }))], // prettier-ignore

@@ -27,7 +27,7 @@
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
 | **Rilis 1b: turun ke darat** | 🔨 1b1 **live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP |
 | **Rilis 1b2: Gullrest, kapak, tas, hadiah, hati** ✅ | Selesai dibangun 23 Des 2026, di cabang `claude/living-town`, belum di situs |
-| **Rilis 1b3: kota untuk bersantai** | 🔨 Berikutnya. Lembarnya di bawah |
+| **Rilis 1b3: kota untuk bersantai** ✅ | Selesai dibangun 23 Des 2026, di cabang `claude/living-town`, belum di situs |
 | **Rilis 1b1b: gerakan dan Sail here** | ✅ **Live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP |
 | **Rilis 1b1c: kota hidup** | 🔨 Selesai dibangun 23 Desember 2026. Menunggu Ardy menilai gambar dan kalimatnya, belum live |
 | **Rilis 1b1d: masuk ke bangunan** | 🔨 Selesai dibangun 23 Desember 2026: toko Marisol dan bengkel Tobi, berbelanja di dalam. Belum live |
@@ -383,6 +383,13 @@ Permintaan Ardy, 23 Desember 2026: tempat yang berpenduduk punya benda untuk ber
 | Shell Islet (1c) | Istana pasir, kolam pasang untuk merendam kaki |
 | Breakwater (2a) | Bukit layang-layang, teropong |
 | Fernwick (babak 5) | Rendaman kaki air hangat, ayunan jaring |
+
+**Yang ternyata berbeda saat dibangun:**
+
+- Petak bunga tidak pernah layu. Penuh sesudah enam hari disiram, lalu memberi satu ikat bunga (barang baru, `posy`) tiap dua hari.
+- Soal dam memakai papan 6 x 6 dengan tiga bidak terang dan tiga gelap. Tepat satu jalan yang benar. Salah langkah hanya berarti disusun lagi.
+- Marisol, Percy, dan Rosa duduk di bibir pancuran. Tobi memeriksa kapal kayunya. Ivy menyiram petak setiap pagi.
+- Pose perosotan dua kali diperbaiki setelah Ardy melihat gambarnya: badan tegak, kaki mengikuti papan, tumit di bawah, ujung sepatu ke atas.
 
 **Tidak termasuk:** permainan dengan taruhan, koin permohonan di pancuran, skor atau lomba (lomba ada di 2a).
 

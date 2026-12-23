@@ -31,6 +31,7 @@ const SCENES = {
     START + `player.on='land';DAY.state.isle={t:{},bridge:1};ship.x=-9525;player.x=-7300;moveCamera(0,true);`,
     SWAY(900),
   ],
+  'in the park': [START + `player.on='land';player.x=2660;world.hour=13.4;moveCamera(0,true);`, SWAY(900)],
   'indoors, ashore': [START + `player.on='land';player.x=40236;moveCamera(0,true);`, SWAY(900)],
   'turning about': [START, SWAY(350)],
   'entering a room': [START, INSIDE],
