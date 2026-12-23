@@ -11,13 +11,26 @@ let lastFrame = 0,
   hudTime = 0,
   saveTime = 0,
   paceTime = 0;
+/* The browser may take the graphics card away from a page: memory was short, a driver began anew. Mostly it gives it back within a second, and the brush
+   sets itself up again. When it does not, the page is opened again with the voyage saved, at most once in five minutes, instead of staying dark */
+let goneSince = 0;
+function cardGone(now) {
+  if (!GLASS?.lost()) return !!(goneSince = 0);
+  goneSince ||= now;
+  if (now - goneSince > 4000 && Date.now() - (+sessionStorage.again || 0) > 3e5) {
+    sessionStorage.again = Date.now();
+    saveGame();
+    location.reload();
+  }
+  return true;
+}
 function frame(now) {
   requestAnimationFrame(frame); // asked for first: one bad frame may never stop the game
   const dt = clamp((now - lastFrame) / 1000 || 0, 0, 0.04);
   const gap = now - lastFrame,
     began = performance.now();
   lastFrame = now;
-  if (ARRIVALS.wait()) return;
+  if (ARRIVALS.wait() || cardGone(now)) return;
   if ($('modal').hidden) {
     checkHold();
     update(dt);

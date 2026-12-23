@@ -4,9 +4,11 @@
 
 ## Now
 
+- **The dark screen while fishing is repaired and live**, 23 December 2026 (found by Ardy on a friend's laptop), with "Check and repair" for the game's files in Settings. Not tried on that laptop.
+- **Ardy, 23 December 2026: the stages of the night plan may go to `main` as each is done.** The whole suite passes first. Costs and lines that touch faith still wait for him.
 - **The repair for older phones is live** since 23 December 2026 (black boxes where pictures were wider than the card allows). Not tried on a real old phone.
-- **2a+s, 2a+l, and the trial 2a+f are built** on `claude/living-town`, 23 December 2026, not live: new shapes for animals and items, lamps outside, fishing with the water below in sight (sandbox only: "Trial: under the water"). In the sandbox: "Lamps along the raft". Ardy judges the trial: ten fish in a row, and does he want the eleventh?
-- **2a+c3, Wren's cat, Pip on Shell Islet, and folded side goals, is built** on `claude/living-town`, 23 December 2026, not live. In the sandbox: "Two eyes in the greenhouse", "The crab in the pool".
+- **2a+s, 2a+l, and the trial 2a+f are built** live since 23 December 2026: new shapes for animals and items, lamps outside, fishing with the water below in sight (sandbox only: "Trial: under the water"). In the sandbox: "Lamps along the raft". Ardy judges the trial: ten fish in a row, and does he want the eleventh?
+- **2a+c3, Wren's cat, Pip on Shell Islet, and folded side goals, is built** live since 23 December 2026. In the sandbox: "Two eyes in the greenhouse", "The crab in the pool".
 - **2a+c2, the Puffhen and the richer garden, is live** since 23 December 2026, not judged on the phone yet: `js/hen.js`; `docs/CODE.md`, "The Puffhen and the richer garden". In the sandbox: "A house for a Puffhen", "Where is the egg?", "After the full moon". The question it is judged by: does the player go to bed curious about the morning?
 - **2a+c1, the raft and its field, and 2a+i, the small things polished, are live** since 23 December 2026, not judged on the phone yet: `js/raft.js`, `art/kit/raft.py`; `docs/CODE.md`, "The raft". In the sandbox: "Grandpa’s old raft", "The field on the raft". He judges it on the phone: does the boat stay beautiful with it, is clearing satisfying?
 - **2a+ is live** since 23 December 2026, not judged by Ardy on his phone yet. In the sandbox: "Learning to fish", "Peas and tulips". Installing and playing without a connection were tested in Chromium on a computer, not on a phone. Next after that: 2a+c, the raft, when he says so.
@@ -47,7 +49,7 @@ Ardy sleeps and approves everything in this order: go on without asking, decide 
 8. **2a+b** reasons to jump
 9. **2a2** the Breakwater and Pell, then **2a3** the contest, then **2a++** the kitchen, level 2, then tidying
 
-For each: write its sheet in `docs/PLAN.md` first, build, test, look at the pictures beside the old ones, sandbox scenes, documents, the whole suite, commit, push to `claude/living-town`. **After step 1 nothing goes to `main`** until Ardy has seen it. Lines that touch faith and anything that costs money wait for him. Tick below what is done.
+For each: write its sheet in `docs/PLAN.md` first, build, test, look at the pictures beside the old ones, sandbox scenes, documents, the whole suite, commit, push to `claude/living-town`. Then to `main`, once the whole suite passes (Ardy's leave of 23 December, for the stages in this list). Lines that touch faith and anything that costs money wait for him. Tick below what is done.
 
 Ardy approved this order on 23 December 2026: go on without asking, decide alone, write every decision in `docs/DECISIONS.md`. **Quality before speed**, in Ardy's words. The work lies on the branch `claude/living-town`; `main` is published at once, so it waits for Ardy's word. Tick a line here when it is done.
 

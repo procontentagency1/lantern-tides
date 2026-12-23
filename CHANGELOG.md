@@ -4,6 +4,9 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- Fixed: **the screen went dark the moment a fish took the bait**, on every device where the graphics card paints. The mark over the float asked for an outline the card's brush did not know, and that stopped the whole picture. It knows it now, and the ripples around the float and the frame of the ring show too. From now on one thing that cannot be painted is left out, and the rest of the picture stays.
+- **Check and repair** in Settings, "Game files": reads every file kept on the device, and fetches again what is missing or broken. A picture that cannot be read is also replaced by itself when the game opens. Voyages are not touched.
+- When a browser takes the graphics card away and does not give it back, the game saves and opens itself again instead of staying dark.
 - **A trial, only in the sandbox: fishing with the water below in sight.** Hold and the hook rises, let go and it sinks. Three fish, each with a taste of its own.
 - **Lamps outside, as many as you like.** Decorate now reaches over the whole raft, too: look along it with a finger. New: a string of lamps, made of kelp and sea glass, that hangs from one lantern post to the next and follows when you move them. In the light the Puffhen stays up longer, and at night more fish come.
 - **Shapes with more character.** The cat, the Puffhen, Pip, gulls, pigeons, the turtle, and six fish are drawn anew, with shoulders, tufts, and feathers instead of smooth curves. Every soup has a bowl of its own, and lettuce, potatoes, mushrooms, pie, and pillows have lost their roundness too.

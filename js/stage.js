@@ -202,26 +202,28 @@ const STAGE = (() => {
     for (let i = from; i < to; i++) {
       const q = sheets[i];
       if (q.free || q.own || !q.there) continue;
-      c.save();
-      c.setTransform(k, 0, 0, k, -V.L * k, -V.U * k);
-      if (q.blend === 'multiply') {
-        /* painted small, and in steps that ride on the boat, or its edges would crawl as the camera moves */
-        const f = k * q.fine,
-          x = Math.floor((V.L - q.w.dx) * f - 1) / f + q.w.dx,
-          y = Math.floor((V.U - q.w.dy) * f - 1) / f + q.w.dy,
-          W = Math.ceil(V.w * f) + 3,
-          H = Math.ceil(V.h * f) + 3,
-          im = GLASS.layer(q.name, W, H, g => {
-            g.setTransform(f, 0, 0, f, -x * f, -y * f);
-            q.paint(g, x, y, x + W / f, y + H / f);
-          });
-        c.globalCompositeOperation = 'multiply';
-        c.drawImage(im, x, y, W / f, H / f);
-      } else {
-        if (q.blend) c.globalCompositeOperation = 'lighter';
-        put(c, q, V.L, V.U, V.R, V.B);
-      }
-      c.restore();
+      GLASS.careful(q.name, () => {
+        c.save();
+        c.setTransform(k, 0, 0, k, -V.L * k, -V.U * k);
+        if (q.blend === 'multiply') {
+          /* painted small, and in steps that ride on the boat, or its edges would crawl as the camera moves */
+          const f = k * q.fine,
+            x = Math.floor((V.L - q.w.dx) * f - 1) / f + q.w.dx,
+            y = Math.floor((V.U - q.w.dy) * f - 1) / f + q.w.dy,
+            W = Math.ceil(V.w * f) + 3,
+            H = Math.ceil(V.h * f) + 3,
+            im = GLASS.layer(q.name, W, H, g => {
+              g.setTransform(f, 0, 0, f, -x * f, -y * f);
+              q.paint(g, x, y, x + W / f, y + H / f);
+            });
+          c.globalCompositeOperation = 'multiply';
+          c.drawImage(im, x, y, W / f, H / f);
+        } else {
+          if (q.blend) c.globalCompositeOperation = 'lighter';
+          put(c, q, V.L, V.U, V.R, V.B);
+        }
+        c.restore();
+      });
     }
   }
   /* one sheet, where it stands in the world now: painted on the spot if it is flat, or else the picture there is of it */

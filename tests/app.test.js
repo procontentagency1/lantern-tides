@@ -60,6 +60,36 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
     ok(true, 'every place is there without a connection');
     await context.setOffline(false);
 
+    /* a file that is missing, and one that is broken: the check finds both and fetches them again */
+    const spoil = () =>
+      page.evaluate(async () => {
+        const c = await caches.open((await caches.keys()).find(n => /^lantern-tides (?!fonts)/.test(n))),
+          at = p => new URL(p, location.href).href;
+        await c.delete(at('img/pip.webp'));
+        await c.put(at('img/cl1.webp'), new Response('not a picture', { headers: { 'content-type': 'image/webp' } }));
+      });
+    const check = () =>
+      page.evaluate(
+        () =>
+          new Promise(done => {
+            openSettings();
+            document.querySelector('[data-a="check"]').click();
+            const i = setInterval(() => {
+              const s = document.getElementById('files').textContent;
+              if (/^\d|^All/.test(s)) (clearInterval(i), closeModal(), done(s));
+            }, 50);
+          }),
+      );
+    ok(/^All \d+ files are here/.test(await check()), 'the check finds everything whole');
+    await spoil();
+    ok(/^2 of/.test(await check()), 'a missing and a broken file are fetched again');
+    ok(/^All/.test(await check()), 'and then everything is whole');
+    await spoil();
+    await page.close();
+    page = await context.newPage();
+    await open();
+    ok(await page.evaluate(() => images.cl1.width > 10 && images.pip.width > 10), 'a broken picture is replaced by itself when the game opens'); // prettier-ignore
+
     /* a new version */
     const css = path.join(SITE, 'style.css'),
       sw = path.join(SITE, 'sw.js');

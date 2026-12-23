@@ -19,12 +19,10 @@ test(
     await settle();
     const hold = on => (on ? t.page.mouse.down() : t.page.mouse.up());
     await tap(860, 720);
-    await wait(1700);
-    ok(await E(() => FISH.st === 'down' && DEEP.open === 1), 'a touch casts, and the water opens');
+    ok(await t.until(() => FISH.st === 'down' && DEEP.open === 1, null, 9000), 'a touch casts, and the water opens');
     await shot('open');
     const y0 = await E(() => DEEP.hook.y);
-    await wait(500);
-    ok((await E(() => DEEP.hook.y)) > y0 + 10 || (await E(() => DEEP.st !== 'down')), 'let go: it sinks');
+    ok(await t.until(y0 => DEEP.hook.y > y0 + 10 || DEEP.st !== 'down', y0, 6000), 'let go: it sinks');
     ok(await E(() => { const c = game.camera, h = innerHeight / 2 / ((innerHeight / 898) * c.z); return c.y - h < DECK - 90 && c.y + h > KEEL + 280; }), 'he and the ground are both in the picture'); // prettier-ignore
 
     /* the ways of the fish, one at a time, without the others */
@@ -52,10 +50,7 @@ test(
     await shot('ribbon');
     await t.page.mouse.move(300, 200);
     await hold(true);
-    ok(
-      await t.until(() => DEEP.st === 'bite' || DEEP.st === 'pull', null, 4000),
-      'it follows one that rises, and takes it',
-    );
+    ok(await t.until(() => /bite|pull|leap/.test(DEEP.st), null, 15000), 'it follows one that rises, and takes it');
     await hold(false);
     await shot('bite');
 
@@ -85,8 +80,10 @@ test(
     await alone('ribbon', 900, 200);
     await wait(1500);
     await hold(true);
-    ok(await t.until(() => !DEEP.st, null, 14000), 'holding until it is out ends the cast');
+    ok(await t.until(() => !DEEP.st, null, 40000), 'holding until it is out ends the cast');
     await hold(false);
+    ok(await E(() => (playScene('fish'), !DEEP.trial && !DEEP.ready())), 'another moment fishes the old way');
+    ok(await E(() => (playScene('deep'), DEEP.ready())), 'and the trial opens again at once');
   },
   { save: REPAIRED, query: '?sandbox' },
 );

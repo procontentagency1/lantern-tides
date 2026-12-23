@@ -18,6 +18,7 @@ const DEEP = (() => {
   };
   const NAMES = ['quay', 'pile', 'floor', 'weed1', 'weed2', 'weed3', 'hull', ...Object.keys(LIVES)];
   let trial = false, // the sandbox has opened it
+    asked = false, // its pictures are on their way, or here
     here = 0, // how many pictures have come
     st = '', // cast, down, bite, pull, leap
     open = 0, // 0 the sea from above, 1 seen into
@@ -36,12 +37,21 @@ const DEEP = (() => {
     any = (a, b) => a + Math.random() * (b - a);
   /* the pictures come when the trial is opened, not before: nobody else pays for them */
   async function start() {
-    if (trial) return;
     trial = true;
+    if (asked) return;
+    asked = true;
     for (const n of NAMES) {
       await ARRIVALS.bring('deep_' + n);
       here++;
     }
+  }
+
+  /* every other moment of the sandbox fishes the old way, so the two can be compared */
+  function end() {
+    stop();
+    trial = false;
+    open = 0;
+    document.body.classList.remove('deep');
   }
 
   /* ---------- the fish and their ways ---------- */
@@ -132,7 +142,7 @@ const DEEP = (() => {
     player.dir = way;
     player.vx = 0;
     from = heroX();
-    hook = { x: heroX() + way * clamp(Math.abs(x - heroX()), 96, 230), y: TOP, v: 0, glow: 0, was: 0 };
+    hook = { x: heroX() + way * clamp(Math.abs(x - heroX()), 96, 230), y: TOP, v: 0, glow: 0, was: 0, idle: 0 };
     st = 'cast';
     t = 0;
     held = false;
@@ -204,7 +214,8 @@ const DEEP = (() => {
       hook.v = lerp(hook.v, held ? -RISE : SINK, 1 - Math.exp(-dt * 7));
       hook.y = clamp(hook.y + hook.v * dt, TOP, TOP + REACH);
       hook.was = Math.max(hook.was, hook.y - TOP);
-      if (hook.y <= TOP + 1 && held && hook.was > 20) {
+      hook.idle = hook.y <= TOP + 1 && held ? hook.idle + dt : 0;
+      if (hook.idle && (hook.was > 20 || hook.idle > 0.7)) {
         SOUND.play('splash', { vol: 0.25, pitch: 1.7 });
         stop(); // held until it is out: he is done
       }
@@ -531,6 +542,7 @@ const DEEP = (() => {
   return {
     LIVES,
     start,
+    end,
     ready,
     tap,
     press,

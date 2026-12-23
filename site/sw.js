@@ -43,7 +43,40 @@ self.addEventListener('activate', e =>
     })(),
   ),
 );
-self.addEventListener('message', e => e.data === 'now' && skipWaiting());
+/* one file from the site, kept in place of what was here. false: it could not be had */
+async function renew(c, p) {
+  const r = await fetch(key(p) + '?' + FILES[p], { cache: 'reload' }).catch(() => null);
+  if (!r?.ok) return false;
+  await c.put(key(p), r.clone());
+  return r;
+}
+/* the player asks whether everything is here: every file is read and its fingerprint compared, and what is missing or broken is fetched again */
+async function check(port) {
+  const c = await caches.open(NAME),
+    left = Object.keys(FILES),
+    all = left.length;
+  let mended = 0,
+    bad = 0;
+  const whole = async p => {
+    const r = await c.match(key(p));
+    if (!r) return false;
+    const d = new Uint8Array(await crypto.subtle.digest('SHA-1', await r.arrayBuffer()));
+    return [...d].map(v => v.toString(16).padStart(2, '0')).join('').startsWith(FILES[p]); // prettier-ignore
+  };
+  const hand = async () => {
+    while (left.length) {
+      const p = left.shift();
+      if (!(await whole(p).catch(() => false))) (await renew(c, p)) && (await whole(p)) ? mended++ : bad++;
+      port.postMessage({ all, left: left.length });
+    }
+  };
+  await Promise.all([hand(), hand(), hand(), hand()]);
+  port.postMessage({ all, mended, bad, done: true });
+}
+self.addEventListener('message', e => {
+  if (e.data === 'now') skipWaiting();
+  if (e.data === 'check') e.waitUntil(check(e.ports[0]));
+});
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
@@ -61,5 +94,14 @@ self.addEventListener('fetch', e => {
   if (!u.href.startsWith(registration.scope)) return;
   const p = u.href.slice(registration.scope.length).split(/[?#]/)[0] || 'index.html';
   if (!(p in FILES)) return;
-  e.respondWith(caches.open(NAME).then(async c => (await c.match(key(p))) || fetch(e.request)));
+  /* the page could not read a picture: past our copy. And what the browser threw away comes back by itself */
+  const again = u.searchParams.has('again');
+  e.respondWith(
+    caches
+      .open(NAME)
+      .then(
+        async c =>
+          (!again && (await c.match(key(p)))) || (await renew(c, p)) || (await c.match(key(p))) || fetch(e.request),
+      ),
+  );
 });

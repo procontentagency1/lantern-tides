@@ -59,6 +59,99 @@ test(
       );
       ok(!bad, `${n} ${bad}`);
     }
+    /* fishing, from the throw to the catch: every step has marks of its own over the water */
+    const cast = await E(() => {
+      const seen = {};
+      const step = () => {
+        update(0.05);
+        const st = FISH.st;
+        try {
+          draw();
+          seen[st] ??= '';
+        } catch (e) {
+          seen[st] = e.message;
+        }
+      };
+      playScene('fish');
+      closeModal();
+      stopTrip();
+      Object.assign(player, { on: 'ship', room: null, st: 'walk', x: 640, y: DECK, vx: 0 });
+      moveCamera(0, true);
+      FISH.shadows.length = 0;
+      FISH.shadows.push({
+        k: 'glassfin',
+        x: player.x + ship.x + 90,
+        y: 760,
+        dir: 1,
+        v: 10,
+        t: 0,
+        turn: 99,
+        a: 1,
+        st: '',
+      });
+      FISH.tap(FISH.shadows[0].x, 760);
+      for (let i = 0; i < 900 && FISH.st; i++) {
+        step();
+        if (FISH.st === 'bite' && seen.bite != null) FISH.press(true);
+        if (FISH.st === 'pull') FISH.press(!/Let go/.test(FISH.advice()) && i % 8 < 5);
+      }
+      return seen;
+    });
+    for (const k of ['cast', 'wait', 'bite', 'pull']) ok(cast[k] === '', `fishing, ${k}: ${cast[k] ?? 'never seen'}`);
+    /* and the same with the water below in sight */
+    await E(() => playScene('deep'));
+    ok(await t.until(() => DEEP.ready(), null, 30000), 'the pictures of the deep are here');
+    const deep = await E(() => {
+      const seen = {};
+      closeModal();
+      stopTrip();
+      Object.assign(player, { on: 'ship', room: null, st: 'walk', x: 700, y: DECK, vx: 0 });
+      DEEP.tap(player.x + ship.x + 150, KEEL + 40);
+      for (let i = 0; i < 1500 && DEEP.st; i++) {
+        update(0.04);
+        const st = DEEP.st;
+        try {
+          draw();
+          seen[st] ??= '';
+        } catch (e) {
+          seen[st] = e.message;
+        }
+        if (st === 'bite') DEEP.press(true);
+        if (st === 'pull') DEEP.press(!DEEP.f.fights);
+      }
+      return seen;
+    });
+    for (const k of ['cast', 'down', 'bite', 'pull', 'leap']) ok(deep[k] === '', `under the water, ${k}: ${deep[k] ?? 'never seen'}`); // prettier-ignore
+
+    /* one thing that cannot be painted is left out, and the rest of the picture is there */
+    const kept = await E(() => {
+      const q = STAGE.by.gulls,
+        was = [q.where, q.paint],
+        n = [];
+      window.addEventListener('error', e => /on purpose/.test(e.message) && (e.preventDefault(), e.stopImmediatePropagation()), true); // prettier-ignore
+      draw();
+      GLASS_COUNT.quads = 0;
+      draw();
+      n.push(GLASS_COUNT.quads);
+      q.where = () => ({ x0: -1e5, y0: -1e4, x1: 1e5, y1: 1e4, dx: 0, dy: 0 });
+      q.paint = c => {
+        c.save();
+        c.translate(NaN, 0);
+        throw new Error('on purpose');
+      };
+      GLASS_COUNT.quads = 0;
+      let bad = '';
+      try {
+        draw();
+        draw();
+      } catch (e) {
+        bad = e.message;
+      }
+      n.push(GLASS_COUNT.quads / 2);
+      [q.where, q.paint] = was;
+      return { n, bad };
+    });
+    ok(!kept.bad && kept.n[1] > kept.n[0] * 0.8, `one bad thing does not stop the picture ${JSON.stringify(kept)}`);
     await wait(300);
   },
   { save: REPAIRED, query: '?sandbox', gl: true },

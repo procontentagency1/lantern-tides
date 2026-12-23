@@ -81,7 +81,7 @@ A long wait with little work: the graphics card or the browser is busy. A long w
 
 ## Settings
 
-A page behind the gear in the menu: Sound (the same as the bell), Sharpness (High, Medium, Low), Effects (All, Some, Few), Speed meter (On, Off), and the number of pictures a second, measured live. A row is a line in `SETTINGS` in `js/settings.js`. Ardy, 22 December 2026: nothing gets coarser by itself; the player chooses.
+A page behind the gear in the menu: Sound (the same as the bell), Sharpness (High, Medium, Low), Effects (All, Some, Few), Speed meter (On, Off), and the number of pictures a second, measured live. Below them "Check and repair" for the game's files (`INSTALL.check`). A row is a line in `SETTINGS` in `js/settings.js`. Ardy, 22 December 2026: nothing gets coarser by itself; the player chooses.
 
 ## Sound in the menu
 

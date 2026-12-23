@@ -151,6 +151,8 @@ A new action is a function there that returns `{ s: sign text, act: gesture, f: 
 
 Things to make at a workbench or toolbox: `CRAFT`. What stands in a new room: `START`.
 
+
+
 ### The trial under the water
 
 `js/deep.js` is a trial (docs/PLAN.md, 2a+f) that only the sandbox opens, with `DEEP.start()`; the scene is "Trial: under the water". Until then none of its pictures is loaded. While it is open, `FISH.tap`, `press`, `lean`, `bend`, and `FISH.st` hand over to `DEEP`; what a catch costs and brings stays in `FISH.won`. `LIVES` says how deep a fish lives and how it is tempted, `cares` whether it wants the hook now. The camera asks `DEEP.view`. Its pictures come from `python3 art/kit/deep.py`, not from `npm run art:pack`, and are listed in `js/deep-art.js`. If the trial is dropped: remove these files, `img/deep_*`, the sheet `deep` in `js/draw.js`, and the lines with `DEEP` in `fish.js` and `camera.js`.
@@ -307,6 +309,10 @@ The rod stands behind the crate (`take`, `drawRod`) until he takes it. `lesson()
 `js/pictures.js`: `FIRST` is waited for at the start, `LATER` has one list per place, fetched two at a time, the nearest place first. `ARRIVALS.wait()` is asked in every frame: if he sees, or within 1500 units will see, a place that is not whole, the world stands still behind `#load` until it is. With a graphics card each picture is unpacked on another thread and handed over between frames.
 
 `node site/build.js <folder>` makes what is published: the game, and the service worker (from `site/sw.js`) with the fingerprint of every file. One version is always whole; a new one is fetched beside it (only changed files) and takes over at the next start, before play begins, or from Settings. In the repository there is no service worker, so nothing old is ever shown while working. `tests/app.test.js` plays the published game without a connection and through an update.
+
+**Files that are missing or broken.** `INSTALL.check` (Settings, "Check and repair") asks the service worker to read every file and compare its fingerprint; what differs is fetched again. A picture that fails to load is asked for once more with `?again=`, which goes past the copy on the device and replaces it. `tests/app.test.js` breaks two files and looks.
+
+**Nothing may darken the whole picture.** `GLASS.careful` (`js/glass.js`) paints each sheet: if one throws, it is left out, the brush goes back to how it was, and the error is thrown again outside the picture, once, so tests still fail. Until 23 December 2026 the outline of a rectangle threw while a fish took the bait, and the screen went dark on every device with a card. The lesson: **`tests/brush.test.js` must play every state of a thing, not only its scene.** `cardGone` (`js/main.js`) saves and opens the page again when the card stays away for four seconds.
 
 `js/shell.js`: like `js/isle.js`: `spots()` (what one can do, and where he stands for it), `option(x)`, `target(x, y)`, `draw()`. `low()` is the tide. The castle belongs to one day: `built()` is 0 on any other.
 

@@ -32,17 +32,18 @@ const FIRST = PICTURES.filter(n => !Object.values(LATER).some(L => L.includes(n)
 
 const images = {};
 let picturesLoaded = 0;
-const fetchPicture = n =>
+/* again: past what is kept on the device, for a copy that is broken there; site/sw.js then keeps the new one */
+const fetchPicture = (n, again) =>
   new Promise((ok, no) => {
     const i = new Image();
     i.onload = () => ok(i);
     i.onerror = () => no(n);
-    i.src = `img/${n}.webp`;
+    i.src = `img/${n}.webp${again ? '?again=' + Date.now() : ''}`;
   });
-const fetchAgain = (n, tries) =>
-  fetchPicture(n).catch(e => {
+const fetchAgain = (n, tries, again) =>
+  fetchPicture(n, again).catch(e => {
     if (!tries) throw e;
-    return new Promise(f => setTimeout(f, 1500)).then(() => fetchAgain(n, tries - 1));
+    return new Promise(f => setTimeout(f, 1500)).then(() => fetchAgain(n, tries - 1, true));
   });
 /* a phone loses its line for a moment now and then: three more tries before the game gives up */
 const loadPicture = n =>
@@ -58,9 +59,9 @@ const ARRIVALS = (() => {
     dark = false;
   const pause = ms => new Promise(f => setTimeout(f, ms));
   async function one(n) {
-    for (;;) {
+    for (let again = false; ; again = true) {
       try {
-        const i = await fetchPicture(n);
+        const i = await fetchPicture(n, again);
         /* unpacked on another thread, then handed to the card between two frames, one at a time */
         if (GLASS) {
           const flat = await createImageBitmap(i).catch(() => undefined);

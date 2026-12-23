@@ -166,7 +166,7 @@ function playScene(k) {
   }
   DAY.begin();
   WILD.clear();
-  if (c.deep) DEEP.start();
+  c.deep ? DEEP.start() : DEEP.end();
   if (c.sky) {
     player.st = 'helm';
     Object.assign(ship, { x: c.sky.x, v: c.sky.v || 0, thr: (c.sky.v || 0) / 330 });
