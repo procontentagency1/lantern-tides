@@ -133,7 +133,29 @@ Ladang cepat kembali tetapi **tidur di musim dingin**. Ternak mahal tetapi mengh
 
 **Yang belum pasti:** detik per pekerjaan, porsi waktu, dan harga ikan musim berikutnya adalah perkiraan. Isi garis air dan tiram, rumput laut, serta kolam ikan belum dihitung. Sesudah hari ke-7 pun baru di atas kertas: angkanya disetel lagi setelah Ardy bermain.
 
-## 8. Kapan dibangun
+## 8. Uang tidak boleh terlalu mudah, dan selalu ada gunanya
+
+Aturan Ardy, 23 Desember 2026. Berlaku untuk semua sumber uang, termasuk warung dan kru.
+
+**Harga diukur dengan hari kerja**, yaitu pendapatan sehari pemain campuran pada saat barangnya terbuka:
+
+| Ukuran | Contoh | Harganya |
+|---|---|---|
+| **Kecil** | Benih, umpan, perabot, topi | Kurang dari sehari |
+| **Sedang** | Alat, level ruangan, kandang, mesin | 1–3 hari |
+| **Besar** | Rakit, lambung, Refit | 3–6 hari |
+| **Impian** | Proyek kota, cabang warung, rakit keempat | 7 hari atau lebih, boleh dicicil |
+
+1. **Selalu ada satu dari tiap ukuran yang terlihat dan belum terbeli.** Kalau yang terakhir terbeli, yang berikutnya sudah terbuka.
+2. **Tidak semuanya terbeli di tahun pertama.** Sekarang: pendapatan sekitar 124 ribu, belanja sekitar 113 ribu ditambah perabot. Level ruangan dan proyek kota belum dihitung, dan keduanya menambah belanja.
+3. **Setelah tahun pertama** tujuannya proyek kota, gaya kapal, dan koleksi, yang terus ditambah lewat data.
+4. **Tidak ada jalan pintas:** satu kegiatan tidak boleh menghasilkan lebih dari sekitar satu setengah kali kegiatan lain dengan waktu yang sama, dan tidak ada lingkaran beli lalu jual yang untung.
+5. **Bahan ikut menahan.** Yang sedang dan besar juga butuh kayu, logam, atau hasil olahan, jadi koin saja tidak cukup.
+6. **Kalau ternyata terlalu mudah,** tambah barang yang diinginkan dulu, lalu harga barang yang belum terbuka. Uang dan barang milik pemain tidak pernah dikurangi, dan harga tidak naik diam-diam karena pemain kaya.
+
+**Diperiksa tiap rilis** dengan simulasi (`docs/calc/farm.js`), lalu dengan simpanan Ardy: pemain tidak boleh memegang lebih dari sekitar lima hari pendapatan tanpa ada yang ingin dibeli.
+
+## 9. Kapan dibangun
 
 | Rilis | Isinya |
 |---|---|

@@ -482,7 +482,7 @@ Obrolan cerita tetap di panel berwajah. Dites: di semua tempat dan ukuran layar,
 
 **3. Gambar dimuat sesuai tempat.** Sekarang 5,9 MB harus selesai sebelum main. Nanti kapal dan Lantern Harbor dulu, tempat lain menyusul di latar. Tidak boleh ada gambar kosong saat tiba: kalau belum siap, ditunggu di layar gelap yang sudah ada. Diukur sebelum dan sesudah.
 
-**4. Ikan dan kebun diseimbangkan** ([FARM.md](FARM.md) bagian 3, 4, dan 8). Memancing sekarang menghasilkan sekitar 20 kali lipat kebun.
+**4. Ikan dan kebun diseimbangkan** ([FARM.md](FARM.md) bagian 3, 4, 8, dan 9). Memancing sekarang menghasilkan sekitar 20 kali lipat kebun.
 
 | Yang berubah | Isinya |
 |---|---|

@@ -29,6 +29,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Angin, ombak, peluit, album, dan duduk di haluan dimajukan dari 2b jadi satu rilis berlayar setelah rakit | Ardy ingin berlayar dinikmati karena berlayarnya sendiri |
 | Warung terapung di babak 3, kru dari penumpang, dan membangun kota sebagai tujuan uang jangka panjang | Ide Ardy. Setelah tahun pertama uang kehilangan tujuan. Syaratnya: seru, tidak membuat kewalahan, dan semuanya boleh diabaikan |
 | Kru digaji sekali seminggu. Gaji kurang menurunkan hati, dan dua minggu tanpa gaji membuatnya pulang sebentar | Permintaan Ardy: harus ada dinamikanya, tetapi sederhana |
+| Uang tidak boleh terlalu mudah, dan selalu ada yang bisa dibeli atau dinaikkan. Harga diukur dengan hari kerja | Aturan Ardy ([FARM.md](FARM.md) bagian 8) |
 | Tiga rakit. Yang keempat untuk akhir permainan dan dirancang nanti | Ardy: ladang Stardew jauh lebih luas, dan layar bisa di-zoom out. Yang penting rakitnya jadi dulu |
 | Satu rilis beres-beres sebelum 2b | File terbesar dan tes yang lama memperlambat tiap rilis |
 
