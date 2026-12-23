@@ -42,9 +42,10 @@ function openSettings() {
       )
       .join('')}</div>${s.say ? `<small>${s.say}</small>` : ''}</div>`;
   openPanel(
-    `<h2>Settings</h2>${INSTALL.fresh ? '<div class="setting"><b>A new version is here</b><button class="plank go" data-a="renew">Open it now</button><small>Your voyage stays as it is.</small></div>' : ''}${Object.entries(SETTINGS).map(row).join('')}<p class="setting pace">Right now: <b id="pace"></b> pictures a second. 50 to 60 feels smooth.<br>Painted by: ${HOW === 'film' ? 'the processor, no graphics card in use' : 'the graphics card'}${CARD ? ` (${CARD.replace(/[<>&]/g, '')})` : ''}.</p>`,
+    `<h2>Settings</h2>${INSTALL.fresh ? '<div class="setting"><b>A new version is here</b><button class="plank go" data-a="renew">Open it now</button><small>Your voyage stays as it is.</small></div>' : ''}${Object.entries(SETTINGS).map(row).join('')}<div class="setting"><b>Game files</b><button class="plank" data-a="check">Check and repair</button><small id="files">If a picture is missing or black. Your voyage stays as it is.</small></div><p class="setting pace">Right now: <b id="pace"></b> pictures a second. 50 to 60 feels smooth.<br>Painted by: ${HOW === 'film' ? 'the processor, no graphics card in use' : 'the graphics card'}${CARD ? ` (${CARD.replace(/[<>&]/g, '')})` : ''}.</p>`,
     a => {
       if (a === 'renew') return INSTALL.renew();
+      if (a === 'check') return INSTALL.check(s => $('files') && ($('files').textContent = s));
       setSetting(...a.split(' '));
       openSettings();
     },

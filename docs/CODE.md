@@ -291,6 +291,10 @@ The rod stands behind the crate (`take`, `drawRod`) until he takes it. `lesson()
 
 `node site/build.js <folder>` makes what is published: the game, and the service worker (from `site/sw.js`) with the fingerprint of every file. One version is always whole; a new one is fetched beside it (only changed files) and takes over at the next start, before play begins, or from Settings. In the repository there is no service worker, so nothing old is ever shown while working. `tests/app.test.js` plays the published game without a connection and through an update.
 
+**Files that are missing or broken.** `INSTALL.check` (Settings, "Check and repair") asks the service worker to read every file and compare its fingerprint; what differs is fetched again. A picture that fails to load is asked for once more with `?again=`, which goes past the copy on the device and replaces it. `tests/app.test.js` breaks two files and looks.
+
+**Nothing may darken the whole picture.** `GLASS.careful` (`js/glass.js`) paints each sheet: if one throws, it is left out, the brush goes back to how it was, and the error is thrown again outside the picture, once, so tests still fail. Until 23 December 2026 the outline of a rectangle threw while a fish took the bait, and the screen went dark on every device with a card. The lesson: **`tests/brush.test.js` must play every state of a thing, not only its scene.** `cardGone` (`js/main.js`) saves and opens the page again when the card stays away for four seconds.
+
 `js/shell.js`: like `js/isle.js`: `spots()` (what one can do, and where he stands for it), `option(x)`, `target(x, y)`, `draw()`. `low()` is the tide. The castle belongs to one day: `built()` is 0 on any other.
 
 `js/market.js`: `on()` is true on every seventh day from 17 to 23. While it is, `MARKET.row(id)` takes the place of the person's row in `ROUTINE`. `flash()` starts the light from the sea, `shine()` says how bright it is now; the sheet `beam` in `js/draw.js` paints it above the light of the night.

@@ -618,8 +618,20 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
     },
     stroke() {
       const c = pack(colour(pen.strokeStyle), pen.globalAlpha);
-      for (const { L, rect } of path) {
-        if (rect) throw new Error('glass: no outlines of rectangles');
+      for (let { L, rect, ell } of path) {
+        if (rect) {
+          const [x, y, w, h] = rect;
+          L = [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]]; // prettier-ignore
+        } else if (ell) {
+          const [x, y, rx, ry, turn = 0] = ell,
+            s = Math.sin(turn),
+            k = Math.cos(turn);
+          L = Array.from({ length: 33 }, (_, i) => {
+            const a = Math.cos((i / 32) * 2 * Math.PI) * rx,
+              b = Math.sin((i / 32) * 2 * Math.PI) * ry;
+            return [x + a * k - b * s, y + a * s + b * k];
+          });
+        }
         if (L)
           for (let i = 1; i < L.length; i++) {
             const [[a, b], [x, y]] = [L[i - 1], L[i]],
@@ -1210,6 +1222,30 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
     gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER, [gl.COLOR_ATTACHMENT0, gl.DEPTH_STENCIL_ATTACHMENT]);
     return q;
   }
+  /* One thing that cannot be painted may never darken the whole picture: it is left out, the brush goes back to how it was before, and the rest goes on.
+     The error is thrown again outside the picture, once for each kind, so tests and the console see it */
+  const told = new Set();
+  function careful(name, f) {
+    const t = targets.length,
+      s = saved.length;
+    try {
+      f();
+    } catch (e) {
+      while (targets.length > t) shut();
+      if (saved.length > s) {
+        const q = saved[s];
+        saved.length = s;
+        pen.m = q[0];
+        KEPT.forEach((k, i) => (pen[k] = q[i + 1]));
+      }
+      pen.tint = pen.wash = null;
+      if (told.has(name + e.message)) return;
+      told.add(name + e.message);
+      setTimeout(() => {
+        throw e;
+      });
+    }
+  }
   const lostNow = () => lost || gl.isContextLost();
   function paint(w, h, f) {
     if (lostNow()) return;
@@ -1227,6 +1263,8 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
     layer,
     figure,
     paint,
+    careful,
+    lost: lostNow,
     /* from: the same picture, unpacked beforehand on another thread, so the game does not wait for it */
     load(im, from) {
       if (lost) return;

@@ -4,6 +4,9 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- Fixed: **the screen went dark the moment a fish took the bait**, on every device where the graphics card paints. The mark over the float asked for an outline the card's brush did not know, and that stopped the whole picture. It knows it now, and the ripples around the float and the frame of the ring show too. From now on one thing that cannot be painted is left out, and the rest of the picture stays.
+- **Check and repair** in Settings, "Game files": reads every file kept on the device, and fetches again what is missing or broken. A picture that cannot be read is also replaced by itself when the game opens. Voyages are not touched.
+- When a browser takes the graphics card away and does not give it back, the game saves and opens itself again instead of staying dark.
 - Fixed: on older phones pigeons, fish, and what drifts by were black boxes. Their graphics cards take no picture wider than 4096 dots, and two of ours are wider. Such a picture is now handed over in pieces; and where memory runs out, a picture is shown a little softer instead of black.
 - **A Puffhen.** From day 8 Tobi builds a coop on the raft for 500 coins and six driftwood. Mira gives you the first hen at a special price: choose one of three, each with her own ways, and name her. Pet her in the morning, and tomorrow an egg is hidden somewhere on the raft or the deck; when you pet her, she cannot help looking at the place. An egg you do not find waits in the nest. With two hearts she comes running, with five there are sometimes two eggs.
 - **The churn** beside the coop makes custard of up to three eggs, in three hours.

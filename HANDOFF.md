@@ -4,6 +4,7 @@
 
 ## Now
 
+- **The dark screen while fishing is repaired**, 23 December 2026 (found by Ardy on a friend's laptop), with "Check and repair" for the game's files in Settings. Lies on the branch `fix-fish`, made from `main`, and waits for Ardy's word to go live. Not tried on that laptop.
 - **2a+c2, the Puffhen and the richer garden, is live** since 23 December 2026, not judged on the phone yet: `js/hen.js`; `docs/CODE.md`, "The Puffhen and the richer garden". In the sandbox: "A house for a Puffhen", "Where is the egg?", "After the full moon". The question it is judged by: does the player go to bed curious about the morning?
 - **2a+c1, the raft and its field, and 2a+i, the small things polished, are live** since 23 December 2026, not judged on the phone yet: `js/raft.js`, `art/kit/raft.py`; `docs/CODE.md`, "The raft". In the sandbox: "Grandpa’s old raft", "The field on the raft". He judges it on the phone: does the boat stay beautiful with it, is clearing satisfying?
 - **2a+ is live** since 23 December 2026, not judged by Ardy on his phone yet. In the sandbox: "Learning to fish", "Peas and tulips". Installing and playing without a connection were tested in Chromium on a computer, not on a phone. Next after that: 2a+c, the raft, when he says so.

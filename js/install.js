@@ -45,9 +45,28 @@ const INSTALL = (() => {
       });
     } catch {} // without it the game is an ordinary page
   }
+  /* are all files here, and whole? What is not is fetched again (site/sw.js). tell(sentence) while it runs and at the end */
+  function check(tell) {
+    const w = navigator.serviceWorker?.controller;
+    if (!w) return tell('Nothing is kept on this device yet. Open the game once more, and try again.');
+    const { port1, port2 } = new MessageChannel();
+    port1.onmessage = ({ data: q }) =>
+      tell(
+        !q.done
+          ? `Checking: ${q.all - q.left} of ${q.all}`
+          : q.bad
+            ? `${q.bad} of ${q.all} files could not be fetched. Check your connection, and try again.`
+            : q.mended
+              ? `${q.mended} of ${q.all} files were fetched again. Open the game anew to use them.`
+              : `All ${q.all} files are here, and whole.`,
+      );
+    tell('Checking');
+    w.postMessage('check', [port2]);
+  }
   return {
     start,
     renew,
+    check,
     get fresh() {
       return !!reg?.waiting;
     },
