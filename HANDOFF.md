@@ -44,7 +44,7 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
 - [x] the whole suite, before the push of 23 December: three runs failed; one was a real fault (menu over the watch, repaired), two passed twice alone
 - [x] a sign on every house, and rooms painted to fit what they are for (rule in `docs/ART.md`)
 - [x] **2a1** fishing (sheet in `docs/PLAN.md`)
-- [ ] **2a+, next** (sheet in `docs/PLAN.md`): 1. a message never covers the sign of an action, 2. the game can be installed, 3. pictures load by place
+- [ ] **2a+, next** (sheet in `docs/PLAN.md`): 1. a message never covers the sign of an action, 2. the game can be installed, 3. pictures load by place, 4. fish and garden in balance (`docs/FARM.md`)
 - [ ] **2a2** the Breakwater painted anew, Pell, kite, telescope. Started on the branch `claude/breakwater`: the kit file for the Breakwater (all pictures done and good) and Pell's row in `art/kit/people.py`. Missing: its pictures in pack.py, pictures.js, and data.js, a script for the place like `js/shell.js`, Pell's day and lines, `PEOPLE.update` out there, tests. Remove `img/isle_b.webp` then
 - [ ] **2a3** the contest
 - [ ] **2a++** the kitchen, level 2: an oven (three levels for every room: `docs/DESIGN.md` 7.5)

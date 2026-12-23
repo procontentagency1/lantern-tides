@@ -67,6 +67,8 @@
 **Teacup** adalah kapal selam kecil milik Kakek yang disembunyikan, lalu diperbaiki Tobi. Ia digantung di bawah kapalmu dan diturunkan dari ruang palka. Setelah naik ke permukaan, kamu selalu kembali ke kapal.
 
 ### Kebun
+**Angka dan jadwal terbaru ada di [FARM.md](FARM.md).** 
+
 - **24 tanaman** dari Halcyon: 8 per musim semi, panas, dan gugur. Ada yang sekali panen, ada yang berbuah terus.
 - **Delapan tanaman per ladang rakit**, dua baris, disiram sekali jalan. Bersama rumah kaca totalnya 38 tanaman.
 - **Teka-teki tanam bersebelahan, tiga aturan saja:** bunga di samping buah menaikkan bintang, tiga tanaman besar sejenis bisa menjadi raksasa, dan kacang menyuburkan bak untuk tanaman berikutnya.
@@ -76,8 +78,8 @@
 
 ### Ternak
 - **Rakit ternak dan ladang** diikat di buritan dan disusun dengan **sistem petak yang sama** seperti ruangan (bagian 7.4).
-- Puffhen (telur), kambing (susu), kelinci (wol), siput laut (sabun), lalu berang-berang dan manatee di bawah air.
-- **Rakit rusak datang hari ke-12, Puffhen pertama sekitar hari ke-16.** Tobi memasang pengaduk bersama kandangnya, karena telur mentah baru balik modal setelah 38 hari dan custard setelah 13 hari.
+- Puffhen (telur), siput laut (sabun), kambing (susu), kelinci (wol), lalu berang-berang dan manatee di bawah air.
+- **Rakit rusak datang hari ke-12, Puffhen pertama sekitar hari ke-16.** Tobi memasang pengaduk bersama kandangnya, supaya telurnya langsung berharga.
 - **Tiap hewan punya gerakan sendiri:** Puffhen menyembunyikan telur, kambing diperah mengikuti irama, kelinci disikat searah bulunya, berang-berang diajak lempar-tangkap. Tidak ada yang bisa gagal.
 - **Anak hewan mewarisi warna dan sifat**, lalu bisa diberikan ke warga dan ditemui lagi di kota mereka.
 - **Pameran musim gugur** menjadi tujuan setahun: hewan paling disayang, keju terbaik, tanaman terbesar.
@@ -323,7 +325,7 @@ Disetujui Ardy, 23 Desember 2026. Versi 2 pernah punya tiga tingkat yang hanya s
 
 **Supaya tidak menumpuk:** 12 upgrade ini **menggantikan**, bukan menambah. Tong air, mesin pertama bengkel, peti yang terhubung, dan koleksi perpustakaan yang tadinya berdiri sendiri pindah ke sini. Batasnya tetap sekitar 46 upgrade sedang dan besar setahun (7.8).
 
-**Diselesaikan sebelum dibangun:** dua keunggulan mirip dengan yang sudah ada, dan salah satunya harus diganti. "Masak dua sekaligus" sama dengan Refit Tembaga pilihan A (7.4), dan "Hemat satu bahan" sama dengan bonus Bengkel + Gudang di bawah. Penyiram otomatis juga disebut di Farming tingkat 9 ([SYSTEMS.md](SYSTEMS.md)).
+**Diselesaikan sebelum dibangun:** dua keunggulan mirip dengan yang sudah ada, dan salah satunya harus diganti. "Masak dua sekaligus" sama dengan Refit Tembaga pilihan A (7.4), dan "Hemat satu bahan" sama dengan bonus Bengkel + Gudang di bawah. Penyiram otomatis dibagi: rumah kaca lewat level 3 ini, ladang di rakit lewat Tobi ([FARM.md](FARM.md)).
 
 **Ruangan lebih luas dari dalam** ✅. Fasadnya tetap 275 satuan, sedangkan bagian dalamnya 440 untuk lima ruangan utama dan 300 untuk gudang. Kapal tidak perlu melebar.
 

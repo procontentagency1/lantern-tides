@@ -1,0 +1,127 @@
+# Kebun, ternak, dan rakit
+
+23 Desember 2026, atas permintaan Ardy: lebih logis, lebih seimbang, dan tetap seru, karena bagian inilah yang paling membuat Stardew nagih. **Rancangan. Yang sudah ada di game hanya enam bak dan tiga tanaman.** Kalau angkanya berbeda dengan berkas lain, berkas ini yang berlaku. Hitungannya: `node docs/calc/farm.js`.
+
+## 1. Yang tidak beres sekarang
+
+| Masalah | Angkanya |
+|---|---|
+| Memancing jauh mengalahkan kebun, **di game yang sekarang** | Tenaga sehari jadi 30 ikan: sekitar 600 koin di pelabuhan, sampai 1.900 di laut lepas malam hari. Enam bak: 26–30 koin sehari |
+| Satu bak besar hanya berisi satu radish | Panen terasa pelit |
+| Tanaman lama kalah dari yang cepat | Coral cauliflower 11 hari menghasilkan lebih sedikit per hari daripada potato |
+| Jeda ternak panjang | 22 hari antara Puffhen dan kambing |
+| Alat penyiram menunggu pandai besi (babak 4), padahal ladang datang di babak 2 | Ladang kedua jadi beban |
+
+## 2. Tugas tiap kegiatan
+
+Tidak ada yang selalu paling untung. Masing-masing unggul di satu hal:
+
+| | Unggulnya | Bayarannya |
+|---|---|---|
+| **Memancing** | Uang **hari ini**, tanpa modal | Paling banyak memakan tenaga dan waktu, tidak bertambah sendiri |
+| **Kebun** | Paling banyak hasil **per tenaga**, dan membesar terus | Menunggu, dan mengikuti musim |
+| **Ternak** | Datang **tiap pagi**, juga di musim dingin | Modal besar, balik setelah 13–18 hari |
+| **Pohon buah** | Hampir tanpa kerja | Hasilnya kecil |
+
+## 3. Memancing diseimbangkan
+
+- **5 tenaga per ikan**, bukan 2. Sehari penuh menjadi sekitar 12 ikan, dan tiap ikan lebih berarti.
+- **Pasar suka yang segar:** lima ekor pertama dari tiap jenis dalam sehari berharga penuh, sisanya setengah. Berlaku di warung dan di peti kirim. Marisol mengatakannya sebelum pemain menjual, jadi tidak pernah mengejutkan.
+- **Joran lama Kakek jarang memikat tiga ikan besar** (0,3 kali). Joran Pell, 400 koin, mengembalikan peluang penuhnya. Ini memberi alasan kuat membeli joran.
+- Hasilnya: 230–380 koin sehari penuh dengan joran lama, sampai sekitar 740 dengan joran Pell di laut malam.
+- Sayur tidak terkena aturan pasar, karena benihnya sudah dibayar. Buku ikan dan koin pemain lama tidak berubah.
+
+## 4. Kebun
+
+**Isi satu bak:** sayur dan bunga **2**, kacang dan beri **3** tiap petik, tanaman besar **1** tetapi mahal.
+
+| Musim | Untung bersih satu bak sehari | Yang langka |
+|---|---|---|
+| Semi | 12–17 | Pearlberry 27 |
+| Panas | 15–19 | – |
+| Gugur | 16–23 | Pearl artichoke 30 |
+
+Karena bedanya kecil, memilih benih kembali soal **alasan khususnya** ([SYSTEMS.md](SYSTEMS.md) bagian 6): untuk siapa, jadi apa, dan kapan matang. Yang cepat sedikit lebih murah, yang lama sedikit lebih untung.
+
+**Tenaga:** menyiram dan menanam tetap 1. **Corong lebar** dari Tobi (300 koin, mulai hari ke-10, sebelum ladang pertama) menyiram tiga bak dengan satu tenaga. Tidak perlu menunggu pandai besi. Hujan menyiram semuanya.
+
+**Yang membuat besok ditunggu:**
+
+| Hal | Caranya |
+|---|---|
+| **Selalu ada yang matang** | Hanya potato: 3 pagi panen dari 21. Tiga tanaman sekarang: 10. Delapan tanaman: 15. Papan Marisol memberi tiap benih tanda "ripe on day 18" |
+| **Panen satu baris** | Tahan dan berjalan: tiap petikan melompat ke tas dengan nada yang naik |
+| **Raksasa** | Tiga bak sejenis berdampingan (cauliflower, sunmelon, pumpkin): peluang satu dari empat tiap malam saat matang. Isinya lima, dan bisa dipotret untuk Logbook |
+| **Moonlit** | Yang matang saat purnama kadang berkilau: harga dua kali, dan hadiah yang disukai semua orang |
+| **Benih misteri** | Ditemukan saat memungut. Baru ketahuan isinya setelah bertunas |
+| **Rekor** | Halaman panen di Logbook, seperti buku ikan: jenis, jumlah, yang terbesar |
+| **Kompos, tiga pilihan** | Bintang lebih tinggi, tumbuh lebih cepat, atau tetap basah dua hari. Satu per bak |
+| **Pergantian musim** | Hari ke-21 ladang berganti. Benih yang tidak sempat matang diberi tahu sebelum dibeli |
+
+**Tidak ada hukuman:** yang lupa disiram hanya menunggu. Camar tidak pernah mencuri panen.
+
+## 5. Ternak
+
+| Hari | Hewan | Rumah + seekor | Hasil bersih seekor sehari | Tentangnya |
+|---|---|---|---|---|
+| **16** | **Puffhen** | 900 + 350 | 78, custard | Menyembunyikan telurnya, tiap pagi di tempat lain |
+| **24** | **Siput laut** | 800, siputnya datang saat hujan | 51, sabun | Wangi sabun mengikuti bunga yang kamu tanam |
+| **32** | **Kambing** | 1.500 + 600 | 90, keju | Memanjat, diperah mengikuti irama |
+| **40** | **Berang-berang** | Kolam 1.800, setelah ditolong dari jaring | 85, kerang dan kadang mutiara | Bermain lempar-tangkap |
+| **48** | **Kelinci** | 1.600 + 600 | 97, kain | Warna kain dari sayurmu |
+| **62** | **Manatee** | Padang lamun 2.400, lalu datang sendiri | 90, pakan dan kompos | Bagian di sebelahnya lebih subur |
+
+- **Tidak pernah lebih dari 14 hari tanpa hewan baru.** Puffhen emas tetap kejutan yang sangat jarang.
+- **Seekor dulu, lalu dua:** memperbesar rumah 500 koin, ditambah hewan keduanya.
+- **Mesin pertamanya datang bersama rumahnya**, jadi tidak ada telur yang menunggu pengaduk. Keahlian membuka mesin kedua dan resep lain.
+- **Hati lima tingkat:** dielus tiap pagi. Hati menaikkan bintang hasilnya, membuka satu tingkah baru, dan di hati penuh memberi hasil besar.
+- **Sifat:** manja, pemalu, usil, atau rakus. Yang terlihat hanya tingkahnya, hasilnya sama.
+- Yang tidak diurus hanya tidak menghasilkan besok. Tidak ada yang sakit, mati, atau kabur.
+
+## 6. Rakit: pilihan, bukan daftar belanja
+
+Paling banyak tiga bagian: hari ke-12 (rakit rusak, gratis), 29 (2.200), dan 55 (3.800). Tiap bagian punya tiga tempat di geladak, satu di garis air, satu di bawah air.
+
+| Satu tempat di geladak | Koin sehari | Detik sehari | Modal | Kembali |
+|---|---|---|---|---|
+| Ladang, 8 bak | 141 | 22 | 900 | 7 hari |
+| Puffhen, 2 ekor | 156 | 28 | 2.100 | 14 hari |
+| Siput, 2 ekor | 102 | 18 | 1.300 | 13 hari |
+| Kambing, 2 ekor | 180 | 30 | 3.200 | 18 hari |
+| Kelinci, 2 ekor | 194 | 26 | 3.300 | 18 hari |
+| Pohon buah | 60 | 5 | 900 | 15 hari |
+
+Ladang cepat kembali tetapi **tidur di musim dingin**. Ternak mahal tetapi menghasilkan sepanjang tahun. Pohon untuk yang malas mengurus. Itulah pilihannya.
+
+- **Ladang bertambah pelan:** hari 12, 21 (900), 42 (1.400), 58 (1.800). Penyiram ladang menyusul di hari 36 dan 52, supaya pekerjaan pagi tidak ikut membengkak.
+- **Bertetangga saling membantu**, paling banyak satu bonus tiap tempat dan selalu terlihat: ladang di sebelah siput (bunga jadi wangi), pohon di sebelah kandang (teduh, hati naik lebih cepat), rumput laut di bawah kambing (pakan terisi sendiri).
+- **Di HP:** kamera mengikuti pemain satu bagian tiap kali, jadi tiga bagian tidak perlu muat di satu layar.
+- Menukar dan memindahkan selalu gratis. Hewannya ikut pindah.
+
+## 7. Hasil hitungan setahun
+
+| Cara main | Hari 7 | Hari 21 | Hari 42 | Hari 63 | Setahun |
+|---|---|---|---|---|---|
+| **Petani** | 217 | 515 | 1.317 | 2.402 | 107 ribu |
+| **Peternak** | 217 | 558 | 1.390 | 2.188 | 106 ribu |
+| **Nelayan** | 339 | 712 | 1.114 | 1.456 | 93 ribu |
+| **Campuran** | 287 | 735 | 1.581 | 2.607 | 124 ribu |
+| *Sasaran Halcyon* | *150* | *600* | *1.400* | *2.600* | |
+
+- Nelayan unggul di awal, petani dan peternak menyusul, dan yang mencoba semuanya sedikit lebih kaya. Itu disengaja.
+- Pekerjaan rutin paling lama 29% dari sehari. Batasnya 35%.
+- Pemain campuran mendapat hal baru di kebun atau rakit paling lama tiap 7 hari, belum termasuk upgrade kapal dan alat.
+
+**Yang belum pasti:** detik per pekerjaan, porsi waktu, dan harga ikan musim berikutnya adalah perkiraan. Isi garis air dan tiram, rumput laut, serta kolam ikan belum dihitung. Sesudah hari ke-7 pun baru di atas kertas: angkanya disetel lagi setelah Ardy bermain.
+
+## 8. Kapan dibangun
+
+| Rilis | Isinya |
+|---|---|
+| **2a+** | Ikan diseimbangkan, isi bak 2, dan **dua tanaman baru**: sea pea dan mist tulip. Benih menunjukkan hari matangnya |
+| **2c** | Rakit pertama, ladang, corong lebar, Puffhen dan pengaduk, panen satu baris, tiga tanaman semi terakhir, raksasa, halaman panen |
+| **Babak 3** | Siput, kambing, rakit kedua, pohon buah, kompos |
+| **Babak 5** | Tanaman musim panas, penyiram ladang, berang-berang, kelinci |
+| **Babak 6–8** | Tanaman gugur, rakit ketiga, manatee, pameran |
+
+**Lulus kalau:** pemain menunda tidur untuk melihat besok pagi, dan tidak ada satu kegiatan yang selalu terasa paling benar.

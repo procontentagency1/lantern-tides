@@ -12,6 +12,10 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Pesan mengalah kepada tombol: naik ke atasnya, tombol tidak pernah disembunyikan | Ardy: aksi tidak boleh tertahan selama ada pesan. Sejalan dengan panduan Android |
 | Game bisa dipasang, dan gambar dimuat sesuai tempat | Layar HP lebih lega, bukaan lebih cepat |
 | Tetap JavaScript biasa dan kit lukis sendiri. Tidak pindah ke mesin game atau Blender | Gaya seragam, ringan, dan yang ada sudah lancar di HP |
+| Kebun, ternak, dan rakit dihitung ulang jadi satu rancangan ([FARM.md](FARM.md)) | Ardy: harus lebih logis dan seimbang, karena ini yang paling nagih di Stardew |
+| Memancing jadi 5 tenaga per ikan, dan pasar membayar penuh untuk lima ekor pertama tiap jenis | Sekarang menghasilkan sekitar 20 kali lipat kebun, jadi menanam terasa sia-sia |
+| Satu bak berisi dua atau tiga, bukan satu | Panen terasa murah hati, dan jumlah bak tetap sedikit untuk HP |
+| Corong lebar dijual Tobi sebelum ladang pertama, tidak menunggu pandai besi | Alat penghemat kerja harus datang sebelum pekerjaannya bertambah |
 | Satu rilis beres-beres sebelum 2b | File terbesar dan tes yang lama memperlambat tiap rilis |
 
 ## 22 Desember 2026

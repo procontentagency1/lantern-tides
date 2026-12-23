@@ -155,7 +155,7 @@ Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah ada
 
 ## 6. Kebun
 
-24 tanaman *(tetap)*, harga dan hari tumbuh dari Halcyon. **Ini alasan khusus tiap tanaman**, supaya memilih benih bukan soal harga saja.
+**Angka dan jadwal terbaru ada di [FARM.md](FARM.md).** 24 tanaman *(tetap)*, hari tumbuh dari Halcyon. **Ini alasan khusus tiap tanaman**, supaya memilih benih bukan soal harga saja.
 
 | Musim semi | Hari | Jual | Alasannya |
 |---|---|---|---|
@@ -164,31 +164,31 @@ Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah ada
 | Tide potato ✅ | 6 | 68 | Kadang dua sekaligus. Menemani hampir semua sup |
 | Moonbean | 9, lalu tiap 3 | 24 | Menyuburkan bak untuk tanaman berikutnya |
 | Sea pea | 6, lalu tiap 3 | 22 | Merambat, jadi bisa ditanam di belakang tanaman lain |
-| Coral cauliflower | 11 | 165 | Bisa menjadi raksasa |
+| Coral cauliflower | 11 | 260 | Bisa menjadi raksasa |
 | Mist tulip | 5 | 48 | Bunga: menaikkan bintang buah di sebelahnya. Wangi sabun |
 | Pearlberry *langka* | 7, lalu tiap 4 | 55 | Hanya dari Flower Festival. Hadiah untuk siapa saja |
 
 | Musim panas | Hari | Jual | Alasannya |
 |---|---|---|---|
-| Sunmelon | 9 | 133 | Bisa menjadi raksasa. Minuman saat hari panas |
+| Sunmelon | 9 | 230 | Bisa menjadi raksasa. Minuman saat hari panas |
 | Bramble berry | 7, lalu tiap 3 | 28 | Selai terbaik di awal |
 | Glass tomato | 6, lalu tiap 3 | 25 | Bening. Dipakai saus di banyak resep |
 | Ember pepper | 7, lalu tiap 3 | 29 | Masakan hangat: tenaga lebih saat gua atau hujan |
 | Sea corn | 8, lalu tiap 3 | 30 | Dua musim. Pakan Puffhen |
 | Sea wheat | 4 | 39 | Dua musim. Tepung di penggilingan Farro |
 | Starflower | 6 | 60 | Bunga. Wangi sabun, warna kuning untuk kain |
-| Lantern gourd | 8 | 113 | Dikeringkan jadi lampu |
+| Lantern gourd | 8 | 210 | Dikeringkan jadi lampu |
 
 | Musim gugur | Hari | Jual | Alasannya |
 |---|---|---|---|
-| Moon pumpkin | 10 | 158 | Bisa menjadi raksasa. Bintang pameran |
+| Moon pumpkin | 10 | 300 | Bisa menjadi raksasa. Bintang pameran |
 | Kelp berry | 7, lalu tiap 3 | 28 | Jus. Warna biru |
 | Dusk grape | 8, lalu tiap 3 | 31 | Jus termahal, tanpa alkohol. Warna ungu |
 | Sweet potato | 6 | 75 | Dibakar di mana saja tanpa dapur |
 | Red beet | 5 | 55 | Warna merah untuk kain dan cat |
 | Ink eggplant | 7, lalu tiap 4 | 36 | Tinta: dipakai melukis |
-| Autumn shallot | 4 | 50 | Menaikkan bintang masakan apa pun |
-| Pearl artichoke *langka* | 10 | 188 | Hanya dari teman di hati ke-8 |
+| Autumn shallot | 4 | 44 | Menaikkan bintang masakan apa pun |
+| Pearl artichoke *langka* | 10 | 390 | Hanya dari teman di hati ke-8 |
 
 **Musim dingin:** rumah kaca, jamur palka, dan empat tanaman bawah air.
 
@@ -196,17 +196,19 @@ Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah ada
 
 ## 7. Ternak dan olahan
 
+**Angka dan jadwal terbaru ada di [FARM.md](FARM.md).**
+
 | Hewan | Cara mendapatkannya | Harga | Hasil | Jadi apa |
 |---|---|---|---|---|
-| **Puffhen** | Mira, setelah rakit diperbaiki, sekitar hari 16 | Kandang 1.200, seekor 450 | Telur, kadang bulu | Custard, kue. Bulu jadi bantal |
-| **Kambing** | Mira, sekitar hari 38 | Kandang 2.400, seekor 900 | Susu | Yoghurt, mentega, keju yang matang di palka |
-| **Siput laut** | Datang sendiri saat hujan kalau ada rumahnya | Rumah 1.800 | Lendir | Sabun dan losion, wanginya dari bungamu |
-| **Kelinci** | Mira, sekitar hari 50 | Kandang 2.400, seekor 700 | Wol | Benang, lalu kain berwarna dari tanamanmu |
-| **Berang-berang** | Ditolong dari jaring, lalu memilih tinggal | Kolam 3.000 | Hadiah pagi: kerang, kadang mutiara | Mutiara dipoles |
-| **Manatee** | Datang kalau padang lamunmu lebat | Padang 3.600 | Lamun | Pakan dan kompos. Membantu bagian sebelah |
+| **Puffhen** | Mira, setelah rakit diperbaiki, sekitar hari 16 | Rumah 900, seekor 350 | Telur, kadang bulu | Custard, kue. Bulu jadi bantal |
+| **Kambing** | Mira, sekitar hari 32 | Rumah 1.500, seekor 600 | Susu | Yoghurt, mentega, keju yang matang di palka |
+| **Siput laut** | Datang sendiri saat hujan kalau ada rumahnya, mulai hari 24 | Rumah 800 | Lendir | Sabun dan losion, wanginya dari bungamu |
+| **Kelinci** | Mira, sekitar hari 48 | Rumah 1.600, seekor 600 | Wol | Benang, lalu kain berwarna dari tanamanmu |
+| **Berang-berang** | Ditolong dari jaring, lalu memilih tinggal | Kolam 1.800 | Hadiah pagi: kerang, kadang mutiara | Mutiara dipoles |
+| **Manatee** | Datang kalau padang lamunmu lebat | Padang 2.400 | Lamun | Pakan dan kompos. Membantu bagian sebelah |
 | **Puffhen emas** | Menetas, sangat jarang | – | Telur awan | Custard terbaik |
 
-Angka Puffhen dan kambing dari hitungan lama. **Harga siput, kelinci, berang-berang, dan manatee baru usulan** dan belum dihitung.
+Semua harga dihitung bersama di `docs/calc/farm.js`, dan belum diuji dengan bermain.
 
 - **Beli hanya dua cara utama, sisanya cerita.** Dua dari enam hewan datang sendiri dan satu ditolong, jadi mendapatkannya terasa seperti peristiwa.
 - **Tiap pagi satu sentuhan per hewan,** masing-masing dengan gerakan sendiri *(tetap)*. Sekitar 10–15 detik.
@@ -214,7 +216,7 @@ Angka Puffhen dan kambing dari hitungan lama. **Harga siput, kelinci, berang-ber
 - **Dari kebun ke hadiah:** bunga dan susu jadi sabun, sabun untuk Marisol. Wol dan red beet jadi kain merah, kain jadi bajumu.
 - Rantai paling panjang dua langkah *(tetap)*.
 
-**Batas waktu:** di musim panas, 38 tanaman dan empat hewan memakan sekitar **48%** dari sehari tanpa alat, dan **31%** dengan alat dan penyiram (perkiraan di `docs/calc/rhythm.js`, belum diukur). Batasnya 35%. Karena itu **alat harus datang sebelum ladang kedua**.
+**Batas waktu:** pekerjaan rutin paling banyak 35% dari sehari. Hitungan terbaru: 29% di hari tersibuk ([FARM.md](FARM.md)). Karena itu **alat harus datang sebelum ladang kedua**.
 
 ## 8. Pip dan pet
 
@@ -358,4 +360,4 @@ Ada di [PLAN.md](PLAN.md): babak, lembar rilis, dan cara kerja.
 
 Ketujuh usulan disetujui: urutan per waktu bermain · Pip paling awal · Voyaging dan Exploring · lomba mancing sekali semusim · Kite Day, Lanternfish Night, dan Story Night · Tinker · siput, berang-berang, dan manatee datang lewat kejadian. Alasannya di [DECISIONS.md](DECISIONS.md).
 
-**Belum diputuskan,** dan tidak menghambat babak 1: harga hewan musim panas ke atas, cabang keahlian tingkat 10, isi suar 2–5, dan pembagian penghasilan.
+**Belum diputuskan,** dan tidak menghambat babak 1: cabang keahlian tingkat 10, isi suar 2–5, dan pembagian penghasilan.

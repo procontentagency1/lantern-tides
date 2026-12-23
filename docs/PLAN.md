@@ -482,6 +482,15 @@ Obrolan cerita tetap di panel berwajah. Dites: di semua tempat dan ukuran layar,
 
 **3. Gambar dimuat sesuai tempat.** Sekarang 5,9 MB harus selesai sebelum main. Nanti kapal dan Lantern Harbor dulu, tempat lain menyusul di latar. Tidak boleh ada gambar kosong saat tiba: kalau belum siap, ditunggu di layar gelap yang sudah ada. Diukur sebelum dan sesudah.
 
+**4. Ikan dan kebun diseimbangkan** ([FARM.md](FARM.md) bagian 3, 4, dan 8). Memancing sekarang menghasilkan sekitar 20 kali lipat kebun.
+
+| Yang berubah | Isinya |
+|---|---|
+| **Ikan** | 5 tenaga per ikan · lima ekor pertama tiap jenis sehari berharga penuh, sisanya setengah · joran lama jarang memikat ikan besar |
+| **Kebun** | Satu bak berisi dua, sea pea tiga dan berbuah lagi · tanaman baru sea pea dan mist tulip · benih menunjukkan hari matangnya |
+
+Dites: simpanan lama terbuka, bak yang sedang tumbuh tetap tumbuh, harga di warung dan peti kirim sama, dan harga setengah tertulis sebelum menjual.
+
 ### 2a++. Dapur level 2
 
 Setelah 2a selesai. Percobaan pertama untuk tiga level ruangan (DESIGN 7.5): **oven**, dengan pai ikan dan roti, supaya hasil pancingan punya kegunaan baru. Lima ruangan lain baru dibangun di babak 3, setelah Ardy menilai yang ini seru. Lembar lengkapnya ditulis sebelum dibangun.
