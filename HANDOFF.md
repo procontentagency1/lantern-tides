@@ -4,7 +4,7 @@
 
 ## Now
 
-- **2a+c1, the raft and its field, is built** (23 December 2026) on `claude/living-town`, not on the site: `js/raft.js`, `art/kit/raft.py`; `docs/CODE.md`, "The raft". In the sandbox: "Grandpa’s old raft", "The field on the raft". Ardy judges it before c2: does the boat stay beautiful with it, is clearing satisfying?
+- **2a+c1, the raft and its field, and 2a+i, the small things polished, are live** since 23 December 2026, not judged on the phone yet: `js/raft.js`, `art/kit/raft.py`; `docs/CODE.md`, "The raft". In the sandbox: "Grandpa’s old raft", "The field on the raft". Next is c2 (Puffhen, a richer garden), when Ardy says so. He judges c1 first: does the boat stay beautiful with it, is clearing satisfying?
 - **2a+ is live** since 23 December 2026, not judged by Ardy on his phone yet. In the sandbox: "Learning to fish", "Peas and tulips". Installing and playing without a connection were tested in Chromium on a computer, not on a phone. Next after that: 2a+c, the raft, when he says so.
 - **1b1c to 2a1 are live** since 23 December 2026: the living town, rooms to enter, hearts and gifts, Gullrest, the park, the first story, Shell Islet, the moon market, signs on the houses, and fishing. Not judged by Ardy on his phone yet. Next: 2a2 in the queue below.
 - **Release 1b1 is built, tested, and live** since 22 December 2026: the guard and catalogue of the painting kit, going ashore over a gangplank, Lantern Harbor painted anew from the kit, and eight living townspeople on the hero's own body. Ardy saw pictures and said push; not yet judged in play.
