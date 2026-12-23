@@ -28,6 +28,22 @@
 
 ## The queue
 
+### The night plan, 23 December 2026
+
+Ardy sleeps and approves everything in this order: go on without asking, decide alone, save after every step, keep the documents current. **Quality before speed.**
+
+1. **2a+c2 to `main`**, only if the whole suite passes. This is the one push to `main` he asked for.
+2. **2a+c3** Wren's cat, the first week, folded side goals
+3. **2a+l** lamps along the raft and the deck: Decorate on the raft, a string of lamps ("Kotak ide" in `docs/SYSTEMS.md`)
+4. **2a+f** fishing with the sea below in sight: a trial, in the sandbox only, because Ardy judges it before it replaces anything
+5. **2a+p** one companion, one ability
+6. **2a+e** sailing for its own sake
+7. **2a+d** the wardrobe
+8. **2a+b** reasons to jump
+9. **2a2** the Breakwater and Pell, then **2a3** the contest, then **2a++** the kitchen, level 2, then tidying
+
+For each: write its sheet in `docs/PLAN.md` first, build, test, look at the pictures beside the old ones, sandbox scenes, documents, the whole suite, commit, push to `claude/living-town`. **After step 1 nothing goes to `main`** until Ardy has seen it. Lines that touch faith and anything that costs money wait for him. Tick below what is done.
+
 Ardy approved this order on 23 December 2026: go on without asking, decide alone, write every decision in `docs/DECISIONS.md`. **Quality before speed**, in Ardy's words. The work lies on the branch `claude/living-town`; `main` is published at once, so it waits for Ardy's word. Tick a line here when it is done.
 
 - [x] 1b1c the living town, 1b1d the insides of two houses, 1b1e variety
