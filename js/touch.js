@@ -134,7 +134,7 @@ function tapAt(cx, cy) {
     if (player.st === 'helm') player.st = 'walk';
     return ASHORE.leave();
   }
-  if (RAFT.tap(x, y, finger)) return;
+  if (HEN.tap(x, y, finger) || RAFT.tap(x, y, finger)) return;
   if (!player.room && tapHouse(x, y)) return;
   if (!player.room && (WILD.tap(wx, y, finger) || AIR.tap(wx, y) || TIDE.tap(wx, y))) return;
   const helm = Math.abs(x - helmX()) < 34 && y > DECK - 90 && y < DECK + 14;

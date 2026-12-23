@@ -472,6 +472,30 @@ function people(place, here, room, extra = {}) {
     },
   });
 }
+/* the hen, her egg, and the crank of the churn: three small sheets, so that a step of hers paints nothing else */
+for (const [name, box, always, paint] of [
+  ['churn', () => HEN.churnBox(), () => HEN.turning(), c => HEN.drawCrank(c)],
+  ['egg', () => HEN.eggBox(), () => HEN.glows(), c => HEN.drawEgg(c)],
+  ['hen', () => HEN.box(), () => HEN.lively(), c => HEN.draw(c)],
+])
+  STAGE.sheet(name, {
+    flat: true,
+    loose: true,
+    small: true,
+    fine: 1,
+    margin: 1,
+    marginY: 1,
+    where() {
+      const b = !shade && !arranging && box();
+      return b && { x0: ship.x + b[0], y0: ship.bob + b[1], x1: ship.x + b[2], y1: ship.bob + b[3], dx: ship.x, dy: ship.bob };
+    }, // prettier-ignore
+    always,
+    every: 0.06,
+    paint(c) {
+      c.translate(ship.x, ship.bob);
+      paint(c);
+    },
+  });
 people('deck', () => !shade);
 /* rails, porch, and vines in front of him; the wind bends the vines without any painting */
 for (let i = 0; i < 12; i++) {
@@ -1051,7 +1075,7 @@ for (const q of STAGE.sheets)
 /* on land the boat is out of the picture */
 for (const q of STAGE.sheets)
   if (
-    /^(boat|boatmirror|raft|raftmirror|raftplants|ondeck|gangplank|doors|flag|pip-deck|front\d+|foam|wake|drift)$/.test(
+    /^(boat|boatmirror|raft|raftmirror|raftplants|churn|egg|hen|ondeck|gangplank|doors|flag|pip-deck|front\d+|foam|wake|drift)$/.test(
       q.name,
     )
   ) {

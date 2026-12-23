@@ -18,14 +18,14 @@ const FRIENDS = (() => {
   const WHO = {
     marisol: {
       love: ['stew', 'soup'],
-      like: ['clam', 'chowder', 'broth', 'salad', 'mushroom', 'radish', 'potato', 'tulip'],
+      like: ['clam', 'chowder', 'broth', 'salad', 'mushroom', 'radish', 'potato', 'tulip', 'berry', 'custard'],
       meh: ['wood', 'log'],
       no: ['scrap'],
       at: { 3: 'She pays a tenth more for what the sea gives.' },
     },
     tobi: {
       love: ['glass', 'log'],
-      like: ['wood', 'scrap', 'broth', 'stew', 'nut'],
+      like: ['wood', 'scrap', 'broth', 'stew', 'nut', 'egg', 'custard'],
       meh: ['lettuce', 'radish'],
       no: ['salad'],
       at: { 3: 'His wood, his scrap, and his furniture cost a fifth less.' },
@@ -33,36 +33,37 @@ const FRIENDS = (() => {
     salma: {
       name: 'Salma',
       love: ['radish', 'mushroom'],
-      like: ['posy', 'clam', 'kelp', 'potato', 'lettuce', 's_radish', 'pea', 'tulip'],
+      like: ['posy', 'clam', 'kelp', 'potato', 'lettuce', 's_radish', 'pea', 'tulip', 'egg', 'cauliflower', 'moonbean'],
       meh: ['wood', 'log'],
       no: ['scrap'],
     },
     mira: {
       love: ['lettuce', 'clam'],
-      like: ['nut', 'kelp', 'mushroom', 'posy', 'wood', 'radish', 'pea'],
+      like: ['nut', 'kelp', 'mushroom', 'posy', 'wood', 'radish', 'pea', 'moonbean', 'berry', 'egg'],
       meh: ['chowder', 'stew'],
       no: ['scrap'],
     },
     edda: {
       love: ['broth', 'feather'],
-      like: ['posy', 'soup', 'lettuce', 'glass', 'stew', 'tulip'],
+      like: ['posy', 'soup', 'lettuce', 'glass', 'stew', 'tulip', 'cauliflower', 'berry', 'custard'],
       meh: ['clam', 'wood', 'log'],
       no: ['scrap'],
     },
     bas: {
-      love: ['clam', 'nut'],
+      love: ['clam', 'nut', 'custard'],
       like: ['glass', 'feather', 'wood', 'soup', 'log'],
       meh: ['lettuce', 'broth'],
       no: ['salad'],
     },
     kiki: {
       love: ['feather', 'chowder'],
-      like: ['glass', 'clam', 'soup', 'scrap', 'stew'],
+      like: ['glass', 'clam', 'soup', 'scrap', 'stew', 'berry', 'custard'],
       meh: ['kelp', 'lettuce'],
       no: ['broth'],
     },
   };
-  const OTHERS = k => (DAY.ITEMS[k].dish ? 'like' : k === 'kelp' || k === 'scrap' ? 'meh' : 'ok');
+  const OTHERS = k =>
+    k === 'dew' ? 'love' : DAY.ITEMS[k].dish ? 'like' : k === 'kelp' || k === 'scrap' ? 'meh' : 'ok';
   /* what they say to a gift. A line of its own for one thing goes first */
   const SAYS = {
     marisol: {

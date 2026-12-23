@@ -171,6 +171,11 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Gumpalan yang lepas duluan ada di dekat kapal | Kerja pertama langsung di depan mata |
 | Simpanan lama menemukan rakit besok paginya, bukan tiba-tiba di belakang kapal | Ada pagi yang menceritakannya |
 | Barang kecil dipoles, dan hanya yang paling lemah dilukis ulang (23 Desember 2026) | Kata Ardy: tidak perlu dirombak semuanya. Yang sudah baik dibiarkan |
+| Puffhen membocorkan tempat telurnya setelah dielus | Mencari tetap seru, tapi tidak pernah buntu, dan mengelus jadi ada gunanya hari itu juga |
+| Telur yang tidak ketemu berguling ke sarang | Tidak ada yang hilang karena sibuk |
+| Benih pearlberry dari halaman panen, bukan dari Festival Bunga | Festivalnya belum ada. Nanti festival bisa menjadi sumber kedua |
+| Panen yang berkilau memberi moondew, bukan sayur berharga dua kali | Satu tumpukan di tas tetap satu jenis, dan hadiah yang disukai semua orang jadi benda sendiri |
+| Satu Puffhen dulu | Dinilai dulu apakah satu saja sudah dirindukan |
 | Kerusakan lambung dihapus | Menghukum, tidak menambah seru |
 | Bensin tetap ada, dibuat ringan | Memberi arti pada jarak tanpa membuat kesal |
 | Penumpang, gua, senjata, ternak, musim, memancing, menyelam, dan pet dipertahankan | Bagian paling seru. Halcyon jangan asal dipangkas |

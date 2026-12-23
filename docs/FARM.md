@@ -71,6 +71,7 @@ Karena bedanya kecil, memilih benih kembali soal **alasan khususnya** ([SYSTEMS.
 | **48** | **Kelinci** | 1.600 + 600 | 97, kain | Warna kain dari sayurmu |
 | **62** | **Manatee** | Padang lamun 2.400, lalu datang sendiri | 90, pakan dan kompos | Bagian di sebelahnya lebih subur |
 
+- **Puffhen sudah dibangun (2a+c2)**, dari hari ke-8; angka dan bedanya di [PLAN.md](PLAN.md). Kandangnya datang bersama pengaduk.
 - **Tidak pernah lebih dari 14 hari tanpa hewan baru.** Puffhen emas tetap kejutan yang sangat jarang.
 - **Urutannya selalu sama, seperti di Stardew:** bangun rumahnya di Tobi (koin dan kayu, jadi besok pagi), beli hewannya dari Mira, beri nama, rawat, olah hasilnya.
 - **Saat membeli, pilih satu dari tiga** dengan warna berbeda. Ayam pertama didiskon dari 250 jadi 100, sekali saja: *"First one's always special. Pay me what you can."*

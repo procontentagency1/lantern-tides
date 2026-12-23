@@ -6,7 +6,7 @@ test(
   async t => {
     const { eval: E, wait, ok, act, shot } = t;
     ok(await E(() => Object.keys(DAY.CROPS).every(c => DAY.YIELD[c] && DAY.ITEMS[c] && DAY.ITEMS['s_' + c]?.seed === c)), 'every crop has a yield, a price, and seeds'); // prettier-ignore
-    ok(await E(() => Object.keys(DAY.CROPS).every(c => DAY.YIELD[c] * DAY.ITEMS[c].sell > DAY.ITEMS['s_' + c].buy)), 'every bed earns more than its seeds'); // prettier-ignore
+    ok(await E(() => Object.keys(DAY.CROPS).every(c => DAY.YIELD[c] * DAY.ITEMS[c].sell > (DAY.ITEMS['s_' + c].buy || 0))), 'every bed earns more than its seeds'); // prettier-ignore
     await t.enter('greenhouse');
     await E(() => {
       const S = DAY.state;

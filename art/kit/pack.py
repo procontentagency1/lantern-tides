@@ -1,6 +1,6 @@
 """PACK: paints everything with the kit and puts it into the game: python3 art/kit/pack.py [check]
 
-Writes img/decor.webp with js/decor-art.js, img/items.webp, img/plants.webp, img/signs.webp, img/pip.webp, img/wild.webp, img/ui_*.webp, img/inside_*.webp, and the pictures of outside.py.
+Writes img/decor.webp with js/decor-art.js, img/items.webp, img/plants.webp, img/signs.webp, img/pip.webp, img/hen.webp, img/wild.webp, img/ui_*.webp, img/inside_*.webp, and the pictures of outside.py.
 It also writes the catalogue, lab/kit.html (book.py), and the fingerprints for the guard (guard.py).
 Every painting must pass the style check, no part may float in the air, and every thing must keep the size it has in people's saved rooms (SIZES).
 No two buildings of a town may be too alike (too_alike in buildings.py).
@@ -18,7 +18,7 @@ import raft  # its pictures join BOAT
 from buildings import too_alike
 from check import FLAT_ART, MIXED, judge
 import book, guard
-from creatures import PIP
+from creatures import HEN, HENS, PIP
 from crops import CROPS
 from inside import STYLES, empty_room
 import indoors
@@ -223,6 +223,7 @@ def main():
     save(np.hstack([frame(P['i_' + n]) for n in ORDER]), 'items')
     save(np.hstack([frame(P['u_' + n]) for n in SIGNS]), 'signs')
     save(np.hstack([frame(P['c_' + n]) for n in PIP]), 'pip')
+    save(np.vstack([np.hstack([frame(P[f'c_{k}_{n}']) for n in HEN]) for k in HENS]), 'hen')
     save(np.hstack([frame(P['w_' + n]) for n in WILD]), 'wild')
     for n in PANELS:
         save(frame(P['n_' + n]), 'ui_' + n, 92)

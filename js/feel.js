@@ -30,6 +30,11 @@ const FEEL = (() => {
     potato: 'crop',
     pea: 'crop',
     tulip: 'leaf',
+    moonbean: 'crop',
+    cauliflower: 'crop',
+    berry: 'crop',
+    egg: 'shell',
+    dew: 'glass',
   };
   const LEAP = 0.4,
     HOME = 0.46;

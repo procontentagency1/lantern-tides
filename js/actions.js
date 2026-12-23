@@ -49,7 +49,7 @@ function whatIsHere() {
     return o && { x: player.x, y: player.y, ...o };
   }
   if (PIP.showing) return null;
-  const small = (!FRIENDS.calling() && PIP.option()) || PIP.giftNear() || SURPRISE.option();
+  const small = (!FRIENDS.calling() && PIP.option()) || PIP.giftNear() || HEN.eggNear() || SURPRISE.option();
   if (small) return small;
   const way = player.on === 'land' || player.ground ? ASHORE.option() : null;
   if (player.on === 'land') {
@@ -107,7 +107,7 @@ function whatIsHere() {
   }
   if (!player.ground) return null;
   if (way) return way;
-  const raft = RAFT.option();
+  const raft = HEN.option() || RAFT.option();
   if (raft) return raft;
   if (Math.abs(player.y - DECK) < 3 && Math.abs(player.x - helmX()) < 34)
     return {
@@ -155,6 +155,7 @@ function greet(f) {
   if (f.id === 'salma' && f.spot?.counter) return DAY.people.salma();
   if (f.id === 'tobi' && DAY.state.kitchen < (INDOORS.now() ? 1 : 3)) return DAY.people.tobi();
   if (INDOORS.now()?.host === f.id) return DAY.people.trade(f.id);
+  if (f.id === 'mira' && HEN.sells()) return HEN.shop();
   const s = TALK.line(f);
   if (s) PEOPLE.speak(f, s, Math.max(3.5, 2 + s.length * 0.055));
   updateHud();

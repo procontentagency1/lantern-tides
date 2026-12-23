@@ -4,6 +4,11 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **A Puffhen.** From day 8 Tobi builds a coop on the raft for 500 coins and six driftwood. Mira gives you the first hen at a special price: choose one of three, each with her own ways, and name her. Pet her in the morning, and tomorrow an egg is hidden somewhere on the raft or the deck; when you pet her, she cannot help looking at the place. An egg you do not find waits in the nest. With two hearts she comes running, with five there are sometimes two eggs.
+- **The churn** beside the coop makes custard of up to three eggs, in three hours.
+- **Three more spring crops:** moonbeans, which leave the bed better than they found it; coral cauliflower, slow and worth it; and pearlberries, which no shop sells.
+- **Odd mornings in the garden.** Three ripe cauliflowers side by side on the raft may become one enormous one. After the moon market, something in the beds shines: it brings moondew, a gift everybody loves.
+- **The harvest book** in the logbook, with a secret between its last pages. Two new dishes: forest omelette and cauliflower bake.
 - **Grandpa Wren's raft.** A wreck lies tied to the stern, half under water. Clear it a little every day: weed, rotten boards, clams, nets, and a chest with a note. It rises as it gets lighter, and it sails with you. With four good logs and six driftwood Tobi makes it whole overnight. Older voyages find it on their next morning.
 - **A field of eight beds** on the raft, beside the six in the greenhouse. Touch it to work the whole row, or lead him along a ripe row with a finger and everything leaps into the bag.
 - **A wide watering can** at Tobi's from day 6, 150 coins: three beds for the energy of one.

@@ -23,6 +23,7 @@ function frame(now) {
     update(dt);
     updateHero(dt);
     PIP.update(dt);
+    HEN.update(dt);
     FEEL.update(dt);
     FRIENDS.update(dt);
     BAG.update(dt);
@@ -192,6 +193,7 @@ Promise.all(FIRST.map(loadPicture))
       hello: FRIENDS.hello,
       story: STORY,
       raft: RAFT,
+      hen: HEN,
       fishing: () => FISH.goal(),
       board: BOARD,
       bottle: SURPRISE.open,

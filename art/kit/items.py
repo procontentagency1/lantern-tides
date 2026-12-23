@@ -3,9 +3,9 @@ Bowls, seed packets, and leafy bunches are families: one row each. ORDER is the 
 """
 
 from things import *
-from crops import tulip_head
+from crops import tulip_head, pod, coral
 
-ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod pea tulip s_pea s_tulip peasoup'.split()
+ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod pea tulip s_pea s_tulip peasoup moonbean cauliflower berry s_moonbean s_cauliflower s_berry egg custard dew omelette bake'.split()
 
 
 def item(n, floor=None, seed=3):
@@ -125,8 +125,134 @@ item('pea', (16, 29.4, 12, 1.5))(pea)
 item('tulip', (16, 30.6, 7, 1.3))(tulip)
 
 
+def moonbean(L, x=0, y=0, k=1.0):
+    """two pale pods, one open, and beans like small moons"""
+    line = LINE if k > 0.7 else 0.35
+    for d, v in (('M4 22Q2 12 12 7Q22 2.500 28.500 5Q27.500 13.500 19 19Q11 24.500 4 22Z', 0.42), ('M6 27.500Q5 19.500 14 15.500Q23 11.500 29.600 14.500Q28.600 22.500 20.500 26.500Q12.500 30 6 27.500Z', 0.62)):
+        L.shape(at(d, x, y, k), 'wisteria', v + 0.16, form='roll', line=line, texture=0.03)
+    L.shape(at('M9 26Q9.600 20.600 16 18Q22.500 15.300 27 16.600Q25.600 21.800 19.400 24.600Q13.600 27.200 9 26Z', x, y, k), 'slate', 0.3, line=line * 0.7)
+    for a, b, r in ((13, 23.4, 2.5), (18, 21, 2.7), (23, 18.7, 2.4)):
+        L.shape(oval(x + a * k, y + b * k, r * k, r * k), 'moon', 0.9, form='dome', line=line * 0.7, texture=0)
+        L.glow(oval(x + (a + 0.6) * k, y + (b - 0.8) * k, 0.9 * k, 0.7 * k), 0.4 * k, 1, '#ffffff')
+    L.stroke(at('M28.500 5Q30.800 3.600 30.400 1.600', x, y, k), 'sage', 0.4, 1.4 * k, 1)
+    leaf(L, x + 28.4 * k, y + 4.6 * k, 7 * k, -40, 'sage', 0.56, 0.44)
+
+
+def cauliflower(L, x=0, y=0, k=1.0):
+    for a, l, v in ((-66, 17, 0.36), (66, 17, 0.44), (-38, 20, 0.44), (38, 20, 0.52)):
+        leaf(L, x + 16 * k, y + 28 * k, l * k, a, 'leaf_green', v, 0.5)
+    coral(L, x + 16 * k, y + 15.5 * k, 11 * k, 10 * k, 'blossom', 34 if k > 0.7 else 18)
+    for a, l, v in ((-46, 14, 0.52), (46, 14, 0.62), (-14, 11, 0.6), (18, 11, 0.66)):
+        leaf(L, x + (16 + a * 0.05) * k, y + 29.4 * k, l * k, a, 'lettuce' if abs(a) < 20 else 'leaf_green', v, 0.52)
+
+
+def berry(L, x=0, y=0, k=1.0):
+    """a sprig of pearls"""
+    L.stroke(at('M16 3Q17 12 13 20M16.500 9Q21 12 22 19M16 7Q11 9 9 13', x, y, k), 'walnut', 0.4, 1.3 * k, 1)
+    for a, b, l, t in ((16, 5, 11, 62), (16, 5, 11, -64), (15.6, 3.6, 8, 6)):
+        leaf(L, x + a * k, y + b * k, l * k, t, 'deep_leaf', 0.5 + 0.002 * t, 0.42)
+    for a, b, r in ((9, 15.5, 4.2), (22, 15, 4.2), (14.6, 18, 4.6), (22.4, 22.6, 4.4), (10, 23.4, 4.2), (16.6, 26, 4.4)):
+        d = oval(x + a * k, y + b * k, r * k, r * k)
+        L.shape(d, 'blossom', 0.86, form='dome', line=LINE if k > 0.7 else 0.3, texture=0, mottle=0.02)
+        L.glow(oval(x + (a + r * 0.2) * k, y + (b - r * 0.3) * k, r * 0.62 * k, r * 0.55 * k), r * 0.3 * k, 0.8, '#fffaf0', L.mask(d))
+        if k > 0.7:
+            plump(L, d, a, b, r, '#cfe4ff', 0.8)
+
+
+item('moonbean', (16, 29.4, 12, 1.5))(lambda L: moonbean(L, 0.6, 2.6, 0.93))
+item('cauliflower', (16, 29.6, 11, 1.5))(lambda L: cauliflower(L, 1.9, 2.2, 0.88))
+item('berry', (16, 30.4, 8, 1.3))(lambda L: berry(L, 1.3, 3, 0.9))
+
+
+@item('egg', (16, 29.4, 8, 1.4))
+def _(L):
+    """a puffhen's: round as a ball at one end, freckled, a little blue"""
+    d = 'M16 3.500C21.500 3.500 26 12 26 19C26 25.500 21.800 29.400 16 29.400C10.200 29.400 6 25.500 6 19C6 12 10.500 3.500 16 3.500Z'
+    L.shape(d, 'high_cloud', 0.62, form='dome', line=0.55, texture=0.02, mottle=0.02)
+    k = L.mask(d)
+    for i in range(20):
+        a, r = i * 2.399, math.sqrt((i + 0.5) / 20)
+        L.shape(oval(16 + math.cos(a) * 9 * r, 17.4 + math.sin(a) * 11 * r, 0.5 + 0.35 * (i % 3), 0.45 + 0.25 * (i % 2)), 'copper', 0.44, line=0, a=0.6, clip=k)
+    plump(L, d, 16, 17.6, 11, '#ffe3cc', 0.9)
+
+
+@item('custard', (16, 30, 9, 1.4))
+def _(L):
+    """a small glass pot, custard to the brim, burnt sugar on it, and a wooden spoon that cannot wait"""
+    L.stroke('M20.500 12Q25 6 27.500 2.500', 'walnut', 0.2, 3, 1, False)
+    L.stroke('M20.500 12Q25 6 27.500 2.500', 'oak_light', 0.66, 1.9, 1, False)
+    d = 'M5.500 11.500Q5 22 8 27.500Q9 29.800 12 29.800H20Q23 29.800 24 27.500Q27 22 26.500 11.500Z'
+    L.shape(d, 'yellow', 0.72, form='column', line=0.6, texture=0.02)
+    k = L.mask(d)
+    L.shade('M5 10H27V15Q16 18 5 15Z', 1.4, 0.3, '#a8602c', clip=k)
+    L.glow('M9 26.800Q16 29 23 26.800Q16 28 9 26.800Z', 0.8, 0.9, '#fffbe0', k)
+    L.stroke('M8.300 15.500Q8 22 10 26.500', 'cloud', 1, 1.2, 0.85)
+    L.shape(oval(16, 11.6, 11, 3.6), 'glaze', 0.8, line=0.5)
+    L.shape(oval(16, 11.8, 9.4, 2.7), 'orange', 0.5, form='dome', line=0.3)
+    L.glow('M10 12.400Q15 14.200 21 12.800Q16 13.200 10 12.400Z', 0.5, 0.9, '#fff0b0')
+    L.shape('M4.800 19.500Q16 23.500 27 19.500L26.700 22Q16 26 5 22Z', 'red_cloth', 0.6, line=0.4, clip=k)
+    L.shape(oval(20.4, 12.2, 2.6, 1.3), 'oak_light', 0.56, line=0.4)
+
+
+@item('dew', (16, 29.6, 7, 1.3))
+def _(L):
+    """a drop that lay in a leaf while the moon was full"""
+    leaf(L, 4.4, 27.4, 22, 74, 'leaf_green', 0.52, 0.42)
+    d = 'M17 2.500C19 9 24.600 13 24.600 19.200C24.600 24 21.200 27.200 17 27.200C12.800 27.200 9.400 24 9.400 19.200C9.400 13 15 9 17 2.500Z'
+    L.glow(oval(17, 18, 11, 12), 3, 0.7, '#e8f6ff')
+    L.shape(d, 'moon', 0.66, form='dome', line=0.5, texture=0, mottle=0.02)
+    k = L.mask(d)
+    plump(L, d, 17, 18.6, 8.2, '#dff4ff', 1)
+    L.glow(oval(17, 21.6, 4.4, 3.4), 2, 0.9, '#ffffff', k)
+    L.stroke('M12.400 18Q12.600 13.800 15.400 10.600', 'cloud', 1, 1.1, 0.9)
+
+
+@item('omelette', (16, 29, 12, 1.5))
+def _(L):
+    L.shape('M1.800 20.400Q4 28.600 16 28.800Q28 28.600 30.200 20.400Z', 'teal', 0.44, form='roll', line=0.5)
+    L.shape(oval(16, 20.6, 14.2, 5.2), 'glaze', 0.76, line=0.5, form='dome')
+    d = 'M4.600 20Q4.400 10.600 16 9.600Q27.600 10.200 27.600 19.600Q22 23.600 15.600 23.400Q8 23.600 4.600 20Z'
+    L.shade(oval(15.4, 22, 12, 3), 1, 0.4)
+    L.shape(d, 'yellow', 0.7, form='dome', line=0.6)
+    k = L.mask(d)
+    plump(L, d, 16, 16.6, 10, '#fff0b0', 0.4)
+    for x, y, r in ((11, 14, 2.2), (18.6, 12.8, 1.6), (22.4, 16, 2)):
+        L.glow(oval(x, y, r * 1.5, r), 1, 0.0)
+        L.shape(oval(x, y, r * 1.3, r * 0.7), 'orange', 0.52, line=0, a=0.45, clip=k)
+    L.shape('M5 20Q15 17 27.400 19.400Q22 23.600 15.600 23.400Q8 23.600 5 20Z', 'orange', 0.6, line=0.4, clip=k)
+    for x, y in ((9.4, 21), (15, 21.6), (20.6, 21)):
+        L.shape(f'M{x - 2.6} {y}Q{x - 2.400} {y - 3} {x} {y - 3.200}Q{x + 2.400} {y - 3} {x + 2.600} {y}Z', 'linen', 0.72, form='dome', line=0.35)
+        L.shape(rect(x - 0.7, y - 0.2, 1.4, 1.9), 'linen', 0.6, line=0.25)
+    leaf(L, 14, 12.6, 5, 66, 'leaf_green', 0.56, 0.42), leaf(L, 18, 13, 4.4, -58, 'leaf_green', 0.64, 0.42)
+    for x in (12, 19):
+        L.stroke(f'M{x} 7.500Q{x - 2} 5.500 {x} 3.800T{x + 0.4} 1', 'cloud', 1, 1.1, 0.6)
+
+
+@item('bake', (16, 30, 12, 1.5))
+def _(L):
+    """coral cauliflower under a golden crust, in the dish it was baked in"""
+    coral(L, 11, 13, 6, 5.4, 'blossom', 14), coral(L, 21, 13, 6, 5.4, 'blossom', 14), coral(L, 16, 11.4, 6.6, 5.8, 'blossom', 16)
+    d = 'M3.600 17Q6 11.800 9.600 14Q12.400 11.200 16 14Q20 11 23 14Q26.600 12.200 28.400 17Q22 20.600 16 20.400Q9 20.600 3.600 17Z'
+    L.shape(d, 'yellow', 0.62, form='dome', line=0.45)
+    k = L.mask(d)
+    for x, y, r in ((9, 16, 2), (15, 17.4, 2.4), (22, 16.2, 2.2)):
+        L.shape(oval(x, y, r * 1.4, r * 0.6), 'copper', 0.5, line=0, a=0.5, clip=k)
+    L.shape('M2.600 17H29.400L27 27.500Q26.400 29.400 24 29.400H8Q5.600 29.400 5 27.500Z', 'red_cloth', 0.54, form='column', line=0.65)
+    b = L.mask('M2.600 17H29.400L27 27.500Q26.400 29.400 24 29.400H8Q5.600 29.400 5 27.500Z')
+    L.shape(oval(16, 17.2, 13.6, 2.4), 'red_cloth', 0.7, line=0.45, a=0)
+    L.shape(rect(0.8, 17, 5, 3.6), 'red_cloth', 0.6, line=0.5), L.shape(rect(26.2, 17, 5, 3.6), 'red_cloth', 0.6, line=0.5)
+    L.stroke('M6 23.500Q16 26 26 23.500', 'cream', 0.9, 1.1, 0.9)
+    L.stroke('M25 20Q25 24 23.600 27', 'cloud', 1, 0.9, 0.7)
+    leaf(L, 15.6, 15, 4.6, -62, 'leaf_green', 0.56, 0.42), leaf(L, 16, 15, 4.6, 58, 'leaf_green', 0.64, 0.42)
+    for x in (11, 20):
+        L.stroke(f'M{x} 6.500Q{x - 2} 4.500 {x} 3T{x + 0.4} 0.600', 'cloud', 1, 1, 0.6)
+
+
 # ---------- seed packets ----------
 PACKETS = {
+    's_moonbean': ('blue', moonbean),
+    's_cauliflower': ('blossom', cauliflower),
+    's_berry': ('plum', berry),
     's_pea': ('sage', pea),
     's_tulip': ('wisteria', tulip),
     's_radish': ('red_cloth', radish), 's_lettuce': ('leaf_green', lettuce), 's_potato': ('yellow', potato)}

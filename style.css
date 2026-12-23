@@ -1754,6 +1754,41 @@ body.talking #voyage {
 .note.old {
   opacity: 0.6;
 }
+.hen {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 10px;
+}
+.hen > div {
+  flex: 1;
+  min-width: 0;
+}
+.hen h3 {
+  margin: 0;
+}
+.hen .hearts {
+  display: flex;
+  justify-content: flex-start;
+  gap: 4px;
+}
+.hen small {
+  display: block;
+}
+.hen input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 260px;
+  padding: 8px 12px;
+  margin: 0 0 8px;
+  border: 2px solid #8a5a34;
+  border-radius: 10px;
+  background: #fffaf0;
+  color: #4a2c1f;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+}
 .fishes {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));

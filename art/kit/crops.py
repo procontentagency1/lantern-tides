@@ -45,8 +45,50 @@ CROPS = {
         flower='wisteria',
         seed=4,
     ),
+    'moonbean': dict(
+        habit='vine',
+        stages=(6, 19, 33, 40),
+        leaf=('sage', 'round', 0.62),
+        leaves=(2, 5, 8, 9),
+        fruit=('wisteria', 7.4),
+        flower='cloud',
+        seed=13,
+    ),
+    'cauliflower': dict(
+        habit='curd',
+        stages=(6, 10, 15.5, 20),
+        leaf=('leaf_green', 'round', 0.46),
+        leaves=(2, 5, 7, 9),
+        fruit=None,
+        flower='blossom',
+        seed=7,
+    ),
+    'berry': dict(
+        habit='bush',
+        stages=(6, 13, 21, 26),
+        leaf=('deep_leaf', 'round', 0.44),
+        leaves=(2, 8, 14, 18),
+        fruit=None,
+        flower='blossom',
+        seed=9,
+    ),
 }
 Y = 43  # the soil
+
+
+def coral(L, x, y, rx, ry, m, n=30):
+    """the head of a coral cauliflower: knobs in a spiral, rosy in the folds and pale where the light falls"""
+    L.shape(oval(x, y, rx, ry), m, 0.3, form='dome', line=0.45)
+    P = []
+    for i in range(n):
+        r, a = math.sqrt((i + 0.5) / n) * 0.93, i * 2.399
+        P.append((y + math.sin(a) * ry * r, x + math.cos(a) * rx * r, r))
+    big = rx * 1.5 / math.sqrt(n)
+    for py, px, r in sorted(P):
+        s = big * (1.1 - 0.25 * r)
+        lit = 0.14 * (px - x) / rx - 0.2 * (py - y) / ry
+        L.shape(oval(px, py, s, s * 0.92), m, 0.62 + lit, form='dome', line=0.18, texture=0.02)
+        L.glow(oval(px + s * 0.25, py - s * 0.35, s * 0.4, s * 0.28), s * 0.2, 0.6, '#fff6ea')
 
 
 def pod(L, x, y, l, a, m='lettuce'):
@@ -167,6 +209,30 @@ def crop(L, s, habit, stages, leaf_, leaves, fruit, flower):
             for t, d in ((0.3, 1), (0.42, -1), (0.6, 1), (0.74, -1), (0.9, 1)):
                 px, py = turns(t)
                 pod(L, px + d * 2.6, py, r * 1.18, d * 14, f)
+    if habit == 'curd':  # broad leaves round a head of coral
+        w = h * 0.5
+        for i in sorted(range(n), key=lambda i: -abs(i - (n - 1) / 2)):
+            q = (i - (n - 1) / 2) / ((n - 1) / 2)
+            leaf(L, x + q * 1.6, Y, h * (0.92 - 0.2 * abs(q)), q * 50, 'sage' if i % 2 else m, 0.4 + 0.12 * (1 - abs(q)), plump, kind)
+        if s > 1:
+            coral(L, x, Y - h * 0.42, w * (0.62 if s == 2 else 0.96), w * (0.56 if s == 2 else 0.84), 'lettuce' if s == 2 else flower, 16 if s == 2 else 26)
+            for q in (-1, 1):
+                leaf(L, x + q * w * 0.5, Y, h * 0.52, q * 40, m, 0.54, plump + 0.06, kind)
+    if habit == 'bush':  # a small bush; the pearls sit in twos and threes
+        for i in range(5):
+            q = (i - 2) / 2
+            L.stroke(f'M{x} {Y}Q{x + q * 3} {Y - h * 0.5:.2f} {x + q * 8} {Y - h * (0.86 - 0.22 * abs(q)):.2f}', 'walnut', 0.4, 1.1, 1, False)
+        for i in range(n):
+            a, r = i * 2.399, math.sqrt((i + 0.5) / n)
+            px, py = x + math.cos(a) * h * 0.34 * r, Y - h * 0.55 + math.sin(a) * h * 0.36 * r
+            leaf(L, px, py + 2, h * 0.3, math.degrees(math.atan2(px - x, Y - h * 0.3 - py)) * 0.8, m, 0.4 + 0.22 * (Y - py) / h, plump, kind)
+        if s > 1:
+            for i, (u, v) in enumerate(((-0.28, 0.42), (0.26, 0.5), (0.02, 0.72), (-0.2, 0.76), (0.3, 0.78), (0.02, 0.32))):
+                for dx, dy in ((0, 0), (2.4, 0.9), (0.9, 2.6))[: 2 + i % 2]:
+                    r = 1.75 if s == 3 else 0.9
+                    L.shape(oval(x + u * h + dx, Y - v * h + dy, r, r), flower if s == 3 else 'lettuce', 0.86 if s == 3 else 0.72, form='dome', line=0.26, texture=0, mottle=0)
+                    if s == 3:
+                        L.glow(oval(x + u * h + dx + 0.5, Y - v * h + dy - 0.6, 0.6, 0.5), 0.3, 1, '#ffffff')
     if habit == 'bulb':
         for i in range(n):
             q = (i - (n - 1) / 2) / ((n - 1) / 2)

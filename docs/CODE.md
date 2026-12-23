@@ -87,8 +87,10 @@ There are three ways to put them on the screen. The game chooses by itself, and 
 | `n`, `coins`, `energy` | Day number, money, energy (60 at most) |
 | `inv` | Bag: `{ radish: 2 }` |
 | `raft` | `st` 0 a wreck, 1 Tobi has the wood, 2 whole; `day` it came; `off` numbers of the lumps gone; `field` eight beds |
+| `hen` | `st` 1 Tobi builds the coop, 2 it stands; `k`, `name`; `p` days petted, `pet` the last; `egg` hiding place, `n` how many there; `nest` eggs not found; `mix` `{ n, till }` in the churn |
+| `harvest`, `rich` | `{ crop: [how many, giants] }`; beds where moonbeans stood last, as `field3` |
 | `can` | 2 once he has the wide watering can |
-| `beds` | Six beds: `null` or `{ c: crop, d: watered nights, w: watered today }` |
+| `beds` | Six beds: `null` or `{ c: crop, d: watered nights, w: watered today }`, and when needed `p` picked so often, `g` first bed of a giant, `m` it shines |
 | `kitchen` | 0 broken, 1 being repaired, 2 ready under the tarp, 3 in use |
 | `crate` | What is in the shipping crate, sold at night |
 | `got`, `picked` | Drift hooked today; the day each gathering spot was last picked |
@@ -170,6 +172,14 @@ Things to make at a workbench or toolbox: `CRAFT`. What stands in a new room: `S
 - **Rows of beds:** `DAY.work(row, i)` works for any row: `{ beds, x(i), go(x), y, u, key, free }`. The greenhouse is `house(room)`, the field is `plot()`. `everyBed()` is all of them, for the night and for counting. `state.can` is 2 with the wide watering can: three beds in one go.
 - **Drawn** on the sheets `raft` (boards, lumps), `raftplants` (what grows, signs from far away), and `raftmirror`. Pictures: `art/kit/raft.py`, which join `BOAT_ART`. How far one may look: `leastZoom()`.
 - A voyage from before the raft has no `state.raft` until the next `dawn`. Test: `tests/raft.test.js`.
+
+## The Puffhen and the richer garden
+
+- `js/hen.js`, `HEN`: the coop on the second place of the raft (`COOP`), the churn (`CHURN`), the hen, her egg. `job` and `hire` are Tobi's part, `shop` is Mira's, `dawn` hides the egg, `waiting` and `missed` speak in the evening. A new hiding place is a row of `HIDES`, a new kind of hen a row of `KINDS` here and of `HENS` in `art/kit/creatures.py`.
+- **Drawn** on three small sheets, `churn`, `egg`, and `hen`, so that a step of hers paints nothing else. The coop is part of the sheet `raft`. `figure()` joins her five parts in a box of 56; the pages use it too (`<canvas data-hen="fog">`, `HEN.portraits`).
+- **A soft shine is `TIDE.glint`** (`host.glint` in `day.js`). The brush of the graphics card (`js/glass.js`) has no `createRadialGradient`: it would stop the picture on a phone and pass on a PC without a card. `tests/brush.test.js` paints every sandbox scene with the card and finds such things.
+- **What the garden does at night** stands in `day.js`: `wonders()` (giants, and the packet for a full harvest book) before the beds grow, `moonlight()` after the night of the moon market. A giant is three beds with the same `g`; `RAFT.plants` draws it, `reap` empties all three.
+- Test: `tests/hen.test.js`.
 
 ## The boat from outside
 

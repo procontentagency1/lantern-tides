@@ -71,6 +71,7 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `fish.js` | `FISH`: the nine fish, shadows, one cast from throw to catch, the fish book |
 | `contest.js` | `CONTEST`: the longest fish of the season (2a3) |
 | `raft.js` | `RAFT`: Wren's raft behind the stern, the wreck, its field; `tail()`, `deckAt(x)` |
+| `hen.js` | `HEN`: the coop, the Puffhen, her hidden egg, the churn |
 | `shell.js` | `SHELLS`: Shell Islet, its tide, the pool, the castle |
 | `market.js` | `MARKET`: the moon market every seventh evening, the light from the sea |
 | `board.js`, `surprise.js` | `BOARD`: notes that ask for something. `SURPRISE`: small things nobody planned |
@@ -114,7 +115,7 @@ Shapes, names, and step-by-step recipes are in `docs/CODE.md`. Good to know:
 | A wall, floor, wood, or furniture style | A row in the kit, judged **together** with its neighbours, beauty before variety (`docs/ART.md`, "Beauty first") |
 | A room | A row in `ROOMS` and `ROOFS` (`data.js`), parts `front_*` and `roof_*` (`art/kit/boat.py`), picture `inside_*` (`docs/CODE.md`, "Recipes") |
 | A picture of one place only | Also its list in `LATER` (`pictures.js`), if its name does not begin like the others of that place |
-| A crop | Rows in `CROPS`, `YIELD`, `ITEMS` (`day.js`, new ones at the end), `CROPS` (`crops.py`), icon and packet (`items.py`), `MADE_OF` (`feel.js`), and who likes it (`friends.js`) |
+| A crop | Rows in `CROPS`, `YIELD`, `ITEMS` (`day.js`, new ones at the end; without `buy` no shop sells the seeds), `CROPS` (`crops.py`), icon and packet (`items.py`), `MADE_OF` (`feel.js`), and who likes it (`friends.js`) |
 | A picture | A row in an existing family first (`docs/ART.md`); a new drawing only when no family fits |
 | A place | A row in `PORTS` (`data.js`), its people in `FOLK`; its houses are rows too (`docs/ART.md`, "A town") |
 | A swing | `SWING.add({ x, top, seat })` in the file of its place |

@@ -113,9 +113,10 @@ const RAFT = (() => {
 
   /* ---------- what one can do here ---------- */
   const aboard = () => here() && player.on === 'ship' && !player.room && player.x < sternX - 6;
-  const free = x => PLACES.slice(1).find(p => Math.abs(x - p) < 30);
+  const empty = () => PLACES.slice(HEN.stands() ? 2 : 1),
+    free = x => empty().find(p => Math.abs(x - p) < 30);
   const spot = () =>
-    toast(DAY.state.n < 9 ? 'Room for something. A house for something with feathers, perhaps.' : 'A free place. Tobi scratches his chin whenever he sees it.', 4); // prettier-ignore
+    toast(!DAY.state.hen ? 'Room for something. A house for something with feathers, perhaps. Tobi would know.' : 'A free place. Tobi scratches his chin whenever he sees it.', 4); // prettier-ignore
   function option() {
     if (!aboard() || !player.ground) return null;
     const near = left()
@@ -158,6 +159,7 @@ const RAFT = (() => {
       L.push({ k: 'raft', name: 'Wren’s raft', need: NEED, go: 'Give him the wood', line: 'Whole by tomorrow morning, with a field of eight beds. He asks no coins for it: he owes your grandfather a raft.' }); // prettier-ignore
     if (whole() && DAY.state.n >= 6 && !DAY.state.can)
       L.push({ k: 'can', name: 'A wide watering can', need: { coins: CAN }, go: `Buy · ${CAN}`, line: 'Waters three beds in one go, for the energy of one.' }); // prettier-ignore
+    if (HEN.job()) L.push(HEN.job());
     return L;
   };
   function hire(k) {
@@ -168,7 +170,8 @@ const RAFT = (() => {
       S().st = 1;
       toast('“Hm. Good wood. I start when it is dark, then nobody talks to me.” Ready in the morning!', 4.5);
       SOUND.play('goal');
-    } else {
+    } else if (k === 'coop') HEN.hire();
+    else {
       DAY.state.can = 2;
       toast('“Wide enough for three. Do not water your shoes.”', 4);
       SOUND.play('coin', { pitch: 0.75 });
@@ -203,7 +206,7 @@ const RAFT = (() => {
         : !DAY.state.axe && n('log') < NEED.log
           ? 'The raft needs good logs. Grandpa’s axe is on Gullrest'
           : `Grandpa’s raft · good logs ${n('log')}/${NEED.log} · driftwood ${n('wood')}/${NEED.wood}`;
-    return DAY.state.seen.field ? null : 'Plant the field on the raft';
+    return DAY.state.seen.field ? HEN.star() : 'Plant the field on the raft';
   }
 
   /* ---------- how it looks ---------- */
@@ -217,7 +220,12 @@ const RAFT = (() => {
     const s = low();
     pic(c, whole() ? 'raft' : 'raft_wreck', 0, s, s);
     if (whole()) {
-      for (const x of PLACES.slice(1)) pic(c, 'raft_spot', x, DECK);
+      for (const x of empty()) pic(c, 'raft_spot', x, DECK);
+      if (HEN.stands()) {
+        pic(c, 'raft_coop', PLACES[1], DECK);
+        for (let i = 0; i < Math.min(3, HEN.S().nest || 0); i++)
+          DAY.pic(c, 'egg', PLACES[1] - 14 + i * 7, DECK - 33, 11);
+      }
       return pic(c, 'raft_field', PLACES[0], DECK);
     }
     for (const i of left()) {
@@ -226,7 +234,13 @@ const RAFT = (() => {
       FEEL.sway(c, 'lump' + i, x, y, () => pic(c, 'lump_' + LUMPS[i], x, y, loose(i) ? 0 : 4));
     }
   }
-  const plants = c => whole() && DAY.drawBeds(c, bedX(0) - 1.25 * 15, DECK - SOIL - 4.5, 1.25, S().field, 'field', STEP / 1.25); // prettier-ignore
+  const plants = c => {
+    if (!whole()) return;
+    DAY.drawBeds(c, bedX(0) - 1.25 * 15, DECK - SOIL - 4.5, 1.25, S().field, 'field', STEP / 1.25);
+    S().field.forEach((b, i) => {
+      if (b?.g === i) FEEL.sway(c, 'field' + (i + 1), bedX(i + 1), DECK - SOIL, () => pic(c, 'giant', bedX(i + 1), DECK - SOIL)); // prettier-ignore
+    });
+  };
   /* seen from far away, a sign over what is ripe; near by, a glint on what lies loose next to him */
   function marks(c) {
     if (whole()) {
@@ -243,7 +257,7 @@ const RAFT = (() => {
     const i = L.reduce((a, b) => (Math.abs(at(b) - x) < Math.abs(at(a) - x) ? b : a));
     DAY.glint(c, at(i) + 12, deckAt(at(i)) - 30, time);
   }
-  const box = () => shipBox(LEFT - 10, 498, RIGHT + 10, KEEL + 6);
+  const box = () => shipBox(LEFT - 10, HEN.stands() ? DECK - 150 : 498, RIGHT + 10, KEEL + 6); // the coop has a fish on its roof
   const key = () =>
     [
       shipTurn,
@@ -253,10 +267,11 @@ const RAFT = (() => {
       DAY.state.n,
       fineness(),
       S()
-        ?.field?.map(b => (b ? b.c + b.d : ''))
+        ?.field?.map(b => (b ? b.c + b.d + (b.g ?? '') : ''))
         .join(),
+      HEN.stands() ? 'coop' + (HEN.S().nest || 0) : '',
     ].join();
-  const TOP = 500,
+  const TOP = DECK - 150,
     WIDE = RIGHT - LEFT + 16;
   let still = null,
     stillKey = '';
@@ -296,6 +311,8 @@ const RAFT = (() => {
     at,
     here,
     whole,
+    /* it is in the picture: he is on the boat, and not in a room */
+    seen: () => here() && player.on === 'ship' && !player.room,
     left,
     loose,
     tail,

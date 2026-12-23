@@ -3,6 +3,7 @@ Parts are boxes of 40 x 40 units. PIP is their order on img/pip.webp; where each
 """
 
 from things import *
+from brush import S
 from items import at, item
 
 PIP = 'dark lit claw leg eye'.split()
@@ -79,6 +80,120 @@ for n, f in dict(
     eye=lambda L: eye(L, as_is),
 ).items():
     thing('c_' + n, 40, 40, None, False, 5, 1.16)(f)
+
+
+# ---------- the puffhen, seen from the side, looking right: js/hen.js joins the parts ----------
+HEN = 'body puff head wing leg'.split()
+HENS = {  # colours: back, belly, crest and tail
+    'dandelion': ('cream', 'cloud', 'yellow'),
+    'biscuit': ('copper', 'cream', 'red_cloth'),
+    'fog': ('slate', 'cloud', 'wisteria'),
+}
+
+
+def fluffy(x, y, rx, ry, n, deep=0.09, a0=0.0):
+    """a round outline of n soft tufts"""
+    P = []
+    for i in range(n):
+        a, b = a0 + i / n * 2 * math.pi, a0 + (i + 1) / n * 2 * math.pi
+        m = (a + b) / 2 + 0.12  # each tuft leans the same way
+        w = 0.75 + 0.5 * abs(math.sin(i * 2.4 + n))
+        P.append((x + math.cos(a) * rx * (1 - deep), y + math.sin(a) * ry * (1 - deep), x + math.cos(m) * rx * (1 + deep * 1.3 * w), y + math.sin(m) * ry * (1 + deep * 1.3 * w)))
+    d = f'M{P[0][0]:.2f} {P[0][1]:.2f}'
+    for i, q in enumerate(P):
+        r = P[(i + 1) % n]
+        d += f'Q{q[2]:.2f} {q[3]:.2f} {r[0]:.2f} {r[1]:.2f}'
+    return d + 'Z'
+
+
+def tufts(L, k, x, y, rx, ry, m, v, n=46, size=3.4, way=None):
+    """small soft feathers over a round body, in rows like shingles, lighter towards the light"""
+    rows = max(2, int(math.sqrt(n * ry / rx)))
+    for j in range(rows):
+        q = -1 + 2 * (j + 0.7) / rows
+        half = math.sqrt(max(0, 1 - q * q)) * 0.92
+        c = max(1, round(n / rows * half * 1.2))
+        for i in range(c):
+            u = half * (-1 + 2 * (i + 0.5 + 0.25 * (j % 2)) / c) + 0.05 * math.sin(i * 5 + j * 3)
+            px, py = x + u * rx, y + (q + 0.05 * math.sin(i * 7 + j)) * ry
+            lit = u * 0.10 * LIT_SIDE - q * 0.16
+            turn = way if way is not None else 196 + 34 * u  # they hang, and lean to the sides
+            L.stroke(turn_arc(px, py, size, turn), m, max(0.05, v + lit - 0.17), 0.55, 0.42)
+            L.stroke(turn_arc(px, py - 0.7, size, turn), m, min(1, max(0.05, v + lit + 0.2)), 0.8, 0.5)
+
+
+def turn_arc(x, y, s, a):
+    c, q = math.cos(math.radians(a)), math.sin(math.radians(a))
+    f = lambda u, w: (x + u * c - w * q, y + u * q + w * c)
+    A, B, C = f(-s * 0.6, 0.4 * s), f(0, -s * 0.75), f(s * 0.6, 0.4 * s)
+    return f'M{A[0]:.2f} {A[1]:.2f}Q{B[0]:.2f} {B[1]:.2f} {C[0]:.2f} {C[1]:.2f}'
+
+
+def hen_body(L, back, belly, crest):
+    """a powder puff with a tail like a sea fan; it stands on its legs at 27, 40"""
+    for a, l, v in ((-74, 15, 0.4), (-28, 15, 0.5), (-51, 18, 0.62)):
+        leaf(L, 15.5, 29, l, a, crest, v, 0.42)
+    d = fluffy(27, 29, 16, 13.6, 17, 0.075)
+    L.shape(d, back, 0.6, form='dome', line=0.55, mottle=0.03)
+    k = L.mask(d)
+    L.shade('M10 34Q22 46 42 38V48H8Z', 3, 0.3, '#5a3560', clip=k)
+    L.glow(oval(33, 35, 9, 7), 5, 0.85, '#fff6e6', k)
+    tufts(L, k, 26, 28.5, 14, 11.5, back, 0.6)
+    tufts(L, k, 33, 35, 7, 5, belly, 0.8, 12, 3)
+    L.glow(oval(30, 20.5, 8, 3), 2.4, 0.5, '#fff8e4', k)
+
+
+def hen_puff(L, back, belly, crest):
+    """the same hen when she is happy: a ball, and nothing but a ball"""
+    for a, l, v in ((-66, 11, 0.42), (-30, 11, 0.5), (-48, 13, 0.62)):
+        leaf(L, 13.5, 24, l, a, crest, v, 0.42)
+    d = fluffy(28, 28, 20.5, 19.5, 26, 0.085)
+    L.shape(d, back, 0.62, form='dome', line=0.55, mottle=0.03)
+    k = L.mask(d)
+    L.shade('M6 34Q20 54 48 40V56H4Z', 4, 0.3, '#5a3560', clip=k)
+    L.glow(oval(34, 36, 12, 9), 6, 0.8, '#fff6e6', k)
+    tufts(L, k, 28, 27, 18.5, 17.5, back, 0.62, 84, 3.4)
+    tufts(L, k, 34, 36, 9, 7, belly, 0.82, 18, 3)
+    L.glow(oval(33, 14.5, 9, 3.4), 2.6, 0.55, '#fff8e4', k)
+
+
+def hen_head(L, back, belly, crest):
+    """on a short neck that turns at 26, 42. The eye is painted by the game, at 31.5, 27"""
+    for a, l, v in ((-46, 10, 0.44), (22, 9, 0.54), (-12, 12.5, 0.62)):  # three curls
+        leaf(L, 27.4, 20.5, l, a, crest, v, 0.4)
+    d = 'M17.500 41Q15.600 33 19.400 27Q20.600 18.600 28.400 18.200Q36.600 18.600 37 27Q37 32.600 34.600 35.400Q35.400 39.600 33.800 42.600Q25 46.600 17.500 41Z'
+    L.shape('M35.400 25.600Q41.600 25.800 43.400 29.200Q40.600 31.800 35.400 31Z', 'orange', 0.62, form='dome', line=0.5)
+    L.stroke('M36 28.800Q39.600 28.600 43 29.300', 'orange', 0.08, 0.5, 0.9)
+    L.shape(d, back, 0.62, form='dome', line=0.5, mottle=0.03)
+    k = L.mask(d)
+    L.glow(oval(29, 38, 7, 5), 4, 0.6, '#fff6e6', k)
+    tufts(L, k, 26, 36, 7.6, 5, back, 0.62, 14, 3, 0)
+    L.shape(oval(33.2, 31.6, 2.5, 1.6), 'radish', 0.7, line=0, a=0.5, clip=k)
+    L.glow(oval(29.4, 20.8, 4, 1.7), 1.2, 0.6, '#fff8e4', k)
+    y = np.arange(L.H, dtype=np.float32) / S - L.p
+    L.a *= np.clip((42.6 - y) / 6, 0, 1)[:, None]  # the neck runs out into the feathers of the body
+
+
+def hen_wing(L, back, belly, crest):
+    """hangs from 34, 22 and points to the tail"""
+    d = 'M35 20.500Q37.500 28 30.500 32.500Q27.500 34.600 25.200 32.800Q22.600 35 20.400 32.600Q17.200 34 15.600 31Q13 31 11.600 28.200Q19 28 23.400 22.600Q28.400 16.600 35 20.500Z'
+    L.shape(d, back, 0.52, form='dome', line=0.55, mottle=0.03)
+    k = L.mask(d)
+    for q in ('M31 24Q27 30 25 32.800', 'M28 23.600Q23.500 30 20.400 32.600', 'M25 24.400Q20 29.600 15.600 31'):
+        L.stroke(q, back, 0.12, 0.6, 0.7)
+    L.glow('M22 24.500Q28 18.800 34 21.600Q28 21 22 24.500Z', 1, 0.7, '#fff8e4', k)
+
+
+def hen_leg(L, back, belly, crest):
+    """hangs from 28, 20: a short shank and a webbed foot, 12 long"""
+    L.stroke('M28 19Q28.600 25 28 30.600', 'copper', 0.1, 2.9, 1, False)
+    L.stroke('M28 19Q28.600 25 28 30.600', 'orange', 0.56, 1.9, 1, False)
+    L.shape('M25.800 32.200Q26.600 29.400 28.600 29.200Q32.400 30 35 32.200Q33 33.200 31.600 32.600Q29.800 33.400 28.400 32.600Q26.800 33.200 25.800 32.200Z', 'orange', 0.6, line=0.45)
+
+
+for n, q in HENS.items():
+    for p, f in dict(body=hen_body, puff=hen_puff, head=hen_head, wing=hen_wing, leg=hen_leg).items():
+        thing(f'c_{n}_{p}', 56, 56, None, False, 5, 1.16)(lambda L, f=f, q=q: f(L, *q))
 
 
 # ---------- the same crab as an icon, and the print of his claw ----------

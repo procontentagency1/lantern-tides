@@ -40,6 +40,7 @@ function openPanel(html, f, close) {
     m.parentElement.style.animation = 'none';
   } else m.parentElement.style.animation = '';
   PEOPLE.portraits(m);
+  HEN.portraits(m);
   m.onclick = e => {
     const b = e.target.closest('button[data-a]');
     if (b && f) f(b.dataset.a);
