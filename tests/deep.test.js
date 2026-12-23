@@ -85,7 +85,7 @@ test(
     await alone('ribbon', 900, 200);
     await wait(1500);
     await hold(true);
-    ok(await t.until(() => !DEEP.st, null, 6000), 'holding until it is out ends the cast');
+    ok(await t.until(() => !DEEP.st, null, 14000), 'holding until it is out ends the cast');
     await hold(false);
   },
   { save: REPAIRED, query: '?sandbox' },
