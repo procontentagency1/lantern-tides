@@ -37,7 +37,7 @@
 
 ## If the work stopped halfway
 
-Written 23 December 2026, 20:15 UTC, because the session may run out. Take it up here:
+Written 23 December 2026, 19:58 UTC, because the session may run out. Take it up here:
 
 1. **2a+p1 and the length of a day** are finished: commit `3838179` on `claude/living-town`. Live is `513c8fa`. The whole suite was running on it (27 runs passed, none failed, when this was written). Run it again if there is no result; if everything passes, push that commit to `main` (Ardy's leave) and look at the site.
 2. **2a+e, sailing**, lies on `claude/companion`, on top of it: written, never run. Next: `npm run art:pack`, look at the sail, the four new signs, the photo frame, the gusts, the swell, and the seat at the bow; then `node tests/sail.test.js phone`, `structure`, `voyage`, `keyboard`, `brush`; then the whole suite, and only then `main`.
