@@ -977,7 +977,21 @@ Disetujui Ardy, 23 Desember 2026. Setelah rakit, sebelum 2a2. Belum dibangun. Se
 
 ### 2a++. Dapur level 2
 
-Setelah 2a selesai. Percobaan pertama untuk tiga level ruangan (DESIGN 7.5): **oven**, dengan pai ikan dan roti, supaya hasil pancingan punya kegunaan baru. Lima ruangan lain baru dibangun di babak 3, setelah Ardy menilai yang ini seru. Lembar lengkapnya ditulis sebelum dibangun.
+Percobaan pertama untuk tiga level ruangan (DESIGN 7.5). Lima ruangan lain menunggu Ardy menilai yang ini seru. Lembar ini ditulis 23 Desember 2026, sebelum dibangun.
+
+| Hal | Isinya |
+|---|---|
+| **Kapan** | Halaman pertama selesai, dan tiga hidangan berbeda pernah dimasak. Tobi menawarkannya sendiri |
+| **Harga** | 320 koin, 10 kayu, 6 besi tua, 2 kaca laut. Dikerjakan semalam. Paginya ada kain di sudut baru, dan pemain menariknya sendiri |
+| **Ruangannya** | 440 → 530, memanjang ke kiri, jauh dari pintu. Rancangan awalnya 490, tetapi oven selebar 84 tidak muat tanpa menggeser perabot. Semua hiasan tetap di tempatnya |
+| **Oven** | Tidak seperti kompor: diisi, ditinggal, dan matang sendiri sesudah satu jam permainan. Satu loyang menghasilkan dua porsi. Diangkat saat warnanya pas (satu sampai tiga jam) menghasilkan tiga. Terlambat tetap dua, tidak pernah gosong |
+| **Bahan baru** | Tepung, dibeli dari Marisol |
+| **Hidangan** | Roti (tepung) · roti kacang (tepung, telur, kacang) · tart beri (tepung, beri bulan) · panggang ikan kentang (mossback, kentang) |
+| **Terlihat** | Oven menyala dan berasap saat bekerja; cerobong kedua di atap |
+
+**Sengaja tidak ada:** permainan kecil memasak (menunggu keputusan Ardy, DESIGN "Kotak ide") · level 3 · ruangan lain.
+
+**Dites:** hiasan pemain tidak bergeser dari dinding kanan · simpanan lama terbuka · loyang selamat melewati tidur dan simpan-muat · tas penuh tidak menghilangkan roti · penghasilan sehari tidak lewat dari hidangan kompor terbaik lebih dari seperlima.
 
 ### Beres-beres
 

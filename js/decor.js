@@ -9,6 +9,7 @@ const DECOR = (() => {
   const T = (n, t, act, o) => ({ n, t, do: act, ...o });
   const THINGS = {
     stove: T('Stove', 'floor', 'cook', { keep: 1 }),
+    oven: T('Bread oven', 'floor', 'bake', { keep: 1 }), // the kitchen, level 2: js/oven.js
     hood: T('Stove hood', 'wall', 'light', { glow: [38, 34, 60] }),
     pans: T('Copper pans', 'wall', 'cook'),
     counter: T('Counter', 'floor', 'put', { top: 1 }),
@@ -153,13 +154,16 @@ const DECOR = (() => {
     mid = o => o.x + w(o) / 2,
     lit = o => D(o).do === 'light' && !o.off;
   const isRoom = t => !!ROOM[t],
-    roomW = t => ROOM[t][0],
-    left = r => host.roomX(r) + host.ROOMS[r.t].door - ROOM[r.t][1];
+    /* the kitchen grows away from its door, so what hangs there stays where it hangs */
+    more = t => (t === 'kitchen' && host.grown() ? host.oven.WIDER : 0),
+    roomW = t => ROOM[t][0] + more(t),
+    doorAt = t => ROOM[t][1] + more(t),
+    left = r => host.roomX(r) + host.ROOMS[r.t].door - doorAt(r.t);
   /* a zone is a place that holds things: one room, or the deck, and with the deck the raft, once it is whole */
   const zone = r =>
     r === 'deck'
       ? { k: 'deck', deck: true, x0: 0, y0: host.DECK - 1, a: host.tail() + 6, b: host.bowX() - 8 }
-      : { k: r.k, r, x0: left(r), y0: host.roomY(r) - FOOT, a: 8, b: roomW(r.t) - 8, door: ROOM[r.t][1] };
+      : { k: r.k, r, x0: left(r), y0: host.roomY(r) - FOOT, a: 8, b: roomW(r.t) - 8, door: doorAt(r.t) };
   const list = r => {
     const k = r === 'deck' ? 'deck' : r.k;
     if (!zones[k]) {
@@ -401,6 +405,7 @@ const DECOR = (() => {
       m((t / 12) * 6.2832, 6.5, 2);
       m((t % 1) * 6.2832, 10, 1.3);
     }
+    if (o.i === 'oven') host.oven.draw(c, x, y);
     if (o.h) host.pic(c, o.h, x + w(o) / 2, y - 11 + (o.i === 'plank' ? 2 : 0), 28);
   }
   const draw = (c, r) => {
@@ -435,8 +440,9 @@ const DECOR = (() => {
     c.beginPath();
     c.rect(cx, cy, cw, ch);
     c.clip();
-    c.drawImage(host.images['inside_' + r.t], Z.x0, y0, W, RH);
-    dark(c, `room_${r.t}_night`, Z.x0, y0);
+    const wide = more(r.t) ? '2' : '';
+    c.drawImage(host.images['inside_' + r.t + wide], Z.x0, y0, W, RH);
+    dark(c, `room_${r.t}${wide}_night`, Z.x0, y0);
     draw(c, r);
     if (r.t === 'kitchen' && host.broken()) {
       const s = list(r).find(o => o.i === 'stove');
@@ -585,6 +591,7 @@ const DECOR = (() => {
       },
     }),
     ribbon: () => ({ s: 'Look at the ribbon', act: 'reach', f: host.ribbon }),
+    bake: () => host.oven.doing(),
     lost: () => ({ s: 'Look at the lost things', act: 'reach', f: host.finds }),
     photo: (r, o) => ({ s: 'Another picture', act: 'reach', f: () => host.sail.turn(o) }),
     dress: () => ({ s: 'Change clothes', act: 'reach', f: host.dress }),
@@ -783,6 +790,7 @@ const DECOR = (() => {
     drawer: 'Two drawers for things from your bag',
     photo: 'Shows a picture from your album; touch it for the next',
     lost: 'Everything Wren ever lost, and who found it',
+    bake: 'Bakes by itself for an hour. Out in time, there is one more',
     ribbon: 'First prize. It remembers which fish it was',
     dress: 'Your clothes hang here: shirt, trousers, hat',
     journal: 'Read and write in the logbook here',
@@ -829,6 +837,13 @@ const DECOR = (() => {
     return b;
   }
 
+  /* a room becomes n longer on its left: everything in it keeps its distance to the door, and the new thing stands in the new part */
+  function grow(r, n, o) {
+    const L = list(r);
+    for (const q of L) q.x += n;
+    if (n > 0) L.push(o);
+    else L.splice(L.findIndex(q => q.i === o.i), 1); // and back again: another save, or the sandbox
+  }
   function dawn() {
     // breakfast from the table, warm feet from the rug
     let e = 0;
@@ -875,6 +890,7 @@ const DECOR = (() => {
     riders,
     store,
     stock,
+    grow,
     take,
     clearDeck,
     restring,

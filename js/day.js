@@ -45,6 +45,11 @@ const DAY = (() => {
     s_cauliflower: { n: 'Coral cauliflower seeds', buy: 70, seed: 'cauliflower' },
     s_berry: { n: 'Pearlberry seeds', seed: 'berry' }, // nobody sells them
     s_mystery: { n: 'Mystery seed', seed: '?' }, // comes on the wind: js/leap.js
+    flour: { n: 'Flour', buy: 10 },
+    loaf: { n: 'Harbor bread', sell: 20, eat: 16, dish: 1, bread: 1 },
+    nutbun: { n: 'Nut buns', sell: 40, eat: 24, dish: 1, bread: 1 },
+    tart: { n: 'Pearlberry tart', sell: 82, eat: 34, dish: 1, bread: 1 },
+    gratin: { n: 'Fisher’s gratin', sell: 70, eat: 40, dish: 1, bread: 1 },
     broth: { n: 'Kelp broth', sell: 24, eat: 22, dish: 1 },
     soup: { n: 'Radish soup', sell: 92, eat: 34, dish: 1 },
     peasoup: { n: 'Sea pea soup', sell: 94, eat: 36, dish: 1 },
@@ -57,7 +62,7 @@ const DAY = (() => {
     bake: { n: 'Cauliflower bake', sell: 370, eat: 60, dish: 1 },
   };
   const ICONS =
-    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod pea tulip s_pea s_tulip peasoup moonbean cauliflower berry s_moonbean s_cauliflower s_berry egg custard dew omelette bake s_mystery goldleaf float'.split(
+    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod pea tulip s_pea s_tulip peasoup moonbean cauliflower berry s_moonbean s_cauliflower s_berry egg custard dew omelette bake s_mystery goldleaf float flour loaf nutbun tart gratin'.split(
       ' ',
     );
   const CROPS = { radish: 4, lettuce: 5, potato: 6, pea: 6, tulip: 5, moonbean: 9, cauliflower: 11, berry: 7 }, // watered nights until ripe
@@ -625,7 +630,11 @@ const DAY = (() => {
                   : shelf(
                       who,
                       Object.keys(ITEMS)
-                        .filter(k => (tobi ? k === 'wood' || k === 'scrap' : ITEMS[k].seed && ITEMS[k].buy))
+                        .filter(k =>
+                          tobi
+                            ? k === 'wood' || k === 'scrap'
+                            : ITEMS[k].buy && (ITEMS[k].seed || (k === 'flour' && host.oven.whole())),
+                        )
                         .map(k => ({ ...count(k), dim: state.coins < cost(k) || !host.bag.room(k) })),
                       k =>
                         about(
@@ -935,6 +944,7 @@ const DAY = (() => {
       kinds = COMMON.filter(c => state.harvest?.[c]).length;
     if (host.bird.side()) L.push(host.bird.side());
     if (host.contest.goal()) L.push(host.contest.goal());
+    if (host.oven.goal()) L.push(host.oven.goal());
     if (wreck) L.push(wreck);
     else if (met < all9.length) L.push(`Get to know everybody in town · ${met}/${all9.length}`);
     else if (kinds < COMMON.length) L.push(`Harvest every kind of spring · ${kinds}/${COMMON.length}`);
@@ -949,6 +959,7 @@ const DAY = (() => {
       c = {},
       soon = {};
     if (state.kitchen === 1) L.push(['star', 'Tobi finishes the kitchen']);
+    L.push(...host.oven.waiting());
     if (state.raft?.st === 1) L.push(['star', 'Tobi finishes the raft']);
     L.push(...host.hen.waiting());
     if (host.bird.soon()) L.push(host.bird.soon());
@@ -1057,7 +1068,7 @@ const DAY = (() => {
     state.energy = (late ? Math.round(ENERGY * 0.75) : ENERGY) + morning.e;
     host.world.hour = DAWN;
     tide();
-    const left = [...host.raft.dawn(), ...host.hen.dawn(), ...odd, ...host.pip.dawn()];
+    const left = [...host.oven.dawn(), ...host.raft.dawn(), ...host.hen.dawn(), ...odd, ...host.pip.dawn()];
     const port = host.landfall(); // under way when he fell asleep: the boat went on
     host.redraw();
     host.bed();

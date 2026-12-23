@@ -111,7 +111,10 @@ const CONTEST = (() => {
         : ''; // prettier-ignore
   const ribbon = () => {
     const [k, cm] = S().best || [];
-    toast(k ? `${DAY.ITEMS[k].n}, ${cm} cm. Percy measured it three times.` : 'First prize. The ink has run a little.', 4);
+    toast(
+      k ? `${DAY.ITEMS[k].n}, ${cm} cm. Percy measured it three times.` : 'First prize. The ink has run a little.',
+      4,
+    );
   };
   const soon = () =>
     day(n() + 1) ? ['puffcod', 'Tomorrow: who catches the longest fish? From ten, on the quay'] : null;

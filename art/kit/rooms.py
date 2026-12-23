@@ -151,6 +151,7 @@ STYLES = {
         kind='pieces', wall='batten', mix=('sage',), panel='walnut', floor='oak', width=300, door=(250, 'oak', 'arch'), seed=7
     ),
 }
+STYLES['kitchen2'] = STYLES['kitchen'] | dict(width=530, door=(470, 'oak', 'arch'))  # level 2: longer, away from its door (js/oven.js)
 
 
 def wallpaper(L, W, q):

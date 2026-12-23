@@ -37,6 +37,7 @@ function update(dt) {
   LEAP.update(dt);
   MOLE.update(dt);
   CONTEST.update();
+  OVEN.update();
   const blown = SAIL.push(); // the sail helps for a moment, and hands her back gently
   ship.v += clamp(ship.thr * 330 * (1 + blown) - ship.v, -dt * 95, dt * (95 + 260 * blown));
   ship.x += ship.v * dt;

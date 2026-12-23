@@ -123,3 +123,35 @@ def _(L):
             if f:
                 L.shape(oval(ex, ey, 1.3, 1.3), f, 0.66, form='dome', line=0.2)
         L.shape(rect(x - 1.8, 7.4, 3.6, 2.4), 'rope', 0.6, line=0.3)
+
+
+@thing('oven', 86, 104, (43, 100, 42, 3))
+def _(L):
+    """a bread oven of old bricks: an arch, an iron door, a shelf for the peel, and a flue"""
+    plank(L, 30, 0, 26, 18, 'copper', 0.44, veins=False)
+    [L.stroke(f'M30 {y}H56', 'copper', 0.8, 0.9, 0.7, False) for y in (5, 12)]
+    d = 'M3 102V44Q4 16 43 14Q82 16 83 44V102Z'
+    L.shape(d, 'terracotta', 0.44, form='column', line=0.6, mottle=0.08)
+    k = L.mask(d)
+    for j in range(11):
+        y = 18 + j * 8
+        for i in range(8):
+            x = -4 + i * 12 + (j % 2) * 6
+            v = 0.5 + ((i * 7 + j * 5) % 5) * 0.035
+            L.shape(f'M{x + 0.6} {y + 0.6}H{x + 11.4}V{y + 7.4}H{x + 0.6}Z', 'terracotta', v, line=0.3, clip=k, form='roll')
+    L.shade('M3 102V44Q4 16 43 14Q12 24 12 102Z', 5, 0.3, clip=k)
+    for i in range(9):  # the arch over the mouth
+        a, b = math.pi * (i / 9), math.pi * ((i + 1) / 9)
+        P = [(43 - math.cos(t) * r, 56 - math.sin(t) * r * 0.92) for t, r in ((a, 23), (b, 23), (b, 31), (a, 31))]
+        L.shape('M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in P) + 'Z', 'stone', 0.56 + 0.05 * (i % 2), line=0.4, form='dome')
+    mouth = 'M20 74V56Q21 35 43 34.6Q65 35 66 56V74Z'
+    L.shape(mouth, 'ink', 0.3, line=0.5)
+    m = L.mask(mouth)
+    L.glow(oval(43, 72, 21, 12), 7, 0.4, '#ff9a4a', clip=m)
+    plank(L, 14, 73, 58, 6, 'stone', 0.62, veins=False)
+    L.shape('M22 102V88Q23 83 43 83T64 88V102Z', 'ink', 0.32, line=0.45)  # wood for tomorrow
+    w = L.mask('M22 102V88Q23 83 43 83T64 88V102Z')
+    for x, y in ((28, 98), (37, 98), (46, 98), (55, 98), (32, 91), (42, 91), (51, 91)):
+        L.shape(oval(x, y, 4.4, 3.9), 'oak', 0.5, line=0.4, clip=w), L.shape(oval(x, y, 3, 2.6), 'oak_light', 0.66, line=0.25, clip=w)
+    L.stroke('M76 100L79 34', 'walnut', 0.3, 2.6, 1, False), L.stroke('M76 100L79 34', 'oak_light', 0.6, 1.5, 1, False)
+    L.shape('M74 35L75 20Q79.6 16.600 84 20.400L83 35Z', 'oak_light', 0.6, line=0.45)

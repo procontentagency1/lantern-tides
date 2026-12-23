@@ -7,7 +7,7 @@ import math
 from things import *
 from crops import tulip_head, pod, coral
 
-ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod pea tulip s_pea s_tulip peasoup moonbean cauliflower berry s_moonbean s_cauliflower s_berry egg custard dew omelette bake s_mystery goldleaf float'.split()
+ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod pea tulip s_pea s_tulip peasoup moonbean cauliflower berry s_moonbean s_cauliflower s_berry egg custard dew omelette bake s_mystery goldleaf float flour loaf nutbun tart gratin'.split()
 
 
 RECIPE = {}  # the drawing alone: art/kit/deep.py paints the same fish larger
@@ -301,6 +301,85 @@ def _(L):
         L.shape(oval(x, y, 0.7, 0.5), 'oak', 0.3, line=0)
     L.glow('M20.600 8.600Q22.400 10.600 21.600 13.400L20.200 12.800Q20.800 10.600 19.600 9.200Z', 0.7, 0.7, '#fff2dc')
     L.stroke('M11.200 30.400Q15 31.600 19 29.400', 'slate', 0.4, 0.7, 0.9, False)
+
+
+@item('flour')
+def _(L):
+    """a sack of flour, open, with an ear of wheat on it"""
+    d = hewn('M7.400 9.600L5 17L4.600 25.400L7.600 29.800H24.600L27.600 25L26.800 16.600L24.400 9.600Z', 0.05, 0.4)
+    L.shape(d, 'linen', 0.72, form='column', line=0.7, texture=0.08, folds=[('M11 11Q9.600 19 11 28', 1.4, -0.16), ('M21.600 11Q23 19 21.600 28', 1.4, -0.16)])
+    L.shape('M6.600 10.600L8.600 5.400L12.400 7L16 4.600L20 7L23.600 5.200L25.400 10.600Q16 13.400 6.600 10.600Z', 'linen', 0.62, line=0.6)
+    L.shape(hewn('M9 9.400Q12 4.400 16.400 4.200Q21 4.600 23 9.400Q16 11.400 9 9.400Z', 0.06, 0.3), 'cloud', 0.95, form='dome', line=0.35)
+    L.stroke('M16 27V16.600', 'oak', 0.44, 1, 1, False)
+    for y in (18, 20.600, 23.200):
+        for e in (-1, 1):
+            L.shape(f'M16 {y + 1.600}Q{16 + e * 1.200} {y - 1.600} {16 + e * 4.200} {y - 2}Q{16 + e * 4} {y + 1} 16 {y + 1.600}Z', 'yellow', 0.56, line=0.3)
+
+
+def crust(L, d, v=0.6, m='oak_light'):
+    L.shade(shift(d, 0, 1), 1, 0.3)
+    L.shape(d, m, v, form='dome', line=0.7, mottle=0.12, texture=0.06)
+
+
+@item('loaf')
+def _(L):
+    """a round loaf with three cuts, flour still in them"""
+    d = hewn('M3.400 20.600L5.400 14.200L11 9.800L18 8.600L25 11L28.800 16.400L28.600 22.400L25 26.200L16 27.600L7 26.400Z', 0.08, 0.4)
+    crust(L, d, 0.52, 'copper')
+    k = L.mask(d)
+    L.shape('M3 24Q16 29 29 23.600L28 29H4Z', 'oak', 0.4, line=0, a=0.5, clip=k)
+    for x, r in ((9.600, 0), (15.800, 0.4), (22, 0.2)):
+        c = f'M{x - 2} 20.600Q{x - 1.600} 14.600 {x + 3} {11 + r}Q{x + 3.200} 16 {x + 0.800} 21Z'
+        L.shape(c, 'cream', 0.66, line=0.45, clip=k)
+        L.stroke(f'M{x - 0.600} 19.400Q{x} 15.400 {x + 2.200} 12.800', 'cloud', 0.96, 0.8, 0.8, False)
+    L.glow('M7 14.600Q12 10 18 10.200Q12 11.600 8.600 16Z', 0.9, 0.5, '#fff0cc', k)
+
+
+@item('nutbun')
+def _(L):
+    """two buns, a beech nut on each"""
+    for x, y, s in ((21, 13.600, 0.86), (11.600, 20, 1)):
+        q = lambda a, b: f'{x + a * s:.2f} {y + b * s:.2f}'
+        d = hewn(f'M{q(-9, 3)}L{q(-7.6, -3.4)}L{q(-2.4, -7)}L{q(4, -6.6)}L{q(8.6, -2)}L{q(9, 4)}L{q(6, 7.4)}L{q(-6, 7.6)}Z', 0.08, 0.4)
+        crust(L, d, 0.54, 'copper')
+        k = L.mask(d)
+        L.shape(f'M{q(-9, 5)}Q{q(0, 8)} {q(9, 5)}L{q(8, 9)}H{x - 8 * s}Z', 'cream', 0.6, line=0, a=0.7, clip=k)
+        L.shape(f'M{q(-2.6, -2.4)}L{q(0.4, -6.2)}L{q(3.2, -2)}L{q(0.4, 1.4)}Z', 'walnut', 0.5, form='dome', line=0.5)
+        L.stroke(f'M{q(0.4, -5.4)}L{q(0.2, 0.6)}', 'oak_light', 0.7, 0.6, 0.8, False)
+        L.glow(f'M{q(-6, -1)}Q{q(-4.6, -5)} {q(-1, -6)}Q{q(-4, -3)} {q(-4.6, 0)}Z', 0.7, 0.5, '#fff0cc', k)
+
+
+@item('tart')
+def _(L):
+    """a tart with pearlberries, one slice taken in thought"""
+    d = 'M2.600 16L5 26.400Q16 31.400 27 26.400L29.400 16Z'
+    crust(L, d, 0.56, 'copper')
+    k = L.mask(d)
+    for i in range(9):
+        x = 4 + i * 3
+        L.stroke(f'M{x} 17L{x + (16 - x) * 0.14:.2f} 29', 'oak', 0.34, 0.8, 0.8, False)
+    L.shape(oval(16, 15.600, 14, 6.200), 'oak_light', 0.7, form='dome', line=0.7)
+    L.shape(oval(16, 15.200, 11.400, 4.600), 'plum', 0.42, line=0.45)
+    for x, y in ((8.400, 14.600), (12.600, 12.600), (17, 12), (21.400, 13), (24, 15.200), (20, 16.800), (15, 16.200), (10.800, 17.400), (16.800, 18.600)):
+        L.shape(oval(x, y, 2.300, 2.200), 'blossom' if int(x) % 2 else 'cloud', 0.66, form='dome', line=0.45)
+        L.shape(oval(x - 0.700, y - 0.800, 0.600, 0.500), 'cloud', 1, line=0)
+
+
+@item('gratin')
+def _(L):
+    """fish and potato under a brown crust, in a dish of glazed clay"""
+    L.shape(rect(0.800, 17.400, 5, 3.400), 'teal', 0.46, line=0.5), L.shape(rect(26.200, 17.400, 5, 3.400), 'teal', 0.46, line=0.5)
+    d = 'M3 16.600H29L26.800 26.600Q26.200 28.800 23.600 28.800H8.400Q5.800 28.800 5.200 26.600Z'
+    L.shape(d, 'teal', 0.52, form='column', line=0.7)
+    L.stroke('M5.600 21.600Q16 24 26.400 21.600', 'cream', 0.86, 1.1, 0.9)
+    top = hewn('M3.400 16.800L6 12.600L11 11.200L17 10.200L23 11.400L27 13.400L28.600 16.800Q16 20.400 3.400 16.800Z', 0.08, 0.4)
+    L.shape(top, 'yellow', 0.56, form='dome', line=0.6, mottle=0.14)
+    k = L.mask(top)
+    for x, y in ((8.600, 14), (13.600, 15.800), (18.400, 13), (23.600, 15.200)):
+        L.shape(oval(x, y, 3, 1.500), 'cream', 0.72, line=0.4, clip=k), L.shape(oval(x + 0.600, y + 0.400, 1.700, 0.700), 'copper', 0.5, line=0, clip=k)
+    L.shape('M20 11L24.600 5.600L25.600 9.400L28.600 10.200L23 13.200Z', 'sage', 0.44, line=0.6)
+    for x in (11, 17):
+        L.stroke(f'M{x} 7.500Q{x - 2} 5.500 {x} 4T{x + 0.4} 1.400', 'cloud', 1, 1, 0.6)
 
 
 # ---------- seed packets ----------

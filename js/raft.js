@@ -206,6 +206,7 @@ const RAFT = (() => {
     if (whole() && DAY.state.n >= 6 && !DAY.state.can)
       L.push({ k: 'can', name: 'A wide watering can', need: { coins: CAN }, go: `Buy · ${CAN}`, line: 'Waters three beds in one go, for the energy of one.' }); // prettier-ignore
     if (HEN.job()) L.push(HEN.job());
+    if (OVEN.job()) L.push(OVEN.job());
     return L;
   };
   function hire(k) {
@@ -217,6 +218,7 @@ const RAFT = (() => {
       toast('“Hm. Good wood. I start when it is dark, then nobody talks to me.” Ready in the morning!', 4.5);
       SOUND.play('goal');
     } else if (k === 'coop') HEN.hire();
+    else if (k === 'oven') OVEN.hire();
     else {
       DAY.state.can = 2;
       toast('“Wide enough for three. Do not water your shoes.”', 4);

@@ -74,6 +74,7 @@ const SCENES = {
   ondo: { n: 'A bird with a sentence', icon: 'feather', say: 'Day nine. Auntie Ondo stands before the Guild with her cart, and somebody on her shoulder. Talk to her, then touch the bird and send her off with a present or for seeds. An hour later she is back.', hour: 10, at: 'guild', life: () => ({ n: 9, coins: 300, kitchen: 3, gift: true, page: true, inv: { stew: 1, glass: 2, feather: 1 }, folk: MET() }) }, // prettier-ignore
   pell: { n: 'Pell keeps the stairs', icon: 'rod', say: 'The Breakwater, nine in the morning. Say hello to Pell twice, and he shows his rods. Ring the bell, fly the kite on the hill, look through the telescope.', hour: 9, at: 'breakwater', life: () => ({ n: 8, coins: 700, kitchen: 3, gift: true, page: true, fish: { rod: 1, float: 0, book: {} }, folk: { ...MET(), pell: undefined } }) }, // prettier-ignore
   contest: { n: 'The longest fish', icon: 'puffcod', say: 'Day twelve, ten in the morning. Fish from the quay until four; the table tells who leads. Afterwards Percy has something for you.', hour: 10.2, at: 'guild', life: () => ({ n: 12, coins: 100, kitchen: 3, gift: true, page: true, fish: { rod: 1, float: 0, book: { puffcod: [2, 22] } }, seen: { ...AFTER_START.seen, salma: 1, fish: 1 }, folk: MET() }) }, // prettier-ignore
+  oven: { n: 'A corner with an oven', icon: 'loaf', say: 'The kitchen is longer this morning, and something stands under a cloth at its left end. Pull it off, bake, leave, and come back when it smells right.', hour: 7, at: 'kitchen', life: () => ({ n: 10, coins: 500, kitchen: 3, gift: true, page: true, dishes: ['broth', 'soup', 'stew'], inv: { flour: 6, egg: 2, nut: 2, berry: 4, mossback: 1, potato: 1 }, oven: { st: 1 } }), then: () => OVEN.dawn() }, // prettier-ignore
   leap: { n: 'Reasons to jump', icon: 'goldleaf', say: 'Three wind bells hang in the plane tree. Ring all three, and the wind brings something. Jump twice above Marisol’s awning, and it throws you. Then the cherry tree. A touch does it all as well.', hour: 10, at: 'square', life: () => ({ n: 6, kitchen: 3, gift: true, page: true, inv: { s_mystery: 1 }, folk: MET() }) }, // prettier-ignore
   all: { n: 'Everything open', icon: 'star', say: 'All that exists so far, 2000 coins, and twenty of everything.', hour: 9, at: 'deck', life: () => ({ n: 8, coins: 2000, kitchen: 3, dishes: ['broth', 'soup', 'stew', 'salad', 'chowder'], gift: true, page: true, inv: EVERYTHING(20), seen: { ...AFTER_START.seen, salma: 1 } }) }, // prettier-ignore
 };
@@ -182,6 +183,8 @@ function playScene(k) {
     for (const i of c.spare || []) if (DECOR.stock(i) < 1) DECOR.add(i);
   }
   DAY.begin();
+  OVEN.fit();
+  c.then?.();
   WILD.clear();
   SAIL.calm();
   c.deep ? DEEP.start() : DEEP.end();
