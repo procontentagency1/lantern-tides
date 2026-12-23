@@ -191,7 +191,7 @@ const PIP = (() => {
   });
   const call = () => WALK.visit(() => perform(doing()));
   /* is he, or what he found, at this point of the world? */
-  const awake = () => S().st >= 2 && here();
+  const awake = () => S().st >= 2 && here() && !me.job;
   const at = (wx, y, slack = 6) => {
     if (!awake()) return false;
     const x = me.x + (me.on === 'ship' ? ship.x : 0);
@@ -200,7 +200,7 @@ const PIP = (() => {
   /* right after a greeting: whether he comes along. Otherwise only when he wants something */
   function option() {
     if (!awake() || Math.abs(player.x - me.x) > 60 || Math.abs(player.y - me.y) > 12) return null;
-    if (friend() && me.ask > 0) return WALK.option();
+    if (friend() && me.ask > 0) return WALK.option() ?? ERRAND.wish('pip');
     return null;
   }
   /* the last thing the action key offers, so he is never in the way of a door or a stove */
@@ -452,7 +452,7 @@ const PIP = (() => {
     if (S().st >= 2 && me.on === on && me.room === room) B.push([me.x - 34, me.y - 56, me.x + 34, me.y + 8]);
     return B.length ? [0, 1, 2, 3].map(i => Math[i < 2 ? 'min' : 'max'](...B.map(b => b[i]))) : null;
   }
-  const lively = () => !!(me.pace || me.hop || me.joy > 0 || me.eat > 0 || me.blink < 0.2);
+  const lively = () => !!(me.pace || me.hop || me.joy > 0 || me.eat > 0 || me.job || me.blink < 0.2);
   function draw(c, where) {
     const room = where.k || null,
       on = where === 'land' ? 'land' : 'ship';
@@ -466,7 +466,7 @@ const PIP = (() => {
   /* his light after dark: [x, y, how far], x on the boat or in the world */
   const light = (on, room) =>
     S().st === 3 && me.glow > 0.05 && me.on === on && me.room === room
-      ? [me.x, me.y - 24, 66 * (0.55 + 0.45 * me.glow)]
+      ? [me.x, me.y - 24, 66 * (0.55 + 0.45 * me.glow) * (1 + 1.1 * (me.beam || 0))]
       : null;
 
   const goal = () =>

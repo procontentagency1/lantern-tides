@@ -164,14 +164,14 @@ const CAT = (() => {
     return { s: `Pet ${S().name}`, act: 'pet', aim: aim(), f: pet };
   }
   const call = () => WALK.visit(() => perform(doing()));
-  const awake = () => WALK.here() && !(me.eat > 0 && !friend());
+  const awake = () => WALK.here() && !me.job && !(me.eat > 0 && !friend());
   const at = (wx, y, slack = 6) => {
     if (!awake()) return false;
     const x = me.x + (me.on === 'ship' ? ship.x : 0);
     return Math.abs(wx - x) < 18 + slack && y > me.y - 42 - slack && y < me.y + 5 + slack;
   };
   const close = d => awake() && Math.abs(player.x - me.x) < d && Math.abs(player.y - me.y) < 12;
-  const option = () => (friend() && me.ask > 0 && close(60) ? WALK.option() : null);
+  const option = () => (friend() && me.ask > 0 && close(60) ? (WALK.option() ?? ERRAND.wish('cat')) : null);
   /* the last thing the action key offers, like Pip */
   const nearby = () => {
     const k = friend() && BAG.held();
@@ -283,12 +283,16 @@ const CAT = (() => {
       hop = Math.sin(Math.min(1, me.hop) * Math.PI) * 6 * (calm ? 0.3 : 1),
       mood = me.love > 0 ? 'glad' : me.blink < 0.12 ? 'shut' : 'up',
       ask = where === 'land' ? player.on === 'land' : player.on === 'ship',
-      climbs = me.pace && ask && me.on === 'ship' && !me.room && floorAt(me.y) < 0;
-    c.globalAlpha = 0.26;
+      climbs = me.pace && ask && (me.job ? me.y < DECK - 1 : me.on === 'ship' && !me.room && floorAt(me.y) < 0),
+      seen = 1 - (me.hid || 0); // into a gap: smaller, darker, gone
+    if (seen < 0.02) return;
+    c.globalAlpha = 0.26 * seen * (climbs ? 0 : 1);
     dot(c, me.x, me.y + 0.6, 17, 2.3, '#20130a');
-    c.globalAlpha = 1;
+    c.globalAlpha = seen;
     c.save();
     c.translate(me.x, me.y - hop);
+    if (seen < 1) c.scale(0.7 + 0.3 * seen, 0.7 + 0.3 * seen);
+    if (climbs) c.rotate(-0.9 * me.way);
     c.scale(me.way * SIZE, SIZE * (sleep ? 1 + breath * 0.012 : 1));
     c.translate(-28, -53.5);
     if (sleep) part(c, k, 'curl', 28, 53.5, 0, 28, 53.5);
@@ -298,6 +302,8 @@ const CAT = (() => {
       sitting(c, k, { mood, breath, lick: l, low: me.eat > 0 ? 0.75 + 0.12 * Math.sin(time * 13) : 0 });
     }
     c.restore();
+    if (me.carry) DAY.pic(c, me.carry, me.x + me.way * 19, me.y - 19 - hop, 17);
+    c.globalAlpha = 1;
     if (me.love > 0 && friend()) {
       const t = 1.5 - me.love;
       c.globalAlpha = Math.min(1, me.love * 2);
@@ -309,6 +315,6 @@ const CAT = (() => {
     const on = where === 'land' ? 'land' : 'ship';
     return me.on === on && me.room === (where.k || null) ? [me.x - 44, me.y - 94, me.x + 44, me.y + 8] : null;
   }
-  const lively = () => !!(me.pace || me.hop || me.love || me.lick || me.eat || me.blink < 0.2);
+  const lively = () => !!(me.pace || me.hop || me.love || me.lick || me.eat || me.job || me.blink < 0.2);
   return { COATS, face, me, S, WALK, friend, settle, update, option, nearby, at, call, goal, portraits, draw, box, lively, sleeping }; // prettier-ignore
 })();

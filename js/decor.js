@@ -34,6 +34,8 @@ const DECOR = (() => {
     openbook: T('Wren’s logbook', 'top', 'journal'),
     map: T('Sea map', 'wall', 'map', { keep: 1 }),
     pegs: T('Clothes pegs', 'wall', 'dress', { keep: 1 }),
+    lostshelf: T('Shelf for lost things', 'wall', 'lost'),
+    cutlamp: T('Lamp with cut-out pictures', 'top', 'light', { off: 1, glow: [17, 21, 104] }),
     globe: T('Globe', 'top', 'map'),
     desk: T('Desk', 'floor', 'journal', { top: 1 }),
     bed: T('Bed', 'floor', 'sleep', { keep: 1 }),
@@ -576,6 +578,7 @@ const DECOR = (() => {
         host.toast(`+${D(o).eat} energy.`);
       },
     }),
+    lost: () => ({ s: 'Look at the lost things', act: 'reach', f: host.finds }),
     dress: () => ({ s: 'Change clothes', act: 'reach', f: host.dress }),
     drawer: (r, o) => ({
       s: 'Open the drawer',
@@ -770,6 +773,7 @@ const DECOR = (() => {
     read: 'Tips from Wren’s books',
     sleep: 'In place of your bed: pick the old one in Decorate, then this',
     drawer: 'Two drawers for things from your bag',
+    lost: 'Everything Wren ever lost, and who found it',
     dress: 'Your clothes hang here: shirt, trousers, hat',
     journal: 'Read and write in the logbook here',
   };

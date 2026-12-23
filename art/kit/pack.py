@@ -49,7 +49,7 @@ jars 96.6x27.6,smallcrate 34.5x26.4,globe 23x25.3,can 32.2x23,fruit 27.6x20.7,to
 blueprint 55.2x12.6,plank 85.1x12.6,openbook 29.9x11.5,bread 29.9x10.3
 kettle 26x25,herbs 38x27,candle 15x20,vase 20x33,basket 44x33,telescope 52x76,pippot 35x29
 lampstring 70x34,lampion1 13x21,lampion2 13x21,lampion3 13x21
-longbench 146x52,hookshelf 96x44,birdhouse 40x112,pegs 66x50""".replace(
+longbench 146x52,hookshelf 96x44,birdhouse 40x112,pegs 66x50,lostshelf 74x62,cutlamp 34x42""".replace(
             '\n', ','
         ).split(
             ','

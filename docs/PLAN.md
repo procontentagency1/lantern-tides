@@ -808,7 +808,24 @@ Semua tanda disembunyikan, kecuali tenaga. **Tidak ada** meteran tali, tombol be
 
 ### 2a+p. Teman jalan
 
-Ide Ardy, 23 Desember 2026. Dicatat dan dirancang, **belum dibangun**. Rancangannya di [SYSTEMS.md](SYSTEMS.md) bagian 8, "Satu teman jalan, satu kemampuan". Usulan urutan: setelah 2a+f, karena kucing dan geraknya sudah ada sejak 2a+c.
+**Dibagi dua, 23 Desember 2026,** supaya yang mahal tidak menahan yang siap: **p1** kucing dan Pip (sedang dibangun, `js/errand.js`), **p2** nuri dan Ondo (sesudahnya, karena sayap dan terbang belum punya rangka).
+
+**Lembar p1:**
+
+| Bagian | Isi |
+|---|---|
+| Tanda di dunia | Jejak tapak samar di celah dan tempat tinggi, goresan samar di dinding, batu, dan kulit pohon. Tanpa teman yang tepat, disentuh, ia bercerita kenapa kamu tidak bisa |
+| Menyuruh | Dengan temannya di samping, tapaknya menyala. Sentuh tapaknya, ia berangkat sendiri. Atau elus dulu, lalu *Go and look*. Lebih singkat dari rancangan dua ketukan, dan dua-duanya bisa |
+| Kucing | Masuk celah dan keluar dari sisi lain, atau memanjat, lalu pulang membawa sesuatu. **Sembilan barang Kakek yang hilang** |
+| Pip | Lenteranya membesar, dan goresannya menyala menjadi gambar. **Sembilan gambar, satu kata di bawah tiap gambar**, bersama-sama menjadi satu kalimat Kakek |
+| Di mana | Tiga tempat untuk masing-masing di Lantern Harbor, Gullrest, dan Shell Islet |
+| Batas | Dua suruhan sehari untuk keduanya. Tiap tempat sekali. Tidak ada barang jual tanpa batas |
+| Lengkap | Rak barang hilang (kucing) dan lampu bergambar potong (Pip), dua perabot yang tidak dijual |
+| Buku catatan | Halaman *Finds*, muncul setelah temuan pertama |
+
+**Tidak ada:** nuri, sifat hewan, tingkat ikatan. **Dinilai:** apakah pemain berganti teman karena ingin tahu isi tempat yang satunya?
+
+Ide Ardy, 23 Desember 2026. Rancangannya di [SYSTEMS.md](SYSTEMS.md) bagian 8, "Satu teman jalan, satu kemampuan". Usulan urutan: setelah 2a+f, karena kucing dan geraknya sudah ada sejak 2a+c.
 
 | Isi | Sengaja tidak ada |
 |---|---|

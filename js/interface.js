@@ -43,6 +43,7 @@ function openPanel(html, f, close) {
   PEOPLE.portraits(m);
   HEN.portraits(m);
   CAT.portraits(m);
+  ERRAND.portraits(m);
   m.onclick = e => {
     const b = e.target.closest('button[data-a]');
     if (b && f) f(b.dataset.a);

@@ -16,6 +16,7 @@ const COMPANY = (() => {
     const beside = () => {
       const f = player.room && DECOR.frame(player.room);
       trail = [];
+      drop();
       Object.assign(me, { on: player.on, room: player.room ? player.room.k : null, y: player.y });
       me.x = player.x - player.dir * GAP;
       if (f) me.x = clamp(me.x, f.x + 20, f.x + f.w - 20);
@@ -40,6 +41,7 @@ const COMPANY = (() => {
     /* he goes home by himself: nobody is left behind on a quay */
     function goHome() {
       S().home = q.nest() || { k: 'deck', x: sternX + 80, y: DECK };
+      drop();
       Object.assign(me, { pace: 0, aim: null });
       settle();
     }
@@ -129,7 +131,45 @@ const COMPANY = (() => {
       me.way = Math.sign(d);
       me.x += me.way * Math.min(Math.abs(d), me.pace * dt);
     }
-    const update = dt => q.friend() && (S().home ? stroll(dt) : follow(dt));
+    /* an errand: a list of { x, y, pace, hide: 1 gone from sight, wait, start, jump }, one after the other. Whatever interrupts it, done() is called, once */
+    let steps = null;
+    function job(L, done) {
+      steps = L.map(o => ({ ...o }));
+      Object.assign(me, { job: true, wait: 0, ask: 0, aim: null, done });
+    }
+    function drop() {
+      if (!me.job) return;
+      const f = me.done;
+      steps = null;
+      Object.assign(me, { job: false, hid: 0, done: null, pace: 0 });
+      f?.();
+    }
+    function work(dt) {
+      const o = steps[0];
+      if (!o) {
+        me.y = player.y;
+        trail = [];
+        return drop();
+      }
+      const y = o.y ?? me.y;
+      if (o.jump) Object.assign(me, { x: o.x, y });
+      const dx = o.x - me.x,
+        dy = y - me.y,
+        d = Math.hypot(dx, dy);
+      if (d > 1) {
+        me.pace = o.pace || 170;
+        if (Math.abs(dx) > 0.5) me.way = Math.sign(dx);
+        const go = Math.min(1, (me.pace * dt) / d);
+        me.x += dx * go;
+        me.y += dy * go;
+        return;
+      }
+      me.pace = 0;
+      if (o.start) (o.start(), (o.start = null));
+      me.hid = clamp((me.hid || 0) + (((o.hide ?? me.hid ?? 0) > 0.5 ? 1 : -1) * dt) / 0.35, 0, 1);
+      if ((o.wait = (o.wait || 0) - dt) <= 0) steps.shift();
+    }
+    const update = dt => q.friend() && (me.job ? work(dt) : S().home ? stroll(dt) : follow(dt));
 
     /* right after a greeting: whether he comes along */
     function option() {
@@ -167,7 +207,7 @@ const COMPANY = (() => {
         f,
       });
     }
-    const self = { settle, come, update, option, visit, follows, here, goHome, name: q.name };
+    const self = { settle, come, update, option, visit, follows, here, goHome, job, name: q.name };
     ALL.push(self);
     return self;
   }

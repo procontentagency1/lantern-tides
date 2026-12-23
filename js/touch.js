@@ -59,6 +59,7 @@ function hookDrift(o) {
 /* on land: the plank, people, what lies or grows there, and otherwise only the way */
 function tapAshore(wx, y, finger) {
   if (ASHORE.hit(0, wx, y, finger)) return ASHORE.home();
+  if (ERRAND.tap(wx, y, finger)) return;
   let q = PEOPLE.hit(wx, y); // whoever stands before a pot or a pigeon goes first
   if (q && (PARK.aloft() || q.high || q.spot?.swing != null)) q = null; // on a swing he is pushed, on the ship one climbs after him
   if (

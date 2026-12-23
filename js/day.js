@@ -858,17 +858,19 @@ const DAY = (() => {
       )
       .join('')}</div>`;
   }
-  function journal() {
+  function journal(on) {
     const T = [
         ['log', 'Logbook'],
         ['asks', 'Questions'],
         ...(state.harvest || state.hen?.k ? [['harvest', 'Harvest']] : []),
         ...(FISH.rod() ? [['fish', 'Fish']] : []),
+        ...(host.errand.begun() ? [['finds', 'Finds']] : []),
         ['people', 'People'],
       ],
       li = (s, done) => `<li class="${done ? 'ok' : ''}">${s}</li>`,
       done = state.page ? 1 : 0;
     delete chosen['journal tab'];
+    if (T.some(t => t[0] === on)) chosen['journal tab'] = on;
     const log = () =>
       `<div class="pages"><div><h3>Now</h3><p class="now">${icon('star', 26)}${goal()}</p><h3>Today</h3><ul>${today()
         .map(s => li(s))
@@ -883,7 +885,7 @@ const DAY = (() => {
       'journal',
       () => {
         const on = tab('journal', T);
-        return `<h2>${{ log: state.me?.boat ? `Logbook of the ${state.me.boat}` : 'Logbook', asks: 'Questions', harvest: 'Harvest book', fish: 'Fish book', people: 'People' }[on]} ${tabs('journal', T)}</h2>${{ log, asks: host.story.page, harvest, fish: FISH.page, people: host.people }[on]()}`;
+        return `<h2>${{ log: state.me?.boat ? `Logbook of the ${state.me.boat}` : 'Logbook', asks: 'Questions', harvest: 'Harvest book', fish: 'Fish book', finds: 'Found by small friends', people: 'People' }[on]} ${tabs('journal', T)}</h2>${{ log, asks: host.story.page, finds: host.errand.page, harvest, fish: FISH.page, people: host.people }[on]()}`;
       },
       a => a === 'names' && host.opening.names(),
     );

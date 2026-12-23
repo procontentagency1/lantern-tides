@@ -295,6 +295,68 @@ def _(L):
         L.stroke(f'M{x} 43L{x - 0.4} 47', 'red_cloth', 0.45, 0.9, 1)
 
 
+@thing('lostshelf', 74, 62, seed=31)
+def _(L):
+    """a printer's tray on the wall, with the nine things Wren lost: button, pencil, spoon, sock, thimble, float, marble, spectacles, bell"""
+    L.shape('M2 3H72V60H2Z', 'walnut', 0.24, line=0.7, texture=0.05)
+    for x in (4.5, 27.5, 50.5):
+        for y in (5.5, 23.5, 41.5):
+            L.shape(f'M{x} {y}H{x + 19}V{y + 15}H{x}Z', 'pine', 0.4, line=0.3, texture=0.05)
+            L.stroke(f'M{x + 0.6} {y + 0.9}H{x + 18.400}', 'walnut', 0.16, 1.8, 0.7)
+    # the button
+    L.shape(oval(14, 14, 5, 5), 'oak', 0.66, form='dome', line=0.6)
+    for x, y in ((12.4, 12.4), (15.6, 12.4), (12.4, 15.6), (15.6, 15.6)):
+        L.shape(oval(x, y, 0.75, 0.75), 'ink', 0.2, line=0.1)
+    # half a pencil
+    L.shape('M30.500 15.500L40.500 9.500L42.500 12.800L32.500 18.800L30 18.600Z', 'honey', 0.62, line=0.5)
+    L.shape('M40.500 9.500L45 8.800L42.500 12.800Z', 'cream', 0.7, line=0.4)
+    L.stroke('M44.200 9.200L45.100 8.700', 'ink', 0.2, 1.2, 1)
+    # the tea spoon
+    L.shape('M54.500 17.500L63.500 10.800L64.500 12.200L55.800 18.900Q54.300 18.900 54.500 17.500Z', 'steel', 0.62, line=0.45)
+    L.shape('M62.500 9.500Q65.500 6.700 67.800 8.400T65.800 13.200Q62.800 13.700 62.500 9.500Z', 'steel', 0.7, form='dome', line=0.5)
+    # the grey sock
+    L.shape('M10.500 25.500H16.500L16.200 31.500Q21 33 20.500 36Q19 38.200 12.500 37.700Q10 36.500 10.400 32.500Z', 'stone', 0.56, line=0.55, folds=[('M13 27L12.800 34', 1, -0.14)])
+    L.stroke('M10.600 27.400H16.400', 'red_cloth', 0.5, 1.2, 0.9)
+    # the thimble
+    L.shape('M33.500 37.600L34.800 28.500Q37 26 39.200 28.500L40.500 37.600Q37 38.900 33.500 37.600Z', 'brass', 0.6, form='column', grain=90, line=0.55)
+    for y in (30, 32, 34):
+        for x in (35.6, 37.2, 38.8):
+            L.stroke(f'M{x} {y}l0.300 0.200', 'walnut', 0.3, 0.7, 0.7)
+    # the float
+    L.shape(oval(60, 32.500, 4.200, 4.800), 'cream', 0.72, form='dome', line=0.55)
+    L.shape('M55.900 32Q56 27.700 60 27.700T64.100 32Q60 33.800 55.900 32Z', 'red_cloth', 0.56, line=0.4)
+    L.stroke('M60 27.500V25.200M60 37.400V38.300', 'walnut', 0.4, 1, 1)
+    # the marble
+    L.shape(oval(14, 51.500, 4.200, 4.200), 'teal', 0.6, form='dome', line=0.55)
+    L.stroke('M11.500 53Q14 49.500 16.800 51.200', 'cream', 0.8, 1.1, 0.9)
+    L.stroke('M12.200 49.300l0.900 -0.500', 'cream', 0.95, 1, 1)
+    # the spectacles
+    bent(L, 'M35 47.500L36.800 48.500', 'brass', 0.9, 0.3)
+    for x in (32.4, 41.6):
+        bent(L, oval(x, 49.800, 3.400, 3.200), 'brass', 1.1, 0.55)
+    bent(L, 'M35.700 49.200Q37 48 38.300 49.200', 'brass', 1, 0.5)
+    # the bell
+    L.shape('M55.500 53.500Q56.500 52.500 56.700 49.500Q57 45.500 60 45.500T63.300 49.500Q63.500 52.500 64.500 53.500Q60 55.300 55.500 53.500Z', 'brass', 0.62, form='dome', line=0.55)
+    L.shape(oval(60, 55, 1.200, 1.200), 'walnut', 0.4, line=0.4)
+    L.stroke('M58.800 45.300Q60 43.200 61.200 45.300', 'red_cloth', 0.5, 1.2, 1)
+
+
+@lamp('cutlamp', 34, 42, seed=32)
+def _(L, on):
+    """a paper drum on a wooden foot, with little pictures cut out of it"""
+    L.shape('M9 41.500Q9.500 37.800 14.500 37.500H19.500Q24.500 37.800 25 41.500Z', 'walnut', 0.5, form='dome', line=0.6)
+    L.shape('M15.600 38V34H18.400V38Z', 'walnut', 0.42, line=0.4)
+    L.shape('M4.500 8.500Q17 5.800 29.500 8.500L30.500 33Q17 36.200 3.500 33Z', 'lampshade', 0.7 if on else 0.5, form='column', grain=90, line=0.6)
+    L.stroke('M4.500 9.500Q17 6.900 29.500 9.500', 'walnut', 0.46, 1.6, 1)
+    L.stroke('M3.700 32Q17 35.200 30.300 32', 'walnut', 0.4, 1.7, 1)
+    k, v = ('cream', 0.98) if on else ('walnut', 0.34)
+    L.shape('M8.500 24.500Q13 28 18 24.500L19 22.300H7.500Z', k, v, line=0.3 if not on else 0.15)  # a boat
+    L.shape('M12.800 21.300V14.500L17 21.300Z', k, v, line=0.3 if not on else 0.15)
+    L.shape('M24.500 12.200A4 4 0 1 0 27 19A4.600 4.600 0 0 1 24.500 12.200Z', k, v, line=0.3 if not on else 0.15)  # the moon
+    for x, y in ((8, 14), (20.500, 28.600), (26.500, 26)):
+        L.shape(f'M{x} {y - 1.700}L{x + 0.600} {y - 0.500}L{x + 1.800} {y}L{x + 0.600} {y + 0.500}L{x} {y + 1.700}L{x - 0.600} {y + 0.500}L{x - 1.800} {y}L{x - 0.600} {y - 0.500}Z', k, v, line=0.1)
+
+
 @thing('birdhouse', 40, 112, (20, 111.4, 11, 2), seed=14)
 def _(L):
     """a house for birds on a birch pole, with a landing board and a roof of shingles"""

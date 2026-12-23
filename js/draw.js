@@ -656,6 +656,24 @@ STAGE.sheet('landing', {
   every: 0.5,
   paint: c => ASHORE.drawLanding(c),
 });
+/* where a small friend can go, and what is scratched there: behind everybody */
+STAGE.sheet('errands', {
+  flat: true,
+  loose: true,
+  small: true,
+  fine: 1,
+  where(V) {
+    if (player.on !== 'land' || INDOORS.now()) return null;
+    return around(
+      ERRAND.here(V.L, V.R).map(p => [p.x - 30, (p.up ? DECK - p.up : (p.y ?? DECK - 40)) - 62, p.x + 30, (p.up ? DECK - p.up : (p.y ?? DECK - 40)) + 30]),
+      V,
+      40,
+    );
+  }, // prettier-ignore
+  always: () => ERRAND.stirs(-1e9, 1e9),
+  every: 0.06,
+  paint: (c, L, U, R) => onSheet(c, () => ERRAND.draw(c, L, R, time)),
+});
 people('land', () => player.on === 'land');
 /* what a morning left on deck */
 STAGE.sheet('left', {
