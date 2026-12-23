@@ -75,7 +75,9 @@ const PEOPLE = (() => {
 
   /* ---------- the day ---------- */
   const rowNow = q =>
-    ROUTINE[q.id].filter(r => r.at <= world.hour && (!r.page || DAY.state.page)).at(-1) || ROUTINE[q.id][0];
+    MARKET.row(q.id) ||
+    ROUTINE[q.id].filter(r => r.at <= world.hour && (!r.page || DAY.state.page)).at(-1) ||
+    ROUTINE[q.id][0];
   const place = s => (s.house ? TOWN.doors[s.house].x : s.ship ? PARK.LADDER : s.x);
   const free = (x, me) =>
     !lives.some(q => q !== me && !q.spot?.counter && ((outside(q) && Math.abs(q.x - x) < ROOM) || (/walk|wait|leave/.test(q.st) && q.spot && !q.spot.house && Math.abs(q.spot.x - x) < ROOM))); // prettier-ignore
@@ -464,11 +466,13 @@ const PEOPLE = (() => {
 
   /* ---------- everyone, every frame ---------- */
   let last = -1,
+    day = 0,
     page = false;
   /* the clock jumped, or the town comes into sight: everyone to his place */
   function arrive() {
-    const jump = Math.abs(world.hour - last) > 0.3 || page !== DAY.state.page;
+    const jump = Math.abs(world.hour - last) > 0.3 || day !== DAY.state.n || page !== DAY.state.page;
     last = world.hour;
+    day = DAY.state.n;
     page = DAY.state.page;
     if (!jump) return;
     settle();

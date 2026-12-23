@@ -78,8 +78,8 @@ function tapAshore(wx, y, finger) {
       ? null
       : INDOORS.now()
         ? INDOORS.target(wx)
-        : (PARK.target(wx, y) ?? DAY.landTarget(wx, y) ?? TOWN.target(wx, y)),
-    isle = f || INDOORS.now() ? null : ISLE.target(wx, y),
+        : (PARK.target(wx, y) ?? DAY.landTarget(wx, y) ?? MARKET.target(wx, y) ?? TOWN.target(wx, y)),
+    isle = f || INDOORS.now() ? null : (ISLE.target(wx, y) ?? SHELLS.target(wx, y)),
     t = first ?? isle;
   if (q) PEOPLE.hail(q, 9); // he sees you coming, and waits
   if (f)
@@ -97,10 +97,11 @@ function tapAshore(wx, y, finger) {
       (() => {
         const o =
           (t === DAY.STALL.x && DAY.stallOpen() && toSalma()) ||
-          (first == null && ISLE.option(player.x)) || // what was touched goes before what lies next to it
+          (first == null && (ISLE.option(player.x) || SHELLS.option(player.x))) || // what was touched goes before what lies next to it
           INDOORS.option(player.x) ||
           PARK.option(player.x) ||
           DAY.landOption(player.x) ||
+          MARKET.option(player.x) ||
           TOWN.option(player.x) ||
           ISLE.option(player.x);
         if (o) perform(o);

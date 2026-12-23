@@ -253,6 +253,14 @@ A row may say `most`, how far it goes: two swings under one tree must not meet. 
 
 `js/surprise.js`: `plan()` settles the day's two at dawn, also from the day's number: none within five days of the last time, never more than two quiet days. The rainbow is a sheet of its own at half resolution, and it stays with the sky.
 
+`js/shell.js`: like `js/isle.js`: `spots()` (what one can do, and where he stands for it), `option(x)`, `target(x, y)`, `draw()`. `low()` is the tide. The castle belongs to one day: `built()` is 0 on any other.
+
+`js/market.js`: `on()` is true on every seventh day from 17 to 23. While it is, `MARKET.row(id)` takes the place of the person's row in `ROUTINE`. `flash()` starts the light from the sea, `shine()` says how bright it is now; the sheet `beam` in `js/draw.js` paints it above the light of the night.
+
+A room without anybody behind a counter (the hut) is a row of `ROOMS_IN` without `host` and `counter`; `gate()` says where its door is, since it is not one of `TOWN.doors`.
+
+A chapter with `when: () => false` is opened by hand: `STORY.tell('whole')`, or by what somebody says (`percy`). One without `ask` leaves no question behind.
+
 **Tests that need a quiet voyage** use `REPAIRED`: its chapters are told already. Without that, Penny's letter opens over the test.
 
 ## Going ashore

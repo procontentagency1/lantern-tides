@@ -67,6 +67,8 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `swing.js`, `isle.js` | `SWING`: a board on two ropes, for any place. `ISLE`: Gullrest, its axe, trees, bridge, fire |
 | `park.js` | `PARK`: the little park of Lantern Harbor: swings, fountain, the ship on dry land, draughts, everybody's flower bed |
 | `story.js` | `STORY`: talks, the chapters of the first days, the questions in the logbook, the scenes of the second heart |
+| `shell.js` | `SHELLS`: Shell Islet, its tide, the pool, the castle |
+| `market.js` | `MARKET`: the moon market every seventh evening, the light from the sea |
 | `board.js`, `surprise.js` | `BOARD`: notes that ask for something. `SURPRISE`: small things nobody planned |
 | `bag.js`, `friends.js` | `BAG`: sixteen squares, the belt, the thing in his hand. `FRIENDS`: hearts, gifts, everybody's card |
 | `furniture.js` | `FURNITURE`: the same ten pieces in three styles, who sells them, how they are made |
@@ -112,6 +114,8 @@ Shapes, names, and step-by-step recipes are in `docs/CODE.md`. Good to know:
 | A chapter of the story | A row of `CHAPTERS` (`story.js`): `when`, `go`, the question `ask`, and `by` and `with` once it has an answer |
 | A talk | `STORY.play([[who, words], { pick: [[answer, beats], …] }, …], { who, end })`. A second heart: a row of `HEARTS` |
 | A note on the board | A row of `NOTES` (`board.js`), and a word of thanks in `THANKS` |
+| A swap at the market | A row of `SWAPS` (`market.js`). No two rows may make something out of nothing; the test checks |
+| Where somebody stands at the market | `STANDS` (`market.js`) |
 | A surprise | A row of `MORNING` or `LATER` (`surprise.js`) |
 | A gift somebody loves | A word in `WHO` (`friends.js`), and an answer in `SAYS` |
 | A person | A row in `PEOPLE` (`art/kit/people.py`) and ones in `TOWNSFOLK`, `ROUTINE`, and `LINES` (`docs/ART.md`, "People") |

@@ -144,7 +144,9 @@ Cut and rebuilt from the two pictures in `art/sources/`. `npm run art:build` mak
 | Script | Makes |
 |---|---|
 | `world.py`, `town.py` | Sky and far shore, islands. Of the old harbour only the script is left; the town comes from the kit |
-| `extras.py` | Shell Islet. Gullrest comes from the kit now |
+| `extras.py` | Older single pictures. Gullrest and Shell Islet come from the kit now |
+| `shell.py` | Shell Islet: arch, pine, dune, beach, pool at low and high tide, castle in three steps |
+| `market.py` | The two carts and the paper lamps of the moon market |
 | `hero.py` | The hero's parts and joints: `img/hero.webp`, `js/hero-art.js` |
 
 ## People

@@ -55,8 +55,8 @@ const DAY = (() => {
     [-7340, 'mushroom'],
     [-7930, 'wood'],
     [7480, 'glass'],
-    [7660, 'clam'],
-    [7830, 'scrap'],
+    [7985, 'clam'],
+    [8232, 'scrap'],
     [-7056, 'mushroom'], // new ones go last: a voyage remembers them by their number
   ].map(([x, k], id) => ({ id, x, k }));
   const CRATE = 380; // ship-local x of the shipping crate

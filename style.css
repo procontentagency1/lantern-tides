@@ -1710,6 +1710,16 @@ body.talking #voyage {
 .note.old {
   opacity: 0.6;
 }
+.deal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px;
+  border-bottom: 1px solid #4a2c1f26;
+}
+.deal .plank {
+  margin-left: auto;
+}
 .asks li {
   margin-bottom: 9px;
 }

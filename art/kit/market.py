@@ -99,6 +99,8 @@ for n_, m_ in (('m_lamp', 'lampshade'), ('m_lamp2', 'orange'), ('m_lamp3', 'blos
     apart(n_, -11, 0, 11, 25, 83)(_)
 
 
+SHARP |= {'m_swap': 1.6, 'm_flowers': 1.6}
+
 if __name__ == '__main__':
     k = float(next((a[2:] for a in sys.argv if a.startswith('k=')), 2))
     o = Image.new('RGB', (int(440 * k), int(170 * k)), (120, 150, 190))

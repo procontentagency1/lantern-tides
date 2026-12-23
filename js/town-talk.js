@@ -13,6 +13,8 @@ const LINES = {
   marisol: {
     first: 'You stand like Wren. As if the floor might move. Coffee?',
     say: [
+      ['There was wood before my door, tied the way Wren tied it. I was cutting onions, that is all.', { did: 'wood' }],
+      ['A market at night! I closed early and walked ten steps to shop somewhere else.', { fair: 1 }],
       ['Seeds before noon, gossip after. I run a strict shop.'],
       ['An hour with my feet up, and nobody asks me the price of anything.', { at: 'park' }],
       ['That bench has heard more secrets than I have. And I have heard plenty.'],
@@ -60,6 +62,8 @@ const LINES = {
   tobi: {
     first: 'Hm. Wren’s boat. She was quieter with him.',
     say: [
+      ['Good wood, this winter. Good knot. Hm.', { did: 'wood' }],
+      ['I came to look at the axles of the carts. I am still looking.', { fair: 1 }],
       ['Wood tells you. People mostly don’t.'],
       ['That slide. My father built it. I only built it again.', { at: 'park' }],
       ['Measure twice. Drink the coffee. Measure again.'],
@@ -105,6 +109,8 @@ const LINES = {
   edda: {
     first: 'You have your grandfather’s ears. He did not use them much either.',
     say: [
+      ['Firewood on my step. I know every hand in this town, and I shall say nothing.', { did: 'wood' }],
+      ['I was young at the first of these. The lamps were the same. So was Otto.', { fair: 1 }],
       ['Seventy-one years on this quay, and the pigeons still do not greet me.'],
       ['Wren still owes me a book. I have stopped charging by the day.'],
       ['Sit straight. The sea is looking.'],
@@ -140,6 +146,8 @@ const LINES = {
   otto: {
     first: 'Welcome to the quay! I am Otto. Mind the third stone. No, the other third.',
     say: [
+      ['Wood! For me! Nobody saw a thing! I asked everybody, twice!', { did: 'wood' }],
+      ['I have had supper three times! It is that kind of evening!', { fair: 1 }],
       ['Penny’s mail boat is late, so I carry everybody else’s things.'],
       ['Edda has me where she wants me. It is very comfortable here.', { at: 'park', near: 'edda' }],
       ['Sit, sit! Nobody ever carried a thing while sitting. I have tried.', { at: 'park' }],
@@ -173,6 +181,7 @@ const LINES = {
   ivy: {
     first: 'Oh! A garden with a boat under it. I’m Ivy. I have been admiring it all day.',
     say: [
+      ['Seeds like a full moon. So do I. We have talked about it.', { fair: 1 }],
       ['The blossom tree sells nothing. It is still my best colleague.'],
       ['Everybody’s bed is the only one that is never lonely.', { at: 'park' }],
       ['The wisteria is older than the quay. They built the quay round her manners.', { at: 'park' }],
@@ -206,6 +215,8 @@ const LINES = {
   percy: {
     first: 'Percy, Beacon Guild. Have you an appointment? No? Splendid. Nobody has.',
     say: [
+      ['One bundle, unsigned. I have opened a file, and I have left it empty.', { did: 'wood' }],
+      ['Two carts, fifteen lamps. All permitted. I permitted them.', { fair: 1 }],
       ['Form eleven is for lamps. Form twelve is for finding form eleven.'],
       ['I came to read. I have read this sentence nine times. The water is better written.', { at: 'park' }],
       ['A busy day at the Guild. I have sharpened every pencil.'],
@@ -238,6 +249,7 @@ const LINES = {
   rosa: {
     first: 'You are new, so the first cup is mint. I’m Rosa. Everyone’s first is mint.',
     say: [
+      ['Nobody drinks tea tonight. They all hold a bowl. I hold one, too.', { fair: 1 }],
       ['Tea takes its time here. So does Percy.'],
       ['All day I pour. Here it pours itself.', { at: 'park' }],
       ['The kettle hums in G. Percy checked.'],
@@ -269,6 +281,7 @@ const LINES = {
   salma: {
     first: 'Salma. The first bowl is free. The second one costs a story.',
     say: [
+      ['Tonight everybody is out. I like to hear it from one side.', { fair: 1 }],
       ['I used to cook here. Now I walk past and pretend it is a fence.', { page0: 1 }],
       ['There is dust on my ladle. Do not look at my ladle.', { page0: 1 }],
       ['Marisol says somebody will light a stove again. She has said so for years.', { page0: 1 }],
@@ -302,6 +315,8 @@ const LINES = {
   mira: {
     first: 'Stand very still. No, stiller. ...There. Now she likes you. I am Mira.',
     say: [
+      ['He found a log to sleep on. Ours has your knot in it. I did not tell.', { did: 'wood' }],
+      ['It is loud. I stand here at the edge, where it is only bright.', { fair: 1 }],
       ['The grey one is not hiding. He is just early for bed.', { h: [15, 26] }],
       ['You walk softly. Somebody taught you, or you were a small brother.'],
       ['Marisol talks to the cat when she thinks I have left.'],
@@ -334,6 +349,7 @@ const LINES = {
   bas: {
     first: 'I’m Bas. I want to ride the boat too! Not far. Only to the end of the sea.',
     say: [
+      ['I counted the lamps. Then the moon. Sixteen.', { fair: 1 }],
       ['This is the Admiral. She is a boat and also my friend.'],
       ['I did not put a sticker on your door. Which door? No door.'],
       ['Crabs walk sideways because forwards is too easy.'],
@@ -368,6 +384,7 @@ const LINES = {
   kiki: {
     first: 'I’m Kiki. Race you to the pump! Ready, set, I won.',
     say: [
+      ['Swap you! Whatever you have! ...No, not that.', { fair: 1 }],
       ['Rule one: I start. Rule two: I count. Rule three is secret.'],
       ['I am older than Bas. Four minutes. That is a lot when you are waiting.'],
       ['Nobody has beaten my record for standing still. It is nine.'],
@@ -460,6 +477,7 @@ const TALK = (() => {
     hearts: (v, q) => FRIENDS.at(q.id, v),
     axe: () => DAY.state.axe,
     bridge: () => DAY.state.isle?.bridge,
+    fair: () => MARKET.on(),
     page0: () => !DAY.state.page,
     told: (v, q) => !!STORY.memory(q.id),
     did: v => STORY.did(v),

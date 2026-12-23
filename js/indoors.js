@@ -34,6 +34,17 @@ const INDOORS = (() => {
       ],
     },
   }; // prettier-ignore
+  /* Grandpa Wren's hut on Gullrest: nobody sells anything. gate: where its door is, for a house that is not in the town */
+  ROOMS_IN.hut = {
+    x0: 44000, door: 464, at: 280, guests: [], lamp: [110, 130, 190], part: 'net', open: [0, 26], step: 'wood', free: '', gate: () => ISLE.HUT, walk: 420,
+    spots: [
+      note(62, 'Look at the drawing', 'The coast, with every lamp on it. One more, far out at sea, where there is nothing.'),
+      { x: 116, s: 'Sit by the stove', act: 'sit', f: () => STORY.stove() },
+      note(151, 'Look between the boards', 'From here he could see the harbor. All of it, and every chimney.'),
+      { x: 280, s: 'Read the names', f: () => STORY.wood() },
+      note(390, 'Look at the coat', 'In the pocket: a pencil, a beech nut, and a list of who likes birch and who likes oak.'),
+    ],
+  }; // prettier-ignore
   for (const [n, r] of Object.entries(ROOMS_IN)) Object.assign(r, { n, x1: r.x0 + WIDE });
   const list = Object.values(ROOMS_IN),
     now = () =>
@@ -62,6 +73,7 @@ const INDOORS = (() => {
         const x = free.shift();
         seat(q, r, x, x < r.at ? 1 : -1, DECK - 4);
       }
+    if (!host) return;
     if ((atOnce && !r.free) || (host.st === 'in' && host.inside === r.n)) seat(host, r, r.at, 1, DECK - 9);
     else if (!r.free) late = 0.4; // she saw him go in
   }
@@ -76,7 +88,7 @@ const INDOORS = (() => {
   function update(dt) {
     const r = now();
     if (door) {
-      const d = TOWN.doors[door];
+      const d = TOWN.doors[door] || {};
       d.by = 'hero';
       d.open = Math.min(1, d.open + dt * 3.4);
     }
@@ -103,11 +115,10 @@ const INDOORS = (() => {
     door = n;
     SOUND.play('door_open');
     ASHORE.through(() => {
-      TOWN.doors[n].by = null;
-      TOWN.doors[n].open = 0;
+      if (TOWN.doors[n]) Object.assign(TOWN.doors[n], { by: null, open: 0 });
       door = null;
       Object.assign(player, { x: r.x0 + r.door, dir: r.at > r.door ? 1 : -1 });
-      travel({ land: r.x0 + r.at + (r.door < r.at ? -44 : 44) }); // straight to the counter
+      travel({ land: r.x0 + (r.walk ?? r.at + (r.door < r.at ? -44 : 44)) }); // straight to the counter
     });
   }
   function leave() {
@@ -115,7 +126,7 @@ const INDOORS = (() => {
     if (!r || fadeAction) return;
     SOUND.play('door_open');
     ASHORE.through(() => {
-      const d = TOWN.doors[r.n];
+      const d = TOWN.doors[r.n] || { x: r.gate() };
       d.open = 1; // it falls shut behind him
       Object.assign(player, { x: d.x, dir: 1 });
       SOUND.play('door_shut', { vol: 0.6 });
@@ -130,7 +141,7 @@ const INDOORS = (() => {
   }); // prettier-ignore
 
   /* ---------- what can be done ---------- */
-  const seller = r => guests.find(q => q.id === r.host);
+  const seller = r => r.host && guests.find(q => q.id === r.host);
   function spots(r) {
     const L = [{ x: r.door, s: 'Leave', act: 'leave', f: leave }, ...r.spots];
     if (!seller(r) && r.free) L.push({ x: r.at, s: r.free, f: () => DAY.people.trade(r.host, true) });

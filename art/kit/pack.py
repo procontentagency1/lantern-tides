@@ -128,7 +128,7 @@ def furniture(P):
     sheet = np.zeros((y + row, WIDE, 4), np.uint8)
     for n, (x, y, w, h, *_) in at.items():
         sheet[y : y + h, x : x + w] = cut[n][0]
-    save(sheet, 'decor', 87)
+    save(sheet, 'decor', 82)
     with open(os.path.join(ROOT, 'js', 'decor-art.js'), 'w') as f:
         f.write(
             '/* made by art/kit/pack.py. at: [x, y, width, height on the sheet, width, height in the world, where the picture starts beside and above the thing];\n'
@@ -234,7 +234,7 @@ def main():
         z = frame(P['o_' + n])  # the painted sky has one pixel per unit
         save(np.array(Image.fromarray(z).resize((z.shape[1] // PIXELS, z.shape[0] // PIXELS), Image.LANCZOS)), n)
     for r in indoors.ROOMS:
-        save(leaves['indoor_' + r], 'indoor_' + r, 86)
+        save(leaves['indoor_' + r], 'indoor_' + r, 76 if r == 'hut' else 86)
         if r in indoors.COUNTER:
             save(frame(leaves[f'indoor_{r}_front']), f'indoor_{r}_front', 88)
     save(np.array(far.paint()), 'far', 84)

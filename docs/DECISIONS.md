@@ -110,6 +110,13 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Bab cerita terbuka karena apa yang sudah dilakukan, bukan tanggal, paling banyak satu sehari | Pemain lambat tidak ketinggalan. Simpanan lama tidak kebanjiran |
 | Tobi tidak pernah naik kapal; Otto yang mengangkut kompor | Jadi pertanyaan yang jawabannya ada di hati ke-2 Tobi |
 | Papan hanya meminta barang yang pernah dimiliki, dan catatan yang lewat hilang tanpa hukuman | Selalu bisa dipenuhi, tidak jadi kewajiban |
+| Gubuk Kakek berisi kayu musim dingin untuk seluruh kota, diantar diam-diam | Rahasia yang hangat, dan nyata. Pemain boleh meneruskannya, sekali |
+| Percy yang menjaga tungku tetap menyala | Orang yang paling kaku ternyata yang paling setia |
+| Pasar purnama tiap hari ke-7 jam 17 sampai 23, tanpa permainan taruhan dan tanpa permohonan | Alasan pulang ke kota seminggu sekali. Tukar-menukar memberi guna pada barang berlebih |
+| Benih setengah harga paling banyak 8 per malam | Tetap terasa istimewa, tidak merusak harga di toko Marisol |
+| Air surut sebelum jam 12 dan setelah jam 18 | Mudah diingat, dan pemain yang datang siang tahu kapan kembali |
+| Siapa yang menjawab lentera Pip dibiarkan terbuka | Pertanyaan yang membawa ke babak 2 |
+| Gambar Breakwater dan Fernwick lama dimampatkan lebih kuat | Memberi tempat di `img/`. Breakwater dilukis ulang di 2a |
 | Permintaan papan memberi 150 poin hati | Lebih dari hadiah biasa, karena jarang dan harus dicari |
 | Warung Salma tutup jam 22:00 | Dia sekarang orang sungguhan yang juga pulang |
 | Pelangi berdiri di sisi lain dari matahari | Begitu di alam, dan tidak bertabrakan di gambar |

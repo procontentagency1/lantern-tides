@@ -208,15 +208,123 @@ const STORY = (() => {
         );
       },
       ask: 'Where is the other half of the map?',
+      hint: 'At the torn edge there are small shells, drawn one by one, and the words “low tide”.',
+      by: 'whole',
+      with: 'In the pool on Shell Islet, where only somebody who sits down would find it.',
+    },
+    whole: {
+      when: () => false, // js/shell.js finds it
+      go() {
+        SOUND.play('dish');
+        DAY.open(
+          `<h2>The other half</h2><div class="find">${DAY.icon('map', 96)}</div><p>It was rolled up in a bottle, under a stone in the pool. The two halves fit. Now one can read the whole line: “Gullrest. The hut. Lift the door a little, it is stiff.”</p><p class="quote">On the back: “If you found this, you sat down for a minute. Good. W.”</p>`, // prettier-ignore
+          null,
+          'To the hut',
+        );
+      },
+      ask: 'What does Grandpa’s key open?',
+      hint: 'His hut stands on the beach of Gullrest.',
+      by: 'hut',
+      with: 'His hut. In it a winter’s wood for every house in town, a name on each bundle.',
+    },
+    hut: {
+      when: () => INDOORS.now()?.n === 'hut' && !fadeAction && !trip && $('modal').hidden,
+      go() {
+        play([
+          ['', 'Wood, up to the ceiling. Nine bundles, and on each of them a name.'],
+          ['', 'A page is pinned to the rack, in Grandpa’s hand.'],
+          ['', '“One each before the first frost. I go round at night. By day they would thank me.”'],
+          ['', '“Then I would have to say something. W.”'],
+          ['', 'So that is what he needed all the wood for. ...The stove is warm. Somebody was here today.'],
+        ]);
+      },
+      ask: 'Who keeps Wren’s stove warm?',
+      hint: 'Somebody who counts everything, even firewood.',
+      by: 'percy',
+      with: 'Percy. There is a form for it: “Fire, one, small. Reason: so that the wood stays dry.”',
+    },
+    percy: { when: () => false },
+    wood: {
+      when: () => early() && DAY.state.shell?.round && DAY.state.n > DAY.state.shell.round,
+      go() {
+        for (const id of Object.keys(FRIENDS.WHO)) if (FRIENDS.rec(id).met) FRIENDS.add(id, 60);
+        toast('Nine doors, nine bundles of wood. Nobody knows who it was. Everybody has a guess.', 5);
+      },
+    },
+    light: {
+      when: () => early() && MARKET.on() && world.hour >= 20.5 && player.on === 'land' && TOWN.near() && !INDOORS.now() && DAY.state.pip.st === 3 && !trip, // prettier-ignore
+      go() {
+        play(
+          [
+            ['', 'Pip has climbed onto the edge of the quay. He lifts his lantern, once, twice, three times.'],
+            () => MARKET.flash(),
+            ['', 'And far out, where there is no island on any map, something answers. Once. Twice. Three times.'],
+            ['', 'Behind you they are laughing about something. Nobody else has seen it.'],
+            { pick: [['Wave back', [['', 'You wave. It stays dark. But Pip pats your shoe, as if that had been the right thing.']]], ['Ask Pip', [['', 'He looks at you, then at the sea, then at you. If he could write, this would be a long letter.']]]] }, // prettier-ignore
+          ],
+          {},
+        );
+      },
+      ask: 'Who answered Pip’s lantern?',
+      hint: 'On the wall of Wren’s hut the coast has one lamp too many.',
     },
     song: {
       when: () => false, // Salma tells it: see speaks()
       ask: 'Who sings under the Breakwater cliff?',
     },
   };
+  function tell(k) {
+    if (did(k)) return;
+    done(k);
+    CHAPTERS[k].go();
+    updateHud();
+  }
+  /* in the hut: the warm stove, once a day, and the names */
+  function stove() {
+    const s = (DAY.state.shell ??= {});
+    if (s.warm === DAY.state.n) return PEOPLE.sign(player.x, 'Still warm. The pot is empty, but it smells of radish.');
+    s.warm = DAY.state.n;
+    DAY.state.energy = Math.min(DAY.ENERGY, DAY.state.energy + 8);
+    PEOPLE.sign(player.x, 'One chair, one cup. You sit until your hands are warm. 8 energy.');
+    updateHud();
+    saveGame();
+  }
+  function wood() {
+    const s = (DAY.state.shell ??= {});
+    if (s.round) return PEOPLE.sign(player.x, 'Behind the nine there were nine more. He had cut for two winters.');
+    play([
+      ['', 'Marisol, Tobi, Salma. Edda, Otto, Rosa. Ivy, Percy, Mira. The knots are all the same.'],
+      ['', 'Nobody has carried them round since he left.'],
+      {
+        pick: [
+          [
+            'Carry them round tonight',
+            [
+              () => (s.round = DAY.state.n),
+              ['', 'You stack them by the door. Tonight, when the windows are dark. Nobody will see you.'],
+            ],
+          ],
+          ['Leave them for now', [['', 'They have waited a long time. They can wait a little longer.']]],
+        ],
+      },
+    ]);
+  }
   /* what somebody has to tell before anything else: true if he did */
   function speaks(q) {
     if (talk) return true;
+    if (q.id === 'percy' && did('hut') && !did('percy')) {
+      play(
+        [
+          ['', 'You ask about the stove in the hut. Percy looks at his papers for a while.'],
+          ['percy', 'There is a form for that. “Fire, one, small. Reason: so that the wood stays dry.”'],
+          ['percy', 'I file it on Mondays. I also approve it. It is quite in order.'],
+          { pick: [['You row out there every week?', [['percy', 'Twice in winter. Do not write that down.']]], ['Does anybody know?', [['percy', 'The file knows. It has never said a word.']]]] }, // prettier-ignore
+          ['percy', 'He left a bundle at my door every year. No receipt. I have been trying to give him one.'],
+        ],
+        { who: q, end: () => (done('percy'), FRIENDS.add('percy', 100)) },
+      );
+      return true;
+    }
     if (wants(q.id)) return heart(q.id);
     if (q.id === 'salma' && DAY.state.page && !did('song') && DAY.state.n >= 4 && FRIENDS.rec('salma').met) {
       play(
@@ -235,9 +343,9 @@ const STORY = (() => {
 
   /* the logbook's page of questions */
   function page() {
-    const L = Object.entries(CHAPTERS).filter(([k]) => did(k));
+    const L = Object.entries(CHAPTERS).filter(([k, q]) => did(k) && q.ask);
     if (!L.length) return '<p class="quote">Nothing to wonder about yet. Give it a day.</p>';
-    return `<ul class="asks">${L.map(([k, q]) => `<li class="${q.by && did(q.by) ? 'ok' : ''}"><b>${q.ask}</b>${q.by && did(q.by) ? `<br><small>${q.with}</small>` : ''}</li>`).join('')}</ul>`;
+    return `<ul class="asks">${L.map(([k, q]) => `<li class="${q.by && did(q.by) ? 'ok' : ''}"><b>${q.ask}</b>${q.by && did(q.by) ? `<br><small>${q.with}</small>` : q.hint ? `<br><small>${q.hint}</small>` : ''}</li>`).join('')}</ul>`;
   }
   /* what the star on the screen says once the first page is done, or null */
   function goal() {
@@ -246,6 +354,11 @@ const STORY = (() => {
       return DAY.stallOpen()
         ? 'Salma has heard something. Ask her'
         : 'Salma has heard something. Her stall opens at 17:00';
+    if (MARKET.day() && world.hour < 23) return MARKET.on() ? 'The moon market is open, before the Guild' : 'Moon market tonight, from 17:00'; // prettier-ignore
+    if (did('map') && !did('whole'))
+      return SHELLS.low() ? 'Low tide: look into the pool on Shell Islet' : 'Shell Islet at low tide, from 18:00 or before noon'; // prettier-ignore
+    if (did('whole') && !did('hut')) return 'Grandpa’s key: his hut on Gullrest';
+    if (did('hut') && !did('percy')) return `Somebody warms Wren’s stove. Ask Percy, ${PEOPLE.where('percy')}`;
     const id = Object.keys(HEARTS).find(wants);
     if (id) return `${FRIENDS.name(id)} would like to talk, ${PEOPLE.where(id)}`;
     return BOARD.goal();
@@ -262,8 +375,8 @@ const STORY = (() => {
     }
     if (HERO.busy() || PIP.showing) return;
     for (const [k, q] of Object.entries(CHAPTERS))
-      if (!did(k) && (k === 'shadow' || last !== DAY.state.n) && q.when()) {
-        if (k !== 'shadow') last = DAY.state.n;
+      if (!did(k) && (/shadow|hut|light/.test(k) || last !== DAY.state.n) && q.when()) {
+        if (k !== 'shadow' && k !== 'hut') last = DAY.state.n;
         done(k);
         q.go();
         updateHud();
@@ -273,6 +386,9 @@ const STORY = (() => {
   el().onclick = tap;
   return {
     play,
+    tell,
+    stove,
+    wood,
     tap,
     speaks,
     wants,

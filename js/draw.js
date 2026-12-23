@@ -147,14 +147,16 @@ STAGE.sheet('quay', {
   margin: 0.1,
   where: V =>
     inSight(V).length
-      ? across(DECK - (ISLE.near() ? 400 : PARK.near() ? 212 : 170), ISLE.near() ? SHORE + 4 : DECK + 12)
+      ? across(DECK - (ISLE.near() ? 400 : PARK.near() || MARKET.on() ? 212 : 170), ISLE.near() ? SHORE + 4 : DECK + 24)
       : null, // whole trees stand on Gullrest
-  key: () => DAY.state.n + '' + DAY.state.page,
+  key: () => DAY.state.n + '' + DAY.state.page + MARKET.on() + SHELLS.low() + SHELLS.built(),
   every: 0.066,
   always: () => ISLE.near() && ISLE.moving(),
   paint(c, L, U, R) {
     TOWN.draw(c, L, R, time);
     ISLE.draw(c, L, R, time);
+    SHELLS.draw(c, L, R, time);
+    MARKET.draw(c, L, R, time);
     PARK.draw(c, L, R, time);
     DAY.drawLand(c, L, R, time);
   },
@@ -221,7 +223,7 @@ STAGE.sheet('counter', {
   flat: true,
   where() {
     const r = INDOORS.now();
-    if (!r) return null;
+    if (!r?.counter) return null;
     const [x, y, w, h] = INDOORS.front(r).box;
     return { x0: x - 2, y0: y - 2, x1: x + w + 2, y1: y + h + 2, dx: x, dy: y };
   },
@@ -876,10 +878,43 @@ function paintLight(c, L, U, R, B) {
     for (const [x, y] of ISLE.A.lamps) if (!hidden(x, y)) lamp(x, y, 72, n);
     for (const [x, y] of ISLE.lamps()) if (!hidden(x, y)) lamp(x, y, 190, n);
   }
+  if (MARKET.on()) for (const [x, y] of MARKET.lamps()) if (!hidden(x, y)) lamp(x, y + 14, 88, n);
+  if (MARKET.shine()) pool(R - 60, SHORE - 60, 1300, 620, n * MARKET.shine());
   if (DAY.stallOpen()) for (const d of [-46, 0, 46]) lamp(DAY.STALL.x + d, DECK - 95, 70, n);
 }
 
 /* ---------- what shines by itself, on top of the light ---------- */
+/* the light from the sea sweeps over the water and the houses, before everything (js/market.js) */
+STAGE.sheet('beam', {
+  small: true,
+  loose: true,
+  res: 0.25,
+  margin: 0,
+  where: () => (MARKET.shine() > 0.01 ? across(180, SHORE + 90) : null),
+  every: 0.05,
+  key: () => Math.round(MARKET.shine() * 30),
+  paint(c, L, U, R) {
+    const a = MARKET.shine(),
+      ray = c.createLinearGradient(R, 0, L, 0),
+      tall = R - L;
+    ray.addColorStop(0, `rgba(255,244,205,${0.85 * a})`);
+    ray.addColorStop(0.5, `rgba(255,238,190,${0.42 * a})`);
+    ray.addColorStop(1, 'rgba(255,236,190,0)');
+    c.fillStyle = ray;
+    for (const w of [0.16, 0.11, 0.06]) {
+      c.globalAlpha = 0.45;
+      c.beginPath();
+      c.moveTo(R, SHORE - 66);
+      c.lineTo(L, SHORE - 90 - tall * w);
+      c.lineTo(L, SHORE - 40 + tall * w * 0.5);
+      c.lineTo(R, SHORE - 50);
+      c.fill();
+    }
+    c.globalAlpha = a * 0.9;
+    c.drawImage(lightPool, R - 170, SHORE - 230, 340, 340);
+    c.globalAlpha = 1;
+  },
+});
 STAGE.sheet('stars', {
   flat: true,
   small: true,

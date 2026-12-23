@@ -4,6 +4,15 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Shell Islet is a place of its own now.** Painted anew: a white stone arch, an old leaning pine, a beach full of shells. The sea goes out before noon and again in the evening, and leaves a pool behind. Put your feet in it once a day for 6 energy.
+- **A sand castle** in three touches. By the next morning the sea has moved in.
+- **The other half of the map** is somewhere on that beach, and the key at last has a door: Grandpa Wren's hut on Gullrest. Inside it is written what he needed so much wood for.
+- **The stove in the hut is warm** every day. Somebody in town knows why. Sit by it once a day for 8 energy.
+- **The moon market.** Every seventh evening, from five to eleven, two carts stand before the Guild under paper lamps, and the whole town is out. Kiki and Bas swap things, Ivy sells seeds at half the price.
+- Late on such an evening Pip does something odd at the edge of the quay, and he is answered.
+- Questions in the logbook that are still open now carry a hint. The star tells when the tide is out and when the market opens.
+- 23 new lines in the town.
+
 - **The story of the first seven days, first half.** Something large passes under the boat. Penny leaves a letter. Pip drags in half a map with a key. Salma has heard somebody sing under a cliff. What nobody can answer yet stands on a new page of the logbook, **Questions**.
 - **Real talks.** A sign with a face; touch anywhere to go on, and now and then choose an answer. The clock waits meanwhile.
 - **Two people more:** Salma, now behind her own stall and out and about before it opens, and Mira from the upturned boat, who knows every animal in the harbor. More than fifty new lines, six new talks between neighbours.

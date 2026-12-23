@@ -58,8 +58,10 @@ function nearbyAction() {
         INDOORS.option(player.x) ||
         PARK.option(player.x) ||
         DAY.landOption(player.x) ||
+        MARKET.option(player.x) ||
         TOWN.option(player.x) ||
-        ISLE.option(player.x),
+        ISLE.option(player.x) ||
+        SHELLS.option(player.x),
       q = PEOPLE.near(player.x, INDOORS.now() ? 58 : 34) || (!o && PEOPLE.near(player.x, 34, true));
     /* somebody stands here too: he goes first, unless the hero is right in front of the thing */
     if (q && (INDOORS.now()?.host === q.id || !(o && (o.far ?? 20) < Math.abs(q.x - player.x) - 6)))

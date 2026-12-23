@@ -36,6 +36,9 @@ const SCENES = {
   talk: { n: 'Something on their mind', icon: 'heart', say: 'Two hearts with everybody, half past five. A heart hangs over whoever wants to talk: Marisol, Tobi, Salma, Mira.', hour: 17.5, at: 'square', life: () => ({ n: 6, kitchen: 3, gift: true, page: true, dishes: ['broth', 'soup', 'stew'], folk: MET(520), seen: { ...AFTER_START.seen, salma: 1 }, story: { did: { shadow: 1, penny: 2, map: 3 }, told: {} } }) }, // prettier-ignore
   shadow: { n: 'Something under the boat', icon: 'claw', say: 'The first time out on the open sea.', hour: 10, at: 'helm', life: () => ({ n: 1 }), sky: { x: 4200, v: 260, call: [] } }, // prettier-ignore
   rainbow: { n: 'Six surprises: the rainbow', icon: 'star', say: 'Early afternoon. Touch it. The others: mushrooms on deck, a gull, Pip in the pot, a bottle, dolphins.', hour: 14.1, at: 'deck', life: () => ({ n: 4, energy: 30, sur: { day: 4, am: '', pm: 'rainbow', met: {}, quiet: 0 } }) }, // prettier-ignore
+  pool: { n: 'The other half of the map', icon: 'map', say: 'Shell Islet at low tide. Look into the pool, put your feet in, build a castle; then the hut on Gullrest.', hour: 9, at: 'shell', life: () => ({ n: 4, kitchen: 3, energy: 30, story: { did: { shadow: 1, penny: 2, map: 3 }, told: {} } }) }, // prettier-ignore
+  hut: { n: 'Wren’s hut', icon: 'log', say: 'The key fits. Go in, read the names, sit by the stove. Then ask Percy.', hour: 10, at: 'gullrest', life: () => ({ n: 5, kitchen: 3, energy: 30, folk: MET(), story: { did: { shadow: 1, penny: 2, map: 3, whole: 4 }, told: {} } }) }, // prettier-ignore
+  market: { n: 'The moon market', icon: 'glass', say: 'Every seventh evening. Swap, buy seeds, talk to everyone, and wait by the water until half past eight.', hour: 18.6, at: 'guild', life: () => ({ n: 7, kitchen: 3, gift: true, page: true, dishes: ['broth', 'soup', 'stew'], coins: 200, inv: { kelp: 9, clam: 6, wood: 9, scrap: 6, mushroom: 6, glass: 4, radish: 5, log: 5 }, folk: MET(100), seen: { ...AFTER_START.seen, salma: 1 }, story: { did: { shadow: 1, penny: 2, map: 3, song: 5 }, told: {} } }) }, // prettier-ignore
   axe: { n: 'The axe in the stump', icon: 'axe', say: 'Gullrest, the beach. Pull the axe out, fell the two trees on this side, and mend the bridge.', hour: 9, at: 'gullrest', life: () => ({ n: 3, kitchen: 3 }) }, // prettier-ignore
   bridge: { n: 'The mended bridge', icon: 'log', say: 'The wood is open: fell a tree, plant a nut in the bare earth, look into the nest, sit on the swing and touch it as it goes forward.', hour: 9, at: 'wood', life: () => ({ n: 5, kitchen: 3, axe: 1, inv: { nut: 2, wood: 2 }, isle: { bridge: 1, t: { 1: [3], 3: [2], 0: [4] } } }) }, // prettier-ignore
   camp: { n: 'A fire on the beach', icon: 'wood', say: 'Evening at Gullrest. Light the fire and sit down on a log.', hour: 19.6, at: 'gullrest', life: () => ({ n: 5, kitchen: 3, inv: { wood: 2 } }) }, // prettier-ignore
@@ -80,7 +83,8 @@ const PLACES = () => {
         dock: portX(PORTS.find(q => q.img === 'gullrest')),
         over: 1,
       },
-      shell: isle('Shell Islet'),
+      shell: { n: 'Shell Islet', land: SHELLS.X(440), dock: portX(PORTS.find(q => q.img === 'shell')) },
+      hut: { n: 'Wren’s hut, inside', land: 44400, dock: portX(PORTS.find(q => q.img === 'gullrest')) },
       breakwater: isle('The Breakwater'),
     },
   };

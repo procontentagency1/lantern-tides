@@ -311,7 +311,7 @@ def _(L):
 
 
 ORDER_ = ['arch', 'dune', 'tree', 'ground']
-SHARP |= {'shell_ground': 1.5, 'shell_arch': 1.5, 'shell_dune': 1.5}
+SHARP |= {'shell_ground': 1.5, 'shell_arch': 1.5, 'shell_dune': 1.5, 'shell_tree': 1.6}
 
 
 def shell_game():

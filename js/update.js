@@ -24,6 +24,7 @@ function update(dt) {
   ASHORE.update(dt);
   TOWN.update(dt);
   ISLE.update(dt);
+  MARKET.update(dt);
   PARK.update(dt);
   INDOORS.update(dt);
   PEOPLE.update(dt);

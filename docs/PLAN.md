@@ -28,7 +28,7 @@
 | **Rilis 1b: turun ke darat** | 🔨 1b1 **live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP |
 | **Rilis 1b2: Gullrest, kapak, tas, hadiah, hati** ✅ | Selesai dibangun 23 Des 2026, di cabang `claude/living-town`, belum di situs |
 | **Rilis 1b3: kota untuk bersantai** ✅ | Selesai dibangun 23 Des 2026, di cabang `claude/living-town`, belum di situs |
-| **Rilis 1c: cerita hari 1–7** | 🔨 1c1 selesai dibangun 23 Des 2026, di cabang. 1c2 berikutnya. Lembarnya di bawah |
+| **Rilis 1c: cerita hari 1–7** | ✅ 1c1 dan 1c2 selesai dibangun 23 Des 2026, di cabang, menunggu dinilai Ardy. Lembarnya di bawah |
 | **Rilis 1b1b: gerakan dan Sail here** | ✅ **Live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP |
 | **Rilis 1b1c: kota hidup** | 🔨 Selesai dibangun 23 Desember 2026. Menunggu Ardy menilai gambar dan kalimatnya, belum live |
 | **Rilis 1b1d: masuk ke bangunan** | 🔨 Selesai dibangun 23 Desember 2026: toko Marisol dan bengkel Tobi, berbelanja di dalam. Belum live |
@@ -421,6 +421,8 @@ Disetujui lewat urutan babak 1 dan perintah Ardy, 23 Desember 2026, untuk terus 
 | **Shell Islet dilukis ulang** | Pantai pasir, kolam pasang untuk merendam kaki, istana pasir. Setengah peta yang lain ada di kolam saat surut |
 | **Gubuk Kakek** | Dibuka dengan kunci di peta. Di dalamnya terjawab untuk siapa kayu sebanyak itu |
 | **Pasar bulan purnama** | Hari ke-7 dan tiap tujuh hari: kios, lentera, semua warga. Malamnya ada cahaya dari laut yang membalas lentera Pip |
+
+**Jadinya:** setengah peta di kolam (`whole`) → kunci → gubuk (`hut`) → Percy (`percy`) → kayu diantar malam-malam (`wood`). Terpisah dari itu, cahaya dari laut di malam pasar (`light`), yang sengaja belum terjawab.
 
 **Tidak termasuk:** kucing (2d), gudang Breakwater dan suar (2b), papan pesanan besar (2b), musik (butuh telinga orang, dicatat di HANDOFF).
 

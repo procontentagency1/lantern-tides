@@ -215,7 +215,9 @@ const ISLE = (() => {
     };
   function spots() {
     const L = [
-      { x: HUT, s: 'Try the door', f: () => (SOUND.play('wood', { vol: 0.7 }), say('Locked, and the key is not under the mat. There is no mat.', HUT)) }, // prettier-ignore
+      STORY.did('whole')
+        ? { x: HUT, s: STORY.did('hut') ? 'Go into the hut' : 'Unlock the door', f: () => (STORY.did('hut') || SOUND.play('scratch'), INDOORS.enter('hut')) }
+        : { x: HUT, s: 'Try the door', f: () => (SOUND.play('wood', { vol: 0.7 }), say('Locked, and the key is not under the mat. There is no mat.', HUT)) }, // prettier-ignore
       { x: OAK + 34, s: 'Look into the hollow', act: 'reach', from: -1, aim: { x: OAK + 6, y: DECK - 92 }, f: () => say('Acorns, a button, and a great deal of dark.', OAK) }, // prettier-ignore
       lit()
         ? { x: FIRE, s: 'Warm your hands', f: () => say('Warm. It smells of salt and beech.', FIRE) }
@@ -463,6 +465,7 @@ const ISLE = (() => {
   return {
     A,
     X,
+    HUT,
     TREES,
     board,
     near,
