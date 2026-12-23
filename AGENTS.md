@@ -13,6 +13,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | Where the project stands, next step, open questions, known limits, prompts | `HANDOFF.md` | At the end of every session |
 | Rules, structure, tests, publishing | `AGENTS.md` | A rule or the structure changes |
 | Stages, releases, **the sheet of the next release**, and how each is judged | `docs/PLAN.md` (Indonesian) | A release is done or changes |
+| Sheets of finished releases, 1a to 1c, as they were | `docs/ARCHIVE.md` (Indonesian) | Never, except when another finished sheet moves there |
 | How the game should be: systems, people, story, numbers | `docs/DESIGN.md` (Indonesian, long: read only your section) | Ardy decides something |
 | The contents of each system: missions, skills, recipes, crops, animals, pets, surprises, festivals | `docs/SYSTEMS.md` (Indonesian) | Ardy decides something, or a stage teaches us better |
 | Farm, animals, raft, and fish in balance: prices, days, places | `docs/FARM.md` (Indonesian), numbers from `docs/calc/farm.js` | A number of the farm or the fish changes |

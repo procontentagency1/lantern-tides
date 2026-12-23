@@ -17,9 +17,9 @@
 - **2a+c2, the Puffhen and the richer garden, is live** since 23 December 2026, not judged on the phone yet: `js/hen.js`; `docs/CODE.md`, "The Puffhen and the richer garden". In the sandbox: "A house for a Puffhen", "Where is the egg?", "After the full moon". The question it is judged by: does the player go to bed curious about the morning?
 - **2a+c1, the raft and its field, and 2a+i, the small things polished, are live** since 23 December 2026, not judged on the phone yet: `js/raft.js`, `art/kit/raft.py`; `docs/CODE.md`, "The raft". In the sandbox: "Grandpa’s old raft", "The field on the raft". He judges it on the phone: does the boat stay beautiful with it, is clearing satisfying?
 - **2a+ is live** since 23 December 2026, not judged by Ardy on his phone yet. In the sandbox: "Learning to fish", "Peas and tulips". Installing and playing without a connection were tested in Chromium on a computer, not on a phone. Next after that: 2a+c, the raft, when he says so.
-- **1b1c to 2a1 are live** since 23 December 2026: the living town, rooms to enter, hearts and gifts, Gullrest, the park, the first story, Shell Islet, the moon market, signs on the houses, and fishing. Not judged by Ardy on his phone yet. Next: 2a2 in the queue below.
+- **1b1c to 2a1 are live** since 23 December 2026: the living town, rooms to enter, hearts and gifts, Gullrest, the park, the first story, Shell Islet, the moon market, signs on the houses, and fishing. Not judged by Ardy on his phone yet.
 - **Release 1b1 is built, tested, and live** since 22 December 2026: the guard and catalogue of the painting kit, going ashore over a gangplank, Lantern Harbor painted anew from the kit, and eight living townspeople on the hero's own body. Ardy saw pictures and said push; not yet judged in play.
-- **Release 1a is built** (sound, the feel of work, Pip), tested, live since 22 December 2026. After Ardy heard it, every sound was made again, softer (second version), and the Eat sign was added. Not judged yet. The sheet with what turned out differently is in `docs/PLAN.md`.
+- **Release 1a is built** (sound, the feel of work, Pip), tested, live since 22 December 2026. After Ardy heard it, every sound was made again, softer (second version), and the Eat sign was added. Not judged yet. The sheet with what turned out differently is in `docs/ARCHIVE.md`.
 - **Release 1a2 is built** (sky and sea come alive, and Settings), tested, live since 22 December 2026. Ardy saw pictures while it was made and had the waves painted again. Not judged on a phone.
 - **Release 1a3 is built** (the boat from outside painted again, roofs that follow the arrangement, windows that show the real room), tested, live since 22 December 2026. Ardy: far more beautiful now.
 - **The great lightening, first part,** is live since 22 December 2026. Ardy: still hitches, on the phone and on a laptop. It had been measured on a PC without a graphics card, which hid the cause.
@@ -30,10 +30,6 @@
 - **The sandbox** (`?sandbox`) opens every moment, place, and item. **He walks and jogs 15 % faster**, at Ardy's wish.
 - **On GitHub since 22 December 2026**, under its new name. The working title was Rumah Perahu; saves still use the key `rumah-perahu-1`, on purpose.
 - **Arms and hands are redone** (22 December 2026, after Ardy found holding and folding unnatural): a true elbow in the sleeve, a hand that closes, things held by one hand. `docs/ART.md`, "Movement". Tested, live since 22 December 2026. The rest of the gestures followed in 1b1b.
-- **1b1c, the living town, is built** (23 December 2026), not pushed: `js/town-life.js`, `js/town-talk.js`, `js/people.js`; `docs/CODE.md`, "People and gestures". In the sandbox: "The town wakes up", "Evening in town". Waiting for Ardy: his word on the lines and on pushing.
-- **1b1d, the insides of two houses, is built** (23 December 2026), not pushed: `js/indoors.js`, `art/kit/indoors.py`; `docs/CODE.md`, "Inside the houses of a town". In the sandbox: "Marisol’s shop, inside" and "Tobi’s workshop, inside".
-- **1b1e, variety, is built** (23 December 2026), not pushed: woods with their own grain, 25 surfaces (`art/kit/masonry.py`), 21 wallpapers (`art/kit/papers.py`), furniture in three styles (`art/kit/sets.py`, `js/furniture.js`), rooms and houses in new materials. Ardy's rule for it: beauty when put together, then variety (`docs/ART.md`, "Beauty first"). In the sandbox: "Furniture in three styles".
-- **1b2, Gullrest, is built** (23 December 2026), not on the site: `js/isle.js`, `js/swing.js`, `js/bag.js`, `js/friends.js`; `docs/CODE.md`, "Gullrest". In the sandbox: "A gift in his hands", "The axe in the stump", "The mended bridge", "A fire on the beach".
 - **1b1b is live** since 22 December 2026: "Sail here" on the sea map (`js/voyage.js`; `docs/CODE.md`, "Sailing"), the buoy and the shining anchor (repainted after Ardy found the flag ugly; that part is not live yet), and the last gestures. Not judged on the phone yet.
 
 ## If the work stopped halfway
@@ -62,14 +58,14 @@ Ardy sleeps and approves everything in this order: go on without asking, decide 
 8. ✅ **2a+b** reasons to jump
 9. ✅ **2a2** the Breakwater and Pell, then **2a3** the contest, then **2a++** the kitchen, level 2
 10. ✅ **2b1** the beacon pages and a path of one's own (Ardy, 23 December: stronger than now, and every player with a goal of his own)
-11. tidying, and faster tests. After that **2c**, which waits for Ardy's four answers
+11. ✅ tidying, and faster tests. After that **2c**, which waits for Ardy's four answers
 
 For each: write its sheet in `docs/PLAN.md` first, build, test, look at the pictures beside the old ones, sandbox scenes, documents, the whole suite, commit, push to `claude/living-town`. Then to `main`, once the whole suite passes (Ardy's leave of 23 December, for the stages in this list). Lines that touch faith and anything that costs money wait for him. Tick below what is done.
 
 Ardy approved this order on 23 December 2026: go on without asking, decide alone, write every decision in `docs/DECISIONS.md`. **Quality before speed**, in Ardy's words. The work lies on the branch `claude/living-town`; `main` is published at once, so it waits for Ardy's word. Tick a line here when it is done.
 
 - [x] 1b1c the living town, 1b1d the insides of two houses, 1b1e variety
-- [x] **1b2, bag, axe, Gullrest** (sheet in `docs/PLAN.md`), built:
+- [x] **1b2, bag, axe, Gullrest** (sheet in `docs/ARCHIVE.md`), built:
   - [x] bag, belt, a thing in his hands, gifts, hearts, cards (`js/bag.js`, `js/friends.js`, `tests/bag.test.js`)
   - [x] Gullrest painted anew, twice, the second time after five forest pictures Ardy likes: deep blue-green shade, few pools of light, leaves as dabs, broken rocks, wildflowers (`art/kit/gullrest.py`; `leafage`, `grown_tree`, `bole`, `boulder`, `wildflowers` in `nature.py`)
   - [x] the isle in play: axe, trees, bridge, nut, swing, fire (`tests/isle.test.js`); every movement looked at frame by frame (`node tests/scenes.js chop heave mend swing campfire`)
@@ -77,10 +73,10 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
   - [x] pictures 6.0 MB, no older painting changed, speed with an imitated card 2.5 ms a picture in the wood
   - [x] `tests/brush.test.js`: every scene and place painted by the card. It found an error that would have stopped the picture on a real phone
   - [x] the whole suite
-- [x] **1b3, a town to relax in** (sheet in `docs/PLAN.md`), built: `js/park.js`, `art/kit/park.py`, `tests/park.test.js`, documents, sandbox. Left over:
+- [x] **1b3, a town to relax in** (sheet in `docs/ARCHIVE.md`), built: `js/park.js`, `art/kit/park.py`, `tests/park.test.js`, documents, sandbox. Left over:
   - [x] `npm run art:pack` once more (only the picture of the play ship was repainted alone after the last pack, so its fingerprint is old), then `npm run art:guard`
   - [ ] `node tests/card.js` (scene 'in the park')
-- [x] **1c1** (sheet in `docs/PLAN.md`): `js/story.js`, `js/board.js`, `js/surprise.js`, Salma and Mira, `tests/story.test.js`, sandbox, documents
+- [x] **1c1** (sheet in `docs/ARCHIVE.md`): `js/story.js`, `js/board.js`, `js/surprise.js`, Salma and Mira, `tests/story.test.js`, sandbox, documents
 - [x] **1c2**: Shell Islet, the inside of Wren's hut, the moon market, the light from the sea (`js/shell.js`, `js/market.js`, `tests/shell.test.js`). `img/` is at 5.99 MB
 - [x] the whole suite, before the push of 23 December: three runs failed; one was a real fault (menu over the watch, repaired), two passed twice alone
 - [x] a sign on every house, and rooms painted to fit what they are for (rule in `docs/ART.md`)
@@ -97,13 +93,13 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
 - [x] **2a2** the Breakwater painted anew, Pell, kite, telescope. (sheet in `docs/PLAN.md`)
 - [x] **2a3** the contest
 - [x] **2a++** the kitchen, level 2: an oven (three levels for every room: `docs/DESIGN.md` 7.5)
-- [ ] **Tidying**: split `js/hero.js` and `js/day.js`, faster tests, an archive for old sheets, a battery setting
+- [x] **Tidying**: tables of `js/day.js` in `js/items.js`, faster tests, an archive for old sheets, a battery setting. `js/hero.js` stays one file (`docs/DECISIONS.md`)
 - [ ] Then tell Ardy plainly what is done and what was not checked, with pictures, and ask about `main`
 - Waiting for Ardy, blocking nothing: lines that touch faith (`HOPES` in `js/sky.js` too), judging the earlier releases on the phone
 
 ## Next
 
-1. **Ardy judges 1b1 on the phone:** is the harbour as smooth as before? Does he go ashore without asking how? Do the people stand beside the hero as equals? In the sandbox: "Lantern Harbor". Then he judges **1b1b**: sail somewhere from the map while doing something else; in the sandbox "The boat knows the way". Then **1b2** (Gullrest, axe, trees, bag, belt; sheet in `docs/PLAN.md`).
+1. **Ardy judges 1b1 on the phone:** is the harbour as smooth as before? Does he go ashore without asking how? Do the people stand beside the hero as equals? In the sandbox: "Lantern Harbor". Then he judges **1b1b**: sail somewhere from the map while doing something else; in the sandbox "The boat knows the way". Then **1b2** (Gullrest, axe, trees, bag, belt; sheet in `docs/ARCHIVE.md`).
 2. **Ardy judges 1a:** the sounds in `/lab/sound.html` (no AI here can hear them: good, change, or drop, one by one), Pip in the sandbox ("Under the old pot", "A gift from Pip"), and whether harvesting a row feels good.
 3. **Ardy judges 1a2 on the phone:** sail for a while without a goal, look at Settings for the pictures a second, and in the sandbox play "Morning mist", "Dolphins", "A falling star". Ardy also reviews the six lines of the falling star (`HOPES` in `js/sky.js`).
 4. **Speed: judged good.** No numbers from the devices yet; a screenshot of the speed meter would give them (`docs/UI.md`, "The speed meter"). Look again if a new effect brings hitches back. `?gl=off` shows the old way, for comparing.
