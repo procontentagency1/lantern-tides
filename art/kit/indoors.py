@@ -16,6 +16,7 @@ GROUND = 189  # where the feet of the furniture along the wall stand
 ROOMS = {
     'marisol': dict(kind='paper', wall='cream', stripe=('orange', 0.16), motif='sprig', colors=('green', 'red_cloth'), size=0.9, gap=(26, 32), strength=0.42, panel='green', floor='octagon', width=520, door=(58, 'green', 'arch'), seed=21),
     'netloft': dict(kind='boards', wall='oak', light=0.55, panel='slate', floor='oak', width=520, door=(462, 'walnut', 'round'), seed=22),
+    'hut': dict(kind='pieces', wall='logs', mix=('oak', 'driftwood'), panel='oak', floor='driftwood', width=520, door=(464, 'cherry', 'round'), seed=23),
 }
 
 
@@ -208,11 +209,83 @@ def shed_counter(L, w=128, h=46):
     L.shape(rect(105, y - 9.4, 12, 6), 'paper', 0.7, line=0.25)
 
 
+def firewood(L, x, foot, w, h, m='birch'):
+    """a bundle as he tied them: logs seen from their ends, a rope around, a tag with a name"""
+    L.shade(rect(x - 3, foot - h + 3, w + 3, h - 1), 3, 0.4)
+    r = 5.2
+    rows = int(h / (r * 1.75))
+    for j in range(rows):
+        n = int(w / (2 * r)) - j % 2
+        for i in range(n):
+            X, Y = x + r + (j % 2) * r + i * 2 * r + float(L.r.uniform(-0.5, 0.5)), foot - r - j * r * 1.75
+            k = r * float(L.r.uniform(0.92, 1.06))
+            L.shape(oval(X, Y, k, k), ('bark', 'walnut', 'oak')[int(L.r.uniform(0, 2.99))], 0.36, line=0.45)
+            L.shape(oval(X, Y, k * 0.8, k * 0.8), 'oak_light' if m == 'oak' else 'pine', 0.62 + float(L.r.uniform(-0.1, 0.12)), line=0, texture=0.05)
+            for q in (0.5, 0.24):
+                L.stroke(oval(X, Y, k * q, k * q), 'oak', 0.4, 0.4, 0.6, False)
+            if L.r.uniform(0, 1) < 0.4:
+                L.stroke(f'M{X} {Y}l{float(L.r.uniform(-3, 3))} {float(L.r.uniform(1, 3.6))}', 'walnut', 0.3, 0.5, 0.7, False)
+
+
+def tag(L, x, y, text, m='paper'):
+    """a name on a string"""
+    L.stroke(f'M{x + 11} {y - 7}L{x + 11} {y}', 'rope', 0.5, 0.8, 1, False)
+    w = 12 + len(text) * 2.9
+    x += 11 - w / 2
+    L.shade(rect(x + 0.6, y + 1.4, w, 10.4), 1.4, 0.4)
+    L.shape(f'M{x} {y}H{x + w}V{y + 10.4}H{x}Z', m, 0.72, line=0.4)
+    L.write(text, x + w / 2, y + 7, 5.4, 'ink', 0.25)
+
+
+def hut(L):
+    """Wren's hut on Gullrest. One bed, one chair, and wood for a whole town"""
+    # the wall of wood: a rack of beams from floor to ceiling, a bundle in each place, a name on each
+    X, W = 196, 176
+    for x in (X, X + 58, X + 116, X + 174):
+        plank(L, x, 22, 6, GROUND - 22, 'walnut', 0.42)
+    names = ('Marisol', 'Tobi', 'Salma', 'Edda', 'Otto', 'Rosa', 'Ivy', 'Percy', 'Mira')
+    for j in range(3):
+        y = 74 + j * 57
+        plank(L, X - 3, y, W + 12, 5, 'oak', 0.5)
+        for i in range(3):
+            firewood(L, X + 8 + i * 58, y, 48, 45 if (i + j) % 3 else 36, ('birch', 'oak', 'pine')[(i + j) % 3])
+            tag(L, X + 20 + i * 58, y + 7 if j < 2 else y + 5, names[j * 3 + i])
+    # the window towards the lighthouse, boarded from outside: light in stripes
+    casement(L, 126, 56, 50, 50, (1, 1), 'oak', 4, 4)
+    for i, a in enumerate((-5, 3)):
+        L.shape(rect(124, 64 + i * 19, 54, 9), 'driftwood', 0.34, line=0.5, turn=(a, 151, 68 + i * 19))
+    L.glow('M126 112H176L186 186H104Z', 8, 0.2, '#ffe9b4')
+    # his coat, his hat, the other oar
+    for x in (384, 402, 420):
+        plank(L, x, 66, 3, 6, 'walnut', 0.5, veins=False)
+    plank(L, 378, 62, 52, 5, 'oak', 0.55, veins=False)
+    L.shade('M379 74H398L403 124H376Z', 3, 0.45)
+    for d in ('M383 74Q376 80 375 112L380.500 113Q381 90 386 80Z', 'M397 74Q404 80 405 112L399.500 113Q399 90 394 80Z'):  # sleeves
+        L.shape(d, 'blue', 0.3, line=0.5, form='column')
+    L.shape('M384 72Q390 69 396 72L400 84L400.500 122Q390 126 379.500 122L380 84Z', 'blue', 0.4, line=0.5, form='column')
+    L.shape('M385 72Q390 78 390 84Q386 80 382 79ZM395 72Q390 78 390 84Q394 80 398 79Z', 'blue', 0.56, line=0.4)
+    L.stroke('M390 84V123', 'blue', 0.12, 0.8, 0.8, False)
+    for y in (90, 100, 110):
+        L.shape(oval(392.4, y, 1.1, 1.1), 'brass', 0.62, line=0.25)
+    for x in (382.500, 393.500):
+        L.stroke(f'M{x} 108h5', 'blue', 0.1, 0.8, 0.8, False)
+    L.shape('M408 74Q409 64 421 63Q433 64 434 74Q421 78 408 74Z', 'canvas', 0.6, line=0.45, form='dome')
+    L.shape('M412 70H430V73.500H412Z', 'red_cloth', 0.5, line=0.3)
+    # the coast, drawn on the wall by hand, small lamps along it, one far out at sea with nothing under it
+    L.shape(rect(20, 40, 84, 42), 'paper', 0.55, line=0.4, turn=(-1.4, 62, 60))
+    L.stroke('M24 68Q36 62 46 66T66 62T84 66T100 60', 'walnut', 0.4, 1, 0.9, False)
+    for x, y in ((33, 63), (49, 64), (66, 61), (90, 63)):
+        L.shape(oval(x, y, 1.7, 1.7), 'yellow', 0.7, line=0.3)
+    L.shape(oval(78, 49, 2.2, 2.2), 'yellow', 0.8, line=0.3)
+    L.write('?', 86, 53, 9, 'red_cloth', 0.4)
+
+
 # the picture of the room, and of the counter: (what, width, height with what stands on it)
 COUNTER = {'marisol': (shop_counter, 136, 76), 'netloft': (shed_counter, 128, 68)}
 ALONG = {  # what stands along the wall: thing, left edge, foot
     'marisol': [('basket', 92, 191), ('hanglamp', 268, 50)],
     'netloft': [('toolboard', 276, 112), ('barrel', 392, 190), ('ring', 154, 128), ('hanglamp', 318, 50)],
+    'hut': [('stove', 26, 190), ('stool', 104, 191), ('basket', 384, 191)],
 }
 
 
@@ -222,6 +295,8 @@ def room(n):
     if n == 'marisol':
         shop(L)
         seeds(L, 400, 66, 104, 124)
+    elif n == 'hut':
+        hut(L)
     else:
         shed(L)
     z = Image.fromarray(L.finish(False))
@@ -247,9 +322,10 @@ def front(n):
 if __name__ == '__main__':
     n = sys.argv[2]
     z = Image.fromarray(room(n))
-    p = Image.fromarray(front(n))
-    a = Image.new('RGBA', z.size)
-    x = {'marisol': 212, 'netloft': 268}[n]
-    a.paste(p, (round((x - MARGIN) * PIXELS), round((197 - COUNTER[n][2] - MARGIN) * PIXELS)))
-    z.alpha_composite(a)
+    if n in COUNTER:
+        p = Image.fromarray(front(n))
+        a = Image.new('RGBA', z.size)
+        x = {'marisol': 212, 'netloft': 268}[n]
+        a.paste(p, (round((x - MARGIN) * PIXELS), round((197 - COUNTER[n][2] - MARGIN) * PIXELS)))
+        z.alpha_composite(a)
     z.save(sys.argv[1])

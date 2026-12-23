@@ -25,7 +25,7 @@ from items import ORDER
 from outside import CLOUDS
 from people import everyone
 from together import calm
-import far, gullrest, park
+import far, gullrest, market, park, shell
 from town import HARBOR, SHARP, TOWN, doors, for_game, paint_door
 from wild import WILD
 from style import MATERIALS
@@ -161,7 +161,7 @@ def town(P):
     """the houses of a town, its people on one sheet, and js/town-art.js"""
     for n, ((x0, y0, x1, y1), _) in TOWN.items():
         k = SHARP.get(n, 2)
-        save(np.array(Image.fromarray(P['t_' + n]).resize((round((x1 - x0) * k), round((y1 - y0) * k)), Image.LANCZOS)), 'town_' + n, 74 if n.endswith('hill') else 80 if n.startswith('gull_') else 86)  # what is far away is soft already
+        save(np.array(Image.fromarray(P['t_' + n]).resize((round((x1 - x0) * k), round((y1 - y0) * k)), Image.LANCZOS)), 'town_' + n, 74 if n.endswith('hill') else 80 if n.startswith(('gull_', 'shell_')) else 86)  # what is far away is soft already
     D = [P[f'door_{d[0]}'] for d in doors()]  # leaves above, what stays before them below
     sheet = np.zeros((2 * max(a.shape[0] for a, _ in D), sum(a.shape[1] for a, _ in D), 4), np.uint8)
     x = 0
@@ -177,7 +177,7 @@ def town(P):
         f.write(
             '/* made by art/kit/pack.py. For every town: order is what is painted from back to front: [picture, x, y, width, height in the world, how often it repeats];\n'
             '   doors: [house, x, width, height, step, height of the straight side if it is a gate with two leaves], their pictures on img/town_doors.webp. lamps and windows shine at night. FOLK_ART: one row for every person, his colours and what he wears, and where his parts start on img/people.webp */\n'
-            f'const TOWN_ART = {{ harbour: {json.dumps(for_game() | dict(parts=park.park_game()))}, gullrest: {json.dumps(gullrest.gull_game())} }};\nconst FOLK_ART = {json.dumps(folk)};\n'
+            f'const TOWN_ART = {{ harbour: {json.dumps(for_game() | dict(parts=park.park_game()))}, gullrest: {json.dumps(gullrest.gull_game())}, shell: {json.dumps(shell.shell_game())} }};\nconst FOLK_ART = {json.dumps(folk)};\n'
         )
 
 
@@ -189,7 +189,7 @@ def names():
         *('door_' + d[0] for d in doors()),
         *('b_' + b for b in BOAT),
         *('inside_' + s for s in STYLES),
-        *(f'indoor_{r}{k}' for r in indoors.ROOMS for k in ('', '_front')),
+        *(f'indoor_{r}{k}' for r in indoors.ROOMS for k in ('', '_front') if not k or r in indoors.COUNTER),
         *(g + '_night' for g in GLASS),
         *(f'room_{s}_night' for s in STYLES),
     ]
@@ -235,7 +235,8 @@ def main():
         save(np.array(Image.fromarray(z).resize((z.shape[1] // PIXELS, z.shape[0] // PIXELS), Image.LANCZOS)), n)
     for r in indoors.ROOMS:
         save(leaves['indoor_' + r], 'indoor_' + r, 86)
-        save(frame(leaves[f'indoor_{r}_front']), f'indoor_{r}_front', 88)
+        if r in indoors.COUNTER:
+            save(frame(leaves[f'indoor_{r}_front']), f'indoor_{r}_front', 88)
     save(np.array(far.paint()), 'far', 84)
     boat(P)
     town(P | leaves)
