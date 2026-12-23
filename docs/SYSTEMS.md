@@ -248,7 +248,22 @@ Untungnya sedikit di atas peti kirim, karena memakai waktu pemain. Salah menyaji
 | **Pelaut** | Mengantar barang ke cabang |
 
 - Paling banyak tiga, satu tugas tiap orang. Dua yang terakhir dipilih dari 27 tokoh saat babaknya dirancang.
-- Mereka mendapat kamar dan bagi hasil, bukan gaji harian. Tidak pernah marah, mogok, atau pergi karena uang.
+- Mereka mendapat kamar, makan bersama, dan **gaji sekali seminggu**.
+
+**Hari gajian** (permintaan Ardy: tetap ada dinamikanya, tetapi sederhana). Tiap tujuh hari, di pagi pasar bulan purnama, satu halaman kecil untuk semua kru. Satu ketukan "Same as last week" sudah cukup.
+
+| Pilihan | Akibatnya |
+|---|---|
+| **Generous**, satu setengah kali | Hati naik, kadang ada balasan kecil: kue, kerang, cerita |
+| **Fair**, gaji biasa | Hati tetap |
+| **Short**, separuh | Hati turun sedikit, dan ia mengatakannya dengan jujur |
+| **Not this week** | Hati turun lebih banyak. Dua minggu berturut-turut: ia pulang sebentar dan tugasnya berhenti |
+
+- Yang pulang **selalu bisa diajak kembali** dengan gaji berikutnya dan obrolan. Tidak ada yang hilang selamanya.
+- Tidak ada tunggakan yang menumpuk, dan hati tidak turun di bawah tingkat saat ia menjadi kru minus satu.
+- Uang bukan satu-satunya jalan: hadiah dan masakan kesukaan menaikkan hati seperti biasa.
+- Malam sebelumnya halaman akhir hari menulis "Payday tomorrow" beserta jumlahnya, jadi tidak pernah mengejutkan.
+- Gaji biasa selalu lebih kecil daripada yang dihasilkan bantuannya. Angkanya dihitung bersama warungnya.
 - Kru mengambil sebagian pekerjaan rutin saja. Bagian yang seru tetap milik pemain.
 
 ### Membangun kota
@@ -258,7 +273,7 @@ Tujuan uang jangka panjang: lampu jalan, jembatan, taman, kapal baru untuk Tobi.
 ### Supaya tidak membuat kewalahan
 
 1. **Satu hal baru pada satu waktu:** warung dulu, kru setelah warungnya terasa biasa, cabang dan proyek kota paling akhir.
-2. **Semuanya boleh diabaikan.** Tidak ada yang rusak, basi, atau menagih.
+2. **Semuanya boleh diabaikan.** Tidak ada yang rusak atau basi. Satu-satunya kewajiban adalah gaji mingguan, dan itu hanya kalau pemain memilih punya kru.
 3. **Satu halaman, tiga pilihan.** Tidak ada tabel stok, laporan keuangan, atau harga yang harus diatur.
 4. **Tidak ada tanda baru di layar utama.** Warung dibuka dari mejanya, kru diajak bicara langsung.
 5. Pekerjaan rutin tetap di bawah 35% dari sehari, termasuk warung.
