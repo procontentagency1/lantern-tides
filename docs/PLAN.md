@@ -42,7 +42,7 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 | Babak | Rilis | Lulus kalau |
 |---|---|---|
 | **1. Tujuh hari** | **1a** suara, rasa kena, dan Pip · **1a2** langit dan laut hidup *(dibangun)* · **1a3** kapal dilukis ulang *(dibangun)* · **1b** turun ke darat sebagai layar sendiri, lalu tas, sabuk, kapak, Gullrest · **1c** cerita hari 1–7, papan permintaan, enam kejutan, kolam Shell Islet, pasar purnama | Setelah hari 7, Ardy membuka hari 8 tanpa disuruh |
-| **2. Suar pertama** | **2a** memancing, Pell, lomba *(2a1 dibangun)* · **2a+** pesan yang tidak menutupi, bisa dipasang, muat bertahap · **2a+c** rakit, ladang, Puffhen, pengaduk · **2a+e** berlayar karena enak · **2a+d** lemari sederhana · **2a+b** lompat yang ada gunanya · **2a++** dapur level 2 · **beres-beres** · **2b** hati, dua belas kisah, keahlian, bensin dan Turbo · **2d** adopsi, Flower Festival, suar dan jalurnya yang gratis bensin, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
+| **2. Suar pertama** | **2a** memancing, Pell, lomba *(2a1 dibangun)* · **2a+** pesan yang tidak menutupi, bisa dipasang, muat bertahap, pelajaran memancing *(dibangun)* · **2a+c** rakit, ladang, Puffhen, pengaduk · **2a+e** berlayar karena enak · **2a+d** lemari sederhana · **2a+b** lompat yang ada gunanya · **2a++** dapur level 2 · **beres-beres** · **2b** hati, dua belas kisah, keahlian, bensin dan Turbo · **2d** adopsi, Flower Festival, suar dan jalurnya yang gratis bensin, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
 | **3. Rumahku** | **Tiga level tiap ruangan** (DESIGN 7.5) · Cat, motif, lukisan · Tinker dan mesin · kambing · ruangan tambahan dan palka · baju · **warung terapung**, lalu kru | Kapalmu berbeda dari kapal orang lain |
 | **4. Di bawah tebing** | Gua 10 lantai, dua senjata, pandai besi, alat Tembaga, Refit pertama | "Satu lantai lagi" |
 | **5. Musim panas dan Fernwick** | Cabang warung, proyek kota pertama · Musim berganti, delapan tanaman, suar kedua, dua festival, penumpang Nell | Pergantian musim ditunggu |
@@ -465,7 +465,17 @@ Hari ke-14, lalu tiap 28 hari, jam 10 sampai 16, di dermaga Lantern Harbor (`js/
 
 ### 2a+. Pesan, pemasangan, dan pemuatan
 
-Disetujui Ardy, 23 Desember 2026. **Dikerjakan sebelum 2a2.** Belum dibangun.
+Disetujui Ardy, 23 Desember 2026. **Dibangun 23 Desember 2026**, belum dinilai Ardy di HP.
+
+| Yang ternyata berbeda | Sebabnya |
+|---|---|
+| Pesan mencoba beberapa tempat: di atas tanda, di kanan, di kiri, di bawah | Hanya "naik" tidak cukup di layar kecil, karena sudutnya penuh tombol |
+| Sea pea berbuah enam kali, lalu baknya kosong | Musim belum ada, jadi tanpa batas ia mengalahkan semua tanaman lain |
+| Sea pea soup ditambahkan | Tiap barang harus punya lebih dari satu guna |
+| Selama pelajaran, gigitan menunggu 9 detik | Pemula butuh waktu membaca kalimatnya |
+| Yang ditunggu di awal berkurang sekitar seperlima saja, bukan separuh | Kapal dan Lantern Harbor memang sebagian besar gambarnya. Kunjungan kedua hampir tidak mengunduh apa pun, itu untung terbesarnya |
+| Versi baru dibuka saat main berikutnya, atau dari Settings | Mengganti versi di tengah permainan bisa mencampur kode lama dan gambar baru |
+| Joran Pell (yang mengembalikan peluang ikan besar) belum ada | Datang bersama Pell di 2a2 |
 
 **1. Pesan tidak menutupi tombol.** Ardy menemukannya di HP: "Look into the pool" tertutup ucapan di atasnya. Sebabnya: tanda aksi (`drawLabel`) dan ucapan (`drawSpeech`) muncul di ketinggian yang hampir sama, dan ucapan digambar belakangan.
 
@@ -888,7 +898,7 @@ Diukur di komputer kerja, 22 Desember 2026: **seluruh 115 lukisan 15 detik**, sa
 
 - **Wallpaper disimpan sebagai potongan motif kecil yang diulang,** bukan satu gambar penuh. Kalau penuh, 40 wallpaper memakan sekitar 2 MB. Seluruh `img/` sekarang 3 MB.
 - **Satu gambar untuk semua warna.** ✅ Terbukti di kit dan di browser, belum di HP. Berkasnya 4–5 kali gambar biasa, jadi hanya dipakai untuk benda yang memang bisa dicat.
-- **Ukuran berkas tidak boleh membatasi kualitas** (Ardy, 23 Desember 2026). Angka 6 MB di `tests/structure.test.js` hanya pengingat: kalau gambar yang bagus melewatinya, naikkan angkanya, jangan kecilkan gambarnya. Unduhan dipercepat dengan cara lain, mulai dari gambar yang dimuat sesuai tempat (2a+).
+- **Ukuran berkas tidak boleh membatasi kualitas** (Ardy, 23 Desember 2026). Angka 7 MB di `tests/structure.test.js` hanya pengingat: kalau gambar yang bagus melewatinya, naikkan angkanya, jangan kecilkan gambarnya. Unduhan dipercepat dengan cara lain, mulai dari gambar yang dimuat sesuai tempat (2a+).
 - **Naiknya bertahap** (Ardy): paling banyak 1 MB tiap rilis, hanya kalau rilis itu membutuhkannya, dan alasannya ditulis di lembarnya. Sebelum menaikkan, pastikan gambarnya sudah efisien: dari kit, dipakai bersama, tidak ada yang tersimpan dua kali, dan yang lama sudah dihapus.
 - Yang tetap dijaga adalah **ringannya game saat dimainkan**: waktu menggambar dan memori gambar yang terbuka sekaligus (sekarang sekitar 132 MB). Tempat yang jauh tidak perlu ikut terbuka.
 

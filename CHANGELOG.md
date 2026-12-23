@@ -4,6 +4,13 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Learning to fish.** Grandpa Wren's old rod leans behind the crate from the second day on: take it yourself. Until the first fish, one short sentence at the top says what to do now, an arrow marks the shadow, and the fish waits for you. **How to fish** stands in the fish book.
+- **Two new crops: sea peas and mist tulips.** Peas stay in the bed and give again every third day, six times. Tulips are a gift three people like. And a new dish: sea pea soup.
+- **A bed gives more:** two of most crops, three of peas. Seeds say on which day they will be ripe.
+- **Fish at a fair price.** A catch takes 5 energy instead of 2. Five of a kind a day sell at the full price, the rest at half, in the shop and in the crate; it says so before you sell. The three great fish seldom come to the old rod.
+- **The game can be installed** (menu, "Install the game", where the browser offers it): full screen, with an icon of its own, and it plays without a connection. A new version is fetched while you play and opens the next time, or at once from Settings. Voyages stay as they are.
+- **Quicker to the first picture:** only the boat and Lantern Harbor are waited for. The other places come while you play, and nobody arrives at an empty one. A picture that fails is asked for again.
+- Fixed: what somebody says could lie over the sign of an action. Words now make way: beside it, under it, or above, and never under the signs in the corners.
 - **Fishing.** From the second day on, Grandpa Wren's old rod turns up on deck. Shadows swim in the water: touch one and he casts there, from the deck or from any quay. When the float goes under, touch; hold to reel, let go while the line is red. Nine kinds, each with its own waters and hours, a **fish book** in the logbook, and two dishes: grilled glassfin and fish pie. One that gets away costs nothing.
 - Fixed: on the smallest screens the open menu lay over the watch.
 - **Every house now tells who lives in it:** half a boat for Tobi, three bells for Edda, Rosa, and Percy, a sealed letter, a sleeping cat, a cup with its steam, one big fish and two small ones.

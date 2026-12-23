@@ -193,7 +193,7 @@ Permintaan Ardy: walau banyak yang bisa dibeli, selalu ada yang besar untuk dita
 
 | Rilis | Isinya |
 |---|---|
-| **2a+** | Ikan diseimbangkan, isi bak 2, dan **dua tanaman baru**: sea pea dan mist tulip. Benih menunjukkan hari matangnya |
+| **2a+** | Ikan diseimbangkan, isi bak 2, dan **dua tanaman baru**: sea pea dan mist tulip. Benih menunjukkan hari matangnya. **Dibangun.** Sea pea: 6 malam, lalu tiap 3 malam, enam kali petik, benih 36, jual 22. Mist tulip: 5 malam, umbi 24, jual 48 |
 | **2a+c**, langsung setelah 2a+ | Rakit pertama, ladang, corong lebar, Puffhen dan pengaduk, panen satu baris, tiga tanaman semi terakhir, raksasa, halaman panen. Yang dinilai: apakah kapal yang menariknya tetap indah saat berlayar? |
 | **Babak 3** | Siput, kambing, rakit kedua, pohon buah, kompos |
 | **Babak 5** | Tanaman musim panas, penyiram ladang, berang-berang, kelinci |

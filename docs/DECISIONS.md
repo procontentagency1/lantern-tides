@@ -6,6 +6,10 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| Tidak memakai Three.js | Itu untuk dunia 3D. Game ini lukisan 2D berlapis, dan kartu grafis sudah dipakai langsung lewat WebGL (`js/glass.js`) |
+| Sea pea berbuah enam kali lalu habis, sampai musim dibangun | Tanpa batas ia mengalahkan semua tanaman lain |
+| Versi baru dibuka di awal permainan berikutnya atau dari Settings, tidak pernah di tengah permainan | Kode dan gambar harus dari versi yang sama. Pemain tidak kaget |
+| Tempat yang belum termuat ditunggu di layar gelap, dunia berhenti | Tidak pernah ada gambar kosong, dan waktu tidak terbuang |
 | Tiap ruangan kapal punya tiga level: Restored, Renovated, Signature. Level 3 memilih satu dari dua | Tanpa tahapan, ruangan kurang punya tujuan jangka panjang. Usul Ardy. Menggantikan keputusan lama yang menghapus tiga tingkat, karena dulu isinya hanya membayar |
 | 12 upgrade ruangan menggantikan upgrade lama, bukan menambah | Pemain biasa hanya menyelesaikan 39 dari 46 dalam setahun |
 | Dapur level 2 dibangun lebih dulu, lima ruangan lain di babak 3 | Merasakan dulu apakah sistemnya seru |

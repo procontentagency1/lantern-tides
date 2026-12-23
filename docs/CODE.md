@@ -255,6 +255,18 @@ A row may say `most`, how far it goes: two swings under one tree must not meet. 
 
 `js/fish.js`: one row per fish in `KINDS` (waters, hours, how common, length, pull, `easy`: the line never breaks). `shadows` swim near him whenever `can()`; `tap(x, y)` or `option()` calls `cast(shadow)`. `st` goes `cast` → `wait` → `bite` → `pull` → nothing; `press(true/false)` is the finger or the key, and touch.js and keys.js ask it first. `HERO.act('fish')` holds the pose for as long as it takes; `lean()` and `bend()` place the rod in his hand (js/hero.js) and the line (here) with the same numbers. Energy is taken only for a catch. Kept: `DAY.state.fish = { rod, float, book }`. A new fish: a row here, one in `ITEMS` and `ICONS` (js/day.js), one `@item` in `art/kit/items.py`.
 
+The rod stands behind the crate (`take`, `drawRod`) until he takes it. `lesson()` is true until the first catch: `advice()` gives the one sentence for `#lesson`, a bite waits nine seconds, and an easy shadow is always near. `pick()` makes the three great fish rare for the old rod.
+
+### What a day's fish and a bed are worth
+
+`DAY.worthOf(k, n, one)` is the only place that knows about fresh fish: `FRESH` (5) of a kind a day at the full price, the rest at half, counted in `state.day.sold` for shop and crate together. `YIELD` says what a bed gives, `AGAIN` which plants stay (`nights` until the next picking, `times` in all; the bed counts in `p`).
+
+### Pictures by place, and the app
+
+`js/pictures.js`: `FIRST` is waited for at the start, `LATER` has one list per place, fetched two at a time, the nearest place first. `ARRIVALS.wait()` is asked in every frame: if he sees, or within 1500 units will see, a place that is not whole, the world stands still behind `#load` until it is. With a graphics card each picture is unpacked on another thread and handed over between frames.
+
+`node site/build.js <folder>` makes what is published: the game, and the service worker (from `site/sw.js`) with the fingerprint of every file. One version is always whole; a new one is fetched beside it (only changed files) and takes over at the next start, before play begins, or from Settings. In the repository there is no service worker, so nothing old is ever shown while working. `tests/app.test.js` plays the published game without a connection and through an update.
+
 `js/shell.js`: like `js/isle.js`: `spots()` (what one can do, and where he stands for it), `option(x)`, `target(x, y)`, `draw()`. `low()` is the tide. The castle belongs to one day: `built()` is 0 on any other.
 
 `js/market.js`: `on()` is true on every seventh day from 17 to 23. While it is, `MARKET.row(id)` takes the place of the person's row in `ROUTINE`. `flash()` starts the light from the sea, `shine()` says how bright it is now; the sheet `beam` in `js/draw.js` paints it above the light of the night.

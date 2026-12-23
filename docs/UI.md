@@ -138,6 +138,14 @@ The sheets are `tests/out/ui_<device>.png`. Look at all three after any change h
 - The belt with eight places (release 1b) has to fit these rules: small, at the bottom, and away when nothing in it can be used.
 - Whether the bag should sit at the bottom right, nearer to the thumb. It would lie where people tap to walk, so it is at the top for now.
 
+## Words and signs never cover each other
+
+The sign of an action stays where it is and can always be touched. What somebody says looks for a free place around it: above, right, left, below, clear of the signs in the corners (`wordsAt` and `cornersNow` in `js/draw-hero.js`; `tests/signs.test.js`).
+
+## A lesson
+
+One sentence at the top (`#lesson`), away from the thumbs. It says what to do now, stays until it is done, and an arrow in the picture marks where. It never stops the game. Fishing is the first (`FISH.advice`); later lessons use the same place, one at a time.
+
 ## Talks and the board
 
 - A talk is a sign at the top of the screen, never at the foot: the two who talk stay in sight. Everything else on the screen steps back.

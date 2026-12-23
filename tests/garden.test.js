@@ -27,7 +27,10 @@ test(
     ok(a.inv.pea === 3 && a.bed?.p === 1 && a.bed.d === 3, 'three pea pods, and the plant stays for three more nights: ' + JSON.stringify(a)); // prettier-ignore
     await t.idle();
     const b = await pick(2);
-    ok(b.inv.tulip === 2 && !b.bed, 'two tulips, and the bed is free: ' + JSON.stringify(b));
+    ok(
+      b.inv.tulip === 2 && b.bed?.c !== 'tulip',
+      'two tulips, and the bed is free for the next seed: ' + JSON.stringify(b),
+    );
     await t.idle();
     await E(() => Object.assign(DAY.state.beds[0], { d: 99, p: 5 }));
     ok(!(await pick(0)).bed, 'after six times the pea has given all it has');
@@ -62,7 +65,8 @@ test(
     await shot('market');
     await act('sellall glassfin');
     ok((await E(() => DAY.state.coins)) === 5 * w.p + 2 * w.half, 'and pays just that');
-    await act('tab buy').catch(() => 0);
+    await E(() => [...document.querySelectorAll('#modal .tabs button')].find(b => /Seeds/.test(b.textContent)).click());
+    await wait(200);
     ok(/Ripe on day \d+/.test(await t.panel()), 'seeds say on which day they are ripe');
     await shot('seeds');
   },

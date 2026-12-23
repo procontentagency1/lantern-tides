@@ -81,6 +81,8 @@ async function test(name, run, { save, device: only, query = '', gl = !!process.
     await page.route(/fonts\./, r => r.abort());
     await page.goto(`http://localhost:${server.address().port}/${gl ? (query ? query + '&gl=on' : '?gl=on') : query}`);
     await page.waitForFunction(() => window.game && document.getElementById('load').classList.contains('off'));
+    /* the far places too: tests jump there at once. tests/arrive.test.js looks at the waiting itself */
+    await page.waitForFunction(() => ARRIVALS.whole.size === Object.keys(LATER).length);
     await page.waitForTimeout(600);
     return hands(page, dev, ok, s =>
       page.screenshot({ path: path.join(OUT, `${name}-${dev}-${String(shots++).padStart(2, '0')}-${s}.png`) }),

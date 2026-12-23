@@ -85,7 +85,8 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `sky.js`, `sea.js`, `wild.js` | `AIR`: colours of the hour, sun, moon, clouds, stars, mist. `TIDE`: ripples, mirrors, glitter, wake, reeds. `WILD`: gulls, fish, dolphins, and who else passes |
 | `settings.js` | Sharpness and effects, chosen by the player and kept on the device; the speed meter |
 | `state.js`, `save.js`, `layout.js` | What is true now; saving; the rules for placing rooms |
-| `pictures.js`, `keys.js`, `interface.js` | Loading pictures; keyboard; signs and panels |
+| `pictures.js`, `keys.js`, `interface.js` | Loading pictures, place by place (`ARRIVALS`); keyboard; signs and panels |
+| `install.js` | `INSTALL`: the game as an app, new versions. The service worker is `site/sw.js`; `site/build.js` writes the published one |
 | `actions.js`, `update.js`, `particles.js` | What can be done here; one step of the world; smoke and drops |
 | `glass.js` | `GLASS`: a brush for the graphics card that answers to the words of a 2d context; `HOW` the picture is made |
 | `stage.js` | `STAGE`: the stack of sheets the picture is made of, who is painted when |
@@ -111,6 +112,8 @@ Shapes, names, and step-by-step recipes are in `docs/CODE.md`. Good to know:
 | A thing | A row in `THINGS` (`decor.js`) **with what it does**, and its picture (`docs/ART.md`) |
 | A wall, floor, wood, or furniture style | A row in the kit, judged **together** with its neighbours, beauty before variety (`docs/ART.md`, "Beauty first") |
 | A room | A row in `ROOMS` and `ROOFS` (`data.js`), parts `front_*` and `roof_*` (`art/kit/boat.py`), picture `inside_*` (`docs/CODE.md`, "Recipes") |
+| A picture of one place only | Also its list in `LATER` (`pictures.js`), if its name does not begin like the others of that place |
+| A crop | Rows in `CROPS`, `YIELD`, `ITEMS` (`day.js`, new ones at the end), `CROPS` (`crops.py`), icon and packet (`items.py`), `MADE_OF` (`feel.js`), and who likes it (`friends.js`) |
 | A picture | A row in an existing family first (`docs/ART.md`); a new drawing only when no family fits |
 | A place | A row in `PORTS` (`data.js`), its people in `FOLK`; its houses are rows too (`docs/ART.md`, "A town") |
 | A swing | `SWING.add({ x, top, seat })` in the file of its place |
@@ -163,7 +166,7 @@ node tests/speed.js ../old     not a test: what a frame costs, beside another ve
 
 ## Git and publishing
 
-- `main` is what players get: GitHub Pages publishes it after each push (`.github/workflows/pages.yml`), only `index.html`, `style.css`, `js/`, and `img/`. Finished, tested work only.
+- `main` is what players get: GitHub Pages publishes it after each push (`.github/workflows/pages.yml`), only what `site/build.js` copies (the game and `lab/`), with a service worker that keeps it on the device. Finished, tested work only.
 - **Push only when Ardy says so.** Short English subject lines, one subject per commit, `CHANGELOG.md` in the same commit.
 - Never commit saves, personal details, keys, or `tests/out/`.
 - GitHub is the home of the game. The repository is public. The Claude artifact was only a preview.

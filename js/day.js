@@ -815,7 +815,8 @@ const DAY = (() => {
         ? `You have it all. See Tobi, ${host.where('tobi')}`
         : `Kitchen · driftwood ${Math.min(4, has('wood'))}/4 · scrap ${Math.min(2, has('scrap'))}/2 · coins ${Math.min(40, state.coins)}/40`;
     if (state.kitchen === 2) return 'Pull the tarp off the kitchen';
-    if (host.fishing() && state.kitchen) return host.fishing();
+    /* learning to fish fills the day of waiting; later it never stands before the story */
+    if (state.kitchen === 1 && host.fishing()) return host.fishing();
     if (state.kitchen === 1) return 'The kitchen is ready tomorrow. Sleep when you like';
     if (!state.page)
       return state.dishes.length < 2
@@ -825,7 +826,7 @@ const DAY = (() => {
           : `Mushroom stew for Marisol · mushrooms ${Math.min(2, has('mushroom'))}/2 · radish ${Math.min(1, has('radish'))}/1`;
     if (!state.seen.salma)
       return hour() >= STALL.from ? 'Visit Salma’s stall, far east on the quay' : 'Salma’s stall opens at 17:00';
-    return host.story.goal() || 'Breakwater beacon · page 1 of 3 done';
+    return host.story.goal() || host.fishing() || 'Breakwater beacon · page 1 of 3 done';
   }
 
   /* ---------- evening and morning ---------- */

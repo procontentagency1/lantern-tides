@@ -4,6 +4,7 @@
 
 ## Now
 
+- **2a+ is built** (23 December 2026), **not on the site, waits for Ardy's word**. In the sandbox: "Learning to fish", "Peas and tulips". Installing and playing without a connection were tested in Chromium on a computer, not on a phone. Next after that: 2a+c, the raft, when he says so.
 - **1b1c to 2a1 are live** since 23 December 2026: the living town, rooms to enter, hearts and gifts, Gullrest, the park, the first story, Shell Islet, the moon market, signs on the houses, and fishing. Not judged by Ardy on his phone yet. Next: 2a2 in the queue below.
 - **Release 1b1 is built, tested, and live** since 22 December 2026: the guard and catalogue of the painting kit, going ashore over a gangplank, Lantern Harbor painted anew from the kit, and eight living townspeople on the hero's own body. Ardy saw pictures and said push; not yet judged in play.
 - **Release 1a is built** (sound, the feel of work, Pip), tested, live since 22 December 2026. After Ardy heard it, every sound was made again, softer (second version), and the Eat sign was added. Not judged yet. The sheet with what turned out differently is in `docs/PLAN.md`.
@@ -37,16 +38,15 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
   - [x] `tests/brush.test.js`: every scene and place painted by the card. It found an error that would have stopped the picture on a real phone
   - [x] the whole suite
 - [x] **1b3, a town to relax in** (sheet in `docs/PLAN.md`), built: `js/park.js`, `art/kit/park.py`, `tests/park.test.js`, documents, sandbox. Left over:
-  - [ ] `npm run art:pack` once more (only the picture of the play ship was repainted alone after the last pack, so its fingerprint is old), then `npm run art:guard`
+  - [x] `npm run art:pack` once more (only the picture of the play ship was repainted alone after the last pack, so its fingerprint is old), then `npm run art:guard`
   - [ ] `node tests/card.js` (scene 'in the park')
 - [x] **1c1** (sheet in `docs/PLAN.md`): `js/story.js`, `js/board.js`, `js/surprise.js`, Salma and Mira, `tests/story.test.js`, sandbox, documents
 - [x] **1c2**: Shell Islet, the inside of Wren's hut, the moon market, the light from the sea (`js/shell.js`, `js/market.js`, `tests/shell.test.js`). `img/` is at 5.99 MB
 - [x] the whole suite, before the push of 23 December: three runs failed; one was a real fault (menu over the watch, repaired), two passed twice alone
 - [x] a sign on every house, and rooms painted to fit what they are for (rule in `docs/ART.md`)
 - [x] **2a1** fishing (sheet in `docs/PLAN.md`)
-- [ ] **2a+, next** (sheet in `docs/PLAN.md`): 1. a message never covers the sign of an action, 2. the game can be installed, 3. pictures load by place, 4. fish and garden in balance (`docs/FARM.md`). **Ardy said: plan only for now, build when he says so**
+- [x] **2a+** (sheet in `docs/PLAN.md`), all five parts, built on `claude/living-town`, not on `main`: words make way, the game can be installed, pictures by place, fish and garden in balance, the fishing lesson
 - [ ] **2a+c** the raft, its field, the first Puffhen (`docs/FARM.md`), and the wreck of Wren's raft to clear from day one, the first week's goals in three sizes with folding side goals, Wren's cat as the companion from day one, with Pip found on day 6 (`docs/SYSTEMS.md` 8), right after 2a+
-- [ ] **2a+, part 5** the fishing lesson: Ardy did not know how to fish (sheet in `docs/PLAN.md`)
 - [ ] **2a+e** sailing for its own sake: wind, whistle, album, a seat at the bow (sheet in `docs/PLAN.md`)
 - [ ] **2a+d** a simple wardrobe, and a scarf for the cat (sheet in `docs/PLAN.md`)
 - [ ] **2a+b** reasons to jump, and a touch that jumps by itself (sheet in `docs/PLAN.md`)
@@ -98,6 +98,7 @@ Prompts Ardy can paste into any AI:
 | Question | Blocks |
 |---|---|
 | Which sounds are good, which must change? | Nothing, but nobody else can answer it |
+| The fishing contest (2a3) and the Flower Festival are both written for day 14. Which one moves? | 2a3 |
 | Do storm and lightning wait for the weather of stage 5? | Nothing now |
 | After three days of play, do you want a fourth? | Everything after release 1. Tests cannot answer it |
 
@@ -112,7 +113,7 @@ Prompts Ardy can paste into any AI:
 - Closing the page under way stops the boat where she is; the goal is not saved.
 - The end of the content: after the first page the goal reads "Breakwater beacon · page 1 of 3 done", and there is no page 2.
 - Curtains do not sway yet; vines and flag do. All pictures together take about 132 MB of memory once open (74 before the new boat, 106 before the new town); not tried on a phone with little memory.
-- `img/` is at 5.9 MB. The 6 in `tests/structure.test.js` is only a reminder: **raise it when good pictures need it; quality is never cut for file size** (Ardy). What counts is that the game runs lightly: painting time and the memory of open pictures.
+- `img/` is at 6.2 MB. The 7 in `tests/structure.test.js` is only a reminder: **raise it when good pictures need it; quality is never cut for file size** (Ardy). What counts is that the game runs lightly: painting time and the memory of open pictures.
 - Fernwick, the Breakwater, and Shell Islet still show the original picture, with its seams, and the people at Fernwick are painted into it. Seen from land, one and a half times as large, that is plain. Each is painted anew in its own release.
 - The harbour costs more than the open sea: about 5 ms of work a picture instead of 3, with an imitated card. Not measured on a phone.
 - Mira's house, the Guild, the tea house, and the homes cannot be entered yet (1c and 2b). Inside a house nobody walks about, except the seller coming in.
@@ -125,7 +126,7 @@ Prompts Ardy can paste into any AI:
 | What | Where |
 |---|---|
 | Code, documents, tests | https://github.com/procontentagency1/lantern-tides (public) |
-| The game | https://procontentagency1.github.io/lantern-tides/, published from `main` by GitHub Actions |
+| The game | https://procontentagency1.github.io/lantern-tides/, published from `main` by GitHub Actions (`site/build.js`) |
 | Old preview | A private Claude artifact. Retired: not updated any more |
 
 The repository is **public**: never put saves, personal details, or keys in it.

@@ -21,7 +21,7 @@ test('pip', async (t, open) => {
   const trough = await t.thing('greenhouse', 'trough');
   await tap(trough.x - 55, trough.y);
   await idle();
-  ok((await state()).inv.radish === 1, 'the first radish');
+  ok((await state()).inv.radish === 2, 'the first two radishes');
   ok(await until(() => game.DAY.state.pip.st === 1), 'something scratches');
   ok(/old pot/.test(await goal()) || (await until(() => /old pot/.test(document.getElementById('goalS').textContent))), 'the star says where'); // prettier-ignore
   await use('greenhouse', 'pippot');

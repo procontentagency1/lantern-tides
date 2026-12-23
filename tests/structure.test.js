@@ -46,7 +46,10 @@ const pictures = read('js/pictures.js')
 for (const p of pictures) no(!drawn.includes(p), `img/${p}.webp is missing`);
 const size =
   fs.readdirSync(path.join(ROOT, 'img')).reduce((n, f) => n + fs.statSync(path.join(ROOT, 'img', f)).size, 0) / 1e6;
-no(size > 6, `img/ is ${size.toFixed(1)} MB; the limit for a phone is 6 (docs/PLAN.md)`);
+no(
+  size > 7,
+  `img/ is ${size.toFixed(1)} MB; a reminder at 7: is it all needed? Never cut quality for it (docs/PLAN.md)`,
+);
 const style = read('style.css') + read('js/interface.js');
 for (const p of drawn) no(!pictures.includes(p) && !style.includes(`img/${p}.webp`), `img/${p}.webp is never loaded`);
 no(
