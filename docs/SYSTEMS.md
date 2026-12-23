@@ -40,14 +40,14 @@ Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah ada
 
 | Hari | Yang terjadi | Pertanyaan yang tertinggal |
 |---|---|---|
-| **1** | Surat Kakek. Suara garukan dari pot terbalik di rumah kaca: **Pip**, lenteranya padam. Beri kelp, lenteranya menyala. Saat pertama berlayar, bayangan besar lewat di bawah kapal | Apa itu tadi? |
+| **1** | Surat Kakek. Di rumah kaca **kucing kapal Kakek** sudah menunggu, dan lapar. Saat pertama berlayar, bayangan besar lewat di bawah kapal | Apa itu tadi? |
 | **2** | Penny mengantar surat pertama. Tobi bersedia memperbaiki dapur, tetapi tidak mau naik ke kapal | Kenapa Tobi tidak mau naik? |
-| **3** | Terpal dapur ditarik. Pip pulang membawa **setengah peta** yang sobek | Di mana setengahnya lagi? |
+| **3** | Terpal dapur ditarik. Kucingnya pulang membawa **setengah peta** yang sobek | Di mana setengahnya lagi? |
 | **4** | Gubuk Kakek di Gullrest. Kapaknya masih menancap di tunggul. Kayunya untuk memperbaiki rakit Kakek, yang muncul di dekat dermaga di hari ke-3 | Untuk siapa Kakek menebang kayu sebanyak itu? |
 | **5** | Warung Salma. Rumor: ada yang bernyanyi di bawah tebing Breakwater | Siapa yang bernyanyi? |
-| **6** | Setengah peta lagi di kolam pasang surut Shell Islet. Petanya menunjuk Breakwater | Apa yang disembunyikan Kakek? |
+| **6** | Setengah peta lagi di kolam pasang surut Shell Islet, dan di sebelahnya **Pip**, dengan lentera yang padam. Petanya menunjuk Breakwater | Apa yang disembunyikan Kakek? |
 | **7** | Pasar bulan purnama. Malamnya lentera Pip berkedip, dan **dari laut ada cahaya yang membalas** | Pip mengenalnya? |
-| **8–10** | Pell memberi joran lama Kakek. Kucing pelabuhan mulai mengikuti | |
+| **8–10** | Berkenalan dengan Pell | |
 | **9** | Puffhen pertama, dibeli dari Mira dengan harga kenalan | |
 | **14** | Flower Festival | |
 | **15–20** | Tiga halaman selesai, suar menyala, dan anak paus muncul membawa pesan Kakek | Kenapa Kakek menitipkannya padaku? |
@@ -217,27 +217,41 @@ Semua harga dihitung bersama di `docs/calc/farm.js`, dan belum diuji dengan berm
 
 **Batas waktu:** pekerjaan rutin paling banyak 35% dari sehari. Hitungan terbaru: 29% di hari tersibuk ([FARM.md](FARM.md)). Karena itu **alat harus datang sebelum ladang kedua**.
 
-## 8. Pip dan pet
+## 8. Kucing Kakek, Pip, dan pet
 
-### Pip, kepiting lentera milik Kakek
+**Diputuskan Ardy, 23 Desember 2026:** piaraan bawaan adalah kucing kapal Kakek, karena tidak semua orang langsung menyukai kepiting. Pip menjadi teman yang ditemukan. **Di game sekarang masih Pip yang bawaan.** Dibangun bersama rakit (2a+c), karena kerangka kaki empatnya dipakai lagi untuk kambing, kelinci, dan anjing.
 
-Pip **bukan pet yang dibeli**. Pip anggota keluarga, dan tidak memakai tempat pet *(tetap)*. Di Halcyon ia sarapan kelp atau ikan termurah, lalu kadang membawa temuan esok paginya (peluang 40%). Itu dipertahankan, dan ditambah:
+### Kucing kapal, milik Kakek
+
+Bukan pet yang dibeli, anggota keluarga, dan tidak memakai tempat pet. **Nama dan warna bulunya dipilih pemain di awal.**
 
 | Peran | Caranya |
 |---|---|
-| **Teman hari pertama** | Ditemukan di bawah pot rumah kaca dengan lentera padam. Memberinya kelp jadi pelajaran pertama soal memberi |
-| **Pembawa petunjuk** | Temuannya kerang, kayu, kaca, dan **potongan catatan rahasia** |
+| **Teman hari pertama** | Sudah menunggu di rumah kaca saat pemain datang. Memberinya makan jadi pelajaran pertama soal memberi |
+| **Pembawa petunjuk** | Pulang membawa setengah peta di hari ke-3. Esok paginya kadang ada hadiah kecil |
+| **Tanda rumah** | Tidur di dekat kompor, duduk di jendela, menunggu di geladak saat pemain pulang, naik ke ranjang saat pemain tidur |
+| **Ikut kalau diminta** | "Follow me" dan "Stay", seperti Pip sekarang |
+
+Kucing pelabuhan yang tadinya direncanakan sebagai pet pertama digabung ke sini.
+
+### Pip, kepiting lentera yang ditemukan
+
+Ditemukan sekitar **hari ke-6 di kolam Shell Islet**, lenteranya padam. Beri kelp, lenteranya menyala, lalu ia memilih ikut. Tidak dibeli dan tidak memakai tempat pet.
+
+| Peran | Caranya |
+|---|---|
 | **Lentera hidup** | Terang saat senang. Berkedip dekat barang tersembunyi, tanpa tulisan |
-| **Kunci cerita** | Berkedip membalas cahaya dari laut. Di suar keempat ketahuan ia dulu berlayar bersama Tidefolk |
+| **Kunci cerita** | Di hari ke-7 berkedip membalas cahaya dari laut. Di suar keempat ketahuan ia dulu berlayar bersama Tidefolk |
+| **Pembawa temuan** | Setelah sarapan kelp, 40% membawa kerang, kayu, kaca, atau **potongan catatan rahasia** |
 | **Si usil** | Memindahkan satu barang kecil, mencuri stiker Bas, tidur di dalam panci |
-| **Ikut kalau diminta** | "Follow me" dan "Stay" *(tetap)* |
 | **Kerabatnya** | Pawai kepiting lentera di malam terpanjang. Setelah tamat mereka membantu di kebun |
 
-### Pet: sebelas, dan setiap cara mendapatkannya berbeda
+**Simpanan lama:** yang sudah punya Pip tetap memilikinya, dan kucingnya datang sebagai tambahan. **Ditulis di lembar 2a+c:** makanan kucing di hari pertama, dan memindahkan kejutan "Pip di panci" ke setelah hari ke-6.
+
+### Pet tambahan: sepuluh, dan setiap cara mendapatkannya berbeda
 
 | Pet | Cara mendapatkannya | Kebiasaan khasnya |
 |---|---|---|
-| **Kucing pelabuhan** | Beri makan di tiga hari berbeda, sekitar seminggu, lalu ia naik sendiri | Hadiah kecil pagi hari, tidur di tempat paling hangat |
 | **Anak anjing Rusty** | Tobi menawarkan di hati ke-6 | Menggonggong ke barang hanyut, menyambut saat pulang |
 | **Penyu** | Tolong dari jaring hanyut, mulai hari ke-9 | Lambat, menemukan kerang |
 | **Nuri laut** | Auntie Ondo, di kunjungan tertentu | Mengulang kata yang baru dikatakan orang |
@@ -263,7 +277,7 @@ Pip **bukan pet yang dibeli**. Pip anggota keluarga, dan tidak memakai tempat pe
 - **Dengan kamu:** kalau kamu duduk, mereka ikut duduk. Kalau kamu tidur, salah satunya naik ke ranjang.
 - **Dengan cuaca:** hujan membuat kucing pindah ke dekat kompor.
 - **Dengan orang:** warga menyapa mereka dengan nama.
-- **Sesama mereka:** Pip dan kucing berebut tempat hangat.
+- **Sesama mereka:** Pip dan kucing kapal berebut tempat hangat.
 
 **Dua sifat dari enam** untuk tiap pet: *curious, sleepy, brave, greedy, shy, playful*. Sifat menentukan tempat favorit dan reaksinya, jadi dua kucing pun berbeda.
 

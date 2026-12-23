@@ -23,6 +23,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Rakit, ladang, dan Puffhen dibangun langsung setelah 2a+, bukan di 2c | Ardy: bertani dan beternak bagian paling seru. Lompat, Breakwater, dan lomba mundur satu rilis |
 | Ukuran berkas gambar tidak membatasi kualitas. Batas 6 MB boleh dinaikkan | Ardy: yang penting gamenya ringan dimainkan. Unduhan yang cepat diakali belakangan |
 | Tiap level ruangan membuatnya sedikit lebih luas dari dalam, ukuran luarnya tetap | Usul Ardy. Naik level langsung terasa begitu pintunya dibuka |
+| Kucing kapal Kakek jadi piaraan bawaan, Pip jadi teman yang ditemukan di hari ke-6 | Ardy: tidak semua orang menyukai kepiting sebagai piaraan bawaan. Mengganti keputusan "Pip paling awal". Cerita lenteranya tetap |
 | Tiga rakit. Yang keempat untuk akhir permainan dan dirancang nanti | Ardy: ladang Stardew jauh lebih luas, dan layar bisa di-zoom out. Yang penting rakitnya jadi dulu |
 | Satu rilis beres-beres sebelum 2b | File terbesar dan tes yang lama memperlambat tiap rilis |
 

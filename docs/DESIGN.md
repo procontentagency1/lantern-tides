@@ -90,12 +90,12 @@
 
 | Jenis | Siapa | Gunanya |
 |---|---|---|
-| **Pet**, tinggal di rumah | Kucing pelabuhan, anak anjing Rusty, penyu yang diselamatkan. Kucing, anjing, penyu, kelinci, dan burung nuri lain diadopsi dari Mira | Menemani, memberi hadiah kecil, belajar trik |
+| **Pet**, tinggal di rumah | Anak anjing Rusty, penyu yang diselamatkan. Kucing, anjing, penyu, kelinci, dan burung nuri lain diadopsi dari Mira | Menemani, memberi hadiah kecil, belajar trik |
 | **Anak paus**, bagian dari cerita | Satu, kamu yang memberi nama | Tumbuh tiap suar menyala, menemani berlayar, lalu pulang dan tetap berkunjung |
 | **Teman laut**, untuk gua terendam | Ikan lentera, kuda laut, penyu, gurita, hiu karang, sampai **Megalodon** | Ikut Teacup: menerangi, memperbaiki, menyerang |
 | **Ternak**, menghasilkan | Puffhen, kambing, kelinci, siput laut, berang-berang, manatee | Telur, susu, wol, dan lainnya |
 
-- **Pip** si kepiting lentera milik Kakek sudah ada sejak hari pertama dan ikut kalau diminta.
+- **Kucing kapal Kakek** ada sejak hari pertama; nama dan warnanya dipilih pemain. **Pip** si kepiting lentera ditemukan sekitar hari ke-6. Keduanya tidak memakai tempat pet, dan ikut kalau diminta ([SYSTEMS.md](SYSTEMS.md) bagian 8).
 - **Tempat pet:** dua di kapal, tiga setelah ada pojok hewan. Sisanya tinggal bersama Mira dan bisa diambil kapan saja.
 - **Tidak pernah jadi beban:** pet yang belum makan hanya cemberut sebentar.
 - **Peningkatan dari saya:** pet hidup di seluruh kapal, tidak menunggu di satu tempat. Kucing tidur di dapur yang hangat, anjing berlari menyambut saat kamu pulang, dan penumpang bermain dengan mereka.
@@ -183,7 +183,7 @@ Nama bertanda * usulan saya dan **sudah kamu setujui**. Yang lain memakai nama a
 | **Desa Tidefolk**, di bawah laut · 3 | **Hum** penyanyi laut · **Lilt*** guru lagu · **Trill*** anak Tidefolk |
 | **Di laut** · 1 | **Auntie Ondo** pedagang keliling |
 
-Ditambah Grandpa Wren lewat tulisannya, Pip, Penny si camar pos, Rusty, dan kucing pelabuhan.
+Ditambah Grandpa Wren lewat tulisannya, kucing kapalnya, Pip, Penny si camar pos, dan Rusty.
 
 **Aturan nama:** pendek, mudah diucapkan siapa saja, dan tidak mirip satu sama lain. Orang Tidefolk dinamai dari bunyi.
 
