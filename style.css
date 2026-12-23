@@ -1494,6 +1494,10 @@ body.helming #belt {
   .when small {
     display: none;
   }
+  /* and the menu is a column narrower, beside it */
+  #menu {
+    grid-template-columns: repeat(3, 78px);
+  }
 }
 @media (max-width: 340px) {
   #info {

@@ -4,6 +4,7 @@
 
 ## Now
 
+- **1b1c to 2a1 are live** since 23 December 2026: the living town, rooms to enter, hearts and gifts, Gullrest, the park, the first story, Shell Islet, the moon market, signs on the houses, and fishing. Not judged by Ardy on his phone yet. Next: 2a2 in the queue below.
 - **Release 1b1 is built, tested, and live** since 22 December 2026: the guard and catalogue of the painting kit, going ashore over a gangplank, Lantern Harbor painted anew from the kit, and eight living townspeople on the hero's own body. Ardy saw pictures and said push; not yet judged in play.
 - **Release 1a is built** (sound, the feel of work, Pip), tested, live since 22 December 2026. After Ardy heard it, every sound was made again, softer (second version), and the Eat sign was added. Not judged yet. The sheet with what turned out differently is in `docs/PLAN.md`.
 - **Release 1a2 is built** (sky and sea come alive, and Settings), tested, live since 22 December 2026. Ardy saw pictures while it was made and had the waves painted again. Not judged on a phone.
