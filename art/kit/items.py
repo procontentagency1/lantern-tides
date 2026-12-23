@@ -58,37 +58,34 @@ def radish(L, x=0, y=0, k=1.0):
 
 
 def lettuce(L, x=0, y=0, k=1.0):
+    """leaves that curl over at the edge: every rim is notched, and no two alike"""
     line = LINE if k > 0.7 else 0.35
     for d, v in (
-        ('M15 28Q3 29 1.4 20Q1.6 14 6 15Q7 10 12 13Q15 20 15 28Z', 0.34),
-        ('M17 28Q29 29 30.6 20Q30.4 14 26 15Q25 10 20 13Q17 20 17 28Z', 0.5),
+        ('M15 28.600L7 27.600L3 24.400L3.600 22.600L0.800 20L2.400 17.600L1.600 14.600L5 14.200L6 11.400L9.600 12.600L13 15Z', 0.34),
+        ('M17 28.600L25 27.800L29 24.800L28.600 22.800L31.200 19.600L29.400 17.400L30 14L26.600 14L25.200 11.600L22 12.600L19 15Z', 0.5),
     ):
-        L.shape(at(d, x, y, k), 'leaf_green', v, line=line, grain=60)
+        L.shape(hewn(at(d, x, y, k), 0.1, 0.36), 'leaf_green', v, line=line, grain=60)
     for d, v in (
-        ('M16 29Q4 28 5 16Q6 9 11 9Q13 5 17 7Q18 18 16 29Z', 0.42),
-        ('M16 29Q28 28 27 16Q26 9 21 9Q19 5 15 7Q14 18 16 29Z', 0.56),
+        ('M16 29L8.600 26.400L5.600 21.600L6.600 19.400L4.800 16L6.800 13.800L6.600 10.400L10 10.200L11.600 7.400L14 8.800L17 7Z', 0.42),
+        ('M16 29L23.800 26.600L26.800 21.400L25.600 19L27.200 15.600L25.200 13.400L25.600 10L22 9.800L20.600 6.800L18 8.400L15 7Z', 0.56),
     ):
-        L.shape(at(d, x, y, k), 'lettuce', v, line=line, grain=80)
-    L.shape(
-        at('M16 29.4Q8.6 28 9 18Q10 9 16 8.6Q22 9 23 18Q23.4 28 16 29.4Z', x, y, k),
-        'lettuce',
-        0.66,
-        form='dome',
-        line=line,
-        grain=85,
-    )
-    L.stroke(at('M16 28.6Q15.6 20 16 13', x, y, k), 'lettuce', 1, 1 * k, 0.9)
-    for d in ('M16 23Q12.6 21 11.4 17', 'M16 23Q19.6 21 20.8 17', 'M16 18Q14 16.4 13.4 13.6', 'M16 18Q18 16.4 18.8 13.6'):
+        L.shape(hewn(at(d, x, y, k), 0.1, 0.36), 'lettuce', v, line=line, grain=80)
+    L.shape(hewn(at('M15.600 29.400L11 26.600L9 21L10 18.600L8.800 15L11.200 12.800L11.800 9.600L14.600 10.200L16.600 7.600L18.400 10.200L21.400 10L21.600 13.200L23.600 15.400L22.400 18.400L23 22L20.400 26.800Z', x, y, k), 0.1, 0.36), 'lettuce', 0.66, form='dome', line=line, grain=85)  # fmt: skip
+    L.stroke(at('M16 28.600L15.600 21L16.600 12.600', x, y, k), 'lettuce', 1, 1.1 * k, 0.9)
+    for d in ('M15.800 23.600L12.800 21.400L11.400 17.600', 'M15.800 24L19.400 21.200L20.800 17', 'M15.900 18.600L13.800 16.400L13 13.400', 'M16 18.800L18.600 16.200L19 13'):
         L.stroke(at(d, x, y, k), 'lettuce', 1, 0.6 * k, 0.75)
+    if k > 0.7:
+        for d in ('M9.600 15.200L11.400 16', 'M22.800 15.600L21 16.400', 'M6 17L8 18.400', 'M26 17L24 18.600'):  # where a leaf folds over
+            L.stroke(d, 'leaf_green', 0.08, 0.5, 0.6)
 
 
 def potato(L, x=0, y=0, k=1.0):
     line = LINE if k > 0.7 else 0.35
     for d, v in (
-        ('M2 17Q2 8 11 7.6Q20 7 20.6 15Q20 24 11 24.6Q3 25 2 17Z', 0.5),
-        ('M13 21Q13 13 21 12.6Q30 12.6 30.6 20Q30 28.4 21.6 28.8Q13.6 28.6 13 21Z', 0.58),
+        ('M2.200 18.400L1.800 13.600L5 9.400L10.400 7.200L13.600 8L17.800 7.800L20.800 12.400L20.200 17.600L16.800 22.400L11 24.800L6 24Z', 0.5),
+        ('M13 22.600L13.600 17.400L17.400 13.400L21.400 13.200L25 12.200L29 15L30.800 20.400L28.800 26L23.800 28.900L18.400 28L15.400 26.600Z', 0.58),
     ):
-        L.shape(at(d, x, y, k), 'potato', v, form='dome', line=line, grain=20, mottle=0.06)
+        L.shape(hewn(at(d, x, y, k), 0.1, 0.34, 3 * k), 'potato', v, form='dome', line=line, grain=20, mottle=0.06)
         if k > 0.7:
             plump(L, d, *((11.3, 16, 8.6) if v < 0.55 else (21.8, 20.7, 8.2)), '#ffdca0', 0.3)
     for a, b in ((7, 14), (12, 19), (19, 20), (25, 17), (23, 24)):
@@ -128,8 +125,8 @@ item('tulip', (16, 30.6, 7, 1.3))(tulip)
 def moonbean(L, x=0, y=0, k=1.0):
     """two pale pods, one open, and beans like small moons"""
     line = LINE if k > 0.7 else 0.35
-    for d, v in (('M4 22Q2 12 12 7Q22 2.500 28.500 5Q27.500 13.500 19 19Q11 24.500 4 22Z', 0.42), ('M6 27.500Q5 19.500 14 15.500Q23 11.500 29.600 14.500Q28.600 22.500 20.500 26.500Q12.500 30 6 27.500Z', 0.62)):
-        L.shape(at(d, x, y, k), 'wisteria', v + 0.16, form='roll', line=line, texture=0.03)
+    for d, v in (('M2.600 22.600L4 16.400L7.600 13.400L9 9.600L14 7.600L17.200 4.800L22 4.900L28.500 4.600L26.800 9.600L23 12.800L21.600 16.600L17 18.400L14 21.400L8.600 21.800Z', 0.42), ('M4 28.600L6.600 22.400L10.400 19.400L13 15.600L17.600 15L21.600 12.600L25.400 13.800L30.400 13.600L28.600 18.800L25.200 21.400L23.200 25L18.600 26L15 28.600L9.600 27.800Z', 0.62)):
+        L.shape(hewn(at(d, x, y, k), 0.05, 0.3), 'wisteria', v + 0.16, form='roll', line=line, texture=0.03)
     L.shape(at('M9 26Q9.600 20.600 16 18Q22.500 15.300 27 16.600Q25.600 21.800 19.400 24.600Q13.600 27.200 9 26Z', x, y, k), 'slate', 0.3, line=line * 0.7)
     for a, b, r in ((13, 23.4, 2.5), (18, 21, 2.7), (23, 18.7, 2.4)):
         L.shape(oval(x + a * k, y + b * k, r * k, r * k), 'moon', 0.9, form='dome', line=line * 0.7, texture=0)
@@ -152,11 +149,14 @@ def berry(L, x=0, y=0, k=1.0):
     for a, b, l, t in ((16, 5, 11, 62), (16, 5, 11, -64), (15.6, 3.6, 8, 6)):
         leaf(L, x + a * k, y + b * k, l * k, t, 'deep_leaf', 0.5 + 0.002 * t, 0.42)
     for a, b, r in ((9, 15.5, 4.2), (22, 15, 4.2), (14.6, 18, 4.6), (22.4, 22.6, 4.4), (10, 23.4, 4.2), (16.6, 26, 4.4)):
-        d = oval(x + a * k, y + b * k, r * k, r * k)
+        w = [(1 + 0.07 * math.cos(q * 3 + a)) * r * k for q in range(8)]
+        d = hewn('M' + 'L'.join(f'{x + a * k + math.cos(q * 0.7854 + a) * w[q]:.2f} {y + b * k + math.sin(q * 0.7854 + a) * w[q]:.2f}' for q in range(8)) + 'Z', 0.03, 0.4)
         L.shape(d, 'blossom', 0.86, form='dome', line=LINE if k > 0.7 else 0.3, texture=0, mottle=0.02)
         L.glow(oval(x + (a + r * 0.2) * k, y + (b - r * 0.3) * k, r * 0.62 * k, r * 0.55 * k), r * 0.3 * k, 0.8, '#fffaf0', L.mask(d))
         if k > 0.7:
             plump(L, d, a, b, r, '#cfe4ff', 0.8)
+            u, v = a - 0.9, b + r * 0.42
+            L.stroke(f'M{u - 0.7} {v}L{u + 0.7} {v + 0.2}M{u} {v - 0.6}L{u + 0.1} {v + 0.7}', 'plum', 0.4, 0.4, 0.6)
 
 
 item('moonbean', (16, 29.4, 12, 1.5))(lambda L: moonbean(L, 0.6, 2.6, 0.93))
@@ -181,7 +181,7 @@ def _(L):
     """a small glass pot, custard to the brim, burnt sugar on it, and a wooden spoon that cannot wait"""
     L.stroke('M20.500 12Q25 6 27.500 2.500', 'walnut', 0.2, 3, 1, False)
     L.stroke('M20.500 12Q25 6 27.500 2.500', 'oak_light', 0.66, 1.9, 1, False)
-    d = 'M5.500 11.500Q5 22 8 27.500Q9 29.800 12 29.800H20Q23 29.800 24 27.500Q27 22 26.500 11.500Z'
+    d = hewn('M5 11.600L5.400 15L4.600 18L6 24.400L8.600 29.600H23.400L26 24.400L27.400 18L26.600 15L27 11.600Z', 0.05, 0.22)
     L.shape(d, 'yellow', 0.72, form='column', line=0.6, texture=0.02)
     k = L.mask(d)
     L.shade('M5 10H27V15Q16 18 5 15Z', 1.4, 0.3, '#a8602c', clip=k)
@@ -209,9 +209,9 @@ def _(L):
 
 @item('omelette', (16, 29, 12, 1.5))
 def _(L):
-    L.shape('M1.800 20.400Q4 28.600 16 28.800Q28 28.600 30.200 20.400Z', 'teal', 0.44, form='roll', line=0.5)
+    L.shape(hewn('M1.600 20.400L5 25.400L10.600 28.800H21.400L27 25.400L30.400 20.400Z', 0.1, 0.26), 'teal', 0.44, form='roll', line=0.5)
     L.shape(oval(16, 20.6, 14.2, 5.2), 'glaze', 0.76, line=0.5, form='dome')
-    d = 'M4.600 20Q4.400 10.600 16 9.600Q27.600 10.200 27.600 19.600Q22 23.600 15.600 23.400Q8 23.600 4.600 20Z'
+    d = hewn('M4 19.600L5.400 14.800L9 12L12 9.800L16.600 10.400L20.400 9L25 12.400L27 15.400L28.400 19.800L23.600 22.600L15.600 23.600L8.600 22.800Z', 0.1, 0.32)
     L.shade(oval(15.4, 22, 12, 3), 1, 0.4)
     L.shape(d, 'yellow', 0.7, form='dome', line=0.6)
     k = L.mask(d)
@@ -219,7 +219,7 @@ def _(L):
     for x, y, r in ((11, 14, 2.2), (18.6, 12.8, 1.6), (22.4, 16, 2)):
         L.glow(oval(x, y, r * 1.5, r), 1, 0.0)
         L.shape(oval(x, y, r * 1.3, r * 0.7), 'orange', 0.52, line=0, a=0.45, clip=k)
-    L.shape('M5 20Q15 17 27.400 19.400Q22 23.600 15.600 23.400Q8 23.600 5 20Z', 'orange', 0.6, line=0.4, clip=k)
+    L.shape(hewn('M4.400 20L9 18.200L13 18.900L18 17.600L22.400 18.800L28 19.600L23 22.900L15.600 23.600L8.600 22.900Z', 0.1, 0.3), 'orange', 0.6, line=0.4, clip=k)
     for x, y in ((9.4, 21), (15, 21.6), (20.6, 21)):
         L.shape(f'M{x - 2.6} {y}Q{x - 2.400} {y - 3} {x} {y - 3.200}Q{x + 2.400} {y - 3} {x + 2.600} {y}Z', 'linen', 0.72, form='dome', line=0.35)
         L.shape(rect(x - 0.7, y - 0.2, 1.4, 1.9), 'linen', 0.6, line=0.25)
@@ -276,6 +276,7 @@ for n, (band, what) in PACKETS.items():
 BOWLS = {
     'broth': dict(
         bowl='teal',
+        cut='mug',
         soup='lettuce',
         bits=[(21, 13.6, 1.8, 'cream'), (10, 13.4, 1.6, 'cream')],
         leaves=[(12, 15.6, 70), (17, 13.4, -66), (20, 16, 60)],
@@ -288,28 +289,57 @@ BOWLS = {
     ),
     'peasoup': dict(
         bowl='yellow',
+        cut='wide',
         soup='lettuce',
         bits=[(9.8, 13.6, 1.7, 'lettuce'), (13.4, 15.8, 1.7, 'lettuce'), (21.6, 13.8, 1.7, 'lettuce'), (17.6, 13, 1.9, 'cream')],
         leaves=[(20, 16, 60)],
     ),
     'stew': dict(
         bowl='blue',
+        cut='pot',
         soup='copper',
         bits=[(10, 13.6, 2.2, 'cream'), (16, 15.6, 2.2, 'red_cloth'), (21.6, 13.6, 2.2, 'potato')],
         leaves=[(13.4, 16, 60), (18.4, 13, -60)],
     ),
     'chowder': dict(
-        bowl='plum', soup='cream', bits=[(20.6, 13.8, 2, 'potato'), (16, 16, 2, 'potato')], leaves=[(23, 15.8, -60)], shell=True
+        bowl='plum', cut='pot', soup='cream', bits=[(20.6, 13.8, 2, 'potato'), (16, 16, 2, 'potato')], leaves=[(23, 15.8, -60)], shell=True
     ),
 }
 
 
-def bowl(L, bowl, soup, bits, leaves, shell=False):
-    L.shape('M2 14Q3 28 12 28.6H20Q29 28 30 14Z', bowl, 0.5, form='dome', grain=6)
-    L.shape('M10.4 28H21.6L20.6 30.4H11.4Z', bowl, 0.4, line=0.4)
-    L.stroke('M3.8 19.6Q16 25 28.2 19.6', 'cream', 0.9, 1.2, 0.9)
-    plump(L, 'M2 14Q3 28 12 28.6H20Q29 28 30 14Z', 16, 18.4, 11, '#d8f0ea', 0)
-    L.glow('M24.6 18.6Q26 21 23.4 24.6Q24.6 21.4 24.6 18.6Z' if LIT_SIDE > 0 else 'M7.4 18.6Q6 21 8.6 24.6Q7.4 21.4 7.4 18.6Z', 0.7, 0.9, '#ffffff')  # the glaze
+VESSELS = {  # outline, foot, and what sticks out behind it
+    'round': ('M2 14L3.200 19.400L6.600 25L11.600 28.600H20.400L25.400 25L28.800 19.400L30 14Z', 'M10 27.800H22L21 30.600H11Z', ()),
+    'pot': ('M2.400 14L4.200 17.600L3.400 21.600L6.400 26.800L10 29H22L25.600 26.800L28.600 21.600L27.800 17.600L29.600 14Z', 'M8.600 28.400H12.400L11.600 30.800H9.200ZM19.600 28.400H23.400L22.800 30.800H20.400Z', ('M4 16.600L0.600 17L0.300 20.800L4.200 21.600', 'M28 16.600L31.400 17L31.700 20.800L27.800 21.600')),
+    'mug': ('M2.400 14L3 20.600L5.400 26L9.400 29.200H22.600L26.600 26L29 20.600L29.600 14Z', 'M9 28.400H23L22 30.800H10Z', ('M28 17L31.500 18.200L31.300 22.600L26.400 25.200',)),
+    'wide': ('M1.400 14L5 20.200L10.400 24.400L12 28.200H20L21.600 24.400L27 20.200L30.600 14Z', 'M9.600 27.600H22.400L23.400 30.600H8.600Z', ()),
+    'staves': ('M2.200 14L5.800 28.400L9 29.600H23L26.200 28.400L29.800 14Z', 'M10 29H22L21.400 30.800H10.600Z', ()),
+}
+
+
+def bowl(L, bowl, soup, bits, leaves, shell=False, cut='round'):
+    d, foot, ears = VESSELS[cut]
+    for q in ears:
+        L.stroke(q, bowl, 0.05, 2.7, 1, False)
+        L.stroke(q, bowl, 0.52, 1.5, 1, False)
+    L.shape(foot, bowl, 0.4, line=0.4)
+    d = hewn(d, 0.1, 0.24)
+    L.shape(d, bowl, 0.5, form='dome', grain=6)
+    k = L.mask(d)
+    if cut == 'staves':
+        for x, q in ((8, 1.6), (12.6, 0.6), (19.400, -0.6), (24, -1.6)):
+            L.stroke(f'M{x} 17L{x + q} 29', bowl, 0.08, 0.55, 0.8)
+        for y in (21, 26.400):
+            L.shape(f'M0 {y - 1}L16 {y + 0.8}L32 {y - 1}V{y + 0.8}L16 {y + 2.600}L0 {y + 0.8}Z', 'brass', 0.5, line=0.3, clip=k)
+    elif cut == 'pot':
+        L.shape('M0 17.200L16 20.400L32 17.200V15L16 18.800L0 15Z', 'cream', 0.85, line=0, clip=k)
+        for x in range(5, 29, 4):
+            L.stroke(f'M{x - 1.6} {23 + 1.2 * math.sin(x * 0.2)}L{x} {25 + 1.2 * math.sin(x * 0.2)}L{x + 1.8} {23.200 + 1.2 * math.sin(x * 0.2)}', 'cream', 0.9, 0.7, 0.85)
+    else:
+        L.stroke('M3.800 19L9 21.800L16 22.900L23 21.800L28.200 19', 'cream', 0.9, 1.2, 0.9)
+        if cut == 'mug':
+            L.stroke('M5.400 23.600L10 25.800L16 26.500L22 25.800L26.600 23.600', 'cream', 0.9, 0.7, 0.8)
+    plump(L, d, 16, 18.4, 11, '#d8f0ea', 0)
+    L.glow('M25.400 18L24.800 20.600L22.800 23.800L23.800 20.400L24.200 18Z' if LIT_SIDE > 0 else 'M6.600 18L7.200 20.600L9.200 23.800L8.200 20.400L7.800 18Z', 0.6, 0.85, '#ffffff', k)  # the glaze
     L.shape(oval(16, 14, 14, 4.8), 'glaze', 0.78, line=0.4)
     L.shape(oval(16, 14.4, 12, 3.6), soup, 0.5, line=0.2, grain=0)
     k = L.mask(oval(16, 14.4, 12, 3.6))
@@ -345,7 +375,12 @@ def _(L):
     for x, y in ((9.4, 13.4), (22, 12.6), (16, 10.8)):
         L.shape(oval(x, y, 2.8, 2.5), 'radish', 0.6, form='dome', line=0.35)
         L.shape(oval(x + 0.3, y - 0.2, 1.8, 1.5), 'linen', 0.7, line=0)
-    L.shape('M2 16H30Q29 28 20 29H12Q3 28 2 16Z', 'oak', 0.52, form='dome', grain=4)
+    d = hewn('M2 16H30L28.400 21.600L25 26.400L20.600 29H11.400L7 26.400L3.600 21.600Z', 0.1, 0.24)
+    L.shape(d, 'oak', 0.52, form='dome', grain=4)
+    k = L.mask(d)
+    for q in ('M4 21L10 22.600L16 22L22 23L28 21.600', 'M6 25L12 25.800L18 25.200L26 25.600', 'M10 18.600L12.600 27.600'):
+        L.stroke(q, 'oak', 0.1, 0.5, 0.7)
+    L.shade('M2 16H30V18.400L16 19.600L2 18.400Z', 0.8, 0.45, clip=k)
     L.shape('M10.4 28.6H21.6L20.6 30.6H11.4Z', 'oak', 0.42, line=0.4)
     plank(L, 1.4, 14.6, 29.2, 3.2, 'oak_light', 0.64, veins=False)
 
@@ -421,7 +456,7 @@ def _(L):
         folds=[('M15 20Q15 26 14.5 30', 1, -0.14)],
     )
     L.shade('M8 16Q16 22 25 16V20H8Z', 1.4, 0.5)
-    cap = 'M2 17Q2 4 16 3Q30 4 30.5 17Q24 21 16 21T2 17Z'
+    cap = hewn('M1.600 17.400L3 11.600L7.200 6.600L12.600 3.200L17 4L21.800 3.400L27 7.600L29.600 12.400L30.800 17.200L26.400 19.200L21.600 20.800L15.600 20.200L9.800 21L5.600 19.200Z', 0.1, 0.32)
     k = L.mask(cap)
     L.shape(cap, 'red_cloth', 0.6, form='dome', grain=10)
     for x, y, a, b in (
@@ -432,7 +467,7 @@ def _(L):
         (14.5, 16, 2, 1.5),
         (28, 15, 1.4, 1.6),
     ):
-        L.shape(oval(x, y, a, b), 'cream', 0.75, line=0.2, clip=k)
+        L.shape(hewn(f'M{x - a} {y + b * 0.3}L{x - a * 0.5} {y - b * 0.9}L{x + a * 0.6} {y - b}L{x + a} {y + b * 0.1}L{x + a * 0.4} {y + b}L{x - a * 0.6} {y + b * 0.9}Z', 0.05, 0.34), 'cream', 0.75, line=0.2, clip=k)
     plump(L, cap, 16, 12, 13, '#ffb8a0', 0.4)
 
 
@@ -440,14 +475,15 @@ def _(L):
 def _(L):
     F = [(f'M16 27Q{16 + q * 0.7} 18 {16 + q} {7 + abs(q) * 0.32}', 1.3, -0.24) for q in (-10, -6, -2, 2, 6, 10)]
     L.shape(
-        'M12.5 27C4 25 0.5 17 4 11Q6 7 9 8Q11 4.5 14 6Q16 3.5 18 6Q21 4.5 23 8Q27 7 28.5 11C31.5 17 28 25 19.5 27Q16 30 12.5 27Z',
+        hewn('M12.400 26.400L7 23.600L3 18.800L1.600 14L4 13L4.200 9.400L7.800 9L9 5.800L12 6.400L14 3.900L16 5.400L18.200 3.900L20 6.400L23.200 5.800L24.400 9L28 9.600L28 13L30.400 14.200L29 19L25 23.600L19.600 26.400L21.600 28.600L16 29.400L10.400 28.600Z', 0.05, 0.3),
         'shell',
         0.58,
         form='dome',
         grain=90,
         folds=F,
     )
-    L.stroke('M4.5 14Q16 7.5 27.5 14', 'shell', 0.98, 0.8, 0.5)
+    L.stroke('M5 15.600L10 12.200L16 10.800L22 12.200L27 15.600', 'shell', 0.98, 0.8, 0.5)
+    L.stroke('M8 20L12 17.400L16 16.600L20 17.400L24 20', 'shell', 0.2, 0.5, 0.45)
 
 
 @item('coin', (16, 30, 10, 1.4))
@@ -652,14 +688,18 @@ def rays(L, *Q):
 
 # ---------- fish: one row each. how they are built, their colours (back, belly, fins), and what only they have ----------
 def slim(L, a, b, c, deep=5.6, long=1.0):
-    d = f'M2.600 17Q9 {17 - deep * 1.25} 17 {17 - deep}Q22 {16.500 - deep * 0.5} 24 15.600L29.600 {17 - deep * 1.15}Q27.600 17 29.800 {17 + deep * 1.1}L24 18.600Q18 {17 + deep * 1.2} 10 {17 + deep * 0.9}Q5 {17 + deep * 0.6} 2.600 17Z'
-    L.shape(f'M12 {17.500 - deep}Q15 {11 - deep} 21 {13.500 - deep * 0.7}L19 {17.500 - deep * 0.8}Z', c, 0.56, line=0.55)
-    L.shape(f'M13 {16 + deep}Q15 {21 + deep * 0.8} 18.500 {20 + deep * 0.6}L17 {16 + deep * 0.8}Z', c, 0.5, line=0.55)
+    t = 17 - deep
+    d = f'M2 {17.4 - deep * 0.06}L4.600 {17 - deep * 0.42}L8.400 {17 - deep * 0.84}L12 {t - 0.3}L16.600 {t}L21 {17 - deep * 0.66}L24.200 {17 - deep * 0.24}L26.400 {17 - deep * 0.62}L30.200 {17 - deep * 1.2}L29 {17 - deep * 0.5}L27.600 17.100L29.200 {17 + deep * 0.5}L30.200 {17 + deep * 1.12}L26.200 {17 + deep * 0.6}L24 {17 + deep * 0.3}L20 {17 + deep * 0.8}L14.600 {17 + deep * 1.04}L9.600 {17 + deep * 0.92}L5.400 {17 + deep * 0.6}L3.200 {17.600 + deep * 0.22}L4 {17.600 + deep * 0.08}Z'
+    d = hewn(d, 0.03, 0.3)
+    L.shape(hewn(f'M11 {17.500 - deep}L13.400 {13.600 - deep}L16 {11.800 - deep}L16.800 {13.200 - deep}L19.400 {12.600 - deep * 0.9}L19.600 {14.200 - deep * 0.8}L22 {14.400 - deep * 0.7}L20 {17.500 - deep * 0.8}Z', 0.03, 0.22), c, 0.56, line=0.55)
+    L.shape(hewn(f'M12.600 {16 + deep}L14 {19.600 + deep * 0.8}L16 {19 + deep * 0.8}L18.800 {20.400 + deep * 0.6}L17.600 {16 + deep * 0.8}Z', 0.03, 0.22), c, 0.5, line=0.55)
     L.shape(d, a, 0.58, form='dome', line=0.7, texture=0.04)
     k = L.mask(d)
     L.shape(f'M2 18Q12 {18.500 + deep * 0.3} 24 17.600V30H2Z', b, 0.82, line=0, clip=k)
     rays(L, f'M25 16.200L28.600 {17.600 - deep}M25.400 17L28.200 17M25 17.800L28.600 {16.600 + deep}', f'M14.600 {17 - deep}L17.600 {13 - deep * 0.9}M16.600 {17.200 - deep}L19.200 {13.600 - deep * 0.8}')
     wet(L, k, deep)
+    L.stroke(f'M3.600 {17.600 + deep * 0.14}L6 {17.800 + deep * 0.2}', 'ink', 0.3, 0.5, 0.6)  # the mouth
+    L.shape(hewn(f'M12.400 {17.600 + deep * 0.1}L17 {18.200 + deep * 0.1}L16 {19.400 + deep * 0.16}L17 {20.400 + deep * 0.24}L13.400 {20 + deep * 0.14}Z', 0.03, 0.22), c, 0.62, line=0.4)  # the small fin at its side
     return k
 
 
@@ -787,7 +827,7 @@ def _(L):
 @item('grill')
 def _(L):
     """a fish from the pan, a leaf, a slice of something sour"""
-    L.shape('M2 21.400Q3.600 28.600 16 28.800Q28.400 28.600 30 21.400Z', 'blue', 0.42, form='roll', line=0.5)
+    L.shape(hewn('M1.800 21.400L5.400 26L10.800 28.800H21.200L26.800 26L30.200 21.400Z', 0.1, 0.26), 'blue', 0.42, form='roll', line=0.5)
     L.shape(oval(16, 21.6, 14, 5.2), 'glaze', 0.74, line=0.5, form='dome')
     L.shape(oval(16, 21.6, 11, 3.7), 'cloud', 0.9, line=0.25)
     L.shade(oval(15.4, 22.8, 10.6, 2.6), 1, 0.4)
@@ -808,10 +848,13 @@ def _(L):
 @item('pie')
 def _(L):
     """a crust with a fish cut into it"""
-    L.shape('M3.500 17H28.500L26 26Q16 29.500 6 26Z', 'teal', 0.56, line=0.7, form='column')
-    L.shape('M2 17.500Q3 9 16 8.500Q29 9 30 17.500Q23 21 16 20.500Q9 21 2 17.500Z', 'oak_light', 0.66, form='dome', line=0.7)
+    L.shape(hewn('M3 18L29 18L26.400 26.800L20 28.600H12L5.600 26.800Z', 0.1, 0.2), 'teal', 0.56, line=0.7, form='column')
+    for x, q in ((8, 0.8), (12, 0.4), (16, 0), (20, -0.4), (24, -0.8)):
+        L.stroke(f'M{x} 20.500L{x + q} 27.600', 'teal', 0.12, 0.6, 0.7)
+    L.shape(hewn('M2 18L4.400 13L9 10L13.400 9.600L16.400 8L21 9.400L26.400 11.600L30 17.600L23 20.800H9Z', 0.1, 0.3), 'oak_light', 0.66, form='dome', line=0.7)
     for i in range(9):
-        L.shape(oval(4 + i * 3, 18.200 + 1.4 * math.sin(i * 0.39), 1.9, 1.5), 'oak_light', 0.78, form='dome', line=0.45)
+        a, b = 4 + i * 3, 18.200 + 1.4 * math.sin(i * 0.39)
+        L.shape(hewn(f'M{a - 2} {b - 0.8}L{a - 0.2} {b - 1.8}L{a + 2} {b - 0.9}L{a + 1.4} {b + 1.3}L{a - 1.3} {b + 1.5}Z', 0.05, 0.3), 'oak_light', 0.78 - 0.1 * (i % 2), form='dome', line=0.45)
     L.shape('M9 13.500Q13 10.500 18 12.600L22.500 10.800L21.800 16L18 14.400Q13 16.600 9 13.500Z', 'cream', 0.9, line=0.55)
     L.shape(oval(11.4, 13.200, 0.6, 0.6), 'walnut', 0.2, line=0)
     for x in (12, 18):

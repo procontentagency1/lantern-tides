@@ -104,6 +104,25 @@ def knob(L, x, y, r=1.5):
     L.shape(oval(x, y, r, r), 'brass', form='dome', v=0.6, texture=0.02, mottle=0.02)
 
 
+def hewn(d, e=0.7, soft=0.3, most=2.2):
+    """an outline as a hand cuts it: nearly straight runs that meet in soft corners, like the hero's sleeves and hat, instead of the even curve of a
+    compass. e: how far a run may leave the curve (more: fewer, longer planes); soft: how round a corner is. Docs: docs/ART.md, "Not everything is round"."""
+    out = []
+    for P in path(d) if isinstance(d, str) else d:
+        A = cv2.approxPolyDP(np.float32(P).reshape(-1, 1, 2), e, True)[:, 0]
+        if len(A) < 3:
+            out.append(P)
+            continue
+        Q = []
+        for i, p in enumerate(A):
+            a, b = A[i - 1] - p, A[(i + 1) % len(A)] - p
+            u, v = (q * min(soft, most / max(0.01, float(np.hypot(*q)))) for q in (a, b))
+            for t in np.linspace(0, 1, 6):
+                Q.append(p + u * (1 - t) ** 2 + v * t**2)
+        out.append(np.float32(Q))
+    return out
+
+
 # Leaf outlines for a leaf of length l and half-width w, growing up from (0, 0); b is a slight lean. Add a shape: add a row.
 LEAVES = {
     'round': lambda l, w, b: f'M0 0C{w} {-l * 0.22} {w + b} {-l * 0.7} {b} {-l}C{-w + b} {-l * 0.7} {-w} {-l * 0.22} 0 0Z',

@@ -594,6 +594,14 @@ Permintaan Ardy, 23 Desember 2026: *"bentuk hewan, objek, dan item banyak yang t
 3. **Dilukis ulang hanya yang terlalu bulat.** Yang memang bulat (telur, buah, mutiara) tetap bulat, tetapi mendapat satu lekuk khasnya.
 4. **Dinilai** berdampingan dengan karakter utama, pada ukuran game.
 
+**Hasil audit (dibangun 23 Desember 2026):**
+
+| Dilukis ulang garis luarnya | Tetap, karena sudah bersudut atau memang bulat |
+|---|---|
+| Kucing (enam bagian), Puffhen (lima bagian), Pip; camar, merpati, penyu, ikan yang melompat, daun di air | Lumba-lumba, perahu layar, pelampung |
+| Enam mangkuk, kini lima bentuk; piring, pai, telur dadar, puding, selada, kentang, jamur, polong bulan, beri mutiara, kerang, enam ikan | Telur, koin, hati, embun, akar radish, bibit, kayu, alat, peta, botol, belut, pari, ikan pita |
+| Bantal di keempat gaya tempat tidur | Semua perabot lain: sudutnya sudah jelas |
+
 ### 2a+i. Barang kecil dipoles *(dibangun)*
 
 Masukan Ardy, 23 Desember 2026: botol, benda bulat, makanan, minuman, dan ikan perlu diperiksa dan diperindah. **Batasnya, kata Ardy: "gausah dirombak ulang semuanya, cukup dipoles dan diperbaiki yang jelek. Kalau jeleknya kebangetan baru diubah."** Alat lukis dan gambar yang sudah baik tidak disentuh.

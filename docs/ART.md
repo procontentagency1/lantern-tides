@@ -109,6 +109,17 @@ Ardy, 23 December 2026: the aim is beauty, not only being different. So nothing 
 4. **Small pieces turn to noise** when a floor is seen at a slant. Herringbone looked like splinters there; use `weave` or boards.
 5. `pack.py` measures what can be measured: `LOUD` (how much light and colour a wall and a floor may have) and `twins` (two surfaces or papers nobody could tell apart). Passing is not the same as beautiful.
 
+### Not everything is round
+
+Ardy, 23 December 2026: animals, things, and items were too round beside the hero, who is made of folds, corners, and changes of direction. **Since then an outline is cut, not rolled:**
+
+- **Runs and corners.** Nearly straight runs of unlike length that meet in soft corners. `hewn(d, e, soft, most)` in `shapes.py` does it: give it a polygon of 8 to 20 points (`e` 0.05 to 0.1), or an old curve with a larger `e`. `soft` 0.2 is crisp, 0.35 gentle.
+- **An animal has bones.** Shoulder blade, belly that draws in, thigh with a knee, hock, toes. Then what its coat does: tufts at the cheek and chest, feathers that end singly (`ragged`). A limb is never a pipe.
+- **A pot has a maker.** Shoulder, waist, lip, foot, handles (`VESSELS` in `items.py`). Two dishes side by side do not share an outline, so they are told apart at 40 pixels.
+- **What is truly round stays round,** egg, coin, pearl, wheel, but gets the one mark that belongs to it: the star a flower left on a berry, speckles, a milled rim.
+- Zigzags inside a shape look like writing. Put the points on the outline.
+- Judge at game size beside the hero. If the points shimmer or it looks like a hedgehog, make them fewer and shallower.
+
 ### Wood
 
 Every wood grows its own way: `WOODS` in `style.py` says how many lines, how wavy, how many knots, whether it has arches, cracks, or marks. `plank` draws it by itself. A new wood is a row in `MATERIALS` and one in `WOODS`.
