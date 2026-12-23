@@ -93,7 +93,7 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
 - [x] **2a+e** sailing for its own sake: wind, whistle, album, a seat at the bow (sheet in `docs/PLAN.md`)
 - [x] **2a+d** a simple wardrobe, and a scarf for the cat (sheet in `docs/PLAN.md`)
 - [x] **2a+b** reasons to jump, and a touch that jumps by itself (sheet in `docs/PLAN.md`)
-- [ ] **2a2** the Breakwater painted anew, Pell, kite, telescope. Started on the branch `claude/breakwater`: the kit file for the Breakwater (all pictures done and good) and Pell's row in `art/kit/people.py`. Missing: its pictures in pack.py, pictures.js, and data.js, a script for the place like `js/shell.js`, Pell's day and lines, `PEOPLE.update` out there, tests. Remove `img/isle_b.webp` then
+- [ ] **2a2** the Breakwater painted anew, Pell, kite, telescope. Started on the branch `claude/breakwater`: the kit file for the Breakwater (all pictures done and good) and Pell's row in `art/kit/people.py`. Missing: its pictures in pack.py, pictures.js, and data.js, a script for the place like `js/shell.js`, Pell's day and lines, `PEOPLE.update` out there, tests.
 - [ ] **2a3** the contest
 - [ ] **2a++** the kitchen, level 2: an oven (three levels for every room: `docs/DESIGN.md` 7.5)
 - [ ] **Tidying**: split `js/hero.js` and `js/day.js`, faster tests, an archive for old sheets, a battery setting

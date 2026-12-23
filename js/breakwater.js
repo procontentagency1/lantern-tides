@@ -32,7 +32,7 @@ const MOLE = (() => {
     DAY.panel(
       'pell',
       () =>
-        `<h2>Pell’s rods and floats${DAY.coins()}</h2><p class="quote">“${HINTS[DAY.state.n % HINTS.length]}”</p>${Object.entries(
+        `<h2>Pell’s rods and floats <b class="coin">${DAY.icon('coin', 20)}${DAY.state.coins}</b></h2><p class="quote">“${HINTS[DAY.state.n % HINTS.length]}”</p>${Object.entries(
           GOODS,
         )
           .map(([k, q]) =>

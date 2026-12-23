@@ -28,7 +28,7 @@ test(
       PEOPLE.frozen = true;
       return PEOPLE.lives.map((q, i) => (PEOPLE.put(q.id, -100 + i * 200), [q.id, q.x]));
     });
-    ok(P.length === 11, 'eleven people live on the quay');
+    ok(P.length === 13, 'eleven people live on the quay, Pell on the Breakwater, and Ondo comes by');
     ok(
       await E(() => new Set(Object.values(FOLK_ART).map(q => [q.look.size, q.look.wear.leg, q.look.wear.girth, q.look.wear.broad].join())).size === Object.keys(FOLK_ART).length), // prettier-ignore
       'no two of them are built alike',

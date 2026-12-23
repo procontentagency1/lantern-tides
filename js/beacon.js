@@ -100,7 +100,7 @@ const BEACON = (() => {
           first = Object.keys(PAGES).find(p => !whole(p)) || 'galley';
         if (!DAY.chosen('guild tab')) DAY.choose('guild tab', first);
         const at = DAY.tab('guild', T);
-        return `<h2>Beacon Guild · ${pages()} of ${PAGES_NEEDED} pages</h2>${DAY.tabs('guild', T)}${at === 'path' ? paths() : page(at, true)}`; // prettier-ignore
+        return `<h2>Beacon Guild · ${lit() ? 'every light has its page' : `${pages()} of ${PAGES_NEEDED} pages`}</h2>${DAY.tabs('guild', T)}${at === 'path' ? paths() : page(at, true)}`; // prettier-ignore
       },
       (v, k) => {
         if (v === 'put') put(...k.split('-').map((q, i) => (i ? +q : q)));

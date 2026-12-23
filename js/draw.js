@@ -194,7 +194,7 @@ STAGE.sheet('windbells', {
   flat: true,
   loose: true,
   small: true,
-  where: V => (INDOORS.now() || V.R < 680 || V.L > 860 ? null : { x0: 684, y0: 354, x1: 856, y1: 440 }),
+  where: V => (INDOORS.now() || V.R < 680 || V.L > 860 ? null : { x0: 684, y0: 354, x1: 856, y1: 440, dx: 0, dy: 0 }),
   always: () => LEAP.moving(),
   every: 0.05,
   paint: c => LEAP.drawBells(c),
@@ -1284,6 +1284,8 @@ function signsNow(V) {
     key: [
       signTurn,
       sign,
+      label && label.hx.toFixed(1),
+      way && way.hx.toFixed(1),
       path,
       trip && trip.goal.x,
       words && [words.x, words.y.toFixed(1), words.hx.toFixed(1), words.s],

@@ -17,13 +17,20 @@ test(
       Object.assign(DAY.state, { n: 6, page: true });
       Object.assign(player, { on: 'land', room: null, st: 'walk', x: 760, y: DECK });
       PEOPLE.frozen = true;
+      for (const q of PEOPLE.lives) PEOPLE.put(q.id, 2300); // nobody’s sign in the way
     });
+    await stand(760);
+    await t.wait(1500); // the camera comes in
+    await t.tap(740, 585, true);
+    await t.idle();
     await stand(760);
 
     /* the wind: once by touch, once by hand */
-    const wind = k => E(k => Object.assign(LEAP.blow(k), { x: player.x + 30, y: DECK - 150, v: 20 }) && 0, k);
+    const wind = k => E(k => Object.assign(LEAP.blow(k), { x: player.x + 30, y: DECK - 150, v: 0 }) && 0, k);
     await wind('s_mystery');
     await t.shot('wind');
+    await t.settle();
+    await E(() => (LEAP.gift.x = player.x + 60));
     let at = await E(() => [LEAP.gift.x, LEAP.gift.y]);
     await t.tap(...at, true);
     ok(
@@ -41,6 +48,7 @@ test(
 
     /* wind bells: three touches, and the wind answers */
     await E(() => (DAY.state.leap.got = []));
+    await stand(600); // away from the bench, whose sign hangs before the first bell
     for (const i of [0, 1, 2]) {
       const b = await E(i => [LEAP.BELLS[i].x, LEAP.BELLS[i].y], i);
       await t.tap(...b, true);
@@ -59,14 +67,14 @@ test(
       'a nut from the bough',
     );
     await ground();
-    await stand(150);
+    await stand(420); // Marisol stands under the middle of it, and people go first
     await t.wait(700);
-    await t.tap(150, 474, true);
+    await t.tap(256, 470, true);
     ok(await t.until(() => LEAP.row >= 1, null, 5000), 'a touch on the awning: he lands on it');
     ok(await t.until(() => player.y < DECK - 240, null, 2000), 'and flies higher than he can jump');
     await t.shot('awning');
     await ground();
-    ok(await E(() => LEAP.row === 0 && player.y === DECK), 'he comes down safely');
+    ok(await t.until(() => LEAP.row === 0 && player.ground && player.y === DECK, null, 3000), 'he comes down safely');
 
     /* the sky is only sky */
     await t.tap(420, 380, true);

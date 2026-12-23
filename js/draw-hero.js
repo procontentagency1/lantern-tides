@@ -121,9 +121,15 @@ const wide = s => ((ruler.font = WRITING), ruler.measureText(s).width),
 function labelAt([x, y, k, s]) {
   const z = signSize(),
     w = wide(s) + (k ? 24 : 0) + 24,
-    hx = inward(x, w, z),
-    m = x + hx * z,
     r = (w / 2 + 2) * z;
+  let hx = inward(x, w, z);
+  /* beside what lies on the glass, never under it */
+  for (const q of cornersNow()) {
+    const m = x + hx * z;
+    if (m - r > q[2] || m + r < q[0] || y - 17 * z > q[3] || y + 16 * z < q[1]) continue;
+    hx = (((q[0] + q[2]) / 2 < camera.x ? q[2] + r + 4 * z : q[0] - r - 4 * z) - x) / z;
+  }
+  const m = x + hx * z;
   return { x, y, k, s, z, w, hx, box: [m - r, y - 17 * z, m + r, y + 16 * z] };
 }
 /* what lies on the glass of the screen, over the picture: measured now and then, because measuring makes the browser stop and think */

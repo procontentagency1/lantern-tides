@@ -71,13 +71,17 @@ const LEAP = (() => {
     { id: 'salma', x0: 1764, x1: 1918, y: 452, c: ['#3f8f84', '#f8ead2'], can: () => DAY.state.page },
   ];
   const awning = (x, slack = 0) => AWNINGS.find(a => x > a.x0 - slack && x < a.x1 + slack && (!a.can || a.can()));
-  let row = 0; // how often he has bounced without touching the ground
+  let row = 0, // how often he has bounced without touching the ground
+    tired = 0; // bounces he did not ask for: each is lower, and after three he comes through
   function bounce(oy) {
     if (player.on !== 'land' || !outside() || player.vy <= 0) return;
     const a = awning(player.x);
     if (!a || oy > a.y || player.y < a.y) return;
+    tired = row && !(held.jump || (stick.jump && !aim)) ? tired + 1 : 0;
+    if (tired > 2) return;
     player.y = a.y;
-    player.vy = TOSS;
+    player.vy = TOSS * 0.72 ** tired;
+    aim = null;
     player.jumps = 1;
     row++;
     HERO.dip();
@@ -157,7 +161,7 @@ const LEAP = (() => {
       if (player.on === 'land') PEOPLE.copy(player.x);
     }
     was = player.ground;
-    if (player.ground) row = 0;
+    if (player.ground) row = tired = 0;
   }
   function update(dt) {
     shook = Math.max(0, shook - dt);
@@ -186,14 +190,16 @@ const LEAP = (() => {
       hold ||
       trip ||
       player.st !== 'walk' ||
-      (aim.t += dt) > 2.5
+      (aim.t += dt) > 4
     )
       return void (aim = null);
     const d = (aim.thing ? (gift === aim.thing ? gift.x : player.x) : aim.x) - player.x;
     stick.x = Math.abs(d) < 7 ? 0 : Math.sign(d) * clamp(Math.abs(d) / 24, 0.3, 1);
     stick.run = Math.abs(d) > 60;
+    if (!aim.st && Math.abs(d) > 70) return; // too far for one leap: he runs up to it first
     stick.jump = true;
     if (!aim.st) {
+      aim.t = 0;
       pressed.jump = true;
       aim.st = 1;
     } else if (aim.st === 1 && aim.two && !player.ground && player.jumps === 1 && player.vy > -90) {

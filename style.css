@@ -2267,6 +2267,9 @@ body.talking #voyage {
   }
 }
 /* the pages of the beacon: five places each */
+ol.fishes {
+  display: block;
+}
 .beacon {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));

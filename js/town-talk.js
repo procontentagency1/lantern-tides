@@ -15,7 +15,7 @@ const LINES = {
     say: [
       ['I sleep on Salma’s floor and I pay in stories. She says I owe her change.'],
       ['Everything on this cart has been somewhere. That is what you pay for.'],
-      ['In the south they ask me about this harbour. I tell them the lamps are out. I can stop now.', { page: 1 }],
+      ['In the south they ask about our lamps. I always say they are out. Now I can stop.', { page: 1 }],
       ['Nine days I go round, nine harbours. Somebody always asks after Wren.'],
       ['A cart is a shop that is not afraid of the road.'],
       ['Does she still snore? In my voice? I do not snore. She made that up.'],

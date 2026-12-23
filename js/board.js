@@ -212,6 +212,6 @@ const BOARD = (() => {
     has,
     open,
     sent,
-    ready: () => (open() ? notes().filter(o => has(o) && !o.far) : []) // by air; what goes abroad he brings himself,
+    ready: () => (open() ? notes().filter(o => has(o) && !o.far) : []), // by air; what goes abroad he brings himself,
   };
 })();

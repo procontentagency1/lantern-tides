@@ -21,7 +21,7 @@ test(
     await shot('table');
     ok(/longest fish/i.test(await E(() => CONTEST.goal())), 'the list says so');
     const a = await E(() => JSON.stringify([11, 13, 15.9].map(h => CONTEST.table(h))));
-    await E(() => load());
+    await E(() => (saveGame(), loadGame()));
     ok(a === (await E(() => JSON.stringify([11, 13, 15.9].map(h => CONTEST.table(h))))), 'loaded again, everybody has the same fish'); // prettier-ignore
     await E(() => {
       world.hour = 13;
@@ -44,7 +44,7 @@ test(
     await E(() => CONTEST.board());
     await shot('first');
     ok(await E(() => DAY.state.coins === 160 && DAY.state.inv.s_berry === 2 && CONTEST.S().wins === 1), 'first: coins, seeds'); // prettier-ignore
-    ok(await E(() => DECOR.count('rosette') === 1), 'and a ribbon to hang up');
+    ok(await E(() => DECOR.stock('rosette') === 1), 'and a ribbon to hang up');
     await E(() => closeModal());
     ok(await E(() => (CONTEST.due(), !CONTEST.due())), 'once');
 

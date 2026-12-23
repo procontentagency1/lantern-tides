@@ -941,12 +941,7 @@ const DAY = (() => {
           : `Mushroom stew for Marisol · mushrooms ${Math.min(2, has('mushroom'))}/2 · radish ${Math.min(1, has('radish'))}/1`;
     if (!state.seen.salma)
       return hour() >= STALL.from ? 'Visit Salma’s stall, far east on the quay' : 'Salma’s stall opens at 17:00';
-    return (
-      host.story.goal() ||
-      host.fishing() ||
-      host.beacon.goal() ||
-      `Breakwater beacon · ${host.beacon.pages()} pages done`
-    );
+    return host.story.goal() || host.fishing() || host.beacon.goal() || 'Breakwater beacon · the pages are full';
   }
 
   /* what is longer than a day: one thing for the week, one for the season. The screen shows them folded, under the star */

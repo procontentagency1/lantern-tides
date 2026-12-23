@@ -20,7 +20,7 @@ test(
     await shot('garden');
     for (const i of [0, 1, 2]) await click(`#modal [data-a="put garden-${i}"]`);
     ok(await E(() => BEACON.got('garden').join() === '4,3,6,0,0' && !DAY.state.inv.radish), 'given little by little, nothing too much'); // prettier-ignore
-    await E(() => (saveGame(), load()));
+    await E(() => (saveGame(), loadGame()));
     ok(await E(() => BEACON.got('garden')[0] === 4 && BEACON.S().set === 0), 'it is kept');
     await E(() => {
       DAY.state.inv = { radish: 9, tulip: 3 };

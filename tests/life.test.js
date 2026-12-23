@@ -82,10 +82,10 @@ test(
         `a day ${page ? 'with' : 'without'} Salma’s stall goes well ${JSON.stringify(r.bad)}`,
       );
       ok(
-        Object.values(r.went).every(([a, b]) => b - a > 120),
-        'everyone goes somewhere',
+        Object.entries(r.went).every(([id, [a, b]]) => id === 'ondo' || b - a > 120) /* she stays with her cart */,
+        'everyone goes somewhere ' + JSON.stringify(Object.entries(r.went).filter(([, [a, b]]) => b - a <= 120)),
       );
-      ok(Object.keys(r.through).length === 11 && Object.values(r.through).every(n => n >= 2), `and through doors ${JSON.stringify(r.through)}`); // prettier-ignore
+      ok(Object.keys(r.through).length === 12 && Object.values(r.through).every(n => n >= 2), `and through doors ${JSON.stringify(r.through)}`); // prettier-ignore
       ok(!r.open, 'no door is left open');
       ok(r.missed.length <= (page ? 6 : 0), `every row has its hour ${r.missed}`);
       ok(r.said.length > 10, `they talk among themselves (${r.said.length} different lines)`);

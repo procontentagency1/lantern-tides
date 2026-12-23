@@ -45,7 +45,7 @@ test(
 
     /* saved while she is away: she comes back all the same */
     await E(() => {
-      load();
+      loadGame();
       BIRD.settle();
     });
     await met();

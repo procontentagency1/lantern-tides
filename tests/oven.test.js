@@ -7,7 +7,14 @@ test(
     const { ok, eval: E, click, until, shot, wait } = t;
     const room = () => ship.rooms.find(r => r.t === 'kitchen');
     await E(() => {
-      Object.assign(DAY.state, { page: true, gift: true, coins: 400, dishes: ['broth', 'soup', 'stew'] });
+      Object.assign(DAY.state, {
+        n: 9,
+        raft: { st: 2, day: 4, off: [], field: [] },
+        page: true,
+        gift: true,
+        coins: 400,
+        dishes: ['broth', 'soup', 'stew'],
+      });
       for (const [k, n] of Object.entries({ wood: 10, scrap: 6, glass: 2 })) DAY.state.inv[k] = n;
     });
     ok(await E(() => RAFT.jobs().some(q => q.k === 'oven')), 'Tobi offers it once the first page is done');
@@ -44,7 +51,7 @@ test(
     );
     await wait(300);
     await shot('fire');
-    await E(() => load());
+    await E(() => loadGame());
     ok(await E(() => OVEN.S().k === 'loaf'), 'saved and loaded, it is still in there');
     await E(() => (world.hour += 1.2));
     ok(await until(() => /smells of/.test($('toast').textContent), null, 4000), 'an hour later one smells it');
