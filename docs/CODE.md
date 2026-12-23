@@ -206,6 +206,17 @@ A card that is asked for more than its largest picture (`MAX_TEXTURE_SIZE`; 4096
 - States: `pip.st` 1 is under the pot (only when he is first), 2 out and hungry, 3 a friend. `cat.st` 2 is at the pool (only when Pip is first), 1 a friend.
 - Tests: `tests/first.test.js`. Every other test that starts a new voyage has the pages filled in by `tests/helpers.js` (`{ letter: false }` to do it by hand).
 
+## Errands of small friends
+
+- `js/errand.js`: `PLACES` is the whole content. `who` cat or pip; `x`, `y` where the paw or the scratch is; `up` how high she climbs; `out` where she comes out again. Kept: `DAY.state.err = { day, n, got }`. Two a day for both together, each place once.
+- `WALK.job(steps, done)` in `js/company.js` sends any friend off: a list of `{ x, y, pace, hide, wait, start, jump, end }`; after the last one he walks back to the hero. **`done` is called exactly once, also when it is interrupted** (gangplank, door, a new day), so nothing is lost. While `me.job` is set he cannot be petted.
+- Each mark is a sheet of its own (in `js/draw.js`), six in sight at most. One sheet around all of them was cut off: a `small` sheet does not hold the width of an island.
+- Look at all places at once before calling them right: the paw must sit on the thing, and people must not stand before it all day.
+
+## The length of a day
+
+`dayLength` (`js/settings.js`, kept on the device) divides the speed of `world.hour` in `DAY.tick`, and nothing else. What counts in hours (shops, tide, churn, routines) follows by itself. What counts in seconds (walking, bites, errands) stays, so more fits into a long day; energy is what limits it.
+
 ## The Puffhen and the richer garden
 
 - `js/hen.js`, `HEN`: the coop on the second place of the raft (`COOP`), the churn (`CHURN`), the hen, her egg. `job` and `hire` are Tobi's part, `shop` is Mira's, `dawn` hides the egg, `waiting` and `missed` speak in the evening. A new hiding place is a row of `HIDES`, a new kind of hen a row of `KINDS` here and of `HENS` in `art/kit/creatures.py`.

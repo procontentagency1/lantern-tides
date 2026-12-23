@@ -9,12 +9,12 @@ const ERRAND = (() => {
   /* x, y: the place itself. up: how high it is above the ground (she climbs), out: where she comes out again.
      s: the sign. thing: what of Wren's she brings, as the logbook lists it; line: what is said; gives: what comes with it */
   const PLACES = [
-    { id: 'net', who: 'cat', shore: 'Lantern Harbor', x: -640, out: -470, s: 'A gap beside the net loft', thing: 'A wooden button', line: 'A button, carved by hand. It fits no coat of his, and he kept looking for it anyway.', gives: 'glass' }, // prettier-ignore
-    { id: 'steps', who: 'cat', shore: 'Lantern Harbor', x: 330, out: 405, s: 'A hollow under the steps', thing: 'Half a pencil', line: 'Bitten at one end. So this is why the last pages are so faint.', gives: 's_berry' }, // prettier-ignore
-    { id: 'flap', who: 'cat', shore: 'Lantern Harbor', x: 962, out: 1060, s: 'A very small door', thing: 'A tea spoon', line: 'With a W on it. Mira must have wondered whose it was. Or not wondered at all.', gives: 'custard' }, // prettier-ignore
-    { id: 'hut', who: 'cat', shore: 'Gullrest', x: G(500), out: G(600), s: 'A gap under the hut', thing: 'One grey sock', line: 'The left one. The right one is in your bedroom, and has been waiting.', gives: 'nut' }, // prettier-ignore
+    { id: 'net', who: 'cat', shore: 'Lantern Harbor', x: -446, y: 530, out: -392, s: 'A gap behind the barrels', thing: 'A wooden button', line: 'A button, carved by hand. It fits no coat of his, and he kept looking for it anyway.', gives: 'glass' }, // prettier-ignore
+    { id: 'steps', who: 'cat', shore: 'Lantern Harbor', x: 362, y: 528, out: 414, s: 'A hollow under the steps', thing: 'Half a pencil', line: 'Bitten at one end. So this is why the last pages are so faint.', gives: 's_berry' }, // prettier-ignore
+    { id: 'flap', who: 'cat', shore: 'Lantern Harbor', x: 1003, y: 536, out: 1068, s: 'A very small door', thing: 'A tea spoon', line: 'With a W on it. Mira must have wondered whose it was. Or not wondered at all.', gives: 'custard' }, // prettier-ignore
+    { id: 'hut', who: 'cat', shore: 'Gullrest', x: G(496), y: 562, out: G(606), s: 'A gap under the hut', thing: 'One grey sock', line: 'The left one. The right one is in your bedroom, and has been waiting.', gives: 'nut' }, // prettier-ignore
     { id: 'oak', who: 'cat', shore: 'Gullrest', x: G(1522), up: 92, s: 'High up in the hollow oak', thing: 'A brass thimble', line: 'Something small and bright from a very old nest. It is dented where a thumb would be.', gives: 'feather' }, // prettier-ignore
-    { id: 'stump', who: 'cat', shore: 'Gullrest', x: G(108), out: G(150), s: 'A crack between the rocks', thing: 'A fishing float', line: 'Red once. “Lucky”, it says, and underneath, smaller: “sometimes”.', gives: 'glass' }, // prettier-ignore
+    { id: 'stump', who: 'cat', shore: 'Gullrest', x: G(108), out: G(150), s: 'A burrow in the dune', thing: 'A fishing float', line: 'Red once. “Lucky”, it says, and underneath, smaller: “sometimes”.', gives: 'glass' }, // prettier-ignore
     { id: 'conch', who: 'cat', shore: 'Shell Islet', x: S_(330), s: 'Inside the great shell', thing: 'A glass marble', line: 'It rolled in there in some other summer. When you hold it up, the sea is inside, upside down.', gives: 'clam' }, // prettier-ignore
     { id: 'arch', who: 'cat', shore: 'Shell Islet', x: S_(700), up: 150, s: 'The top of the arch', thing: 'His spectacles', line: 'He must have put them down to see further.', gives: 'dew' }, // prettier-ignore
     { id: 'root', who: 'cat', shore: 'Shell Islet', x: S_(150), out: S_(210), s: 'A burrow under the pine', thing: 'A small bell', line: 'A bell for a collar. She looks at it, then at the sea, and you put it in your pocket.', gives: 'feather' }, // prettier-ignore
@@ -52,7 +52,7 @@ const ERRAND = (() => {
     },
     { id: 'm4', who: 'pip', shore: 'Gullrest', x: G(590), y: 512, s: 'Scratches in the planks', draw: 'leaf', word: 'never' }, // prettier-ignore
     { id: 'm5', who: 'pip', shore: 'Gullrest', x: G(1545), y: 512, s: 'Scratches in the bark', draw: 'bird', word: 'mine.' }, // prettier-ignore
-    { id: 'm6', who: 'pip', shore: 'Gullrest', x: G(140), y: 520, s: 'Scratches in the stone', draw: 'fish', word: 'I' }, // prettier-ignore
+    { id: 'm6', who: 'pip', shore: 'Gullrest', x: G(140), y: 520, s: 'Scratches on the old fence', draw: 'fish', word: 'I' }, // prettier-ignore
     { id: 'm7', who: 'pip', shore: 'Shell Islet', x: S_(930), y: 505, s: 'Scratches in the arch', draw: 'moon', word: 'only' }, // prettier-ignore
     { id: 'm8', who: 'pip', shore: 'Shell Islet', x: S_(176), y: 520, s: 'Scratches in the bark', draw: 'crab', word: 'carried' }, // prettier-ignore
     { id: 'm9', who: 'pip', shore: 'Shell Islet', x: S_(350), y: 545, s: 'Scratches in the shell', draw: 'hands', word: 'it.' }, // prettier-ignore
@@ -109,6 +109,7 @@ const ERRAND = (() => {
   const shine = p => [
     { x: p.x },
     { x: p.x, wait: 3.6, start: () => ((PIP.me.beam = 1), SOUND.play('soft', { pitch: 1.3 })) },
+    { end: 1 }, // the word is read there, and then he comes back
   ];
   /* also when she is called back half-way, over the gangplank or through a door: nothing is lost */
   function finish(p) {
@@ -203,14 +204,31 @@ const ERRAND = (() => {
       c.scale(4, 4);
       c.translate(4, 4);
       c.lineCap = c.lineJoin = 'round';
-      if (lit) {
-        for (const [w, a] of [[7, 0.1], [4.4, 0.18]]) { c.lineWidth = w; c.strokeStyle = `rgba(255,196,92,${a})`; c.stroke(P); } // prettier-ignore
-        c.lineWidth = 1.9;
-        c.strokeStyle = '#fff0bd';
+      const paw = n === 'paw';
+      if (paw && lit) {
+        /* a round sign like the others on the screen, only smaller: seen on stone, leaves, and sand */
+        c.beginPath();
+        c.arc(20, 20, 20.5, 0, 7);
+        c.fillStyle = '#f9e7bb';
+        c.fill();
+        c.lineWidth = 2.6;
+        c.strokeStyle = '#6b3520';
+        c.stroke();
+        c.fillStyle = c.strokeStyle;
+        c.lineWidth = 0.5;
+      } else if (lit) {
+        /* a dark edge keeps it in sight on pale stone; the shine is for the evening */
+        for (const [w, a] of [[8, 0.12], [5.4, 0.22]]) { c.lineWidth = w; c.strokeStyle = `rgba(255,190,80,${a})`; c.stroke(P); } // prettier-ignore
+        c.lineWidth = paw ? 3 : 3.6;
+        c.strokeStyle = '#6b3520';
+        c.stroke(P);
+        c.lineWidth = paw ? 1 : 1.9;
+        c.strokeStyle = c.fillStyle = '#ffdf86';
       } else {
-        c.lineWidth = 1.8;
-        c.strokeStyle = 'rgba(58,34,30,.72)';
+        c.lineWidth = paw ? 0.8 : 1.8;
+        c.strokeStyle = c.fillStyle = 'rgba(58,34,30,.72)';
       }
+      if (paw) c.fill(P);
       c.stroke(P);
       q.piece = true;
       return q;
@@ -222,21 +240,19 @@ const ERRAND = (() => {
     c.drawImage(mark(n, lit), x - size / 2, y - size / 2, size, size);
     c.globalAlpha = 1;
   };
-  function draw(c, L, R, T) {
-    for (const p of here(L, R)) {
-      const go = along(p.who) && !got(p) && left() > 0,
-        y = markY(p);
-      if (p.who === 'pip') {
-        const d = Math.abs(PIP.me.x - p.x),
-          a = along('pip') ? clamp(1 - (d - 20) / 60, 0, 1) * (got(p) ? 0.75 : PIP.me.beam ? 1 : 0.12) : 0;
-        p.a = (p.a ?? 0) + (a - (p.a ?? 0)) * 0.12;
-        put(c, p.draw, '', p.x, y, 38, got(p) ? 0 : 0.2);
-        put(c, p.draw, 'lit', p.x, y, 44, p.a);
-        if (go && !PIP.me.job) put(c, 'paw', 'lit', p.x, y - 36, 24, 0.75 + (calm ? 0 : 0.25 * Math.sin(T * 3)));
-      } else put(c, 'paw', go ? 'lit' : '', p.x, y, go ? 27 : 20, go ? 0.8 + (calm ? 0 : 0.2 * Math.sin(T * 3)) : 0.55);
-    }
+  function draw(c, p, T) {
+    const go = along(p.who) && !got(p) && left() > 0,
+      y = markY(p),
+      beat = calm ? 0 : Math.sin(T * 3);
+    if (p.who === 'cat') return put(c, 'paw', go ? 'lit' : '', p.x, y, go ? 31 + 1.5 * beat : 21, go ? 1 : 0.5);
+    const d = Math.abs(PIP.me.x - p.x),
+      a = along('pip') ? clamp(1 - (d - 20) / 60, 0, 1) * (got(p) ? 0.75 : PIP.me.beam ? 1 : 0.12) : 0;
+    p.a = (p.a ?? 0) + (a - (p.a ?? 0)) * 0.12;
+    put(c, p.draw, '', p.x, y, 38, got(p) ? 0 : 0.3);
+    put(c, p.draw, 'lit', p.x, y, 46, p.a);
+    if (go && !PIP.me.job) put(c, 'paw', 'lit', p.x, y - 38, 25 + beat, 1);
   }
-  const stirs = (L, R) => here(L, R).some(p => along(p.who));
+  const stirs = p => along(p.who) || p.a > 0.02;
 
   /* ---------- the page in the logbook ---------- */
   const begun = () => PLACES.some(got);
@@ -248,7 +264,7 @@ const ERRAND = (() => {
             .filter(p => p.shore === h)
             .map(
               p =>
-                `<li class="${got(p) ? 'ok' : ''}">${got(p) ? (who === 'cat' ? p.thing : `<canvas class="scratch" data-mark="${p.draw}" width="60" height="60"></canvas> ${p.word}`) : p.s}</li>`,
+                `<li class="${got(p) ? 'ok' : ''}">${got(p) ? (who === 'cat' ? p.thing : `<canvas class="scratch" data-mark="${p.draw}" width="60" height="60"></canvas>${p.word}`) : p.s}</li>`,
             )
             .join('')}</ul>`,
       ) // prettier-ignore
@@ -261,5 +277,23 @@ const ERRAND = (() => {
       c.drawImage(mark(q.dataset.mark, ''), 0, 0, 60, 60);
     }
   }
-  return { PLACES, option, tap, wish, act, send, draw, stirs, here, found, left, got, page, begun, portraits, words };
+  return {
+    PLACES,
+    option,
+    tap,
+    wish,
+    act,
+    send,
+    draw,
+    stirs,
+    here,
+    markY,
+    found,
+    left,
+    got,
+    page,
+    begun,
+    portraits,
+    words,
+  };
 })();

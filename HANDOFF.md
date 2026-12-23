@@ -4,7 +4,8 @@
 
 ## Now
 
-- **2a+o, the first pages, is built** (23 December 2026): name, boy or girl, hair, clothes, the boat's name and flag, the cat or Pip as first friend, pegs to change clothes. `js/first.js`, `js/looks.js`; `docs/CODE.md`, "The first pages and his looks". In the sandbox: "The first page", "Under the old pot", "The cat at the pool". Judged by: does a new player reach the deck within a minute, smiling?
+- **2a+p1, errands of the cat and Pip, is built** (23 December 2026): `js/errand.js`; `docs/CODE.md`, "Errands of small friends". In the sandbox: "She fits, you do not", "Scratched for lantern light". With it: length of a day in Settings (Ardy's idea). Next: p2, the sea parrot, after 2a+e.
+- **2a+o, the first pages, is live** (23 December 2026): name, boy or girl, hair, clothes, the boat's name and flag, the cat or Pip as first friend, pegs to change clothes. `js/first.js`, `js/looks.js`; `docs/CODE.md`, "The first pages and his looks". In the sandbox: "The first page", "Under the old pot", "The cat at the pool". Judged by: does a new player reach the deck within a minute, smiling?
 - **Ardy wants to sell the game on Steam and iOS in the end.** Possible with this code; what is missing stands in `docs/PLAN.md`, "Menjual di Steam dan iOS". Nothing begun.
 - **The dark screen while fishing is repaired and live**, 23 December 2026 (found by Ardy on a friend's laptop), with "Check and repair" for the game's files in Settings. Not tried on that laptop.
 - **Ardy, 23 December 2026: the stages of the night plan may go to `main` as each is done.** The whole suite passes first. Costs and lines that touch faith still wait for him.
@@ -45,7 +46,7 @@ Ardy sleeps and approves everything in this order: go on without asking, decide 
 3. ✅ **2a+l** lamps along the raft and the deck: Decorate on the raft, a string of lamps ("Kotak ide" in `docs/SYSTEMS.md`)
    - ✅ then **2a+o**, the opening pages: name, clothes, boat, and the first friend, cat or Pip, chosen by the player. It took most of 2a+d with it; a scarf for the friend is what remains there
 4. ✅ (the trial is built, he judges it) **2a+f** fishing with the sea below in sight: a trial, in the sandbox only, because Ardy judges it before it replaces anything
-5. **2a+p** one companion, one ability
+5. ✅ **2a+p1** the cat and Pip, one ability each. **p2**, the sea parrot and Ondo, comes after 2a+e: wings need a skeleton of their own
 6. **2a+e** sailing for its own sake
 7. **2a+d** the wardrobe
 8. **2a+b** reasons to jump
@@ -77,6 +78,7 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
 - [ ] **2a+c** (c1, raft and field, and c2, Puffhen and garden, are built; c3 is not) the raft, its field, the first Puffhen (`docs/FARM.md`), and the wreck of Wren's raft to clear from day one, the first week's goals in three sizes with folding side goals, Wren's cat as the companion from day one, with Pip found on day 6 (`docs/SYSTEMS.md` 8), right after 2a+
 - [ ] **2a+f** a trial of fishing with the sea below the waterline in sight, hero and town above, not a copy of Halcyon: one place, three fish, in the sandbox only (sheet in `docs/PLAN.md`; Ardy's idea, order proposed)
 - [ ] **2a+p** one companion at a time, each with an ability: Wren's cat, Pip, and the sea parrot as a courier (`docs/SYSTEMS.md` 8, sheet in `docs/PLAN.md`; Ardy's idea, order proposed)
+- [ ] **2c** courting and marriage, after this queue (Ardy, 23 December; design in `docs/PEOPLE.md`, four questions open)
 - [ ] **2a+e** sailing for its own sake: wind, whistle, album, a seat at the bow (sheet in `docs/PLAN.md`)
 - [ ] **2a+d** a simple wardrobe, and a scarf for the cat (sheet in `docs/PLAN.md`)
 - [ ] **2a+b** reasons to jump, and a touch that jumps by itself (sheet in `docs/PLAN.md`)
@@ -128,6 +130,7 @@ Prompts Ardy can paste into any AI:
 | Question | Blocks |
 |---|---|
 | Which sounds are good, which must change? | Nothing, but nobody else can answer it |
+| Marriage: who, whether every candidate suits both a man and a woman, what the ceremony looks like, children? (`docs/PEOPLE.md`) | 2c |
 | Before selling: who owns the reference pictures, does the repository stay public, does the free web version stay? | Steam and iOS |
 | Do storm and lightning wait for the weather of stage 5? | Nothing now |
 | After three days of play, do you want a fourth? | Everything after release 1. Tests cannot answer it |

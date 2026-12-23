@@ -47,7 +47,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 
 - Cozy: no game over, no fail state, nothing dies. Neglect only delays a reward.
 - **Nothing is only decoration.** Everything visible does something when touched, however small.
-- Friendship only, no romance. Grandpa Wren is the grandfather; his letters are real, and no ghosts appear.
+- Friendship today; courting and marriage are planned at Ardy's wish (`docs/PEOPLE.md`): grown-ups only, warm and modest, never required. Grandpa Wren is the grandfather; his letters are real, and no ghosts appear.
 - No alcohol, pork, gambling, amulets, or worshipped creatures. **Ardy reviews every line that touches faith.**
 - Names, creatures, and art are original. Other games are references for feeling only.
 - **The screen stays quiet:** four round signs, one that follows the place, energy, and coins; nothing else without a reason (`docs/UI.md`). One main goal on screen. A new system may not make the first day harder to understand.
@@ -86,6 +86,7 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `company.js` | `COMPANY`: how small friends follow, stay, and stroll; one at a time |
 | `pip.js`, `cat.js` | `PIP`: the crab, his pot, what he leaves. `CAT`: Wren's cat, her fur and name |
 | `looks.js`, `first.js` | `LOOKS`: skin, hair, and clothes of the hero, dyed. `OPENING`: the first pages, the pegs, the names, the flag |
+| `errand.js` | `ERRAND`: where the cat and Pip can be sent, what they find, the paws, the page “Finds” |
 | `sandbox.js` | The sandbox: jump to any moment or place, with a save of its own |
 | `sky.js`, `sea.js`, `wild.js` | `AIR`: colours of the hour, sun, moon, clouds, stars, mist. `TIDE`: ripples, mirrors, glitter, wake, reeds. `WILD`: gulls, fish, dolphins, and who else passes |
 | `settings.js` | Sharpness and effects, chosen by the player and kept on the device; the speed meter |
@@ -129,6 +130,7 @@ Shapes, names, and step-by-step recipes are in `docs/CODE.md`. Good to know:
 | A room to go into | First its row in “Tiap ruangan punya bahasanya sendiri” (`docs/ART.md`), then `ROOMS` in `indoors.py` and `ROOMS_IN` in `js/indoors.js` |
 | A swap at the market | A row of `SWAPS` (`market.js`). No two rows may make something out of nothing; the test checks |
 | Where somebody stands at the market | `STANDS` (`market.js`) |
+| A place for a friend’s errand | A row of `PLACES` (`errand.js`) |
 | A surprise | A row of `MORNING` or `LATER` (`surprise.js`) |
 | A gift somebody loves | A word in `WHO` (`friends.js`), and an answer in `SAYS` |
 | A person | A row in `PEOPLE` (`art/kit/people.py`) and ones in `TOWNSFOLK`, `ROUTINE`, and `LINES` (`docs/ART.md`, "People") |

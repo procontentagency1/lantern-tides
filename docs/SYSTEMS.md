@@ -406,7 +406,7 @@ Ditemukan sekitar **hari ke-6 di kolam Shell Islet**, lenteranya padam. Beri kel
 
 ### Satu teman jalan, satu kemampuan
 
-**Ide Ardy, 23 Desember 2026:** tiap hewan punya kemampuan khusus yang bisa disuruh, semuanya bisa mengikuti pemain, dan paling banyak satu sekaligus. Rancangan di bawah dari saya. **Belum dibangun**, lembarnya di [PLAN.md](PLAN.md) (2a+p).
+**Ide Ardy, 23 Desember 2026:** tiap hewan punya kemampuan khusus yang bisa disuruh, semuanya bisa mengikuti pemain, dan paling banyak satu sekaligus. Rancangan di bawah dari saya. **Kucing dan Pip dibangun 23 Desember 2026**, nuri dan yang lain belum. Lembarnya di [PLAN.md](PLAN.md) (2a+p).
 
 **Kenapa bagus:** hewan menjadi teman yang berbuat sesuatu, bukan pajangan, dan setiap pagi ada pertanyaan kecil yang enak: *hari ini ajak siapa?*
 

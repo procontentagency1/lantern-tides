@@ -215,6 +215,7 @@ Promise.all(FIRST.map(loadPicture))
       cat: CAT,
       opening: OPENING,
       errand: ERRAND,
+      dayLength: () => dayLength,
       fishing: () => FISH.goal(),
       board: BOARD,
       bottle: SURPRISE.open,

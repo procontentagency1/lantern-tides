@@ -147,9 +147,23 @@ const COMPANY = (() => {
     function work(dt) {
       const o = steps[0];
       if (!o) {
-        me.y = player.y;
+        /* back to him, wherever he is by now; out of reach: beside him at once */
+        const d = me.x - player.x;
+        me.y = player.on === me.on && !player.ground ? me.y : player.y;
+        if (here() && Math.abs(d) > GAP + 8) {
+          me.pace = clamp(Math.abs(d) * 1.4, 120, 300);
+          me.way = -Math.sign(d);
+          me.x += me.way * me.pace * dt;
+          return;
+        }
         trail = [];
         return drop();
+      }
+      if (o.end) {
+        const f = me.done;
+        me.done = null;
+        steps.shift();
+        return f?.();
       }
       const y = o.y ?? me.y;
       if (o.jump) Object.assign(me, { x: o.x, y });

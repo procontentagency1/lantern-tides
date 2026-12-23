@@ -40,7 +40,7 @@ test('errand', async t => {
   ok(/marble|summer/.test(await E(() => speech?.s || '')), 'what it is, is said');
   ok((await t.state()).inv.clam >= 1, 'something useful came with it');
   /* high up */
-  await at('arch');
+  await at('arch', -140); // beside him the sign would lie over the paw
   await paw('arch');
   ok(await until(() => CAT.me.y < DECK - 60, null, 9000), 'she climbs');
   await shot('climb');
@@ -99,4 +99,32 @@ test('errand', async t => {
   ok(/9 of 9/.test(await panel()) && /spectacles/.test(await panel()), 'the page in the logbook');
   await wait(300);
   await shot('page');
+
+  /* the prizes on a wall and a table, in the evening */
+  await E(() => {
+    closeModal();
+    sandGo('bedroom1');
+    const L = DECOR.list(player.room);
+    L.splice(
+      L.findIndex(o => o.i === 'painting'),
+      1,
+    );
+    L.push({ i: 'lostshelf', x: 250, y: 96 }, { i: 'cutlamp', x: 214, y: 0 });
+    world.hour = 20;
+  });
+  await t.settle();
+  await wait(500);
+  await shot('prizes');
+
+  /* a longer day: only the clock is slower */
+  const ran = async v => {
+    await E(v => (closeModal(), setSetting('day', v)), v);
+    const a = await E(() => [world.hour, time]);
+    await wait(1500);
+    const b = await E(() => [world.hour, time]);
+    return (b[0] - a[0]) / (b[1] - a[1]);
+  };
+  const one = await ran('1'),
+    two = await ran('2');
+  ok(Math.abs(one / two - 2) < 0.1, `twice as long a day: ${(one / two).toFixed(2)}`);
 });

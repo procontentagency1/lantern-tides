@@ -3,6 +3,12 @@
 'use strict';
 const SETTINGS = {
   sound: { n: 'Sound', of: { full: 'Full', soft: 'Soft', off: 'Off' }, say: '' },
+  /* how many times as long an hour takes. Only the clock: he, the sea, and the people move as fast as ever */
+  day: {
+    n: 'Length of a day',
+    of: { 2: 'Very long', 1.5: 'Long', 1: 'Normal', 0.7: 'Short' },
+    say: 'From waking to two at night: 24, 18, 12, or 8 minutes. Energy, crops, and prices stay the same.',
+  },
   /* pixels of the canvas, as a part of the full number */
   sharp: {
     n: 'Sharpness',
@@ -17,10 +23,11 @@ const SETTINGS = {
   },
   meter: { n: 'Speed meter', of: { 1: 'On', 0: 'Off' }, say: 'The small numbers at the edge of the picture.' },
 };
+let dayLength = view.day in SETTINGS.day.of ? +view.day : 1;
 let sharpness = view.sharp in SETTINGS.sharp.of ? +view.sharp : 1,
   effects = view.effects in SETTINGS.effects.of ? +view.effects : 2,
   meter = view.meter in SETTINGS.meter.of ? +view.meter : 1;
-const settingNow = k => String({ sound: SOUND.level, sharp: sharpness, effects, meter }[k]);
+const settingNow = k => String({ sound: SOUND.level, sharp: sharpness, day: dayLength, effects, meter }[k]);
 function setSetting(k, v) {
   if (k === 'sound') {
     SOUND.setLevel(v);
@@ -28,7 +35,8 @@ function setSetting(k, v) {
   } else if (k === 'sharp') {
     sharpness = +v;
     resizeCanvas();
-  } else if (k === 'meter') meter = +v;
+  } else if (k === 'day') dayLength = +v;
+  else if (k === 'meter') meter = +v;
   else effects = +v;
   keepView({ [k]: v });
 }

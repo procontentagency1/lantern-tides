@@ -1076,7 +1076,7 @@ const DAY = (() => {
 
   /* ---------- what the rest of the game calls ---------- */
   function tick(dt) {
-    if (!host.still()) host.world.hour += dt / HOUR;
+    if (!host.still()) host.world.hour += dt / HOUR / host.dayLength();
     if (host.world.hour >= LATE && !host.fading()) {
       host.world.hour = LATE;
       host.fade(() => dawn(true));

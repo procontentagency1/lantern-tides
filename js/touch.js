@@ -59,7 +59,6 @@ function hookDrift(o) {
 /* on land: the plank, people, what lies or grows there, and otherwise only the way */
 function tapAshore(wx, y, finger) {
   if (ASHORE.hit(0, wx, y, finger)) return ASHORE.home();
-  if (ERRAND.tap(wx, y, finger)) return;
   let q = PEOPLE.hit(wx, y); // whoever stands before a pot or a pigeon goes first
   if (q && (PARK.aloft() || q.high || q.spot?.swing != null)) q = null; // on a swing he is pushed, on the ship one climbs after him
   if (
@@ -129,6 +128,7 @@ function tapAt(cx, cy) {
   if (SURPRISE.touchBow(wx, y)) return;
   const finger = clamp((9 * screenW) / innerWidth / scale, 5, 14);
   if (player.st !== 'helm' && player.on === 'ship' && PIP.tapGift(x, y)) return; // it lies where the cat likes to sleep
+  if (land && ERRAND.tap(wx, y, finger / 2)) return; // a paw goes first, also with the friend sitting before it
   if (player.st !== 'helm' && PIP.at(wx, y, finger)) return PIP.call();
   if (player.st !== 'helm' && CAT.at(wx, y, finger)) return CAT.call();
   if (land) return tapAshore(wx, y, finger);

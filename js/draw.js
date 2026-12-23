@@ -657,23 +657,25 @@ STAGE.sheet('landing', {
   paint: c => ASHORE.drawLanding(c),
 });
 /* where a small friend can go, and what is scratched there: behind everybody */
-STAGE.sheet('errands', {
-  flat: true,
-  loose: true,
-  small: true,
-  fine: 1,
-  where(V) {
-    if (player.on !== 'land' || INDOORS.now()) return null;
-    return around(
-      ERRAND.here(V.L, V.R).map(p => [p.x - 30, (p.up ? DECK - p.up : (p.y ?? DECK - 40)) - 62, p.x + 30, (p.up ? DECK - p.up : (p.y ?? DECK - 40)) + 30]),
-      V,
-      40,
-    );
-  }, // prettier-ignore
-  always: () => ERRAND.stirs(-1e9, 1e9),
-  every: 0.06,
-  paint: (c, L, U, R) => onSheet(c, () => ERRAND.draw(c, L, R, time)),
-});
+for (let i = 0; i < 6; i++) {
+  let p = null;
+  STAGE.sheet('errand' + i, {
+    flat: true,
+    loose: true,
+    small: true,
+    fine: 1,
+    where(V) {
+      p = player.on === 'land' && !INDOORS.now() ? ERRAND.here(V.L, V.R)[i] : null;
+      if (!p) return null;
+      const y = ERRAND.markY(p);
+      return { x0: p.x - 30, y0: y - 56, x1: p.x + 30, y1: y + 28, dx: p.x, dy: y };
+    },
+    key: () => p.id,
+    always: () => ERRAND.stirs(p),
+    every: 0.06,
+    paint: c => onSheet(c, () => ERRAND.draw(c, p, time)),
+  });
+}
 people('land', () => player.on === 'land');
 /* what a morning left on deck */
 STAGE.sheet('left', {

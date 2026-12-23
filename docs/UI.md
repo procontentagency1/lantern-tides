@@ -146,6 +146,10 @@ The sign of an action stays where it is and can always be touched. What somebody
 
 Three pages of Wren's letter (`js/first.js`), under a minute. No round X and no closing by a touch beside them: the letter has to be read. The input stands in the upper half, so the keyboard of a phone leaves it in sight. A choice is a swatch, a word, or his own head with the hat on; he stands beside it and changes at once. "Next" sleeps only on the third page, until a friend is chosen. The same swatches open at the pegs in the bedroom.
 
+## The paw
+
+A round sign of 31 units, parchment with a brown rim, like the four on the screen but in the world. It shows only when the right friend is there and has an errand left; otherwise a faint print. A thin golden paw was tried first and could not be seen on stone, leaves, or sand.
+
 ## A lesson
 
 One sentence at the top (`#lesson`), away from the thumbs. It says what to do now, stays until it is done, and an arrow in the picture marks where. It never stops the game. Fishing is the first (`FISH.advice`); later lessons use the same place, one at a time.

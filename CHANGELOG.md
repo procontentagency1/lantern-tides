@@ -4,6 +4,8 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Small friends can do what you cannot.** The cat goes into gaps, burrows, and up where it is high, and brings back what Grandpa Wren lost, nine things. Pip’s light shows what was scratched into walls, bark, and stone: nine pictures, and under each one word. With the right friend beside you a round paw marks the place: touch it. Two errands a day. A page “Finds” in the logbook, and for each nine a piece of furniture no shop sells.
+- **Length of a day** in Settings: very long, long, normal, or short, 24 to 8 minutes. Only the clock changes. Energy, crops, and prices stay as they are.
 - **The first pages.** Grandpa Wren's letter has blanks. Write in your name; boy or girl; short hair, bob, braid, or bun; trousers or skirt; the colours of skin, hair, and clothes; and one of six hats. Then the name and the flag of your boat, and who has been waiting: the ship's cat or Pip. All is filled in already except the friend, and a button surprises you.
 - **Two ways to begin.** Choose Pip, and he is under the old pot on the first day, brings the half map, and answers to the name you gave him. The cat then sits at the pool on Shell Islet around day six. Nobody is lost.
 - **Your names in the world:** the boat's on her bow, the sea map, and the logbook; yours in the letter, and now and then in a greeting.

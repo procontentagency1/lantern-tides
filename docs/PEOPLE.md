@@ -19,7 +19,7 @@ Disusun dari Halcyon Drift (panduan menulis, daftar tokoh, kode persahabatan) da
 
 ## 2. Persahabatan
 
-**Aturannya sama dengan Stardew** (keputusan Ardy, 22 Desember 2026). Angka dari [wiki Stardew](https://stardewvalleywiki.com/Friendship). Hati 0 sampai 10, satu hati 250 poin. Hanya persahabatan, tanpa pacaran.
+**Aturannya sama dengan Stardew** (keputusan Ardy, 22 Desember 2026). Angka dari [wiki Stardew](https://stardewvalleywiki.com/Friendship). Hati 0 sampai 10, satu hati 250 poin. Dulu hanya persahabatan. **Sejak 23 Desember 2026 pacar dan menikah direncanakan**, di bawah.
 
 | Yang kamu lakukan | Poin |
 |---|---|
@@ -36,7 +36,7 @@ Disusun dari Halcyon Drift (panduan menulis, daftar tokoh, kode persahabatan) da
 - **Hati bisa turun.** Tidak ada masa tenang, tetapi pelan: satu obrolan menutup sepuluh hari absen. Hati yang baru saja didapat bisa hilang besoknya. Satu hati penuh habis dalam 125 hari. Yang dihitung hari di dalam game, bukan waktu nyata.
 - **Yang sudah didapat tidak diambil:** resep, adegan, rumah yang terbuka, bantuan, benda kenangan.
 - **Tambahan kita, tidak ada di wiki:** kisah orang yang selesai +250, dan orang yang lama tidak kamu temui menyebutnya sekali saat bertemu lagi.
-- **Tidak dipakai:** buket, menikah, menggeledah sampah, ketapel.
+- **Tidak dipakai:** menggeledah sampah, ketapel.
 - **Hitungan di atas kertas,** belum diuji. Paling rajin (mengobrol tiap hari, dua hadiah kesukaan seminggu): 310 poin seminggu, hati ke-10 dalam sekitar 56 hari. Santai (empat obrolan dan satu hadiah yang disukai seminggu, satu permintaan tiap dua minggu): sekitar 90 hari, sedikit lebih dari setahun game.
 - **Akibatnya untuk 1c:** dari obrolan dan hadiah saja, hati ke-2 baru tercapai sekitar hari ke-12. Supaya adegan pertama muncul di minggu pertama, langkah cerita bersama Tobi dan Marisol ikut memberi +250.
 
@@ -54,6 +54,40 @@ Disusun dari Halcyon Drift (panduan menulis, daftar tokoh, kode persahabatan) da
 **Tahu kesukaan orang tanpa menebak buta.** Mereka menyebutnya sendiri, orang lain membocorkannya, dan rumahnya memperlihatkannya. Sekali tahu, tercatat di kartunya.
 
 **Kartu orang** di Jurnal: wajah, hati, kesukaan yang sudah diketahui, ulang tahun, dan di mana ia sekarang.
+
+### Pacar sampai menikah
+
+**Permintaan Ardy, 23 Desember 2026:** *"rencana bisa punya pacar lalu sampai menikah ... yang bikin bersemangat dan seru saat main Stardew adalah itu."* Ini mengganti aturan lama "hanya persahabatan". **Belum dibangun.** Urutannya setelah antrean yang sekarang selesai (PLAN, 2c). Rancangan di bawah dari saya, menunggu dinilai.
+
+**Kenapa seru:** hati jadi punya tujuan besar. Hari ini kamu bertanya "suka apa dia?", sebulan lagi "rumahku siap belum untuk berdua?"
+
+| Tahap | Syarat | Yang terjadi |
+|---|---|---|
+| **Teman** | Hati 0 sampai 8, seperti sekarang | Semua orang |
+| **Saling suka** | Hati ke-8, dan adegan keempatnya | Ia mulai salah tingkah: menunggu di dermaga, menyimpan kursi untukmu |
+| **Pacar** | Kamu memberi **posy yang diikat pita** (posy dari taman, pita dari Marisol) | Hati terbuka sampai 10. Jalan berdua sekali seminggu: pasar purnama, Gullrest, memancing. Boleh ditolak tanpa rugi, boleh dicoba lagi |
+| **Lamaran** | Hati ke-10, kamar berdua, dan **lentera dua sumbu** yang dibuat Tobi (mahal: tujuan uang besar) | Kamu menggantungnya di haluan. Ia menjawab dengan caranya sendiri |
+| **Menikah** | Tiga hari sesudahnya | Seisi pelabuhan datang ke dermaga, semua lampu menyala, Salma memasak. Tamu yang sudah jadi sahabat berdiri paling depan |
+| **Sesudahnya** | – | Ia tinggal di kapal, tetap bekerja di kota, punya sudutnya sendiri di kamar, dan membawa kebiasaannya |
+
+**Hidup serumah tidak boleh membosankan,** karena di banyak game semuanya berhenti di sini:
+- Tiap pagi satu hal kecil dari wataknya, bukan hadiah acak: satu memperbaiki, satu menanam di tempat yang salah, satu meninggalkan catatan.
+- Ia punya keinginan, satu tiap musim: ingin melihat Fernwick, ingin rak buku, ingin belajar memancing.
+- Hatinya bisa turun pelan kalau diabaikan, dan naik lagi dengan duduk bersama. Tidak ada cerai, dan tidak ada yang pergi.
+
+**Aturannya:**
+1. **Semua calon orang dewasa, pemain juga.** Kiki, Bas, dan anak lain tidak pernah ikut.
+2. Hangat dan sopan: berpegangan tangan, bersandar, berpelukan. Tidak lebih.
+3. Satu pacar sekaligus. Yang lain tetap sahabat, tanpa cemburu yang menghukum.
+4. Tidak wajib. Tamat dan semua hadiah persahabatan bisa didapat tanpa menikah.
+5. **Upacaranya tanpa simbol agama, dan Ardy memeriksa tiap kalimatnya.** Kalau Ardy ingin akadnya disebut, itu keputusan Ardy.
+6. Wren dan surat-suratnya tidak dipakai untuk menjodohkan.
+
+**Calon, usulan:** mulai dari **dua yang dikerjakan sampai tuntas**, bukan enam yang setengah: **Tobi** (pendiam, tangannya selalu bekerja) dan **Mira** (pelan, lebih mudah bicara dengan hewan). Badan, rumah, jadwal, dan watak keduanya sudah ada. Berikutnya Ivy, Percy, Pell, dan Linnet.
+
+**Yang paling mahal:** tulisan. Tiap calon butuh empat adegan hati lagi, sekitar 80 kalimat pacar dan 80 kalimat serumah, dua gerakan baru (berpegangan tangan, bersandar), dan satu sudut kamar.
+
+**Menunggu Ardy:** siapa calonnya; apakah tiap calon bisa dengan pemain laki-laki maupun perempuan, atau hanya pasangan laki-laki dan perempuan; bagaimana bentuk upacaranya; dan apakah nanti ada anak.
 
 ## 3. Obrolan
 
@@ -154,5 +188,5 @@ Di urutan lama, hati baru datang di 2b. Usulannya dimajukan sedikit demi sedikit
 - Nama ditutup, tetap ketahuan siapa yang bicara.
 - Tidak ada kalimat lebih dari 90 huruf. Satu fakta per kalimat, perasaan tidak dijelaskan.
 - Sedikitnya tiga orang lain disebut, dan satu kalimat memperhatikan sesuatu yang dilakukan pemain.
-- Tidak ada romansa, umpatan, alkohol, judi, atau ejekan tentang badan, iman, atau asal seseorang.
+- Romansa hanya di kalimat pacar dan pasangan, hangat dan sopan. Tidak ada umpatan, alkohol, judi, atau ejekan tentang badan, iman, atau asal seseorang.
 - Kalimat yang menyentuh agama diperiksa Ardy dulu.

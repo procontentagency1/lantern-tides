@@ -2043,6 +2043,12 @@ body.talking #voyage {
   flex: 0 1 auto;
   min-width: 0;
 }
+#mBody .scratch {
+  width: 34px;
+  height: 34px;
+  margin: -8px 6px -10px 0;
+  vertical-align: middle;
+}
 #mBody .later {
   margin: 10px 0 4px;
   text-align: center;

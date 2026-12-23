@@ -331,10 +331,10 @@ def _(L):
     L.stroke('M11.500 53Q14 49.500 16.800 51.200', 'cream', 0.8, 1.1, 0.9)
     L.stroke('M12.200 49.300l0.900 -0.500', 'cream', 0.95, 1, 1)
     # the spectacles
-    bent(L, 'M35 47.500L36.800 48.500', 'brass', 0.9, 0.3)
+    bent(L, 'M36.400 48.600L37.400 48.500', 'walnut', 0.6, 0.3)
     for x in (32.4, 41.6):
-        bent(L, oval(x, 49.800, 3.400, 3.200), 'brass', 1.1, 0.55)
-    bent(L, 'M35.700 49.200Q37 48 38.300 49.200', 'brass', 1, 0.5)
+        bent(L, oval(x, 49.800, 3.600, 3.400), 'walnut', 0.7, 0.4)
+    bent(L, 'M35.900 49.200Q37 48 38.100 49.200', 'walnut', 0.7, 0.4)
     # the bell
     L.shape('M55.500 53.500Q56.500 52.500 56.700 49.500Q57 45.500 60 45.500T63.300 49.500Q63.500 52.500 64.500 53.500Q60 55.300 55.500 53.500Z', 'brass', 0.62, form='dome', line=0.55)
     L.shape(oval(60, 55, 1.200, 1.200), 'walnut', 0.4, line=0.4)
@@ -346,13 +346,13 @@ def _(L, on):
     """a paper drum on a wooden foot, with little pictures cut out of it"""
     L.shape('M9 41.500Q9.500 37.800 14.500 37.500H19.500Q24.500 37.800 25 41.500Z', 'walnut', 0.5, form='dome', line=0.6)
     L.shape('M15.600 38V34H18.400V38Z', 'walnut', 0.42, line=0.4)
-    L.shape('M4.500 8.500Q17 5.800 29.500 8.500L30.500 33Q17 36.200 3.500 33Z', 'lampshade', 0.7 if on else 0.5, form='column', grain=90, line=0.6)
-    L.stroke('M4.500 9.500Q17 6.900 29.500 9.500', 'walnut', 0.46, 1.6, 1)
-    L.stroke('M3.700 32Q17 35.200 30.300 32', 'walnut', 0.4, 1.7, 1)
+    L.shape('M4.500 8.500Q17 5.800 29.500 8.500L30.500 33Q17 36.200 3.500 33Z', 'lampshade', 0.62 if on else 0.5, form='column', grain=90, line=0.6)
+    L.stroke('M4.600 12Q17 9.400 29.400 12', 'red_cloth', 0.5, 1.1, 1)
+    L.stroke('M4.200 30.200Q17 33.300 29.800 30.200', 'red_cloth', 0.45, 1.1, 1)
     k, v = ('cream', 0.98) if on else ('walnut', 0.34)
-    L.shape('M8.500 24.500Q13 28 18 24.500L19 22.300H7.500Z', k, v, line=0.3 if not on else 0.15)  # a boat
-    L.shape('M12.800 21.300V14.500L17 21.300Z', k, v, line=0.3 if not on else 0.15)
-    L.shape('M24.500 12.200A4 4 0 1 0 27 19A4.600 4.600 0 0 1 24.500 12.200Z', k, v, line=0.3 if not on else 0.15)  # the moon
+    L.shape('M8.500 24.500Q13 28 18 24.500L19 22.300H7.500Z', k, v, line=0.3)  # a boat
+    L.shape('M12.800 21.300V14.500L17 21.300Z', k, v, line=0.3)
+    L.shape('M24.800 11Q19.300 11.800 19.200 16T24.600 21.200Q26.800 21 27.900 19.200Q23.200 19 22.900 15.400T24.800 11Z', k, v, line=0.3)  # the moon
     for x, y in ((8, 14), (20.500, 28.600), (26.500, 26)):
         L.shape(f'M{x} {y - 1.700}L{x + 0.600} {y - 0.500}L{x + 1.800} {y}L{x + 0.600} {y + 0.500}L{x} {y + 1.700}L{x - 0.600} {y + 0.500}L{x - 1.800} {y}L{x - 0.600} {y - 0.500}Z', k, v, line=0.1)
 

@@ -808,7 +808,7 @@ Semua tanda disembunyikan, kecuali tenaga. **Tidak ada** meteran tali, tombol be
 
 ### 2a+p. Teman jalan
 
-**Dibagi dua, 23 Desember 2026,** supaya yang mahal tidak menahan yang siap: **p1** kucing dan Pip (sedang dibangun, `js/errand.js`), **p2** nuri dan Ondo (sesudahnya, karena sayap dan terbang belum punya rangka).
+**Dibagi dua, 23 Desember 2026,** supaya yang mahal tidak menahan yang siap: **p1** kucing dan Pip (dibangun, `js/errand.js`), **p2** nuri dan Ondo (sesudahnya, karena sayap dan terbang belum punya rangka).
 
 **Lembar p1:**
 
@@ -836,6 +836,10 @@ Ide Ardy, 23 Desember 2026. Rancangannya di [SYSTEMS.md](SYSTEMS.md) bagian 8, "
 | Tiga tempat per pulau untuk kucing dan Pip | Tempat untuk hewan yang belum ada |
 
 **Yang paling mahal:** nuri, karena sayap dan terbang belum punya rangka. **Lulus kalau** Ardy memilih temannya setiap pagi dengan alasan, bukan asal. Dites: simpanan lama, hewan tidak tersangkut di pintu, tangga, dan titian, barang yang dibawa nuri tidak hilang saat permainan ditutup, dan batas hadiah tetap berlaku.
+
+### 2c. Pacar sampai menikah
+
+Permintaan Ardy, 23 Desember 2026, dikerjakan setelah antrean sekarang. Rancangan: [PEOPLE.md](PEOPLE.md), "Pacar sampai menikah". Dibagi tiga: **2c1** adegan hati ke-4 sampai ke-8 untuk dua calon, **2c2** pacar dan jalan berdua, **2c3** lamaran, hari pernikahan, dan hidup serumah. Lembarnya ditulis setelah Ardy menjawab empat pertanyaan di sana.
 
 ### 2a+e. Berlayar karena enak
 

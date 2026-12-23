@@ -193,7 +193,7 @@ Ditambah Grandpa Wren lewat tulisannya, kucing kapalnya, Pip, Penny si camar pos
 **Aturan tokoh (dari Halcyon, tetap):**
 - Tiap orang punya minimal tiga peran: jasa, misi, cerita, festival, atau sesuatu yang dibukanya.
 - Tiap orang punya beban pribadi, kebiasaan bicara, hubungan dengan orang lain, dan perubahan sampai hati ke-10.
-- Hati 0–10, hadiah kesukaan, jadwal harian, dan ulang tahun. Hanya persahabatan, tanpa pacaran.
+- Hati 0–10, hadiah kesukaan, jadwal harian, dan ulang tahun. Pacar sampai menikah direncanakan ([PEOPLE.md](PEOPLE.md), "Pacar sampai menikah").
 - Bentuk, usia, pakaian, warna, dan benda bawaan berbeda, sampai bisa dikenali dari siluetnya.
 
 **Datang bertahap**, 3 sampai 6 orang per babak. Penumpang yang saya sarankan: Tobi, Nell, Anwen, Juno, Trill, dan Vale.

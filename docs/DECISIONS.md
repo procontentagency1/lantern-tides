@@ -10,6 +10,9 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Satu gambar yang gagal dilewati, tidak pernah menghentikan seluruh layar; Settings punya "Check and repair" untuk file game | Layar gelap saat ikan menggigit di laptop teman Ardy; ia minta aset bisa diperiksa dan diunduh ulang |
 | Bentuk hewan, benda, dan item tidak boleh serba bulat; aturannya di [ART.md](ART.md) | Ardy: karakter kita punya lekuk dan sudut, jadi yang di sekelilingnya harus sebahasa |
 | *(keputusan saya, malam hari)* Kucing ditemui setelah panen pertama, dan pot Pip kosong sejak awal | Hari pertama tetap satu hal pada satu waktu, dan potnya menjadi pertanyaan yang dijawab di hari keenam |
+| **Pacar sampai menikah akan dibuat**, setelah antrean yang sekarang. Mengganti "tanpa pacaran" | Ardy, 23 Desember 2026: itulah yang membuatnya bersemangat di Stardew. Rancangan di [PEOPLE.md](PEOPLE.md) |
+| **Panjang hari bisa diatur** di Settings: 8, 12, 18, atau 24 menit | Ide Ardy, 23 Desember 2026, supaya lebih santai. Hanya jam yang melambat. Tenaga, tanaman, dan harga dihitung per hari, jadi keseimbangannya tidak berubah |
+| Suruhan hewan cukup satu sentuhan pada tapaknya | Dua ketukan ternyata tidak perlu: tapaknya sudah menyala kalau temannya ada |
 | **Pemain memilih laki-laki atau perempuan.** Rambut dan pakaian bebas untuk keduanya | Pertanyaan Ardy, 23 Desember 2026. Kerangka geraknya sama, jadi tidak ada animasi tambahan |
 | **Nama pemain disebut paling banyak satu dari lima kalimat** | Lebih dari itu terdengar seperti mesin |
 | **Tujuan akhir: dijual di Steam dan iOS** | Kata Ardy, 23 Desember 2026. Kodenya memungkinkan; syaratnya di [PLAN.md](PLAN.md), "Menjual di Steam dan iOS". Yang berbayar menunggu Ardy |
