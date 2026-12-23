@@ -99,6 +99,7 @@ const COMPANY = (() => {
     }
     /* at home he strolls, comes to look when someone enters, and sleeps in his own place */
     function stroll(dt) {
+      if (me.room && !roomOf(me.room)) settle(); // his room went into storage while he was in it
       const Z = me.room && DECOR.zone(roomOf(me.room)),
         a = Z ? Z.x0 + Z.a + 18 : sternX + 14,
         b = Z ? Z.x0 + Z.b - 18 : bowX() - 14;
