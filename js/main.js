@@ -82,6 +82,7 @@ Promise.all(FIRST.map(loadPicture))
     if (GLASS) for (const n of FIRST) GLASS.load(images[n]);
     HERO.setArt(images.hero);
     DECOR.init({
+      sail: SAIL,
       player,
       ship,
       world,

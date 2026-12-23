@@ -192,7 +192,7 @@ const SURPRISE = (() => {
     }
   }
   return {
-    bow: () => (bow > 0.6 ? [bowAt()[0], bowAt()[1] - bowAt()[2] * 0.6] : null),
+    bowTop: () => (bow > 0.6 ? [bowAt()[0], bowAt()[1] - bowAt()[2] * 0.6] : null),
     MORNING,
     LATER,
     LETTERS,

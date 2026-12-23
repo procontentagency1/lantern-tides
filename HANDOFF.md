@@ -4,7 +4,7 @@
 
 ## Now
 
-- **2a+e, sailing, is being built** on the branch `claude/companion` (23 December 2026): `js/sail.js`, `tests/sail.test.js`, kit rows `sail` (boat.py), four signs (signs.py), `photoframe` (library.py). Written, **never run yet**: next `npm run art:pack`, look at every picture, run the test.
+- **2a+e, sailing for its own sake, is built** (23 December 2026): `js/sail.js`; `docs/CODE.md`, "Sailing for its own sake". In the sandbox: "A row of wind", "A long swell", "Pictures from the boat". Judged by: does Ardy sail a detour only because it feels good?
 - **2a+p1, errands of the cat and Pip, is built** (23 December 2026): `js/errand.js`; `docs/CODE.md`, "Errands of small friends". In the sandbox: "She fits, you do not", "Scratched for lantern light". With it: length of a day in Settings (Ardy's idea). Next: p2, the sea parrot, after 2a+e.
 - **2a+o, the first pages, is live** (23 December 2026): name, boy or girl, hair, clothes, the boat's name and flag, the cat or Pip as first friend, pegs to change clothes. `js/first.js`, `js/looks.js`; `docs/CODE.md`, "The first pages and his looks". In the sandbox: "The first page", "Under the old pot", "The cat at the pool". Judged by: does a new player reach the deck within a minute, smiling?
 - **Ardy wants to sell the game on Steam and iOS in the end.** Possible with this code; what is missing stands in `docs/PLAN.md`, "Menjual di Steam dan iOS". Nothing begun.
@@ -37,11 +37,8 @@
 
 ## If the work stopped halfway
 
-Written 23 December 2026, 19:58 UTC, because the session may run out. Take it up here:
-
-1. **2a+p1 and the length of a day** are finished: commit `3838179` on `claude/living-town`. Live is `513c8fa`. The whole suite was running on it (27 runs passed, none failed, when this was written). Run it again if there is no result; if everything passes, push that commit to `main` (Ardy's leave) and look at the site.
-2. **2a+e, sailing**, lies on `claude/companion`, on top of it: written, never run. Next: `npm run art:pack`, look at the sail, the four new signs, the photo frame, the gusts, the swell, and the seat at the bow; then `node tests/sail.test.js phone`, `structure`, `voyage`, `keyboard`, `brush`; then the whole suite, and only then `main`.
-3. Then the night plan below, from step 5 p2 on.
+1. **2a+p1 and 2a+e** are finished on `claude/living-town`. The whole suite has to pass on that commit; then it goes to `main` (Ardy's leave), and the site is looked at. If `origin/main` is that commit already, this is done.
+2. Then the night plan below: step 7, the scarf for the friend, then step 8, and p2.
 
 Delete this part when it is no longer true.
 
@@ -58,7 +55,7 @@ Ardy sleeps and approves everything in this order: go on without asking, decide 
    - ✅ then **2a+o**, the opening pages: name, clothes, boat, and the first friend, cat or Pip, chosen by the player. It took most of 2a+d with it; a scarf for the friend is what remains there
 4. ✅ (the trial is built, he judges it) **2a+f** fishing with the sea below in sight: a trial, in the sandbox only, because Ardy judges it before it replaces anything
 5. ✅ **2a+p1** the cat and Pip, one ability each. **p2**, the sea parrot and Ondo, comes after 2a+e: wings need a skeleton of their own
-6. **2a+e** sailing for its own sake
+6. ✅ **2a+e** sailing for its own sake
 7. **2a+d** the wardrobe
 8. **2a+b** reasons to jump
 9. **2a2** the Breakwater and Pell, then **2a3** the contest, then **2a++** the kitchen, level 2, then tidying
@@ -90,7 +87,7 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
 - [ ] **2a+f** a trial of fishing with the sea below the waterline in sight, hero and town above, not a copy of Halcyon: one place, three fish, in the sandbox only (sheet in `docs/PLAN.md`; Ardy's idea, order proposed)
 - [ ] **2a+p** one companion at a time, each with an ability: Wren's cat, Pip, and the sea parrot as a courier (`docs/SYSTEMS.md` 8, sheet in `docs/PLAN.md`; Ardy's idea, order proposed)
 - [ ] **2c** courting and marriage, after this queue (Ardy, 23 December; design in `docs/PEOPLE.md`, four questions open)
-- [ ] **2a+e** sailing for its own sake: wind, whistle, album, a seat at the bow (sheet in `docs/PLAN.md`)
+- [x] **2a+e** sailing for its own sake: wind, whistle, album, a seat at the bow (sheet in `docs/PLAN.md`)
 - [ ] **2a+d** a simple wardrobe, and a scarf for the cat (sheet in `docs/PLAN.md`)
 - [ ] **2a+b** reasons to jump, and a touch that jumps by itself (sheet in `docs/PLAN.md`)
 - [ ] **2a2** the Breakwater painted anew, Pell, kite, telescope. Started on the branch `claude/breakwater`: the kit file for the Breakwater (all pictures done and good) and Pell's row in `art/kit/people.py`. Missing: its pictures in pack.py, pictures.js, and data.js, a script for the place like `js/shell.js`, Pell's day and lines, `PEOPLE.update` out there, tests. Remove `img/isle_b.webp` then

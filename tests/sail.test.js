@@ -30,11 +30,11 @@ test('sail', async t => {
     });
     await t.page.touchscreen.tap(...b);
   };
-  ok(await until(() => SAIL.kind() === 'sail', 8000), 'the sign shows a sail when wind is near');
-  ok(await until(() => SAIL.hot(), 8000), 'and shines when it can be caught');
+  ok(await until(() => SAIL.kind() === 'sail', 0, 8000), 'the sign shows a sail when wind is near');
+  ok(await until(() => SAIL.hot(), 0, 8000), 'and shines when it can be caught');
   await touch();
-  ok(await until(() => SAIL.chain === 1, 1500), 'a touch catches it');
-  ok(await until(() => ship.v > 400, 4000), 'and she runs faster than her engine');
+  ok(await until(() => SAIL.chain === 1, 0, 1500), 'a touch catches it');
+  ok(await until(() => ship.v > 400, 0, 4000), 'and she runs faster than her engine');
   await wait(300);
   await shot('wind');
 
@@ -60,7 +60,7 @@ test('sail', async t => {
     ship.thr = 0.91;
     const e = [DAY.state.energy, DAY.state.coins];
     SAIL.wind();
-    for (let i = 0; i < 60 * 13; i++) (update(1 / 60), (time += 1 / 60));
+    for (let i = 0; i < 60 * 13; i++) (update(1 / 60), SAIL.kind(), (time += 1 / 60));
     return { same: e[0] === DAY.state.energy && e[1] === DAY.state.coins, chain: SAIL.chain, best: DAY.state.sail.best, v: ship.v, thr: ship.thr }; // prettier-ignore
   });
   ok(miss.same && miss.chain === 0 && miss.best === 7, 'whoever leaves the wind alone loses nothing');
@@ -79,17 +79,27 @@ test('sail', async t => {
       update(1 / 60);
       time += 1 / 60;
       up = Math.min(up, SAIL.lift());
+      SAIL.kind(); // as every frame does
       if (SAIL.swell && !SAIL.swell.rode && SAIL.hot() && SAIL.lift() < -11) {
         k = SAIL.kind();
         SAIL.press();
-        for (let j = 0; j < 60; j++) (update(1 / 60), (time += 1 / 60));
+        for (let j = 0; j < 60; j++) (update(1 / 60), SAIL.kind(), (time += 1 / 60));
         return { up, k, v: ship.v, rode: SAIL.swell?.rode };
       }
     }
     return { up, k, v: ship.v };
   });
   ok(swell.k === 'wave' && swell.rode && swell.v > 400, `a touch on its top, and she slides (${Math.round(swell.v)})`);
-  await wait(150);
+  await shot('slide');
+  await E(() => {
+    SAIL.calm();
+    ship.x = 3100;
+    ship.v = 300;
+    ship.thr = 0.91;
+    SAIL.wave();
+    SAIL.swell.x = ship.x + 1050;
+  });
+  await wait(250);
   await shot('swell');
 
   /* the whistle: somebody answers */
@@ -98,12 +108,13 @@ test('sail', async t => {
     WILD.clear();
     ship.x = 4200;
     ship.v = ship.thr = 0;
+    moveCamera(0, true);
     WILD.call('sail');
     DAY.state.sail.album = Object.fromEntries(Object.keys(SAIL.VIEWS).map(k => [k, DAY.state.n]));
-    for (let i = 0; i < 60; i++) (update(1 / 60), (time += 1 / 60));
+    for (let i = 0; i < 60; i++) (update(1 / 60), SAIL.kind(), (time += 1 / 60));
     const k = SAIL.kind();
     SAIL.press();
-    for (let i = 0; i < 90; i++) (update(1 / 60), (time += 1 / 60));
+    for (let i = 0; i < 90; i++) (update(1 / 60), SAIL.kind(), (time += 1 / 60));
     return { k, wave: WILD.L.find(o => o.k === 'sail')?.wave > 0 };
   });
   ok(horn.k === 'horn' && horn.wave, 'with nothing else to do it is a whistle, and the far boat answers');
@@ -115,9 +126,9 @@ test('sail', async t => {
     DAY.state.sail.album = {};
     hasMoved = true;
   });
-  ok(await until(() => SAIL.kind() === 'photo', 9000), 'something beautiful, and the sign is a camera');
+  ok(await until(() => SAIL.kind() === 'photo', 0, 9000), 'something beautiful, and the sign is a camera');
   await touch();
-  ok(await until(() => SAIL.taken().length === 1, 3000), 'one touch takes the picture');
+  ok(await until(() => SAIL.taken().length === 1, 0, 3000), 'one touch takes the picture');
   const pic = await E(async () => {
     const d = JSON.parse(localStorage.getItem(SAVE_KEY + '-album')),
       k = Object.keys(d).pop(),
@@ -133,14 +144,26 @@ test('sail', async t => {
   });
   ok(pic.w === 288 && pic.tones > 60 && pic.kb < 60, `a real picture of ${pic.k} (${Math.round(pic.kb)} KB)`);
   await E(() => {
-    const d = localStorage.getItem(SAVE_KEY + '-album');
-    SAIL.VIEWS; // the page with one picture and the hints for the others
-    DAY.journal('album');
-    return d;
+    DAY.journal('album'); // one picture, and hints for the others
   });
   await wait(400);
   await shot('album');
   await E(() => closeModal());
+
+  /* and on the wall */
+  await E(() => {
+    sandGo('bedroom1');
+    const L = DECOR.list(player.room);
+    L.splice(
+      L.findIndex(o => o.i === 'painting'),
+      1,
+    );
+    L.push({ i: 'photoframe', x: 250, y: 104 });
+    SAIL.inFrame(L.at(-1));
+  });
+  ok(await until(() => !!SAIL.inFrame({}), 0, 4000), 'the frame on the wall shows the picture');
+  await t.settle();
+  await shot('frame');
 
   /* sitting at the bow */
   await E(() => {
@@ -155,7 +178,7 @@ test('sail', async t => {
     window.z0 = camera.z;
     nearbyAction().f();
   });
-  ok(await until(() => HERO.doing === 'sit' && camera.z < window.z0 * 0.75, 14000), 'and slowly the picture widens');
+  ok(await until(() => HERO.doing === 'sit' && camera.z < window.z0 * 0.75, 0, 14000), 'and slowly the picture widens');
   await shot('bow');
   await E(() => HERO.cancel());
 

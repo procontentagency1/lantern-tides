@@ -121,7 +121,7 @@ test(
     await click('[data-a="effects 0"]');
     ok((await E(() => screenW)) < w * 0.7, 'a lower sharpness means fewer pixels');
     ok(await page.isVisible('#pace'), 'the page tells how smooth it runs');
-    ok((await page.locator('#mBody .on').count()) === 4, 'one choice is marked in each row');
+    ok((await page.locator('#mBody .on').count()) === 5, 'one choice is marked in each row');
     await page.reload();
     await page.waitForFunction(() => window.game && document.getElementById('load').classList.contains('off'));
     ok((await E(() => [sharpness, effects].join())) === '0.62,0', 'remembered after a visit');

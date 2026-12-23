@@ -886,7 +886,7 @@ const DAY = (() => {
       'journal',
       () => {
         const on = tab('journal', T);
-        return `<h2>${{ log: state.me?.boat ? `Logbook of the ${state.me.boat}` : 'Logbook', asks: 'Questions', harvest: 'Harvest book', fish: 'Fish book', finds: 'Found by small friends', album: 'Seen from the boat', people: 'People' }[on]} ${tabs('journal', T)}</h2>${{ log, asks: host.story.page, finds: host.errand.page, album: host.sail.page, harvest, fish: FISH.page, people: host.people }[on]()}`;
+        return `<h2>${{ log: state.me?.boat ? `Logbook of the ${state.me.boat}` : 'Logbook', asks: 'Questions', harvest: 'Harvest book', fish: 'Fish book', finds: 'Found by small friends', album: 'Album', people: 'People' }[on]} ${tabs('journal', T)}</h2>${{ log, asks: host.story.page, finds: host.errand.page, album: host.sail.page, harvest, fish: FISH.page, people: host.people }[on]()}`;
       },
       a => a === 'names' && host.opening.names(),
     );

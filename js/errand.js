@@ -157,6 +157,7 @@ const ERRAND = (() => {
   /* the sign, last of all that can be done there */
   function option(x, close = 26) {
     const p = near(x);
+    if (p && close < 26 && !along(p.who)) return null; // alone, he sees to the things themselves first
     return p && Math.abs(p.x - x) < close ? { s: along(p.who) && !got(p) ? `Send ${nameOf(p.who)}` : p.s, far: 20 + Math.abs(p.x - x), f: () => act(p) } : null; // prettier-ignore
   }
   /* a finger on the paw. He need not walk there himself, if the friend is with him and it is in sight */

@@ -57,7 +57,7 @@ const SAIL = (() => {
     for (let n = 0; n < ROW; n++) {
       const x = mast() + d * v * (2.8 + n * GAP);
       if (x > SEA_RANGE[0] + 900 && x < SEA_RANGE[1] + 900)
-        gusts.push({ x, n, y: 330 + 46 * Math.sin(n * 1.7 + x), d, got: 0 });
+        gusts.push({ x, n, y: 462 + 24 * Math.sin(n * 1.7 + x), d, got: 0 });
     }
     meet('wind', 'A row of wind ahead. Touch the sail as each gust reaches the mast.');
   }
@@ -177,7 +177,7 @@ const SAIL = (() => {
     };
   const sky = f => () => {
     const o = AIR.orb(camera.x - viewW / 2, camera.y - viewH / 2);
-    return f(o) ? [o.x, o.y + 40] : null;
+    return f(o) ? [o.x, o.y + 95] : null;
   };
   /* n: its name in the album; hint: until it is taken; at: where it is now, in the world, or null */
   const VIEWS = {
@@ -187,7 +187,7 @@ const SAIL = (() => {
     gulls: { n: 'Gulls', hint: 'White, and loud', at: wild('gulls') },
     flock: { n: 'Birds, far away', hint: 'High, and going somewhere', at: wild('flock') },
     sail: { n: 'A boat with a lantern', hint: 'Far out, somebody else', at: wild('sail', 20) },
-    rainbow: { n: 'After the shower', hint: 'Early in the afternoon, some days', at: () => SURPRISE.bow() },
+    rainbow: { n: 'After the shower', hint: 'Early in the afternoon, some days', at: () => SURPRISE.bowTop() },
     sunrise: { n: 'Sunrise', hint: 'Be at sea before seven', at: sky(o => o.sun && o.k < 0.16) },
     sunset: { n: 'Sunset', hint: 'Be at sea when it turns gold', at: sky(o => o.sun && o.k > 0.84) },
     moon: { n: 'The moon on the water', hint: 'A clear night', at: sky(o => !o.sun && o.k > 0.1 && o.k < 0.9) },
@@ -295,7 +295,7 @@ const SAIL = (() => {
   }
   const taken = () => Object.keys(VIEWS).filter(k => S().album[k]);
   const page = () =>
-    `<div class="album">${Object.keys(VIEWS)
+    `<div class="album">${[...taken(), ...Object.keys(VIEWS).filter(k => !S().album[k])]
       .map(k =>
         S().album[k]
           ? `<figure>${pictures()[k] ? `<img src="${pictures()[k]}" alt="">` : '<i></i>'}<figcaption>${VIEWS[k].n}<small>Day ${S().album[k]}</small></figcaption></figure>`
@@ -349,7 +349,7 @@ const SAIL = (() => {
       reply.f();
       reply = null;
     }
-    if (sat) sat = HERO.doing === 'sit' && player.on === 'ship' && !player.room ? sat + dt : 0;
+    if (sat) sat = (HERO.doing === 'sit' || sat < 0.5) && player.on === 'ship' && !player.room ? sat + dt : 0;
     /* a press a little early */
     if (wish > 0) {
       wish -= dt;
@@ -397,7 +397,7 @@ const SAIL = (() => {
     was = ship.thr;
     if (glide && !ship.v) {
       glide = false;
-      const q = ASHORE.reaches(ship.x),
+      const q = ASHORE.reaches(ship.x)?.port,
         n = DAY.state.n;
       if (q && S().soft[q.name] !== n) {
         S().soft[q.name] = n;
@@ -481,7 +481,7 @@ const SAIL = (() => {
   function drawSwell(c, L, R) {
     if (!swell) return;
     const x = swell.x,
-      top = u => KEEL + 6 - 40 * Math.exp(-u * u * 2.2);
+      top = u => KEEL + 8 - 66 * Math.exp(-u * u * 2.2);
     if (x < L - 520 || x > R + 520) return;
     const P = [];
     for (let i = 0; i <= 28; i++) {
@@ -489,9 +489,9 @@ const SAIL = (() => {
       P.push([x + u * WIDE, top(u) + (calm ? 0 : Math.sin(u * 9 + time * 2) * 1.6)]);
     }
     for (const [dy, col, a] of [
-      [0, '#bfe9f2', 0.5],
-      [5, '#4fb0c6', 0.62],
-      [17, '#2c86a6', 0.42],
+      [0, '#d6f2f6', 0.62],
+      [6, '#46a9c2', 0.78],
+      [26, '#1f7599', 0.6],
     ]) {
       c.globalAlpha = a;
       c.fillStyle = col;
@@ -511,7 +511,7 @@ const SAIL = (() => {
     c.stroke();
     c.globalAlpha = 1;
   }
-  const swellBox = () => (swell ? [swell.x - WIDE * 2 - 6, KEEL - 46, swell.x + WIDE * 2 + 6, KEEL + 18] : null);
+  const swellBox = () => (swell ? [swell.x - WIDE * 2 - 6, KEEL - 66, swell.x + WIDE * 2 + 6, KEEL + 18] : null);
 
   return {
     VIEWS,

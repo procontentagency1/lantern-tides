@@ -672,9 +672,9 @@ body.deep #lesson {
 #deed b:empty {
   display: none;
 }
-@media (max-width: 640px) {
+@media (max-width: 640px) and (orientation: portrait) {
   #deed {
-    bottom: calc(var(--bottom) + 132px);
+    bottom: calc(var(--bottom) + 196px);
   }
 }
 #flash {
