@@ -1,6 +1,6 @@
 # Orang: kepribadian, obrolan, dan persahabatan
 
-Usulan, 22 Desember 2026. **Belum disetujui Ardy, belum dibangun.** Permintaannya: warga yang dalam, dengan sistem mirip Stardew.
+**Disetujui Ardy, 23 Desember 2026.** Sudah dibangun di 1b1c: nama, rumah, jadwal, obrolan, dan kalimat pertama (`js/town-life.js`, `js/town-talk.js`). Hati, hadiah, dan kartu orang menyusul di 1b2. Permintaannya: warga yang dalam, dengan sistem mirip Stardew.
 
 Disusun dari Halcyon Drift (panduan menulis, daftar tokoh, kode persahabatan) dan cerita di [SYSTEMS.md](SYSTEMS.md). Daftar 27 tokoh ada di [DESIGN.md](DESIGN.md) bagian 6. Kalimat contoh berbahasa Inggris, seperti di game. Semuanya kalimat kita sendiri: jangan menyalin atau meniru dekat kalimat game lain.
 

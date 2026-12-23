@@ -59,10 +59,12 @@ function hookDrift(o) {
 /* on land: the plank, people, what lies or grows there, and otherwise only the way */
 function tapAshore(wx, y, finger) {
   if (ASHORE.hit(0, wx, y, finger)) return ASHORE.home();
-  if (TOWN.tap(wx, y, finger) || WILD.tap(wx, y, finger) || AIR.tap(wx, y) || TIDE.tap(wx, y)) return;
+  const q = PEOPLE.hit(wx, y); // whoever stands before a pot or a pigeon goes first
+  if (!q && (TOWN.tap(wx, y, finger) || WILD.tap(wx, y, finger) || AIR.tap(wx, y) || TIDE.tap(wx, y))) return;
   if (y < 330 || y > SHORE + 60) return;
-  const f = y > 440 && FOLK.find(f => Math.abs(f.x - wx) < 30),
+  const f = q || (y > 440 && FOLK.find(f => Math.abs(f.x - wx) < 30)),
     t = f ? null : (DAY.landTarget(wx, y) ?? TOWN.target(wx, y));
+  if (q) PEOPLE.hail(q, 9); // he sees you coming, and waits
   if (f)
     return travel({
       land: f.x + (player.x < f.x ? -30 : 30),

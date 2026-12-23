@@ -1,0 +1,199 @@
+/* THE LIFE OF LANTERN HARBOR: who lives there, in which house, and what each of them does at every hour. Only data; js/people.js makes them walk it,
+   js/town-talk.js holds what they say. tests/life.test.js lives through a whole day and finds rows that cannot be walked. */
+'use strict';
+
+/* look: a row of PEOPLE in art/kit/people.py. house: where he sleeps. lane: how far in front he walks, so that people can pass each other.
+   pace: units a second. up: until when his window is lit */
+const TOWNSFOLK = {
+  marisol: { name: 'Marisol', house: 'marisol', lane: 585, pace: 58, up: 22.5 },
+  tobi: { name: 'Tobi', house: 'netloft', lane: 584, pace: 54, up: 22 },
+  edda: { name: 'Edda', house: 'tall', lane: 587, pace: 44, up: 22 },
+  otto: { name: 'Otto', house: 'post', lane: 583, pace: 60, up: 22.5 },
+  ivy: { name: 'Ivy', house: 'marisol', lane: 586, pace: 62, up: 22 },
+  percy: { name: 'Percy', house: 'tall', lane: 584.5, pace: 68, up: 24 },
+  rosa: { name: 'Rosa', house: 'tall', lane: 585.5, pace: 58, up: 21.5 },
+  bas: { name: 'Bas', house: 'fisher', lane: 588.5, pace: 74, up: 21 },
+  kiki: { name: 'Kiki', house: 'fisher', lane: 589, pace: 80, up: 21 },
+};
+
+/* What is behind a door when one knocks. The first line that fits: [who must be home, or '' for nobody, what one hears] */
+const BEHIND = {
+  netloft: [
+    ['tobi', '“Hm. Tomorrow.”'],
+    ['', 'Nobody home. It smells of tar and salt.'],
+  ],
+  tall: [
+    ['percy', 'A piano stops, listens, and goes on.'],
+    ['edda', '“Wipe your shoes, whoever you are.”'],
+    ['rosa', '“The tea house is that way!”'],
+    ['', 'Nobody home. Three names at the bell: Edda, Rosa, Percy.'],
+  ],
+  marisol: [['', 'Closed. “Seven to seven. Even I must sleep.”']],
+  post: [
+    ['otto', '“Post is closed! I only live here!”'],
+    ['', '“Back when the mail boat is. The post office.”'],
+  ],
+  fisher: [
+    ['bas', 'Giggling. Then a small voice: “We are asleep.”'],
+    ['', 'Boots by the door, still wet. Somebody is asleep.'],
+  ],
+};
+const SHOP_HOURS = [7, 19]; // Marisol's
+
+/* ---------- a day ---------- */
+/* { at: from which hour, hold: what is in his hands, do: the spots, one after the other, round and round, page: only once Salma cooks again }
+   What is in his hands changes only behind a door, for nothing appears out of thin air: a row with something new begins with a door */
+const ROUTINE = (() => {
+  /* at: he stands there, looking left (-1) or right (1). Then what he does, for how many seconds, and what his hand works on (across, up) */
+  const at = (x, dir, sec = 16, act = '', aim = null) => ({ x, dir, sec, act, aim }),
+    sit = (x, seat, dir, sec = 40) => ({ x, dir, sec, seat }),
+    run = (x, dir, sec = 3) => ({ x, dir, sec, run: true }),
+    /* through a door, and out again after some seconds, with something else in his hands ('' for nothing) */
+    into = (house, sec = 8, hold) => ({ house, sec, hold }),
+    stay = house => ({ house, sec: Infinity }), // until his next row
+    BENCH_SEAT = 870, // the right half; the left one is free for the hero
+    bench = (dir = -1) => sit(BENCH_SEAT, 21, dir),
+    stool = (n, dir = 1) => sit([1640, 1686, 1732][n], 34, dir);
+
+  return {
+    marisol: [
+      { at: 6, hold: '', do: [stay('marisol')] },
+      { at: 6.6, hold: 'broom', do: [into('marisol', 2, 'broom'), at(182, -1, 15, 'sweep'), at(142, -1, 12, 'sweep')] },
+      {
+        at: 8,
+        hold: '',
+        do: [
+          into('marisol', 6, ''),
+          at(126, 1, 22),
+          at(158, 1, 7, 'reach', [3, 34]),
+          at(122, -1, 24),
+          at(92, -1, 6, 'reach', [-3, 34]),
+        ],
+      },
+      {
+        at: 18.4,
+        hold: 'broom',
+        do: [into('marisol', 5, 'broom'), at(182, -1, 14, 'sweep'), at(138, -1, 14, 'sweep')],
+      },
+      { at: 19, hold: '', do: [into('marisol', 5, ''), at(676, -1, 14), at(912, -1, 30)] },
+      { at: 19, hold: '', page: true, do: [into('marisol', 5, ''), at(1772, 1, 40), at(1744, 1, 20)] },
+      { at: 21, hold: '', do: [stay('marisol')] },
+    ],
+    tobi: [
+      { at: 6, hold: '', do: [stay('netloft')] },
+      { at: 6.8, hold: 'hammer', do: [into('netloft', 2, 'hammer'), at(94, 1, 30)] },
+      { at: 7.8, hold: 'hammer', do: [at(336, 1, 24, 'hammer', [21, 17]), at(336, 1, 5, 'peer'), at(300, 1, 9)] },
+      { at: 12, hold: 'hammer', do: [stay('netloft')] },
+      {
+        at: 12.8,
+        hold: 'wrench',
+        do: [into('netloft', 2, 'wrench'), at(1318, -1, 26), at(1540, -1, 14), at(1424, 1, 12)],
+      },
+      { at: 17, hold: '', do: [into('netloft', 3, ''), bench(), at(676, -1, 14)] },
+      { at: 19.6, hold: '', page: true, do: [at(1908, -1, 60), at(1934, -1, 12)] },
+      { at: 19.9, hold: '', do: [stay('netloft')] },
+      { at: 21, hold: '', page: true, do: [stay('netloft')] },
+    ],
+    edda: [
+      { at: 6, hold: 'basket', do: [stay('tall')] },
+      { at: 8.4, hold: 'basket', do: [into('tall', 2), at(-176, 1, 14), at(88, 1, 26), at(302, 1, 14)] },
+      { at: 10.4, hold: 'basket', do: [bench(), at(676, -1, 16)] },
+      { at: 12, hold: 'basket', do: [stool(0), at(1770, -1, 14)] },
+      { at: 13, hold: 'basket', do: [stay('tall')] },
+      { at: 15, hold: 'basket', do: [into('tall', 2), at(302, -1, 14), bench(), at(676, -1, 12)] },
+      { at: 18, hold: 'basket', do: [stay('tall')] },
+      { at: 18.2, hold: 'basket', page: true, do: [at(1806, 1, 60)] },
+      { at: 19.6, hold: 'basket', do: [stay('tall')] },
+    ],
+    otto: [
+      { at: 6, hold: '', do: [stay('post')] },
+      { at: 7, hold: '', do: [into('post', 4, 'crate'), into('marisol', 7, ''), at(56, 1, 14, 'stretch')] },
+      { at: 10, hold: '', do: [into('post', 4, 'crate'), into('guild', 7, ''), at(1560, -1, 12, 'stretch')] },
+      { at: 12.2, hold: '', do: [stool(2), at(1772, -1, 10)] },
+      { at: 13.6, hold: '', do: [into('post', 4, 'crate'), into('marisol', 7, ''), at(56, 1, 12), into('post', 4, 'crate'), into('guild', 7, '')] }, // prettier-ignore
+      { at: 17, hold: '', do: [at(676, -1, 12), at(940, 1, 12), stool(1)] },
+      { at: 18.6, hold: '', page: true, do: [at(1876, -1, 60), at(1850, -1, 14)] },
+      { at: 20.4, hold: '', do: [stay('post')] },
+    ],
+    ivy: [
+      { at: 6, hold: 'can', do: [stay('marisol')] },
+      {
+        at: 7.2,
+        hold: 'can',
+        do: [
+          into('marisol', 2, 'can'),
+          at(300, -1, 7, 'water', [-24, 24]),
+          at(606, 1, 7, 'water', [26, 24]),
+          at(1068, 1, 7, 'water', [26, 46]),
+          at(1402, 1, 7, 'water', [24, 24]),
+          at(1286, 1, 10),
+        ],
+      },
+      { at: 10, hold: 'flowers', do: [into('marisol', 5, 'flowers'), at(908, -1, 24), at(1286, 1, 30)] },
+      { at: 13, hold: 'flowers', do: [stool(0), at(1770, -1, 12)] },
+      { at: 14, hold: 'flowers', do: [at(1284, 1, 26), at(1094, -1, 12), at(908, -1, 24)] },
+      { at: 17.4, hold: 'flowers', do: [at(1284, 1, 12), at(676, -1, 12), at(302, -1, 14)] },
+      { at: 18.8, hold: 'flowers', do: [stay('marisol')] },
+    ],
+    percy: [
+      { at: 6, hold: 'book', do: [stay('tall')] },
+      { at: 7.8, hold: 'book', do: [stay('guild')] },
+      { at: 9.6, hold: 'book', do: [into('guild', 2), at(1540, -1, 14, 'peer'), at(1400, 1, 16), stay('guild')] },
+      { at: 12, hold: 'book', do: [stool(1), at(1560, -1, 10)] },
+      { at: 13.2, hold: 'book', do: [stay('guild')] },
+      { at: 15.4, hold: 'book', do: [into('guild', 2), at(1540, -1, 16), at(1400, 1, 14, 'peer')] },
+      { at: 16.4, hold: 'book', do: [stay('guild')] },
+      { at: 17.8, hold: 'book', do: [at(1772, -1, 16), stool(1), at(676, -1, 14)] },
+      { at: 19, hold: 'book', do: [stay('tall')] },
+    ],
+    rosa: [
+      { at: 6, hold: 'cup', do: [stay('tall')] },
+      { at: 6.9, hold: 'cup', do: [into('tall', 2), at(700, 1, 10), at(1608, 1, 30)] },
+      { at: 8, hold: 'cup', do: [at(1608, 1, 26), at(1758, -1, 20), at(1608, -1, 22)] },
+      { at: 18.4, hold: 'cup', do: [at(940, -1, 20), at(676, -1, 14)] },
+      { at: 19.4, hold: 'cup', do: [stay('tall')] },
+    ],
+    bas: [
+      { at: 6, hold: 'boat', do: [stay('fisher')] },
+      { at: 7.6, hold: 'boat', do: [into('fisher', 2), at(1940, -1, 9), at(1902, -1, 9)] },
+      { at: 8.4, hold: 'boat', do: [run(956, -1), run(642, 1), run(812, -1, 5), run(566, 1, 4), at(780, 1, 12)] },
+      { at: 12, hold: 'boat', do: [stay('fisher')] },
+      { at: 13, hold: 'boat', do: [into('fisher', 2), at(1354, -1, 24), run(1574, -1, 4), at(1246, 1, 14)] },
+      { at: 15.6, hold: 'boat', do: [run(812, -1, 4), run(956, -1), run(566, 1, 6), at(780, 1, 14)] },
+      { at: 18.4, hold: 'boat', do: [stay('fisher')] },
+    ],
+    kiki: [
+      { at: 6, hold: '', do: [stay('fisher')] },
+      { at: 7.6, hold: '', do: [into('fisher', 3), at(1976, -1, 6), at(1864, 1, 8)] },
+      { at: 8.4, hold: '', do: [run(920, 1), run(604, 1), run(776, 1, 5), run(530, 1, 4), at(816, -1, 12)] },
+      { at: 12, hold: '', do: [stay('fisher')] },
+      { at: 13, hold: '', do: [into('fisher', 3), at(1390, -1, 14), run(1610, -1, 4), run(1210, 1, 10)] },
+      { at: 15.6, hold: '', do: [run(776, 1, 4), run(920, 1), run(530, 1, 6), at(816, -1, 14)] },
+      { at: 18.5, hold: '', do: [stay('fisher')] },
+    ],
+  };
+})();
+
+/* the parts of the quay, for lines that belong to a place and for "where is he now?" */
+const QUARTERS = [
+  [-440, 'net', 'by the net loft, far west'],
+  [-190, 'tall', 'in front of the tall house'],
+  [20, 'tree', 'under the old tree'],
+  [262, 'shop', 'in front of Marisol’s'],
+  [420, 'steps', 'by the old steps'],
+  [592, 'post', 'in front of the post office'],
+  [958, 'square', 'on the square'],
+  [1160, 'mira', 'near the upturned boat'],
+  [1372, 'boat', 'by the blossom tree'],
+  [1590, 'guild', 'in front of the Beacon Guild'],
+  [1786, 'tea', 'at the tea house'],
+  [9999, 'east', 'at the east end of the quay'],
+];
+const HOUSE_NAMES = {
+  netloft: 'the net loft, far west',
+  tall: 'the tall house',
+  marisol: 'the shop',
+  post: 'the house with the clock',
+  guild: 'the Beacon Guild',
+  fisher: 'the green house, far east',
+};

@@ -5,7 +5,7 @@
    panel(): a strip round the body from the waist down, that hangs, swings, and folds; a skirt, the tails of a coat, and an apron are the same strip.
    Lines and shades are the hero's: LINE around, a line half as thin inside, one flat shade from the left, because the light comes from the upper right. */
 const WARDROBE = L => {
-  const { LINE, LW, HAIR, HAIR2, HAIR3, SKIN2, cl, mix, sm, mixed, wear } = L,
+  const { LINE, LW, HAIR, HAIR2, HAIR3, SKIN2, cl, mix, sm, mixed, wear, tin } = L,
     { PI, sin, cos, abs, min, max, hypot, sqrt } = Math,
     hatKind = wear.hat ? wear.hat[0] : '',
     bare = hatKind !== 'straw' && hatKind !== 'cap',
@@ -112,6 +112,24 @@ const WARDROBE = L => {
       if (!walks) bent(o, 1, 1.5, 11 * wide, 47.5, 1, 0, 0.7);
       bent(o, 0, 8, -9.5, 51, 0.3, 1, 0.95);
       o.roll += 0.02;
+    },
+    hammer(o, b, walks) {
+      STAND.wrench(o, b, walks);
+    },
+    /* upright beside him, its bristles on the ground */
+    broom(o) {
+      bent(o, 0, 7, -11, 52, 0.4, 1, 0.95);
+    },
+    /* it hangs from one hand */
+    can(o) {
+      bent(o, 0, 3.5, -13.5, 42.5, 0.15, 1, 0.95);
+      o.roll -= 0.025;
+    },
+    /* against the belly, a hand at each side, and he leans back a little against the weight */
+    crate(o, b) {
+      bent(o, 1, 11.5, 12.6, 47 + b * 0.3, 0.7, 1, 0.8);
+      bent(o, 0, 11.5, -12.6, 47 + b * 0.3, 0.7, 1, 0.8);
+      o.lean -= 0.07;
     },
     /* a warm mug in both hands */
     cup(o, b) {
@@ -1274,6 +1292,104 @@ const WARDROBE = L => {
       };
       outline(c, jaw, '#8d9aa5');
       c.restore();
+    },
+    hammer(c, { A }) {
+      const { h, e } = A.find(q => q.i === 0),
+        k = s().strike || 0,
+        a = Math.atan2(h[1] - e[1], h[0] - e[0]), // along the forearm
+        side = h[0] < e[0] ? -1 : 1;
+      c.save();
+      c.translate(h[0], h[1]);
+      c.rotate(mix(0.25, a + PI / 2 - side * 0.35, s().hammering || 0) - side * 0.5 * k);
+      const shaft = () => (c.moveTo(0, 5), c.lineTo(0, -13));
+      line(c, 3.2, LINE, shaft);
+      line(c, 2.1, '#b57a42', shaft);
+      const head = () => {
+        c.beginPath();
+        c.moveTo(-5.4, -15.6);
+        c.lineTo(5, -15.6);
+        c.lineTo(5, -11);
+        c.lineTo(-2.6, -11);
+        c.quadraticCurveTo(-4.6, -12, -5.4, -15.6);
+        c.closePath();
+      };
+      outline(c, head, '#8d9aa5');
+      line(c, 0.6, '#d9e1e4', () => (c.moveTo(-3.6, -14.4), c.lineTo(4, -14.4)), 0.8);
+      c.restore();
+    },
+    broom(c, { A }) {
+      const p = A.find(q => q.i === 0).h,
+        q = A.find(q => q.i === 1).h,
+        e = s().sweep || 0,
+        d = max(4, q[1] - p[1]), // from the upper hand through the lower one to the ground
+        n = (-3 - p[1]) / d,
+        low = [mix(p[0] + 1, p[0] + (q[0] - p[0]) * n, e), mix(min(-3, p[1] + 50), -3, e)],
+        dx = low[0] - p[0],
+        dy = low[1] - p[1],
+        z = hypot(dx, dy),
+        up = [p[0] - (dx / z) * 15, p[1] - (dy / z) * 15];
+      c.save();
+      c.translate(...low);
+      c.rotate(Math.atan2(dy, dx) - PI / 2);
+      const stick = () => (c.moveTo(0, -8), c.lineTo(0, -z - 15));
+      line(c, 3, LINE, stick);
+      line(c, 1.9, '#c98b4a', stick);
+      line(c, 0.5, '#ecc68a', () => (c.moveTo(0.5, -10), c.lineTo(0.5, -z - 14)), 0.8);
+      const straw = () => {
+        c.beginPath();
+        c.moveTo(-2.4, -11);
+        c.lineTo(2.4, -11);
+        c.quadraticCurveTo(4.6, -5, 7, 2.4);
+        c.quadraticCurveTo(0, 4.4, -7, 2.4);
+        c.quadraticCurveTo(-4.6, -5, -2.4, -11);
+        c.closePath();
+      };
+      outline(c, straw, '#e0b25c');
+      line(c, 0.5, '#8f6428', () => {
+        for (const g of [-4.4, -1.6, 1.4, 4.2]) (c.moveTo(g * 0.35, -8), c.quadraticCurveTo(g * 0.7, -3, g, 2));
+      }, 0.9); // prettier-ignore
+      line(c, 1.5, '#c4513f', () => (c.moveTo(-2.8, -9), c.lineTo(2.8, -9)));
+      c.restore();
+    },
+    can(c, { A, S }) {
+      if (s().prop) return; // he waters with it: js/hero.js draws it with its water
+      const h = A.find(q => q.i === 0).h;
+      c.save();
+      c.translate(h[0], h[1] - 2);
+      c.scale(S < 0 ? -1 : 1, 1);
+      tin(c);
+      c.restore();
+    },
+    crate(c, B) {
+      const [x, m] = middle(B, 13),
+        y = m - 1,
+        w = 12.4,
+        rows = [-9, -3, 3];
+      /* what looks over the rim */
+      for (const [g, col] of [[-7.6, '#e9973f'], [-2.4, '#f0a94a'], [2.8, '#e9973f'], [7.6, '#f0a94a']]) dot(c, x + g, y - 9.4, 3.2, col); // prettier-ignore
+      for (const [n, r] of rows.entries()) {
+        const slat = () => {
+          c.beginPath();
+          c.moveTo(x - w, y + r);
+          c.lineTo(x + w, y + r);
+          c.lineTo(x + w, y + r + 5.4);
+          c.lineTo(x - w, y + r + 5.4);
+          c.closePath();
+        };
+        outline(c, slat, ['#d9a566', '#cf9857', '#c48c4c'][n], LW * 0.8);
+        line(c, 0.5, '#f0cd97', () => (c.moveTo(x - w + 1.5, y + r + 1.2), c.lineTo(x + w - 1.5, y + r + 1.2)), 0.8);
+      }
+      for (const g of [-1, 1]) {
+        const post = () => {
+          c.beginPath();
+          c.moveTo(x + g * w, y - 10);
+          c.lineTo(x + g * (w - 3.6), y - 10);
+          c.lineTo(x + g * (w - 3.6), y + 9);
+          c.lineTo(x + g * w, y + 9);
+          c.closePath();
+        };
+        outline(c, post, '#a8713c', LW * 0.8);
+      }
     },
     cup(c, B) {
       const [x, m] = middle(B, 3.9),

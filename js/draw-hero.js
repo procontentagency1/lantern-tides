@@ -64,7 +64,7 @@ function updateHero(dt) {
   let gaze = null;
   if (player.st === 'walk' && !player.vx) {
     if (player.on === 'land') {
-      const f = FOLK.find(f => Math.abs(f.x - player.x) < 110);
+      const f = PEOPLE.near(player.x, 110) || FOLK.find(f => Math.abs(f.x - player.x) < 110);
       if (f) gaze = Math.sign(f.x - player.x);
     }
   }
@@ -93,6 +93,58 @@ function updateHero(dt) {
       addDust(q.x, q.y, 6, k);
     },
   });
+}
+/* words over somebody's head: on paper, in as many lines as they need, with a tail that shows whose they are */
+let said = null; // how the last one was laid out
+function drawSpeech({ x, y, s, who }) {
+  const z = ((Math.min(innerWidth, innerHeight) < 500 ? 14 : 16) * (screenW / innerWidth)) / scale / 16,
+    most = Math.min(330, (viewW / z) * 0.86);
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(z, z);
+  ctx.font = '700 15px Bitter, Georgia, serif';
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  if (!said || said.s !== s || said.most !== most) {
+    /* lines of about the same length look better than a full one and a rest */
+    const wide = ctx.measureText(s).width,
+      n = Math.ceil(wide / (most - 24)),
+      room = n > 1 ? Math.min(most - 24, (wide / n) * 1.14) : 1e9,
+      L = [''];
+    for (const w of s.split(' ')) {
+      const t = L.at(-1) ? L.at(-1) + ' ' + w : w;
+      if (L.at(-1) && ctx.measureText(t).width > room) L.push(w);
+      else L[L.length - 1] = t;
+    }
+    said = { s, most, L, w: Math.max(...L.map(l => ctx.measureText(l).width)) + 24 };
+  }
+  const { L, w } = said,
+    h = L.length * 19 + 11,
+    hx = clamp(0, (camera.x - viewW / 2 - x) / z + w / 2 + 6, (camera.x + viewW / 2 - x) / z - w / 2 - 6),
+    foot = 15,
+    box = (a, b, c, d, r, f) => {
+      ctx.fillStyle = f;
+      ctx.beginPath();
+      ctx.roundRect(a, b, c, d, r);
+      ctx.fill();
+    },
+    tail = (g, f) => {
+      const t = clamp(0, hx - w / 2 + 14, hx + w / 2 - 14);
+      ctx.fillStyle = f;
+      ctx.beginPath();
+      ctx.moveTo(t - 7 - g, foot - 4);
+      ctx.lineTo(t + 7 + g, foot - 4);
+      ctx.lineTo(t, foot + 8 + g * 1.6);
+      ctx.closePath();
+      ctx.fill();
+    };
+  box(hx - w / 2 - 2, foot - h - 2, w + 4, h + 4, 10, '#5a3720');
+  if (who) tail(2.6, '#5a3720');
+  box(hx - w / 2, foot - h, w, h, 8, '#fbeecb');
+  if (who) tail(0, '#fbeecb');
+  ctx.fillStyle = '#3a2415';
+  L.forEach((l, i) => ctx.fillText(l, hx - w / 2 + 12, foot - h + 15.5 + i * 19));
+  ctx.restore();
 }
 /* wooden sign in the world */
 function drawLabel(x, y, k, s) {

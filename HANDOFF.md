@@ -1,6 +1,6 @@
 # Handoff: Lantern Tides
 
-**Last updated: 22 December 2026.** Update the date, "Now", "Next", and the lists below at the end of every session.
+**Last updated: 23 December 2026.** Update the date, "Now", "Next", and the lists below at the end of every session.
 
 ## Now
 
@@ -16,7 +16,7 @@
 - **The sandbox** (`?sandbox`) opens every moment, place, and item. **He walks and jogs 15 % faster**, at Ardy's wish.
 - **On GitHub since 22 December 2026**, under its new name. The working title was Rumah Perahu; saves still use the key `rumah-perahu-1`, on purpose.
 - **Arms and hands are redone** (22 December 2026, after Ardy found holding and folding unnatural): a true elbow in the sleeve, a hand that closes, things held by one hand. `docs/ART.md`, "Movement". Tested, live since 22 December 2026. The rest of the gestures followed in 1b1b.
-- **Waiting for Ardy:** the living town (people first, then the insides of buildings) before 1b2, and the people themselves: `docs/PEOPLE.md`. Nothing of it is built.
+- **1b1c, the living town, is built** (23 December 2026), not pushed: `js/town-life.js`, `js/town-talk.js`, `js/people.js`; `docs/CODE.md`, "People and gestures". In the sandbox: "The town wakes up", "Evening in town". Waiting for Ardy: his word on the lines (about 12 a person now, the rest after it) and on pushing. Then 1b1d, the insides of two buildings.
 - **1b1b is live** since 22 December 2026: "Sail here" on the sea map (`js/voyage.js`; `docs/CODE.md`, "Sailing"), the buoy and the shining anchor (repainted after Ardy found the flag ugly; that part is not live yet), and the last gestures. Not judged on the phone yet.
 
 ## Next

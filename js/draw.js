@@ -147,7 +147,7 @@ STAGE.sheet('quay', {
 });
 /* everyone on the quay, each on a sheet of his own like the hero, painted more often while he moves */
 for (const [i, q] of PEOPLE.lives.entries())
-  STAGE.sheet('folk-' + q.f.look, {
+  STAGE.sheet('folk-' + q.id, {
     figure: true,
     plain: true,
     loose: true,
@@ -155,18 +155,11 @@ for (const [i, q] of PEOPLE.lives.entries())
     margin: 1,
     marginY: 1,
     where: () =>
-      q.fig && PEOPLE.seen(q) && { x0: q.f.x - 40, y0: DECK - 126, x1: q.f.x + 40, y1: DECK + 5, dx: q.f.x, dy: DECK },
+      q.fig && PEOPLE.seen(q) && { x0: q.x - 44, y0: DECK - 134, x1: q.x + 44, y1: DECK + 5, dx: q.x, dy: DECK },
     always: () => q.busy > 0,
     every: 0.125 + i * 0.004,
     pace: () => (player.on === 'land' ? 1 : 2), // seen from the boat they are small
-    paint(c) {
-      c.fillStyle = 'rgba(32,19,10,.26)';
-      c.beginPath();
-      c.ellipse(q.f.x, DECK + 1, 16 * FOLK_ART[q.f.look].look.size, 2.4, 0, 0, 7);
-      c.fill();
-      c.translate(q.f.x, DECK);
-      q.fig.draw(c);
-    },
+    paint: c => PEOPLE.draw(c, q),
   });
 /* ---------- water ---------- */
 /* a harbour is mirrored where it stands; without one only the hills are mirrored, and they move with the camera */
@@ -903,7 +896,7 @@ function signsNow(V) {
     Y = [];
   if (label) Y.push(label[1] - 20 * z, label[1] + 20 * z);
   if (way) Y.push(way[1] - 20 * z, way[1] + 20 * z);
-  if (speech) Y.push(speech.y - 20 * z, speech.y + 20 * z);
+  if (speech) Y.push(speech.y - 64 * z, speech.y + 24 * z);
   if (trip) {
     const y = trip.goal.land != null ? DECK : floorY(trip.goal.s) + ship.bob;
     Y.push(y - 34, y + 6);
@@ -936,7 +929,7 @@ function paintSigns(c, L, U, R, B) {
     drawTapMarker();
     if (signs.label) actionChip = drawLabel(...signs.label);
     if (signs.way) drawLabel(...signs.way);
-    if (speech) drawLabel(speech.x, speech.y, '', speech.s);
+    if (speech) drawSpeech(speech);
   }
   if (fade > 0) {
     c.globalAlpha = Math.min(1, fade);

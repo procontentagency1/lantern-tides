@@ -15,7 +15,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | Stages, releases, **the sheet of the next release**, and how each is judged | `docs/PLAN.md` (Indonesian) | A release is done or changes |
 | How the game should be: systems, people, story, numbers | `docs/DESIGN.md` (Indonesian, long: read only your section) | Ardy decides something |
 | The contents of each system: missions, skills, recipes, crops, animals, pets, surprises, festivals | `docs/SYSTEMS.md` (Indonesian) | Ardy decides something, or a stage teaches us better |
-| Who the people are: character sheets, how friendship and talk work, how lines are written *(proposal, not agreed yet)* | `docs/PEOPLE.md` (Indonesian) | Ardy decides something about a person, or lines are added |
+| Who the people are: character sheets, how friendship and talk work, how lines are written | `docs/PEOPLE.md` (Indonesian) | Ardy decides something about a person, or lines are added |
 | Paint, patterns, paintings, models, the look of the boat | `docs/CUSTOMIZE.md` (Indonesian) | Any of that is decided or built |
 | Every decision, with its reason | `docs/DECISIONS.md` (Indonesian) | Ardy decides something |
 | Shapes, names, recipes, past mistakes in the code | `docs/CODE.md` | The code's shapes change |
@@ -60,6 +60,7 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 |---|---|
 | `hero-art.js`, `decor-art.js`, `boat-art.js`, `town-art.js` | Made by scripts in `art/`. Never edit by hand |
 | `hero.js` | The jointed figure and every movement: `makeFigure(ART)`, `HERO` |
+| `town-life.js`, `town-talk.js` | Data only: who lives where and does what at which hour (`ROUTINE`), and what they say (`LINES`, `DUETS`) |
 | `wardrobe.js`, `people.js` | `WARDROBE`: hair, hats, and clothes on the hero's joints. `PEOPLE`: everyone on the quays, alive |
 | `ashore.js`, `town.js` | `ASHORE`: the gangplank, land and back. `TOWN`: a town of the kit, and what answers on its square |
 | `decor.js` | `DECOR`: every thing in rooms and on deck, how it is placed, what it does |
@@ -99,7 +100,7 @@ Shapes, names, and step-by-step recipes are in `docs/CODE.md`. Good to know:
 | A room | A row in `ROOMS` and `ROOFS` (`data.js`), parts `front_*` and `roof_*` (`art/kit/boat.py`), picture `inside_*` (`docs/CODE.md`, "Recipes") |
 | A picture | A row in an existing family first (`docs/ART.md`); a new drawing only when no family fits |
 | A place | A row in `PORTS` (`data.js`), its people in `FOLK`; its houses are rows too (`docs/ART.md`, "A town") |
-| A person | A row in `PEOPLE` (`art/kit/people.py`) and one in `FOLK` (`docs/ART.md`, "People") |
+| A person | A row in `PEOPLE` (`art/kit/people.py`) and ones in `TOWNSFOLK`, `ROUTINE`, and `LINES` (`docs/ART.md`, "People") |
 | An item, dish, or crop | A row in the tables at the top of `day.js` |
 | A creature of sky or sea | A row in `KINDS` (`wild.js`) with its answer to a touch, and a line in `tests/sky.test.js` |
 | A sound, or a kind of work | A row in `SOUNDS` (`sound.js`) or `HITS` (`feel.js`) |

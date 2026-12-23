@@ -36,7 +36,7 @@ test(
     ]) {
       await E(x => Object.assign(game.player, { x, vx: 0, dir: 1 }), x);
       await wait(1600);
-      await E(x => PEOPLE.lives.forEach(q => Math.abs(q.f.x - x) < 200 && PEOPLE.greet(q.f)), x);
+      await E(x => PEOPLE.lives.forEach(q => PEOPLE.outside(q) && Math.abs(q.x - x) < 200 && PEOPLE.greet(q)), x);
       await wait(650);
       const w = t.page.viewportSize();
       await t.page.screenshot({

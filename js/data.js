@@ -181,16 +181,8 @@ const PORTS = [
   { name: 'Shell Islet', short: '', img: 'islet_b', x: 7400, y: 60, quay: [7410, 7890], dock: 6330, ground: 'sand' },
   { name: 'The Breakwater', short: 'Breakwater', img: 'isle_b', x: 15100, y: 60, quay: [15150, 16350], dock: 14330 },
 ];
-/* x, what they say in passing, who they are if they have more to say, their name, and how they look (a row of PEOPLE in art/kit/people.py; without a look they are part of an older picture) */
+/* who stands in the older pictures: x, what they say. The people of Lantern Harbor are alive: js/people.js, js/town-life.js, js/town-talk.js */
 const FOLK = [
-  [20, 'Welcome to the quay!', '', '', 'porter'],
-  [122, '', 'marisol', 'Marisol', 'marisol'],
-  [301, 'Fine weather for sailing.', '', '', 'gran'],
-  [1262, 'What a pretty garden you have aboard.', '', '', 'florist'],
-  [1326, 'I want to ride the boat too!', '', '', 'kid'],
-  [1396, 'The Guild is busy today.', '', '', 'clerk'],
-  [1461, '', 'tobi', 'Tobi', 'tobi'],
-  [1612, 'Stop by for tea sometime.', '', '', 'teaguest'],
   [-14718, 'You sailed a long way.'],
   [-14450, 'Best tea on the water, right here.'],
-].map(([x, say, who, name, look]) => ({ x, say, who, name, look }));
+].map(([x, say]) => ({ x, say }));

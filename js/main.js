@@ -177,6 +177,8 @@ Promise.all(PICTURES.map(loadPicture))
       redraw: () => (shipDirty = true),
       fading: () => !!fadeAction,
       still: () => SANDBOX && sandRules.clock,
+      line: id => TALK.line(PEOPLE.who(id)),
+      where: id => PEOPLE.where(id),
       fade: f => {
         fadeAction = f;
       },
@@ -270,7 +272,7 @@ window.game = {
   TIDE,
   WILD,
   SOUND,
-  FOLK,
+  PEOPLE,
   ROOMS,
   toShip,
   hookDrift,

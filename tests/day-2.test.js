@@ -23,6 +23,7 @@ test('day-2', async (t, open) => {
     game.steer(0);
     game.ship.v = 0;
     game.ship.x = 0;
+    game.world.hour = 9; // the shop opens at seven
     const S = game.DAY.state;
     S.inv = { radish: 1, wood: 4, scrap: 1 };
     S.beds.forEach(b => b && (b.w = true));
@@ -30,7 +31,8 @@ test('day-2', async (t, open) => {
     S.coins = 90;
     Object.assign(game.player, { st: 'walk', on: 'land', x: 1300, y: 591, room: null });
   });
-  await tap(1461, 540, true);
+  const meet = (id, x) => E(([id, x]) => PEOPLE.put(id, x, -1).x, [id, x]); // they walk about: here they wait
+  await tap(await meet('tobi', 1424), 540, true);
   await idle();
   ok(/Tobi/.test(await panel()), 'Tobi answers');
   await click('button[data-a=fill]');
@@ -39,7 +41,7 @@ test('day-2', async (t, open) => {
   ok((await state()).kitchen === 1, 'Tobi starts on the kitchen');
   if (await panel()) await click('#mClose');
   await E(() => (game.player.x = 300));
-  await tap(122, 540, true);
+  await tap(await meet('marisol', 122), 540, true);
   await idle();
   ok(/Marisol/.test(await panel()), 'Marisol answers');
   await t.act('sell radish');

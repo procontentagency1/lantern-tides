@@ -20,10 +20,91 @@ const TOWN = (() => {
 
   /* ---------- what answers ---------- */
   const say = (s, x) => (speech = { x, y: 452, s, t: 4 }),
-    knock = (x, s, name = 'Knock') => ({ x, s: name, f: () => (SOUND.play('wood', { vol: 0.7 }), say(s, x)) }),
+    /* who answers depends on who is home */
+    behind = (house, x) => {
+      SOUND.play('wood', { vol: 0.7 });
+      say(BEHIND[house].find(([id]) => !id || PEOPLE.home(house, id))[1], x);
+    },
+    knock = (x, house) => ({ x, s: 'Knock', f: () => behind(house, x) }),
+    shopOpen = () => world.hour >= SHOP_HOURS[0] && world.hour < SHOP_HOURS[1],
     look = (x, name, s) => ({ x, s: name, f: () => say(s, x) });
   let swing = 0, // the handle of the pump
     guest = 0; // someone at Mira's window
+  /* the doors: open 0 to 1, by: who goes through now (js/people.js). Pictures: the leaves above, what hangs before them below */
+  const doors = {};
+  {
+    let sx = 0;
+    for (const [n, x0, w, h, step, arch] of A.doors) {
+      doors[n] = { n, x0, w, h: h - step, top: GROUND - h, step, arch, sx, x: x0 + w / 2, knob: arch ? x0 + w / 2 + 6 : x0 + w - 7, open: 0, by: null }; // prettier-ignore
+      sx += w * 2;
+    }
+  }
+  /* how high the opening is, u from its left edge: a gate is round above */
+  const rise = (d, u) => {
+    if (!d.arch) return d.h;
+    let t = 0.5;
+    for (let n = 0; n < 5; n++) t -= (d.w * (3 * t * t - 2 * t * t * t) - u) / Math.max(20, d.w * 6 * t * (1 - t));
+    t = Math.max(0, Math.min(1, t));
+    return d.arch + 124.6 * t * (1 - t) - d.step;
+  };
+  const TURN = 1.24;
+  /* one leaf (a gate has two), cut in strips and turned inward on its hinge */
+  function drawLeaf(c, d) {
+    const img = images.town_doors,
+      H = img.height / 2,
+      foot = GROUND - d.step,
+      turn = d.open * TURN;
+    c.save();
+    c.beginPath();
+    c.rect(d.x0 + 0.8, d.top + 1, d.w - 1.6, d.h + 12);
+    c.clip();
+    for (const [q, far] of d.arch
+      ? [
+          [0, d.w / 2],
+          [d.w, d.w / 2],
+        ]
+      : [[0, d.w]]) {
+      // prettier-ignore
+      const N = d.arch ? 12 : 16,
+        at = k => {
+          const e = (far - q) * k,
+            z = 1 / (1 + (Math.abs(e) * Math.sin(turn)) / 230);
+          return [d.x0 + q + e * Math.cos(turn) * z, z];
+        };
+      for (let i = 0; i < N; i++) {
+        const [a, z] = at(i / N),
+          [b] = at((i + 1) / N),
+          u = q + ((far - q) * i) / N,
+          v = q + ((far - q) * (i + 1)) / N,
+          h = rise(d, (u + v) / 2),
+          eye = foot - 60;
+        c.drawImage(img, d.sx + Math.min(u, v) * 2, (d.h - h) * 2, Math.abs(v - u) * 2, h * 2, Math.min(a, b) - 0.15, eye - (h - 60) * z, Math.abs(b - a) + 0.3, h * z); // prettier-ignore
+        c.fillStyle = `rgba(24,14,22,${(0.4 * d.open).toFixed(3)})`;
+        c.fillRect(Math.min(a, b), eye - (h - 60) * z, Math.abs(b - a), h * z);
+      }
+    }
+    c.restore();
+    c.drawImage(img, d.sx, H, d.w * 2, d.h * 2, d.x0, d.top, d.w, d.h);
+  }
+  function drawDoors(c, L, R) {
+    for (const d of Object.values(doors)) {
+      if (!d.open || d.x0 > R || d.x0 + d.w < L) continue;
+      /* a little smaller than the door: its dark must not shine through the soft rim of what hangs before it */
+      const foot = GROUND - d.step,
+        N = d.arch ? 31 : 1,
+        x0 = d.x0 + 0.8,
+        w = (d.w - 1.6) / N;
+      for (let i = 0; i < N; i++) {
+        const h = rise(d, 0.8 + (i + 0.5) * w) - 1,
+          wide = w + (N > 1 ? 0.3 : 0);
+        c.fillStyle = '#23161b';
+        c.fillRect(x0 + i * w, foot - h, wide, h);
+        c.fillStyle = '#4a2f24';
+        c.fillRect(x0 + i * w, foot - 16, wide, 16);
+      }
+      drawLeaf(c, d);
+    }
+  }
   function pump() {
     const S = DAY.state;
     swing = 1.5;
@@ -36,23 +117,27 @@ const TOWN = (() => {
     saveGame();
   }
   const PUMP = 740,
-    BENCH = 850,
+    BENCH = 828, // the left half: the right one may be taken
     MIRA = 968;
   /* where one stands, what the sign says, what happens. act: the movement of the hero; from: he faces right (1) or left (-1) */
   const SPOTS = [
-    knock(-555, 'Nobody home. It smells of tar and salt.'),
-    knock(-299, 'A piano stops, listens, and goes on.'),
+    knock(-555, 'netloft'),
+    knock(-299, 'tall'),
     look(-135, 'Look over the gate', 'Lemon trees, and a path that climbs the hill.'),
-    { x: 234, s: 'Go in to Marisol', f: () => DAY.people.marisol() },
+    { x: 234, get s() { return shopOpen() ? 'Go in to Marisol' : 'Knock'; }, f: () => (shopOpen() ? DAY.people.marisol() : behind('marisol', 234)) }, // prettier-ignore
     look(352, 'Look up the steps', 'Ninety-one steps to the upper town. They are being mended.'),
-    look(470, 'Read the note', '“Back when the mail boat is. The post office.”'),
+    knock(470, 'post'),
     { x: 648, s: 'Read the notice board', f: () => (SOUND.play('page'), say('“Lost: one mitten, the left one.” Nothing else today.', 652)) }, // prettier-ignore
     { x: 703, s: 'Drink from the pump', act: 'pluck', from: 1, aim: { x: 725, y: DECK - 36 }, f: pump },
     { x: BENCH, s: 'Sit under the plane tree', f: () => sit() },
     { x: MIRA + 46, s: 'Knock', f: () => ((guest = 2.6), SOUND.play('wood', { vol: 0.7 }), say('“In a moment!” Somebody small looks out instead.', MIRA + 70)) }, // prettier-ignore
-    look(1505, 'Read the brass plate', '“Beacon Guild. Friends of the light, come in.” The door is shut today.'),
+    look(
+      1505,
+      'Read the brass plate',
+      '“Beacon Guild. Friends of the light, come in.” Percy opens the hall when there is a light to write down.',
+    ),
     look(1686, 'Look into the tea house', 'The kettle hums. Tea takes its time here.'),
-    knock(2045, 'Boots by the door, still wet. Somebody is asleep.'),
+    knock(2045, 'fisher'),
   ];
   function sit() {
     stopTrip();
@@ -67,7 +152,14 @@ const TOWN = (() => {
   function option(x) {
     const o = SPOTS.filter(o => Math.abs(o.x - x) < 22).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
     return (
-      o && { s: o.s, act: o.act, aim: o.aim, f: o.f, pre: o.from ? () => ((player.dir = o.from), true) : undefined }
+      o && {
+        s: o.s,
+        far: Math.abs(o.x - x),
+        act: o.act,
+        aim: o.aim,
+        f: o.f,
+        pre: o.from ? () => ((player.dir = o.from), true) : undefined,
+      }
     );
   }
   /* doors and things under a finger: the spot to walk to */
@@ -96,12 +188,13 @@ const TOWN = (() => {
     return true;
   }
   function birds(dt) {
-    const x = player.on === 'land' ? player.x : 1e9,
-      fast = Math.abs(player.vx) > 10;
+    /* whoever comes near: the hero, and the children, who mean it */
+    const come = PEOPLE.lives.filter(q => q.v > 100).map(q => [q.x, true]);
+    if (player.on === 'land') come.push([player.x, Math.abs(player.vx) > 10]);
     for (const b of BIRDS) {
       b.t += dt;
       if (b.st === 'away') {
-        if (b.t > b.wait && Math.abs(b.home - x) > 110)
+        if (b.t > b.wait && come.every(([x]) => Math.abs(b.home - x) > 110))
           Object.assign(b, { st: 'down', t: 0, x: b.home - b.dir * 190, y: -230 });
       } else if (b.st === 'up') {
         b.x += b.dir * b.v * dt;
@@ -113,8 +206,9 @@ const TOWN = (() => {
         b.y = -230 * (1 - k) ** 1.6;
         if (k === 1) Object.assign(b, { st: 'walk', t: 0, y: 0 });
       } else {
-        if (Math.abs(b.x - x) < (fast ? 58 : 20) && scare(b, x)) {
-          SOUND.play('puff', { vol: 0.5, pitch: 1.5 });
+        const x = come.find(([x, fast]) => Math.abs(b.x - x) < (fast ? 58 : 20))?.[0];
+        if (x != null && scare(b, x)) {
+          if (player.on === 'land') SOUND.play('puff', { vol: 0.5, pitch: 1.5 });
           for (const o of BIRDS) if (o !== b && Math.abs(o.x - b.x) < 90) scare(o, x);
           continue;
         }
@@ -196,6 +290,7 @@ const TOWN = (() => {
   function draw(c, L, R, t) {
     if (L < A.ends[1] && R > A.ends[0]) {
       drawGuest(c);
+      drawDoors(c, L, R);
       drawPump(c, t);
     }
     for (const b of BIRDS) if (b.x > L - 40 && b.x < R + 40 && b.y > -60) drawBird(c, b, t);
@@ -214,11 +309,17 @@ const TOWN = (() => {
     for (const o of BIRDS) if (o !== b && Math.abs(o.x - b.x) < 160) scare(o, x);
     return true;
   }
-  /* windows with someone at home: most in the evening, few late at night */
-  const windows = () =>
-    A.windows
-      .filter((q, i) => (i * 7) % 10 < (world.hour > 23 || world.hour < 5 ? 2 : 7))
-      .map(([x, y, w, h]) => [x + w / 2, y + h / 2, w, h]);
+  /* windows with someone at home. In the houses of people we know they burn while one of them is in and up; elsewhere most in the evening, few late at night */
+  const HOUSES = [['netloft', -604, -432], ['tall', -396, -262], ['marisol', 44, 280], ['post', 426, 582], ['fisher', 1950, 2088]], // prettier-ignore
+    windows = () => {
+      const lit = Object.fromEntries(HOUSES.map(([n]) => [n, PEOPLE.lit(n)]));
+      return A.windows
+        .filter(([x], i) => {
+          const h = HOUSES.find(([, a, b]) => x >= a && x < b);
+          return h ? lit[h[0]] && (i * 7) % 10 < 8 : (i * 7) % 10 < (world.hour > 23 || world.hour < 5 ? 2 : 7);
+        })
+        .map(([x, y, w, h]) => [x + w / 2, y + h / 2, w, h]);
+    };
   return {
     get guest() {
       return guest;
@@ -235,6 +336,10 @@ const TOWN = (() => {
     tap,
     windows,
     lamps: A.lamps,
+    GROUND,
+    doors,
+    drawLeaf,
+    shopOpen,
     BIRDS,
     SPOTS,
   };

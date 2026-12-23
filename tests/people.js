@@ -1,6 +1,6 @@
 /* Not a test: everyone who lives on the quays beside the hero, from four sides, waving, and walking. The pictures are tests/out/people-*.png.
    node tests/people.js            everybody
-   node tests/people.js clerk kid  only these */
+   node tests/people.js percy bas only these */
 'use strict';
 const { chromium } = require('playwright'),
   http = require('http'),

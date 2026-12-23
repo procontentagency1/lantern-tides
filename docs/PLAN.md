@@ -27,6 +27,8 @@
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
 | **Rilis 1b: turun ke darat** | 🔨 1b1 **live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP. Lalu 1b1b, lalu 1b2 |
 | **Rilis 1b1b: gerakan dan Sail here** | ✅ **Live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP |
+| **Rilis 1b1c: kota hidup** | 🔨 Selesai dibangun 23 Desember 2026. Menunggu Ardy menilai gambar dan kalimatnya, belum live |
+| **Rilis 1b1d: masuk ke bangunan** | Berikutnya: toko Marisol dan bengkel Tobi, berbelanja di dalam |
 | Naik ke GitHub | ✅ Sebagai Lantern Tides |
 
 ## Urutan babak
@@ -261,6 +263,28 @@ Rilis kecil sebelum 1b2. Kotak ide berlayar disetujui Ardy, 22 Desember 2026.
 **Aturan:** otomatis selalu cukup, kemudi sendiri lebih cepat dan lebih kaya. Tidak ada hukuman.
 
 **Lulus kalau** Ardy sampai di pelabuhan lain sambil mengerjakan hal lain, tanpa kelewatan dermaga.
+
+### 1b1c. Kota hidup
+
+Disetujui Ardy, 23 Desember 2026 ("mulai kota hidup sekarang"), sebelum 1b2. Kepribadian warga ada di [PEOPLE.md](PEOPLE.md).
+
+| Hal | Isinya |
+|---|---|
+| **Sembilan warga bernama** | Marisol, Tobi, Edda, Otto, Ivy, Percy, Rosa, dan si kembar Bas dan Kiki. Masing-masing punya rumah |
+| **Jadwal harian** | Dari jam 6 sampai malam: menyapu, membetulkan tangga, mengangkat peti, menyiram pot, duduk, minum teh, berlarian. Jam 22 semua di rumah |
+| **Pintu sungguhan** | Daun pintu terbuka, orangnya masuk, pintu menutup. Barang di tangan hanya berganti di balik pintu |
+| **Obrolan** | Satu ketukan, satu kalimat pendek. Dua kalimat sehari, lalu anggukan. Kalimat dipilih dari jam, tempat, siapa di dekatnya, dan kemajuan cerita |
+| **Mereka bicara satu sama lain** | 22 obrolan pendek kalau dua orang bertemu di dekatmu, dan gumaman sendiri |
+| **Jendela jujur** | Di rumah warga yang dikenal, lampu menyala hanya kalau orangnya di rumah dan belum tidur |
+| **Toko tutup** | Marisol buka jam 7 sampai 19. Tobi menerima pekerjaan dapur di mana pun ia berada |
+
+**Yang tidak termasuk:** bagian dalam bangunan (1b1d) · hati, hadiah, kartu orang (1b2) · Salma dan Mira sebagai sosok, misi (1c) · hujan dan musim.
+
+**Kalimat baru sebagian.** 11 sampai 15 per orang, menunggu penilaian Ardy. Sesudah itu ditambah sampai 40 untuk Marisol dan Tobi. Dengan jumlah sekarang, kalimat bisa berulang sebelum seminggu.
+
+**Dites:** `tests/life.test.js` menjalani satu hari penuh, dengan dan tanpa warung Salma: tidak ada yang bertumpuk, macet, atau pulang terlambat; tidak ada pintu tertinggal terbuka.
+
+**Lulus kalau** Ardy berdiri di alun-alun beberapa menit hanya untuk melihat mereka.
 
 ### 1b2. Gullrest, kapak, dan tas
 

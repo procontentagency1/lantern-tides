@@ -924,6 +924,76 @@ const makeFigure = ART => {
         o.lean += 0.03 * e;
       },
     },
+    /* through a door in the wall behind him, and out of it again: the gait goes on, only the body turns */
+    inward: { d: 1.7, at: 0.5, yaw: 165, f() {} },
+    outward: { d: 0.75, at: 0.5, yaw: 4, f() {} },
+    /* saying something: a small nod, and the free hand helps */
+    tell: {
+      d: 1.6,
+      at: 0.4,
+      f(o, t) {
+        const e = sm(t / 0.2) * (1 - sm((t - 0.7) / 0.3)),
+          free = !(wear && wear.hold);
+        o.nod += (0.05 * sin(t * 15) - 0.02) * e;
+        o.neck += 0.03 * e;
+        if (!free) return;
+        fore(o, 1, 11, 10 + 2 * sin(t * 9), 52 + 2.5 * sin(t * 11), e, 0.35, 0.25);
+        o.c1 = 0;
+      },
+    },
+    /* up at a roof, a lamp, or the weather */
+    peer: {
+      d: 3.2,
+      at: 0.5,
+      yaw: 46,
+      f(o, t) {
+        const e = sm(t / 0.16) * (1 - sm((t - 0.8) / 0.2));
+        o.nod -= 0.36 * e;
+        o.neck -= 0.14 * e;
+        o.lean -= 0.05 * e;
+        o.hf += 0.8 * e;
+      },
+    },
+    /* with a broom (wear.hold): one hand leads above, the other sweeps below */
+    sweep: {
+      d: 3.4,
+      at: 0.5,
+      yaw: 50,
+      f(o, t) {
+        const e = sm(t / 0.1) * (1 - sm((t - 0.9) / 0.1)),
+          q = sin(t * 3.4 * 4.4);
+        s.sweep = e;
+        fore(o, 0, 7 - q * 1.2, -4, 60 - q * 0.6, e, 0.5, 0.95);
+        fore(o, 1, 17 + q * 2.4, 5.5, 41 + abs(q), e, 0.5, 0.95);
+        o.lean += (0.1 + 0.03 * q) * e;
+        o.nod += 0.13 * e;
+        o.twist -= 5 * q * e;
+        o.hf += q * 0.8 * e;
+        o.a0f += 5 * e;
+        o.a1f -= 5 * e;
+      },
+    },
+    /* with a hammer (wear.hold): down on one knee, three strokes, a look at the work. s.aim is the nail */
+    hammer: {
+      d: 2.6,
+      at: 0.4,
+      yaw: 66,
+      side: true,
+      f(o, t) {
+        const e = sm(t / 0.16) * (1 - sm((t - 0.86) / 0.14)),
+          to = s.aim || { x: 21 * s.side, u: 17 },
+          k = t > 0.18 && t < 0.72 ? ((t - 0.18) / 0.18) % 1 : 0,
+          up = k < 0.6 ? sm(k / 0.6) : 1 - sm((k - 0.6) / 0.16),
+          i = 0,
+          far = cl(abs(to.x) / 1.1, 14, 24);
+        stoop(o, e);
+        s.strike = up * e;
+        s.hammering = e;
+        fore(o, i, mix(far - 4, 9, up), -4, mix(to.u + 9, to.u + 33, up), e, 0.3, 0.95);
+        o.nod += (t > 0.74 ? 0.1 : 0) * e;
+        o.lean -= 0.05 * up * e;
+      },
+    },
     look: {
       d: 1.1,
       at: 0.55,
@@ -1332,6 +1402,8 @@ const makeFigure = ART => {
     s.last = kind;
     s.calm = calm;
     s.prop = cur ? cur.A.prop : null;
+    if (cur?.name !== 'sweep') s.sweep = 0;
+    if (cur?.name !== 'hammer') s.strike = s.hammering = 0;
     s.pt = cur ? cur.t : 0;
     s.wind = calm ? 0 : cl((p.on === 'ship' ? ship.v : 0) / 330 + p.vx / 400, -1, 1);
   }
@@ -1367,7 +1439,21 @@ const makeFigure = ART => {
       .join('');
   const W =
     wear &&
-    WARDROBE({ ...ART.look, wear, LINE, LW, cl, mix, sm, bell, dim, mixed, state: () => s, spr: (c, n) => spr(c, n) });
+    WARDROBE({
+      ...ART.look,
+      wear,
+      LINE,
+      LW,
+      cl,
+      mix,
+      sm,
+      bell,
+      dim,
+      mixed,
+      state: () => s,
+      spr: (c, n) => spr(c, n),
+      tin: c => tin(c),
+    });
   const braces = []; // the upper ends of the crossed straps, kept to be drawn again over the sleeves
   const BAND = [0.25, 0.25, 0.24, 0.22, 0.2, 0.18, 0.18, 0.2, 0.27, 0.37, 0.3];
   const P = ART.part,
@@ -3349,6 +3435,50 @@ const makeFigure = ART => {
     else spr(c, 'hatFront');
     c.restore();
   }
+  /* the watering can, its handle at 0, 0, its spout to the right */
+  function tin(c) {
+    const TIN = '#2f8f8b',
+      outline = (w, col) => {
+        c.lineWidth = w;
+        c.strokeStyle = col;
+        c.stroke();
+      };
+    c.beginPath(); // the handle he holds, over the top
+    c.moveTo(-5.4, 6.4);
+    c.bezierCurveTo(-5.6, -0.8, 5.4, -0.8, 5.4, 6.4);
+    outline(2.6, LINE);
+    outline(1.4, TIN);
+    c.beginPath(); // spout, with a wider mouth
+    c.moveTo(5.6, 11.2);
+    c.lineTo(14.4, 3.4);
+    c.lineTo(14, 0.6);
+    c.lineTo(19.4, 5);
+    c.lineTo(16.6, 5.2);
+    c.lineTo(6.4, 15.4);
+    c.closePath();
+    outline(LW * 2, LINE);
+    c.fillStyle = TIN;
+    c.fill();
+    const can = () => {
+      c.beginPath();
+      c.moveTo(-6, 5.6);
+      c.quadraticCurveTo(0, 4.6, 6, 5.6);
+      c.lineTo(7, 15.6);
+      c.quadraticCurveTo(0, 17.4, -7, 15.6);
+      c.closePath();
+    };
+    can();
+    outline(LW * 2, LINE);
+    c.fill();
+    c.save();
+    can();
+    c.clip();
+    c.fillStyle = '#1f6a6b';
+    c.fillRect(-8, 4, 4, 14);
+    c.fillStyle = '#7fd0c4';
+    c.fillRect(2.6, 4, 1.7, 14);
+    c.restore();
+  }
   function prop(c, H, S) {
     const h = H[near()],
       d = S < 0 ? -1 : 1,
@@ -3411,47 +3541,7 @@ const makeFigure = ART => {
         c.globalAlpha = 1;
       }
       c.rotate(a);
-      const TIN = '#2f8f8b',
-        outline = (w, col) => {
-          c.lineWidth = w;
-          c.strokeStyle = col;
-          c.stroke();
-        };
-      c.beginPath(); // the handle he holds, over the top
-      c.moveTo(-5.4, 6.4);
-      c.bezierCurveTo(-5.6, -0.8, 5.4, -0.8, 5.4, 6.4);
-      outline(2.6, LINE);
-      outline(1.4, TIN);
-      c.beginPath(); // spout, with a wider mouth
-      c.moveTo(5.6, 11.2);
-      c.lineTo(14.4, 3.4);
-      c.lineTo(14, 0.6);
-      c.lineTo(19.4, 5);
-      c.lineTo(16.6, 5.2);
-      c.lineTo(6.4, 15.4);
-      c.closePath();
-      outline(LW * 2, LINE);
-      c.fillStyle = TIN;
-      c.fill();
-      const tin = () => {
-        c.beginPath();
-        c.moveTo(-6, 5.6);
-        c.quadraticCurveTo(0, 4.6, 6, 5.6);
-        c.lineTo(7, 15.6);
-        c.quadraticCurveTo(0, 17.4, -7, 15.6);
-        c.closePath();
-      };
-      tin();
-      outline(LW * 2, LINE);
-      c.fill();
-      c.save();
-      tin();
-      c.clip();
-      c.fillStyle = '#1f6a6b';
-      c.fillRect(-8, 4, 4, 14);
-      c.fillStyle = '#7fd0c4';
-      c.fillRect(2.6, 4, 1.7, 14);
-      c.restore();
+      tin(c);
     }
     if (s.prop === 'find' && s.show && t > 0.42 && t < 0.93) {
       c.translate((H[0][0] + H[1][0]) / 2 + d * 2, (H[0][1] + H[1][1]) / 2 - 4);

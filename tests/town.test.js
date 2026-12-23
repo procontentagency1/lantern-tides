@@ -23,9 +23,12 @@ test(
     };
 
     /* the people */
-    const P = await E(() => PEOPLE.lives.map(q => [q.f.look, q.f.x]));
-    ok(P.length === 8, 'eight people stand on the quay');
-    ok(await E(() => PEOPLE.lives.every(q => FOLK_ART[q.f.look])), 'and everyone has a row of his own');
+    /* here they stand still, one after the other; their day is lived in life.test.js */
+    const P = await E(() => {
+      PEOPLE.frozen = true;
+      return PEOPLE.lives.map((q, i) => (PEOPLE.put(q.id, -100 + i * 200), [q.id, q.x]));
+    });
+    ok(P.length === 9, 'nine people live on the quay');
     ok(
       await E(() => new Set(Object.values(FOLK_ART).map(q => [q.look.size, q.look.wear.leg, q.look.wear.girth, q.look.wear.broad].join())).size === Object.keys(FOLK_ART).length), // prettier-ignore
       'no two of them are built alike',
@@ -33,18 +36,22 @@ test(
     for (const [look, x] of P) {
       await stand(x - 60);
       await wait(700);
-      const l = await E(n => PEOPLE.lives.find(q => q.f.look === n).fig.s.yaw, look);
+      const l = await E(n => PEOPLE.who(n).fig.s.yaw, look);
       await stand(x + 60, -1);
       await wait(700);
-      const r = await E(n => PEOPLE.lives.find(q => q.f.look === n).fig.s.yaw, look);
+      const r = await E(n => PEOPLE.who(n).fig.s.yaw, look);
       ok(l < -8 && r > 8, `${look} turns to whoever comes by (${l.toFixed(0)}, ${r.toFixed(0)})`);
     }
     await shot('people');
-    const kid = P.find(q => q[0] === 'kid')[1];
+    const kid = P.find(q => q[0] === 'bas')[1];
     await stand(kid - 20);
     await tap(kid, 540, true);
     await idle();
     ok(/ride the boat/.test(await E(() => speech?.s || '')), 'a finger on the kid, and he speaks');
+    await E(() => {
+      PEOPLE.frozen = false;
+      PEOPLE.lives.forEach((q, i) => PEOPLE.put(q.id, 1900 + i * 36)); // out of the way
+    });
 
     /* the square */
     await E(() => (game.DAY.state.energy = 30));
@@ -52,7 +59,7 @@ test(
     await act();
     ok((await state()).energy === 35, 'a drink from the pump gives 5 energy');
     ok(/once|One good drink/.test(await act()) && (await state()).energy === 35, 'once a day');
-    await stand(850);
+    await stand(828);
     await act();
     ok(await E(() => HERO.doing === 'sit'), 'he sits down under the tree');
     await E(() => HERO.cancel());
@@ -83,7 +90,7 @@ test(
     ok(
       await E(() => {
         const at = n => STAGE.sheets.findIndex(q => q.name === n);
-        return at('quay') < at('boat') && at('folk-kid') < at('boat') && at('hero-land') > at('folk-kid');
+        return at('quay') < at('boat') && at('folk-bas') < at('boat') && at('hero-land') > at('folk-bas');
       }),
       'the quay lies behind the boat, and he walks in front of the people',
     );

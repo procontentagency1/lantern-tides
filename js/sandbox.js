@@ -19,6 +19,8 @@ const SCENES = {
   stew: { n: 'Stew for Marisol', icon: 'stew', say: 'Two dishes are known, and her favourite is in the bag. This turns the page.', hour: 11, at: 'marisol', life: () => ({ n: 3, kitchen: 3, dishes: ['broth', 'soup'], inv: { stew: 1 } }) }, // prettier-ignore
   stall: { n: 'Salma’s stall', icon: 'chowder', say: 'The first page is done. Her first evening.', hour: 17.5, at: 'salma', life: () => ({ n: 3, kitchen: 3, dishes: ['broth', 'soup', 'stew'], gift: true, page: true, inv: { soup: 2, broth: 1 } }) }, // prettier-ignore
   quay: { n: 'Lantern Harbor', icon: 'coin', say: 'The whole town, in the morning. Go over the gangplank: drink from the pump, sit under the tree, knock on doors, say hello to everyone.', hour: 10, at: 'deck', life: () => ({ n: 2, energy: 40 }) }, // prettier-ignore
+  town: { n: 'The town wakes up', icon: 'coin', say: 'Just before seven. Stand on the square and watch: who opens, who sweeps, who runs. Say hello to each of them.', hour: 6.7, at: 'marisol', life: () => ({ n: 2 }) }, // prettier-ignore
+  dusk: { n: 'Evening in town', icon: 'chowder', say: 'Half past six, and Salma cooks again. They come to supper, then go home one by one; watch the windows.', hour: 18.5, at: 'salma', life: () => ({ n: 4, kitchen: 3, dishes: ['broth', 'soup', 'stew'], gift: true, page: true }) }, // prettier-ignore
   sail: { n: 'The boat knows the way', icon: 'wood', say: 'Open the sea map, pick a place, Sail here. Go inside meanwhile: cook, water, harvest the row. By hand: take the helm, and stop when the anchor shines.', hour: 9, at: 'deck', life: () => ({ n: 2, kitchen: 3, inv: { radish: 4, kelp: 4 }, beds: [['radish', 9], ['potato', 9], ['lettuce', 9]].map(([c, d]) => ({ c, d, w: true })) }) }, // prettier-ignore
   mist: { n: 'Morning mist', icon: 'kelp', say: 'Dawn on the open sea. Leaves drift by, and birds pass far away.', hour: 5.6, at: 'helm', life: () => ({ n: 2 }), sky: { x: 4200, call: ['leaves', 'flock'] } }, // prettier-ignore
   dolphins: { n: 'Dolphins', icon: 'clam', say: 'Full speed into the evening, with company. Touch one.', hour: 16.9, at: 'helm', life: () => ({ n: 2 }), sky: { x: 3000, v: 300, call: ['dolphins'] } }, // prettier-ignore
@@ -30,11 +32,10 @@ const SCENES = {
 
 /* where to stand: a room, a spot on deck (x on the boat), or a spot on land (x in the world) with the boat beside it */
 const PLACES = () => {
-  const who = k => FOLK.find(f => f.who === k).x - 34,
-    isle = name => {
-      const q = PORTS.find(q => q.name === name);
-      return { n: name.replace('The ', ''), land: (q.quay[0] + q.quay[1]) / 2, dock: portX(q) };
-    };
+  const isle = name => {
+    const q = PORTS.find(q => q.name === name);
+    return { n: name.replace('The ', ''), land: (q.quay[0] + q.quay[1]) / 2, dock: portX(q) };
+  };
   return {
     'On the boat': {
       deck: { n: 'Deck', deck: 700 },
@@ -46,8 +47,8 @@ const PLACES = () => {
       ),
     },
     'Lantern Harbor': {
-      marisol: { n: 'Marisol', land: who('marisol'), dock: 0 },
-      tobi: { n: 'Tobi', land: who('tobi'), dock: 0 },
+      marisol: { n: 'Marisol', land: 160, dock: 0 },
+      tobi: { n: 'Tobi', land: 370, dock: 0 },
       square: { n: 'The square', land: 780, dock: 0 },
       guild: { n: 'Beacon Guild', land: 1505, dock: 0 },
       salma: { n: 'Salma’s stall', land: DAY.STALL.x, dock: 0 },

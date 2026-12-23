@@ -72,6 +72,7 @@ const DAY = (() => {
     gift: false,
     page: false,
     seen: {},
+    folk: {}, // whom he met, and what they said lately: js/town-talk.js
     pip: { st: 0 }, // 0 not heard yet, 1 scratching, 2 out and hungry, 3 a friend; home, gift, fed, pet, dry, finds: js/pip.js
     day: { got: {}, crop: 0, coins: 0 },
   });
@@ -423,7 +424,10 @@ const DAY = (() => {
                 ['sell', 'Sell'],
               ];
     delete chosen[who + ' tab']; // every visit opens on what is most useful now
-    const first = T();
+    const first = T(),
+      /* the story first; else what she has to say today, one line for the whole visit */
+      story = !salma && state.kitchen === 3 && !state.gift,
+      said = !salma && !story && host.line('marisol');
     panel(
       who,
       () => {
@@ -431,11 +435,9 @@ const DAY = (() => {
           gift = !salma && state.kitchen === 3 && !state.gift && has(FAVOURITE);
         const say = salma
           ? 'Nobody sails home hungry while my lamps are lit.'
-          : state.gift
-            ? 'I still think about that stew. Bring me anything you grow.'
-            : state.kitchen === 3
-              ? 'You fixed the kitchen! I love mushroom stew, just so you know. Mushrooms grow on Fernwick.'
-              : 'Good to see lights on that boat again. What have you got for me?';
+          : story
+            ? 'You fixed the kitchen! I love mushroom stew, just so you know. Mushrooms grow on Fernwick.'
+            : said || 'Back again? Good. What have you got for me?';
         const body =
           on === 'sell'
             ? goods().length
@@ -507,11 +509,12 @@ const DAY = (() => {
       .filter(([k, n]) => k !== 'coins' && has(k) < n)
       .reduce((s, [k, n]) => s + (n - has(k)) * ITEMS[k].buy, 0);
   function tobi() {
+    const hello = state.folk.tobi?.met ? '' : host.line('tobi') + ' ';
     if (state.kitchen === 0) {
       const m = missing(),
         ok = all(REPAIR);
       return open(
-        `<h2>Tobi, boat builder</h2><p class="quote">“That stove fed half this harbor once. Bring me the parts and I can have it going by morning.”</p><div class="job"><b>Repair the kitchen</b><small>Takes one night. After that you can cook.</small><div>${parts(REPAIR)}</div><div class="do">${btn('go', 'Start the work', !ok, true)}${m ? btn('fill', `Buy the rest · ${m}`, state.coins < m + REPAIR.coins) : ''}</div></div>`,
+        `<h2>Tobi, boat builder</h2><p class="quote">“${hello}That stove fed half this harbor once. Bring me the parts and I can have it going by morning.”</p><div class="job"><b>Repair the kitchen</b><small>Takes one night. After that you can cook.</small><div>${parts(REPAIR)}</div><div class="do">${btn('go', 'Start the work', !ok, true)}${m ? btn('fill', `Buy the rest · ${m}`, state.coins < m + REPAIR.coins) : ''}</div></div>`,
         a => {
           if (a === 'fill') {
             state.coins -= m;
@@ -678,7 +681,7 @@ const DAY = (() => {
     if (!state.seen.water) return 'Water the plants in the greenhouse';
     if (state.kitchen === 0)
       return all(REPAIR)
-        ? 'You have it all. See Tobi, east of the boat'
+        ? `You have it all. See Tobi, ${host.where('tobi')}`
         : `Kitchen · driftwood ${Math.min(4, has('wood'))}/4 · scrap ${Math.min(2, has('scrap'))}/2 · coins ${Math.min(40, state.coins)}/40`;
     if (state.kitchen === 1) return 'The kitchen is ready tomorrow. Sleep when you like';
     if (state.kitchen === 2) return 'Pull the tarp off the kitchen';

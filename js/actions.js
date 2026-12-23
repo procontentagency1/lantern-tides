@@ -47,9 +47,18 @@ function nearbyAction() {
   if (player.on === 'land') {
     if (way) return way;
     const f = FOLK.find(f => Math.abs(f.x - player.x) < 34);
-    if (f)
-      return { x: player.x, y: player.y, s: f.who ? 'Talk to ' + f.name : 'Say hello', act: 'wave', f: () => greet(f) };
-    const o = DAY.landOption(player.x) || TOWN.option(player.x);
+    if (f) return { x: player.x, y: player.y, s: 'Say hello', act: 'wave', f: () => greet(f) };
+    const o = DAY.landOption(player.x) || TOWN.option(player.x),
+      q = PEOPLE.near(player.x) || (!o && PEOPLE.near(player.x, 34, true));
+    /* somebody stands here too: he goes first, unless the hero is right in front of the thing */
+    if (q && !(o && (o.far ?? 20) < Math.abs(q.x - player.x) - 6))
+      return {
+        x: player.x,
+        y: player.y,
+        s: TALK.met(q.id) || KNOWN.includes(q.id) ? 'Talk to ' + q.name : 'Say hello',
+        act: 'wave',
+        f: () => greet(q),
+      };
     if (o) return { x: player.x, y: player.y, ...o };
     return PIP.nearby();
   }
@@ -108,7 +117,17 @@ function nearbyAction() {
     ? { x: player.x, y: player.y, door: true, s: 'Enter the ' + ROOMS[r.t].name.toLowerCase(), f: () => openDoor(r) }
     : PIP.nearby();
 }
-const greet = f => (PEOPLE.greet(f), f.who ? DAY.people[f.who]() : (speech = { x: f.x, y: 456, s: f.say, t: 3.5 }));
+const KNOWN = ['marisol', 'tobi']; // Wren wrote about them
+/* somebody spoken to: Marisol sells when she stands at her shop, Tobi mends wherever he is; otherwise a line, and later in the day a nod */
+function greet(f) {
+  if (f.say) return void (speech = { x: f.x, y: 456, s: f.say, t: 3.5 });
+  PEOPLE.greet(f);
+  if (f.id === 'marisol' && TOWN.shopOpen() && PEOPLE.quarter(f.x) === 'shop') return DAY.people.marisol();
+  if (f.id === 'tobi' && DAY.state.kitchen < 3) return DAY.people.tobi();
+  const s = TALK.line(f);
+  if (s) PEOPLE.speak(f, s, Math.max(3.5, 2 + s.length * 0.055));
+  updateHud();
+}
 /* the picture leads: the effect lands when the hand does. o.aim is where the hand goes, o.aside means he works from beside the thing */
 function perform(o) {
   if (o.pre && !o.pre()) return;

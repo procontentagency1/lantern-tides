@@ -84,6 +84,10 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| Ardy menyerahkan keputusan rilis 1b1d sampai 2a kepada agen (23 Des 2026) | "Lanjutkan terus, saya selalu approve keputusanmu." Dikerjakan di branch terpisah; `main` tetap menunggu kata push darinya |
+| Kota hidup dibangun sebelum Gullrest, kapak, dan tas (23 Des 2026) | Warga terasa kurang hidup, dan hati serta hadiah butuh orang yang punya keseharian |
+| Bangunan bisa dimasuki, dan berbelanja di dalamnya | Permintaan Ardy, seperti Stardew. Halcyon pernah membatalkannya; kita mulai dari dua bangunan saja |
+| Barang di tangan warga hanya berganti di balik pintu | Tidak ada yang muncul dari udara |
 | Kerusakan lambung dihapus | Menghukum, tidak menambah seru |
 | Bensin tetap ada, dibuat ringan | Memberi arti pada jarak tanpa membuat kesal |
 | Penumpang, gua, senjata, ternak, musim, memancing, menyelam, dan pet dipertahankan | Bagian paling seru. Halcyon jangan asal dipangkas |

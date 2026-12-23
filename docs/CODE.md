@@ -185,7 +185,21 @@ A third value says where the hand must go: `HERO.act('reach', done, () => ({ x, 
 
 A door is `leaf` in `ROOMS`: its edges, height, and knob in the front picture. `drawDoor` cuts it out of that picture and turns it on its hinge by `r.open` (0 to 1).
 
-Someone on a quay is a row in `FOLK`: x, one line, and for a real person an id and a name. The id is a function in `DAY.people`, which opens a panel. If `FOLK_ART` has the same look, `PEOPLE` (`js/people.js`) makes a living figure of it; how a person is made is in `docs/ART.md`.
+`FOLK` (`js/data.js`) holds only the two painted people of the older pictures. Everyone in Lantern Harbor is alive:
+
+| Where | What |
+|---|---|
+| `TOWNSFOLK` in `js/town-life.js` | Name, house, lane (how far in front he walks), pace, until when his window is lit |
+| `ROUTINE` | His day: `{ at: hour, hold, do: [spots] }`. The last row whose hour has come applies, and he goes round its spots. `page: true`: only once Salma cooks again. Spots are made with `at`, `sit`, `bench`, `stool`, `run`, `into(house)`, `stay(house)` |
+| `LINES`, `DUETS` in `js/town-talk.js` | What they say, with conditions (listed at the top of the file). `TALK.line(q)` takes the line that fits most closely and remembers it in `state.folk` |
+| `PEOPLE` in `js/people.js` | The machine: walks them, takes them through doors, lets them meet and talk. States: walk, enter, in, wait, leave, stay |
+
+- The town is only alive while it is near. When the clock jumps (sleep, voyage, sandbox) `PEOPLE.settle()` puts everyone where he belongs.
+- What is in a hand changes only behind a door: a row with something new begins with `into`.
+- A spot within 30 units of somebody is taken; the next one is tried.
+- `PEOPLE.put(id, x, dir, hold)` makes somebody stand still, and `PEOPLE.frozen` stops them all: for tests and pictures.
+- Words over a head: `PEOPLE.speak(q, s)`. The bubble (`drawSpeech` in `js/draw-hero.js`) follows him and breaks into lines.
+- `tests/life.test.js` lives through a whole day. Run it after every change of a row.
 
 `makeFigure({ part, pos, look })` gives a figure. Without `look.wear` it is the hero. With it, `WARDROBE(L)` (`js/wardrobe.js`) is asked at each step of `draw` for what belongs there: `hairBack`, `below` (skirt), `chest`, `around` (shawl, coat), `sleeve`, `beard`, `hat`. After any change to `hero.js`, the hero himself must look the same, dot for dot.
 

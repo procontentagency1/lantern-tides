@@ -4,6 +4,11 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **The living town.** Nine people with names, houses, and a day of their own: Marisol sweeps before she opens, Tobi mends the old steps, Otto carries crates, Ivy waters the pots, Percy keeps the Guild, Rosa pours tea, Edda walks at three, and the twins Bas and Kiki run after pigeons. At ten in the evening everyone is home.
+- **Doors open.** The leaf swings, they step inside, and it falls shut behind them.
+- **They talk.** One touch, one short line that fits the hour, the place, and what you have done. Two a day, then a nod. When two of them meet they talk to each other. Words hang over whoever speaks and go with him.
+- Windows in their houses are lit only while somebody is home and awake. Who answers a knock depends on who is in.
+- Marisol's shop is open from seven to seven. The goal tells where Tobi is now.
 - **A painted lantern buoy** on the water instead of the plain flag: she comes to rest where it floats, and its lamp burns when stopping now lands her at a quay. The first time, the game says so, and Help explains it.
 - Fixed: the shining anchor slid to the left edge of its sign. Two rules of the style sheet had the same name (`now`).
 - **Sail here.** Pick a place on the sea map and the boat sails there by herself and lies down at the quay, while you cook, garden, or sleep. A sign counts the miles. Touch the lever and you have the helm again.

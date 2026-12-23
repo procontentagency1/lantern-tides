@@ -139,7 +139,7 @@ Cut and rebuilt from the two pictures in `art/sources/`. `npm run art:build` mak
 | What has a shape of its own | `js/wardrobe.js` | Hair, hats, skirts, aprons, coats, shawls, beards, glasses, things in the hand, ways of standing |
 | Life | `js/people.js` | Breathing, blinking, habits, turning to whoever comes by, waving or nodding when greeted |
 
-To add a person: a row in `PEOPLE`, `npm run art:pack`, a row in `FOLK` (`js/data.js`) with the same name as its look, then `node tests/people.js`. No drawing and no code, unless a garment is new.
+To add a person: a row in `PEOPLE`, `npm run art:pack`, the same name in `TOWNSFOLK` and `ROUTINE` (`js/town-life.js`) and in `LINES` (`js/town-talk.js`), then `node tests/people.js`. No drawing and no code, unless a garment is new.
 
 | In the row | Words |
 |---|---|
@@ -152,6 +152,8 @@ To add a person: a row in `PEOPLE`, `npm run art:pack`, a row in `FOLK` (`js/dat
 - **Nobody is built like anybody else** (Ardy). Change at least three numbers of the build; colour alone does not make a person. `tests/town.test.js` refuses two alike.
 - **A new garment** is a function in `wardrobe.js` that hangs on the hero's joints and works from every angle. Look at it from the front, the side, and behind with `node tests/people.js`. Then everyone can wear it.
 - **Leave the hero alone.** Every addition is asked for by `W`, the wardrobe of a person, which he has not got.
+- **Things in the hand** are `STAND` (the arm) and `HOLD` (the thing) in `wardrobe.js`: basket, flowers, cup, book, boat, wrench, hammer, broom, can, crate. Work with them is a gesture in `hero.js` (`sweep`, `hammer`, `water`).
+- **Doors that open** come from the kit too: `paint_door` in `town.py` paints the leaf and, by itself, what hangs before it (awning, vine). Both lie in `img/town_doors.webp`.
 - The people at Fernwick are still painted into its old picture.
 
 ## A town
