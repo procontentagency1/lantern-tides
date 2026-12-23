@@ -1316,6 +1316,7 @@ body.helming #belt {
 }
 .tabs {
   display: flex;
+  flex-wrap: wrap; /* the logbook has up to nine, and a phone held upright is narrow */
   gap: 4px;
 }
 .tabs button {

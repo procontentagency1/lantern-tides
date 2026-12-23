@@ -37,7 +37,7 @@
 
 ## If the work stopped halfway
 
-1. **2a+p1, 2a+e, 2a+q** (what Ardy reported on 23 December), **and 2a+d** lie on `claude/living-town`. The whole suite has to pass on that commit; then it goes to `main` (Ardy's leave), and the site is looked at. If `origin/main` is that commit already, this is done.
+1. **2a+p1, 2a+e, 2a+q, and 2a+d are live** (23 December, evening UTC). Steps 8 to 10 are written on the branch `claude/companion`, not all tested.
 2. Then the night plan below, from step 8.
 
 Delete this part when it is no longer true.

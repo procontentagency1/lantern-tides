@@ -86,6 +86,14 @@ test('cat', async (t, open) => {
     /Walks with you/.test(await panel()) && /Somebody small/.test(await panel()),
     'the logbook knows her, and leaves a place for the other',
   );
+  ok(
+    await E(() =>
+      [...document.querySelectorAll('#mClose, #modal .tabs button')].every(
+        b => b.getBoundingClientRect().right <= innerWidth && b.getBoundingClientRect().left >= 0,
+      ),
+    ),
+    'every tab and the way out are on the screen',
+  );
   await shot('pets');
   await click('#modal [data-a="go cat"]');
   ok(await E(() => !CAT.WALK.follows()), 'sent home from the logbook');
