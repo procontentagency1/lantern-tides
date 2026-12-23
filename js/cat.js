@@ -39,10 +39,16 @@ const CAT = (() => {
     },
   });
 
+  /* the crab kept house: then she is on Shell Islet, on the edge of the pool, once the player has looked into it */
+  const away = () => OPENING.first() === 'pip' && !friend();
   function settle() {
     Object.assign(me, { pace: 0, wait: 0, ask: 0, aim: null, still: 0, lick: 0, love: 0, eat: 0, hop: 0 });
     const r = green();
     if (S().st === 0) Object.assign(me, { on: 'ship', room: r ? r.k : 'none', x: r ? DECOR.zone(r).x0 + 338 : 0, y: r ? roomY(r) : DECK, way: -1 }); // prettier-ignore
+    if (away()) {
+      S().st = STORY.did('whole') ? 2 : 0;
+      Object.assign(me, S().st ? { on: 'land', room: null, x: SHELLS.POOL + 100, y: DECK, way: -1 } : { room: 'none' });
+    }
     WALK.settle();
   }
 
@@ -55,9 +61,12 @@ const CAT = (() => {
   }
   function choose() {
     const q = S(),
-      L = Object.keys(COATS);
-    Object.assign(q, { st: 1, k: L[0], name: COATS[L[0]][0], home: null, pet: DAY.state.n });
+      L = Object.keys(COATS),
+      pool = away(),
+      known = !!q.k; // she and her name stand in the letter already: js/first.js
+    Object.assign(q, { st: 1, k: q.k || L[0], name: q.name || COATS[L[0]][0], home: null, pet: DAY.state.n });
     if (!COMPANY.along(WALK)) me.still = 0;
+    if (known) return mine_();
     let i = 0;
     const own = () => {
       const s = ($('catName')?.value || '')
@@ -68,7 +77,7 @@ const CAT = (() => {
     };
     const mine = () => L.some(k => COATS[k].includes(own())) || !own(); // nothing typed yet
     DAY.open(
-      `<h2>She comes into the light</h2><p>Grandpa’s cat. She has kept the greenhouse all this time, and she has not made up her mind about you.</p><div class="coats">${L.map(k => `<button data-a="coat ${k}" data-coat="${k}" aria-label="${k}" aria-pressed="${k === q.k}">${face(k, 72)}</button>`).join('')}</div><div class="hen"><div><input id="catName" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Her name" value="${q.name}"></div><div class="do">${DAY.btn('other', 'Another name')}${DAY.btn('yes', 'That is her', false, true)}</div></div>`,
+      `<h2>${pool ? 'She turns round' : 'She comes into the light'}</h2><p>${pool ? 'Grandpa’s cat. She has looked after the whole coast by herself, and now she looks at you. It seems you will do.' : 'Grandpa’s cat. She has kept the greenhouse all this time, and she has not made up her mind about you.'}</p><div class="coats">${L.map(k => `<button data-a="coat ${k}" data-coat="${k}" aria-label="${k}" aria-pressed="${k === q.k}">${face(k, 72)}</button>`).join('')}</div><div class="hen"><div><input id="catName" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Her name" value="${q.name}"></div><div class="do">${DAY.btn('other', 'Another name')}${DAY.btn('yes', 'That is her', false, true)}</div></div>`,
       v => {
         const [w, k] = v.split(' ');
         if (w === 'coat') {
@@ -87,16 +96,17 @@ const CAT = (() => {
         }
         if (own()) q.name = own();
         closeModal();
-        me.love = 1.5;
-        me.hop = 1;
-        me.wait = 2;
-        SOUND.play('purr');
-        toast(`${q.name}. She goes where you go. Touch her to pet her, or to ask her to stay.`, 5);
-        saveGame();
-        updateHud();
+        mine_();
       },
     );
     saveGame();
+  }
+  function mine_() {
+    Object.assign(me, { love: 1.5, hop: 1, wait: 2 });
+    SOUND.play('purr');
+    toast(`${S().name}. She goes where you go. Touch her to pet her, or to ask her to stay.`, 5);
+    saveGame();
+    updateHud();
   }
   const face = (k, z) => `<canvas data-cat="${k}" width="${z * 2}" height="${z * 2}" style="width:${z}px;height:${z}px"></canvas>`; // prettier-ignore
   function portraits(m) {
@@ -143,6 +153,7 @@ const CAT = (() => {
   }
   const aim = () => ({ x: me.x, y: me.y - 20 });
   function doing() {
+    if (S().st === 2) return { s: 'Sit down beside the cat', act: 'pet', aim: aim(), f: choose };
     if (!friend())
       return DAY.state.seen.harvest
         ? { s: 'Open Grandpa’s sardines', act: 'reach', aim: aim(), f: sardines }
@@ -169,7 +180,11 @@ const CAT = (() => {
       : null;
   };
   const goal = () =>
-    !friend() && green() && DAY.state.seen.harvest ? 'Two eyes are watching you in the greenhouse' : '';
+    S().st === 2
+      ? 'Shell Islet: a cat is watching the pool'
+      : !friend() && !away() && green() && DAY.state.seen.harvest
+        ? 'Two eyes are watching you in the greenhouse'
+        : '';
 
   function update(dt) {
     for (const k of ['wait', 'ask', 'love', 'lick']) me[k] = Math.max(0, me[k] - dt);
@@ -295,5 +310,5 @@ const CAT = (() => {
     return me.on === on && me.room === (where.k || null) ? [me.x - 44, me.y - 94, me.x + 44, me.y + 8] : null;
   }
   const lively = () => !!(me.pace || me.hop || me.love || me.lick || me.eat || me.blink < 0.2);
-  return { COATS, me, S, WALK, friend, settle, update, option, nearby, at, call, goal, portraits, draw, box, lively, sleeping }; // prettier-ignore
+  return { COATS, face, me, S, WALK, friend, settle, update, option, nearby, at, call, goal, portraits, draw, box, lively, sleeping }; // prettier-ignore
 })();

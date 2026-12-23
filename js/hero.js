@@ -26,57 +26,58 @@ const makeFigure = ART => {
     sm = t => (t = cl(t, 0, 1)) * t * (3 - 2 * t),
     bell = t => sin(PI * cl(t, 0, 1));
   /* flat colours sampled from the portrait; everything with a pattern or a fold comes from its cut-out parts (HERO_ART) */
-  const {
-      LINE,
-      SKIN,
-      SKIN2,
-      HAIR,
-      HAIR2,
-      HAIR3,
-      SHIRT,
-      SHIRT2,
-      SLEEVE,
-      SLEEVE2,
-      COLLAR,
-      COLLAR2,
-      STRAP,
-      JEAN,
-      JEAN2,
-      NECK,
-      size,
-      HAT,
-      HAT2,
-      BANDC,
-      SHOE,
-      SHOE2,
-      wear,
-    } = {
-      LINE: '#0f0d11',
-      SKIN: '#fec286',
-      SKIN2: '#e7a066',
-      HAIR: '#2f231d',
-      HAIR2: '#211813',
-      HAIR3: '#4d392d',
-      SHIRT: '#f8ead2',
-      SHIRT2: '#b2a28d',
-      SLEEVE: '#f8ead2',
-      SLEEVE2: '#b2a28d',
-      COLLAR: '#f8ead2',
-      COLLAR2: '#b2a28d',
-      STRAP: '#954a20',
-      JEAN: '#245571',
-      JEAN2: '#142f43',
-      NECK: '#db8c57',
-      HAT: '#fcd589',
-      HAT2: '#ce9e55',
-      BANDC: '#33291f',
-      SHOE: '#894924',
-      SHOE2: '#542d17',
-      size: 1,
-      wear: null, // what somebody else wears over the same body (js/wardrobe.js)
-      ...ART.look,
-    },
-    LW = 0.9;
+  const PAINTED = {
+    LINE: '#0f0d11',
+    SKIN: '#fec286',
+    SKIN2: '#e7a066',
+    HAIR: '#2f231d',
+    HAIR2: '#211813',
+    HAIR3: '#4d392d',
+    SHIRT: '#f8ead2',
+    SHIRT2: '#b2a28d',
+    SLEEVE: '#f8ead2',
+    SLEEVE2: '#b2a28d',
+    COLLAR: '#f8ead2',
+    COLLAR2: '#b2a28d',
+    STRAP: '#954a20',
+    JEAN: '#245571',
+    JEAN2: '#142f43',
+    NECK: '#db8c57',
+    HAT: '#fcd589',
+    HAT2: '#ce9e55',
+    BANDC: '#33291f',
+    SHOE: '#894924',
+    SHOE2: '#542d17',
+    size: 1,
+    wear: null, // what somebody else wears over the same body (js/wardrobe.js)
+  };
+  const BORN = ART.look; // the colours he was painted in, or those of his row
+  let {
+    LINE,
+    SKIN,
+    SKIN2,
+    HAIR,
+    HAIR2,
+    HAIR3,
+    SHIRT,
+    SHIRT2,
+    SLEEVE,
+    SLEEVE2,
+    COLLAR,
+    COLLAR2,
+    STRAP,
+    JEAN,
+    JEAN2,
+    NECK,
+    size,
+    HAT,
+    HAT2,
+    BANDC,
+    SHOE,
+    SHOE2,
+    wear,
+  } = { ...PAINTED, ...BORN };
+  const LW = 0.9;
   /* the same colour on the far side of the body, matching the shaded copy of the parts */
   const dim = (hex, k = 0.17) =>
     '#' +
@@ -1630,10 +1631,9 @@ const makeFigure = ART => {
           .padStart(2, '0'),
       )
       .join('');
-  const W =
-    wear &&
+  const wardrobe = (look, wear) =>
     WARDROBE({
-      ...ART.look,
+      ...look,
       wear,
       LINE,
       LW,
@@ -1647,6 +1647,18 @@ const makeFigure = ART => {
       spr: (c, n) => spr(c, n),
       tin: c => tin(c),
     });
+  const W = wear && wardrobe(BORN, wear);
+  /* hair and hat alone: the same helper on other people. The hero has none of his own while he wears the straw hat of the painting */
+  let crowned = W,
+    shin = calf; // how thick the legs are below the knee
+  /* the hero dresses: colours by name, as in PAINTED, a sheet of parts dyed to match (js/looks.js), and, without the straw hat, { hair, cut, hat } */
+  function dress(look, im, top) {
+    ({ SKIN, SKIN2, NECK, HAIR, HAIR2, HAIR3, SHIRT, SHIRT2, SLEEVE, SLEEVE2, COLLAR, COLLAR2, STRAP, JEAN, JEAN2, HAT, HAT2, BANDC, SHOE, SHOE2 } = { ...PAINTED, ...look }); // prettier-ignore
+    shin = top?.calf || calf;
+    crowned = top ? wardrobe({ ...PAINTED, ...look }, top) : null;
+    if (art !== im) SHADED.delete(art);
+    setArt(im);
+  }
   const braces = []; // the upper ends of the crossed straps, kept to be drawn again over the sleeves
   const BAND = [0.25, 0.25, 0.24, 0.22, 0.2, 0.18, 0.18, 0.2, 0.27, 0.37, 0.3];
   const P = ART.part,
@@ -1826,7 +1838,7 @@ const makeFigure = ART => {
       c.save();
       hatPose(c, hd, tn);
       hatSway(c);
-      if (W) W.hatBack(c);
+      if (crowned) crowned.hatBack(c);
       else spr(c, 'hatBack');
       c.restore();
     }
@@ -1848,7 +1860,7 @@ const makeFigure = ART => {
       yt + pt * 0.9,
       o.bend + o.lean * 0.5,
     );
-    if (W) W.below(c, { pel, nk, hd, G, A, S, C, yaw: yt + pt * 0.9 });
+    if (crowned) crowned.below(c, { pel, nk, hd, G, A, S, C, yaw: yt + pt * 0.9 });
     const low = front.filter(q => rear || (!(s.prop && q.b > 0.05) && q.h[1] < nk[1] - 6 && q.h[2] < 3));
     if (rear) {
       for (const q of front) sleeveBehind(c, q);
@@ -2082,7 +2094,7 @@ const makeFigure = ART => {
       t => {
         const w =
             mix(along(W, t) * 0.475, along(LEGSIDE, t), k) *
-            mix(mix(1, girth, 0.7), calf, sm(t * 1.6)) *
+            mix(mix(1, girth, 0.7), shin, sm(t * 1.6)) *
             (t < 0.85 ? 1 : 1 + (t - 0.85) * 0.3),
           o = w + 1.5 * f * near(t),
           i = w * (1 - 0.16 * f * near(t));
@@ -3229,7 +3241,7 @@ const makeFigure = ART => {
       c.strokeStyle = LINE;
       c.lineWidth = LW * 0.9;
       c.stroke();
-      c.fillStyle = g > 0 ? (W ? mixed(COLLAR, COLLAR2, 0.4) : '#d9cab2') : COLLAR;
+      c.fillStyle = g > 0 ? mixed(COLLAR, COLLAR2, W ? 0.4 : 0.45) : COLLAR;
       c.fill();
       c.restore();
     }
@@ -3292,8 +3304,8 @@ const makeFigure = ART => {
      round the head (th, 0 = face, PI = back), so locks and hairline turn with him */
   const TIPS = [0.9, 1.5, 0.7, 1.7, 1, 1.4, 0.8, 1.6, 1.1];
   function hairShell(c, yaw, flow, up) {
-    const bare = W && W.bare, // no hat: the hair goes on over the top of the head
-      low = W ? W.nape : 0,
+    const bare = crowned && crowned.bare, // no hat: the hair goes on over the top of the head
+      low = crowned ? crowned.nape : 0,
       cap = y => (bare && y < -5 ? sqrt(max(0.02, 1 - ((-y - 5) / 10.6) ** 2)) : 1);
     const edge = y =>
         bare && y < -6
@@ -3304,7 +3316,7 @@ const makeFigure = ART => {
       deep = th => 10 + 2.5 * max(0, -cos(th)) ** 1.4,
       slim = y => 1 - 0.36 * sm((y + 2.5) / 10) - 0.03 * sm((-y - 5) / 6),
       nape = th => low + mix(4.9, 6.3, sm((-cos(th) - 0.2) / 0.7)),
-      X = (th, y) => deep(th) * slim(W ? min(y, 5.4) : y) * cap(y) * sin(yaw + th),
+      X = (th, y) => deep(th) * slim(crowned ? min(y, 5.4) : y) * cap(y) * sin(yaw + th),
       span = y => {
         // the part of the hair we can see at this height
         let l = 99,
@@ -3363,12 +3375,18 @@ const makeFigure = ART => {
       c.lineTo(rows[0].l, rows[0].y);
       c.closePath();
     };
-    path();
-    c.strokeStyle = LINE;
-    c.lineWidth = LW;
-    c.stroke();
+    const all = crowned && crowned.tufts && bare ? [path, () => crowned.tufts(c, yaw)] : [path];
+    for (const f of all) {
+      f();
+      c.strokeStyle = LINE;
+      c.lineWidth = LW;
+      c.stroke();
+    }
     c.fillStyle = HAIR;
-    c.fill();
+    for (const f of all) {
+      f();
+      c.fill();
+    }
     c.save();
     path();
     c.clip();
@@ -3431,7 +3449,7 @@ const makeFigure = ART => {
     c.lineJoin = c.lineCap = 'round';
     const shell = C < 0.24; // from the side on, the hair is a shell in front of the face instead of a shape behind it
     /* hair behind, ragged at the nape */
-    if (W && !shell) W.hairBack(c, yaw, flow, up);
+    if (crowned && !shell) crowned.hairBack(c, yaw, flow, up);
     else if (!shell) {
       c.beginPath();
       c.moveTo(bx - R, -11);
@@ -3459,7 +3477,7 @@ const makeFigure = ART => {
       tR = min(PI / 2, yaw + lim) - yaw,
       seen = tL < tR - 0.02 && abs(yaw) < 2.8;
     const ear = q => {
-      if (W && W.covers) return; // hair over the ears
+      if (crowned && crowned.covers) return; // hair over the ears
       const v = cos(yaw + (q * PI) / 2);
       c.save();
       c.translate(q * 9.7 * C - S * 0.4 * q * q + (v > 0 ? 0 : S * 0.3), 2.4);
@@ -3593,17 +3611,20 @@ const makeFigure = ART => {
         c.stroke();
       }
       if (W) W.features(c, X, yaw, Q, (1 - open) * 0.5 - o.nod);
-      else for (const n of ['browL', 'browR']) put(n, (1 - open) * 0.5 - o.nod);
+      else {
+        for (const n of ['browL', 'browR']) put(n, (1 - open) * 0.5 - o.nod);
+        if (crowned && open > 0.55) crowned.lashes(X, yaw, Q, c);
+      }
       c.restore();
     }
     /* fringe and side locks from the painting, wrapped round the head */
-    if (W) !shell && W.fringe(c, yaw, flow);
+    if (crowned) !shell && crowned.fringe(c, yaw, flow);
     else if (C > -0.55) {
       const hy = yaw * mix(0.72, 1, sm((abs(yaw) - 0.9) / 0.9)),
         brim = x => 0.026 * x * x;
       c.save();
       c.transform(1, 0, flow * 0.025, 1, 0, 0);
-      c.fillStyle = '#211914';
+      c.fillStyle = HAIR2;
       wrap(c, 'hair', -0.2, 13.3, mix(13.3, 10.8, abs(S)), hy, S * 0.8, (a, b, x) => {
         const m = (a + b) / 2;
         if (abs(x) < 10.6 && abs(m) < 10.4) c.fillRect(a - 0.05, -10.3 + brim(m), b - a + 0.1, 2);
@@ -3616,14 +3637,14 @@ const makeFigure = ART => {
       for (const q of [-1, 1]) if (abs(far(q)) < 0.3 && C < -0.8) ear(q);
       hairShell(c, yaw, flow, up);
       for (const q of [-1, 1]) if (far(q) >= 0.3) ear(q);
-      if (W) W.hairBehind(c, yaw, flow);
+      if (crowned) crowned.hairBehind(c, yaw, flow);
     } else
       for (const q of [-1, 1]) {
         const v = cos(yaw + (q * PI) / 2);
         if ((v > 0.12 || (v >= -0.12 && C > 0.9)) && C > -0.86) ear(q);
       }
     hatSway(c);
-    if (W) W.hat(c, yaw, above, () => hatBehind(c, S));
+    if (crowned) crowned.hat(c, yaw, above, () => hatBehind(c, S));
     else if (above) hatBehind(c, S);
     else spr(c, 'hatFront');
     c.restore();
@@ -3823,6 +3844,7 @@ const makeFigure = ART => {
     update,
     draw,
     setArt,
+    dress,
     act,
     dip() {
       squash.v -= 150;

@@ -48,7 +48,7 @@ const serve = () =>
 /* A graphics card, imitated by the processor: right in every dot, but slow. gl: true asks for it; GL=1 in front of the command for every test */
 const CARD = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
 /* test(name, async t => ...): opens the game on the device named on the command line and reports every failed check */
-async function test(name, run, { save, device: only, query = '', gl = !!process.env.GL } = {}) {
+async function test(name, run, { save, letter = true, device: only, query = '', gl = !!process.env.GL } = {}) {
   const device = only || process.argv[2] || 'phone',
     server = await serve(),
     browser = await chromium.launch({ args: gl ? CARD : [] });
@@ -83,6 +83,13 @@ async function test(name, run, { save, device: only, query = '', gl = !!process.
     await page.waitForFunction(() => window.game && document.getElementById('load').classList.contains('off'));
     /* the far places too: tests jump there at once. tests/arrive.test.js looks at the waiting itself */
     await page.waitForFunction(() => ARRIVALS.whole.size === Object.keys(LATER).length);
+    /* a new voyage: the blanks of the letter are filled in as they stand, with the cat. tests/first.test.js does it by hand */
+    if (letter && (await page.$('#mBody .first'))) {
+      await page.click('#mBody [data-a=next]');
+      await page.click('#mBody [data-a=next]');
+      await page.click('#mBody [data-a="who cat"]');
+      await page.click('#mBody [data-a=next]');
+    }
     await page.waitForTimeout(600);
     return hands(page, dev, ok, s =>
       page.screenshot({ path: path.join(OUT, `${name}-${dev}-${String(shots++).padStart(2, '0')}-${s}.png`) }),

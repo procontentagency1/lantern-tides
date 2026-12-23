@@ -4,6 +4,8 @@
 
 ## Now
 
+- **2a+o, the first pages, is built** (23 December 2026): name, boy or girl, hair, clothes, the boat's name and flag, the cat or Pip as first friend, pegs to change clothes. `js/first.js`, `js/looks.js`; `docs/CODE.md`, "The first pages and his looks". In the sandbox: "The first page", "Under the old pot", "The cat at the pool". Judged by: does a new player reach the deck within a minute, smiling?
+- **Ardy wants to sell the game on Steam and iOS in the end.** Possible with this code; what is missing stands in `docs/PLAN.md`, "Menjual di Steam dan iOS". Nothing begun.
 - **The dark screen while fishing is repaired and live**, 23 December 2026 (found by Ardy on a friend's laptop), with "Check and repair" for the game's files in Settings. Not tried on that laptop.
 - **Ardy, 23 December 2026: the stages of the night plan may go to `main` as each is done.** The whole suite passes first. Costs and lines that touch faith still wait for him.
 - **The repair for older phones is live** since 23 December 2026 (black boxes where pictures were wider than the card allows). Not tried on a real old phone.
@@ -41,7 +43,7 @@ Ardy sleeps and approves everything in this order: go on without asking, decide 
 2. **2a+c3** Wren's cat, the first week, folded side goals: built (`js/cat.js`, `js/company.js`), on the branch, waits for Ardy's word
    - then **2a+s**, shapes (Ardy, the same night): animals, things, and items are too round beside the hero, who has corners, folds, and changes of direction. Audit, a rule in `docs/ART.md`, repaint the roundest. Before step 3, because every later step paints new things. The other steps keep their order
 3. ✅ **2a+l** lamps along the raft and the deck: Decorate on the raft, a string of lamps ("Kotak ide" in `docs/SYSTEMS.md`)
-   - then **2a+o**, the opening pages: name, clothes, boat, and the first friend, cat or Pip, chosen by the player (Ardy, 23 December; sheet in `docs/PLAN.md`, **waits for his word on the sheet**). Takes the first part of 2a+d with it. If his word is not there yet, go on with 2a+f
+   - ✅ then **2a+o**, the opening pages: name, clothes, boat, and the first friend, cat or Pip, chosen by the player. It took most of 2a+d with it; a scarf for the friend is what remains there
 4. ✅ (the trial is built, he judges it) **2a+f** fishing with the sea below in sight: a trial, in the sandbox only, because Ardy judges it before it replaces anything
 5. **2a+p** one companion, one ability
 6. **2a+e** sailing for its own sake
@@ -126,6 +128,7 @@ Prompts Ardy can paste into any AI:
 | Question | Blocks |
 |---|---|
 | Which sounds are good, which must change? | Nothing, but nobody else can answer it |
+| Before selling: who owns the reference pictures, does the repository stay public, does the free web version stay? | Steam and iOS |
 | Do storm and lightning wait for the weather of stage 5? | Nothing now |
 | After three days of play, do you want a fourth? | Everything after release 1. Tests cannot answer it |
 
@@ -146,6 +149,7 @@ Prompts Ardy can paste into any AI:
 - Mira's house, the Guild, the tea house, and the homes cannot be entered yet (1c and 2b). Inside a house nobody walks about, except the seller coming in.
 - Workshop and Storeroom are free in Arrange. In the design they are earned.
 - Only Tobi, Marisol, and Salma have something to say beyond one line.
+- Opened by double-clicking `index.html`, colours of clothes cannot be changed: a browser does not let a page read its own pictures there. On the site they can.
 - The big picture sources in `art/sources/` belong to Ardy's reference. Check the rights before any commercial use.
 
 ## Where it lives

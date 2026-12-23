@@ -13,12 +13,16 @@ const AFTER_START = {
   story: { did: { shadow: 1, penny: 1, map: 1, song: 1 }, told: {} },
 }; // no letter covers the moment; a moment about the story says so itself
 
+/* the voyage of somebody who chose the crab on the first pages */
+const PIP_FIRST = { name: 'Robin', boat: 'Slow Tuesday', flag: 'sea', who: 'girl', cut: 'braid', wear: 'skirt', hair: 'copper', shirt: 'sage', legs: 'earth', first: 'pip' }; // prettier-ignore
 /* everybody is known already, with so many points */
 const MET = (p = 0) => Object.fromEntries(Object.keys(TOWNSFOLK).map(k => [k, { met: 1, day: 0, n: 0, said: {}, p }]));
 
 /* moments of the story: life is what DAY.state holds then (the rest is as on the first morning), at is a place from PLACES */
 const SCENES = {
-  first: { n: 'First morning', icon: 's_radish', say: 'A new game: the letter, the first harvest. The boat is new too.', hour: 6.5, at: 'deck', newBoat: true, life: () => ({ v: 1 }) }, // prettier-ignore
+  first: { n: 'The first page', icon: 's_radish', say: 'A new game: who you are, your boat, and who has been waiting. Then the first harvest. The boat is new too.', hour: 6.5, at: 'deck', newBoat: true, life: () => ({ v: 1 }) }, // prettier-ignore
+  under: { n: 'Under the old pot', icon: 'pip', say: 'The other beginning: the crab kept house. The radishes are in; now something moves in the greenhouse.', hour: 8, at: 'greenhouse', life: () => ({ me: PIP_FIRST, pip: { st: 0 }, cat: { st: 0 } }) }, // prettier-ignore
+  poolcat: { n: 'The cat at the pool', icon: 'heart', say: 'Day six of the other beginning, low tide. Look into the pool, then sit down beside her. Fur and name are chosen now.', hour: 9, at: 'shell', life: () => ({ n: 6, kitchen: 3, gift: true, page: true, dishes: ['broth', 'soup', 'stew'], me: PIP_FIRST, pip: { st: 3, fed: 5, pet: 5, home: null }, cat: { st: 0 }, folk: MET(), seen: { ...AFTER_START.seen, salma: 1 }, story: { did: { shadow: 1, penny: 2, map: 3, song: 4 }, told: {} } }) }, // prettier-ignore
   eyes: { n: 'Two eyes in the greenhouse', icon: 'heart', say: 'Somebody sits behind the plants. There is one tin of sardines. Choose her fur, and give her a name.', hour: 8, at: 'greenhouse', life: () => ({ cat: { st: 0 } }) }, // prettier-ignore
   pot: { n: 'The crab in the pool', icon: 'pip', say: 'Day six on Shell Islet, low tide. Look into the pool, meet Pip, and find him something to eat: it is in the same pool.', hour: 9, at: 'shell', life: () => ({ n: 6, kitchen: 3, gift: true, page: true, dishes: ['broth', 'soup', 'stew'], pip: { st: 0 }, cat: { st: 1, k: 'smoke', name: 'Drizzle', pet: 5, fed: 5, home: null }, folk: MET(), seen: { ...AFTER_START.seen, salma: 1 }, story: { did: { shadow: 1, penny: 2, map: 3, song: 4, pot: 1 }, told: {} } }) }, // prettier-ignore
   gift: { n: 'A gift from Pip', icon: 'glass', say: 'He had breakfast yesterday, and left something by the bed.', hour: 6.5, at: 'bedroom', life: () => ({ n: 2, inv: { kelp: 3 }, pip: { st: 3, fed: 1, finds: 1, gift: 'glass' } }) }, // prettier-ignore

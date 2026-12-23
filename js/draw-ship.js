@@ -183,6 +183,7 @@ function drawShipBody(c) {
   drawPart(c, 'pole', extW());
   drawPart(c, 'helm', helmX() - 6, DECK);
   drawHull(c);
+  OPENING.drawName(c);
 }
 const drawOnDeck = c => DECOR.draw(c, 'deck');
 /* plants on the house: at the stern corner, up the free side of upper rooms, and over the free end of a flat roof */
@@ -273,7 +274,7 @@ function partOf(n) {
   p.height = Math.ceil((h - b) * k);
   const q = p.getContext('2d');
   q.imageSmoothingQuality = 'medium';
-  q.drawImage(images[n], 0, 0, (w - a) * k, (h - b) * k);
+  q.drawImage(n === 'flag' ? OPENING.flag() : images[n], 0, 0, (w - a) * k, (h - b) * k);
   parts.set(n, p);
   return p;
 }
@@ -287,7 +288,7 @@ function stampPart(c, n, x = 0, y = 0) {
 function drawFlag(c) {
   const [, , w, h] = BOAT_ART.at.flag,
     x0 = 1038 - w + extW(),
-    im = c.glass ? images.flag : partOf('flag'),
+    im = c.glass ? OPENING.flag() : partOf('flag'),
     K = im.width / w,
     wind = calm ? 0 : time * 4.2;
   if (!c.glass) c.imageSmoothingQuality = 'low';

@@ -36,6 +36,8 @@ test(
       await t.act('scene ' + k);
       const q = await E(() => ({ goal: DAY.goal(), room: player.room?.t, on: player.on, letter: !$('modal').hidden }));
       ok(k === 'first' ? q.letter : !q.letter, `${k}: ${q.goal}`);
+      if (await page.$('#mBody .first'))
+        for (const a of ['next', 'next', 'who cat', 'next']) await t.click(`#mBody [data-a="${a}"]`);
       if (q.letter) await t.click('#mClose');
       await t.wait(250);
     }

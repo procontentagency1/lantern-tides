@@ -53,7 +53,10 @@ test(
     const a = await all();
     ok(a.rooms === 'kitchen1,ladder1,workshop1,bedroom1', 'rooms get their new names: ' + a.rooms);
     ok(a.ext === 1 && a.coins === 77 && a.stool === 2, 'hull, coins, and store');
-    ok(a.bedroom === 'bed100,floorlamp260', 'the bedroom keeps its furniture: ' + a.bedroom);
+    ok(
+      a.bedroom === 'bed100,floorlamp260,pegs184',
+      'the bedroom keeps its furniture, and gets pegs where the wall is free: ' + a.bedroom,
+    );
     await t.eval(() => game.saveGame());
     ok(
       !/dapur|kamar|tangga/.test(await t.eval(() => localStorage.getItem('rumah-perahu-1'))),

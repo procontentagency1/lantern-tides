@@ -275,6 +275,26 @@ def _(L):
         L.stroke(f'M{x} 28.500L{x - 0.6} 37', 'oak', 0.3, 0.5, 0.6)
 
 
+@thing('pegs', 66, 50, seed=21)
+def _(L):
+    """a rail with four pegs: a jacket, a straw hat, and a scarf. What he wears is changed here"""
+    plank(L, 2, 3, 62, 8, 'oak', 0.54)
+    for x in (10, 25, 41, 56):
+        L.shape(oval(x, 7.4, 2.6, 2.6), 'walnut', 0.5, form='dome', line=0.6)
+    L.shape('M8.500 8.500Q12 6.500 15 9L21 13.500L22.500 30L18 30.500L17.500 21L18 43Q11 46 4.500 43.500L6 21L4.500 29.500L0.800 28.500L3 13Z', 'teal', 0.5, line=0.7, folds=[('M9 16L8 41', 1.4, -0.2), ('M14 15L15 42', 1.2, 0.16)])
+    L.stroke('M11.500 11Q12.600 26 11.400 43.500', 'ink', 0.3, 0.6, 0.8)
+    for y in (18, 25, 32):
+        L.shape(oval(13.2, y, 0.9, 0.9), 'cream', 0.7, line=0.3)
+    L.shape(oval(33, 21, 14.500, 5.200), 'rope', 0.72, line=0.7)
+    L.shape('M24.500 20Q24 8.500 33 8.200T41.500 20Q33 23.500 24.500 20Z', 'rope', 0.78, form='dome', line=0.6)
+    L.shape('M24.300 17.500Q33 21 41.700 17.500L41.600 20.200Q33 23.800 24.400 20.200Z', 'red_cloth', 0.5, line=0.4)
+    L.shape('M53 7.500Q56 5.500 59 7.500L61.500 36L57.500 38L56.500 14L55 44L50 43Z', 'red_cloth', 0.56, line=0.6, folds=[('M55 12L52.500 41', 1.2, -0.18)])
+    for y in (34, 38):
+        L.stroke(f'M51 {y}L55 {y + 0.6}', 'cream', 0.75, 1, 0.9)
+    for x in (51, 52.700, 54.400):
+        L.stroke(f'M{x} 43L{x - 0.4} 47', 'red_cloth', 0.45, 0.9, 1)
+
+
 @thing('birdhouse', 40, 112, (20, 111.4, 11, 2), seed=14)
 def _(L):
     """a house for birds on a birch pole, with a landing board and a roof of shingles"""

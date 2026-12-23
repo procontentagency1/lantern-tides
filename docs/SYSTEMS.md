@@ -354,7 +354,7 @@ Tujuan uang jangka panjang: lampu jalan, jembatan, taman, kapal baru untuk Tobi.
 
 **Diputuskan Ardy, 23 Desember 2026:** piaraan bawaan adalah kucing kapal Kakek, karena tidak semua orang langsung menyukai kepiting. Pip menjadi teman yang ditemukan. **Dibangun 23 Desember 2026** (2a+c3), karena kerangka kaki empatnya dipakai lagi untuk kambing, kelinci, dan anjing.
 
-**Berubah, 23 Desember 2026 (Ardy), belum dibangun:** pemain memilih sendiri teman pertamanya di halaman pembuka, kucing atau Pip. Yang lain ditemukan di hari ke-6. Lihat [PLAN.md](PLAN.md), 2a+o. Di bawah ini keadaan yang sudah dibangun.
+**Berubah, 23 Desember 2026 (Ardy), dibangun hari itu juga:** pemain memilih sendiri teman pertamanya di halaman pembuka, kucing atau Pip. Yang lain ditemukan di hari ke-6. Lihat [PLAN.md](PLAN.md), 2a+o. Di bawah ini keadaan yang sudah dibangun.
 
 ### Kucing kapal, milik Kakek
 

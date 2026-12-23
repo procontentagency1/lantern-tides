@@ -874,18 +874,18 @@ const DAY = (() => {
         .map(s => li(s))
         .join(
           '',
-        )}</ul></div><div><h3>Page 1 · The Galley${state.pip.st === 3 ? `<i class="print" title="Pip was here">${icon('claw', 30)}</i>` : ''}</h3><ul>${li('Repair the kitchen', state.kitchen === 3)}${PAGE()
+        )}</ul></div><div><h3>Page 1 · The Galley${state.pip.st === 3 ? `<i class="print" title="${host.pip.name()} was here">${icon('claw', 30)}</i>` : ''}</h3><ul>${li('Repair the kitchen', state.kitchen === 3)}${PAGE()
         .map(q => li(q[0] + (q[2] > 1 ? ` · ${q[1]}/${q[2]}` : ''), q[1] >= q[2]))
         .join(
           '',
-        )}</ul><h3>This season</h3><p>The Breakwater beacon: ${done} of 3 pages. ${done ? 'The next pages are still being written.' : 'Every finished page brings something at the harbor back to life.'}</p></div></div>`;
+        )}</ul><h3>This season</h3><p>The Breakwater beacon: ${done} of 3 pages. ${done ? 'The next pages are still being written.' : 'Every finished page brings something at the harbor back to life.'}</p></div></div><div class="foot">${btn('names', state.me?.name ? 'Change a name' : 'Write in your name')}</div>`;
     panel(
       'journal',
       () => {
         const on = tab('journal', T);
-        return `<h2>${{ log: 'Logbook', asks: 'Questions', harvest: 'Harvest book', fish: 'Fish book', people: 'People' }[on]} ${tabs('journal', T)}</h2>${{ log, asks: host.story.page, harvest, fish: FISH.page, people: host.people }[on]()}`;
+        return `<h2>${{ log: state.me?.boat ? `Logbook of the ${state.me.boat}` : 'Logbook', asks: 'Questions', harvest: 'Harvest book', fish: 'Fish book', people: 'People' }[on]} ${tabs('journal', T)}</h2>${{ log, asks: host.story.page, harvest, fish: FISH.page, people: host.people }[on]()}`;
       },
-      () => {},
+      a => a === 'names' && host.opening.names(),
     );
   }
   /* the one star on the screen: always something that can be done now */
@@ -1062,10 +1062,11 @@ const DAY = (() => {
     );
   }
   function letter() {
+    const { name, boat } = state.me || {};
     state.seen.letter = 1;
     host.save();
     open(
-      '<h2>A letter on the helm</h2><p>“She is yours now. The stove is cold, the lamps along the coast are dim, and I never did finish my logbook. There is a radish or two in the greenhouse that ought to be ripe. Start there. The rest of the sea can wait until you have eaten.”</p><p class="sig">Grandpa Wren</p>',
+      `<h2>A letter on the helm</h2><p>“${name ? `Dear ${name}, the ${boat}` : 'She'} is yours now. The stove is cold, the lamps along the coast are dim, and I never did finish my logbook. There is a radish or two in the greenhouse that ought to be ripe. Start there. The rest of the sea can wait until you have eaten.”</p><p class="sig">Grandpa Wren</p>`,
       null,
       'Step aboard',
     );
@@ -1327,7 +1328,8 @@ const DAY = (() => {
       host.cat.settle();
       host.hen.settle();
       host.story.fresh();
-      if (!state.seen.letter) letter();
+      host.opening.put();
+      if (!state.seen.letter) state.me?.first ? letter() : host.opening.begin(letter);
     },
     pack: () => state,
     tick,

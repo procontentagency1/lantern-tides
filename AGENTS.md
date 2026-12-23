@@ -85,6 +85,7 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `feel.js` | `FEEL`: what happens when a hand meets a thing, and the find that flies into the bag |
 | `company.js` | `COMPANY`: how small friends follow, stay, and stroll; one at a time |
 | `pip.js`, `cat.js` | `PIP`: the crab, his pot, what he leaves. `CAT`: Wren's cat, her fur and name |
+| `looks.js`, `first.js` | `LOOKS`: skin, hair, and clothes of the hero, dyed. `OPENING`: the first pages, the pegs, the names, the flag |
 | `sandbox.js` | The sandbox: jump to any moment or place, with a save of its own |
 | `sky.js`, `sea.js`, `wild.js` | `AIR`: colours of the hour, sun, moon, clouds, stars, mist. `TIDE`: ripples, mirrors, glitter, wake, reeds. `WILD`: gulls, fish, dolphins, and who else passes |
 | `settings.js` | Sharpness and effects, chosen by the player and kept on the device; the speed meter |

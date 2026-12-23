@@ -196,6 +196,16 @@ A card that is asked for more than its largest picture (`MAX_TEXTURE_SIZE`; 4096
 - **Longer goals:** `DAY.sides()` says them, `drawSides()` in `interface.js` shows them under the star; `view.sides` is the choice of the device.
 - Tests: `tests/cat.test.js`, `tests/pip.test.js`.
 
+## The first pages and his looks
+
+- `js/first.js` (`OPENING`) writes `DAY.state.me = { name, boat, flag, first, who, cut, wear, skin, hair, shirt, legs, hat }`. No `me`: a voyage from before, everything as it was. `first` is `'cat'` or `'pip'`; `OPENING.first()` answers `'cat'` when there is none.
+- `DAY.begin()` opens the pages while the letter is unread, then the letter itself. `OPENING.put()` makes the world look like `me`; call it whenever `DAY.state` was replaced (`begin()` does).
+- Names go into pages as HTML. **Everything typed goes through `OPENING.tidy`** first.
+- `js/looks.js` (`LOOKS`) dyes the hero's sheet: line stays line, shade becomes the new shade, light the new light. `PARTS` holds every choice; the first of each row is the painting. `HERO.dress(look, sheet, top)` puts it on; `top` is a row for `WARDROBE` (hair, hat, lashes, skirt), the same helper the townspeople use. Both canvases carry `piece = true`, so the card treats them like pictures.
+- **Pip may have another name.** Write "Pip" in every sentence; `PIP.named()` puts in his name where words leave the code (toast, talks, questions, people).
+- States: `pip.st` 1 is under the pot (only when he is first), 2 out and hungry, 3 a friend. `cat.st` 2 is at the pool (only when Pip is first), 1 a friend.
+- Tests: `tests/first.test.js`. Every other test that starts a new voyage has the pages filled in by `tests/helpers.js` (`{ letter: false }` to do it by hand).
+
 ## The Puffhen and the richer garden
 
 - `js/hen.js`, `HEN`: the coop on the second place of the raft (`COOP`), the churn (`CHURN`), the hen, her egg. `job` and `hire` are Tobi's part, `shop` is Mira's, `dawn` hides the egg, `waiting` and `missed` speak in the evening. A new hiding place is a row of `HIDES`, a new kind of hen a row of `KINDS` here and of `HENS` in `art/kit/creatures.py`.

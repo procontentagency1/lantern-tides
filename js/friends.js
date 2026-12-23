@@ -232,7 +232,15 @@ const FRIENDS = (() => {
     add('marisol', LEVEL.love);
   }
   /* who is one of the townspeople answers with a gesture, Salma from behind her pots */
+  /* now and then somebody calls him by his name: once in five times, and never in a long sentence */
+  let calls = 3;
+  function called(s) {
+    const n = OPENING.name();
+    if (!n || ++calls % 5 || s.includes(n) || s.length + n.length > 86) return s;
+    return `${n}! ${s}`;
+  }
   function say(q, s) {
+    s = PIP.named(called(s));
     const sec = Math.max(3.5, 2 + s.length * 0.055),
       p = PEOPLE.who(q.id);
     if (p) {

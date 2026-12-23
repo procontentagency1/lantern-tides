@@ -29,7 +29,7 @@ const STORY = (() => {
       q = PEOPLE.who(id);
     talk.now = b;
     talk.pick = null;
-    el().innerHTML = `<div class="sign">${id ? `<canvas data-face="${id}" width="148" height="148"></canvas>` : ''}<div><b>${id ? FRIENDS.name(id) : ''}</b><p class="${id ? '' : 'quote'}">${words}</p></div><i class="more" aria-hidden="true"></i></div>`;
+    el().innerHTML = `<div class="sign">${id ? `<canvas data-face="${id}" width="148" height="148"></canvas>` : ''}<div><b>${id ? FRIENDS.name(id) : ''}</b><p class="${id ? '' : 'quote'}">${PIP.named(words)}</p></div><i class="more" aria-hidden="true"></i></div>`;
     PEOPLE.portraits(el());
     SOUND.play('soft', { vol: 0.35, pitch: id ? 1 : 0.8 });
     if (q?.fig && !q.fig.acting && PEOPLE.outside(q)) q.fig.act('tell', () => {});
@@ -38,7 +38,7 @@ const STORY = (() => {
     talk.pick = L;
     const box = document.createElement('div');
     box.className = 'planks';
-    box.innerHTML = L.map(([s], i) => `<button class="plank" data-i="${i}">${s}</button>`).join('');
+    box.innerHTML = L.map(([s], i) => `<button class="plank" data-i="${i}">${PIP.named(s)}</button>`).join('');
     el().querySelector('.sign > div').append(box);
     el().querySelector('.more')?.remove();
     box.firstElementChild.focus({ preventScroll: true });
@@ -198,13 +198,19 @@ const STORY = (() => {
       with: 'He was three days adrift the night the lamps went out. It is not the boat.',
     },
     map: {
-      when: () => early() && DAY.state.n >= 3 && DAY.state.kitchen === 3 && CAT.friend() && world.hour < 12,
+      when: () =>
+        early() &&
+        DAY.state.n >= 3 &&
+        DAY.state.kitchen === 3 &&
+        (OPENING.first() === 'pip' ? PIP.friend() : CAT.friend()) &&
+        world.hour < 12,
       go() {
-        SOUND.play('scratch');
+        const pip = OPENING.first() === 'pip';
+        SOUND.play(pip ? 'pip_click' : 'scratch');
         DAY.open(
-          `<h2>${CAT.S().name} has been hunting</h2><div class="find">${DAY.icon('map', 96)}</div><p>She drags it over the boards, longer than she is, and lets go at your feet. Half a map, torn down the middle, in Grandpa’s hand. A key is tied to it, and one word on the label: “Gullrest.”</p>`,
+          `<h2>${pip ? `${PIP.name()} has been tidying` : `${CAT.S().name} has been hunting`}</h2><div class="find">${DAY.icon('map', 96)}</div><p>${pip ? 'He walks it over the boards sideways, four times as long as he is, and lays it down with the corners straight.' : 'She drags it over the boards, longer than she is, and lets go at your feet.'} Half a map, torn down the middle, in Grandpa’s hand. A key is tied to it, and one word on the label: “Gullrest.”</p>`,
           null,
-          'Good cat',
+          pip ? 'Thank him properly' : 'Good cat',
         );
       },
       ask: 'Where is the other half of the map?',
@@ -217,8 +223,9 @@ const STORY = (() => {
       go() {
         SOUND.play('dish');
         PIP.settle(); // he has been watching the whole time
+        CAT.settle(); // or she
         DAY.open(
-          `<h2>The other half</h2><div class="find">${DAY.icon('map', 96)}</div><p>It was rolled up in a bottle, under a stone in the pool. The two halves fit. Now one can read the whole line: “Gullrest. The hut. Lift the door a little, it is stiff.”</p><p class="quote">On the back: “If you found this, you sat down for a minute. Good. W.”</p><p>Beside the pool something red has not moved for a while. It has claws, and a lantern that is out.</p>`, // prettier-ignore
+          `<h2>The other half</h2><div class="find">${DAY.icon('map', 96)}</div><p>It was rolled up in a bottle, under a stone in the pool. The two halves fit. Now one can read the whole line: “Gullrest. The hut. Lift the door a little, it is stiff.”</p><p class="quote">On the back: “If you found this, you sat down for a minute. Good. W.”</p><p>${OPENING.first() === 'pip' ? 'On the edge of the pool, against the light, sits a cat. She is watching a fish, and has decided not to notice you.' : 'Beside the pool something red has not moved for a while. It has claws, and a lantern that is out.'}</p>`, // prettier-ignore
           null,
           'Look at it',
         );
@@ -354,7 +361,9 @@ const STORY = (() => {
   function page() {
     const L = Object.entries(CHAPTERS).filter(([k, q]) => did(k) && q.ask);
     if (!L.length) return '<p class="quote">Nothing to wonder about yet. Give it a day.</p>';
-    return `<ul class="asks">${L.map(([k, q]) => `<li class="${q.by && did(q.by) ? 'ok' : ''}"><b>${q.ask}</b>${q.by && did(q.by) ? `<br><small>${q.with}</small>` : q.hint ? `<br><small>${q.hint}</small>` : ''}</li>`).join('')}</ul>`;
+    return PIP.named(
+      `<ul class="asks">${L.map(([k, q]) => `<li class="${q.by && did(q.by) ? 'ok' : ''}"><b>${q.ask}</b>${q.by && did(q.by) ? `<br><small>${q.with}</small>` : q.hint ? `<br><small>${q.hint}</small>` : ''}</li>`).join('')}</ul>`,
+    );
   }
   /* what the star on the screen says once the first page is done, or null */
   function goal() {

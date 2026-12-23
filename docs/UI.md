@@ -142,6 +142,10 @@ The sheets are `tests/out/ui_<device>.png`. Look at all three after any change h
 
 The sign of an action stays where it is and can always be touched. What somebody says looks for a free place around it: above, right, left, below, clear of the signs in the corners (`wordsAt` and `cornersNow` in `js/draw-hero.js`; `tests/signs.test.js`).
 
+## The first pages
+
+Three pages of Wren's letter (`js/first.js`), under a minute. No round X and no closing by a touch beside them: the letter has to be read. The input stands in the upper half, so the keyboard of a phone leaves it in sight. A choice is a swatch, a word, or his own head with the hat on; he stands beside it and changes at once. "Next" sleeps only on the third page, until a friend is chosen. The same swatches open at the pegs in the bedroom.
+
 ## A lesson
 
 One sentence at the top (`#lesson`), away from the thumbs. It says what to do now, stays until it is done, and an arrow in the picture marks where. It never stops the game. Fishing is the first (`FISH.advice`); later lessons use the same place, one at a time.

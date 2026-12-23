@@ -41,7 +41,7 @@ addEventListener('keydown', e => {
     return BAG.choose(BAG.belt()[e.code[5] - 1]);
   if (!k || e.ctrlKey || e.metaKey || e.altKey) return;
   if (!$('modal').hidden) {
-    if (k === 'esc') closeModal();
+    if (k === 'esc' && !$('mClose').hidden) closeModal(); // the first pages have to be read
     return;
   }
   if (k === 'esc' && !$('menu').hidden) return closeMenu();

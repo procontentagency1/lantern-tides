@@ -3,7 +3,6 @@
 'use strict';
 const PIP = (() => {
   const HUNGRY = ['Pip looks at you, then at the sea, then at you.'],
-    NAMED = 'Three letters are scratched into the brass of the lantern: PIP. It has gone out.',
     STROKED = ['Click click.', 'He leans into your hand.', 'He pretends not to like it.'],
     WRITING = 'Scratched inside the pot, in Grandpa’s hand: “Pip’s. Knock first.”',
     POOL = SHELLS.POOL + 98; // where he sits when he is found
@@ -38,6 +37,11 @@ const PIP = (() => {
     friend = () => S().st === 3,
     follows = () => friend() && !S().home,
     asleep = () => friend() && world.hour >= BED && !me.joy && !me.eat && !me.pace && !me.wait && !follows();
+  /* he may have been given another name (js/first.js): every sentence is written with Pip, and spoken with the name he has */
+  const name = () => S().name || 'Pip',
+    named = s => (S().name && S().name !== 'Pip' ? String(s).replace(/\bPip\b/g, name()) : s),
+    scratched = () => `${name() === 'Pip' ? 'Three letters are' : 'A name is'} scratched into the brass of the lantern: ${name().toUpperCase()}. It has gone out.`, // prettier-ignore
+    home = () => OPENING.first() === 'pip'; // he is the one who kept house: found under his pot on the first day
   const here = () => WALK.here();
 
   /* ---------- the pot ---------- */
@@ -56,12 +60,44 @@ const PIP = (() => {
     if (r) DECOR.list(r).push({ i: 'pippot', x: 266, y: DECOR.FRONT });
   }
   /* it lies there empty since the first morning, and asks a question */
-  const usePot = () => ({
-    s: friend() ? 'Look inside the pot' : 'An old pot',
-    act: 'look',
-    f: () =>
-      friend() || STORY.did('pot') ? toast(WRITING + (friend() ? '' : ' Nobody is home.'), 4.5) : STORY.tell('pot'),
-  });
+  const usePot = () =>
+    S().st === 1
+      ? stirs()
+      : home() && S().st === 2 && !DAY.has('kelp')
+        ? { s: 'Look under the pot again', act: 'pluck', f: kelp }
+        : {
+            // prettier-ignore
+            s: friend() ? 'Look inside the pot' : 'An old pot',
+            act: 'look',
+            f: () =>
+              friend() || STORY.did('pot')
+                ? toast(WRITING + (friend() ? '' : ' Nobody is home.'), 4.5)
+                : STORY.tell('pot'),
+          };
+  /* the first day of a voyage with him: something under the pot, and a piece of kelp kept for it */
+  const kelp = () => DAY.crammed('kelp') || DAY.gain('kelp', 1, me.x, me.y - 24, 1);
+  const stirs = () =>
+    DAY.state.seen.harvest
+      ? { s: 'Lift the old pot', act: 'pluck', f: lift }
+      : { s: 'An old pot', act: 'look', f: () => (stir(), toast('It moves, and stops when you stop. The radishes first, perhaps.', 4)) }; // prettier-ignore
+  function stir() {
+    const q = pot();
+    if (q) FEEL.wobble(q.o, 0.6);
+    SOUND.play('pip_step', { vol: 0.7 });
+  }
+  function lift() {
+    S().st = 2;
+    settle();
+    kelp();
+    me.hop = 1;
+    SOUND.play('pip_sad');
+    toast(
+      'Under it a crab, and a piece of kelp in wet paper, in Grandpa’s hand: “For him. He is too polite to ask.”',
+      5.5,
+    );
+    updateHud();
+    saveGame();
+  }
   /* on the side of the pot where the hero is not */
   const spotBy = p => {
     const Z = DECOR.zone(p.r),
@@ -81,7 +117,7 @@ const PIP = (() => {
       me.first = p.st === 2;
       SOUND.play('leaf');
     } else if (p.st === 2 || hungry()) {
-      toast(p.st === 2 && (me.met = !me.met) ? NAMED : HUNGRY[0], 4.5);
+      toast(p.st === 2 && (me.met = !me.met) ? scratched() : HUNGRY[0], 4.5);
       SOUND.play('pip_sad');
       me.told = 1.6;
     } else {
@@ -137,7 +173,7 @@ const PIP = (() => {
     '': 'Pip turns it round, looks at the back, and hands it over again. It passes.',
   };
   const shown = k => ({
-    s: `Show Pip the ${DAY.ITEMS[k].n.toLowerCase()}`,
+    s: `Show ${name()} the ${DAY.ITEMS[k].n.toLowerCase()}`,
     act: 'offer',
     aim: { x: me.x, y: me.y - 24 },
     f: () => {
@@ -148,7 +184,7 @@ const PIP = (() => {
   });
   const doing = () => (friend() && BAG.held() && !(hungry() && DAY.has('kelp')) ? shown(BAG.held()) : petting());
   const petting = () => ({
-    s: hungry() && DAY.has('kelp') ? 'Give Pip some kelp' : S().st === 2 ? 'Look at the crab' : 'Pet Pip',
+    s: hungry() && DAY.has('kelp') ? `Give ${name()} some kelp` : S().st === 2 ? 'Look at the crab' : `Pet ${name()}`,
     act: 'pet',
     aim: { x: me.x, y: me.y - 24 },
     f: greet,
@@ -185,7 +221,7 @@ const PIP = (() => {
         p.dry = 0;
       } else p.dry = (p.dry || 0) + 1;
     }
-    return p.gift ? [['pip', 'Pip left something by the bed.']] : [];
+    return p.gift ? [['pip', `${name()} left something by the bed.`]] : [];
   }
   const giftAt = () => {
     if (!S().gift) return null;
@@ -208,7 +244,7 @@ const PIP = (() => {
     happy();
     saveGame();
   }
-  const giftDoing = g => ({ s: 'What did Pip leave?', act: 'pluck', aside: false, f: () => takeGift(g) });
+  const giftDoing = g => ({ s: `What did ${name()} leave?`, act: 'pluck', aside: false, f: () => takeGift(g) });
   const giftNear = () => {
     const g = giftSeen();
     return g && Math.abs(player.x - g.x) < 30 && Math.abs(player.y - g.y) < 6 ? { ...giftDoing(g), x: player.x, y: player.y } : null; // prettier-ignore
@@ -227,7 +263,7 @@ const PIP = (() => {
   const WALK = COMPANY.walker({
     me,
     S,
-    name: () => 'Pip',
+    name,
     friend,
     gap: GAP,
     bed: BED,
@@ -244,9 +280,10 @@ const PIP = (() => {
     const p = S(),
       q = pot();
     if (q) q.o.off = 1;
-    if (p.st < 2) p.st = STORY.did('whole') ? 2 : 0;
+    if (p.st < 2) p.st = home() ? 1 : STORY.did('whole') ? 2 : 0;
     Object.assign(me, { pace: 0, wait: 0, ask: 0, eat: 0, joy: 0, aim: null, glow: p.st === 3 ? 1 : 0 });
-    if (p.st === 2) Object.assign(me, { on: 'land', room: null, x: POOL, y: DECK });
+    if (p.st === 2 && home() && q) Object.assign(me, { on: 'ship', room: q.r.k, x: spotBy(q), y: roomY(q.r) });
+    else if (p.st === 2) Object.assign(me, { on: 'land', room: null, x: POOL, y: DECK });
     WALK.settle();
   }
   function update(dt) {
@@ -255,6 +292,10 @@ const PIP = (() => {
     me.hop = Math.max(0, me.hop - dt * 3.4);
     me.blink = me.blink < 0 ? 1.5 + 4 * Math.random() : me.blink - dt;
     me.glow += ((p.st === 3 ? (asleep() ? 0.5 : 1) : 0) - me.glow) * Math.min(1, dt * 1.3);
+    if (p.st === 1 && (me.stir = (me.stir ?? 2) - dt) < 0) {
+      me.stir = 4 + 3 * Math.random();
+      if (player.room && player.room === pot()?.r && !HERO.busy()) stir();
+    }
     if (me.cheer > 0 && (me.cheer -= dt) <= 0) happy();
     if (me.eat > 0) {
       const was = me.eat;
@@ -429,13 +470,47 @@ const PIP = (() => {
       : null;
 
   const goal = () =>
-    S().st !== 2
-      ? ''
-      : DAY.has('kelp')
-        ? 'Shell Islet: give the crab some kelp'
-        : 'The crab in the pool is hungry · kelp 0/1';
+    S().st === 1 && DAY.state.seen.harvest
+      ? 'Something moves under the old pot in the greenhouse'
+      : S().st !== 2
+        ? ''
+        : home()
+          ? `Give ${name()} the kelp`
+          : DAY.has('kelp')
+            ? 'Shell Islet: give the crab some kelp'
+            : 'The crab in the pool is hungry · kelp 0/1';
+  /* his picture on a page: lit, looking at the reader */
+  function portrait(el) {
+    const c = el.getContext('2d'),
+      keep = { ...me },
+      s = S().st,
+      k = el.width / 56;
+    c.setTransform(k, 0, 0, k, el.width / 2, el.height - 8 * k);
+    Object.assign(me, {
+      x: 0,
+      y: 0,
+      on: 'ship',
+      room: null,
+      hop: 0,
+      pace: 0,
+      glow: 1,
+      joy: 0,
+      eat: 0,
+      wait: 1,
+      blink: 2,
+      told: 0,
+    });
+    S().st = 3;
+    drawPip(c);
+    S().st = s;
+    Object.assign(me, keep);
+  }
   return {
     me,
+    name,
+    named,
+    friend,
+    portrait,
     update,
     draw,
     light,

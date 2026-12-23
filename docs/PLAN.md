@@ -621,7 +621,7 @@ Pertanyaan Ardy, 23 Desember 2026: *"bisa ga sih kita naruh lampu di sepanjang o
 
 ### 2a+o. Halaman pembuka: siapa kamu, kapalmu, dan temanmu
 
-Ide Ardy, 23 Desember 2026: *"di cerita awal mending usernya bisa milih aja pet bawaannya mau pake apa. Jadi crab tidak perlu digantikan oleh kucing. Siapkan juga rencana saat user awal main perlu mengisi apa aja, misal nama, pakaian, peliharaan awal dsb."* **Direncanakan, belum dibangun.** Usulan urutan: tepat setelah lampu (2a+l), karena hari pertama versi kucing belum naik ke situs.
+Ide Ardy, 23 Desember 2026: *"di cerita awal mending usernya bisa milih aja pet bawaannya mau pake apa. Jadi crab tidak perlu digantikan oleh kucing. Siapkan juga rencana saat user awal main perlu mengisi apa aja, misal nama, pakaian, peliharaan awal dsb."* **Dibangun 23 Desember 2026** (disetujui Ardy: "langsung bangun halaman pembukanya"). Menunggu dinilai Ardy di HP.
 
 **Tujuan:** sebelum langkah pertama, pemain sudah merasa ini *kapalku* dan *temanku*. Selesai di bawah satu menit.
 
@@ -661,11 +661,35 @@ Bagian pertama **2a+d** (warna kemeja, celana, topi) maju ke sini, karena halama
 
 **Harus dicek dulu:** apakah warna rambut dan kulit bisa diganti tanpa merusak lukisan wajahnya, dari semua sisi. Kalau hasilnya jelek, dua pilihan itu ditunda, bukan dipaksakan. **Tidak termasuk:** potongan rambut dan baju baru (babak 3).
 
+**Yang bertambah saat dibangun:** Ardy bertanya *"ada karakter cewek juga apakah bisa bro?"* Bisa: laki-laki atau perempuan, empat potongan rambut (pendek, bob, kepang, sanggul), celana atau rok dengan stoking. Semuanya sudah ada di lemari warga kota, jadi tidak ada potongan baru yang digambar. Laki-laki atau perempuan hanya titik awal: rambut dan pakaian bebas untuk keduanya. Warna kulit dan rambut diperiksa dari lima sisi dan bagus, jadi tidak ditunda.
+
+**Yang berbeda dari rencana:** pakaian diganti di gantungan baju kamar tidur, bukan lemari. Gambar kucing di tepi kolam gelap melawan cahaya sampai warnanya dipilih. Kalau permainan dibuka dengan klik dua kali (tanpa server), warna kain tidak bisa diganti karena browser melarang membaca gambar.
+
 **Simpanan lama:** tidak mengulang dari awal dan tidak kehilangan teman. Nama dan nama kapal bisa diisi kapan saja di buku catatan; sebelum diisi, kalimatnya tetap seperti sekarang.
 
 **Dites:** kedua jalan (kucing dulu, Pip dulu) dimainkan dari hari 1 sampai 6; papan ketik HP tidak menutupi isian; nama kosong, sangat panjang, dan berhuruf aneh; tiap warna dilihat dari semua sisi; simpanan lama. **Sandbox:** "The first page", dan hari ke-6 untuk kedua jalan.
 
 **Dinilai:** apakah pemain sampai ke geladak dalam satu menit? Apakah ia ingat nama temannya besok?
+
+### Menjual di Steam dan iOS
+
+Pertanyaan Ardy, 23 Desember 2026: apakah mungkin secara kode? **Mungkin, tanpa menulis ulang.** Permainannya halaman web tanpa server, jadi cukup dibungkus. Urutan yang disarankan: isi permainan dulu, lalu satu tahap percobaan bungkus, baru bayar pendaftaran.
+
+| | Steam | iOS |
+|---|---|---|
+| Bungkus | Electron atau sejenisnya: jendela sendiri berisi permainan ini | Capacitor: aplikasi yang memuat permainan ini dari dalam |
+| Biaya | 100 dolar per permainan, kembali setelah pendapatan 1.000 dolar (dokumen Steamworks, dicek 23 Desember 2026) | Keanggotaan pengembang Apple, sekitar 99 dolar per tahun (dari ingatan, belum dicek) |
+| Harus dikerjakan | Simpanan ke berkas sungguhan (Steam Cloud), stik kendali dan Steam Deck, layar penuh, pencapaian kalau mau | Diuji di iPhone sungguhan (**Safari belum pernah dicoba**), tepi layar berponi, simpanan yang tidak dihapus sistem, Mac atau layanan pembuat aplikasi |
+| Risiko terbesar | Kontrol dengan stik belum ada sama sekali | Apple bisa menolak aplikasi yang terasa seperti situs biasa (pedoman 4.2). Harus penuh tanpa internet dan terasa seperti aplikasi |
+
+**Harus beres sebelum menjual, di mana pun:**
+
+1. **Hak gambar acuan.** Tokoh utama, Fernwick, dan Breakwater masih dipotong dari gambar di `art/sources/`. Kalau haknya tidak jelas, ketiganya dilukis ulang.
+2. **Repo publik.** Siapa pun bisa menyalin kode dan gambarnya, dan belum ada lisensi. Sebelum dijual: jadikan privat, atau putuskan lisensinya. GitHub Pages gratis hanya untuk repo publik, jadi situsnya ikut dipikirkan.
+3. **Nama.** Cek apakah "Lantern Tides" sudah dipakai di Steam, App Store, dan sebagai merek.
+4. **Huruf** dibawa di dalam aplikasi (sekarang diambil dari Google Fonts), dengan lisensinya.
+5. **Versi web gratis:** tetap ada, jadi demo, atau ditutup? Keputusan Ardy.
+6. Isian usia, privasi, dan pajak di kedua toko.
 
 ### 2a+i. Barang kecil dipoles *(dibangun)*
 

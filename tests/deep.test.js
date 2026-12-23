@@ -42,7 +42,12 @@ test(
       );
     const loved = k => E(k => Math.max(0, ...DEEP.fish.filter(o => o.k === k).map(o => o.love)), k);
     await alone('ribbon', 60, 150);
-    await wait(3400);
+    /* by depth and not by the clock: on a busy computer the game runs slower than the clock */
+    await t.until(
+      () => (DEEP.st === 'down' && DEEP.hook.y > KEEL + 170) || /bite|pull|leap/.test(DEEP.st),
+      null,
+      15000,
+    );
     ok(
       (await loved('ribbon')) < 0.3 && (await E(() => DEEP.st)) === 'down',
       'a ribbon does not care for a sinking hook',

@@ -3,7 +3,7 @@
 
 let toastTime = 0;
 function toast(s, sec = 3.2) {
-  $('toast').textContent = s;
+  $('toast').textContent = PIP.named(s);
   $('toast').classList.add('on');
   toastTime = sec;
 }
@@ -16,6 +16,7 @@ function openModal(html, close) {
   closeMenu();
   if ($('modal').hidden) SOUND.play('page');
   const c = $('mClose');
+  c.hidden = false;
   c.className = close ? 'plank go' : 'disc';
   c.innerHTML = close || '<i class="sg cross"></i>';
   c.setAttribute('aria-label', close || 'Close');
@@ -367,7 +368,7 @@ function openMap() {
     finds = DAY.finds(q.quay),
     bound = VOYAGE.to === q;
   openPanel(
-    `<h2>Sea map</h2><div class="chart">${PORTS.map(
+    `<h2>Sea map${OPENING.boat() ? ` <small>The ${OPENING.boat()}</small>` : ''}</h2><div class="chart">${PORTS.map(
       (p, n) =>
         `<button data-a="${n}" class="${p === q ? 'on' : ''}" style="left:${ISLANDS[n][0]}%;top:${ISLANDS[n][2]}%;height:${ISLANDS[n][1] + 13 - ISLANDS[n][2]}%">${p.name.replace('The ', '').replace(' Islet', '')}</button>`,
     ).join(

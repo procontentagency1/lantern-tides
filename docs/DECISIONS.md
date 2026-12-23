@@ -10,6 +10,9 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Satu gambar yang gagal dilewati, tidak pernah menghentikan seluruh layar; Settings punya "Check and repair" untuk file game | Layar gelap saat ikan menggigit di laptop teman Ardy; ia minta aset bisa diperiksa dan diunduh ulang |
 | Bentuk hewan, benda, dan item tidak boleh serba bulat; aturannya di [ART.md](ART.md) | Ardy: karakter kita punya lekuk dan sudut, jadi yang di sekelilingnya harus sebahasa |
 | *(keputusan saya, malam hari)* Kucing ditemui setelah panen pertama, dan pot Pip kosong sejak awal | Hari pertama tetap satu hal pada satu waktu, dan potnya menjadi pertanyaan yang dijawab di hari keenam |
+| **Pemain memilih laki-laki atau perempuan.** Rambut dan pakaian bebas untuk keduanya | Pertanyaan Ardy, 23 Desember 2026. Kerangka geraknya sama, jadi tidak ada animasi tambahan |
+| **Nama pemain disebut paling banyak satu dari lima kalimat** | Lebih dari itu terdengar seperti mesin |
+| **Tujuan akhir: dijual di Steam dan iOS** | Kata Ardy, 23 Desember 2026. Kodenya memungkinkan; syaratnya di [PLAN.md](PLAN.md), "Menjual di Steam dan iOS". Yang berbayar menunggu Ardy |
 | **Teman pertama dipilih pemain:** kucing Kakek atau Pip. Yang tidak dipilih ditemukan di hari ke-6 | Ide Ardy, 23 Desember 2026: kepiting tidak perlu digantikan kucing, biar pemain yang bebas memilih. Mengganti "kucing bawaan, Pip ditemukan". Rencananya di PLAN.md, 2a+o |
 | *(keputusan saya)* Gambar percobaan bawah laut dimuat hanya saat adegannya dibuka | Yang tidak mencobanya tidak menunggu apa pun |
 | *(keputusan saya, malam hari)* Tali lampion tergantung sendiri di antara dua tiang, tidak ditarik dengan tangan | Satu gerakan di HP, dan talinya tidak pernah menggantung di udara |

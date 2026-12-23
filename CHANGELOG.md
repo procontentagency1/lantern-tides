@@ -4,6 +4,10 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **The first pages.** Grandpa Wren's letter has blanks. Write in your name; boy or girl; short hair, bob, braid, or bun; trousers or skirt; the colours of skin, hair, and clothes; and one of six hats. Then the name and the flag of your boat, and who has been waiting: the ship's cat or Pip. All is filled in already except the friend, and a button surprises you.
+- **Two ways to begin.** Choose Pip, and he is under the old pot on the first day, brings the half map, and answers to the name you gave him. The cat then sits at the pool on Shell Islet around day six. Nobody is lost.
+- **Your names in the world:** the boat's on her bow, the sea map, and the logbook; yours in the letter, and now and then in a greeting.
+- **Clothes pegs** in the bedroom: change clothes whenever you like. Names and flag are changed in the logbook. Older voyages find both, and are asked nothing.
 - Fixed: **the screen went dark the moment a fish took the bait**, on every device where the graphics card paints. The mark over the float asked for an outline the card's brush did not know, and that stopped the whole picture. It knows it now, and the ripples around the float and the frame of the ring show too. From now on one thing that cannot be painted is left out, and the rest of the picture stays.
 - **Check and repair** in Settings, "Game files": reads every file kept on the device, and fetches again what is missing or broken. A picture that cannot be read is also replaced by itself when the game opens. Voyages are not touched.
 - When a browser takes the graphics card away and does not give it back, the game saves and opens itself again instead of staying dark.

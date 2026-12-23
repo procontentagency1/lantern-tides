@@ -33,6 +33,7 @@ const DECOR = (() => {
     books: T('Pile of books', 'top', 'read'),
     openbook: T('Wren’s logbook', 'top', 'journal'),
     map: T('Sea map', 'wall', 'map', { keep: 1 }),
+    pegs: T('Clothes pegs', 'wall', 'dress', { keep: 1 }),
     globe: T('Globe', 'top', 'map'),
     desk: T('Desk', 'floor', 'journal', { top: 1 }),
     bed: T('Bed', 'floor', 'sleep', { keep: 1 }),
@@ -68,7 +69,7 @@ const DECOR = (() => {
     tree: T('Potted tree', 'floor', 'plant'),
     vase: T('Vase of flowers', 'top', 'plant'),
     flowerbox: T('Flower box', 'top', 'plant'),
-    pippot: T('Pip’s pot', 'front', 'pot', { off: 1, keep: 1 }),
+    pippot: T('Old pot', 'front', 'pot', { off: 1, keep: 1 }),
   };
   Object.assign(THINGS, FURNITURE.rows(THINGS)); // the same furniture in other styles
   const ROOM = {
@@ -89,7 +90,7 @@ const DECOR = (() => {
     library:
       'bookcase 100,bookcase 171,hanglamp 246 150,map 260 92,desk 262,globe 270 60,openbook 304 60,rugT 296,armchair 352,clock 368 100',
     bedroom:
-      'winB 14 44,bigplant 40,nightstand 149,tablelamp 152 60,books 184 60,rugR 184,bed 208,painting 256 98,hanglamp 312 150',
+      'winB 14 44,bigplant 40,nightstand 149,tablelamp 152 60,books 184 60,rugR 184,bed 208,painting 256 98,hanglamp 312 150,pegs 184 106',
     greenhouse:
       'can 98,trough 134,hanglamp 194 150,plank 290 92,smallplant 292 120,smallplant 334 120,bigplant 286,tree 362,pippot 266',
     workshop:
@@ -575,6 +576,7 @@ const DECOR = (() => {
         host.toast(`+${D(o).eat} energy.`);
       },
     }),
+    dress: () => ({ s: 'Change clothes', act: 'reach', f: host.dress }),
     drawer: (r, o) => ({
       s: 'Open the drawer',
       act: 'reach',
@@ -768,6 +770,7 @@ const DECOR = (() => {
     read: 'Tips from Wren’s books',
     sleep: 'In place of your bed: pick the old one in Decorate, then this',
     drawer: 'Two drawers for things from your bag',
+    dress: 'Your clothes hang here: shirt, trousers, hat',
     journal: 'Read and write in the logbook here',
   };
   const thumb = (i, z) => {

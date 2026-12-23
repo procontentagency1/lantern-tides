@@ -12,6 +12,7 @@ test('cat', async (t, open) => {
     await idle();
   };
   await click('#mClose');
+  await E(() => Object.assign(DAY.state.cat, { k: '', name: '' })); // as in a voyage from before the first pages: chosen here
   await enter('greenhouse');
   await shot('eyes');
   await touch();

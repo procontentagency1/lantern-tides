@@ -42,7 +42,7 @@ test('day-2', async (t, open) => {
   if (await panel()) await click('#mClose');
   await t.goIn('marisol');
   await tap(await E(() => PEOPLE.who('marisol').x), 520, true);
-  await idle();
+  await t.until(() => /Marisol/.test($('mBody').textContent) && !$('modal').hidden, null, 9000);
   ok(/Marisol/.test(await panel()), 'Marisol answers');
   await t.act('sell radish');
   ok(!(await state()).inv.radish, 'sell a radish');

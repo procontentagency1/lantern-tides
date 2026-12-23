@@ -80,640 +80,646 @@ input{font:inherit;padding:8px 12px;border:0;border-radius:8px;width:min(320px,9
 <figure class="m"><b style="background:linear-gradient(100deg,#a8757a 18%,#e2a990 50%,#fbdcb8 82%)"></b><figcaption>rose</figcaption></figure>
 <figure class="m"><b style="background:linear-gradient(100deg,#4b3f7c 18%,#9685c6 50%,#e7dcf3 82%)"></b><figcaption>wisteria</figcaption></figure>
 </div>
-<h2>Parts <i>78</i></h2><p>Functions in shapes.py, house.py, nature.py, and buildings.py. Borrow these first.</p><div>
+<h2>Parts <i>79</i></h2><p>Functions in shapes.py, house.py, nature.py, and buildings.py. Borrow these first.</p><div>
 <figure title="a board: grain follows the long side, corners slightly off, fine veins"><b style="background-position:0px 0px"></b><figcaption>plank</figcaption></figure>
-<figure title="a framed board: door, drawer front, chest side. The inner field lies deeper, so its upper right edge is dark and its lower left is lit"><b style="background-position:-168px 0px"></b><figcaption>panel</figcaption></figure>
-<figure title="a cupboard door; handle: 1 at the right edge, -1 at the left"><b style="background-position:-336px 0px"></b><figcaption>door</figcaption></figure>
-<figure title=""><b style="background-position:-504px 0px"></b><figcaption>drawer</figcaption></figure>
-<figure title=""><b style="background-position:-672px 0px"></b><figcaption>knob</figcaption></figure>
-<figure title="a stem from p0 over p1 to p2: thick at the root, thin at the tip"><b style="background-position:-840px 0px"></b><figcaption>stem</figcaption></figure>
-<figure title="Foliage that grows: stems rise from (x, y), every leaf sits on its stem by a short stalk, and flowers sit on the tips."><b style="background-position:-1008px 0px"></b><figcaption>bush</figcaption></figure>
-<figure title="a stem that hangs over the rim of a pot: way is -1 for left, 1 for right"><b style="background-position:-1176px 0px"></b><figcaption>trailing</figcaption></figure>
-<figure title="a glass jar standing on y: contents, glass, and a wooden lid or a cloth cap"><b style="background-position:-1344px 0px"></b><figcaption>jar</figcaption></figure>
-<figure title="books standing on y, some leaning, between x and x + w. fill: share of the shelf that is taken"><b style="background-position:-1512px 0px"></b><figcaption>book_row</figcaption></figure>
-<figure title="what is seen through a window: sky, clouds, far hills, sea"><b style="background-position:-1680px 0px"></b><figcaption>view</figcaption></figure>
-<figure title="a window: frame, view, glazing bars (upright, level), and a sill. x, y, w, h: the glass"><b style="background-position:-1848px 0px"></b><figcaption>casement</figcaption></figure>
-<figure title="a round bar along a path: dark outline, colour, light on the upper right"><b style="background-position:0px -132px"></b><figcaption>bent</figcaption></figure>
-<figure title="one open flower: five petals with a dark throat and a yellow heart"><b style="background-position:-168px -132px"></b><figcaption>bloom</figcaption></figure>
-<figure title="flowers never come alone, and never in a ball: a large one, and smaller ones a little way off, some still closed"><b style="background-position:-336px -132px"></b><figcaption>spray</figcaption></figure>
-<figure title="a young shoot that hangs down, its leaves getting smaller"><b style="background-position:-504px -132px"></b><figcaption>tail</figcaption></figure>
-<figure title="A climbing plant along the points P. Three layers: dark and cool behind, middle, and sunny leaves on the side of the light."><b style="background-position:-672px -132px"></b><figcaption>ivy</figcaption></figure>
-<figure title="a round cushion of leaves that stands on y"><b style="background-position:-840px -132px"></b><figcaption>shrub</figcaption></figure>
-<figure title="a flower pot that stands on y"><b style="background-position:-1008px -132px"></b><figcaption>pot</figcaption></figure>
-<figure title="green that creeps along a foot or a ledge"><b style="background-position:-1176px -132px"></b><figcaption>moss</figcaption></figure>
-<figure title="a brick bond, only inside the outline d; y is the foot"><b style="background-position:-1344px -132px"></b><figcaption>bricks</figcaption></figure>
-<figure title="the foot of a wall: rough stones, y is the ground"><b style="background-position:-1512px -132px"></b><figcaption>stones</figcaption></figure>
-<figure title="an old wall in the sun: warm patches, hairline cracks, streaks where rain ran down, and one place where bricks show"><b style="background-position:-1680px -132px"></b><figcaption>plaster</figcaption></figure>
-<figure title="weatherboards: each overlaps the one below"><b style="background-position:-1848px -132px"></b><figcaption>boards</figcaption></figure>
-<figure title="courses of tiles inside the outline d, laid from the gutter up as a roofer does. y is the lower edge, odd: the material of a stray tile."><b style="background-position:0px -264px"></b><figcaption>tiles</figcaption></figure>
-<figure title="the edge of a floor, 36 high: deck boards on top, two courses and a half of teal shingles, a copper gutter, and its shadow on the wall"><b style="background-position:-168px -264px"></b><figcaption>skirt</figcaption></figure>
-<figure title="round tiles along the top"><b style="background-position:-336px -264px"></b><figcaption>ridge</figcaption></figure>
-<figure title="y is where it leaves the roof"><b style="background-position:-504px -264px"></b><figcaption>chimney</figcaption></figure>
-<figure title="the hole of a window with what lies on its glass: depth, dust, and the sky. The game puts the real room behind it"><b style="background-position:-672px -264px"></b><figcaption>glazing</figcaption></figure>
-<figure title=""><b style="background-position:-840px -264px"></b><figcaption>bars</figcaption></figure>
-<figure title="x, y, w, h: the glass. A deep frame, bars, a ledge on brackets"><b style="background-position:-1008px -264px"></b><figcaption>window</figcaption></figure>
-<figure title="room: nothing stands behind it in the game, so a dim attic is painted in"><b style="background-position:-1176px -264px"></b><figcaption>round_window</figcaption></figure>
-<figure title="the little window in a door. Its glass is painted: a warm room, a lace curtain"><b style="background-position:-1344px -264px"></b><figcaption>pane</figcaption></figure>
-<figure title="a door exactly where the game opens it: from a to b, high, with its knob at knob_at (across, up)"><b style="background-position:-1512px -264px"></b><figcaption>entrance arch</figcaption></figure>
-<figure title="a door exactly where the game opens it: from a to b, high, with its knob at knob_at (across, up)"><b style="background-position:-1680px -264px"></b><figcaption>entrance round</figcaption></figure>
-<figure title="a door exactly where the game opens it: from a to b, high, with its knob at knob_at (across, up)"><b style="background-position:-1848px -264px"></b><figcaption>entrance panel</figcaption></figure>
-<figure title="a wall lantern by day: iron and clear glass, not lit. (x, y): the middle of its glass. At night the game lights it"><b style="background-position:0px -396px"></b><figcaption>lantern</figcaption></figure>
-<figure title="a wooden trough full of flowers; y is its rim"><b style="background-position:-168px -396px"></b><figcaption>flower_box</figcaption></figure>
-<figure title="the posts at both ends of a wall"><b style="background-position:-336px -396px"></b><figcaption>corner</figcaption></figure>
-<figure title="firewood, stacked; y is the ground"><b style="background-position:-504px -396px"></b><figcaption>log_pile</figcaption></figure>
-<figure title=""><b style="background-position:-672px -396px"></b><figcaption>crate</figcaption></figure>
-<figure title=""><b style="background-position:-840px -396px"></b><figcaption>barrel</figcaption></figure>
-<figure title="a tall glazed door or window, down to the floor"><b style="background-position:-1008px -396px"></b><figcaption>french</figcaption></figure>
-<figure title="a roof that leans back: tiles, hips, ridge, gutter. The eave lies at y = 31"><b style="background-position:-1176px -396px"></b><figcaption>slope</figcaption></figure>
-<figure title="a small house on the roof with a lit window; y is its foot"><b style="background-position:-1344px -396px"></b><figcaption>dormer</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -396px"></b><figcaption>lantern_hanging</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -396px"></b><figcaption>railing</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -396px"></b><figcaption>porthole</figcaption></figure>
-<figure title=""><b style="background-position:0px -528px"></b><figcaption>life_ring</figcaption></figure>
-<figure title="twisted: a round cord with slanting strands"><b style="background-position:-168px -528px"></b><figcaption>rope</figcaption></figure>
-<figure title="a board on an iron arm that says without words what is inside; (x, y): where the arm meets the wall"><b style="background-position:-336px -528px"></b><figcaption>sign</figcaption></figure>
-<figure title="the mark of Lantern Harbor: a little house of glass on the roof, lit every night so that nobody misses the way home"><b style="background-position:-504px -528px"></b><figcaption>turret</figcaption></figure>
-<figure title=""><b style="background-position:-672px -528px"></b><figcaption>stack</figcaption></figure>
-<figure title=""><b style="background-position:-840px -528px"></b><figcaption>attic</figcaption></figure>
-<figure title="a striped cloth on an iron frame, with a scalloped edge"><b style="background-position:-1008px -528px"></b><figcaption>awning</figcaption></figure>
-<figure title="boards on brackets, with a rail; its floor is at up"><b style="background-position:-1176px -528px"></b><figcaption>balcony</figcaption></figure>
-<figure title="a painted board with the name of the house; x is its middle"><b style="background-position:-1344px -528px"></b><figcaption>name</figcaption></figure>
-<figure title="crates of fruit on a slant before a shop"><b style="background-position:-1512px -528px"></b><figcaption>goods</figcaption></figure>
-<figure title="an outer stair of stone, rising to the right to a door at up"><b style="background-position:-1680px -528px"></b><figcaption>steps</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -528px"></b><figcaption>barrels</figcaption></figure>
-<figure title=""><b style="background-position:0px -660px"></b><figcaption>crates</figcaption></figure>
-<figure title=""><b style="background-position:-168px -660px"></b><figcaption>pots</figcaption></figure>
-<figure title="nets hung up to dry, with their corks"><b style="background-position:-336px -660px"></b><figcaption>nets</figcaption></figure>
-<figure title="a beam with a pulley over a loft door"><b style="background-position:-504px -660px"></b><figcaption>hoist</figcaption></figure>
-<figure title=""><b style="background-position:-672px -660px"></b><figcaption>clock</figcaption></figure>
-<figure title="leaves in a heap, as a painter sees them: a dark body with a leafy edge, then leaves that catch the light on the upper right"><b style="background-position:-840px -660px"></b><figcaption>cushion</figcaption></figure>
-<figure title="a rock that lies on y, w wide and h high: broken, not round. A flat top that takes the light, a front, and a side in the shade; cracks follow the planes"><b style="background-position:-1008px -660px"></b><figcaption>boulder</figcaption></figure>
-<figure title="leaves as a brush leaves them: a dark heap without an outline, then dabs that lie over one another. sun: how much of the upper right side is in the light"><b style="background-position:-1176px -660px"></b><figcaption>leafage</figcaption></figure>
-<figure title="an old trunk: outline d, bark in upright dabs, and the sun lying on it in patches. box: (left, top, right, bottom)"><b style="background-position:-1344px -660px"></b><figcaption>bole</figcaption></figure>
-<figure title="a tree as it grows: a trunk that forks, limbs that carry shelves of leaves, dark holes between them, the sun on their upper right shoulders."><b style="background-position:-1512px -660px"></b><figcaption>grown_tree</figcaption></figure>
-<figure title="a tree as it grows: a trunk that forks, limbs that carry shelves of leaves, dark holes between them, the sun on their upper right shoulders."><b style="background-position:-1680px -660px"></b><figcaption>grown_tree birch</figcaption></figure>
-<figure title="flowers of the meadow, in companies of one colour, each on its own stalk"><b style="background-position:-1848px -660px"></b><figcaption>wildflowers</figcaption></figure>
-<figure title="a row of low cushions that stand on y"><b style="background-position:0px -792px"></b><figcaption>hedge</figcaption></figure>
-<figure title="several shapes become one, as wood does where a limb leaves the trunk: parts are outlines or lists of points"><b style="background-position:-168px -792px"></b><figcaption>grown</figcaption></figure>
-<figure title="how this wood grew (WOODS in style.py): lines that flow round knots, arches where the board was cut, cracks, marks. Its dice are its own,"><b style="background-position:-336px -792px"></b><figcaption>grain</figcaption></figure>
-<figure title="small diamonds of glass in lead"><b style="background-position:-504px -792px"></b><figcaption>lattice</figcaption></figure>
-<figure title=""><b style="background-position:-672px -792px"></b><figcaption>straw</figcaption></figure>
-<figure title=""><b style="background-position:-840px -792px"></b><figcaption>seams</figcaption></figure>
+<figure title="an outline as a hand cuts it: nearly straight runs that meet in soft corners, like the hero&#x27;s sleeves and hat, instead of the even curve of a"><b style="background-position:-168px 0px"></b><figcaption>hewn</figcaption></figure>
+<figure title="a framed board: door, drawer front, chest side. The inner field lies deeper, so its upper right edge is dark and its lower left is lit"><b style="background-position:-336px 0px"></b><figcaption>panel</figcaption></figure>
+<figure title="a cupboard door; handle: 1 at the right edge, -1 at the left"><b style="background-position:-504px 0px"></b><figcaption>door</figcaption></figure>
+<figure title=""><b style="background-position:-672px 0px"></b><figcaption>drawer</figcaption></figure>
+<figure title=""><b style="background-position:-840px 0px"></b><figcaption>knob</figcaption></figure>
+<figure title="a stem from p0 over p1 to p2: thick at the root, thin at the tip"><b style="background-position:-1008px 0px"></b><figcaption>stem</figcaption></figure>
+<figure title="Foliage that grows: stems rise from (x, y), every leaf sits on its stem by a short stalk, and flowers sit on the tips."><b style="background-position:-1176px 0px"></b><figcaption>bush</figcaption></figure>
+<figure title="a stem that hangs over the rim of a pot: way is -1 for left, 1 for right"><b style="background-position:-1344px 0px"></b><figcaption>trailing</figcaption></figure>
+<figure title="a glass jar standing on y: contents, glass, and a wooden lid or a cloth cap"><b style="background-position:-1512px 0px"></b><figcaption>jar</figcaption></figure>
+<figure title="books standing on y, some leaning, between x and x + w. fill: share of the shelf that is taken"><b style="background-position:-1680px 0px"></b><figcaption>book_row</figcaption></figure>
+<figure title="what is seen through a window: sky, clouds, far hills, sea"><b style="background-position:-1848px 0px"></b><figcaption>view</figcaption></figure>
+<figure title="a window: frame, view, glazing bars (upright, level), and a sill. x, y, w, h: the glass"><b style="background-position:0px -132px"></b><figcaption>casement</figcaption></figure>
+<figure title="a round bar along a path: dark outline, colour, light on the upper right"><b style="background-position:-168px -132px"></b><figcaption>bent</figcaption></figure>
+<figure title="one open flower: five petals with a dark throat and a yellow heart"><b style="background-position:-336px -132px"></b><figcaption>bloom</figcaption></figure>
+<figure title="flowers never come alone, and never in a ball: a large one, and smaller ones a little way off, some still closed"><b style="background-position:-504px -132px"></b><figcaption>spray</figcaption></figure>
+<figure title="a young shoot that hangs down, its leaves getting smaller"><b style="background-position:-672px -132px"></b><figcaption>tail</figcaption></figure>
+<figure title="A climbing plant along the points P. Three layers: dark and cool behind, middle, and sunny leaves on the side of the light."><b style="background-position:-840px -132px"></b><figcaption>ivy</figcaption></figure>
+<figure title="a round cushion of leaves that stands on y"><b style="background-position:-1008px -132px"></b><figcaption>shrub</figcaption></figure>
+<figure title="a flower pot that stands on y"><b style="background-position:-1176px -132px"></b><figcaption>pot</figcaption></figure>
+<figure title="green that creeps along a foot or a ledge"><b style="background-position:-1344px -132px"></b><figcaption>moss</figcaption></figure>
+<figure title="a brick bond, only inside the outline d; y is the foot"><b style="background-position:-1512px -132px"></b><figcaption>bricks</figcaption></figure>
+<figure title="the foot of a wall: rough stones, y is the ground"><b style="background-position:-1680px -132px"></b><figcaption>stones</figcaption></figure>
+<figure title="an old wall in the sun: warm patches, hairline cracks, streaks where rain ran down, and one place where bricks show"><b style="background-position:-1848px -132px"></b><figcaption>plaster</figcaption></figure>
+<figure title="weatherboards: each overlaps the one below"><b style="background-position:0px -264px"></b><figcaption>boards</figcaption></figure>
+<figure title="courses of tiles inside the outline d, laid from the gutter up as a roofer does. y is the lower edge, odd: the material of a stray tile."><b style="background-position:-168px -264px"></b><figcaption>tiles</figcaption></figure>
+<figure title="the edge of a floor, 36 high: deck boards on top, two courses and a half of teal shingles, a copper gutter, and its shadow on the wall"><b style="background-position:-336px -264px"></b><figcaption>skirt</figcaption></figure>
+<figure title="round tiles along the top"><b style="background-position:-504px -264px"></b><figcaption>ridge</figcaption></figure>
+<figure title="y is where it leaves the roof"><b style="background-position:-672px -264px"></b><figcaption>chimney</figcaption></figure>
+<figure title="the hole of a window with what lies on its glass: depth, dust, and the sky. The game puts the real room behind it"><b style="background-position:-840px -264px"></b><figcaption>glazing</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -264px"></b><figcaption>bars</figcaption></figure>
+<figure title="x, y, w, h: the glass. A deep frame, bars, a ledge on brackets"><b style="background-position:-1176px -264px"></b><figcaption>window</figcaption></figure>
+<figure title="room: nothing stands behind it in the game, so a dim attic is painted in"><b style="background-position:-1344px -264px"></b><figcaption>round_window</figcaption></figure>
+<figure title="the little window in a door. Its glass is painted: a warm room, a lace curtain"><b style="background-position:-1512px -264px"></b><figcaption>pane</figcaption></figure>
+<figure title="a door exactly where the game opens it: from a to b, high, with its knob at knob_at (across, up)"><b style="background-position:-1680px -264px"></b><figcaption>entrance arch</figcaption></figure>
+<figure title="a door exactly where the game opens it: from a to b, high, with its knob at knob_at (across, up)"><b style="background-position:-1848px -264px"></b><figcaption>entrance round</figcaption></figure>
+<figure title="a door exactly where the game opens it: from a to b, high, with its knob at knob_at (across, up)"><b style="background-position:0px -396px"></b><figcaption>entrance panel</figcaption></figure>
+<figure title="a wall lantern by day: iron and clear glass, not lit. (x, y): the middle of its glass. At night the game lights it"><b style="background-position:-168px -396px"></b><figcaption>lantern</figcaption></figure>
+<figure title="a wooden trough full of flowers; y is its rim"><b style="background-position:-336px -396px"></b><figcaption>flower_box</figcaption></figure>
+<figure title="the posts at both ends of a wall"><b style="background-position:-504px -396px"></b><figcaption>corner</figcaption></figure>
+<figure title="firewood, stacked; y is the ground"><b style="background-position:-672px -396px"></b><figcaption>log_pile</figcaption></figure>
+<figure title=""><b style="background-position:-840px -396px"></b><figcaption>crate</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -396px"></b><figcaption>barrel</figcaption></figure>
+<figure title="a tall glazed door or window, down to the floor"><b style="background-position:-1176px -396px"></b><figcaption>french</figcaption></figure>
+<figure title="a roof that leans back: tiles, hips, ridge, gutter. The eave lies at y = 31"><b style="background-position:-1344px -396px"></b><figcaption>slope</figcaption></figure>
+<figure title="a small house on the roof with a lit window; y is its foot"><b style="background-position:-1512px -396px"></b><figcaption>dormer</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -396px"></b><figcaption>lantern_hanging</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -396px"></b><figcaption>railing</figcaption></figure>
+<figure title=""><b style="background-position:0px -528px"></b><figcaption>porthole</figcaption></figure>
+<figure title=""><b style="background-position:-168px -528px"></b><figcaption>life_ring</figcaption></figure>
+<figure title="twisted: a round cord with slanting strands"><b style="background-position:-336px -528px"></b><figcaption>rope</figcaption></figure>
+<figure title="a board on an iron arm that says without words what is inside; (x, y): where the arm meets the wall"><b style="background-position:-504px -528px"></b><figcaption>sign</figcaption></figure>
+<figure title="the mark of Lantern Harbor: a little house of glass on the roof, lit every night so that nobody misses the way home"><b style="background-position:-672px -528px"></b><figcaption>turret</figcaption></figure>
+<figure title=""><b style="background-position:-840px -528px"></b><figcaption>stack</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -528px"></b><figcaption>attic</figcaption></figure>
+<figure title="a striped cloth on an iron frame, with a scalloped edge"><b style="background-position:-1176px -528px"></b><figcaption>awning</figcaption></figure>
+<figure title="boards on brackets, with a rail; its floor is at up"><b style="background-position:-1344px -528px"></b><figcaption>balcony</figcaption></figure>
+<figure title="a painted board with the name of the house; x is its middle"><b style="background-position:-1512px -528px"></b><figcaption>name</figcaption></figure>
+<figure title="crates of fruit on a slant before a shop"><b style="background-position:-1680px -528px"></b><figcaption>goods</figcaption></figure>
+<figure title="an outer stair of stone, rising to the right to a door at up"><b style="background-position:-1848px -528px"></b><figcaption>steps</figcaption></figure>
+<figure title=""><b style="background-position:0px -660px"></b><figcaption>barrels</figcaption></figure>
+<figure title=""><b style="background-position:-168px -660px"></b><figcaption>crates</figcaption></figure>
+<figure title=""><b style="background-position:-336px -660px"></b><figcaption>pots</figcaption></figure>
+<figure title="nets hung up to dry, with their corks"><b style="background-position:-504px -660px"></b><figcaption>nets</figcaption></figure>
+<figure title="a beam with a pulley over a loft door"><b style="background-position:-672px -660px"></b><figcaption>hoist</figcaption></figure>
+<figure title=""><b style="background-position:-840px -660px"></b><figcaption>clock</figcaption></figure>
+<figure title="leaves in a heap, as a painter sees them: a dark body with a leafy edge, then leaves that catch the light on the upper right"><b style="background-position:-1008px -660px"></b><figcaption>cushion</figcaption></figure>
+<figure title="a rock that lies on y, w wide and h high: broken, not round. A flat top that takes the light, a front, and a side in the shade; cracks follow the planes"><b style="background-position:-1176px -660px"></b><figcaption>boulder</figcaption></figure>
+<figure title="leaves as a brush leaves them: a dark heap without an outline, then dabs that lie over one another. sun: how much of the upper right side is in the light"><b style="background-position:-1344px -660px"></b><figcaption>leafage</figcaption></figure>
+<figure title="an old trunk: outline d, bark in upright dabs, and the sun lying on it in patches. box: (left, top, right, bottom)"><b style="background-position:-1512px -660px"></b><figcaption>bole</figcaption></figure>
+<figure title="a tree as it grows: a trunk that forks, limbs that carry shelves of leaves, dark holes between them, the sun on their upper right shoulders."><b style="background-position:-1680px -660px"></b><figcaption>grown_tree</figcaption></figure>
+<figure title="a tree as it grows: a trunk that forks, limbs that carry shelves of leaves, dark holes between them, the sun on their upper right shoulders."><b style="background-position:-1848px -660px"></b><figcaption>grown_tree birch</figcaption></figure>
+<figure title="flowers of the meadow, in companies of one colour, each on its own stalk"><b style="background-position:0px -792px"></b><figcaption>wildflowers</figcaption></figure>
+<figure title="a row of low cushions that stand on y"><b style="background-position:-168px -792px"></b><figcaption>hedge</figcaption></figure>
+<figure title="several shapes become one, as wood does where a limb leaves the trunk: parts are outlines or lists of points"><b style="background-position:-336px -792px"></b><figcaption>grown</figcaption></figure>
+<figure title="how this wood grew (WOODS in style.py): lines that flow round knots, arches where the board was cut, cracks, marks. Its dice are its own,"><b style="background-position:-504px -792px"></b><figcaption>grain</figcaption></figure>
+<figure title="small diamonds of glass in lead"><b style="background-position:-672px -792px"></b><figcaption>lattice</figcaption></figure>
+<figure title=""><b style="background-position:-840px -792px"></b><figcaption>straw</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -792px"></b><figcaption>seams</figcaption></figure>
 </div>
 <h2>Trees <i>8</i></h2><p>TREES in nature.py. One row, one tree.</p><div>
-<figure title="a tree that stands on (x, y)"><b style="background-position:-1008px -792px"></b><figcaption>tree plane</figcaption></figure>
-<figure title="a tree that stands on (x, y)"><b style="background-position:-1176px -792px"></b><figcaption>tree young</figcaption></figure>
-<figure title="a tree that stands on (x, y)"><b style="background-position:-1344px -792px"></b><figcaption>tree lemon</figcaption></figure>
-<figure title="a tree that stands on (x, y)"><b style="background-position:-1512px -792px"></b><figcaption>tree blossom</figcaption></figure>
-<figure title="a tree that stands on (x, y)"><b style="background-position:-1680px -792px"></b><figcaption>tree cypress</figcaption></figure>
-<figure title="a tree that stands on (x, y)"><b style="background-position:-1848px -792px"></b><figcaption>tree beech</figcaption></figure>
-<figure title="a tree that stands on (x, y)"><b style="background-position:0px -924px"></b><figcaption>tree birch</figcaption></figure>
-<figure title="a tree that stands on (x, y)"><b style="background-position:-168px -924px"></b><figcaption>tree oldoak</figcaption></figure>
+<figure title="a tree that stands on (x, y)"><b style="background-position:-1176px -792px"></b><figcaption>tree plane</figcaption></figure>
+<figure title="a tree that stands on (x, y)"><b style="background-position:-1344px -792px"></b><figcaption>tree young</figcaption></figure>
+<figure title="a tree that stands on (x, y)"><b style="background-position:-1512px -792px"></b><figcaption>tree lemon</figcaption></figure>
+<figure title="a tree that stands on (x, y)"><b style="background-position:-1680px -792px"></b><figcaption>tree blossom</figcaption></figure>
+<figure title="a tree that stands on (x, y)"><b style="background-position:-1848px -792px"></b><figcaption>tree cypress</figcaption></figure>
+<figure title="a tree that stands on (x, y)"><b style="background-position:0px -924px"></b><figcaption>tree beech</figcaption></figure>
+<figure title="a tree that stands on (x, y)"><b style="background-position:-168px -924px"></b><figcaption>tree birch</figcaption></figure>
+<figure title="a tree that stands on (x, y)"><b style="background-position:-336px -924px"></b><figcaption>tree oldoak</figcaption></figure>
 </div>
 <h2>Buildings <i>30</i></h2><p>What the row of a building can choose from: buildings.py.</p><div>
-<figure title=""><b style="background-position:-336px -924px"></b><figcaption>wall plaster</figcaption></figure>
-<figure title=""><b style="background-position:-504px -924px"></b><figcaption>wall boards</figcaption></figure>
-<figure title=""><b style="background-position:-672px -924px"></b><figcaption>wall brick</figcaption></figure>
-<figure title=""><b style="background-position:-840px -924px"></b><figcaption>wall ashlar</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -924px"></b><figcaption>wall timber</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -924px"></b><figcaption>wall shingle</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -924px"></b><figcaption>roof hip</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -924px"></b><figcaption>roof gable</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -924px"></b><figcaption>roof mansard</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -924px"></b><figcaption>roof cone</figcaption></figure>
-<figure title=""><b style="background-position:0px -1056px"></b><figcaption>roof hull</figcaption></figure>
-<figure title=""><b style="background-position:-168px -1056px"></b><figcaption>roof flat</figcaption></figure>
-<figure title=""><b style="background-position:-336px -1056px"></b><figcaption>opening win</figcaption></figure>
-<figure title=""><b style="background-position:-504px -1056px"></b><figcaption>opening round</figcaption></figure>
-<figure title=""><b style="background-position:-672px -1056px"></b><figcaption>opening arch</figcaption></figure>
-<figure title=""><b style="background-position:-840px -1056px"></b><figcaption>opening door</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -1056px"></b><figcaption>opening french</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -1056px"></b><figcaption>opening shop</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -1056px"></b><figcaption>roof gambrel</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -1056px"></b><figcaption>roof steps</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -1056px"></b><figcaption>roof thatch</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -1056px"></b><figcaption>roof turf</figcaption></figure>
-<figure title=""><b style="background-position:0px -1188px"></b><figcaption>roof seams/copper</figcaption></figure>
-<figure title=""><b style="background-position:-168px -1188px"></b><figcaption>roof slates/slate</figcaption></figure>
-<figure title=""><b style="background-position:-336px -1188px"></b><figcaption>roof darts/red_cloth</figcaption></figure>
-<figure title=""><b style="background-position:-504px -1188px"></b><figcaption>roof shakes/driftwood</figcaption></figure>
-<figure title=""><b style="background-position:-672px -1188px"></b><figcaption>opening door dutch</figcaption></figure>
-<figure title=""><b style="background-position:-840px -1188px"></b><figcaption>opening door fan</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -1188px"></b><figcaption>opening door glazed</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -1188px"></b><figcaption>opening bay</figcaption></figure>
+<figure title=""><b style="background-position:-504px -924px"></b><figcaption>wall plaster</figcaption></figure>
+<figure title=""><b style="background-position:-672px -924px"></b><figcaption>wall boards</figcaption></figure>
+<figure title=""><b style="background-position:-840px -924px"></b><figcaption>wall brick</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -924px"></b><figcaption>wall ashlar</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -924px"></b><figcaption>wall timber</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -924px"></b><figcaption>wall shingle</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -924px"></b><figcaption>roof hip</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -924px"></b><figcaption>roof gable</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -924px"></b><figcaption>roof mansard</figcaption></figure>
+<figure title=""><b style="background-position:0px -1056px"></b><figcaption>roof cone</figcaption></figure>
+<figure title=""><b style="background-position:-168px -1056px"></b><figcaption>roof hull</figcaption></figure>
+<figure title=""><b style="background-position:-336px -1056px"></b><figcaption>roof flat</figcaption></figure>
+<figure title=""><b style="background-position:-504px -1056px"></b><figcaption>opening win</figcaption></figure>
+<figure title=""><b style="background-position:-672px -1056px"></b><figcaption>opening round</figcaption></figure>
+<figure title=""><b style="background-position:-840px -1056px"></b><figcaption>opening arch</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -1056px"></b><figcaption>opening door</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -1056px"></b><figcaption>opening french</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -1056px"></b><figcaption>opening shop</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -1056px"></b><figcaption>roof gambrel</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -1056px"></b><figcaption>roof steps</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -1056px"></b><figcaption>roof thatch</figcaption></figure>
+<figure title=""><b style="background-position:0px -1188px"></b><figcaption>roof turf</figcaption></figure>
+<figure title=""><b style="background-position:-168px -1188px"></b><figcaption>roof seams/copper</figcaption></figure>
+<figure title=""><b style="background-position:-336px -1188px"></b><figcaption>roof slates/slate</figcaption></figure>
+<figure title=""><b style="background-position:-504px -1188px"></b><figcaption>roof darts/red_cloth</figcaption></figure>
+<figure title=""><b style="background-position:-672px -1188px"></b><figcaption>roof shakes/driftwood</figcaption></figure>
+<figure title=""><b style="background-position:-840px -1188px"></b><figcaption>opening door dutch</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -1188px"></b><figcaption>opening door fan</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -1188px"></b><figcaption>opening door glazed</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -1188px"></b><figcaption>opening bay</figcaption></figure>
 </div>
 <h2>Surfaces <i>25</i></h2><p>Brick, stone, wood, and tiles: rows in masonry.py. A quiet one goes beside a lively one: see together.py.</p><div>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1344px -1188px"></b><figcaption>surface brick</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1512px -1188px"></b><figcaption>surface brick_flemish</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1680px -1188px"></b><figcaption>surface brick_herring</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1848px -1188px"></b><figcaption>surface brick_basket</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:0px -1320px"></b><figcaption>surface brick_chalk</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-168px -1320px"></b><figcaption>surface rubble</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-336px -1320px"></b><figcaption>surface cobble</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-504px -1320px"></b><figcaption>surface ledge</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-672px -1320px"></b><figcaption>surface blocks</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-840px -1320px"></b><figcaption>surface chalkstone</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1008px -1320px"></b><figcaption>surface scales</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1176px -1320px"></b><figcaption>surface slates</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1344px -1320px"></b><figcaption>surface darts</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1512px -1320px"></b><figcaption>surface shakes</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1680px -1320px"></b><figcaption>surface weatherboards</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1848px -1320px"></b><figcaption>surface batten</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:0px -1452px"></b><figcaption>surface logs</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-168px -1452px"></b><figcaption>surface planks</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-336px -1452px"></b><figcaption>surface parquet</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-504px -1452px"></b><figcaption>surface weave</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-672px -1452px"></b><figcaption>surface checker</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-840px -1452px"></b><figcaption>surface lozenge</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1008px -1452px"></b><figcaption>surface octagon</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1176px -1452px"></b><figcaption>surface honeycomb</figcaption></figure>
-<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1344px -1452px"></b><figcaption>surface flagstones</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1512px -1188px"></b><figcaption>surface brick</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1680px -1188px"></b><figcaption>surface brick_flemish</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1848px -1188px"></b><figcaption>surface brick_herring</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:0px -1320px"></b><figcaption>surface brick_basket</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-168px -1320px"></b><figcaption>surface brick_chalk</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-336px -1320px"></b><figcaption>surface rubble</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-504px -1320px"></b><figcaption>surface cobble</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-672px -1320px"></b><figcaption>surface ledge</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-840px -1320px"></b><figcaption>surface blocks</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1008px -1320px"></b><figcaption>surface chalkstone</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1176px -1320px"></b><figcaption>surface scales</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1344px -1320px"></b><figcaption>surface slates</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1512px -1320px"></b><figcaption>surface darts</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1680px -1320px"></b><figcaption>surface shakes</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1848px -1320px"></b><figcaption>surface weatherboards</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:0px -1452px"></b><figcaption>surface batten</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-168px -1452px"></b><figcaption>surface logs</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-336px -1452px"></b><figcaption>surface planks</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-504px -1452px"></b><figcaption>surface parquet</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-672px -1452px"></b><figcaption>surface weave</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-840px -1452px"></b><figcaption>surface checker</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1008px -1452px"></b><figcaption>surface lozenge</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1176px -1452px"></b><figcaption>surface octagon</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1344px -1452px"></b><figcaption>surface honeycomb</figcaption></figure>
+<figure title="paint a surface into the outline d; (x, y) is the upper left corner of the area. mix: other materials for the same surface."><b style="background-position:-1512px -1452px"></b><figcaption>surface flagstones</figcaption></figure>
 </div>
 <h2>Wallpaper <i>21</i></h2><p>PAPERS in papers.py.</p><div>
-<figure title=""><b style="background-position:-1512px -1452px"></b><figcaption>paper Cottage daisies</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -1452px"></b><figcaption>paper Lemon grove</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -1452px"></b><figcaption>paper Cherry kitchen</figcaption></figure>
-<figure title=""><b style="background-position:0px -1584px"></b><figcaption>paper Forest floor</figcaption></figure>
-<figure title=""><b style="background-position:-168px -1584px"></b><figcaption>paper Sunday awning</figcaption></figure>
-<figure title=""><b style="background-position:-336px -1584px"></b><figcaption>paper Tulip rows</figcaption></figure>
-<figure title=""><b style="background-position:-504px -1584px"></b><figcaption>paper Harbor stripes</figcaption></figure>
-<figure title=""><b style="background-position:-672px -1584px"></b><figcaption>paper Climbing roses</figcaption></figure>
-<figure title=""><b style="background-position:-840px -1584px"></b><figcaption>paper Night garden</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -1584px"></b><figcaption>paper Old ivy</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -1584px"></b><figcaption>paper Captain’s ogee</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -1584px"></b><figcaption>paper Fish scales</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -1584px"></b><figcaption>paper Garden trellis</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -1584px"></b><figcaption>paper Blue tiles</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -1584px"></b><figcaption>paper Gull frieze</figcaption></figure>
-<figure title=""><b style="background-position:0px -1716px"></b><figcaption>paper Baker’s wheat</figcaption></figure>
-<figure title=""><b style="background-position:-168px -1716px"></b><figcaption>paper Tea time</figcaption></figure>
-<figure title=""><b style="background-position:-336px -1716px"></b><figcaption>paper Birch wood</figcaption></figure>
-<figure title=""><b style="background-position:-504px -1716px"></b><figcaption>paper Bamboo</figcaption></figure>
-<figure title=""><b style="background-position:-672px -1716px"></b><figcaption>paper Under the kelp</figcaption></figure>
-<figure title=""><b style="background-position:-840px -1716px"></b><figcaption>paper Moonrise</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -1452px"></b><figcaption>paper Cottage daisies</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -1452px"></b><figcaption>paper Lemon grove</figcaption></figure>
+<figure title=""><b style="background-position:0px -1584px"></b><figcaption>paper Cherry kitchen</figcaption></figure>
+<figure title=""><b style="background-position:-168px -1584px"></b><figcaption>paper Forest floor</figcaption></figure>
+<figure title=""><b style="background-position:-336px -1584px"></b><figcaption>paper Sunday awning</figcaption></figure>
+<figure title=""><b style="background-position:-504px -1584px"></b><figcaption>paper Tulip rows</figcaption></figure>
+<figure title=""><b style="background-position:-672px -1584px"></b><figcaption>paper Harbor stripes</figcaption></figure>
+<figure title=""><b style="background-position:-840px -1584px"></b><figcaption>paper Climbing roses</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -1584px"></b><figcaption>paper Night garden</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -1584px"></b><figcaption>paper Old ivy</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -1584px"></b><figcaption>paper Captain’s ogee</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -1584px"></b><figcaption>paper Fish scales</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -1584px"></b><figcaption>paper Garden trellis</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -1584px"></b><figcaption>paper Blue tiles</figcaption></figure>
+<figure title=""><b style="background-position:0px -1716px"></b><figcaption>paper Gull frieze</figcaption></figure>
+<figure title=""><b style="background-position:-168px -1716px"></b><figcaption>paper Baker’s wheat</figcaption></figure>
+<figure title=""><b style="background-position:-336px -1716px"></b><figcaption>paper Tea time</figcaption></figure>
+<figure title=""><b style="background-position:-504px -1716px"></b><figcaption>paper Birch wood</figcaption></figure>
+<figure title=""><b style="background-position:-672px -1716px"></b><figcaption>paper Bamboo</figcaption></figure>
+<figure title=""><b style="background-position:-840px -1716px"></b><figcaption>paper Under the kelp</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -1716px"></b><figcaption>paper Moonrise</figcaption></figure>
 </div>
 <h2>Leaves <i>6</i></h2><p>kind='...' of a plant, a vine, or a tree.</p><div>
-<figure title="one leaf: root at (x, y), length l, turned by a degrees (0 is up, positive is right)"><b style="background-position:-1008px -1716px"></b><figcaption>leaf round</figcaption></figure>
-<figure title="one leaf: root at (x, y), length l, turned by a degrees (0 is up, positive is right)"><b style="background-position:-1176px -1716px"></b><figcaption>leaf long</figcaption></figure>
-<figure title="one leaf: root at (x, y), length l, turned by a degrees (0 is up, positive is right)"><b style="background-position:-1344px -1716px"></b><figcaption>leaf heart</figcaption></figure>
-<figure title="one leaf: root at (x, y), length l, turned by a degrees (0 is up, positive is right)"><b style="background-position:-1512px -1716px"></b><figcaption>leaf oak</figcaption></figure>
-<figure title="one leaf: root at (x, y), length l, turned by a degrees (0 is up, positive is right)"><b style="background-position:-1680px -1716px"></b><figcaption>leaf ivy</figcaption></figure>
-<figure title="one leaf: root at (x, y), length l, turned by a degrees (0 is up, positive is right)"><b style="background-position:-1848px -1716px"></b><figcaption>leaf grape</figcaption></figure>
+<figure title="one leaf: root at (x, y), length l, turned by a degrees (0 is up, positive is right)"><b style="background-position:-1176px -1716px"></b><figcaption>leaf round</figcaption></figure>
+<figure title="one leaf: root at (x, y), length l, turned by a degrees (0 is up, positive is right)"><b style="background-position:-1344px -1716px"></b><figcaption>leaf long</figcaption></figure>
+<figure title="one leaf: root at (x, y), length l, turned by a degrees (0 is up, positive is right)"><b style="background-position:-1512px -1716px"></b><figcaption>leaf heart</figcaption></figure>
+<figure title="one leaf: root at (x, y), length l, turned by a degrees (0 is up, positive is right)"><b style="background-position:-1680px -1716px"></b><figcaption>leaf oak</figcaption></figure>
+<figure title="one leaf: root at (x, y), length l, turned by a degrees (0 is up, positive is right)"><b style="background-position:-1848px -1716px"></b><figcaption>leaf ivy</figcaption></figure>
+<figure title="one leaf: root at (x, y), length l, turned by a degrees (0 is up, positive is right)"><b style="background-position:0px -1848px"></b><figcaption>leaf grape</figcaption></figure>
 </div>
 <h2>Patterns <i>21</i></h2><p>For walls, rugs, cloth. MOTIFS in rooms.py.</p><div>
-<figure title=""><b style="background-position:0px -1848px"></b><figcaption>motif daisy</figcaption></figure>
-<figure title=""><b style="background-position:-168px -1848px"></b><figcaption>motif tulip</figcaption></figure>
-<figure title=""><b style="background-position:-336px -1848px"></b><figcaption>motif lemon</figcaption></figure>
-<figure title=""><b style="background-position:-504px -1848px"></b><figcaption>motif cherry</figcaption></figure>
-<figure title=""><b style="background-position:-672px -1848px"></b><figcaption>motif fern</figcaption></figure>
-<figure title=""><b style="background-position:-840px -1848px"></b><figcaption>motif shell</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -1848px"></b><figcaption>motif fish</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -1848px"></b><figcaption>motif gull</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -1848px"></b><figcaption>motif boat</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -1848px"></b><figcaption>motif moon</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -1848px"></b><figcaption>motif lampion</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -1848px"></b><figcaption>motif wheat</figcaption></figure>
-<figure title=""><b style="background-position:0px -1980px"></b><figcaption>motif feather</figcaption></figure>
-<figure title=""><b style="background-position:-168px -1980px"></b><figcaption>motif mushroom</figcaption></figure>
-<figure title=""><b style="background-position:-336px -1980px"></b><figcaption>motif teapot</figcaption></figure>
-<figure title=""><b style="background-position:-504px -1980px"></b><figcaption>motif sprig</figcaption></figure>
-<figure title=""><b style="background-position:-672px -1980px"></b><figcaption>motif star</figcaption></figure>
-<figure title=""><b style="background-position:-840px -1980px"></b><figcaption>motif anchor</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -1980px"></b><figcaption>motif branch</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -1980px"></b><figcaption>motif diamond</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -1980px"></b><figcaption>motif scallop</figcaption></figure>
+<figure title=""><b style="background-position:-168px -1848px"></b><figcaption>motif daisy</figcaption></figure>
+<figure title=""><b style="background-position:-336px -1848px"></b><figcaption>motif tulip</figcaption></figure>
+<figure title=""><b style="background-position:-504px -1848px"></b><figcaption>motif lemon</figcaption></figure>
+<figure title=""><b style="background-position:-672px -1848px"></b><figcaption>motif cherry</figcaption></figure>
+<figure title=""><b style="background-position:-840px -1848px"></b><figcaption>motif fern</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -1848px"></b><figcaption>motif shell</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -1848px"></b><figcaption>motif fish</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -1848px"></b><figcaption>motif gull</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -1848px"></b><figcaption>motif boat</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -1848px"></b><figcaption>motif moon</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -1848px"></b><figcaption>motif lampion</figcaption></figure>
+<figure title=""><b style="background-position:0px -1980px"></b><figcaption>motif wheat</figcaption></figure>
+<figure title=""><b style="background-position:-168px -1980px"></b><figcaption>motif feather</figcaption></figure>
+<figure title=""><b style="background-position:-336px -1980px"></b><figcaption>motif mushroom</figcaption></figure>
+<figure title=""><b style="background-position:-504px -1980px"></b><figcaption>motif teapot</figcaption></figure>
+<figure title=""><b style="background-position:-672px -1980px"></b><figcaption>motif sprig</figcaption></figure>
+<figure title=""><b style="background-position:-840px -1980px"></b><figcaption>motif star</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -1980px"></b><figcaption>motif anchor</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -1980px"></b><figcaption>motif branch</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -1980px"></b><figcaption>motif diamond</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -1980px"></b><figcaption>motif scallop</figcaption></figure>
 </div>
 <h2>The boat from outside <i>41</i></h2><p></p><div>
-<figure title=""><b style="background-position:-1512px -1980px"></b><figcaption>b_front_kitchen</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -1980px"></b><figcaption>b_front_library</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -1980px"></b><figcaption>b_front_bedroom</figcaption></figure>
-<figure title=""><b style="background-position:0px -2112px"></b><figcaption>b_front_workshop</figcaption></figure>
-<figure title=""><b style="background-position:-168px -2112px"></b><figcaption>b_front_storeroom</figcaption></figure>
-<figure title=""><b style="background-position:-336px -2112px"></b><figcaption>b_front_greenhouse</figcaption></figure>
-<figure title=""><b style="background-position:-504px -2112px"></b><figcaption>b_ladder</figcaption></figure>
-<figure title=""><b style="background-position:-672px -2112px"></b><figcaption>b_nook</figcaption></figure>
-<figure title=""><b style="background-position:-840px -2112px"></b><figcaption>b_roof_kitchen</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -2112px"></b><figcaption>b_roof_library</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -2112px"></b><figcaption>b_roof_workshop</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -2112px"></b><figcaption>b_roof_storeroom</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -2112px"></b><figcaption>b_roof_bedroom</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -2112px"></b><figcaption>b_eave_l</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -2112px"></b><figcaption>b_eave_r</figcaption></figure>
-<figure title=""><b style="background-position:0px -2244px"></b><figcaption>b_terrace</figcaption></figure>
-<figure title=""><b style="background-position:-168px -2244px"></b><figcaption>b_terrace_pots</figcaption></figure>
-<figure title=""><b style="background-position:-336px -2244px"></b><figcaption>b_vine</figcaption></figure>
-<figure title=""><b style="background-position:-504px -2244px"></b><figcaption>b_vine_side</figcaption></figure>
-<figure title=""><b style="background-position:-672px -2244px"></b><figcaption>b_vine_drape</figcaption></figure>
-<figure title=""><b style="background-position:-840px -2244px"></b><figcaption>b_hull</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -2244px"></b><figcaption>b_porch</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -2244px"></b><figcaption>b_gangplank</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -2244px"></b><figcaption>b_landing</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -2244px"></b><figcaption>b_rail_bow</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -2244px"></b><figcaption>b_rail_greenhouse</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -2244px"></b><figcaption>b_helm</figcaption></figure>
-<figure title=""><b style="background-position:0px -2376px"></b><figcaption>b_pole</figcaption></figure>
-<figure title=""><b style="background-position:-168px -2376px"></b><figcaption>b_flag</figcaption></figure>
-<figure title=""><b style="background-position:-336px -2376px"></b><figcaption>b_raft</figcaption></figure>
-<figure title=""><b style="background-position:-504px -2376px"></b><figcaption>b_raft_wreck</figcaption></figure>
-<figure title=""><b style="background-position:-672px -2376px"></b><figcaption>b_raft_field</figcaption></figure>
-<figure title=""><b style="background-position:-840px -2376px"></b><figcaption>b_raft_spot</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -2376px"></b><figcaption>b_raft_coop</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -2376px"></b><figcaption>b_raft_crank</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -2376px"></b><figcaption>b_giant</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -2376px"></b><figcaption>b_lump_weed</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -2376px"></b><figcaption>b_lump_plank</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -2376px"></b><figcaption>b_lump_shell</figcaption></figure>
-<figure title=""><b style="background-position:0px -2508px"></b><figcaption>b_lump_net</figcaption></figure>
-<figure title=""><b style="background-position:-168px -2508px"></b><figcaption>b_lump_chest</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -1980px"></b><figcaption>b_front_kitchen</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -1980px"></b><figcaption>b_front_library</figcaption></figure>
+<figure title=""><b style="background-position:0px -2112px"></b><figcaption>b_front_bedroom</figcaption></figure>
+<figure title=""><b style="background-position:-168px -2112px"></b><figcaption>b_front_workshop</figcaption></figure>
+<figure title=""><b style="background-position:-336px -2112px"></b><figcaption>b_front_storeroom</figcaption></figure>
+<figure title=""><b style="background-position:-504px -2112px"></b><figcaption>b_front_greenhouse</figcaption></figure>
+<figure title=""><b style="background-position:-672px -2112px"></b><figcaption>b_ladder</figcaption></figure>
+<figure title=""><b style="background-position:-840px -2112px"></b><figcaption>b_nook</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -2112px"></b><figcaption>b_roof_kitchen</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -2112px"></b><figcaption>b_roof_library</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -2112px"></b><figcaption>b_roof_workshop</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -2112px"></b><figcaption>b_roof_storeroom</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -2112px"></b><figcaption>b_roof_bedroom</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -2112px"></b><figcaption>b_eave_l</figcaption></figure>
+<figure title=""><b style="background-position:0px -2244px"></b><figcaption>b_eave_r</figcaption></figure>
+<figure title=""><b style="background-position:-168px -2244px"></b><figcaption>b_terrace</figcaption></figure>
+<figure title=""><b style="background-position:-336px -2244px"></b><figcaption>b_terrace_pots</figcaption></figure>
+<figure title=""><b style="background-position:-504px -2244px"></b><figcaption>b_vine</figcaption></figure>
+<figure title=""><b style="background-position:-672px -2244px"></b><figcaption>b_vine_side</figcaption></figure>
+<figure title=""><b style="background-position:-840px -2244px"></b><figcaption>b_vine_drape</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -2244px"></b><figcaption>b_hull</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -2244px"></b><figcaption>b_porch</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -2244px"></b><figcaption>b_gangplank</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -2244px"></b><figcaption>b_landing</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -2244px"></b><figcaption>b_rail_bow</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -2244px"></b><figcaption>b_rail_greenhouse</figcaption></figure>
+<figure title=""><b style="background-position:0px -2376px"></b><figcaption>b_helm</figcaption></figure>
+<figure title=""><b style="background-position:-168px -2376px"></b><figcaption>b_pole</figcaption></figure>
+<figure title=""><b style="background-position:-336px -2376px"></b><figcaption>b_flag</figcaption></figure>
+<figure title=""><b style="background-position:-504px -2376px"></b><figcaption>b_raft</figcaption></figure>
+<figure title=""><b style="background-position:-672px -2376px"></b><figcaption>b_raft_wreck</figcaption></figure>
+<figure title=""><b style="background-position:-840px -2376px"></b><figcaption>b_raft_field</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -2376px"></b><figcaption>b_raft_spot</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -2376px"></b><figcaption>b_raft_coop</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -2376px"></b><figcaption>b_raft_crank</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -2376px"></b><figcaption>b_giant</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -2376px"></b><figcaption>b_lump_weed</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -2376px"></b><figcaption>b_lump_plank</figcaption></figure>
+<figure title=""><b style="background-position:0px -2508px"></b><figcaption>b_lump_shell</figcaption></figure>
+<figure title=""><b style="background-position:-168px -2508px"></b><figcaption>b_lump_net</figcaption></figure>
+<figure title=""><b style="background-position:-336px -2508px"></b><figcaption>b_lump_chest</figcaption></figure>
 </div>
 <h2>Lantern Harbor: a row each in town.py <i>73</i></h2><p></p><div>
-<figure title=""><b style="background-position:-336px -2508px"></b><figcaption>t_hill</figcaption></figure>
-<figure title=""><b style="background-position:-504px -2508px"></b><figcaption>t_oldtree</figcaption></figure>
-<figure title=""><b style="background-position:-672px -2508px"></b><figcaption>t_quay</figcaption></figure>
-<figure title=""><b style="background-position:-840px -2508px"></b><figcaption>t_garden</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -2508px"></b><figcaption>t_lane</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -2508px"></b><figcaption>t_square</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -2508px"></b><figcaption>t_planetree</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -2508px"></b><figcaption>t_blossom</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -2508px"></b><figcaption>t_teahouse</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -2508px"></b><figcaption>t_shoreend</figcaption></figure>
-<figure title=""><b style="background-position:0px -2640px"></b><figcaption>t_shorestart</figcaption></figure>
-<figure title=""><b style="background-position:-168px -2640px"></b><figcaption>t_pump</figcaption></figure>
-<figure title=""><b style="background-position:-336px -2640px"></b><figcaption>t_pumparm</figcaption></figure>
-<figure title=""><b style="background-position:-504px -2640px"></b><figcaption>t_seat</figcaption></figure>
-<figure title=""><b style="background-position:-672px -2640px"></b><figcaption>t_board</figcaption></figure>
-<figure title=""><b style="background-position:-840px -2640px"></b><figcaption>t_h_netloft</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -2640px"></b><figcaption>t_h_tall</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -2640px"></b><figcaption>t_h_marisol</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -2640px"></b><figcaption>t_h_post</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -2640px"></b><figcaption>t_h_mira</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -2640px"></b><figcaption>t_h_tower</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -2640px"></b><figcaption>t_h_guild</figcaption></figure>
-<figure title=""><b style="background-position:0px -2772px"></b><figcaption>t_h_fisher</figcaption></figure>
-<figure title=""><b style="background-position:-168px -2772px"></b><figcaption>t_gull_hill</figcaption></figure>
-<figure title=""><b style="background-position:-336px -2772px"></b><figcaption>t_gull_ground</figcaption></figure>
-<figure title=""><b style="background-position:-504px -2772px"></b><figcaption>t_gull_dune</figcaption></figure>
-<figure title=""><b style="background-position:-672px -2772px"></b><figcaption>t_gull_hut</figcaption></figure>
-<figure title=""><b style="background-position:-840px -2772px"></b><figcaption>t_gull_bridge_broken</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -2772px"></b><figcaption>t_gull_bridge</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -2772px"></b><figcaption>t_gull_woods</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -2772px"></b><figcaption>t_gull_oak</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -2772px"></b><figcaption>t_gull_shore</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -2772px"></b><figcaption>t_gull_beech</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -2772px"></b><figcaption>t_gull_birch</figcaption></figure>
-<figure title=""><b style="background-position:0px -2904px"></b><figcaption>t_gull_pine</figcaption></figure>
-<figure title=""><b style="background-position:-168px -2904px"></b><figcaption>t_gull_stump</figcaption></figure>
-<figure title=""><b style="background-position:-336px -2904px"></b><figcaption>t_gull_stump_birch</figcaption></figure>
-<figure title=""><b style="background-position:-504px -2904px"></b><figcaption>t_gull_sprout</figcaption></figure>
-<figure title=""><b style="background-position:-672px -2904px"></b><figcaption>t_gull_sapling</figcaption></figure>
-<figure title=""><b style="background-position:-840px -2904px"></b><figcaption>t_gull_axestump</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -2904px"></b><figcaption>t_gull_axe</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -2904px"></b><figcaption>t_gull_fire</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -2904px"></b><figcaption>t_gull_seatlog</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -2904px"></b><figcaption>t_gull_nest</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -2904px"></b><figcaption>t_gull_axe_hand</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -2904px"></b><figcaption>t_gull_pecker</figcaption></figure>
-<figure title=""><b style="background-position:0px -3036px"></b><figcaption>t_shell_arch</figcaption></figure>
-<figure title=""><b style="background-position:-168px -3036px"></b><figcaption>t_shell_dune</figcaption></figure>
-<figure title=""><b style="background-position:-336px -3036px"></b><figcaption>t_shell_tree</figcaption></figure>
-<figure title=""><b style="background-position:-504px -3036px"></b><figcaption>t_shell_ground</figcaption></figure>
-<figure title=""><b style="background-position:-672px -3036px"></b><figcaption>t_shell_pool</figcaption></figure>
-<figure title=""><b style="background-position:-840px -3036px"></b><figcaption>t_shell_pool_full</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -3036px"></b><figcaption>t_shell_castle1</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -3036px"></b><figcaption>t_shell_castle2</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -3036px"></b><figcaption>t_shell_castle3</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -3036px"></b><figcaption>t_shell_conch</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -3036px"></b><figcaption>t_shell_seat</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -3036px"></b><figcaption>t_green</figcaption></figure>
-<figure title=""><b style="background-position:0px -3168px"></b><figcaption>t_arch</figcaption></figure>
-<figure title=""><b style="background-position:-168px -3168px"></b><figcaption>t_wisteria</figcaption></figure>
-<figure title=""><b style="background-position:-336px -3168px"></b><figcaption>t_fountain</figcaption></figure>
-<figure title=""><b style="background-position:-504px -3168px"></b><figcaption>t_bed</figcaption></figure>
-<figure title=""><b style="background-position:-672px -3168px"></b><figcaption>t_bloom_1</figcaption></figure>
-<figure title=""><b style="background-position:-840px -3168px"></b><figcaption>t_bloom_2</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -3168px"></b><figcaption>t_bloom_3</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -3168px"></b><figcaption>t_bloom_4</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -3168px"></b><figcaption>t_draughts</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -3168px"></b><figcaption>t_playship</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -3168px"></b><figcaption>t_m_swap</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -3168px"></b><figcaption>t_m_flowers</figcaption></figure>
-<figure title=""><b style="background-position:0px -3300px"></b><figcaption>t_m_lamp</figcaption></figure>
-<figure title=""><b style="background-position:-168px -3300px"></b><figcaption>t_m_lamp2</figcaption></figure>
-<figure title=""><b style="background-position:-336px -3300px"></b><figcaption>t_m_lamp3</figcaption></figure>
+<figure title=""><b style="background-position:-504px -2508px"></b><figcaption>t_hill</figcaption></figure>
+<figure title=""><b style="background-position:-672px -2508px"></b><figcaption>t_oldtree</figcaption></figure>
+<figure title=""><b style="background-position:-840px -2508px"></b><figcaption>t_quay</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -2508px"></b><figcaption>t_garden</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -2508px"></b><figcaption>t_lane</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -2508px"></b><figcaption>t_square</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -2508px"></b><figcaption>t_planetree</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -2508px"></b><figcaption>t_blossom</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -2508px"></b><figcaption>t_teahouse</figcaption></figure>
+<figure title=""><b style="background-position:0px -2640px"></b><figcaption>t_shoreend</figcaption></figure>
+<figure title=""><b style="background-position:-168px -2640px"></b><figcaption>t_shorestart</figcaption></figure>
+<figure title=""><b style="background-position:-336px -2640px"></b><figcaption>t_pump</figcaption></figure>
+<figure title=""><b style="background-position:-504px -2640px"></b><figcaption>t_pumparm</figcaption></figure>
+<figure title=""><b style="background-position:-672px -2640px"></b><figcaption>t_seat</figcaption></figure>
+<figure title=""><b style="background-position:-840px -2640px"></b><figcaption>t_board</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -2640px"></b><figcaption>t_h_netloft</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -2640px"></b><figcaption>t_h_tall</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -2640px"></b><figcaption>t_h_marisol</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -2640px"></b><figcaption>t_h_post</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -2640px"></b><figcaption>t_h_mira</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -2640px"></b><figcaption>t_h_tower</figcaption></figure>
+<figure title=""><b style="background-position:0px -2772px"></b><figcaption>t_h_guild</figcaption></figure>
+<figure title=""><b style="background-position:-168px -2772px"></b><figcaption>t_h_fisher</figcaption></figure>
+<figure title=""><b style="background-position:-336px -2772px"></b><figcaption>t_gull_hill</figcaption></figure>
+<figure title=""><b style="background-position:-504px -2772px"></b><figcaption>t_gull_ground</figcaption></figure>
+<figure title=""><b style="background-position:-672px -2772px"></b><figcaption>t_gull_dune</figcaption></figure>
+<figure title=""><b style="background-position:-840px -2772px"></b><figcaption>t_gull_hut</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -2772px"></b><figcaption>t_gull_bridge_broken</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -2772px"></b><figcaption>t_gull_bridge</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -2772px"></b><figcaption>t_gull_woods</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -2772px"></b><figcaption>t_gull_oak</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -2772px"></b><figcaption>t_gull_shore</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -2772px"></b><figcaption>t_gull_beech</figcaption></figure>
+<figure title=""><b style="background-position:0px -2904px"></b><figcaption>t_gull_birch</figcaption></figure>
+<figure title=""><b style="background-position:-168px -2904px"></b><figcaption>t_gull_pine</figcaption></figure>
+<figure title=""><b style="background-position:-336px -2904px"></b><figcaption>t_gull_stump</figcaption></figure>
+<figure title=""><b style="background-position:-504px -2904px"></b><figcaption>t_gull_stump_birch</figcaption></figure>
+<figure title=""><b style="background-position:-672px -2904px"></b><figcaption>t_gull_sprout</figcaption></figure>
+<figure title=""><b style="background-position:-840px -2904px"></b><figcaption>t_gull_sapling</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -2904px"></b><figcaption>t_gull_axestump</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -2904px"></b><figcaption>t_gull_axe</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -2904px"></b><figcaption>t_gull_fire</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -2904px"></b><figcaption>t_gull_seatlog</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -2904px"></b><figcaption>t_gull_nest</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -2904px"></b><figcaption>t_gull_axe_hand</figcaption></figure>
+<figure title=""><b style="background-position:0px -3036px"></b><figcaption>t_gull_pecker</figcaption></figure>
+<figure title=""><b style="background-position:-168px -3036px"></b><figcaption>t_shell_arch</figcaption></figure>
+<figure title=""><b style="background-position:-336px -3036px"></b><figcaption>t_shell_dune</figcaption></figure>
+<figure title=""><b style="background-position:-504px -3036px"></b><figcaption>t_shell_tree</figcaption></figure>
+<figure title=""><b style="background-position:-672px -3036px"></b><figcaption>t_shell_ground</figcaption></figure>
+<figure title=""><b style="background-position:-840px -3036px"></b><figcaption>t_shell_pool</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -3036px"></b><figcaption>t_shell_pool_full</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -3036px"></b><figcaption>t_shell_castle1</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -3036px"></b><figcaption>t_shell_castle2</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -3036px"></b><figcaption>t_shell_castle3</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -3036px"></b><figcaption>t_shell_conch</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -3036px"></b><figcaption>t_shell_seat</figcaption></figure>
+<figure title=""><b style="background-position:0px -3168px"></b><figcaption>t_green</figcaption></figure>
+<figure title=""><b style="background-position:-168px -3168px"></b><figcaption>t_arch</figcaption></figure>
+<figure title=""><b style="background-position:-336px -3168px"></b><figcaption>t_wisteria</figcaption></figure>
+<figure title=""><b style="background-position:-504px -3168px"></b><figcaption>t_fountain</figcaption></figure>
+<figure title=""><b style="background-position:-672px -3168px"></b><figcaption>t_bed</figcaption></figure>
+<figure title=""><b style="background-position:-840px -3168px"></b><figcaption>t_bloom_1</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -3168px"></b><figcaption>t_bloom_2</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -3168px"></b><figcaption>t_bloom_3</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -3168px"></b><figcaption>t_bloom_4</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -3168px"></b><figcaption>t_draughts</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -3168px"></b><figcaption>t_playship</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -3168px"></b><figcaption>t_m_swap</figcaption></figure>
+<figure title=""><b style="background-position:0px -3300px"></b><figcaption>t_m_flowers</figcaption></figure>
+<figure title=""><b style="background-position:-168px -3300px"></b><figcaption>t_m_lamp</figcaption></figure>
+<figure title=""><b style="background-position:-336px -3300px"></b><figcaption>t_m_lamp2</figcaption></figure>
+<figure title=""><b style="background-position:-504px -3300px"></b><figcaption>t_m_lamp3</figcaption></figure>
 </div>
 <h2>Empty rooms <i>6</i></h2><p></p><div>
-<figure title=""><b style="background-position:-504px -3300px"></b><figcaption>inside_bedroom</figcaption></figure>
-<figure title=""><b style="background-position:-672px -3300px"></b><figcaption>inside_kitchen</figcaption></figure>
-<figure title=""><b style="background-position:-840px -3300px"></b><figcaption>inside_library</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -3300px"></b><figcaption>inside_greenhouse</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -3300px"></b><figcaption>inside_workshop</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -3300px"></b><figcaption>inside_storeroom</figcaption></figure>
+<figure title=""><b style="background-position:-672px -3300px"></b><figcaption>inside_bedroom</figcaption></figure>
+<figure title=""><b style="background-position:-840px -3300px"></b><figcaption>inside_kitchen</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -3300px"></b><figcaption>inside_library</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -3300px"></b><figcaption>inside_greenhouse</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -3300px"></b><figcaption>inside_workshop</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -3300px"></b><figcaption>inside_storeroom</figcaption></figure>
 </div>
 <h2>Things in the bag <i>58</i></h2><p></p><div>
-<figure title=""><b style="background-position:-1512px -3300px"></b><figcaption>i_radish</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -3300px"></b><figcaption>i_lettuce</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -3300px"></b><figcaption>i_potato</figcaption></figure>
-<figure title=""><b style="background-position:0px -3432px"></b><figcaption>i_pea</figcaption></figure>
-<figure title=""><b style="background-position:-168px -3432px"></b><figcaption>i_tulip</figcaption></figure>
-<figure title=""><b style="background-position:-336px -3432px"></b><figcaption>i_moonbean</figcaption></figure>
-<figure title=""><b style="background-position:-504px -3432px"></b><figcaption>i_cauliflower</figcaption></figure>
-<figure title=""><b style="background-position:-672px -3432px"></b><figcaption>i_berry</figcaption></figure>
-<figure title=""><b style="background-position:-840px -3432px"></b><figcaption>i_egg</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -3432px"></b><figcaption>i_custard</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -3432px"></b><figcaption>i_dew</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -3432px"></b><figcaption>i_omelette</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -3432px"></b><figcaption>i_bake</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -3432px"></b><figcaption>i_s_moonbean</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -3432px"></b><figcaption>i_s_cauliflower</figcaption></figure>
-<figure title=""><b style="background-position:0px -3564px"></b><figcaption>i_s_berry</figcaption></figure>
-<figure title=""><b style="background-position:-168px -3564px"></b><figcaption>i_s_pea</figcaption></figure>
-<figure title=""><b style="background-position:-336px -3564px"></b><figcaption>i_s_tulip</figcaption></figure>
-<figure title=""><b style="background-position:-504px -3564px"></b><figcaption>i_s_radish</figcaption></figure>
-<figure title=""><b style="background-position:-672px -3564px"></b><figcaption>i_s_lettuce</figcaption></figure>
-<figure title=""><b style="background-position:-840px -3564px"></b><figcaption>i_s_potato</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -3564px"></b><figcaption>i_broth</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -3564px"></b><figcaption>i_soup</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -3564px"></b><figcaption>i_peasoup</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -3564px"></b><figcaption>i_stew</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -3564px"></b><figcaption>i_chowder</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -3564px"></b><figcaption>i_salad</figcaption></figure>
-<figure title=""><b style="background-position:0px -3696px"></b><figcaption>i_wood</figcaption></figure>
-<figure title=""><b style="background-position:-168px -3696px"></b><figcaption>i_kelp</figcaption></figure>
-<figure title=""><b style="background-position:-336px -3696px"></b><figcaption>i_scrap</figcaption></figure>
-<figure title=""><b style="background-position:-504px -3696px"></b><figcaption>i_glass</figcaption></figure>
-<figure title=""><b style="background-position:-672px -3696px"></b><figcaption>i_mushroom</figcaption></figure>
-<figure title=""><b style="background-position:-840px -3696px"></b><figcaption>i_clam</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -3696px"></b><figcaption>i_coin</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -3696px"></b><figcaption>i_star</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -3696px"></b><figcaption>i_heart</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -3696px"></b><figcaption>i_hollow</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -3696px"></b><figcaption>i_axe</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -3696px"></b><figcaption>i_log</figcaption></figure>
-<figure title=""><b style="background-position:0px -3828px"></b><figcaption>i_nut</figcaption></figure>
-<figure title=""><b style="background-position:-168px -3828px"></b><figcaption>i_posy</figcaption></figure>
-<figure title=""><b style="background-position:-336px -3828px"></b><figcaption>i_feather</figcaption></figure>
-<figure title=""><b style="background-position:-504px -3828px"></b><figcaption>i_bottle</figcaption></figure>
-<figure title=""><b style="background-position:-672px -3828px"></b><figcaption>i_map</figcaption></figure>
-<figure title=""><b style="background-position:-840px -3828px"></b><figcaption>i_glassfin</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -3828px"></b><figcaption>i_puffcod</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -3828px"></b><figcaption>i_ribbon</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -3828px"></b><figcaption>i_mossback</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -3828px"></b><figcaption>i_eel</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -3828px"></b><figcaption>i_wrasse</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -3828px"></b><figcaption>i_sunsnapper</figcaption></figure>
-<figure title=""><b style="background-position:0px -3960px"></b><figcaption>i_ray</figcaption></figure>
-<figure title=""><b style="background-position:-168px -3960px"></b><figcaption>i_bream</figcaption></figure>
-<figure title=""><b style="background-position:-336px -3960px"></b><figcaption>i_grill</figcaption></figure>
-<figure title=""><b style="background-position:-504px -3960px"></b><figcaption>i_pie</figcaption></figure>
-<figure title=""><b style="background-position:-672px -3960px"></b><figcaption>i_rod</figcaption></figure>
-<figure title=""><b style="background-position:-840px -3960px"></b><figcaption>i_pip</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -3960px"></b><figcaption>i_claw</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -3300px"></b><figcaption>i_radish</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -3300px"></b><figcaption>i_lettuce</figcaption></figure>
+<figure title=""><b style="background-position:0px -3432px"></b><figcaption>i_potato</figcaption></figure>
+<figure title=""><b style="background-position:-168px -3432px"></b><figcaption>i_pea</figcaption></figure>
+<figure title=""><b style="background-position:-336px -3432px"></b><figcaption>i_tulip</figcaption></figure>
+<figure title=""><b style="background-position:-504px -3432px"></b><figcaption>i_moonbean</figcaption></figure>
+<figure title=""><b style="background-position:-672px -3432px"></b><figcaption>i_cauliflower</figcaption></figure>
+<figure title=""><b style="background-position:-840px -3432px"></b><figcaption>i_berry</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -3432px"></b><figcaption>i_egg</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -3432px"></b><figcaption>i_custard</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -3432px"></b><figcaption>i_dew</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -3432px"></b><figcaption>i_omelette</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -3432px"></b><figcaption>i_bake</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -3432px"></b><figcaption>i_s_moonbean</figcaption></figure>
+<figure title=""><b style="background-position:0px -3564px"></b><figcaption>i_s_cauliflower</figcaption></figure>
+<figure title=""><b style="background-position:-168px -3564px"></b><figcaption>i_s_berry</figcaption></figure>
+<figure title=""><b style="background-position:-336px -3564px"></b><figcaption>i_s_pea</figcaption></figure>
+<figure title=""><b style="background-position:-504px -3564px"></b><figcaption>i_s_tulip</figcaption></figure>
+<figure title=""><b style="background-position:-672px -3564px"></b><figcaption>i_s_radish</figcaption></figure>
+<figure title=""><b style="background-position:-840px -3564px"></b><figcaption>i_s_lettuce</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -3564px"></b><figcaption>i_s_potato</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -3564px"></b><figcaption>i_broth</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -3564px"></b><figcaption>i_soup</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -3564px"></b><figcaption>i_peasoup</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -3564px"></b><figcaption>i_stew</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -3564px"></b><figcaption>i_chowder</figcaption></figure>
+<figure title=""><b style="background-position:0px -3696px"></b><figcaption>i_salad</figcaption></figure>
+<figure title=""><b style="background-position:-168px -3696px"></b><figcaption>i_wood</figcaption></figure>
+<figure title=""><b style="background-position:-336px -3696px"></b><figcaption>i_kelp</figcaption></figure>
+<figure title=""><b style="background-position:-504px -3696px"></b><figcaption>i_scrap</figcaption></figure>
+<figure title=""><b style="background-position:-672px -3696px"></b><figcaption>i_glass</figcaption></figure>
+<figure title=""><b style="background-position:-840px -3696px"></b><figcaption>i_mushroom</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -3696px"></b><figcaption>i_clam</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -3696px"></b><figcaption>i_coin</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -3696px"></b><figcaption>i_star</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -3696px"></b><figcaption>i_heart</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -3696px"></b><figcaption>i_hollow</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -3696px"></b><figcaption>i_axe</figcaption></figure>
+<figure title=""><b style="background-position:0px -3828px"></b><figcaption>i_log</figcaption></figure>
+<figure title=""><b style="background-position:-168px -3828px"></b><figcaption>i_nut</figcaption></figure>
+<figure title=""><b style="background-position:-336px -3828px"></b><figcaption>i_posy</figcaption></figure>
+<figure title=""><b style="background-position:-504px -3828px"></b><figcaption>i_feather</figcaption></figure>
+<figure title=""><b style="background-position:-672px -3828px"></b><figcaption>i_bottle</figcaption></figure>
+<figure title=""><b style="background-position:-840px -3828px"></b><figcaption>i_map</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -3828px"></b><figcaption>i_glassfin</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -3828px"></b><figcaption>i_puffcod</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -3828px"></b><figcaption>i_ribbon</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -3828px"></b><figcaption>i_mossback</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -3828px"></b><figcaption>i_eel</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -3828px"></b><figcaption>i_wrasse</figcaption></figure>
+<figure title=""><b style="background-position:0px -3960px"></b><figcaption>i_sunsnapper</figcaption></figure>
+<figure title=""><b style="background-position:-168px -3960px"></b><figcaption>i_ray</figcaption></figure>
+<figure title=""><b style="background-position:-336px -3960px"></b><figcaption>i_bream</figcaption></figure>
+<figure title=""><b style="background-position:-504px -3960px"></b><figcaption>i_grill</figcaption></figure>
+<figure title=""><b style="background-position:-672px -3960px"></b><figcaption>i_pie</figcaption></figure>
+<figure title=""><b style="background-position:-840px -3960px"></b><figcaption>i_rod</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -3960px"></b><figcaption>i_pip</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -3960px"></b><figcaption>i_claw</figcaption></figure>
 </div>
 <h2>Crops, four stages each <i>32</i></h2><p></p><div>
-<figure title=""><b style="background-position:-1176px -3960px"></b><figcaption>p_radish_0</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -3960px"></b><figcaption>p_radish_1</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -3960px"></b><figcaption>p_radish_2</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -3960px"></b><figcaption>p_radish_3</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -3960px"></b><figcaption>p_lettuce_0</figcaption></figure>
-<figure title=""><b style="background-position:0px -4092px"></b><figcaption>p_lettuce_1</figcaption></figure>
-<figure title=""><b style="background-position:-168px -4092px"></b><figcaption>p_lettuce_2</figcaption></figure>
-<figure title=""><b style="background-position:-336px -4092px"></b><figcaption>p_lettuce_3</figcaption></figure>
-<figure title=""><b style="background-position:-504px -4092px"></b><figcaption>p_potato_0</figcaption></figure>
-<figure title=""><b style="background-position:-672px -4092px"></b><figcaption>p_potato_1</figcaption></figure>
-<figure title=""><b style="background-position:-840px -4092px"></b><figcaption>p_potato_2</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -4092px"></b><figcaption>p_potato_3</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -4092px"></b><figcaption>p_pea_0</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -4092px"></b><figcaption>p_pea_1</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -4092px"></b><figcaption>p_pea_2</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -4092px"></b><figcaption>p_pea_3</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -4092px"></b><figcaption>p_tulip_0</figcaption></figure>
-<figure title=""><b style="background-position:0px -4224px"></b><figcaption>p_tulip_1</figcaption></figure>
-<figure title=""><b style="background-position:-168px -4224px"></b><figcaption>p_tulip_2</figcaption></figure>
-<figure title=""><b style="background-position:-336px -4224px"></b><figcaption>p_tulip_3</figcaption></figure>
-<figure title=""><b style="background-position:-504px -4224px"></b><figcaption>p_moonbean_0</figcaption></figure>
-<figure title=""><b style="background-position:-672px -4224px"></b><figcaption>p_moonbean_1</figcaption></figure>
-<figure title=""><b style="background-position:-840px -4224px"></b><figcaption>p_moonbean_2</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -4224px"></b><figcaption>p_moonbean_3</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -4224px"></b><figcaption>p_cauliflower_0</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -4224px"></b><figcaption>p_cauliflower_1</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -4224px"></b><figcaption>p_cauliflower_2</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -4224px"></b><figcaption>p_cauliflower_3</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -4224px"></b><figcaption>p_berry_0</figcaption></figure>
-<figure title=""><b style="background-position:0px -4356px"></b><figcaption>p_berry_1</figcaption></figure>
-<figure title=""><b style="background-position:-168px -4356px"></b><figcaption>p_berry_2</figcaption></figure>
-<figure title=""><b style="background-position:-336px -4356px"></b><figcaption>p_berry_3</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -3960px"></b><figcaption>p_radish_0</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -3960px"></b><figcaption>p_radish_1</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -3960px"></b><figcaption>p_radish_2</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -3960px"></b><figcaption>p_radish_3</figcaption></figure>
+<figure title=""><b style="background-position:0px -4092px"></b><figcaption>p_lettuce_0</figcaption></figure>
+<figure title=""><b style="background-position:-168px -4092px"></b><figcaption>p_lettuce_1</figcaption></figure>
+<figure title=""><b style="background-position:-336px -4092px"></b><figcaption>p_lettuce_2</figcaption></figure>
+<figure title=""><b style="background-position:-504px -4092px"></b><figcaption>p_lettuce_3</figcaption></figure>
+<figure title=""><b style="background-position:-672px -4092px"></b><figcaption>p_potato_0</figcaption></figure>
+<figure title=""><b style="background-position:-840px -4092px"></b><figcaption>p_potato_1</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -4092px"></b><figcaption>p_potato_2</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -4092px"></b><figcaption>p_potato_3</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -4092px"></b><figcaption>p_pea_0</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -4092px"></b><figcaption>p_pea_1</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -4092px"></b><figcaption>p_pea_2</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -4092px"></b><figcaption>p_pea_3</figcaption></figure>
+<figure title=""><b style="background-position:0px -4224px"></b><figcaption>p_tulip_0</figcaption></figure>
+<figure title=""><b style="background-position:-168px -4224px"></b><figcaption>p_tulip_1</figcaption></figure>
+<figure title=""><b style="background-position:-336px -4224px"></b><figcaption>p_tulip_2</figcaption></figure>
+<figure title=""><b style="background-position:-504px -4224px"></b><figcaption>p_tulip_3</figcaption></figure>
+<figure title=""><b style="background-position:-672px -4224px"></b><figcaption>p_moonbean_0</figcaption></figure>
+<figure title=""><b style="background-position:-840px -4224px"></b><figcaption>p_moonbean_1</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -4224px"></b><figcaption>p_moonbean_2</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -4224px"></b><figcaption>p_moonbean_3</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -4224px"></b><figcaption>p_cauliflower_0</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -4224px"></b><figcaption>p_cauliflower_1</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -4224px"></b><figcaption>p_cauliflower_2</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -4224px"></b><figcaption>p_cauliflower_3</figcaption></figure>
+<figure title=""><b style="background-position:0px -4356px"></b><figcaption>p_berry_0</figcaption></figure>
+<figure title=""><b style="background-position:-168px -4356px"></b><figcaption>p_berry_1</figcaption></figure>
+<figure title=""><b style="background-position:-336px -4356px"></b><figcaption>p_berry_2</figcaption></figure>
+<figure title=""><b style="background-position:-504px -4356px"></b><figcaption>p_berry_3</figcaption></figure>
 </div>
 <h2>Out of doors <i>12</i></h2><p></p><div>
-<figure title=""><b style="background-position:-504px -4356px"></b><figcaption>o_crate</figcaption></figure>
-<figure title=""><b style="background-position:-672px -4356px"></b><figcaption>o_tarp</figcaption></figure>
-<figure title=""><b style="background-position:-840px -4356px"></b><figcaption>o_boards</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -4356px"></b><figcaption>o_stall_open</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -4356px"></b><figcaption>o_stall_shut</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -4356px"></b><figcaption>o_cl4</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -4356px"></b><figcaption>o_cl6</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -4356px"></b><figcaption>o_cl7</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -4356px"></b><figcaption>o_cl8</figcaption></figure>
-<figure title=""><b style="background-position:0px -4488px"></b><figcaption>o_moon</figcaption></figure>
-<figure title=""><b style="background-position:-168px -4488px"></b><figcaption>o_reeds1</figcaption></figure>
-<figure title=""><b style="background-position:-336px -4488px"></b><figcaption>o_reeds2</figcaption></figure>
+<figure title=""><b style="background-position:-672px -4356px"></b><figcaption>o_crate</figcaption></figure>
+<figure title=""><b style="background-position:-840px -4356px"></b><figcaption>o_tarp</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -4356px"></b><figcaption>o_boards</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -4356px"></b><figcaption>o_stall_open</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -4356px"></b><figcaption>o_stall_shut</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -4356px"></b><figcaption>o_cl4</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -4356px"></b><figcaption>o_cl6</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -4356px"></b><figcaption>o_cl7</figcaption></figure>
+<figure title=""><b style="background-position:0px -4488px"></b><figcaption>o_cl8</figcaption></figure>
+<figure title=""><b style="background-position:-168px -4488px"></b><figcaption>o_moon</figcaption></figure>
+<figure title=""><b style="background-position:-336px -4488px"></b><figcaption>o_reeds1</figcaption></figure>
+<figure title=""><b style="background-position:-504px -4488px"></b><figcaption>o_reeds2</figcaption></figure>
 </div>
 <h2>Creatures of sky and sea <i>16</i></h2><p></p><div>
-<figure title=""><b style="background-position:-504px -4488px"></b><figcaption>w_gull_up</figcaption></figure>
-<figure title=""><b style="background-position:-672px -4488px"></b><figcaption>w_gull_mid</figcaption></figure>
-<figure title=""><b style="background-position:-840px -4488px"></b><figcaption>w_gull_down</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -4488px"></b><figcaption>w_gull_sit</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -4488px"></b><figcaption>w_fish</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -4488px"></b><figcaption>w_dolphin</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -4488px"></b><figcaption>w_turtle</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -4488px"></b><figcaption>w_sail</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -4488px"></b><figcaption>w_pigeon</figcaption></figure>
-<figure title=""><b style="background-position:0px -4620px"></b><figcaption>w_pigeon_peck</figcaption></figure>
-<figure title=""><b style="background-position:-168px -4620px"></b><figcaption>w_pigeon_up</figcaption></figure>
-<figure title=""><b style="background-position:-336px -4620px"></b><figcaption>w_pigeon_down</figcaption></figure>
-<figure title=""><b style="background-position:-504px -4620px"></b><figcaption>w_leaf_a</figcaption></figure>
-<figure title=""><b style="background-position:-672px -4620px"></b><figcaption>w_leaf_b</figcaption></figure>
-<figure title=""><b style="background-position:-840px -4620px"></b><figcaption>w_buoy</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -4620px"></b><figcaption>w_buoy_lit</figcaption></figure>
+<figure title=""><b style="background-position:-672px -4488px"></b><figcaption>w_gull_up</figcaption></figure>
+<figure title=""><b style="background-position:-840px -4488px"></b><figcaption>w_gull_mid</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -4488px"></b><figcaption>w_gull_down</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -4488px"></b><figcaption>w_gull_sit</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -4488px"></b><figcaption>w_fish</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -4488px"></b><figcaption>w_dolphin</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -4488px"></b><figcaption>w_turtle</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -4488px"></b><figcaption>w_sail</figcaption></figure>
+<figure title=""><b style="background-position:0px -4620px"></b><figcaption>w_pigeon</figcaption></figure>
+<figure title=""><b style="background-position:-168px -4620px"></b><figcaption>w_pigeon_peck</figcaption></figure>
+<figure title=""><b style="background-position:-336px -4620px"></b><figcaption>w_pigeon_up</figcaption></figure>
+<figure title=""><b style="background-position:-504px -4620px"></b><figcaption>w_pigeon_down</figcaption></figure>
+<figure title=""><b style="background-position:-672px -4620px"></b><figcaption>w_leaf_a</figcaption></figure>
+<figure title=""><b style="background-position:-840px -4620px"></b><figcaption>w_leaf_b</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -4620px"></b><figcaption>w_buoy</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -4620px"></b><figcaption>w_buoy_lit</figcaption></figure>
 </div>
 <h2>Pip <i>50</i></h2><p></p><div>
-<figure title=""><b style="background-position:-1176px -4620px"></b><figcaption>c_dark</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -4620px"></b><figcaption>c_lit</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -4620px"></b><figcaption>c_claw</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -4620px"></b><figcaption>c_leg</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -4620px"></b><figcaption>c_eye</figcaption></figure>
-<figure title=""><b style="background-position:0px -4752px"></b><figcaption>c_dandelion_body</figcaption></figure>
-<figure title=""><b style="background-position:-168px -4752px"></b><figcaption>c_dandelion_puff</figcaption></figure>
-<figure title=""><b style="background-position:-336px -4752px"></b><figcaption>c_dandelion_head</figcaption></figure>
-<figure title=""><b style="background-position:-504px -4752px"></b><figcaption>c_dandelion_wing</figcaption></figure>
-<figure title=""><b style="background-position:-672px -4752px"></b><figcaption>c_dandelion_leg</figcaption></figure>
-<figure title=""><b style="background-position:-840px -4752px"></b><figcaption>c_biscuit_body</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -4752px"></b><figcaption>c_biscuit_puff</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -4752px"></b><figcaption>c_biscuit_head</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -4752px"></b><figcaption>c_biscuit_wing</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -4752px"></b><figcaption>c_biscuit_leg</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -4752px"></b><figcaption>c_fog_body</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -4752px"></b><figcaption>c_fog_puff</figcaption></figure>
-<figure title=""><b style="background-position:0px -4884px"></b><figcaption>c_fog_head</figcaption></figure>
-<figure title=""><b style="background-position:-168px -4884px"></b><figcaption>c_fog_wing</figcaption></figure>
-<figure title=""><b style="background-position:-336px -4884px"></b><figcaption>c_fog_leg</figcaption></figure>
-<figure title=""><b style="background-position:-504px -4884px"></b><figcaption>c_cat_ginger_body</figcaption></figure>
-<figure title=""><b style="background-position:-672px -4884px"></b><figcaption>c_cat_ginger_sit</figcaption></figure>
-<figure title=""><b style="background-position:-840px -4884px"></b><figcaption>c_cat_ginger_curl</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -4884px"></b><figcaption>c_cat_ginger_head</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -4884px"></b><figcaption>c_cat_ginger_leg</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -4884px"></b><figcaption>c_cat_ginger_tail</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -4884px"></b><figcaption>c_cat_smoke_body</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -4884px"></b><figcaption>c_cat_smoke_sit</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -4884px"></b><figcaption>c_cat_smoke_curl</figcaption></figure>
-<figure title=""><b style="background-position:0px -5016px"></b><figcaption>c_cat_smoke_head</figcaption></figure>
-<figure title=""><b style="background-position:-168px -5016px"></b><figcaption>c_cat_smoke_leg</figcaption></figure>
-<figure title=""><b style="background-position:-336px -5016px"></b><figcaption>c_cat_smoke_tail</figcaption></figure>
-<figure title=""><b style="background-position:-504px -5016px"></b><figcaption>c_cat_calico_body</figcaption></figure>
-<figure title=""><b style="background-position:-672px -5016px"></b><figcaption>c_cat_calico_sit</figcaption></figure>
-<figure title=""><b style="background-position:-840px -5016px"></b><figcaption>c_cat_calico_curl</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -5016px"></b><figcaption>c_cat_calico_head</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -5016px"></b><figcaption>c_cat_calico_leg</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -5016px"></b><figcaption>c_cat_calico_tail</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -5016px"></b><figcaption>c_cat_ink_body</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -5016px"></b><figcaption>c_cat_ink_sit</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -5016px"></b><figcaption>c_cat_ink_curl</figcaption></figure>
-<figure title=""><b style="background-position:0px -5148px"></b><figcaption>c_cat_ink_head</figcaption></figure>
-<figure title=""><b style="background-position:-168px -5148px"></b><figcaption>c_cat_ink_leg</figcaption></figure>
-<figure title=""><b style="background-position:-336px -5148px"></b><figcaption>c_cat_ink_tail</figcaption></figure>
-<figure title=""><b style="background-position:-504px -5148px"></b><figcaption>c_cat_shade_body</figcaption></figure>
-<figure title=""><b style="background-position:-672px -5148px"></b><figcaption>c_cat_shade_sit</figcaption></figure>
-<figure title=""><b style="background-position:-840px -5148px"></b><figcaption>c_cat_shade_curl</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -5148px"></b><figcaption>c_cat_shade_head</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -5148px"></b><figcaption>c_cat_shade_leg</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -5148px"></b><figcaption>c_cat_shade_tail</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -4620px"></b><figcaption>c_dark</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -4620px"></b><figcaption>c_lit</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -4620px"></b><figcaption>c_claw</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -4620px"></b><figcaption>c_leg</figcaption></figure>
+<figure title=""><b style="background-position:0px -4752px"></b><figcaption>c_eye</figcaption></figure>
+<figure title=""><b style="background-position:-168px -4752px"></b><figcaption>c_dandelion_body</figcaption></figure>
+<figure title=""><b style="background-position:-336px -4752px"></b><figcaption>c_dandelion_puff</figcaption></figure>
+<figure title=""><b style="background-position:-504px -4752px"></b><figcaption>c_dandelion_head</figcaption></figure>
+<figure title=""><b style="background-position:-672px -4752px"></b><figcaption>c_dandelion_wing</figcaption></figure>
+<figure title=""><b style="background-position:-840px -4752px"></b><figcaption>c_dandelion_leg</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -4752px"></b><figcaption>c_biscuit_body</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -4752px"></b><figcaption>c_biscuit_puff</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -4752px"></b><figcaption>c_biscuit_head</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -4752px"></b><figcaption>c_biscuit_wing</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -4752px"></b><figcaption>c_biscuit_leg</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -4752px"></b><figcaption>c_fog_body</figcaption></figure>
+<figure title=""><b style="background-position:0px -4884px"></b><figcaption>c_fog_puff</figcaption></figure>
+<figure title=""><b style="background-position:-168px -4884px"></b><figcaption>c_fog_head</figcaption></figure>
+<figure title=""><b style="background-position:-336px -4884px"></b><figcaption>c_fog_wing</figcaption></figure>
+<figure title=""><b style="background-position:-504px -4884px"></b><figcaption>c_fog_leg</figcaption></figure>
+<figure title=""><b style="background-position:-672px -4884px"></b><figcaption>c_cat_ginger_body</figcaption></figure>
+<figure title=""><b style="background-position:-840px -4884px"></b><figcaption>c_cat_ginger_sit</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -4884px"></b><figcaption>c_cat_ginger_curl</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -4884px"></b><figcaption>c_cat_ginger_head</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -4884px"></b><figcaption>c_cat_ginger_leg</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -4884px"></b><figcaption>c_cat_ginger_tail</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -4884px"></b><figcaption>c_cat_smoke_body</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -4884px"></b><figcaption>c_cat_smoke_sit</figcaption></figure>
+<figure title=""><b style="background-position:0px -5016px"></b><figcaption>c_cat_smoke_curl</figcaption></figure>
+<figure title=""><b style="background-position:-168px -5016px"></b><figcaption>c_cat_smoke_head</figcaption></figure>
+<figure title=""><b style="background-position:-336px -5016px"></b><figcaption>c_cat_smoke_leg</figcaption></figure>
+<figure title=""><b style="background-position:-504px -5016px"></b><figcaption>c_cat_smoke_tail</figcaption></figure>
+<figure title=""><b style="background-position:-672px -5016px"></b><figcaption>c_cat_calico_body</figcaption></figure>
+<figure title=""><b style="background-position:-840px -5016px"></b><figcaption>c_cat_calico_sit</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -5016px"></b><figcaption>c_cat_calico_curl</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -5016px"></b><figcaption>c_cat_calico_head</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -5016px"></b><figcaption>c_cat_calico_leg</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -5016px"></b><figcaption>c_cat_calico_tail</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -5016px"></b><figcaption>c_cat_ink_body</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -5016px"></b><figcaption>c_cat_ink_sit</figcaption></figure>
+<figure title=""><b style="background-position:0px -5148px"></b><figcaption>c_cat_ink_curl</figcaption></figure>
+<figure title=""><b style="background-position:-168px -5148px"></b><figcaption>c_cat_ink_head</figcaption></figure>
+<figure title=""><b style="background-position:-336px -5148px"></b><figcaption>c_cat_ink_leg</figcaption></figure>
+<figure title=""><b style="background-position:-504px -5148px"></b><figcaption>c_cat_ink_tail</figcaption></figure>
+<figure title=""><b style="background-position:-672px -5148px"></b><figcaption>c_cat_shade_body</figcaption></figure>
+<figure title=""><b style="background-position:-840px -5148px"></b><figcaption>c_cat_shade_sit</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -5148px"></b><figcaption>c_cat_shade_curl</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -5148px"></b><figcaption>c_cat_shade_head</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -5148px"></b><figcaption>c_cat_shade_leg</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -5148px"></b><figcaption>c_cat_shade_tail</figcaption></figure>
 </div>
 <h2>Signs <i>25</i></h2><p></p><div>
-<figure title=""><b style="background-position:-1512px -5148px"></b><figcaption>u_bag</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -5148px"></b><figcaption>u_menu</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -5148px"></b><figcaption>u_book</figcaption></figure>
-<figure title=""><b style="background-position:0px -5280px"></b><figcaption>u_map</figcaption></figure>
-<figure title=""><b style="background-position:-168px -5280px"></b><figcaption>u_house</figcaption></figure>
-<figure title=""><b style="background-position:-336px -5280px"></b><figcaption>u_chair</figcaption></figure>
-<figure title=""><b style="background-position:-504px -5280px"></b><figcaption>u_full</figcaption></figure>
-<figure title=""><b style="background-position:-672px -5280px"></b><figcaption>u_help</figcaption></figure>
-<figure title=""><b style="background-position:-840px -5280px"></b><figcaption>u_anchor</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -5280px"></b><figcaption>u_step</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -5280px"></b><figcaption>u_crate</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -5280px"></b><figcaption>u_undo</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -5280px"></b><figcaption>u_turn</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -5280px"></b><figcaption>u_check</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -5280px"></b><figcaption>u_cross</figcaption></figure>
-<figure title=""><b style="background-position:0px -5412px"></b><figcaption>u_more</figcaption></figure>
-<figure title=""><b style="background-position:-168px -5412px"></b><figcaption>u_cup</figcaption></figure>
-<figure title=""><b style="background-position:-336px -5412px"></b><figcaption>u_hull</figcaption></figure>
-<figure title=""><b style="background-position:-504px -5412px"></b><figcaption>u_boat</figcaption></figure>
-<figure title=""><b style="background-position:-672px -5412px"></b><figcaption>u_reset</figcaption></figure>
-<figure title=""><b style="background-position:-840px -5412px"></b><figcaption>u_sand</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -5412px"></b><figcaption>u_sound</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -5412px"></b><figcaption>u_soft</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -5412px"></b><figcaption>u_mute</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -5412px"></b><figcaption>u_gear</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -5148px"></b><figcaption>u_bag</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -5148px"></b><figcaption>u_menu</figcaption></figure>
+<figure title=""><b style="background-position:0px -5280px"></b><figcaption>u_book</figcaption></figure>
+<figure title=""><b style="background-position:-168px -5280px"></b><figcaption>u_map</figcaption></figure>
+<figure title=""><b style="background-position:-336px -5280px"></b><figcaption>u_house</figcaption></figure>
+<figure title=""><b style="background-position:-504px -5280px"></b><figcaption>u_chair</figcaption></figure>
+<figure title=""><b style="background-position:-672px -5280px"></b><figcaption>u_full</figcaption></figure>
+<figure title=""><b style="background-position:-840px -5280px"></b><figcaption>u_help</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -5280px"></b><figcaption>u_anchor</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -5280px"></b><figcaption>u_step</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -5280px"></b><figcaption>u_crate</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -5280px"></b><figcaption>u_undo</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -5280px"></b><figcaption>u_turn</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -5280px"></b><figcaption>u_check</figcaption></figure>
+<figure title=""><b style="background-position:0px -5412px"></b><figcaption>u_cross</figcaption></figure>
+<figure title=""><b style="background-position:-168px -5412px"></b><figcaption>u_more</figcaption></figure>
+<figure title=""><b style="background-position:-336px -5412px"></b><figcaption>u_cup</figcaption></figure>
+<figure title=""><b style="background-position:-504px -5412px"></b><figcaption>u_hull</figcaption></figure>
+<figure title=""><b style="background-position:-672px -5412px"></b><figcaption>u_boat</figcaption></figure>
+<figure title=""><b style="background-position:-840px -5412px"></b><figcaption>u_reset</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -5412px"></b><figcaption>u_sand</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -5412px"></b><figcaption>u_sound</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -5412px"></b><figcaption>u_soft</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -5412px"></b><figcaption>u_mute</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -5412px"></b><figcaption>u_gear</figcaption></figure>
 </div>
 <h2>Frames <i>7</i></h2><p></p><div>
-<figure title=""><b style="background-position:-1680px -5412px"></b><figcaption>n_sign</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -5412px"></b><figcaption>n_disc</figcaption></figure>
-<figure title=""><b style="background-position:0px -5544px"></b><figcaption>n_watch</figcaption></figure>
-<figure title=""><b style="background-position:-168px -5544px"></b><figcaption>n_slot</figcaption></figure>
-<figure title=""><b style="background-position:-336px -5544px"></b><figcaption>n_button</figcaption></figure>
-<figure title=""><b style="background-position:-504px -5544px"></b><figcaption>n_go</figcaption></figure>
-<figure title=""><b style="background-position:-672px -5544px"></b><figcaption>n_chart</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -5412px"></b><figcaption>n_sign</figcaption></figure>
+<figure title=""><b style="background-position:0px -5544px"></b><figcaption>n_disc</figcaption></figure>
+<figure title=""><b style="background-position:-168px -5544px"></b><figcaption>n_watch</figcaption></figure>
+<figure title=""><b style="background-position:-336px -5544px"></b><figcaption>n_slot</figcaption></figure>
+<figure title=""><b style="background-position:-504px -5544px"></b><figcaption>n_button</figcaption></figure>
+<figure title=""><b style="background-position:-672px -5544px"></b><figcaption>n_go</figcaption></figure>
+<figure title=""><b style="background-position:-840px -5544px"></b><figcaption>n_chart</figcaption></figure>
 </div>
-<h2>Furniture and things <i>92</i></h2><p></p><div>
-<figure title=""><b style="background-position:-840px -5544px"></b><figcaption>bed</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -5544px"></b><figcaption>books</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -5544px"></b><figcaption>bookcase</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -5544px"></b><figcaption>nightstand</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -5544px"></b><figcaption>counter</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -5544px"></b><figcaption>rack</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -5544px"></b><figcaption>desk</figcaption></figure>
-<figure title=""><b style="background-position:0px -5676px"></b><figcaption>workbench</figcaption></figure>
-<figure title=""><b style="background-position:-168px -5676px"></b><figcaption>table</figcaption></figure>
-<figure title=""><b style="background-position:-336px -5676px"></b><figcaption>jarshelf</figcaption></figure>
-<figure title=""><b style="background-position:-504px -5676px"></b><figcaption>jars</figcaption></figure>
-<figure title="a board: grain follows the long side, corners slightly off, fine veins"><b style="background-position:-672px -5676px"></b><figcaption>plank</figcaption></figure>
-<figure title=""><b style="background-position:-840px -5676px"></b><figcaption>bigcrate</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -5676px"></b><figcaption>smallcrate</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -5676px"></b><figcaption>rugR</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -5676px"></b><figcaption>rugT</figcaption></figure>
-<figure title="x, y, w, h: the glass. A deep frame, bars, a ledge on brackets"><b style="background-position:-1512px -5676px"></b><figcaption>window</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -5676px"></b><figcaption>winK</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -5676px"></b><figcaption>winB</figcaption></figure>
-<figure title=""><b style="background-position:0px -5808px"></b><figcaption>chair</figcaption></figure>
-<figure title=""><b style="background-position:-168px -5808px"></b><figcaption>stool</figcaption></figure>
-<figure title=""><b style="background-position:-336px -5808px"></b><figcaption>armchair</figcaption></figure>
-<figure title=""><b style="background-position:-504px -5808px"></b><figcaption>bench</figcaption></figure>
-<figure title=""><b style="background-position:-672px -5808px"></b><figcaption>deckchair</figcaption></figure>
-<figure title=""><b style="background-position:-840px -5808px"></b><figcaption>tablelamp</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -5808px"></b><figcaption>floorlamp</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -5808px"></b><figcaption>hanglamp</figcaption></figure>
-<figure title="a wall lantern by day: iron and clear glass, not lit. (x, y): the middle of its glass. At night the game lights it"><b style="background-position:-1344px -5808px"></b><figcaption>lantern</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -5808px"></b><figcaption>longbench</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -5808px"></b><figcaption>hookshelf</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -5808px"></b><figcaption>birdhouse</figcaption></figure>
-<figure title=""><b style="background-position:0px -5940px"></b><figcaption>stove</figcaption></figure>
-<figure title=""><b style="background-position:-168px -5940px"></b><figcaption>hood</figcaption></figure>
-<figure title=""><b style="background-position:-336px -5940px"></b><figcaption>pans</figcaption></figure>
-<figure title=""><b style="background-position:-504px -5940px"></b><figcaption>crock</figcaption></figure>
-<figure title=""><b style="background-position:-672px -5940px"></b><figcaption>bread</figcaption></figure>
-<figure title=""><b style="background-position:-840px -5940px"></b><figcaption>fruit</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -5940px"></b><figcaption>kettle</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -5940px"></b><figcaption>herbs</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -5940px"></b><figcaption>candle</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -5940px"></b><figcaption>map</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -5940px"></b><figcaption>globe</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -5940px"></b><figcaption>clock</figcaption></figure>
-<figure title=""><b style="background-position:0px -6072px"></b><figcaption>openbook</figcaption></figure>
-<figure title=""><b style="background-position:-168px -6072px"></b><figcaption>painting</figcaption></figure>
-<figure title=""><b style="background-position:-336px -6072px"></b><figcaption>bigplant</figcaption></figure>
-<figure title=""><b style="background-position:-504px -6072px"></b><figcaption>smallplant</figcaption></figure>
-<figure title=""><b style="background-position:-672px -6072px"></b><figcaption>tree</figcaption></figure>
-<figure title=""><b style="background-position:-840px -6072px"></b><figcaption>flowerbox</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -6072px"></b><figcaption>vase</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -6072px"></b><figcaption>trough</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -6072px"></b><figcaption>can</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -6072px"></b><figcaption>toolboard</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -6072px"></b><figcaption>toolbox</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -6072px"></b><figcaption>blueprint</figcaption></figure>
-<figure title=""><b style="background-position:0px -6204px"></b><figcaption>barrel</figcaption></figure>
-<figure title=""><b style="background-position:-168px -6204px"></b><figcaption>ring</figcaption></figure>
-<figure title=""><b style="background-position:-336px -6204px"></b><figcaption>basket</figcaption></figure>
-<figure title=""><b style="background-position:-504px -6204px"></b><figcaption>telescope</figcaption></figure>
-<figure title=""><b style="background-position:-672px -6204px"></b><figcaption>wreck</figcaption></figure>
-<figure title=""><b style="background-position:-840px -6204px"></b><figcaption>cobweb</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -6204px"></b><figcaption>chair_driftwood</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -6204px"></b><figcaption>stool_driftwood</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -6204px"></b><figcaption>table_driftwood</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -6204px"></b><figcaption>desk_driftwood</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -6204px"></b><figcaption>nightstand_driftwood</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -6204px"></b><figcaption>bookcase_driftwood</figcaption></figure>
-<figure title=""><b style="background-position:0px -6336px"></b><figcaption>bench_driftwood</figcaption></figure>
-<figure title=""><b style="background-position:-168px -6336px"></b><figcaption>bed_driftwood</figcaption></figure>
-<figure title=""><b style="background-position:-336px -6336px"></b><figcaption>tablelamp_driftwood</figcaption></figure>
-<figure title=""><b style="background-position:-504px -6336px"></b><figcaption>rug_driftwood</figcaption></figure>
-<figure title=""><b style="background-position:-672px -6336px"></b><figcaption>chair_captain</figcaption></figure>
-<figure title=""><b style="background-position:-840px -6336px"></b><figcaption>stool_captain</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -6336px"></b><figcaption>table_captain</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -6336px"></b><figcaption>desk_captain</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -6336px"></b><figcaption>nightstand_captain</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -6336px"></b><figcaption>bookcase_captain</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -6336px"></b><figcaption>bench_captain</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -6336px"></b><figcaption>bed_captain</figcaption></figure>
-<figure title=""><b style="background-position:0px -6468px"></b><figcaption>tablelamp_captain</figcaption></figure>
-<figure title=""><b style="background-position:-168px -6468px"></b><figcaption>rug_captain</figcaption></figure>
-<figure title=""><b style="background-position:-336px -6468px"></b><figcaption>chair_cottage</figcaption></figure>
-<figure title=""><b style="background-position:-504px -6468px"></b><figcaption>stool_cottage</figcaption></figure>
-<figure title=""><b style="background-position:-672px -6468px"></b><figcaption>table_cottage</figcaption></figure>
-<figure title=""><b style="background-position:-840px -6468px"></b><figcaption>desk_cottage</figcaption></figure>
-<figure title=""><b style="background-position:-1008px -6468px"></b><figcaption>nightstand_cottage</figcaption></figure>
-<figure title=""><b style="background-position:-1176px -6468px"></b><figcaption>bookcase_cottage</figcaption></figure>
-<figure title=""><b style="background-position:-1344px -6468px"></b><figcaption>bench_cottage</figcaption></figure>
-<figure title=""><b style="background-position:-1512px -6468px"></b><figcaption>bed_cottage</figcaption></figure>
-<figure title=""><b style="background-position:-1680px -6468px"></b><figcaption>tablelamp_cottage</figcaption></figure>
-<figure title=""><b style="background-position:-1848px -6468px"></b><figcaption>rug_cottage</figcaption></figure>
-<figure title=""><b style="background-position:0px -6600px"></b><figcaption>pippot</figcaption></figure>
+<h2>Furniture and things <i>97</i></h2><p></p><div>
+<figure title=""><b style="background-position:-1008px -5544px"></b><figcaption>bed</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -5544px"></b><figcaption>books</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -5544px"></b><figcaption>bookcase</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -5544px"></b><figcaption>nightstand</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -5544px"></b><figcaption>counter</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -5544px"></b><figcaption>rack</figcaption></figure>
+<figure title=""><b style="background-position:0px -5676px"></b><figcaption>desk</figcaption></figure>
+<figure title=""><b style="background-position:-168px -5676px"></b><figcaption>workbench</figcaption></figure>
+<figure title=""><b style="background-position:-336px -5676px"></b><figcaption>table</figcaption></figure>
+<figure title=""><b style="background-position:-504px -5676px"></b><figcaption>jarshelf</figcaption></figure>
+<figure title=""><b style="background-position:-672px -5676px"></b><figcaption>jars</figcaption></figure>
+<figure title="a board: grain follows the long side, corners slightly off, fine veins"><b style="background-position:-840px -5676px"></b><figcaption>plank</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -5676px"></b><figcaption>bigcrate</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -5676px"></b><figcaption>smallcrate</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -5676px"></b><figcaption>rugR</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -5676px"></b><figcaption>rugT</figcaption></figure>
+<figure title="x, y, w, h: the glass. A deep frame, bars, a ledge on brackets"><b style="background-position:-1680px -5676px"></b><figcaption>window</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -5676px"></b><figcaption>winK</figcaption></figure>
+<figure title=""><b style="background-position:0px -5808px"></b><figcaption>winB</figcaption></figure>
+<figure title=""><b style="background-position:-168px -5808px"></b><figcaption>chair</figcaption></figure>
+<figure title=""><b style="background-position:-336px -5808px"></b><figcaption>stool</figcaption></figure>
+<figure title=""><b style="background-position:-504px -5808px"></b><figcaption>armchair</figcaption></figure>
+<figure title=""><b style="background-position:-672px -5808px"></b><figcaption>bench</figcaption></figure>
+<figure title=""><b style="background-position:-840px -5808px"></b><figcaption>deckchair</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -5808px"></b><figcaption>tablelamp</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -5808px"></b><figcaption>floorlamp</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -5808px"></b><figcaption>hanglamp</figcaption></figure>
+<figure title="a wall lantern by day: iron and clear glass, not lit. (x, y): the middle of its glass. At night the game lights it"><b style="background-position:-1512px -5808px"></b><figcaption>lantern</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -5808px"></b><figcaption>lampion1</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -5808px"></b><figcaption>lampion2</figcaption></figure>
+<figure title=""><b style="background-position:0px -5940px"></b><figcaption>lampion3</figcaption></figure>
+<figure title=""><b style="background-position:-168px -5940px"></b><figcaption>lampstring</figcaption></figure>
+<figure title=""><b style="background-position:-336px -5940px"></b><figcaption>longbench</figcaption></figure>
+<figure title=""><b style="background-position:-504px -5940px"></b><figcaption>hookshelf</figcaption></figure>
+<figure title=""><b style="background-position:-672px -5940px"></b><figcaption>pegs</figcaption></figure>
+<figure title=""><b style="background-position:-840px -5940px"></b><figcaption>birdhouse</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -5940px"></b><figcaption>stove</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -5940px"></b><figcaption>hood</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -5940px"></b><figcaption>pans</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -5940px"></b><figcaption>crock</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -5940px"></b><figcaption>bread</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -5940px"></b><figcaption>fruit</figcaption></figure>
+<figure title=""><b style="background-position:0px -6072px"></b><figcaption>kettle</figcaption></figure>
+<figure title=""><b style="background-position:-168px -6072px"></b><figcaption>herbs</figcaption></figure>
+<figure title=""><b style="background-position:-336px -6072px"></b><figcaption>candle</figcaption></figure>
+<figure title=""><b style="background-position:-504px -6072px"></b><figcaption>map</figcaption></figure>
+<figure title=""><b style="background-position:-672px -6072px"></b><figcaption>globe</figcaption></figure>
+<figure title=""><b style="background-position:-840px -6072px"></b><figcaption>clock</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -6072px"></b><figcaption>openbook</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -6072px"></b><figcaption>painting</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -6072px"></b><figcaption>bigplant</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -6072px"></b><figcaption>smallplant</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -6072px"></b><figcaption>tree</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -6072px"></b><figcaption>flowerbox</figcaption></figure>
+<figure title=""><b style="background-position:0px -6204px"></b><figcaption>vase</figcaption></figure>
+<figure title=""><b style="background-position:-168px -6204px"></b><figcaption>trough</figcaption></figure>
+<figure title=""><b style="background-position:-336px -6204px"></b><figcaption>can</figcaption></figure>
+<figure title=""><b style="background-position:-504px -6204px"></b><figcaption>toolboard</figcaption></figure>
+<figure title=""><b style="background-position:-672px -6204px"></b><figcaption>toolbox</figcaption></figure>
+<figure title=""><b style="background-position:-840px -6204px"></b><figcaption>blueprint</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -6204px"></b><figcaption>barrel</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -6204px"></b><figcaption>ring</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -6204px"></b><figcaption>basket</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -6204px"></b><figcaption>telescope</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -6204px"></b><figcaption>wreck</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -6204px"></b><figcaption>cobweb</figcaption></figure>
+<figure title=""><b style="background-position:0px -6336px"></b><figcaption>chair_driftwood</figcaption></figure>
+<figure title=""><b style="background-position:-168px -6336px"></b><figcaption>stool_driftwood</figcaption></figure>
+<figure title=""><b style="background-position:-336px -6336px"></b><figcaption>table_driftwood</figcaption></figure>
+<figure title=""><b style="background-position:-504px -6336px"></b><figcaption>desk_driftwood</figcaption></figure>
+<figure title=""><b style="background-position:-672px -6336px"></b><figcaption>nightstand_driftwood</figcaption></figure>
+<figure title=""><b style="background-position:-840px -6336px"></b><figcaption>bookcase_driftwood</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -6336px"></b><figcaption>bench_driftwood</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -6336px"></b><figcaption>bed_driftwood</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -6336px"></b><figcaption>tablelamp_driftwood</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -6336px"></b><figcaption>rug_driftwood</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -6336px"></b><figcaption>chair_captain</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -6336px"></b><figcaption>stool_captain</figcaption></figure>
+<figure title=""><b style="background-position:0px -6468px"></b><figcaption>table_captain</figcaption></figure>
+<figure title=""><b style="background-position:-168px -6468px"></b><figcaption>desk_captain</figcaption></figure>
+<figure title=""><b style="background-position:-336px -6468px"></b><figcaption>nightstand_captain</figcaption></figure>
+<figure title=""><b style="background-position:-504px -6468px"></b><figcaption>bookcase_captain</figcaption></figure>
+<figure title=""><b style="background-position:-672px -6468px"></b><figcaption>bench_captain</figcaption></figure>
+<figure title=""><b style="background-position:-840px -6468px"></b><figcaption>bed_captain</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -6468px"></b><figcaption>tablelamp_captain</figcaption></figure>
+<figure title=""><b style="background-position:-1176px -6468px"></b><figcaption>rug_captain</figcaption></figure>
+<figure title=""><b style="background-position:-1344px -6468px"></b><figcaption>chair_cottage</figcaption></figure>
+<figure title=""><b style="background-position:-1512px -6468px"></b><figcaption>stool_cottage</figcaption></figure>
+<figure title=""><b style="background-position:-1680px -6468px"></b><figcaption>table_cottage</figcaption></figure>
+<figure title=""><b style="background-position:-1848px -6468px"></b><figcaption>desk_cottage</figcaption></figure>
+<figure title=""><b style="background-position:0px -6600px"></b><figcaption>nightstand_cottage</figcaption></figure>
+<figure title=""><b style="background-position:-168px -6600px"></b><figcaption>bookcase_cottage</figcaption></figure>
+<figure title=""><b style="background-position:-336px -6600px"></b><figcaption>bench_cottage</figcaption></figure>
+<figure title=""><b style="background-position:-504px -6600px"></b><figcaption>bed_cottage</figcaption></figure>
+<figure title=""><b style="background-position:-672px -6600px"></b><figcaption>tablelamp_cottage</figcaption></figure>
+<figure title=""><b style="background-position:-840px -6600px"></b><figcaption>rug_cottage</figcaption></figure>
+<figure title=""><b style="background-position:-1008px -6600px"></b><figcaption>pippot</figcaption></figure>
 </div>

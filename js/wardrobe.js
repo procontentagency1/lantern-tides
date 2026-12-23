@@ -608,6 +608,16 @@ const WARDROBE = L => {
   const cut = CUTS[wear.cut] || CUTS.crop,
     covers = !!cut.full;
   /* the outline of the whole head of hair */
+  /* tufts, each its own size: from, to the tip */
+  const TUFTS = [
+    [-10.4, -8.6, -13.4, -8.2],
+    [-8.6, -12.4, -11.6, -13.6],
+    [-4.6, -15, -6.4, -18.2],
+    [0.4, -15.8, -0.4, -19.8],
+    [4.8, -14.6, 6.2, -18.4],
+    [8.2, -11.4, 11, -14.2],
+    [10.2, -7, 13, -9],
+  ];
   const crown = (c, yaw, flow, up) => {
     const S = sin(yaw),
       R = cut.R,
@@ -619,18 +629,8 @@ const WARDROBE = L => {
     c.moveTo(x - R * w, ny);
     c.bezierCurveTo(x - R * (cut.full ? 1.14 : 1.02), ny - 3, x - R - 0.5, -1.5, x - R - 0.1, -5);
     if (cut.wild) {
-      /* tufts, each its own size */
-      const V = [
-        [-10.4, -8.6, -13.4, -8.2],
-        [-8.6, -12.4, -11.6, -13.6],
-        [-4.6, -15, -6.4, -18.2],
-        [0.4, -15.8, -0.4, -19.8],
-        [4.8, -14.6, 6.2, -18.4],
-        [8.2, -11.4, 11, -14.2],
-        [10.2, -7, 13, -9],
-      ];
       c.quadraticCurveTo(x - R - 0.4, -6, x - 13.4, -7.6);
-      for (const [a, b, p, q] of V) {
+      for (const [a, b, p, q] of TUFTS) {
         c.lineTo(x + p, q);
         c.quadraticCurveTo(x + mix(a, p, 0.45) + 0.8, mix(b, q, 0.35), x + a, b);
       }
@@ -651,6 +651,18 @@ const WARDROBE = L => {
     }
     c.closePath();
   };
+  /* the same tufts from the side and from behind, standing out of the shell that js/hero.js draws there */
+  function tufts(c, yaw) {
+    const x = sin(yaw) * 0.6;
+    c.beginPath();
+    c.moveTo(x - 9.4, -4.4);
+    for (const [a, b, p, q] of TUFTS) {
+      c.lineTo(x + p * 0.94, q + 0.4);
+      c.quadraticCurveTo(x + mix(a, p, 0.45) * 0.94 + 0.8, mix(b, q, 0.35), x + a * 0.92, b + 0.6);
+    }
+    c.lineTo(x + 9.4, -4.4);
+    c.closePath();
+  }
   function hairBack(c, yaw, flow, up) {
     if (cut.bun) bun(c, -sin(yaw) * 7.4, cut.top - 1.6 + (hatKind === 'kerchief' ? 0 : 0.6));
     outline(c, () => (c.beginPath(), crown(c, yaw, flow, up)), HAIR);
@@ -878,6 +890,24 @@ const WARDROBE = L => {
       c.fill();
     }
   }
+  const eyesAt = (X, yaw, Q) =>
+    ['eyeL', 'eyeR'].map(n => {
+      const [px, py] = Q[n],
+        t = Math.asin(cl(px / 8.5, -1, 1));
+      return { x: X(t, py), y: py, v: cos(yaw + t) / cos(t) };
+    });
+  function lashes(X, yaw, Q, c, eyes = eyesAt(X, yaw, Q)) {
+    if (wear.lashes)
+      eyes.forEach((e, i) => {
+        const g = i ? 1 : -1,
+          k = cl(e.v, 0.5, 1.1);
+        if (e.v < 0.3) return;
+        line(c, 0.62, LINE, () => {
+          c.moveTo(e.x - g * 1.5 * k, e.y - 2);
+          c.bezierCurveTo(e.x - g * 0.3 * k, e.y - 3.1, e.x + g * 1.5 * k, e.y - 2.6, e.x + g * 2.5 * k, e.y - 1.2);
+        });
+      });
+  }
   function features(c, X, yaw, Q, lift = 0) {
     const C = cos(yaw);
     if (wear.freckles) {
@@ -897,21 +927,8 @@ const WARDROBE = L => {
         c.fill();
       }
     }
-    const eyes = ['eyeL', 'eyeR'].map(n => {
-      const [px, py] = Q[n],
-        t = Math.asin(cl(px / 8.5, -1, 1));
-      return { x: X(t, py), y: py, v: cos(yaw + t) / cos(t) };
-    });
-    if (wear.lashes)
-      eyes.forEach((e, i) => {
-        const g = i ? 1 : -1,
-          k = cl(e.v, 0.5, 1.1);
-        if (e.v < 0.3) return;
-        line(c, 0.62, LINE, () => {
-          c.moveTo(e.x - g * 1.5 * k, e.y - 2);
-          c.bezierCurveTo(e.x - g * 0.3 * k, e.y - 3.1, e.x + g * 1.5 * k, e.y - 2.6, e.x + g * 2.5 * k, e.y - 1.2);
-        });
-      });
+    const eyes = eyesAt(X, yaw, Q);
+    lashes(X, yaw, Q, c, eyes);
     /* brows and mouth say who someone is: mood 0 calm, 1 cheerful, -1 careful; bushy brows for the old */
     const mood = wear.mood ?? 0.6,
       ink = mixed(HAIR2, LINE, wear.hair === 'grey' ? 0.1 : 0.5);
@@ -1477,5 +1494,5 @@ const WARDROBE = L => {
         }
     },
   };
-  return { stand, carry, cloth, chest, below, around, sleeve, hairBack, fringe, hairBehind, beard, features, earring, hatBack, hat, covers, bare, nape: covers ? 3.5 : 0, long: wear.long }; // prettier-ignore
+  return { tufts: cut.wild && !hatKind ? tufts : null, lashes, stand, carry, cloth, chest, below, around, sleeve, hairBack, fringe, hairBehind, beard, features, earring, hatBack, hat, covers, bare, nape: covers ? 3.5 : 0, long: wear.long }; // prettier-ignore
 };
