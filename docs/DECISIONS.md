@@ -25,6 +25,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Tiap level ruangan membuatnya sedikit lebih luas dari dalam, ukuran luarnya tetap | Usul Ardy. Naik level langsung terasa begitu pintunya dibuka |
 | Kucing kapal Kakek jadi piaraan bawaan, Pip jadi teman yang ditemukan di hari ke-6 | Ardy: tidak semua orang menyukai kepiting sebagai piaraan bawaan. Mengganti keputusan "Pip paling awal". Cerita lenteranya tetap |
 | Dua penyu adopsi diganti anak bebek dan landak | Tiga penyu terlalu mirip. Disetujui Ardy |
+| Lemari sederhana dimajukan ke setelah rakit, dan hewan memakai aksesori kecil | Ardy ingin karakter dan hewannya bisa digayakan. Potongannya sudah ada dari warga |
 | Tiga rakit. Yang keempat untuk akhir permainan dan dirancang nanti | Ardy: ladang Stardew jauh lebih luas, dan layar bisa di-zoom out. Yang penting rakitnya jadi dulu |
 | Satu rilis beres-beres sebelum 2b | File terbesar dan tes yang lama memperlambat tiap rilis |
 

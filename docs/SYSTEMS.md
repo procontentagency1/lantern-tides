@@ -280,6 +280,16 @@ Ditemukan sekitar **hari ke-6 di kolam Shell Islet**, lenteranya padam. Beri kel
 - **Dengan orang:** warga menyapa mereka dengan nama.
 - **Sesama mereka:** Pip dan kucing kapal berebut tempat hangat.
 
+**Aksesori** (2d, syal kucing Kakek lebih dulu): benda kecil saja, bukan baju penuh, supaya geraknya tetap lentur.
+
+| Tempat | Contoh |
+|---|---|
+| **Leher** | Syal, pita, kalung lonceng |
+| **Kepala** | Topi jerami mini, mahkota bunga, topi hujan |
+| **Punggung** | Jas hujan kuning, ransel mungil. Tidak untuk anak bebek dan landak |
+
+Didapat dari festival, penjahit, dan hadiah warga, atau dibuat dari kain wol. Ada setelan kembar dengan pemain. Hanya gaya, tanpa bonus.
+
 **Dua sifat dari enam** untuk tiap pet: *curious, sleepy, brave, greedy, shy, playful*. Sifat menentukan tempat favorit dan reaksinya, jadi dua kucing pun berbeda.
 
 **Ikatan lima tingkat,** naik paling banyak tiga poin sehari:
