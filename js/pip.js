@@ -290,7 +290,7 @@ const PIP = (() => {
     Object.assign(me, { on: player.on, room: player.room ? player.room.k : null, y: player.y });
     me.x = player.x - player.dir * GAP;
     if (q) me.x = clamp(me.x, q.x + 20, q.x + q.w - 20);
-    else if (me.on === 'ship') me.x = clamp(me.x, sternX + 14, bowX() - 14);
+    else if (me.on === 'ship') me.x = clamp(me.x, tail() + 14, bowX() - 14);
     if (Math.abs(me.x - player.x) < 24) me.x = player.x + player.dir * GAP;
   };
   /* over the gangplank they go together */

@@ -70,6 +70,7 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `story.js` | `STORY`: talks, the chapters of the first days, the questions in the logbook, the scenes of the second heart |
 | `fish.js` | `FISH`: the nine fish, shadows, one cast from throw to catch, the fish book |
 | `contest.js` | `CONTEST`: the longest fish of the season (2a3) |
+| `raft.js` | `RAFT`: Wren's raft behind the stern, the wreck, its field; `tail()`, `deckAt(x)` |
 | `shell.js` | `SHELLS`: Shell Islet, its tide, the pool, the castle |
 | `market.js` | `MARKET`: the moon market every seventh evening, the light from the sea |
 | `board.js`, `surprise.js` | `BOARD`: notes that ask for something. `SURPRISE`: small things nobody planned |
@@ -120,6 +121,7 @@ Shapes, names, and step-by-step recipes are in `docs/CODE.md`. Good to know:
 | A chapter of the story | A row of `CHAPTERS` (`story.js`): `when`, `go`, the question `ask`, and `by` and `with` once it has an answer |
 | A talk | `STORY.play([[who, words], { pick: [[answer, beats], …] }, …], { who, end })`. A second heart: a row of `HEARTS` |
 | A note on the board | A row of `NOTES` (`board.js`), and a word of thanks in `THANKS` |
+| A lump on the wreck, or work for Tobi | `KIND` and `LUMPS`, or `jobs` and `hire` (`raft.js`) |
 | A room to go into | First its row in “Tiap ruangan punya bahasanya sendiri” (`docs/ART.md`), then `ROOMS` in `indoors.py` and `ROOMS_IN` in `js/indoors.js` |
 | A swap at the market | A row of `SWAPS` (`market.js`). No two rows may make something out of nothing; the test checks |
 | Where somebody stands at the market | `STANDS` (`market.js`) |

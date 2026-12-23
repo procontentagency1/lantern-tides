@@ -42,7 +42,7 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 | Babak | Rilis | Lulus kalau |
 |---|---|---|
 | **1. Tujuh hari** | **1a** suara, rasa kena, dan Pip · **1a2** langit dan laut hidup *(dibangun)* · **1a3** kapal dilukis ulang *(dibangun)* · **1b** turun ke darat sebagai layar sendiri, lalu tas, sabuk, kapak, Gullrest · **1c** cerita hari 1–7, papan permintaan, enam kejutan, kolam Shell Islet, pasar purnama | Setelah hari 7, Ardy membuka hari 8 tanpa disuruh |
-| **2. Suar pertama** | **2a** memancing, Pell, lomba *(2a1 dibangun)* · **2a+** pesan yang tidak menutupi, bisa dipasang, muat bertahap, pelajaran memancing *(dibangun)* · **2a+c** rakit, ladang, Puffhen, pengaduk · **2a+f** percobaan memancing di bawah air · **2a+p** teman jalan dan kemampuannya · **2a+e** berlayar karena enak · **2a+d** lemari sederhana · **2a+b** lompat yang ada gunanya · **2a++** dapur level 2 · **beres-beres** · **2b** hati, dua belas kisah, keahlian, bensin dan Turbo · **2d** adopsi, Flower Festival, suar dan jalurnya yang gratis bensin, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
+| **2. Suar pertama** | **2a** memancing, Pell, lomba *(2a1 dibangun)* · **2a+** pesan yang tidak menutupi, bisa dipasang, muat bertahap, pelajaran memancing *(dibangun)* · **2a+c** rakit, ladang *(c1 dibangun)*, Puffhen, pengaduk · **2a+i** barang kecil dipoles · **2a+f** percobaan memancing di bawah air · **2a+p** teman jalan dan kemampuannya · **2a+e** berlayar karena enak · **2a+d** lemari sederhana · **2a+b** lompat yang ada gunanya · **2a++** dapur level 2 · **beres-beres** · **2b** hati, dua belas kisah, keahlian, bensin dan Turbo · **2d** adopsi, Flower Festival, suar dan jalurnya yang gratis bensin, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
 | **3. Rumahku** | **Tiga level tiap ruangan** (DESIGN 7.5) · Cat, motif, lukisan · Tinker dan mesin · kambing · ruangan tambahan dan palka · baju · **warung terapung**, lalu kru | Kapalmu berbeda dari kapal orang lain |
 | **4. Di bawah tebing** | Gua 10 lantai, dua senjata, pandai besi, alat Tembaga, Refit pertama | "Satu lantai lagi" |
 | **5. Musim panas dan Fernwick** | Cabang warung, proyek kota pertama · Musim berganti, delapan tanaman, suar kedua, dua festival, penumpang Nell | Pergantian musim ditunggu |
@@ -511,6 +511,44 @@ Dites: simpanan lama terbuka, bak yang sedang tumbuh tetap tumbuh, harga di waru
 ### 2a+c. Rakit, ladang, Puffhen, dan kucing Kakek
 
 Urutannya disetujui Ardy, 23 Desember 2026: langsung setelah 2a+. Isi dan angkanya di [FARM.md](FARM.md), kucingnya di [SYSTEMS.md](SYSTEMS.md) bagian 8. **Ditambahkan:** rakit terbengkalai sejak hari pertama (FARM bagian 6), jadwal minggu pertama dan tiga ukuran tujuan (SYSTEMS bagian 2), dan misi sampingan yang dilipat ([UI.md](UI.md)). Lembar lengkapnya ditulis sebelum dibangun.
+
+Ardy: "mulai rakit dulu", 23 Desember 2026.
+
+**Tujuan:** tangan selalu punya kerjaan di minggu pertama, dan di hari kelima pemain punya ladang sendiri yang ia bangun dari rongsokan.
+
+Isinya besar, jadi dibangun dalam tiga langkah. Tiap langkah bisa dimainkan dan dinilai sendiri.
+
+| Langkah | Isinya | Dinilai |
+|---|---|---|
+| **c1. Rakit dan ladang** *(dibangun)* | Rakit rusak di belakang buritan sejak hari pertama, 24 gumpalan, perbaikan oleh Tobi, ladang 8 bak, corong lebar, panen sambil berjalan, zoom out lebih jauh | Apakah kapal yang menariknya tetap indah? Apakah membersihkannya enak? |
+| **c2. Puffhen dan kebun yang lebih kaya** | Kandang, ayam pertama dari Mira, pengaduk dan custard, tiga tanaman semi terakhir, raksasa, moonlit, halaman panen | Apakah pemain menunda tidur untuk melihat besok pagi? |
+| **c3. Kucing dan minggu pertama** | Kucing Kakek dengan nama dan warna pilihan, Pip ditemukan hari ke-6, misi sampingan yang dilipat, tiga ukuran tujuan | Apakah hari pertama masih mudah dipahami? |
+
+#### 2a+c1. Rakit dan ladang
+
+| Bagian | Isi dan angkanya |
+|---|---|
+| **Tempatnya** | Tersambung di belakang buritan, setinggi geladak. Jadi berjalan, titian, dan jalan otomatis tetap satu cara. Titian bisa keluar dari ujung rakit |
+| **Rakit rusak** | Setengah tenggelam, terangkat sedikit tiap gumpalan yang hilang. Ikut ditarik saat berlayar |
+| **24 gumpalan** | 9 rumput laut (kelp), 7 papan lapuk (kayu), 4 teritip (kerang), 3 jaring (logam), 1 peti. Satu tenaga. Tiap malam air pasang melonggarkan enam lagi; yang belum longgar mengatakannya |
+| **Peti** | Kaca laut, tiga benih sea pea, dan catatan Kakek di tutupnya |
+| **Perbaikan** | Tobi, setelah dapur selesai: 4 good log dan 6 driftwood, tanpa koin. Selesai besok pagi. Sisa gumpalan dibereskan dan bahannya diberikan. Kacang liarnya memberi tiga benih |
+| **Ladang** | 8 bak di tempat pertama. Dua tempat lain kosong dan ditandai tali: untuk c2 dan ladang kedua |
+| **Corong lebar** | Tobi, 150 koin, mulai hari ke-6. Tiga bak dengan satu tenaga, di ladang dan di rumah kaca |
+| **Panen sambil berjalan** | Tahan jari dan lewat: yang matang melompat ke tas. Ketukan tetap memanen satu baris |
+| **Dari jauh** | Cubit sampai kapal dan rakit terlihat. Yang matang diberi tanda, dan mengetuk ladang mendekatkan kamera |
+
+**Simpanan lama:** rakitnya datang, masih rusak, di pagi berikutnya. **Tidak ada:** rakit kedua, ladang kedua, hewan, memindahkan isi rakit. **Tes:** `tests/raft.test.js`.
+
+### 2a+i. Barang kecil dipoles *(dibangun)*
+
+Masukan Ardy, 23 Desember 2026: botol, benda bulat, makanan, minuman, dan ikan perlu diperiksa dan diperindah. **Batasnya, kata Ardy: "gausah dirombak ulang semuanya, cukup dipoles dan diperbaiki yang jelek. Kalau jeleknya kebangetan baru diubah."** Alat lukis dan gambar yang sudah baik tidak disentuh.
+
+| Dilukis ulang, karena paling lemah | Dipoles saja | Dibiarkan |
+|---|---|---|
+| Ribbon (ekornya lepas), belut, pari, peta, bulu, mata kapak | Botol (kaca tembus cahaya), radish, kentang, koin, tujuh ikan lain (punggung, perut, kilau basah), kuah dan mangkuk, ikan bakar, joran, jamur | Bibit, kayu, selada, kacang, tulip, hati, bintang, buket, kerang, pai, cakar (memang cap tinta), Pip |
+
+**Dinilai:** apakah di tas 40 piksel tetap langsung dikenali, dan apakah sekarang sejalan dengan kapal dan hutannya?
 
 ### 2a+f. Percobaan: memancing di atas dan di bawah air
 

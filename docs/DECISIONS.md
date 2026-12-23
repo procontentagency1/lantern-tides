@@ -167,6 +167,10 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Permintaan papan memberi 150 poin hati | Lebih dari hadiah biasa, karena jarang dan harus dicari |
 | Warung Salma tutup jam 22:00 | Dia sekarang orang sungguhan yang juga pulang |
 | Pelangi berdiri di sisi lain dari matahari | Begitu di alam, dan tidak bertabrakan di gambar |
+| Rakit setinggi geladak, bukan lebih rendah | Satu cara berjalan dan satu titian. Hanya rongsokannya yang tenggelam, dan terangkat saat dibersihkan |
+| Gumpalan yang lepas duluan ada di dekat kapal | Kerja pertama langsung di depan mata |
+| Simpanan lama menemukan rakit besok paginya, bukan tiba-tiba di belakang kapal | Ada pagi yang menceritakannya |
+| Barang kecil dipoles, dan hanya yang paling lemah dilukis ulang (23 Desember 2026) | Kata Ardy: tidak perlu dirombak semuanya. Yang sudah baik dibiarkan |
 | Kerusakan lambung dihapus | Menghukum, tidak menambah seru |
 | Bensin tetap ada, dibuat ringan | Memberi arti pada jarak tanpa membuat kesal |
 | Penumpang, gua, senjata, ternak, musim, memancing, menyelam, dan pet dipertahankan | Bagian paling seru. Halcyon jangan asal dipangkas |

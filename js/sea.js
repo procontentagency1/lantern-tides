@@ -198,6 +198,16 @@ const TIDE = (() => {
     c.drawImage(below, L, SHORE - 2, below.width / u, below.height / u); // as high as the water, see drawWater
     c.imageSmoothingQuality = 'medium';
   }
+  /* another picture that stands on the water, x: its left end in the world. Without a card c is a sheet of its own size */
+  function drawMirror(c, im, x, rows) {
+    if (c.glass)
+      return c.mirror(im, x, KEEL - 4 + ship.bob, RAFT.WIDE, rows, 3, 1.04, d => sway(d, calm ? 0 : time, 1), d => 0.86 * (1 - d / rows)); // prettier-ignore
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    bend(c, im, rows, 3, 1.04, 1, [
+      [0, 0.86],
+      [1, 0],
+    ]);
+  }
   function drawBoatMirror(c, rows) {
     if (c.glass)
       return c.mirror(
@@ -393,6 +403,7 @@ const TIDE = (() => {
     waveSpeed,
     drawLandMirror,
     drawBoatMirror,
+    drawMirror,
     drawGlitter,
     drawFoam,
     drawWake,

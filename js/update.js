@@ -30,6 +30,7 @@ function update(dt) {
   INDOORS.update(dt);
   PEOPLE.update(dt);
   VOYAGE.update();
+  RAFT.update(dt);
   STORY.update();
   SURPRISE.update(dt);
   ship.v += clamp(ship.thr * 330 - ship.v, -dt * 95, dt * 95);
@@ -292,13 +293,13 @@ function update(dt) {
             was = player.ground && Math.abs(oy - y) < 9;
           if ((oy <= y + 3 && player.y >= y) || was) if (best === null || y < best) best = y;
         }
-    if (player.drop > 0 && player.y > DECK) best = DECK;
+    if (player.drop > 0 && player.y > deckAt(player.x)) best = deckAt(player.x);
     if (best !== null) landOn(best);
     else player.ground = false;
     /* over the gangplank he walks a little farther, and at its end he is ashore */
     const p = ASHORE.plank(),
       far = side => (p && p.side === side ? ASHORE.LONG - 14 : 0);
-    player.x = clamp(player.x, sternX - far(-1), bowX() + far(1));
+    player.x = clamp(player.x, tail() - far(-1), bowX() + far(1));
     if (p && ax * p.side > 0 && (player.x - p.x) * p.side >= ASHORE.LONG - 15) ASHORE.goAshore();
   } else {
     const floor = PARK.floor();
@@ -316,7 +317,7 @@ function update(dt) {
     !player.room &&
     player.on === 'ship' &&
     ship.thr &&
-    (player.x === bowX() || player.x === sternX) &&
+    (player.x === bowX() || player.x === tail()) &&
     ax &&
     !(time % 4 > dt)
   )

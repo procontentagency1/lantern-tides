@@ -19,7 +19,7 @@ const hasFloor = (s, x) => {
   // is there level floor for storey s at x?
   if (!s) {
     const p = ASHORE.plank();
-    return x >= sternX - (p?.side < 0 ? 46 : 0) && x <= bowX() + (p?.side > 0 ? 46 : 0);
+    return x >= tail() - (p?.side < 0 ? 46 : 0) && x <= bowX() + (p?.side > 0 ? 46 : 0);
   }
   return ship.rooms.some(r => r.s === s - 1 && x >= roomX(r) && x <= roomX(r) + ROOMS[r.t].w * CELL && !hasRoof(r));
 };
@@ -29,6 +29,7 @@ const floorJoined = (s, a, b) => {
   return hasFloor(s, b);
 };
 const floorAt = y => {
+  if (y > DECK && y < DECK + 24) return 0; // the wreck behind the stern lies a little lower
   for (let s = 0; s <= MAX_FLOORS; s++) if (Math.abs(y - floorY(s)) < 5) return s;
   return -1;
 };
@@ -165,7 +166,7 @@ function followTrip(dt) {
   };
   if (st.k === 'walk') {
     if (walk(st.x)) next();
-    else if (player.ground && Math.abs(player.y - floorY(st.s)) > 12) trip.steps = null;
+    else if (player.ground && Math.abs(player.y - (st.s ? floorY(st.s) : deckAt(player.x))) > 12) trip.steps = null;
   } else if (st.k === 'off') {
     if (walk(st.x)) ASHORE.goAshore();
   } else if (st.k === 'climb') {
@@ -185,7 +186,7 @@ function followTrip(dt) {
       trip.go = true;
       pressed.jump = true;
     } else if (player.ground) {
-      if (Math.abs(player.y - floorY(st.s)) < 5) next();
+      if (floorAt(player.y) === st.s) next();
       else trip.go = false;
     } else if (player.jumps === 1 && player.vy > -30) pressed.jump = true;
   }

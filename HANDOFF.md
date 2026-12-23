@@ -4,6 +4,7 @@
 
 ## Now
 
+- **2a+c1, the raft and its field, is built** (23 December 2026) on `claude/living-town`, not on the site: `js/raft.js`, `art/kit/raft.py`; `docs/CODE.md`, "The raft". In the sandbox: "Grandpa’s old raft", "The field on the raft". Ardy judges it before c2: does the boat stay beautiful with it, is clearing satisfying?
 - **2a+ is live** since 23 December 2026, not judged by Ardy on his phone yet. In the sandbox: "Learning to fish", "Peas and tulips". Installing and playing without a connection were tested in Chromium on a computer, not on a phone. Next after that: 2a+c, the raft, when he says so.
 - **1b1c to 2a1 are live** since 23 December 2026: the living town, rooms to enter, hearts and gifts, Gullrest, the park, the first story, Shell Islet, the moon market, signs on the houses, and fishing. Not judged by Ardy on his phone yet. Next: 2a2 in the queue below.
 - **Release 1b1 is built, tested, and live** since 22 December 2026: the guard and catalogue of the painting kit, going ashore over a gangplank, Lantern Harbor painted anew from the kit, and eight living townspeople on the hero's own body. Ardy saw pictures and said push; not yet judged in play.
@@ -46,7 +47,8 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
 - [x] a sign on every house, and rooms painted to fit what they are for (rule in `docs/ART.md`)
 - [x] **2a1** fishing (sheet in `docs/PLAN.md`)
 - [x] **2a+** (sheet in `docs/PLAN.md`), all five parts, live: words make way, the game can be installed, pictures by place, fish and garden in balance, the fishing lesson
-- [ ] **2a+c** the raft, its field, the first Puffhen (`docs/FARM.md`), and the wreck of Wren's raft to clear from day one, the first week's goals in three sizes with folding side goals, Wren's cat as the companion from day one, with Pip found on day 6 (`docs/SYSTEMS.md` 8), right after 2a+
+- [x] **2a+i** the small things polished: only what is weak, painted again only what is truly ugly (Ardy, 23 December; sheet in `docs/PLAN.md`)
+- [ ] **2a+c** (c1, raft and field, is built; c2 and c3 are not) the raft, its field, the first Puffhen (`docs/FARM.md`), and the wreck of Wren's raft to clear from day one, the first week's goals in three sizes with folding side goals, Wren's cat as the companion from day one, with Pip found on day 6 (`docs/SYSTEMS.md` 8), right after 2a+
 - [ ] **2a+f** a trial of fishing with the sea below the waterline in sight, hero and town above, not a copy of Halcyon: one place, three fish, in the sandbox only (sheet in `docs/PLAN.md`; Ardy's idea, order proposed)
 - [ ] **2a+p** one companion at a time, each with an ability: Wren's cat, Pip, and the sea parrot as a courier (`docs/SYSTEMS.md` 8, sheet in `docs/PLAN.md`; Ardy's idea, order proposed)
 - [ ] **2a+e** sailing for its own sake: wind, whistle, album, a seat at the bow (sheet in `docs/PLAN.md`)
@@ -115,7 +117,7 @@ Prompts Ardy can paste into any AI:
 - Closing the page under way stops the boat where she is; the goal is not saved.
 - The end of the content: after the first page the goal reads "Breakwater beacon · page 1 of 3 done", and there is no page 2.
 - Curtains do not sway yet; vines and flag do. All pictures together take about 132 MB of memory once open (74 before the new boat, 106 before the new town); not tried on a phone with little memory.
-- `img/` is at 6.2 MB. The 7 in `tests/structure.test.js` is only a reminder: **raise it when good pictures need it; quality is never cut for file size** (Ardy). What counts is that the game runs lightly: painting time and the memory of open pictures.
+- `img/` is at 6.5 MB. The 7 in `tests/structure.test.js` is only a reminder: **raise it when good pictures need it; quality is never cut for file size** (Ardy). What counts is that the game runs lightly: painting time and the memory of open pictures.
 - Fernwick, the Breakwater, and Shell Islet still show the original picture, with its seams, and the people at Fernwick are painted into it. Seen from land, one and a half times as large, that is plain. Each is painted anew in its own release.
 - The harbour costs more than the open sea: about 5 ms of work a picture instead of 3, with an imitated card. Not measured on a phone.
 - Mira's house, the Guild, the tea house, and the homes cannot be entered yet (1c and 2b). Inside a house nobody walks about, except the seller coming in.

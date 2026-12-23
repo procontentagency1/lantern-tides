@@ -14,6 +14,7 @@ from PIL import Image
 
 from catalogue import THINGS, MARGIN, PIXELS
 from boat import BOAT, hull_section
+import raft  # its pictures join BOAT
 from buildings import too_alike
 from check import FLAT_ART, MIXED, judge
 import book, guard

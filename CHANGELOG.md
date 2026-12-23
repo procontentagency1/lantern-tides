@@ -4,6 +4,12 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Grandpa Wren's raft.** A wreck lies tied to the stern, half under water. Clear it a little every day: weed, rotten boards, clams, nets, and a chest with a note. It rises as it gets lighter, and it sails with you. With four good logs and six driftwood Tobi makes it whole overnight. Older voyages find it on their next morning.
+- **A field of eight beds** on the raft, beside the six in the greenhouse. Touch it to work the whole row, or lead him along a ripe row with a finger and everything leaps into the bag.
+- **A wide watering can** at Tobi's from day 6, 150 coins: three beds for the energy of one.
+- **Small things polished:** the bottle is real glass, fish are wet and have a back and a belly, soup shines, round things are round. Painted anew: ribbon fish, eel, ray, half the map, the feather, the axe.
+- Pinch further out, until boat and raft are both in the picture. What is ripe shows from far away.
+
 - **Learning to fish.** Grandpa Wren's old rod leans behind the crate from the second day on: take it yourself. Until the first fish, one short sentence at the top says what to do now, an arrow marks the shadow, and the fish waits for you. **How to fish** stands in the fish book.
 - **Two new crops: sea peas and mist tulips.** Peas stay in the bed and give again every third day, six times. Tulips are a gift three people like. And a new dish: sea pea soup.
 - **A bed gives more:** two of most crops, three of peas. Seeds say on which day they will be ripe.

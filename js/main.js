@@ -191,6 +191,7 @@ Promise.all(FIRST.map(loadPicture))
       bag: BAG,
       hello: FRIENDS.hello,
       story: STORY,
+      raft: RAFT,
       fishing: () => FISH.goal(),
       board: BOARD,
       bottle: SURPRISE.open,

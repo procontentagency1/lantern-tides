@@ -98,9 +98,9 @@ def side_by_side(rows, out):
     for n, a, b, _ in rows:
         h = min(420, max(z.shape[0] for z in (a, b) if z is not None))
         q = np.hstack([on_sky(z, 640, h) if z is not None else np.full((h, 640, 3), 90, np.float32) for z in (a, b)])
-        t = np.full((26, 1280, 3), 255, np.float32)
+        t = np.full((26, 1280, 3), 255, np.uint8)
         cv2.putText(t, n, (6, 18), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (40, 40, 40), 1, cv2.LINE_AA)
-        R += [t, q]
+        R += [t.astype(np.float32), q]
     os.makedirs(os.path.dirname(out), exist_ok=True)
     cv2.imwrite(out, np.vstack(R))
 

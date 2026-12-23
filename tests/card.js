@@ -20,6 +20,15 @@ const START = `Object.assign(ship,{x:0,v:0,thr:0});hasMoved=true;player.room=nul
   HOURS = to => `iv=setInterval(()=>{world.hour=Math.min(${to},world.hour+.02)},16);`;
 const SCENES = {
   'on deck, day': [START, ''],
+  'on the raft': [
+    START +
+      `DAY.state.raft={st:2,day:1,off:[],field:Array.from({length:8},()=>({c:'pea',d:9,w:true}))};shipDirty=true;player.x=100;moveCamera(0,true);`,
+    SWAY(900),
+  ],
+  'from afar, raft': [
+    START + `DAY.state.raft={st:0,day:1,off:[]};userZoom=.42;player.x=100;moveCamera(0,true);`,
+    SWAY(900),
+  ],
   'walking, night': [START + 'world.hour=22;', SWAY(900)],
   'sailing, night': [
     START + 'world.hour=22;' + AT_HELM,

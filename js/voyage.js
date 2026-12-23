@@ -54,7 +54,7 @@ const VOYAGE = (() => {
   /* a lantern buoy on the water shows where her bow will be. Its lamp burns when that is at a quay */
   let lit = 0;
   const SIZE = 0.92;
-  const floatX = () => (to || !atHelm() || Math.abs(ship.v) < 20 ? null : stopAt() + (ship.v > 0 ? bowX() : sternX));
+  const floatX = () => (to || !atHelm() || Math.abs(ship.v) < 20 ? null : stopAt() + (ship.v > 0 ? bowX() : tail()));
   const box = V => {
     const x = floatX();
     return x == null || x < V.L - 60 || x > V.L + V.w + 60

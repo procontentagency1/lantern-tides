@@ -86,6 +86,8 @@ There are three ways to put them on the screen. The game chooses by itself, and 
 |---|---|
 | `n`, `coins`, `energy` | Day number, money, energy (60 at most) |
 | `inv` | Bag: `{ radish: 2 }` |
+| `raft` | `st` 0 a wreck, 1 Tobi has the wood, 2 whole; `day` it came; `off` numbers of the lumps gone; `field` eight beds |
+| `can` | 2 once he has the wide watering can |
 | `beds` | Six beds: `null` or `{ c: crop, d: watered nights, w: watered today }` |
 | `kitchen` | 0 broken, 1 being repaired, 2 ready under the tarp, 3 in use |
 | `crate` | What is in the shipping crate, sold at night |
@@ -160,6 +162,14 @@ Things to make at a workbench or toolbox: `CRAFT`. What stands in a new room: `S
 - **By herself:** `VOYAGE.go(port)` in `voyage.js`; the sea map calls it ("Sail here"). `update` sets the lever each step so that she brakes in time and stops at `portX(port)`. Any call of `steer` takes the helm back. Arranging and decorating hold her; asleep under way, he wakes at the quay (`landfall`). Chosen on land, he goes aboard first.
 - **By hand:** full speed is 330, she alone sails at 0.8 of it. `VOYAGE.stopAt()` is where she would come to rest; a lantern buoy floats there (`buoy` in `art/kit/wild.py`), and its lamp burns and the anchor shines when `ASHORE.reaches` finds a quay from that spot. Stopped up to 240 short of a quay, she drifts to it (`moor`).
 - `tests/voyage.test.js` sails to every place.
+
+## The raft
+
+- `js/raft.js`, `RAFT`: Wren's raft behind the stern, numbers of the boat -440 to 336. It lies as high as the deck, so feet, paths, and gangplank stay one way. **Ask `tail()` where the boat ends**, not `sternX`, and **`deckAt(x)` how high the boards lie**: the wreck lies up to 16 lower and rises as lumps go. A walk still names the deck: `{ s: 0, y: DECK }`.
+- **The wreck:** `LUMPS` in the order in which the tide loosens them, six a day, the first beside the boat; `KIND` says what each gives. Tobi's work stands in `jobs` and `hire`; `RAFT.dawn` makes it whole.
+- **Rows of beds:** `DAY.work(row, i)` works for any row: `{ beds, x(i), go(x), y, u, key, free }`. The greenhouse is `house(room)`, the field is `plot()`. `everyBed()` is all of them, for the night and for counting. `state.can` is 2 with the wide watering can: three beds in one go.
+- **Drawn** on the sheets `raft` (boards, lumps), `raftplants` (what grows, signs from far away), and `raftmirror`. Pictures: `art/kit/raft.py`, which join `BOAT_ART`. How far one may look: `leastZoom()`.
+- A voyage from before the raft has no `state.raft` until the next `dawn`. Test: `tests/raft.test.js`.
 
 ## The boat from outside
 

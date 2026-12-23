@@ -8,8 +8,9 @@ Measured per group of colours, so a red cap and a white stem do not disturb each
 import sys, numpy as np, cv2
 from style import LIT_SIDE
 
-# judged by eye for line and light: patterned or flat, a picture, glowing by itself, hollow, or too slender to measure
-FLAT_ART = set('rugR rugT blueprint painting hanglamp hanglamp_off floorlamp floorlamp_off pans kettle flowerbox rug_driftwood rug_captain rug_cottage bench_captain tablelamp_captain tablelamp_captain_off i_ribbon i_mossback i_rod'.split())
+# judged by eye for line and light: patterned or flat, a picture, glowing by itself, hollow, too slender to measure, a fish with a dark back,
+# or glass, where the light falls through to the far side
+FLAT_ART = set('rugR rugT blueprint painting hanglamp hanglamp_off floorlamp floorlamp_off pans kettle flowerbox rug_driftwood rug_captain rug_cottage bench_captain tablelamp_captain tablelamp_captain_off i_ribbon i_mossback i_rod i_feather i_bottle i_glassfin i_eel i_bream'.split())
 
 # the measure groups colours, and these groups cut through one gradient: over the whole picture their shadows are the coolest part
 MIXED = {'candle', 'candle_off', 'i_star', 'tablelamp_captain'}

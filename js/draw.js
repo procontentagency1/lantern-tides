@@ -268,6 +268,16 @@ STAGE.sheet('boatmirror', {
   every: 0.075,
   paint: c => TIDE.drawBoatMirror(c, mirrorRows(view0)),
 });
+STAGE.sheet('raftmirror', {
+  flat: true,
+  whole: true,
+  res: 1,
+  where: V =>
+    RAFT.here() && { ...shipBox(RAFT.LEFT - 8, KEEL - 4, RAFT.RIGHT + 8, KEEL - 4 + Math.min(mirrorRows(V), 180)) },
+  key: V => mirrorRows(V) + RAFT.key(),
+  every: 0.075,
+  paint: c => RAFT.mirror(c, Math.min(mirrorRows(view0), 180)),
+});
 STAGE.sheet('ripples', {
   flat: true,
   fine: 0.8,
@@ -301,6 +311,17 @@ STAGE.sheet('lilies', {
 /* ---------- the boat, and what stands and moves on it ---------- */
 /* the canvas that is there from the start: it takes the taps, and nothing is painted on it */
 STAGE.sheet('game', { el: canvas, free: true });
+/* the raft behind the stern, what grows on it, and small signs over it */
+STAGE.sheet('raft', {
+  flat: true,
+  whole: true,
+  res: () => fineness(),
+  where: () => RAFT.here() && RAFT.box(),
+  key: () => RAFT.key(),
+  always: () => RAFT.moving,
+  every: 0.5,
+  paint: aboard(c => RAFT.draw(c)),
+});
 STAGE.sheet('boat', {
   flat: true,
   whole: true,
@@ -323,6 +344,18 @@ STAGE.sheet('ondeck', {
   every: 0.5,
   res: () => fineness(),
   paint: aboard(c => drawOnDeck(c)),
+});
+STAGE.sheet('raftplants', {
+  flat: true,
+  loose: true,
+  small: true,
+  where: () => RAFT.here() && RAFT.box(),
+  always: () => RAFT.moving,
+  every: 0.1,
+  paint: aboard(c => {
+    RAFT.plants(c);
+    RAFT.marks(c);
+  }),
 });
 STAGE.sheet('gangplank', {
   flat: true,
@@ -507,6 +540,12 @@ function drawHullFoam(c) {
       c.globalAlpha = 0.85 * (1 - k);
       TIDE.glint(c, 'white', x + s * (len * 0.3 + 12 * k), KEEL - 2 + i * 3.5, len, 7);
     }
+  if (RAFT.here())
+    for (let x = RAFT.LEFT + 30, i = 0; x < RAFT.RIGHT; x += 46, i++) {
+      const s = Math.sin(wob * 0.8 + i * 2.3);
+      c.globalAlpha = 0.5 + 0.25 * s;
+      TIDE.glint(c, 'white', x + 8 * s, KEEL, 66 + 18 * s, 5);
+    }
   for (let x = 385, i = 0; x < 1105 + e; x += 46, i++) {
     const s = Math.sin(wob * 0.9 + i * 1.9);
     c.globalAlpha = 0.55 + 0.25 * s;
@@ -518,7 +557,7 @@ STAGE.sheet('foam', {
   flat: true,
   small: true,
   margin: 0.05,
-  where: () => shipBox(150, KEEL - 9, 1334 + extW(), KEEL + 13),
+  where: () => shipBox(RAFT.here() ? RAFT.LEFT - 210 : 150, KEEL - 9, 1334 + extW(), KEEL + 13),
   every: 0.045,
   paint: aboard(drawHullFoam),
 });
@@ -826,6 +865,7 @@ function paintLight(c, L, U, R, B) {
       q = PIP.light(on, null);
     if (q) pool(q[0] + (on === 'ship' ? bx : 0), q[1], q[2], q[2], n * 0.8);
   }
+  if (aboat && RAFT.whole()) lamp(bx + RAFT.LAMP[0], by + RAFT.LAMP[1], 74, n);
   aboard = false;
   for (const [x, y, r, a] of WILD.lights()) lamp(x, y, r, n * a);
   aboard = aboat;
@@ -1010,7 +1050,11 @@ for (const q of STAGE.sheets)
   }
 /* on land the boat is out of the picture */
 for (const q of STAGE.sheets)
-  if (/^(boat|boatmirror|ondeck|gangplank|doors|flag|pip-deck|front\d+|foam|wake|drift)$/.test(q.name)) {
+  if (
+    /^(boat|boatmirror|raft|raftmirror|raftplants|ondeck|gangplank|doors|flag|pip-deck|front\d+|foam|wake|drift)$/.test(
+      q.name,
+    )
+  ) {
     const f = q.where;
     q.where = V => (player.on === 'land' ? null : f(V));
   }

@@ -56,9 +56,10 @@ function moveCamera(dt, snap) {
       (half * 2 >= q.w ? q.x + q.w / 2 : clamp(player.x + player.dir * 20, q.x + half - 10, q.x + q.w - half + 10));
     ty = q.y + q.h / 2 - (top - down) / 2 / css;
   } else if (atHelm()) {
-    z = Math.min(1, fit(860));
+    z = Math.min(1, fit(860)) * (RAFT.here() ? 0.86 : 1); // what she tows belongs to the picture
     tx = mid + ship.v * 0.5;
     if (!wide) tx = mid + ship.v * 0.3 + (screenW / (s0 * z) < 1000 ? 60 : 0);
+    if (RAFT.here()) tx -= 110;
     ty = 449;
   } else if (!hasMoved && wide && !ship.thr && player.on === 'ship') {
     z = 1;

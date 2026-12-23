@@ -221,10 +221,10 @@ function shipKey() {
 /* Where the card paints, the boat is laid together from its pictures in every frame, two hundred of them, and there is nothing to paint again.
    Only two things are kept: the rooms seen through the windows, and the small boat for the mirror. They are layers of the card, made anew with shipKey */
 const keptFor = {};
-function kept(name, w, h, f) {
+function kept(name, w, h, f, now = shipNow) {
   const q = GLASS.layers()[name];
-  if (q && q === keptFor[name]?.q && keptFor[name].key === shipNow) return q;
-  keptFor[name] = { key: shipNow, q: GLASS.layer(name, w, h, f) };
+  if (q && q === keptFor[name]?.q && keptFor[name].key === now) return q;
+  keptFor[name] = { key: now, q: GLASS.layer(name, w, h, f) };
   return keptFor[name].q;
 }
 let shipNow = '';

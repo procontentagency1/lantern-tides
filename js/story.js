@@ -361,7 +361,7 @@ const STORY = (() => {
     if (did('hut') && !did('percy')) return `Somebody warms Wren’s stove. Ask Percy, ${PEOPLE.where('percy')}`;
     const id = Object.keys(HEARTS).find(wants);
     if (id) return `${FRIENDS.name(id)} would like to talk, ${PEOPLE.where(id)}`;
-    return BOARD.goal();
+    return RAFT.star() || BOARD.goal();
   }
   /* an old voyage, far into the story, gets one chapter a day and not all at once */
   let last = 0;

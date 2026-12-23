@@ -2,7 +2,7 @@
 'use strict';
 
 function platforms() {
-  const L = [{ a: sternX - 70, b: bowX() + 70, y: () => DECK, deck: true }];
+  const L = [{ a: tail() - 70, b: bowX() + 70, y: deckAt, deck: true }];
   for (const r of ship.rooms) {
     const x = roomX(r),
       y = roomY(r),
@@ -107,6 +107,8 @@ function whatIsHere() {
   }
   if (!player.ground) return null;
   if (way) return way;
+  const raft = RAFT.option();
+  if (raft) return raft;
   if (Math.abs(player.y - DECK) < 3 && Math.abs(player.x - helmX()) < 34)
     return {
       x: player.x,
@@ -126,7 +128,7 @@ function whatIsHere() {
     const k = DAY.door(r);
     if (k) return { x: player.x, y: player.y, door: true, ...k };
   }
-  if (!r && Math.abs(player.y - DECK) < 3) {
+  if (!r && Math.abs(player.y - deckAt(player.x)) < 3) {
     if (Math.abs(player.x - DAY.CRATE) < 34 && FISH.goal() && !FISH.rod())
       return { x: player.x, y: player.y, s: 'Take Grandpa’s old rod', f: FISH.take };
     if (Math.abs(player.x - DAY.CRATE) < 34) return { x: player.x, y: player.y, s: 'Shipping crate', f: DAY.crate };

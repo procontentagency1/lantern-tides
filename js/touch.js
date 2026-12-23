@@ -50,11 +50,11 @@ function hookDrift(o) {
   if (atHelm()) return DAY.hook(o);
   const go = () => DAY.hook(o),
     d = o.x - ship.x;
-  if (player.ground && Math.abs(player.y - DECK) < 3 && Math.abs(d - player.x) < DAY.REACH - 60) {
+  if (player.ground && Math.abs(player.y - deckAt(player.x)) < 3 && Math.abs(d - player.x) < DAY.REACH - 60) {
     stopTrip();
     return go();
   }
-  travel({ x: clamp(clamp(d, player.x - 9999, player.x + 9999), sternX + 20, bowX() - 40), s: 0, y: DECK, f: go });
+  travel({ x: clamp(clamp(d, player.x - 9999, player.x + 9999), tail() + 20, bowX() - 40), s: 0, y: DECK, f: go });
 }
 /* on land: the plank, people, what lies or grows there, and otherwise only the way */
 function tapAshore(wx, y, finger) {
@@ -134,6 +134,7 @@ function tapAt(cx, cy) {
     if (player.st === 'helm') player.st = 'walk';
     return ASHORE.leave();
   }
+  if (RAFT.tap(x, y, finger)) return;
   if (!player.room && tapHouse(x, y)) return;
   if (!player.room && (WILD.tap(wx, y, finger) || AIR.tap(wx, y) || TIDE.tap(wx, y))) return;
   const helm = Math.abs(x - helmX()) < 34 && y > DECK - 90 && y < DECK + 14;
@@ -170,7 +171,7 @@ function tapAt(cx, cy) {
     if (o.i === 'trough') return DAY.work(r, clamp(Math.round(((x - q.x - o.x) / DECOR.G - 15) / 19), 0, 5));
     return useThing(r, o);
   }
-  const walkDeck = f => travel({ x: clamp(x, sternX + 6, bowX() - 6), s: 0, y: DECK, f });
+  const walkDeck = f => travel({ x: clamp(x, tail() + 6, bowX() - 6), s: 0, y: DECK, f });
   if (helm)
     return travel({
       x: helmX() - 20,
@@ -311,7 +312,7 @@ canvas.addEventListener('pointermove', e => {
     if (Math.abs(d - pinch.d) > 26) pinch.on = true;
     if (pinch.on) {
       hold = null;
-      userZoom = clamp((pinch.z * d) / pinch.d, 0.6, 1.9);
+      userZoom = clamp((pinch.z * d) / pinch.d, leastZoom(), 1.9);
     }
     return;
   }
@@ -359,7 +360,7 @@ canvas.addEventListener(
   'wheel',
   e => {
     e.preventDefault();
-    if (!arranging && !decorZone) userZoom = clamp(userZoom * Math.exp(-e.deltaY * 0.0012), 0.6, 1.9);
+    if (!arranging && !decorZone) userZoom = clamp(userZoom * Math.exp(-e.deltaY * 0.0012), leastZoom(), 1.9);
   },
   { passive: false },
 );

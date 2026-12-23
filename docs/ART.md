@@ -41,6 +41,7 @@ The numbers live in `art/kit/style.py`: 45 materials, the light, line, and shado
 | `wild.py` | Gulls, fish, dolphin, turtle, small boat, leaves: one row on `img/wild.webp`, in the order of `WILD`, which must match `PICS` in `js/wild.js` |
 | `house.py` | Parts of a house from outside: walls, roofs, dormers, windows, doors, lanterns, chimneys, vines, flower boxes, railings, crates, barrels. The boat and the towns share them |
 | `boat.py` | The boat from outside, made of those parts: one `@part` for each room front, roof, edge, vine, hull, mast, and flag. `python3 art/kit/boat.py out.png roof_kitchen` shows one |
+| `raft.py` | The raft behind the boat: the wreck, the whole one, its field, a free place, and the lumps |
 | `signs.py` | The interface: icons, frames, buttons, the watch, the sea map (`docs/UI.md`) |
 | `inside.py`, `outside.py` | The empty rooms; stall, tarp, crate, boards, clouds, the moon, water plants |
 | `indoors.py` | Rooms inside the town's houses: a row like in `rooms.py`, what stands along the wall, and the counter as a picture of its own |
@@ -119,6 +120,10 @@ Every wood grows its own way: `WOODS` in `style.py` says how many lines, how wav
 ### Make a new family
 
 When a similar thing is needed for the **third** time, make one function that reads a row, as `bush` and `wallpaper` do. Whatever someone may want to change later is a number in the row. The seed is in the row too: the same row always gives the same picture, and a new name must not change it. The families still to make are in [PLAN.md](PLAN.md).
+
+### Small things of the bag
+
+`items.py`. **Polish before painting anew** (Ardy): a good icon with a weak surface needs `plump` (round things: a shadow that turns, a warm rim thrown back from below, one soft highlight), `wet` (fish: dark back, glowing belly, light along the side, a gill), or `rays` (bones in a fin). Glass is light in the middle and dark at its walls. Judge it at 40 pixels too, not only large.
 
 ### Add a thing
 

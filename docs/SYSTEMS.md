@@ -543,6 +543,13 @@ Ada di [PLAN.md](PLAN.md): babak, lembar rilis, dan cara kerja.
 
 ### Kotak ide
 
+- **Memasak sebagai permainan kecil** (Ardy, 23 Desember 2026). Belum diputuskan. Sekarang memasak hanya: pilih hidangan, "Cook", satu gerakan mengaduk, jadi. Usulan:
+  - *Di dapurnya sendiri, tanpa layar baru,* 8 sampai 10 detik, tiga langkah dengan bahasa jari yang sama dengan memancing: **ketuk** untuk memasukkan atau memotong bahan · **tahan** untuk mengaduk, lepas saat hampir meluap · **ketuk** untuk mengangkat saat uapnya keemasan.
+  - *Tiap jenis punya satu langkah khas:* sup diaduk, ikan dibalik, salad dipotong, pai dilipat pinggirnya.
+  - *Tidak pernah gagal.* Hasil biasa tetap jadi. Hasil bagus jadi hidangan berbintang: tenaga dan harga naik sedikit (angka dihitung dulu, supaya uang tidak terlalu mudah).
+  - *Tidak wajib diulang:* hidangan yang pernah berbintang boleh dimasak cepat, dengan hasil biasa.
+  - *Mencoba resep:* masukkan dua atau tiga bahan sesukanya. Ini mengisi "eksperimen resep" yang sudah direncanakan.
+  - Usulan tempat: bersama dapur level 2 (2a++), didahului percobaan satu sup di sandbox.
 - **Gerak lebih dalam dan lebih beragam** (Ardy, 22 Desember 2026: masih banyak pose dan gerakan yang bisa diperbaiki). Semua perbaikan pada karakter utama langsung dipakai semua warga. Usulan urutannya: 1. audit semua gerakan dalam satu lembar gambar, dinilai Ardy satu per satu · 2. tiap gerakan punya dua atau tiga variasi kecil, supaya tidak pernah sama persis dua kali · 3. gaya jalan per orang: langkah, tempo, ayunan, bungkuk, sebagai angka di baris orangnya · 4. suasana hati di badan: lelah saat energi rendah, riang setelah panen. **Langkah 1 dimulai:** memegang barang, bersedekap, berkacak pinggang, melambai, topi, mengaduk, dan menyiram sudah diperbaiki. Berikutnya: berjongkok memetik, menarik kait, duduk, menguap.
 - **Sistem asetnya sebagai alat tersendiri** (Ardy, 22 Desember 2026): karakter dan dunia untuk motion design dan game lain. Penilaiannya di [PLAN.md](PLAN.md), "Sistem aset sebagai alat tersendiri".
 - **Berlayar lebih intuitif dan lebih interaktif** (Ardy, 22 Desember 2026: brainstorm dulu, jangan diubah). **Disetujui 22 Desember 2026.** Yang lebih mudah di 1b1b, persinggahan di 1c, yang di kemudi di 2a+e ([PLAN.md](PLAN.md)):

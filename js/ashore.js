@@ -13,7 +13,7 @@ const ASHORE = (() => {
   function reaches(at) {
     for (const [side, x] of [
       [1, bowX()],
-      [-1, sternX],
+      [-1, tail()],
     ]) {
       const port = quayAt(at + x + side * (LONG - 10)),
         [a, b] = port ? ISLE.moorings(port) : [];
@@ -25,11 +25,11 @@ const ASHORE = (() => {
   /* stopped a little short of a quay, or with the whole boat before a short one, so that neither end reaches it: she drifts on until one does */
   function moor(dt) {
     if (!docked() || onLand() || plank()) return;
-    const q = PORTS.find(q => q.quay[0] - 240 < ship.x + bowX() && q.quay[1] + 240 > ship.x + sternX);
+    const q = PORTS.find(q => q.quay[0] - 240 < ship.x + bowX() && q.quay[1] + 240 > ship.x + tail());
     if (!q) return;
     const [a, b] = ISLE.moorings(q),
       bow = b - 80 - bowX() - LONG, // farthest right with the bow still at the quay
-      stern = a + 80 - sternX + LONG,
+      stern = a + 80 - tail() + LONG,
       d = Math.abs(bow - ship.x) < Math.abs(stern - ship.x) ? bow - ship.x : stern - ship.x;
     ship.x += Math.sign(d) * Math.min(Math.abs(d), 55 * dt);
   }
@@ -92,7 +92,7 @@ const ASHORE = (() => {
     if (!p) return null;
     if (onLand())
       return Math.abs(player.x - p.land) < 24 ? { x: player.x, y: player.y, s: 'Back aboard', f: goAboard } : null;
-    return !player.room && Math.abs(player.y - DECK) < 3 && (player.x - p.x) * p.side > -12
+    return !player.room && Math.abs(player.y - deckAt(player.x)) < 3 && (player.x - p.x) * p.side > -12
       ? { x: player.x, y: player.y, s: 'Go ashore', f: leave }
       : null;
   }
@@ -121,7 +121,7 @@ const ASHORE = (() => {
   function box() {
     const p = !onLand() && plank(),
       [x0, y0, x1, y1] = at('gangplank');
-    return p && [p.side > 0 ? p.x + x0 : p.x - x1, DECK + y0 - 10, p.side > 0 ? p.x + x1 : p.x - x0, DECK + y1];
+    return p && [p.side > 0 ? p.x + x0 : p.x - x1, DECK + y0 - 10, p.side > 0 ? p.x + x1 : p.x - x0, DECK + y1 + 20];
   }
   function draw(c) {
     const p = plank(),
@@ -130,6 +130,12 @@ const ASHORE = (() => {
     c.save();
     c.translate(p.x, DECK);
     c.scale(p.side, 1);
+    const low = deckAt(p.x) - DECK; // from a wreck that lies low it climbs to the quay
+    if (low) {
+      c.translate(LONG, 0);
+      c.rotate(-Math.atan(low / LONG));
+      c.translate(-LONG, 0);
+    }
     c.rotate(Math.sin(asked * 24) * asked * 0.05);
     c.drawImage(images.gangplank, x0, y0, images.gangplank.width / BOAT_ART.k, images.gangplank.height / BOAT_ART.k);
     c.restore();
