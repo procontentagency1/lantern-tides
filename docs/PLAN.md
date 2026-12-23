@@ -25,7 +25,9 @@
 | Mode sandbox (`?sandbox`): lompat ke momen, tempat, dan jam mana pun | ✅ Selesai |
 | Setelan baju kedua, lalu template orang dan bangunan | Pindah ke babak 3. Rencananya di bawah, "Sistem aset yang saling terhubung" |
 | Cat, lukisan, model barang, gaya kapal | Konsep lengkap di [CUSTOMIZE.md](CUSTOMIZE.md), cara mewarnainya terbukti. Belum dibangun |
-| **Rilis 1b: turun ke darat** | 🔨 1b1 **live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP. Lalu 1b1b, lalu 1b2 |
+| **Rilis 1b: turun ke darat** | 🔨 1b1 **live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP |
+| **Rilis 1b2: Gullrest, kapak, tas, hadiah, hati** ✅ | Selesai dibangun 23 Des 2026, di cabang `claude/living-town`, belum di situs |
+| **Rilis 1b3: kota untuk bersantai** | 🔨 Berikutnya. Lembarnya di bawah |
 | **Rilis 1b1b: gerakan dan Sail here** | ✅ **Live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP |
 | **Rilis 1b1c: kota hidup** | 🔨 Selesai dibangun 23 Desember 2026. Menunggu Ardy menilai gambar dan kalimatnya, belum live |
 | **Rilis 1b1d: masuk ke bangunan** | 🔨 Selesai dibangun 23 Desember 2026: toko Marisol dan bengkel Tobi, berbelanja di dalam. Belum live |
@@ -345,6 +347,15 @@ Permintaan Ardy, 23 Desember 2026: "Saya tidak mau ke depannya semuanya makin te
 | **Sabuk** | Ketuk tas: delapan kotak pertama muncul di bawah layar. Pilih satu, sabuk menutup, dan **barangnya terlihat di tangannya**. Ketuk lagi untuk membuka seluruh tas |
 | **Mencoba barang** | Barang di tangan bisa ditunjukkan kepada Marisol, Tobi, Salma, dan Pip. Masing-masing punya jawaban. Selebihnya di 1c |
 
+**Yang ternyata berbeda saat dibangun (23 Des 2026):**
+
+- Pulaunya dilukis dua kali. Yang pertama jelek menurut Ardy, dan memang. Yang kedua mengikuti lima gambar hutan pilihannya ([ART.md](ART.md), "A wild place").
+- Satu ketukan menebang sampai tumbang, tidak perlu mengetuk tiap ayunan. Birch 3 ayunan, beech dan pinus 4. Satu energi per ayunan.
+- Tiap pohon memberi 3 gelondong. Dua pohon ada di sisi pantai, jadi jembatan pasti bisa diperbaiki.
+- Hati dan hadiah sudah masuk di sini, dengan angka Stardew. Ulang tahun menyusul di 2b, bersama penanggalan. Tetangga (Otto, Ivy, Percy, Rosa) melihat barangnya lalu mengembalikannya.
+- Ayunan dan api unggun Gullrest dari 1b3 sudah jadi di sini.
+- Bukit di cakrawala ikut dilukis ulang, karena yang lama bergerigi.
+
 **Yang tidak termasuk:** misi, cerita gubuk, papan permintaan, dan musik (1c) · cangkul, sabit, dan joran (babak 2) · tingkat alat (babak 4) · tas yang lebih besar · masuk ke rumah orang.
 
 ### 1b3. Kota untuk bersantai
@@ -368,7 +379,7 @@ Permintaan Ardy, 23 Desember 2026: tempat yang berpenduduk punya benda untuk ber
 
 | Tempat | Benda |
 |---|---|
-| Gullrest (1b2) | Ayunan tali di dahan besar, lingkaran api unggun |
+| Gullrest (1b2) ✅ | Ayunan tali di dahan besar, lingkaran api unggun |
 | Shell Islet (1c) | Istana pasir, kolam pasang untuk merendam kaki |
 | Breakwater (2a) | Bukit layang-layang, teropong |
 | Fernwick (babak 5) | Rendaman kaki air hangat, ayunan jaring |

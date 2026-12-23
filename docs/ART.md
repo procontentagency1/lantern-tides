@@ -144,7 +144,7 @@ Cut and rebuilt from the two pictures in `art/sources/`. `npm run art:build` mak
 | Script | Makes |
 |---|---|
 | `world.py`, `town.py` | Sky and far shore, islands. Of the old harbour only the script is left; the town comes from the kit |
-| `extras.py` | The two islets |
+| `extras.py` | Shell Islet. Gullrest comes from the kit now |
 | `hero.py` | The hero's parts and joints: `img/hero.webp`, `js/hero-art.js` |
 
 ## People
@@ -187,6 +187,26 @@ To add a person: a row in `PEOPLE`, `npm run art:pack`, the same name in `TOWNSF
 - **What a house can choose from:** walls `plaster`, `ashlar`, `timber` (a third value fills it, for instance with `brick_herring`), or any surface of `masonry.py`; roofs `hip`, `gable`, `gambrel`, `steps`, `mansard`, `cone`, `hull`, `flat`, covered with a colour (round tiles), `slates/slate`, `seams/copper`, `thatch`, or `turf`; windows with bars or `lattice`, `bay`, `arch`, `round`; doors `arch`, `round`, `panel`, `dutch`, `fan`, `glazed`.
 - **Judge the town, not the house:** its roofs against the sky, gaps where hills are seen, one empty place, one centre.
 - Pictures of a town have 2 pixels a unit, far hills fewer. `node tests/town.js` walks along the quay, by day and by night; `SHARP=2` in front of it gives sharp pictures.
+
+### A wild place
+
+Gullrest (`art/kit/gullrest.py`) is the pattern: a list of pieces from back to front (`isle`), and single pictures that stand on their own foot (`alone`), because they fall, grow, or are taken away by `js/isle.js`. `python3 art/kit/gullrest.py out.png 2 woods oak` paints only what you name; `whole=1` shows the mended bridge.
+
+The first version was bad, and Ardy saw it at once: a cliff like a loaf, trunks like poles, stones in rows. He then sent five forest pictures. What they taught, and what the kit has for it (`nature.py`):
+
+| Rule | With |
+|---|---|
+| The inside of a wood is **dark and blue**, and light comes in at two or three places only. Everything beautiful stands in those places | Materials `deep`, `deep_leaf`, `sun_leaf`; one function `lit(x)` asked by grass, ferns, bark, and flowers alike |
+| **Leaves are dabs over a dark heap,** the lightest last, on the upper right. No outline around a crown | `leafage` |
+| A tree is a trunk that forks, limbs that carry shelves of leaves, and **dark holes between the shelves**. Never one ball | `grown_tree` |
+| Bark is many short upright dabs, and the sun lies on it in patches, not in a stripe | `bole` |
+| Rocks have planes: a lit top, a front, a dark side, a wet foot. Sizes differ greatly, and small ones lie in front of large ones | `boulder` |
+| Flowers stand in companies of one colour | `wildflowers` |
+| **What is far has few contrasts.** No line, no repeated bead, bar, or bump. Large planes, soft edges | `hill` in `gullrest.py`, `far.py` |
+
+Look at such a picture small and large, and ask what it looks like to someone who does not know what it should be.
+
+**The hills on the horizon** (`art/kit/far.py`, two seconds) are one strip of 2400 pixels whose ends meet. The hour's air is laid over it in `js/sky.js`.
 
 ## Movement, learned the hard way
 

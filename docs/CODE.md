@@ -215,6 +215,25 @@ A door is `leaf` in `ROOMS`: its edges, height, and knob in the front picture. `
 - Sheets: `indoors` (opaque), then the people, then `counter`. Every other outdoor sheet rests; a new sheet that belongs indoors must be added to the list in `js/draw.js`.
 - A new house: a row in both files, `house(x, name)` in `SPOTS` (`js/town.js`), a place in the sandbox. **It needs a use of its own.** `tests/indoors.test.js`; in a test `t.goIn('marisol')`.
 
+## Gullrest
+
+`js/isle.js` owns what happens there: the axe in the stump, felling, growing, the bridge, the fire, the nest, the woodpecker. A place is written `X(u)`, u being how far along the island it stands, as in `art/kit/gullrest.py`.
+
+- **One touch on a tree fells it.** He goes on swinging until it lies, or until he is sent elsewhere, is too tired, or the bag is full. One energy a swing; `KINDS` says how many swings and what it gives.
+- `stage(tree)` follows from the day it was felled (`DAY.state.isle.t`): stump, sprout, sapling, and after four days a tree. A planted nut needs as long.
+- The creek is a gap in the ground. `bounds` holds him back until the bridge is mended, `moorings` keeps the boat on the beach side. The two trees on that side give exactly the six logs.
+- `option`, `target`, `tap` answer the same questions as in `js/town.js`. What was touched goes before what lies next to it.
+
+**Swings** (`js/swing.js`) belong to no place: `SWING.add({ x, top, seat })`, then `SWING.sit(q)`. It swings by weight and length of rope. A push fits best in the middle of the way forward, and a missed one costs nothing. While he sits, `HERO.s.ride` is the swing, and his hands and legs follow it.
+
+**What can be made after the bridge:** whatever in `CRAFT` takes a `log` (`DECOR.makes`).
+
+## The bag, gifts, and hearts
+
+`js/bag.js`: sixteen squares, 99 of a kind in each; the first eight are the belt. `BAG.held()` is what he holds. A full bag never loses anything: what would be picked up stays where it is (`DAY.crammed`), and what an old save holds beyond sixteen stays too.
+
+`js/friends.js`: `WHO` says what everybody loves, `SAYS` what they answer, `LEVEL` how many points it brings. The numbers are Stardew Valley's (`docs/PEOPLE.md`). With something in his hand, a touch on a person offers it (`FRIENDS.offer`). The four without hearts look at it and give it back (`KEEPS`), and so does Pip (`THINKS` in `js/pip.js`).
+
 ## Going ashore
 
 `player.on` is `ship` or `land`, and only `ASHORE` (`js/ashore.js`) changes it. A docked boat that has stopped has a gangplank at the end that lies at a quay, the bow first (`ASHORE.plank()`). On land the boat and everything on it are out of the picture, the camera comes closer, and the sign of this place brings him home. If neither end reaches a short quay, the boat drifts on by itself until one does (`moor`). In a test: `await t.ashore()`, `await t.aboard()`.
@@ -255,4 +274,6 @@ Player text is short, warm, plain English. A disabled button says why.
 - **Random patterns came from the length of a name.** Renaming a room changed its wood grain. Seeds are written down now.
 - **An index from a joint angle went below zero** and froze the game. Limit every index that comes from movement.
 - **Lamps with `lighter`** burned the picture out. Lamps now warm a light map.
+- **A word the card's brush does not know stops the picture** on every device with a graphics card, while tests without one pass: `roundRect` on the swing. `node tests/run.js brush` paints every scene and place of the sandbox with the card, in five seconds. Add new moments there.
+- **A sheet of icons grew, and one size of it was written down as a number** (`style.css`, small screens): the goal showed an axe. Ask `--icons`.
 - **Tests that wait a fixed time** fail on a busy computer. Wait for the thing itself: `t.until(...)`.

@@ -135,5 +135,4 @@ def islet(src, x0, w):
     return o
 
 
-save(islet('isle_a', 40, 330), 'islet_a')
 save(islet('isle_b', 40, 250), 'islet_b')

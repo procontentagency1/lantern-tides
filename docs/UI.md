@@ -57,6 +57,12 @@ Until he has gone ashore once, the gangplank itself says **Go ashore**, from the
 
 Never a second one: a new use is a new row, and a place has one row. The menu still holds all of them, so nothing is ever lost. The limit of rule 1 went from 8 to 9 % for it.
 
+## The bag and its belt
+
+One touch on the bag brings out the belt, eight squares at the lower edge. Choose one, the belt folds away, and he holds it. A second touch opens the whole bag, where a thing can be brought to the front or eaten. Keys: I for the bag, 1 to 8 for the belt. What he holds is offered to whoever he touches next, a person, Pip, or a table.
+
+**People** is a page of the logbook: faces, ten hearts, where somebody is now, and the tastes he has found out by giving or by listening.
+
 ## The speed meter
 
 Small numbers at the lower left, on until the player turns them off in Settings (`meter`). Ardy asked for them, 22 December 2026. Example: `60 fps · wait 18 · work 3/6 · glass`.

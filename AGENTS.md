@@ -64,6 +64,8 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `wardrobe.js`, `people.js` | `WARDROBE`: hair, hats, and clothes on the hero's joints. `PEOPLE`: everyone on the quays, alive |
 | `indoors.js` | `INDOORS`: inside the houses of a town, where one trades |
 | `ashore.js`, `town.js` | `ASHORE`: the gangplank, land and back. `TOWN`: a town of the kit, and what answers on its square |
+| `swing.js`, `isle.js` | `SWING`: a board on two ropes, for any place. `ISLE`: Gullrest, its axe, trees, bridge, fire |
+| `bag.js`, `friends.js` | `BAG`: sixteen squares, the belt, the thing in his hand. `FRIENDS`: hearts, gifts, everybody's card |
 | `furniture.js` | `FURNITURE`: the same ten pieces in three styles, who sells them, how they are made |
 | `decor.js` | `DECOR`: every thing in rooms and on deck, how it is placed, what it does |
 | `day.js` | `DAY`: the day, energy, coins, beds, cooking, people, shops, goals, logbook |
@@ -103,6 +105,8 @@ Shapes, names, and step-by-step recipes are in `docs/CODE.md`. Good to know:
 | A room | A row in `ROOMS` and `ROOFS` (`data.js`), parts `front_*` and `roof_*` (`art/kit/boat.py`), picture `inside_*` (`docs/CODE.md`, "Recipes") |
 | A picture | A row in an existing family first (`docs/ART.md`); a new drawing only when no family fits |
 | A place | A row in `PORTS` (`data.js`), its people in `FOLK`; its houses are rows too (`docs/ART.md`, "A town") |
+| A swing | `SWING.add({ x, top, seat })` in the file of its place |
+| A gift somebody loves | A word in `WHO` (`friends.js`), and an answer in `SAYS` |
 | A person | A row in `PEOPLE` (`art/kit/people.py`) and ones in `TOWNSFOLK`, `ROUTINE`, and `LINES` (`docs/ART.md`, "People") |
 | An item, dish, or crop | A row in the tables at the top of `day.js` |
 | A creature of sky or sea | A row in `KINDS` (`wild.js`) with its answer to a touch, and a line in `tests/sky.test.js` |

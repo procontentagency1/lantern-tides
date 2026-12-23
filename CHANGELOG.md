@@ -4,6 +4,17 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Gullrest is a place of its own now.** Painted anew: a beach with Grandpa Wren's locked hut, a creek with a broken bridge, and a deep wood under a white cliff.
+- **Wren's axe** sticks in a stump by the hut. Three pulls and it is yours. Touch a tree: he swings until it falls, and three logs leap into the bag. A tree is back after four days, and a beech nut in bare earth becomes one.
+- **Mend the bridge** with six logs and cross into the wood. A swing hangs from the old oak (touch it as it goes forward), there is a nest, a hollow, mushrooms behind the trunks, and some mornings a woodpecker.
+- **A fire on the beach:** one piece of driftwood lights it for the night, with two logs to sit on.
+- **Three new things made of logs:** a long bench, a shelf with hooks, and a birdhouse. On deck the birds pay rent.
+- **The bag has sixteen squares** and a belt. Touch it once, choose something, and he holds it in his hands. A full bag never loses anything.
+- **Gifts and hearts.** Hold something and touch Marisol, Tobi, Salma, Edda, Bas, or Kiki. One gift a day, two a week. Everybody loves something else; listen, and somebody will let it slip. Cards with faces and hearts are in the logbook.
+- **142 new lines** in the town. Some open only with hearts, some with what you have done.
+- Hold something out to Pip and he has a look at it.
+- **The hills on the horizon are painted anew,** ridge behind ridge in the haze, in place of the old ones with their jagged edge.
+- Fixed: on small screens the sign of the goal showed the wrong picture.
 - **Furniture in three styles.** Ten pieces each. Driftwood, tied with rope, is made at the workbench. Tobi sells the Captain's set, dark wood with brass corners. Marisol sells the Cottage set, white with curved legs, hearts, and a patchwork bed. Three pieces a day, others tomorrow.
 - **Swap in place.** In Decorate, pick an old piece and touch a new one of the same kind: it takes its place, with everything that was in and on it. That goes for the bed too.
 - **Every room has its own floor and walls:** cherry paper and pale tiles in the kitchen, climbing flowers in the bedroom, a woven wooden floor in the library, honeycomb tiles in the greenhouse.

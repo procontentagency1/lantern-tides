@@ -27,6 +27,11 @@ const SCENES = {
   ],
   'in a room, night': [START + 'world.hour=22;' + INSIDE, SWAY(900)],
   'ashore, walking': [START + `player.on='land';player.x=1300;moveCamera(0,true);`, SWAY(900)],
+  'in the wood': [
+    START + `player.on='land';DAY.state.isle={t:{},bridge:1};ship.x=-9525;player.x=-7300;moveCamera(0,true);`,
+    SWAY(900),
+  ],
+  'indoors, ashore': [START + `player.on='land';player.x=40236;moveCamera(0,true);`, SWAY(900)],
   'turning about': [START, SWAY(350)],
   'entering a room': [START, INSIDE],
   'leaving a room': [START + INSIDE, 'player.room=null;landOn(DECK);'],

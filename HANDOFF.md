@@ -16,9 +16,10 @@
 - **The sandbox** (`?sandbox`) opens every moment, place, and item. **He walks and jogs 15 % faster**, at Ardy's wish.
 - **On GitHub since 22 December 2026**, under its new name. The working title was Rumah Perahu; saves still use the key `rumah-perahu-1`, on purpose.
 - **Arms and hands are redone** (22 December 2026, after Ardy found holding and folding unnatural): a true elbow in the sleeve, a hand that closes, things held by one hand. `docs/ART.md`, "Movement". Tested, live since 22 December 2026. The rest of the gestures followed in 1b1b.
-- **1b1c, the living town, is built** (23 December 2026), not pushed: `js/town-life.js`, `js/town-talk.js`, `js/people.js`; `docs/CODE.md`, "People and gestures". In the sandbox: "The town wakes up", "Evening in town". Waiting for Ardy: his word on the lines (about 12 a person now, the rest after it) and on pushing. Then 1b1d, the insides of two buildings.
+- **1b1c, the living town, is built** (23 December 2026), not pushed: `js/town-life.js`, `js/town-talk.js`, `js/people.js`; `docs/CODE.md`, "People and gestures". In the sandbox: "The town wakes up", "Evening in town". Waiting for Ardy: his word on the lines and on pushing.
 - **1b1d, the insides of two houses, is built** (23 December 2026), not pushed: `js/indoors.js`, `art/kit/indoors.py`; `docs/CODE.md`, "Inside the houses of a town". In the sandbox: "Marisol’s shop, inside" and "Tobi’s workshop, inside".
 - **1b1e, variety, is built** (23 December 2026), not pushed: woods with their own grain, 25 surfaces (`art/kit/masonry.py`), 21 wallpapers (`art/kit/papers.py`), furniture in three styles (`art/kit/sets.py`, `js/furniture.js`), rooms and houses in new materials. Ardy's rule for it: beauty when put together, then variety (`docs/ART.md`, "Beauty first"). In the sandbox: "Furniture in three styles".
+- **1b2, Gullrest, is built** (23 December 2026), not on the site: `js/isle.js`, `js/swing.js`, `js/bag.js`, `js/friends.js`; `docs/CODE.md`, "Gullrest". In the sandbox: "A gift in his hands", "The axe in the stump", "The mended bridge", "A fire on the beach".
 - **1b1b is live** since 22 December 2026: "Sail here" on the sea map (`js/voyage.js`; `docs/CODE.md`, "Sailing"), the buoy and the shining anchor (repainted after Ardy found the flag ugly; that part is not live yet), and the last gestures. Not judged on the phone yet.
 
 ## The queue
@@ -26,16 +27,14 @@
 Ardy approved this order on 23 December 2026: go on without asking, decide alone, write every decision in `docs/DECISIONS.md`. **Quality before speed**, in Ardy's words. The work lies on the branch `claude/living-town`; `main` is published at once, so it waits for Ardy's word. Tick a line here when it is done.
 
 - [x] 1b1c the living town, 1b1d the insides of two houses, 1b1e variety
-- [ ] **1b2, bag, axe, Gullrest** (sheet in `docs/PLAN.md`), under way:
+- [ ] **1b2, bag, axe, Gullrest** (sheet in `docs/PLAN.md`), built:
   - [x] bag, belt, a thing in his hands, gifts, hearts, cards (`js/bag.js`, `js/friends.js`, `tests/bag.test.js`)
   - [x] Gullrest painted anew, twice, the second time after five forest pictures Ardy likes: deep blue-green shade, few pools of light, leaves as dabs, broken rocks, wildflowers (`art/kit/gullrest.py`; `leafage`, `grown_tree`, `bole`, `boulder`, `wildflowers` in `nature.py`)
-  - [ ] the isle in play: `js/isle.js`, `js/swing.js`, the movements `chop`, `heave`, `mend` in `js/hero.js`; written, now being tested with `tests/isle.test.js`; look at real frames of every movement
-  - [ ] three things made of logs (long bench, shelf with hooks, birdhouse): painted and coded, not looked at in a room
-  - [ ] Pip answers to a thing held out to him; lines that open with hearts and hints about favourite gifts; more lines a person (Marisol and Tobi toward 40, the others 15 more), none about faith
-  - [ ] pictures at most 6 MB in all; `npm run art:pack`, `art:check`, `art:guard`
-  - [ ] speed with an imitated card at Gullrest (`node tests/card.js`)
-  - [ ] documents: CODE, UI, ART, PEOPLE, PLAN, AGENTS (rows for the four new scripts), CHANGELOG
-  - [ ] the whole suite, commit, push the branch
+  - [x] the isle in play: axe, trees, bridge, nut, swing, fire (`tests/isle.test.js`); every movement looked at frame by frame (`node tests/scenes.js chop heave mend swing campfire`)
+  - [x] three things made of logs, Pip and a thing held out, 142 lines
+  - [x] pictures 6.0 MB, no older painting changed, speed with an imitated card 2.5 ms a picture in the wood
+  - [x] `tests/brush.test.js`: every scene and place painted by the card. It found an error that would have stopped the picture on a real phone
+  - [ ] the whole suite
 - [ ] **1b3, a town to relax in** (sheet in `docs/PLAN.md`): swings, fountain, climbing ship, draughts, flower bed, leisure in everybody's day
 - [ ] **1c** (`docs/PLAN.md`): the story of days 1 to 7, request board, surprises, Shell Islet, full moon market, the inside of Wren's hut
 - [ ] **2a**: write its sheet first, then fishing, Pell, the contest, the Breakwater painted anew
@@ -97,6 +96,7 @@ Prompts Ardy can paste into any AI:
 - Closing the page under way stops the boat where she is; the goal is not saved.
 - The end of the content: after the first page the goal reads "Breakwater beacon · page 1 of 3 done", and there is no page 2.
 - Curtains do not sway yet; vines and flag do. All pictures together take about 132 MB of memory once open (74 before the new boat, 106 before the new town); not tried on a phone with little memory.
+- `img/` is at its limit of 6 MB. Shell Islet, the Breakwater, and Fernwick free about 0.5 MB when they are painted anew.
 - Fernwick, the Breakwater, and Shell Islet still show the original picture, with its seams, and the people at Fernwick are painted into it. Seen from land, one and a half times as large, that is plain. Each is painted anew in its own release.
 - The harbour costs more than the open sea: about 5 ms of work a picture instead of 3, with an imitated card. Not measured on a phone.
 - Mira's house, the Guild, the tea house, and the homes cannot be entered yet (1c and 2b). Inside a house nobody walks about, except the seller coming in.

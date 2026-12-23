@@ -520,6 +520,16 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
     rect(x, y, w, h) {
       path.push({ rect: [x, y, w, h] });
     },
+    roundRect(x, y, w, h, r) {
+      this.moveTo(x + r, y);
+      for (const [a, b, c, d, e, f] of [
+        [x + w - r, y, x + w, y, x + w, y + r],
+        [x + w, y + h - r, x + w, y + h, x + w - r, y + h],
+        [x + r, y + h, x, y + h, x, y + h - r],
+        [x, y + r, x, y, x + r, y],
+      ])
+        (this.lineTo(a, b), this.quadraticCurveTo(c, d, e, f));
+    },
     closePath() {
       const q = path[path.length - 1];
       if (q && q.L) {
@@ -948,6 +958,16 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
     rect(x, y, w, h) {
       begin(at(x, y)).push(...at(x + w, y), ...at(x + w, y + h), ...at(x, y + h));
       this.closePath();
+    },
+    roundRect(x, y, w, h, r) {
+      this.moveTo(x + r, y);
+      for (const [a, b, c, d, e, f] of [
+        [x + w - r, y, x + w, y, x + w, y + r],
+        [x + w, y + h - r, x + w, y + h, x + w - r, y + h],
+        [x + r, y + h, x, y + h, x, y + h - r],
+        [x, y + r, x, y, x + r, y],
+      ])
+        (this.lineTo(a, b), this.quadraticCurveTo(c, d, e, f));
     },
     closePath() {
       if (!last) return;
