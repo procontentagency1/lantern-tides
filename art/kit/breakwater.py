@@ -32,7 +32,9 @@ def tied(L, w, up, h):
         top = w / 2 + (x - w / 2) * 0.5
         q = R(L, -2, 2)
         L.shade(f'M{top - 1} {-up - h + 5}L{x - 1.6} {-up + 6}L{x + 0.6} {-up + 6}L{top + 1} {-up - h + 5}Z', 1.2, 0.4)
-        L.stroke(f'M{top} {-up - h + 4}Q{(top + x) / 2 + q} {-up - h * 0.45} {x} {-up + 5}V{-up + 15}', 'rope', 0.7, 2, 1, False)
+        L.stroke(f'M{top} {-up - h + 4}Q{(top + x) / 2 + q} {-up - h * 0.45} {x} {-up + 5}' + ('' if i in (3, 4) else f'V{-up + 15}'), 'rope', 0.7, 2, 1, False)
+        if i in (3, 4):  # over the door they are tied to the beam: nobody walks under a stone
+            continue
         L.shade(oval(x - 2, -up + 20, 6, 6), 2, 0.4)
         L.shape(oval(x, -up + 19, 5.6 + q * 0.4, 6.4), 'stone', 0.5 + q * 0.03, form='dome', line=0.7)
         L.stroke(f'M{x - 5} {-up + 18}Q{x} {-up + 21} {x + 5} {-up + 18}', 'rope', 0.62, 1.3, 1, False)

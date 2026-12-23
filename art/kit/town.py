@@ -120,6 +120,7 @@ def shingle(L, x, up, what, a=1):
             L.stroke(f'M{c + e} {t + 15}V{t + 24}', 'iron', 0.34, 0.9, 1, False)
             fish(c + e, t + 27, 0.56, m)
     elif what == 'light':  # a lighthouse, and a fish that swims round it
+        L.shape(rect(c - 11, t - 2.5, 22, 3.4), 'oak', 0.5, line=0.7)
         d = f'M{c - 7} {t + 34}L{c - 4.500} {t + 11}H{c + 4.500}L{c + 7} {t + 34}Z'
         back(d), L.shape(d, 'cream', 0.8, line=0.95, form='column')
         k = L.mask(d)

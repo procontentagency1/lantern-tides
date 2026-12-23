@@ -316,8 +316,13 @@ def _(L):
             L.shape(f'M16 {y + 1.600}Q{16 + e * 1.200} {y - 1.600} {16 + e * 4.200} {y - 2}Q{16 + e * 4} {y + 1} 16 {y + 1.600}Z', 'yellow', 0.56, line=0.3)
 
 
+def path_of(P):
+    """hewn corners as a path again"""
+    return ''.join('M' + 'L'.join(f'{x:.2f} {y:.2f}' for x, y in q) + 'Z' for q in P)
+
+
 def crust(L, d, v=0.6, m='oak_light'):
-    L.shade(shift(d, 0, 1), 1, 0.3)
+    L.shade(shift(d if isinstance(d, str) else path_of(d), 0, 1), 1, 0.3)
     L.shape(d, m, v, form='dome', line=0.7, mottle=0.12, texture=0.06)
 
 
@@ -357,7 +362,7 @@ def _(L):
     k = L.mask(d)
     for i in range(9):
         x = 4 + i * 3
-        L.stroke(f'M{x} 17L{x + (16 - x) * 0.14:.2f} 29', 'oak', 0.34, 0.8, 0.8, False)
+        L.stroke(f'M{x} 17L{x + (16 - x) * 0.14:.2f} {27.6 - ((x - 16) / 12) ** 2 * 2.4:.2f}', 'oak', 0.34, 0.8, 0.8, False)
     L.shape(oval(16, 15.600, 14, 6.200), 'oak_light', 0.7, form='dome', line=0.7)
     L.shape(oval(16, 15.200, 11.400, 4.600), 'plum', 0.42, line=0.45)
     for x, y in ((8.400, 14.600), (12.600, 12.600), (17, 12), (21.400, 13), (24, 15.200), (20, 16.800), (15, 16.200), (10.800, 17.400), (16.800, 18.600)):

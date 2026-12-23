@@ -19,7 +19,7 @@ PRINTS = os.path.join(HERE, 'prints.json')
 OUT = os.path.join(ROOT, 'tests', 'out')
 
 # made of pieces that belong apart, or that something outside the picture holds: boards on a wall, stalks in the water. So are signs (u_) and the panes of a view (_night)
-APART = set('o_boards o_reeds1 o_reeds2 t_blossom t_gull_hill t_gull_ground t_gull_shore t_gull_bridge_broken t_gull_axestump t_gull_fire t_draughts i_grill i_omelette b_raft_coop'.split())  # petals on the ground, gulls in the air, two sides of a creek, stones and chips, stumps beside a table, steam, a churn beside its coop
+APART = set('o_boards o_reeds1 o_reeds2 t_blossom t_gull_hill t_gull_ground t_gull_shore t_gull_bridge_broken t_gull_axestump t_gull_fire t_draughts t_mole_wall i_grill i_omelette i_gratin b_raft_coop'.split())  # petals on the ground, gulls in the air, two sides of a creek, stones and chips, stumps beside a table, steam, a churn beside its coop, three walls with ways between
 GAP, SPECK, LEAF = 2, 40, 1500  # pixels between two parts that still touch, and the smallest piece that counts
 
 

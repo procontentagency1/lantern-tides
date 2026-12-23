@@ -171,7 +171,7 @@ def town(P):
     """the houses of a town, its people on one sheet, and js/town-art.js"""
     for n, ((x0, y0, x1, y1), _) in TOWN.items():
         k = SHARP.get(n, 2)
-        save(np.array(Image.fromarray(P['t_' + n]).resize((round((x1 - x0) * k), round((y1 - y0) * k)), Image.LANCZOS)), 'town_' + n, 74 if n.endswith('hill') else 80 if n.startswith(('gull_', 'shell_')) else 86)  # what is far away is soft already
+        save(np.array(Image.fromarray(P['t_' + n]).resize((round((x1 - x0) * k), round((y1 - y0) * k)), Image.LANCZOS)), 'town_' + n, 74 if n.endswith('hill') else 80 if n.startswith(('gull_', 'shell_', 'mole_')) else 86)  # what is far away is soft already
     D = [P[f'door_{d[0]}'] for d in doors()]  # leaves above, what stays before them below
     sheet = np.zeros((2 * max(a.shape[0] for a, _ in D), sum(a.shape[1] for a, _ in D), 4), np.uint8)
     x = 0
