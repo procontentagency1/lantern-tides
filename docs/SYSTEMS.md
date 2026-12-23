@@ -387,7 +387,7 @@ Ditemukan sekitar **hari ke-6 di kolam Shell Islet**, lenteranya padam. Beri kel
 |---|---|---|
 | **Anak anjing Rusty** | Tobi menawarkan di hati ke-6 | Menggonggong ke barang hanyut, menyambut saat pulang |
 | **Penyu** | Tolong dari jaring hanyut, mulai hari ke-9 | Lambat, menemukan kerang |
-| **Nuri laut** | Auntie Ondo, di kunjungan tertentu | Mengulang kata yang baru dikatakan orang |
+| **Nuri laut** | Auntie Ondo, di kunjungan pertamanya *(dimajukan)* | Kurir. Mengulang kata yang baru dikatakan orang |
 | Kucing **calico** dan **tabby** | Adopsi dari Mira | Pemburu bayangan, penidur |
 | Anjing **spotted** dan **fluffy** | Adopsi dari Mira | Pelari, penempel |
 | **Anak bebek** | Adopsi dari Mira | Mengikuti berbaris, berenang di samping kapal |
@@ -401,6 +401,57 @@ Ditemukan sekitar **hari ke-6 di kolam Shell Islet**, lenteranya padam. Beri kel
 4. Donasi 250 koin *(tetap)*. Beri nama, lalu bawa pulang.
 
 **Tempat:** dua di kapal, tiga dengan pojok hewan *(tetap)*. Sisanya di Mira dan bisa diambil kapan saja.
+
+### Satu teman jalan, satu kemampuan
+
+**Ide Ardy, 23 Desember 2026:** tiap hewan punya kemampuan khusus yang bisa disuruh, semuanya bisa mengikuti pemain, dan paling banyak satu sekaligus. Rancangan di bawah dari saya. **Belum dibangun**, lembarnya di [PLAN.md](PLAN.md) (2a+p).
+
+**Kenapa bagus:** hewan menjadi teman yang berbuat sesuatu, bukan pajangan, dan setiap pagi ada pertanyaan kecil yang enak: *hari ini ajak siapa?*
+
+**Siapa pun bisa ikut sejak hari pertama ia tinggal**, tidak menunggu ikatan. Yang lain hidup sendiri di kapal, dan menyambut saat kalian pulang. Mengajak yang baru membuat yang lama pulang sendiri.
+
+**Cara menyuruh: dua ketukan, sama untuk semua hewan.**
+1. Ketuk hewannya. Ia menoleh, dan benda di sekitar yang bisa ia tangani mendapat tanda tapak kecil. Untuk nuri, terbuka daftar kecil: *Bring* · *Fetch*.
+2. Ketuk bendanya. Ia berangkat.
+
+Tidak ada tombol baru di layar. Kalau tidak ada yang bisa dikerjakan, ketukan itu menjadi elusan, seperti sekarang.
+
+| Teman | Kemampuan | Yang membuatnya seru |
+|---|---|---|
+| **Kucing Kakek** (calico dan tabby sama) | **Masuk celah sempit dan naik ke rak tinggi** | Ekornya hilang, sunyi, lalu ia keluar dari tempat lain sambil menggigit sesuatu |
+| **Nuri laut** | **Mengantar dan mengambil** | Terbang keluar layar dan benar-benar kembali. Lihat di bawah |
+| **Anjing** (Rusty, spotted, fluffy) | **Mengikuti jejak bau** | Pemain berlari mengikutinya, ia berhenti dan mengendus di persimpangan, lalu kalian menggali berdua |
+| **Penyu** | **Menyelam ke dasar yang dangkal** | Gelembung naik, lalu ia muncul dengan sesuatu di punggungnya |
+| **Anak bebek** | **Mengumpulkan yang mengapung** | Menggiring barang hanyut kecil ke tepi, berbaris di belakangnya |
+| **Landak** | **Menemukan yang tersembunyi di bawah daun** | Berguling masuk semak, keluar dengan jamur tertancap di durinya |
+| **Kelinci** | **Masuk liang dan keluar di seberang** | Membuka jalan pintas dari sisi lain: mendorong papan, menjatuhkan tali |
+| **Pip** | **Menerangi** | Lenteranya memperlihatkan gambar dan tulisan yang hanya tampak dalam cahayanya |
+
+#### Nuri, si kurir
+
+| Perintah | Yang terjadi |
+|---|---|
+| **Bring** hadiah ke warga | Pilih orang dan barangnya. Sekitar satu jam permainan kemudian ia kembali **membawa jawaban**: satu kalimat dengan suara orang itu, kadang benda kecil |
+| **Bring** pesanan papan | Catatan di papan bisa diselesaikan tanpa berlayar pulang |
+| **Fetch** dari kapal | Lupa kapak, benih, atau bekal? Ia mengambilkannya dari peti. Inilah yang paling sering menolong |
+| **Fetch** yang terlihat tetapi tidak terjangkau | Di atas tebing, di puncak pohon, di tiang kapal |
+
+- **Mengantar sendiri tetap lebih baik.** Lewat nuri, poin hatinya 60%, dan adegan cerita hanya terjadi bertatap muka. Batas dua hadiah seminggu tetap sama.
+- **Ia menirukan orang.** Pulang dari Edda, ia mengomel seperti Edda. Kalimatnya dari kalimat orang itu sendiri, jadi tidak menulis dari nol.
+- **Asalnya, usulan saya:** Ondo menemukannya bertahun-tahun lalu, dan burung itu masih mengucapkan satu kalimat milik Kakek Wren. Karena itulah Ondo merasa ia harus ikut kapal ini. Tidak dibeli.
+
+#### Aturannya
+
+1. **Dua suruhan sehari**, tiga mulai ikatan tingkat 4. Tenaga pemain tidak terpakai. Habis: hewannya menguap dan minta dielus.
+2. **Suruhan selalu berhasil.** Sifat hewan hanya mengubah caranya: yang *playful* berputar dulu, yang *greedy* minta camilan sesudahnya.
+3. **Bukan mesin uang.** Yang ditemukan adalah tempat tetap: tiga tempat per pulau untuk tiap kemampuan, sebagian besar berisi catatan, perabot, foto, dan cerita kecil. Tidak ada barang jual yang muncul tanpa batas.
+4. **Tidak ada cerita utama yang terkunci** di balik hewan tertentu. Tempatnya diberi tanda di dunia (celah dengan bulu, tanah yang digaruk), jadi pemain tahu ada alasan kembali.
+5. Tiap kemampuan dikenalkan sekali, oleh hewannya sendiri: ia menatap tempatnya dan bersuara.
+6. Halaman **Friends** di Logbook menandai tempat yang sudah dibuka. Ini tujuan koleksi yang baru.
+
+**Yang berubah dari rencana lama:** "ikut ke pulau" tidak lagi terkunci di ikatan tingkat 4. Tingkat 4 sekarang memberi suruhan ketiga. "Temuan khas" di tingkat 3 menjadi tempat tersulit untuk kemampuannya.
+
+**Risikonya:** tiap jenis hewan butuh rangka dan geraknya sendiri. Karena itu dibangun tiga dulu: kucing, Pip, dan nuri. Yang lain menyusul bersama hewannya.
 
 ### Supaya terasa hidup
 
@@ -431,8 +482,8 @@ Didapat dari festival, penjahit, dan hadiah warga, atau dibuat dari kain wol. Ad
 |---|---|---|
 | 1 | 5 | Datang saat dipanggil |
 | 2 | 15 | Trik pertama, mainan menentukan triknya |
-| 3 | 30 | Temuan khas: kucing kaca laut, anjing kayu, penyu kerang |
-| 4 | 50 | Trik kedua, ikut ke pulau |
+| 3 | 30 | Tempat tersulit untuk kemampuannya |
+| 4 | 50 | Trik kedua, suruhan ketiga dalam sehari |
 | 5 | 80 | Satu adegan kecil dan kenang-kenangan untuk dipajang |
 
 **Tetap berlaku:** pet tidak memberi bonus angka, tidak mati, tidak kabur, dan yang belum makan hanya cemberut.

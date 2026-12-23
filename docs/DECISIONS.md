@@ -6,6 +6,10 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| Tiap hewan punya satu kemampuan yang bisa disuruh, semua bisa ikut, paling banyak satu sekaligus | Ide Ardy. Hewan jadi teman yang berbuat sesuatu, dan memilihnya tiap pagi jadi keputusan kecil yang seru |
+| Memancing dicoba di bawah air, di sandbox dulu | Ide Ardy. Lebih seru karena ikannya dipilih, tetapi mahal; satu tempat dan tiga ikan cukup untuk menilainya |
+| *(usulan saya)* Kail dikendalikan dengan tahan, lepas, dan ketuk, bukan diseret | Jari tidak menutupi ikan, dan cukup satu cara dari melempar sampai menarik |
+| *(usulan saya)* Joran Pell mencapai lapisan gelap, bukan menaikkan peluang | Upgrade harus membuka sesuatu, bukan menambah angka |
 | Tidak memakai Three.js | Itu untuk dunia 3D. Game ini lukisan 2D berlapis, dan kartu grafis sudah dipakai langsung lewat WebGL (`js/glass.js`) |
 | Sea pea berbuah enam kali lalu habis, sampai musim dibangun | Tanpa batas ia mengalahkan semua tanaman lain |
 | Versi baru dibuka di awal permainan berikutnya atau dari Settings, tidak pernah di tengah permainan | Kode dan gambar harus dari versi yang sama. Pemain tidak kaget |

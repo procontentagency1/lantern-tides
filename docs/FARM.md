@@ -27,7 +27,7 @@ Tidak ada yang selalu paling untung. Masing-masing unggul di satu hal:
 
 - **5 tenaga per ikan**, bukan 2. Sehari penuh menjadi sekitar 12 ikan, dan tiap ikan lebih berarti.
 - **Pasar suka yang segar:** lima ekor pertama dari tiap jenis dalam sehari berharga penuh, sisanya setengah. Berlaku di warung dan di peti kirim. Marisol mengatakannya sebelum pemain menjual, jadi tidak pernah mengejutkan.
-- **Joran lama Kakek jarang memikat tiga ikan besar** (0,3 kali). Joran Pell, 400 koin, mengembalikan peluang penuhnya. Ini memberi alasan kuat membeli joran.
+- **Joran lama Kakek jarang memikat tiga ikan besar** (0,3 kali). Joran Pell, 400 koin, mengembalikan peluang penuhnya. Ini memberi alasan kuat membeli joran. Kalau percobaan di bawah air lulus ([PLAN.md](PLAN.md), 2a+f), peluang ini diganti kedalaman: joran Pell mencapai lapisan gelap.
 - Hasilnya: 230–380 koin sehari penuh dengan joran lama, sampai sekitar 740 dengan joran Pell di laut malam.
 - Sayur tidak terkena aturan pasar, karena benihnya sudah dibayar. Buku ikan dan koin pemain lama tidak berubah.
 

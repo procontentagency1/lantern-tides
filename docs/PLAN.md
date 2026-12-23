@@ -42,7 +42,7 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 | Babak | Rilis | Lulus kalau |
 |---|---|---|
 | **1. Tujuh hari** | **1a** suara, rasa kena, dan Pip · **1a2** langit dan laut hidup *(dibangun)* · **1a3** kapal dilukis ulang *(dibangun)* · **1b** turun ke darat sebagai layar sendiri, lalu tas, sabuk, kapak, Gullrest · **1c** cerita hari 1–7, papan permintaan, enam kejutan, kolam Shell Islet, pasar purnama | Setelah hari 7, Ardy membuka hari 8 tanpa disuruh |
-| **2. Suar pertama** | **2a** memancing, Pell, lomba *(2a1 dibangun)* · **2a+** pesan yang tidak menutupi, bisa dipasang, muat bertahap, pelajaran memancing *(dibangun)* · **2a+c** rakit, ladang, Puffhen, pengaduk · **2a+e** berlayar karena enak · **2a+d** lemari sederhana · **2a+b** lompat yang ada gunanya · **2a++** dapur level 2 · **beres-beres** · **2b** hati, dua belas kisah, keahlian, bensin dan Turbo · **2d** adopsi, Flower Festival, suar dan jalurnya yang gratis bensin, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
+| **2. Suar pertama** | **2a** memancing, Pell, lomba *(2a1 dibangun)* · **2a+** pesan yang tidak menutupi, bisa dipasang, muat bertahap, pelajaran memancing *(dibangun)* · **2a+c** rakit, ladang, Puffhen, pengaduk · **2a+f** percobaan memancing di bawah air · **2a+p** teman jalan dan kemampuannya · **2a+e** berlayar karena enak · **2a+d** lemari sederhana · **2a+b** lompat yang ada gunanya · **2a++** dapur level 2 · **beres-beres** · **2b** hati, dua belas kisah, keahlian, bensin dan Turbo · **2d** adopsi, Flower Festival, suar dan jalurnya yang gratis bensin, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
 | **3. Rumahku** | **Tiga level tiap ruangan** (DESIGN 7.5) · Cat, motif, lukisan · Tinker dan mesin · kambing · ruangan tambahan dan palka · baju · **warung terapung**, lalu kru | Kapalmu berbeda dari kapal orang lain |
 | **4. Di bawah tebing** | Gua 10 lantai, dua senjata, pandai besi, alat Tembaga, Refit pertama | "Satu lantai lagi" |
 | **5. Musim panas dan Fernwick** | Cabang warung, proyek kota pertama · Musim berganti, delapan tanaman, suar kedua, dua festival, penumpang Nell | Pergantian musim ditunggu |
@@ -511,6 +511,95 @@ Dites: simpanan lama terbuka, bak yang sedang tumbuh tetap tumbuh, harga di waru
 ### 2a+c. Rakit, ladang, Puffhen, dan kucing Kakek
 
 Urutannya disetujui Ardy, 23 Desember 2026: langsung setelah 2a+. Isi dan angkanya di [FARM.md](FARM.md), kucingnya di [SYSTEMS.md](SYSTEMS.md) bagian 8. **Ditambahkan:** rakit terbengkalai sejak hari pertama (FARM bagian 6), jadwal minggu pertama dan tiga ukuran tujuan (SYSTEMS bagian 2), dan misi sampingan yang dilipat ([UI.md](UI.md)). Lembar lengkapnya ditulis sebelum dibangun.
+
+### 2a+f. Percobaan: memancing di bawah air
+
+Ide Ardy, 23 Desember 2026, dari Halcyon Drift: "jangan ditiru semuanya karena ini masih jelek". Dicatat dan dirancang, **belum dibangun**. Usulan urutan: tepat setelah 2a+c, dan sebelum joran Pell (2a2) dan lomba (2a3), karena keduanya bergantung padanya.
+
+**Masalah memancing sekarang:** sentuh, tunggu, tahan. Tidak ada yang dipilih, dan sembilan ikan yang sudah dilukis hanya terlihat setelah tertangkap.
+
+**Yang dikejar:** *aku melihatnya, aku menginginkannya, dan aku tahu cara membujuknya.* Pengetahuan pemain yang bertambah, bukan angkanya.
+
+#### Satu gerakan untuk semuanya
+
+| Jari | Kail |
+|---|---|
+| **Tahan** | Naik |
+| **Lepas** | Turun pelan |
+| **Ketuk** | Berkedut dan berkilau |
+
+Rencana pertama saya adalah menyeret kail dengan jari. **Saya ganti:** jarinya menutupi ikan, dan menyeret lalu menahan berarti dua cara. Dengan ini, menurunkan kail, membujuk, dan menarik ikan memakai gerakan yang sama dengan yang sudah dipelajari. Papan ketik: Spasi.
+
+#### Satu lemparan, 15 sampai 30 detik
+
+1. **Sentuh air.** Kail terbang, kamera mengikutinya menembus permukaan. Suara menjadi teredam.
+2. **Turun.** Ikan berenang di sekitarnya, masing-masing dengan urusannya. Tiga lapisan: terang, biru, gelap.
+3. **Bujuk** ikan yang diinginkan dengan cara yang ia suka.
+4. **Ia menggigit:** tahan. Sekaligus mulai menarik, tanpa ketukan terpisah.
+5. **Tarik:** tahan, dan lepas saat ia melawan. Ketegangan terlihat dari tali yang menegang dan memerah serta suaranya, bukan dari meteran.
+6. **Menembus permukaan:** ikan melompat, kamera kembali ke geladak, dan ia memegangnya.
+
+Menahan sampai kail tiba di atas berarti selesai. Tidak perlu tombol keluar. Ikan pertama tetap tidak bisa lepas, dan ikan biasa tidak pernah memutus tali.
+
+#### Tiap ikan punya watak
+
+Ini intinya. Pemandangan yang indah cepat biasa kalau semua ikan bertingkah sama.
+
+| Ikan | Wataknya | Cara membujuknya |
+|---|---|---|
+| **Glassfin** | Berkawan, penasaran | Mendekati apa pun. Ikan pertama semua orang |
+| **Puffcod** | Rakus dan canggung | Mengejar kail mana pun, sering mendahului ikan yang sebenarnya diincar. Angkat kail untuk menghindarinya |
+| **Ribbon** | Suka menari | Mengikuti kail yang sedang naik |
+| **Mossback** | Bersembunyi di rumput laut | Diamkan kail di dekatnya |
+| **Wrasse** | Menjaga karangnya | Berkedut dua kali di depan pintunya |
+| **Eel** | Hanya matanya terlihat di lubang | Letakkan kail di dasar, angkat saat ia keluar |
+| **Sunsnapper** | Pemburu cepat | Angkat tinggi, lalu jatuhkan |
+| **Ray** | Meluncur di dasar | Letakkan kail di jalannya. Kedutan mengejutkannya |
+| **Bream** | Pemalu, hanya di cahaya bulan | Diam di dalam berkas cahayanya |
+
+**Buku ikan mencatat yang ditemukan:** mulanya satu petunjuk ("It seems to like things that rise"), lalu caranya setelah berhasil. Salah cara tidak menghukum: ikannya hanya melirik dan pergi, lalu kembali.
+
+#### Yang membuat ingin sekali lagi
+
+- **Terlihat tetapi belum bisa:** joran Kakek hanya mencapai dua lapisan. Di bawahnya tampak bayangan besar bergerak. **Joran Pell mencapai lapisan gelap.** Ini lebih menarik daripada angka peluang 0,3, dan menggantikannya. Senja dan malam, ikan besar kadang naik ke lapisan biru.
+- **Sesuatu yang berkilau di dasar:** paling banyak satu sehari di tiap tempat, dengan isi kecil atau catatan.
+- **Bayangan dari hari pertama** sekali-sekali lewat jauh di belakang. Tidak bisa dipancing, dan tidak dijelaskan.
+- **Tiap tempat punya dasar sendiri:** pelabuhan dengan kaki dermaga, guci, dan cahaya lampu; Gullrest dengan akar dan rumput laut; Shell Islet dengan karang; Breakwater dengan bangkai kapal; laut lepas yang hampir kosong dan biru.
+
+#### Layarnya
+
+Semua tanda disembunyikan, kecuali tenaga. **Tidak ada** meteran tali, tombol besar, angka kedalaman, atau garis batas: tali yang habis cukup terasa berhenti. Itu perbaikan terbesar dari Halcyon, yang tulisannya menutupi lautnya. Air dilukis berlapis, dengan berkas matahari, plankton, dan lambung kapal dari bawah.
+
+#### Yang tidak berubah
+
+5 tenaga per ikan, lima ekor segar sehari, harga, tempat, dan jam ([FARM.md](FARM.md) bagian 3). Jadi penghasilannya tetap. Aturan "semua ikan dari pancing, menyelam untuk kerang" juga tetap.
+
+#### Dicoba dulu, kecil
+
+| Isi percobaan | Sengaja tidak ada |
+|---|---|
+| Satu tempat: dasar laut Lantern Harbor | Empat tempat lain |
+| Tiga ikan: **glassfin, puffcod, ribbon** (penasaran, pengganggu, penari) | Enam lainnya, joran Pell, benda di dasar |
+| Siang dan senja | Malam |
+| **Hanya di sandbox**, di samping cara lama | Mengganti cara lama di permainan sebenarnya |
+
+**Lulus kalau** Ardy menangkap sepuluh ikan berturut-turut dan masih ingin yang kesebelas, dan memilihnya dibanding cara lama. **Kalau tidak lulus**, cara lama tetap dipakai, dan lukisan dasarnya dipakai untuk menyelam nanti. Dites: sentuhan dan papan ketik, satu lemparan di bawah 30 detik, tenaga dan harga sama, waktu menggambar di bawah air tidak lebih berat dari di pelabuhan.
+
+**Risikonya:** kalau turunnya terasa lama, memancing jadi pekerjaan. Karena itu glassfin selalu ada di dekat permukaan, dan ikan biasa bisa didapat dalam sekitar sepuluh detik.
+
+### 2a+p. Teman jalan
+
+Ide Ardy, 23 Desember 2026. Dicatat dan dirancang, **belum dibangun**. Rancangannya di [SYSTEMS.md](SYSTEMS.md) bagian 8, "Satu teman jalan, satu kemampuan". Usulan urutan: setelah 2a+f, karena kucing dan geraknya sudah ada sejak 2a+c.
+
+| Isi | Sengaja tidak ada |
+|---|---|
+| Satu teman jalan sekaligus, perintah dua ketukan | Tombol baru di layar |
+| **Kucing Kakek:** celah dan rak tinggi | Hewan lain; kemampuannya datang bersama hewannya |
+| **Pip:** tulisan yang tampak dalam cahayanya | Gua |
+| **Nuri:** Bring dan Fetch, datang bersama Ondo | Toko lengkap Ondo |
+| Tiga tempat per pulau untuk kucing dan Pip | Tempat untuk hewan yang belum ada |
+
+**Yang paling mahal:** nuri, karena sayap dan terbang belum punya rangka. **Lulus kalau** Ardy memilih temannya setiap pagi dengan alasan, bukan asal. Dites: simpanan lama, hewan tidak tersangkut di pintu, tangga, dan titian, barang yang dibawa nuri tidak hilang saat permainan ditutup, dan batas hadiah tetap berlaku.
 
 ### 2a+e. Berlayar karena enak
 

@@ -90,7 +90,7 @@
 
 | Jenis | Siapa | Gunanya |
 |---|---|---|
-| **Pet**, tinggal di rumah | Anak anjing Rusty, penyu yang diselamatkan. Nuri laut dari Auntie Ondo. Kucing, anjing, anak bebek, landak, dan kelinci diadopsi dari Mira | Menemani, memberi hadiah kecil, belajar trik |
+| **Pet**, tinggal di rumah | Anak anjing Rusty, penyu yang diselamatkan. Nuri laut dari Auntie Ondo. Kucing, anjing, anak bebek, landak, dan kelinci diadopsi dari Mira | Menemani, satu yang ikut jalan, masing-masing satu kemampuan yang bisa disuruh ([SYSTEMS.md](SYSTEMS.md) bagian 8) |
 | **Anak paus**, bagian dari cerita | Satu, kamu yang memberi nama | Tumbuh tiap suar menyala, menemani berlayar, lalu pulang dan tetap berkunjung |
 | **Teman laut**, untuk gua terendam | Ikan lentera, kuda laut, penyu, gurita, hiu karang, sampai **Megalodon** | Ikut Teacup: menerangi, memperbaiki, menyerang |
 | **Ternak**, menghasilkan | Puffhen, kambing, kelinci, siput laut, berang-berang, manatee | Telur, susu, wol, dan lainnya |
@@ -101,6 +101,7 @@
 - **Peningkatan dari saya:** pet hidup di seluruh kapal, tidak menunggu di satu tempat. Kucing tidur di dapur yang hangat, anjing berlari menyambut saat kamu pulang, dan penumpang bermain dengan mereka.
 
 ### Memancing
+- **Akan pindah ke bawah air** (ide Ardy, 23 Desember 2026): pemain melihat ikannya dan memilih. Dicoba dulu di satu tempat; lembarnya di [PLAN.md](PLAN.md), 2a+f.
 - Mini-game tarik-ulur yang ramah untuk ikan biasa dan menantang untuk ikan langka.
 - Ikan berbeda menurut musim, cuaca, jam, dan tempat. Tiap musim punya satu ikan legenda.
 
