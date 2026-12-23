@@ -35,6 +35,16 @@
 - **1b2, Gullrest, is built** (23 December 2026), not on the site: `js/isle.js`, `js/swing.js`, `js/bag.js`, `js/friends.js`; `docs/CODE.md`, "Gullrest". In the sandbox: "A gift in his hands", "The axe in the stump", "The mended bridge", "A fire on the beach".
 - **1b1b is live** since 22 December 2026: "Sail here" on the sea map (`js/voyage.js`; `docs/CODE.md`, "Sailing"), the buoy and the shining anchor (repainted after Ardy found the flag ugly; that part is not live yet), and the last gestures. Not judged on the phone yet.
 
+## If the work stopped halfway
+
+Written 23 December 2026, 20:15 UTC, because the session may run out. Take it up here:
+
+1. **2a+p1 and the length of a day** are finished: commit `3838179` on `claude/living-town`. Live is `513c8fa`. The whole suite was running on it (27 runs passed, none failed, when this was written). Run it again if there is no result; if everything passes, push that commit to `main` (Ardy's leave) and look at the site.
+2. **2a+e, sailing**, lies on `claude/companion`, on top of it: written, never run. Next: `npm run art:pack`, look at the sail, the four new signs, the photo frame, the gusts, the swell, and the seat at the bow; then `node tests/sail.test.js phone`, `structure`, `voyage`, `keyboard`, `brush`; then the whole suite, and only then `main`.
+3. Then the night plan below, from step 5 p2 on.
+
+Delete this part when it is no longer true.
+
 ## The queue
 
 ### The night plan, 23 December 2026
