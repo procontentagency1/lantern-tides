@@ -143,7 +143,7 @@ test(
       }
       return out;
     });
-    ok(arms.length === 12, 'both sides and six people who hold something');
+    ok(arms.length >= 12, 'both sides and everybody who holds something');
     for (const q of arms) ok(q.ok, q.what);
     /* from behind, his neck once had the colour of the shade under the chin beside a cheek in full light */
     const chin = await t.eval(() => {

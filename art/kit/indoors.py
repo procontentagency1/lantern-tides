@@ -3,6 +3,8 @@ which is a picture of its own: whoever sells stands between the two. js/indoors.
 
 import sys
 
+import cv2
+
 from PIL import Image
 
 from catalogue import MARGIN, PIXELS, THINGS
@@ -13,17 +15,28 @@ from rooms import *
 
 GROUND = 189  # where the feet of the furniture along the wall stand
 
+def R(L, a, b):
+    return float(L.r.uniform(a, b))
+
+
 ROOMS = {
     'marisol': dict(kind='paper', wall='cream', stripe=('orange', 0.16), motif='sprig', colors=('green', 'red_cloth'), size=0.9, gap=(26, 32), strength=0.42, panel='green', floor='octagon', width=520, door=(58, 'green', 'arch'), seed=21),
-    'netloft': dict(kind='boards', wall='oak', light=0.55, panel='slate', floor='oak', width=520, door=(462, 'walnut', 'round'), seed=22),
-    'hut': dict(kind='pieces', wall='logs', mix=('oak', 'driftwood'), panel='oak', floor='driftwood', width=520, door=(464, 'cherry', 'round'), seed=23),
+    'netloft': dict(kind='boards', wall='pine', light=0.66, panel='slate', floor='oak', width=520, door=(462, 'blue', 'round'), seed=22),
+    'hut': dict(kind='paper', wall='honey', stripe=None, motif=None, colors=('cream', 'cream'), panel='walnut', floor='oak', width=520, door=(464, 'cherry', 'round'), seed=23),
 }
 
 
-def paste(z, n, x, foot=GROUND, k=1.0, flip=False):
+def paste(z, n, x, foot=GROUND, k=1.0, flip=False, dye=None):
     """a thing from the catalogue, its left edge at x and its foot at foot"""
     w, h, f = THINGS[n]
     p = Image.fromarray(f())
+    if dye:  # (hue, how much colour, how light): the same chair in another cloth. Wood and brass keep theirs
+        a = np.asarray(p).copy()
+        c = cv2.cvtColor(a[..., :3], cv2.COLOR_RGB2HSV).astype(float)
+        t = (c[..., 0] > 70) & (c[..., 0] < 115) & (c[..., 1] > 60)
+        c[t, 0], c[t, 1], c[t, 2] = dye[0], np.clip(c[t, 1] * dye[1], 0, 255), np.clip(c[t, 2] * dye[2], 0, 255)
+        a[..., :3] = cv2.cvtColor(c.astype(np.uint8), cv2.COLOR_HSV2RGB)
+        p = Image.fromarray(a)
     if flip:
         p = p.transpose(Image.FLIP_LEFT_RIGHT)
     if k != 1:
@@ -141,27 +154,99 @@ def shop_counter(L, w=136, h=50):
     jar(L, 82, y, 12, 17, 'radish')
 
 
+def coil(L, x, y, r, m='rope'):
+    """rope on a peg, the loops never quite the same"""
+    L.shade(oval(x - 2, y + r + 2, r, r), 2.6, 0.34)
+    for i in range(6):
+        a, b = R(L, -1.6, 1.6), R(L, 0.8, 1.06)
+        L.stroke(oval(x + a, y + r * b, r * b * 0.62, r * b), m, 0.3, 3, 1)
+        L.stroke(oval(x + a, y + r * b, r * b * 0.62, r * b), m, 0.56 + 0.04 * i, 2.1, 1)
+    L.stroke(f'M{x - 5} {y + r * 0.7}Q{x} {y + r * 0.86} {x + 5} {y + r * 0.7}', m, 0.75, 3.4, 1)
+    L.shape(oval(x, y, 2, 2), 'brass', 0.6, form='dome', line=0.4)
+
+
+def drape(L, x, y, w, h, m, side=1):
+    """a curtain, tied back"""
+    a, b = (x, x + w) if side > 0 else (x + w, x)
+    d = f'M{a} {y}H{b}Q{b - side * 1} {y + h * 0.45} {a + side * w * 0.42} {y + h * 0.62}Q{a + side * w * 0.62} {y + h * 0.8} {a + side * w * 0.6} {y + h}H{a - side * 2}Q{a + side * 2} {y + h * 0.5} {a} {y}Z'
+    L.shade(shift(d, -1.6, 2), 2, 0.3)
+    L.shape(d, m, 0.62, line=0.5, form='column')
+    k = L.mask(d)
+    for t in (0.25, 0.5, 0.75):
+        L.stroke(f'M{a + side * w * t} {y}Q{a + side * w * t} {y + h * 0.4} {a + side * w * 0.36 * t} {y + h * 0.62}', m, 0.36, 1.1, 0.6)
+    L.stroke(f'M{a - side} {y + h * 0.61}L{a + side * w * 0.45} {y + h * 0.63}', 'yellow', 0.6, 2, 1)
+
+
+def light_from(L, x, w, y):
+    """what the window throws across the room, and the dust in it"""
+    L.glow(f'M{x} {y}H{x + w}L{x + w + 74} 204H{x + 26}Z', 7, 0.2, '#fff0bd')
+    L.glow(oval(x + w / 2 + 50, 197, w * 0.62, 7), 5, 0.34, '#fff0bd')
+    for i in range(16):
+        L.shape(oval(x + R(L, 14, w + 40), R(L, y + 14, 180), 0.6, 0.6), 'cloud', 0.95, line=0, a=0.5)
+
+
 def shed(L):
-    # the window towards the water
-    casement(L, 38, 52, 92, 54, (2, 1), 'oak', 5, 5)
-    # nets and floats between the beams
-    L.stroke('M130 9L138 24Q190 58 246 24L254 9', 'rope', 0.4, 1.3, 1, False)
-    for i in range(9):
-        t = (i + 1) / 10
-        x = 138 + 108 * t
-        y = 24 + 34 * 2 * t * (1 - t) * 1.0
-        L.stroke(f'M{x} {y}Q{x + 7} {y + 16} {x + 15} {y + 7}M{x} {y}Q{x - 7} {y + 16} {x - 15} {y + 7}', 'rope', 0.55, 0.55, 0.85, False)
-    for x, m in ((160, 'red_cloth'), (192, 'yellow'), (222, 'teal')):
-        t = (x - 138) / 108
-        y = 24 + 68 * t * (1 - t)
-        L.shape(oval(x, y + 3, 4, 4.6), m, 0.55, form='dome', line=0.4)
-    # long boards leaning in the corner
-    for i, (x, h, m) in enumerate(((12, 128, 'oak'), (18, 140, 'oak_light'), (25, 118, 'walnut'), (31, 133, 'oak'))):
-        plank(L, x, GROUND - h, 6.4, h, m, 0.5, turn=(3 + i * 0.5, x, GROUND))
-    # plans pinned to the wall
-    L.shape(rect(394, 62, 32, 42), 'paper', 0.6, line=0.35, turn=(-2, 410, 80))
-    L.stroke('M399 90Q410 98 422 89M401 90V84H419V89M410 84V69L419 82', 'blue', 0.3, 0.8, 0.9, False)
-    L.shape(oval(410, 65, 1.4, 1.4), 'red_cloth', 0.6, form='dome', line=0.25)
+    # the window towards the water: no curtain, he wants the light
+    casement(L, 42, 50, 88, 56, (2, 1), 'oak', 5, 5)
+    light_from(L, 48, 78, 58)
+    L.shade(rect(36, 48, 100, 9), 2, 0.4)
+    L.shape(rect(33, 38, 106, 13), 'canvas', 0.62, line=0.6, form='roll')  # an old sail, rolled up over it
+    for x in (48, 84, 122):
+        L.shape(rect(x, 36, 3.6, 17), 'rope', 0.5, line=0.4)
+    # a net between the beams, and what he has caught in it over the years: floats, a star, two glass balls
+    X, W, n = 216, 122, 12
+    sag = lambda t, d: 15 + 4 * d + (24 + 8 * d) * 4 * t * (1 - t) / 2
+    for j in range(4):
+        for i in range(n):
+            a, b = (i + (j % 2) / 2) / n, (i + 1 + (j % 2) / 2) / n
+            c = (a + b) / 2
+            if b > 1.01:
+                continue
+            for e in (a, b):
+                L.stroke(f'M{X + W * e} {sag(e, j)}Q{X + W * (e + c) / 2} {sag((e + c) / 2, j) + 3} {X + W * c} {sag(c, j + 1) + 2}', 'teal', 0.32, 1, 0.9, False)
+    P = ''.join(f'{"L" if i else "M"}{X + W * i / 20:.1f} {sag(i / 20, 0):.1f}' for i in range(21))
+    L.stroke(P, 'teal', 0.2, 2.8, 1), L.stroke(P, 'teal', 0.5, 1.7, 1)
+    for t, m, r in ((0.2, 'red_cloth', 4.6), (0.42, 'yellow', 5.6), (0.62, 'cream', 4.6), (0.82, 'red_cloth', 5.2)):
+        x, y = X + W * t, sag(t, 2)
+        L.shade(oval(x - 1, y + 2, r, r), 1.6, 0.3)
+        L.shape(oval(x, y, r, r), m, 0.62, form='dome', line=0.5)
+        L.glow(oval(x + r * 0.3, y - r * 0.4, r * 0.3, r * 0.26), 0.6, 0.8, '#ffffff')
+    # long boards leaning in the corner, no two alike
+    for i, (x, h, m) in enumerate(((8, 118, 'oak'), (14, 136, 'pine'), (21, 104, 'walnut'))):
+        plank(L, x, GROUND - h, 6.4, h, m, 0.55, turn=(3.4 + i * 1.2, x, GROUND))
+    # a shelf over the raft: paint, brushes, a small boat he made for nobody in particular
+    L.shape('M148 112Q190 115 238 111L239 116Q190 120 148 117Z', 'oak', 0.62, line=0.6, form='roll')
+    for x in (156, 226):
+        L.shape(f'M{x} 117H{x + 5}Q{x + 4} 127 {x + 1} 130Q{x} 124 {x} 117Z', 'walnut', 0.4, line=0.45)
+    for x, m, h in ((152, 'teal', 11), (164, 'red_cloth', 13), (177, 'yellow', 10)):
+        L.shape(f'M{x} {112 - h}H{x + 10}L{x + 9.500} 112.500H{x + 0.5}Z', 'steel', 0.6, form='column', line=0.45)
+        L.shape(f'M{x - 0.5} {112 - h}Q{x + 5} {109 - h} {x + 10.500} {112 - h}V{115 - h}Q{x + 8} {120 - h} {x + 7} {115 - h}Q{x + 4} {118 - h} {x + 2} {115 - h}H{x - 0.5}Z', m, 0.6, line=0.4)
+    for i, m in enumerate(('red_cloth', 'cream', 'teal')):
+        L.stroke(f'M{191 + i * 1.4} 110L{188 + i * 4.4} 94', 'oak_light', 0.6, 1.6, 1)
+        L.stroke(f'M{188 + i * 4.4} 94L{187.300 + i * 4.8} 89', m, 0.5, 2.6, 1)
+    L.shape('M187 102H197L196 113H188Z', 'cream', 0.7, form='column', line=0.45)
+    L.shape('M204 104Q218 109 235 103Q232 112 224 112H211Q206 110 204 104Z', 'cherry', 0.5, form='dome', line=0.5)
+    L.stroke('M218 105V78', 'walnut', 0.4, 1.3, 1)
+    L.shape('M220 79Q234 90 232 101Q226 99 220 101Z', 'cloud', 0.86, line=0.45)
+    L.shape('M216 84Q207 93 207 100Q212 99 216 101Z', 'red_cloth', 0.62, line=0.45)
+    # tar, for seams
+    d = 'M86 166H110L107.500 190H88.500Z'
+    L.shade(oval(97, 190, 14, 2.6), 2, 0.45)
+    L.shape(d, 'walnut', 0.34, line=0.7, form='column', grain=90)
+    L.stroke('M86.800 173H109.200M88 184H108.200', 'iron', 0.5, 1.8, 1)
+    L.shape(oval(98, 166, 12, 3), 'ink', 0.16, line=0.6)
+    L.glow(oval(95, 165.500, 5, 1), 0.8, 0.5, '#9fb4d8')
+    L.stroke('M86 167Q97 150 110 167', 'iron', 0.4, 1.2, 1, False)
+    L.stroke('M104 165L114 143', 'oak_light', 0.6, 2.4, 1)
+    # rope by the door, plans pinned to the wall
+    coil(L, 388, 66, 17, 'blue')
+    L.shape(rect(404, 56, 26, 34), 'paper', 0.72, line=0.35, turn=(-3, 417, 70))
+    L.stroke('M408 79Q417 85 427 78M410 79V74H424V79M417 74V62L424 72', 'blue', 0.42, 0.8, 0.9, False)
+    L.shape(oval(417, 58, 1.4, 1.4), 'red_cloth', 0.6, form='dome', line=0.25)
+    # shavings under the bench: he sweeps on Sundays
+    for i in range(46):
+        x, y = R(L, 130, 400), R(L, 194, 204)
+        L.stroke(f'M{x} {y}q{R(L, 1, 3)} -{R(L, 2, 4)} {R(L, 3, 6)} -1', 'pine', R(L, 0.7, 0.95), R(L, 0.9, 1.5), 0.9, False)
 
 
 def raft(L):
@@ -179,6 +264,15 @@ def raft(L):
         plank(L, x, 5, 7, 28, 'walnut', 0.5)
         for q in (10, 18, 26):
             L.stroke(f'M{x - 1} {q}L{x + 8} {q + 2}M{x - 1} {q + 2.6}L{x + 8} {q - 0.6}', 'rope', 0.7, 1.2, 1, False)
+    # the sail that will be hers, thrown over one end to see how it looks
+    d = 'M44 5Q58 1 84 5Q90 20 86 34Q90 42 82 50Q76 40 70 47Q63 55 57 44Q50 50 45 39Q40 22 44 5Z'
+    L.shade(shift(d, -2, 3), 2.4, 0.4)
+    L.shape(d, 'cream', 0.72, line=0.6, form='dome')
+    k = L.mask(d)
+    for a in ('M44 14Q64 9 88 14', 'M42 26Q64 22 89 27'):
+        L.stroke(a, 'red_cloth', 0.6, 4, 0.85)
+    for a in ('M58 4Q55 24 58 44', 'M74 4Q71 24 72 45'):
+        L.stroke(a, 'canvas', 0.4, 1.2, 0.6)
 
 
 def shed_counter(L, w=128, h=46):
@@ -210,21 +304,30 @@ def shed_counter(L, w=128, h=46):
 
 
 def firewood(L, x, foot, w, h, m='birch'):
-    """a bundle as he tied them: logs seen from their ends, a rope around, a tag with a name"""
-    L.shade(rect(x - 3, foot - h + 3, w + 3, h - 1), 3, 0.4)
-    r = 5.2
-    rows = int(h / (r * 1.75))
-    for j in range(rows):
-        n = int(w / (2 * r)) - j % 2
-        for i in range(n):
-            X, Y = x + r + (j % 2) * r + i * 2 * r + float(L.r.uniform(-0.5, 0.5)), foot - r - j * r * 1.75
-            k = r * float(L.r.uniform(0.92, 1.06))
-            L.shape(oval(X, Y, k, k), ('bark', 'walnut', 'oak')[int(L.r.uniform(0, 2.99))], 0.36, line=0.45)
-            L.shape(oval(X, Y, k * 0.8, k * 0.8), 'oak_light' if m == 'oak' else 'pine', 0.62 + float(L.r.uniform(-0.1, 0.12)), line=0, texture=0.05)
-            for q in (0.5, 0.24):
-                L.stroke(oval(X, Y, k * q, k * q), 'oak', 0.4, 0.4, 0.6, False)
-            if L.r.uniform(0, 1) < 0.4:
-                L.stroke(f'M{X} {Y}l{float(L.r.uniform(-3, 3))} {float(L.r.uniform(1, 3.6))}', 'walnut', 0.3, 0.5, 0.7, False)
+    """a bundle as he tied them: split and round logs lying as they fell, a rope around, a tag with a name"""
+    L.shade(oval(x + w / 2, foot - h * 0.4, w * 0.56, h * 0.6), 4, 0.36)
+    P, y = [], foot
+    while y > foot - h + 5:
+        t = (foot - y) / h
+        span = w * (1 - 0.62 * t**1.7)
+        X = x + (w - span) / 2 + R(L, 0, 3)
+        while X < x + (w + span) / 2 - 6:
+            r = R(L, 4.4, 6.6)
+            P.append((X + r, y - r * 0.9 + R(L, -0.8, 0.8), r))
+            X += r * 1.86
+        y -= 9
+    for X, Y, r in P:
+        bark = ('bark', 'walnut', 'driftwood')[int(R(L, 0, 2.99 if m == 'birch' else 1.99))]
+        q = R(L, 0, 6.28)
+        L.shape(oval(X, Y, r, r * R(L, 0.9, 1.04)), bark, 0.4, line=0.45)
+        L.shape(oval(X + 0.3, Y - 0.2, r * 0.8, r * 0.76), 'pine' if m != 'oak' else 'oak_light', R(L, 0.6, 0.82), line=0, texture=0.05)
+        for k in (0.52, 0.26):
+            L.stroke(oval(X + 0.3, Y, r * k, r * k * 0.94), 'oak', 0.46, 0.45, 0.55, False)
+        L.stroke(f'M{X} {Y}l{math.cos(q) * r * 0.7} {math.sin(q) * r * 0.7}', 'walnut', 0.36, 0.5, 0.55, False)
+    for a in (0.3, 0.7):  # the rope, over the heap and tied in front
+        c = x + w * a
+        L.stroke(f'M{c - 3} {foot - 1}Q{c - 5} {foot - h * 0.5} {c + (4 if a < 0.5 else -4)} {foot - h * 0.86}', 'rope', 0.3, 2.3, 1)
+        L.stroke(f'M{c - 3} {foot - 1}Q{c - 5} {foot - h * 0.5} {c + (4 if a < 0.5 else -4)} {foot - h * 0.86}', 'rope', 0.74, 1.5, 1)
 
 
 def tag(L, x, y, text, m='paper'):
@@ -238,54 +341,81 @@ def tag(L, x, y, text, m='paper'):
 
 
 def hut(L):
-    """Wren's hut on Gullrest. One bed, one chair, and wood for a whole town"""
-    # the wall of wood: a rack of beams from floor to ceiling, a bundle in each place, a name on each
-    X, W = 196, 176
-    for x in (X, X + 58, X + 116, X + 174):
-        plank(L, x, 22, 6, GROUND - 22, 'walnut', 0.42)
-    names = ('Marisol', 'Tobi', 'Salma', 'Edda', 'Otto', 'Rosa', 'Ivy', 'Percy', 'Mira')
-    for j in range(3):
-        y = 74 + j * 57
-        plank(L, X - 3, y, W + 12, 5, 'oak', 0.5)
-        for i in range(3):
-            firewood(L, X + 8 + i * 58, y, 48, 45 if (i + j) % 3 else 36, ('birch', 'oak', 'pine')[(i + j) % 3])
-            tag(L, X + 20 + i * 58, y + 7 if j < 2 else y + 5, names[j * 3 + i])
-    # the window towards the lighthouse, boarded from outside: light in stripes
-    casement(L, 126, 56, 50, 50, (1, 1), 'oak', 4, 4)
-    for i, a in enumerate((-5, 3)):
-        L.shape(rect(124, 64 + i * 19, 54, 9), 'driftwood', 0.34, line=0.5, turn=(a, 151, 68 + i * 19))
-    L.glow('M126 112H176L186 186H104Z', 8, 0.2, '#ffe9b4')
-    # his coat, his hat, the other oar
-    for x in (384, 402, 420):
-        plank(L, x, 66, 3, 6, 'walnut', 0.5, veins=False)
-    plank(L, 378, 62, 52, 5, 'oak', 0.55, veins=False)
-    L.shade('M379 74H398L403 124H376Z', 3, 0.45)
-    for d in ('M383 74Q376 80 375 112L380.500 113Q381 90 386 80Z', 'M397 74Q404 80 405 112L399.500 113Q399 90 394 80Z'):  # sleeves
-        L.shape(d, 'blue', 0.3, line=0.5, form='column')
-    L.shape('M384 72Q390 69 396 72L400 84L400.500 122Q390 126 379.500 122L380 84Z', 'blue', 0.4, line=0.5, form='column')
-    L.shape('M385 72Q390 78 390 84Q386 80 382 79ZM395 72Q390 78 390 84Q394 80 398 79Z', 'blue', 0.56, line=0.4)
-    L.stroke('M390 84V123', 'blue', 0.12, 0.8, 0.8, False)
-    for y in (90, 100, 110):
-        L.shape(oval(392.4, y, 1.1, 1.1), 'brass', 0.62, line=0.25)
-    for x in (382.500, 393.500):
-        L.stroke(f'M{x} 108h5', 'blue', 0.1, 0.8, 0.8, False)
-    L.shape('M408 74Q409 64 421 63Q433 64 434 74Q421 78 408 74Z', 'canvas', 0.6, line=0.45, form='dome')
-    L.shape('M412 70H430V73.500H412Z', 'red_cloth', 0.5, line=0.3)
-    # the coast, drawn on the wall by hand, small lamps along it, one far out at sea with nothing under it
-    L.shape(rect(20, 40, 84, 42), 'paper', 0.55, line=0.4, turn=(-1.4, 62, 60))
-    L.stroke('M24 68Q36 62 46 66T66 62T84 66T100 60', 'walnut', 0.4, 1, 0.9, False)
-    for x, y in ((33, 63), (49, 64), (66, 61), (90, 63)):
-        L.shape(oval(x, y, 1.7, 1.7), 'yellow', 0.7, line=0.3)
-    L.shape(oval(78, 49, 2.2, 2.2), 'yellow', 0.8, line=0.3)
-    L.write('?', 86, 53, 9, 'red_cloth', 0.4)
+    """Wren's hut on Gullrest. One chair, one cup, and wood for a whole town"""
+    # an alcove under an arch of grown timber: three shelves that sag a little, nine bundles, a name on each
+    X0, X1, C = 196, 380, 288
+    d = f'M{X0} {GROUND}V84Q{X0 + 4} 24 {C} 22Q{X1 - 4} 24 {X1} 84V{GROUND}Z'
+    L.shade(shift(d, -3, 2), 4, 0.4)
+    L.shape(d, 'walnut', 0.36, line=0.8, form='roll', grain=90)
+    e = f'M{X0 + 9} {GROUND}V86Q{X0 + 14} 33 {C} 31Q{X1 - 14} 33 {X1 - 9} 86V{GROUND}Z'
+    L.shape(e, 'plaster', 0.3, line=0.6)
+    k = L.mask(e)
+    L.shade(f'M{X0} 22H{X1}V60Q{C} 30 {X0} 70Z', 9, 0.5, clip=k)
+    L.shade(rect(X1 - 22, 30, 20, 170), 7, 0.4, clip=k)
+    rows = (
+        (80, ((222, 44, 30, 'birch', 'Marisol'), (270, 42, 37, 'oak', 'Tobi'), (316, 40, 28, 'birch', 'Salma'))),
+        (131, ((208, 50, 33, 'oak', 'Edda'), (264, 46, 30, 'birch', 'Otto'), (317, 50, 35, 'pine', 'Rosa'))),
+        (182, ((207, 46, 29, 'pine', 'Ivy'), (260, 52, 35, 'birch', 'Percy'), (320, 46, 30, 'oak', 'Mira'))),
+    )
+    for y, B in rows:
+        L.shape(f'M{X0 + 8} {y - 1}Q{C} {y + 3} {X1 - 8} {y - 1}V{y + 4}Q{C} {y + 8.500} {X0 + 8} {y + 4}Z', 'oak', 0.58, line=0.6, form='roll', clip=k)
+        for x, w, h, m, n in B:
+            firewood(L, x, y + 1.4, w, h, m)
+        for x, w, h, m, n in B:
+            tag(L, x + w / 2 - 11, y + 4.500, n)
+    # the window to the sea, its curtains, a jar of heather on the sill
+    casement(L, 132, 46, 44, 52, (1, 1), 'oak', 4, 4)
+    light_from(L, 136, 38, 54)
+    drape(L, 121, 38, 19, 68, 'sage', 1), drape(L, 168, 38, 19, 68, 'sage', -1)
+    L.stroke('M117 38H191', 'walnut', 0.4, 2.8, 1)
+    # what he worked with: the block, the saw on its nail
+    L.shape('M386 40L426 32L428 41Q424 46 418 42L388 46Z', 'steel', 0.62, line=0.6)
+    L.stroke('M388 46.500' + ''.join(f'L{390 + i * 3} {45 - i * 0.4 + (i % 2) * 2}' for i in range(10)), 'ink', 0.3, 0.7, 0.8, False)
+    L.shape('M424 30Q438 28 437 40Q436 48 425 44Q431 38 424 30Z', 'cherry', 0.5, line=0.6)
+    # the fire is the lamp of this room: it colours everything near it
+    L.glow(oval(74, 160, 120, 70), 26, 0.3, '#ffb45e')
+    L.glow(oval(70, 198, 90, 9), 7, 0.42, '#ffb860')
+    # the coast, drawn by hand, small lamps along it, one far out at sea with nothing under it
+    L.shape('M18 42Q62 38 106 41Q104 60 107 80Q62 84 19 81Q21 60 18 42Z', 'paper', 0.7, line=0.45, texture=0.06)
+    L.stroke('M24 70Q36 62 46 67T66 63T84 68T101 60', 'walnut', 0.46, 1, 0.9, False)
+    L.shade('M24 70Q36 62 46 67T66 63T84 68T101 60V78H24Z', 2, 0.14, '#4d8a5a')
+    for x, y in ((33, 64), (49, 65), (66, 62), (90, 64)):
+        L.glow(oval(x, y, 4, 4), 1.6, 0.5, '#ffd25e')
+        L.shape(oval(x, y, 1.6, 1.6), 'yellow', 0.72, line=0.3)
+    L.glow(oval(76, 50, 6, 6), 2, 0.6, '#ffd25e')
+    L.shape(oval(76, 50, 2.1, 2.1), 'yellow', 0.8, line=0.3)
+    L.write('?', 85, 54, 9, 'red_cloth', 0.45)
+    for x in (22, 102):
+        L.shape(oval(x, 45, 1.2, 1.2), 'red_cloth', 0.6, form='dome', line=0.25)
+    # his coat, his hat, his boots
+    L.shape('M386 62Q408 59 432 62V67Q408 64 386 67Z', 'oak', 0.6, line=0.5, form='roll')
+    for x in (394, 422):
+        L.shape(oval(x, 68, 1.8, 2.4), 'brass', 0.6, form='dome', line=0.35)
+    d = 'M394 69Q386 72 384 82Q380 104 382 117Q385 119 388 117L387 128Q396 132 406 128L405 116Q408 118 410 115Q410 96 404 80Q402 72 394 69Z'
+    L.shade(shift(d, -2, 3), 3, 0.4)
+    L.shape(d, 'blue', 0.44, line=0.6, form='column')
+    k = L.mask(d)
+    L.stroke('M388 117Q386 100 389 86M405 116Q406 100 402 86M396 84V129', 'blue', 0.2, 0.9, 0.7)
+    L.shape('M394 69Q388 74 387 83Q392 85 396 90Q400 85 404 82Q401 73 394 69Z', 'blue', 0.6, line=0.45)
+    L.shape(oval(395.500, 78, 3.4, 3), 'ink', 0.3, line=0.3)
+    for y in (96, 106, 116):
+        L.shape(oval(398.500, y, 1.2, 1.2), 'brass', 0.66, line=0.25)
+    L.shape('M410 73Q411 60 422 60Q433 60 434 73Q422 78 410 73Z', 'canvas', 0.66, line=0.5, form='dome')
+    L.shape('M412.500 68.500Q422 71 431.500 68.500V72.500Q422 75 412.500 72.500Z', 'red_cloth', 0.55, line=0.35)
+    for x in (384, 398):
+        d = f'M{x} 168H{x + 9}Q{x + 9} 180 {x + 11} 183Q{x + 17} 184 {x + 17} 190H{x}Z'
+        L.shade(oval(x + 8, 190, 10, 2), 2, 0.4)
+        L.shape(d, 'yellow', 0.52, line=0.6, form='column')
+        L.stroke(f'M{x} 171H{x + 9}', 'yellow', 0.8, 1.6, 0.9)
+        L.stroke(f'M{x} 189.500H{x + 17}', 'walnut', 0.4, 2, 1)
 
 
 # the picture of the room, and of the counter: (what, width, height with what stands on it)
 COUNTER = {'marisol': (shop_counter, 136, 76), 'netloft': (shed_counter, 128, 68)}
 ALONG = {  # what stands along the wall: thing, left edge, foot
     'marisol': [('basket', 92, 191), ('hanglamp', 268, 50)],
-    'netloft': [('toolboard', 276, 112), ('barrel', 392, 190), ('ring', 154, 128), ('hanglamp', 318, 50)],
-    'hut': [('stove', 26, 190), ('stool', 104, 191), ('basket', 384, 191)],
+    'netloft': [('toolboard', 276, 112), ('barrel', 400, 190), ('ring', 154, 98, 0.62), ('hanglamp', 318, 50)],
+    'hut': [('stove', 22, 190), ('herbs', 24, 36), ('armchair', 118, 191, 1, False, (9, 0.72, 0.82)), ('rug_driftwood', 92, 205)],
 }
 
 

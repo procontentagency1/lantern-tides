@@ -466,13 +466,11 @@ const PEOPLE = (() => {
 
   /* ---------- everyone, every frame ---------- */
   let last = -1,
-    day = 0,
     page = false;
   /* the clock jumped, or the town comes into sight: everyone to his place */
   function arrive() {
-    const jump = Math.abs(world.hour - last) > 0.3 || day !== DAY.state.n || page !== DAY.state.page;
+    const jump = Math.abs(world.hour - last) > 0.3 || page !== DAY.state.page;
     last = world.hour;
-    day = DAY.state.n;
     page = DAY.state.page;
     if (!jump) return;
     settle();

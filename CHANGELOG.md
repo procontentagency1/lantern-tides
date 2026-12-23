@@ -4,6 +4,8 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Every house now tells who lives in it:** half a boat for Tobi, three bells for Edda, Rosa, and Percy, a sealed letter, a sleeping cat, a cup with its steam, one big fish and two small ones.
+- **Tobi's workshop painted anew:** raw pine, a blue net with floats, paint pots, a tar bucket, shavings on the floor.
 - **Shell Islet is a place of its own now.** Painted anew: a white stone arch, an old leaning pine, a beach full of shells. The sea goes out before noon and again in the evening, and leaves a pool behind. Put your feet in it once a day for 6 energy.
 - **A sand castle** in three touches. By the next morning the sea has moved in.
 - **The other half of the map** is somewhere on that beach, and the key at last has a door: Grandpa Wren's hut on Gullrest. Inside it is written what he needed so much wood for.

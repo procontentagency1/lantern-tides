@@ -254,3 +254,30 @@ Look at such a picture small and large, and ask what it looks like to someone wh
 - Sun and moon get a hole in that map, cut out along whatever stands in front of them: `AIR.cutLight`, `docs/CODE.md`, "Sky and sea".
 - Do not add lamps with `lighter` over walls or people. That is only for the small glint in the bulb.
 - A new lamp in a room: `lamps` (from outside) and `in` (room open) in `ROOMS`. In town: `PORT_LAMPS`.
+
+## Tiap ruangan punya bahasanya sendiri
+
+Permintaan Ardy, 23 Desember 2026. Ruangan harus bercerita apa gunanya sebelum satu huruf pun dibaca. Sebelum melukis ruangan baru, isi dulu satu baris di tabel ini. Benda yang tidak cocok dengan barisnya tidak masuk, secantik apa pun.
+
+| Ruangan | Gunanya | Nada | Bahan dan warna | Bentuk dan cahaya | Tidak boleh ada |
+|---|---|---|---|---|---|
+| **Marisol's** | Toko benih dan panen | Ceria, ramah, wangi sayur | Kertas dinding krem, hijau daun, ubin biru putih | Deretan stoples dan laci. Terang merata | Perkakas, besi, kayu mentah |
+| **Bengkel Tobi** | Membuat dan memperbaiki kapal | Jujur, sibuk, bau tar | Pinus mentah, biru cat kapal, baja, tali | Rakit setengah jadi, jaring, serutan di lantai. Lampu kerja dan cahaya jendela tanpa tirai | Tirai, karpet, bunga |
+| **Gubuk Kakek** | Menyimpan kayu untuk seluruh kota | Sunyi, hangat, ada rahasianya | Plester madu, kenari tua, kulit cokelat, wol | Ceruk lengkung penuh kayu. Api adalah lampunya | Barang baru, warna cerah, apa pun yang mengilap |
+
+**Label harus muat.** Nama di papan atau label selalu punya ruang kosong di kiri dan kanannya.
+
+## Tiap rumah bilang siapa di dalamnya
+
+Penanda di luar tidak seragam. Bentuknya sendiri yang bicara: `shingle`, `bells`, dan `halfboat` di `town.py`.
+
+| Rumah | Penanda |
+|---|---|
+| Bengkel Tobi | Setengah badan perahu bertuliskan namanya, dengan gergaji di belakangnya |
+| Rumah tinggi | Tiga bel dengan tiga lencana: wol (Edda), cangkir (Rosa), not balok (Percy) |
+| Marisol's | Papan nama, dan lobak kayu di lantai atas |
+| Kantor pos | Surat bersegel |
+| Mira | Kucing oranye |
+| Beacon Guild | Papan nama dan bintang |
+| Warung teh | Cangkir dengan uapnya |
+| Rumah Salma | Satu ikan besar dan dua ikan kecil |

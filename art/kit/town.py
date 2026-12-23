@@ -19,28 +19,28 @@ HARBOR = {
     'h_netloft': dict(
         x=-604, w=172, floors=(122,), wall=('batten', 'slate'), base=2, roof=('gable', 112, 'terracotta', 'orange'), roof_=dict(fill=('batten', 'slate')),
         open=[('door', 18, 62, 'oak', 'panel', 106), ('win', 104, 46, 46, 44, dict(frame='linen', across=2, down=2))],
-        add=[('loft', 62, 126), ('hoist', 82, 200), ('nets', 90, 116, 74), ('crates', -26, 1), ('barrels', 138, 2), ('lamp_', 92, 92)],
+        add=[('loft', 62, 126), ('hoist', 82, 200), ('halfboat', 128, 108, 78, "Tobi's"), ('crates', -26, 1), ('barrels', 138, 2), ('lamp_', 92, 92)],
     ),
     'h_tall': dict(
         x=-396, w=134, floors=(116, 92, 84), wall=(('brick_flemish', None), ('plaster', 'rose'), ('plaster', 'rose')), base=2, belt='stone', roof=('hip', 74, 'scales/teal', 'green'),
         open=[('door', 74, 46, 'blue', 'dutch'), ('win', 20, 44, 34, 44), ('win', 52, 142, 34, 46, dict(shutters='blue', box='yellow')), ('win', 26, 232, 26, 40), ('win', 82, 232, 26, 40)],
-        add=[('lamp_', 64, 88), ('turret', 67, 364), ('pots', 8, 2), ('vine', [(132, 0), (128, 70), (134, 150), (120, 206)], 10, 10, 0.8, 5, 3)],
+        add=[('lamp_', 64, 88), ('bells', 62, 74), ('turret', 67, 364), ('pots', 8, 2), ('vine', [(132, 0), (128, 70), (134, 150), (120, 206)], 10, 10, 0.8, 5, 3)],
     ),
     'h_marisol': dict(
         x=44, w=236, floors=(130, 98), wall=(('plaster', 'plaster'), ('plaster', 'cream')), base=2, belt='wood', roof=('hip', 84, 'red_cloth', 'orange'),
         behind=[('stack', 40, 262, 30, 58)],
         open=[('shop', 22, 38, 116, 62, 'oak'), ('door', 166, 48, 'green', 'arch'), ('win', 24, 150, 36, 48, dict(shutters='teal')), ('win', 100, 150, 36, 48, dict(shutters='teal', box='radish')), ('win', 176, 150, 36, 48, dict(shutters='teal'))],
-        add=[('attic', 98, 238, 42, 36, 'red_cloth'), ('awning', 6, 126, 224), ('name', 118, 138, 92, "Marisol's"), ('goods', 26, 112, 3), ('pots', 232, 1), ('lamp_', 154, 84)],
+        add=[('attic', 98, 238, 42, 36, 'red_cloth'), ('awning', 6, 126, 224), ('name', 118, 138, 92, "Marisol's"), ('goods', 26, 112, 3), ('pots', 232, 1), ('lamp_', 154, 84), ('shingle', 224, 214, 'radish')],
     ),
     'h_post': dict(
         x=426, w=156, floors=(118, 88), wall=(('ashlar', 'honey'), ('timber', 'plaster', 'brick_herring')), base=0, belt='wood', roof=('mansard', 78, 'slates/slate', 'teal'),
         open=[('door', 20, 48, 'red_cloth', 'arch'), ('french', 92, 3, 46, 96, 'oak'), ('win', 14, 142, 30, 40, dict(frame='walnut', hood=False)), ('win', 112, 142, 30, 40, dict(frame='walnut', hood=False))],
-        add=[('attic', 12, 216, 34, 28, 'slate'), ('attic', 108, 216, 34, 28, 'slate'), ('clock', 78, 164, 17), ('mailbox', 78), ('turret', 78, 282), ('balcony', 86, 112, 58, 'walnut')],
+        add=[('attic', 12, 216, 34, 28, 'slate'), ('attic', 108, 216, 34, 28, 'slate'), ('clock', 78, 164, 17), ('mailbox', 78), ('shingle', 4, 132, 'post', -1), ('turret', 78, 282), ('balcony', 86, 112, 58, 'walnut')],
     ),
     'h_mira': dict(
         x=968, w=176, floors=(116,), wall=('boards', 'sage'), base=1, roof=('hull', 82, 'blue'),
         open=[('door', 22, 48, 'yellow', 'round'), ('win', 98, 44, 56, 44, dict(across=3, down=2, box='yellow', curtain=0.3))],
-        add=[('catflap', 46), ('lamp_', 84, 90), ('birdhouse', 166), ('vine', [(-4, 0), (2, 56), (-6, 104)], 9, 9, 0.8, 3, 3, 'yellow')],
+        add=[('catflap', 46), ('lamp_', 84, 90), ('birdhouse', 166), ('shingle', 97, 113, 'cat'), ('vine', [(-4, 0), (2, 56), (-6, 104)], 9, 9, 0.8, 3, 3, 'yellow')],
     ),
     'h_tower': dict(
         x=1262, w=98, floors=(120, 104, 62), wall=('rubble', None), base=3, belt='stone', roof=('cone', 104, 'scales/slate', 'teal'),
@@ -57,12 +57,114 @@ HARBOR = {
         x=1950, w=138, floors=(108, 62), wall=(('cobble', None), ('scales', 'teal')), base=1, belt='wood', roof=('gable', 86, 'thatch'), roof_=dict(at_=0.34, fill=('scales', 'teal')),
         behind=[('stack', 98, 190, 22, 44)],
         open=[('door', 72, 46, 'teal', 'round'), ('win', 18, 44, 34, 40, dict(frame='linen')), ('round', 47, 190, 12, 'linen'), ('win', 76, 118, 32, 34, dict(frame='linen', hood=False))],
-        add=[('log_pile', -4, 0, 5, 3), ('lamp_', 64, 86), ('ring', 126, 66), ('oars', 126)],
+        add=[('log_pile', -4, 0, 5, 3), ('lamp_', 64, 86), ('shingle', 141, 116, 'fish'), ('oars', 126)],
     ),
 }  # fmt: skip
 
 
 # ---------- parts of one building alone ----------
+def bracket(L, x, y, a, w):
+    """an iron arm with a curl under it; what hangs from it hangs on two short chains"""
+    bent(L, f'M{x} {y}H{x + a * (w + 8)}', 'iron', 2.2)
+    bent(L, f'M{x} {y + 17}Q{x + a * 4} {y + 4} {x + a * 15} {y + 1}', 'iron', 1.5)
+    L.shape(oval(x + a * (w + 9), y, 2.2, 2.2), 'brass', 0.6, form='dome', line=0.4)
+    L.shape(rect(x - 1.6, y - 5, 3.2, 26), 'iron', 0.46, line=0.5)
+
+
+@part_of_town
+def shingle(L, x, up, what, a=1):
+    """what a house is, cut out of wood and hung over the street: each its own shape, so one knows it from afar"""
+    y, w = -up, 34
+    c = x + a * 24
+    bracket(L, x, y, a, 38)
+    for e in (-9, 9):
+        L.stroke(f'M{c + e} {y + 1}V{y + 9}', 'iron', 0.34, 1.1, 1, False)
+    t = y + 8
+    back = lambda d: L.shade(shift(d, -3, 4), 2.6, 0.42)
+    if what == 'post':  # a letter, sealed
+        d = rect(c - 18, t, 36, 24)
+        back(d), L.shape(d, 'cream', 0.74, line=0.95)
+        L.stroke(f'M{c - 17} {t + 1}L{c} {t + 14}L{c + 17} {t + 1}M{c - 17} {t + 23}L{c - 5} {t + 11}M{c + 17} {t + 23}L{c + 5} {t + 11}', 'walnut', 0.34, 1.2, 0.9)
+        L.shape(oval(c, t + 13.500, 4.6, 4.4), 'red_cloth', 0.55, form='dome', line=0.6)
+    elif what == 'cup':  # a cup with its steam
+        L.shape(rect(c - 11, t - 0.5, 22, 3.4), 'oak', 0.5, line=0.7)
+        d = f'M{c - 14} {t + 13}H{c + 12}Q{c + 12} {t + 29} {c - 1} {t + 30}Q{c - 14} {t + 29} {c - 14} {t + 13}Z'
+        for e in (-6, 1):
+            L.stroke(f'M{c + e} {t + 12}Q{c + e - 3} {t + 8} {c + e} {t + 6}T{c + e + 1} {t + 2}', 'cloud', 0.95, 1.9, 1)
+        back(d)
+        L.stroke(f'M{c + 11} {t + 16}Q{c + 20} {t + 15} {c + 17} {t + 22}Q{c + 14} {t + 26} {c + 8} {t + 25}', 'walnut', 0.2, 4.4, 1, False)
+        L.stroke(f'M{c + 11} {t + 16}Q{c + 20} {t + 15} {c + 17} {t + 22}Q{c + 14} {t + 26} {c + 8} {t + 25}', 'blossom', 0.7, 2.8, 1, False)
+        L.shape(d, 'blossom', 0.66, line=0.95, form='dome')
+        L.stroke(f'M{c - 13} {t + 18}Q{c - 1} {t + 21} {c + 11.500} {t + 18}', 'cream', 0.8, 2, 0.95)
+        L.shape(oval(c - 1, t + 31, 16, 2.6), 'cream', 0.72, line=0.7)
+    elif what == 'cat':  # the one who lives there more than she does
+        d = f'M{c - 14} {t + 31}Q{c - 17} {t + 18} {c - 7} {t + 14}Q{c - 12} {t + 8} {c - 10} {t}L{c - 5} {t + 4}H{c + 1}L{c + 6} {t}Q{c + 8} {t + 8} {c + 3} {t + 14}Q{c + 9} {t + 20} {c + 9} {t + 28}Q{c + 17} {t + 28} {c + 14} {t + 18}Q{c + 13} {t + 13} {c + 17} {t + 12}Q{c + 22} {t + 18} {c + 18} {t + 27}Q{c + 15} {t + 33} {c + 6} {t + 32}Z'
+        back(d), L.shape(d, 'orange', 0.6, line=0.95, form='dome')
+        for e in (-6, 2):
+            L.stroke(f'M{c + e - 1.4} {t + 8}Q{c + e} {t + 9.6} {c + e + 1.4} {t + 8}', 'walnut', 0.1, 1, 1, False)
+        L.stroke(f'M{c - 3} {t + 10.4}V{t + 11.4}', 'walnut', 0.2, 1.1, 1, False)
+        for e in (0, 4, 8):
+            L.stroke(f'M{c - 13 + e * 0.3} {t + 20 + e}Q{c - 9} {t + 20 + e} {c - 6} {t + 21 + e}', 'cream', 0.8, 1.5, 0.9)
+    elif what == 'fish':  # a big one and two small ones: Salma, and hers
+        def fish(q, r, k, m):
+            d = f'M{q - 15 * k} {r}Q{q - 4 * k} {r - 10 * k} {q + 8 * k} {r - 2 * k}L{q + 17 * k} {r - 8 * k}Q{q + 14 * k} {r} {q + 17 * k} {r + 8 * k}L{q + 8 * k} {r + 2 * k}Q{q - 4 * k} {r + 10 * k} {q - 15 * k} {r}Z'
+            back(d), L.shape(d, m, 0.6, line=0.9 * max(0.7, k), form='dome')
+            L.shape(oval(q - 9 * k, r - 1.6 * k, 1.5 * k, 1.5 * k), 'cream', 0.9, line=0.4)
+            for e in (-3, 1, 5):
+                L.stroke(f'M{q + e * k} {r - 4 * k}Q{q + (e + 3) * k} {r} {q + e * k} {r + 4 * k}', 'cream', 0.8, 0.9 * k, 0.8)
+        fish(c, t + 9, 1.16, 'teal')
+        for e, m in ((-10, 'yellow'), (10, 'red_cloth')):
+            L.stroke(f'M{c + e} {t + 15}V{t + 24}', 'iron', 0.34, 0.9, 1, False)
+            fish(c + e, t + 27, 0.56, m)
+    elif what == 'radish':
+        d = f'M{c - 14} {t + 17}Q{c - 13} {t + 8} {c} {t + 9}Q{c + 13} {t + 8} {c + 14} {t + 17}Q{c + 12} {t + 29} {c + 2} {t + 32}L{c} {t + 40}L{c - 2} {t + 32}Q{c - 12} {t + 29} {c - 14} {t + 17}Z'
+        for q in (-50, 0, 48):
+            leaf(L, c + q * 0.16, t + 10, 17, q - 90, 'leaf_green', 0.55, 0.42)
+        back(d), L.shape(d, 'radish', 0.6, line=0.95, form='dome')
+        L.shape(f'M{c - 5} {t + 28}Q{c} {t + 31} {c + 5} {t + 28}L{c + 1.4} {t + 32}L{c} {t + 40}L{c - 1.4} {t + 32}Z', 'cream', 0.8, line=0.3)
+        L.glow(oval(c + 5, t + 14, 3.4, 2.2), 1, 0.7, '#ffffff')
+
+
+@part_of_town
+def bells(L, x, up):
+    """three people, three bells, three small enamel signs: wool for Edda, a cup for Rosa, a note for Percy"""
+    y = -up
+    for i, (m, k) in enumerate((('wisteria', 'wool'), ('blossom', 'cup'), ('blue', 'note'))):
+        r = y + i * 20
+        L.shade(oval(x - 1.6, r + 2, 9, 8.6), 2, 0.4)
+        L.shape(oval(x, r, 9, 8.4), 'cream', 0.8, form='dome', line=0.8)
+        L.stroke(oval(x, r, 7.2, 6.6), m, 0.5, 0.9, 1, False)
+        if k == 'wool':
+            L.shape(oval(x, r, 4.4, 4.2), m, 0.6, form='dome', line=0.4)
+            for q in (-2, 0, 2):
+                L.stroke(f'M{x - 3.6} {r + q}Q{x} {r + q - 2.4} {x + 3.6} {r + q}', m, 0.3, 0.7, 0.9, False)
+        elif k == 'cup':
+            L.shape(f'M{x - 4} {r - 2}H{x + 3}Q{x + 3} {r + 4} {x - 0.5} {r + 4}Q{x - 4} {r + 4} {x - 4} {r - 2}Z', 'radish', 0.6, line=0.4)
+            L.stroke(f'M{x + 3} {r - 1}Q{x + 6} {r} {x + 2.6} {r + 2}', 'radish', 0.4, 1, 1, False)
+        else:
+            L.stroke(f'M{x - 2} {r + 3}V{r - 4}L{x + 3} {r - 5}V{r + 2}', m, 0.26, 1.2, 1, False)
+            for a, b in ((-3.2, 3), (1.8, 2)):
+                L.shape(oval(x + a, r + b, 1.9, 1.5), m, 0.3, line=0)
+        L.shape(oval(x + 12, r, 2, 2), 'brass', 0.62, form='dome', line=0.4)
+
+
+@part_of_town
+def halfboat(L, x, up, w, text):
+    """half a boat on the wall, the way boatbuilders hang them, with his name along her side and a saw for an oar"""
+    y = -up
+    d = f'M{x - w / 2} {y - 9}Q{x} {y - 3} {x + w / 2} {y - 12}Q{x + w / 2 - 4} {y + 9} {x + w / 2 - 17} {y + 12}H{x - w / 2 + 13}Q{x - w / 2 + 2} {y + 7} {x - w / 2} {y - 9}Z'
+    q = x + w * 0.1
+    L.shape(f'M{q - 34} {y - 11}L{q + 20} {y - 25}L{q + 23} {y - 15}L{q - 32} {y - 7}Z', 'steel', 0.66, line=0.8)
+    L.shape(oval(q + 27, y - 21, 7.5, 6.5), 'red_cloth', 0.55, form='dome', line=0.8)
+    L.shape(oval(q + 27, y - 21, 3, 2.6), 'walnut', 0.3, line=0.5)
+    L.shade(shift(d, -3, 4), 3, 0.45)
+    L.shape(d, 'cream', 0.72, line=1, form='dome')
+    k = L.mask(d)
+    L.shape(f'M{x - w / 2 - 2} {y + 7}H{x + w / 2 + 2}V{y + 16}H{x - w / 2 - 2}Z', 'red_cloth', 0.52, line=0.5, clip=k)
+    L.stroke(f'M{x - w / 2 + 1} {y - 6.500}Q{x} {y - 0.5} {x + w / 2 - 1} {y - 9.500}', 'teal', 0.5, 2.2, 1)
+    L.write(text, x, y + 6, 10.500, 'walnut', 0.12)
+
+
 @part_of_town
 def loft(L, x, up):
     """the door for the nets, under the gable"""
@@ -417,7 +519,7 @@ def _(L):
             L.shape(oval(R(L, 14, 130), R(L, 0, 10), 1.8, 1), 'blossom', R(L, 0.5, 0.8), line=0.25)
 
 
-@piece('teahouse', 1612, 330, 1760, 592, 13)
+@piece('teahouse', 1612, 330, 1800, 592, 13)
 def _(L):
     """a roof on six posts, a counter, and lanterns on a string"""
     with at(L, 1612, 0):
@@ -451,6 +553,7 @@ def _(L):
         for x, y in ((24, -103), (50, -99), (98, -101), (124, -108)):
             L.shape(oval(x, y + 6, 5, 6), 'lampshade', 0.76, form='dome', line=0.6)
             plank(L, x - 2, y - 1.5, 4, 2, 'walnut', 0.5, veins=False, line=0.3)
+        shingle(L, 136, 100, 'cup')
         for x in (28, 74, 120):  # stools
             plank(L, x - 9, -25, 18, 4.4, 'oak', 0.6, line=0.7)
             for q in (-7, 4):

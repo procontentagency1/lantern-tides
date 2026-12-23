@@ -114,6 +114,7 @@ Shapes, names, and step-by-step recipes are in `docs/CODE.md`. Good to know:
 | A chapter of the story | A row of `CHAPTERS` (`story.js`): `when`, `go`, the question `ask`, and `by` and `with` once it has an answer |
 | A talk | `STORY.play([[who, words], { pick: [[answer, beats], …] }, …], { who, end })`. A second heart: a row of `HEARTS` |
 | A note on the board | A row of `NOTES` (`board.js`), and a word of thanks in `THANKS` |
+| A room to go into | First its row in “Tiap ruangan punya bahasanya sendiri” (`docs/ART.md`), then `ROOMS` in `indoors.py` and `ROOMS_IN` in `js/indoors.js` |
 | A swap at the market | A row of `SWAPS` (`market.js`). No two rows may make something out of nothing; the test checks |
 | Where somebody stands at the market | `STANDS` (`market.js`) |
 | A surprise | A row of `MORNING` or `LATER` (`surprise.js`) |

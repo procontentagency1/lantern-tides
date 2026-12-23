@@ -34,7 +34,7 @@ const pictures = read('js/pictures.js')
       Object.keys(JSON.parse(read('js/town-art.js').match(/harbour: (\{.*\}), gullrest:/)[1]).parts).map(
         n => 'town_' + n,
       ),
-      Object.keys(JSON.parse(read('js/town-art.js').match(/gullrest: (\{.*\}) \};/)[1]).parts).map(
+      Object.keys(JSON.parse(read('js/town-art.js').match(/gullrest: (\{.*\}), shell:/)[1]).parts).map(
         n => 'town_gull_' + n,
       ),
     ),

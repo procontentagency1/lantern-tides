@@ -28,7 +28,7 @@ const INDOORS = (() => {
       open: [7, 20], step: 'floor', free: 'Wood and scrap',
       closed: () => (PEOPLE.home('netloft', 'tobi') ? '“Hm. Tomorrow.”' : 'Nobody home. It smells of tar and salt.'),
       spots: [
-        note(84, 'Look out of the window', 'He can see every boat that comes in. He says he never looks.'),
+        note(70, 'Look out of the window', 'He can see every boat that comes in. He says he never looks.'),
         note(190, 'Look at the raft', 'Half a raft. Chalk on the first log: “Not for sale. Not yet.”', 'wood'),
         note(410, 'Look at the plan', 'Wren’s boat, drawn in blue pencil. A small heart where the stove goes.'),
       ],
@@ -39,10 +39,10 @@ const INDOORS = (() => {
     x0: 44000, door: 464, at: 280, guests: [], lamp: [110, 130, 190], part: 'net', open: [0, 26], step: 'wood', free: '', gate: () => ISLE.HUT, walk: 420,
     spots: [
       note(62, 'Look at the drawing', 'The coast, with every lamp on it. One more, far out at sea, where there is nothing.'),
-      { x: 116, s: 'Sit by the stove', act: 'sit', f: () => STORY.stove() },
-      note(151, 'Look between the boards', 'From here he could see the harbor. All of it, and every chimney.'),
+      { x: 150, s: 'Sit by the stove', act: 'sit', f: () => STORY.stove() },
+      note(186, 'Look out of the window', 'From here he could see the harbor. All of it, and every chimney.'),
       { x: 280, s: 'Read the names', f: () => STORY.wood() },
-      note(390, 'Look at the coat', 'In the pocket: a pencil, a beech nut, and a list of who likes birch and who likes oak.'),
+      note(396, 'Look at the coat', 'In the pocket: a pencil, a beech nut, and a list of who likes birch and who likes oak.'),
     ],
   }; // prettier-ignore
   for (const [n, r] of Object.entries(ROOMS_IN)) Object.assign(r, { n, x1: r.x0 + WIDE });

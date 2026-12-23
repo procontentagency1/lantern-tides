@@ -13,7 +13,7 @@ const LINES = {
   marisol: {
     first: 'You stand like Wren. As if the floor might move. Coffee?',
     say: [
-      ['There was wood before my door, tied the way Wren tied it. I was cutting onions, that is all.', { did: 'wood' }],
+      ['Wood at my door, tied the way Wren tied it. I was cutting onions, that is all.', { did: 'wood' }],
       ['A market at night! I closed early and walked ten steps to shop somewhere else.', { fair: 1 }],
       ['Seeds before noon, gossip after. I run a strict shop.'],
       ['An hour with my feet up, and nobody asks me the price of anything.', { at: 'park' }],

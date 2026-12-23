@@ -110,6 +110,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Bab cerita terbuka karena apa yang sudah dilakukan, bukan tanggal, paling banyak satu sehari | Pemain lambat tidak ketinggalan. Simpanan lama tidak kebanjiran |
 | Tobi tidak pernah naik kapal; Otto yang mengangkut kompor | Jadi pertanyaan yang jawabannya ada di hati ke-2 Tobi |
 | Papan hanya meminta barang yang pernah dimiliki, dan catatan yang lewat hilang tanpa hukuman | Selalu bisa dipenuhi, tidak jadi kewajiban |
+| Tiap interior punya tema, nada, dan bahan sesuai gunanya; tiap rumah punya penanda berbentuk sendiri *(permintaan Ardy)* | Orang tahu isi rumah dari luar, dan tahu guna ruangan tanpa membaca. Aturannya di `ART.md` |
 | Gubuk Kakek berisi kayu musim dingin untuk seluruh kota, diantar diam-diam | Rahasia yang hangat, dan nyata. Pemain boleh meneruskannya, sekali |
 | Percy yang menjaga tungku tetap menyala | Orang yang paling kaku ternyata yang paling setia |
 | Pasar purnama tiap hari ke-7 jam 17 sampai 23, tanpa permainan taruhan dan tanpa permohonan | Alasan pulang ke kota seminggu sekali. Tukar-menukar memberi guna pada barang berlebih |

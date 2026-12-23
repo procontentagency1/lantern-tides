@@ -88,5 +88,6 @@ test('day-1', async (t, open) => {
   }
   await wait(1400);
   ok(hooked, 'hook from the helm');
+  await t.until(() => game.player.st === 'helm', null, 4000);
   ok(await E(() => game.player.st === 'helm'), 'back at the helm');
 });

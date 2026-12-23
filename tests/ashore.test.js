@@ -81,7 +81,7 @@ test(
     /* sailing: no plank; stopped before a short quay: the boat drifts on until one reaches it */
     await E(() => Object.assign(game.ship, { v: 200, thr: 1 }));
     ok(!(await E(() => ASHORE.plank())), 'no plank while the boat moves');
-    await E(() => Object.assign(game.ship, { v: 0, thr: 0, x: 6900 }));
+    await E(() => Object.assign(game.ship, { v: 0, thr: 0, x: 7120 }));
     ok(!(await E(() => ASHORE.plank())), 'the quay lies behind the boat');
     for (let i = 0; i < 80 && !(await E(() => ASHORE.plank())); i++) await wait(100);
     ok(await E(() => ASHORE.plank()?.port.name === 'Shell Islet'), 'the boat finds its place at the quay');
