@@ -257,7 +257,8 @@ Ditemukan sekitar **hari ke-6 di kolam Shell Islet**, lenteranya padam. Beri kel
 | **Nuri laut** | Auntie Ondo, di kunjungan tertentu | Mengulang kata yang baru dikatakan orang |
 | Kucing **calico** dan **tabby** | Adopsi dari Mira | Pemburu bayangan, penidur |
 | Anjing **spotted** dan **fluffy** | Adopsi dari Mira | Pelari, penempel |
-| Penyu **green** dan **brown** | Adopsi dari Mira | Penjemur, pengintip |
+| **Anak bebek** | Adopsi dari Mira | Mengikuti berbaris, berenang di samping kapal |
+| **Landak** | Adopsi dari Mira | Menggulung kalau kaget, lalu mengintip pelan-pelan |
 | **Kelinci** | Adopsi dari Mira, mulai musim panas | Melompat ke pangkuan |
 
 **Cara adopsi** (bukan "membeli" *(tetap)*):

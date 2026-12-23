@@ -90,7 +90,7 @@
 
 | Jenis | Siapa | Gunanya |
 |---|---|---|
-| **Pet**, tinggal di rumah | Anak anjing Rusty, penyu yang diselamatkan. Kucing, anjing, penyu, kelinci, dan burung nuri lain diadopsi dari Mira | Menemani, memberi hadiah kecil, belajar trik |
+| **Pet**, tinggal di rumah | Anak anjing Rusty, penyu yang diselamatkan. Nuri laut dari Auntie Ondo. Kucing, anjing, anak bebek, landak, dan kelinci diadopsi dari Mira | Menemani, memberi hadiah kecil, belajar trik |
 | **Anak paus**, bagian dari cerita | Satu, kamu yang memberi nama | Tumbuh tiap suar menyala, menemani berlayar, lalu pulang dan tetap berkunjung |
 | **Teman laut**, untuk gua terendam | Ikan lentera, kuda laut, penyu, gurita, hiu karang, sampai **Megalodon** | Ikut Teacup: menerangi, memperbaiki, menyerang |
 | **Ternak**, menghasilkan | Puffhen, kambing, kelinci, siput laut, berang-berang, manatee | Telur, susu, wol, dan lainnya |
