@@ -84,6 +84,15 @@ def _(L):
     L.stroke('M16 4V11.6', 'yellow', 0.6, 1, 0.95, False)
 
 
+@thing('photoframe', 64, 46)
+def _(L):
+    """a frame with a clean mount; the game lays the photograph in it, 54 by 36 at (5, 5)"""
+    L.shape('M1 1H63V45H1Z', 'paper', 0.72, line=0.3)
+    [plank(L, *q, 'walnut', 0.52, veins=False) for q in ((1, 1, 62, 4), (1, 41, 62, 4), (1, 1, 4, 44), (59, 1, 4, 44))]
+    for x, y in ((3, 3), (61, 3), (3, 43), (61, 43)):
+        L.shape(oval(x, y, 1.1, 1.1), 'brass', 0.7, line=0.25)
+
+
 @thing('painting', 37, 30)
 def _(L):
     [plank(L, *q, 'walnut', 0.5, veins=False) for q in ((1, 1, 35, 4.4), (1, 24.6, 35, 4.4), (1, 1, 4.4, 28), (31.6, 1, 4.4, 28))]

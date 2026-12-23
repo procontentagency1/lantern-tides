@@ -30,10 +30,12 @@ function update(dt) {
   INDOORS.update(dt);
   PEOPLE.update(dt);
   VOYAGE.update();
+  SAIL.update(dt);
   RAFT.update(dt);
   STORY.update();
   SURPRISE.update(dt);
-  ship.v += clamp(ship.thr * 330 - ship.v, -dt * 95, dt * 95);
+  const blown = SAIL.push(); // the sail helps for a moment, and hands her back gently
+  ship.v += clamp(ship.thr * 330 * (1 + blown) - ship.v, -dt * 95, dt * (95 + 260 * blown));
   ship.x += ship.v * dt;
   if (ship.x < SEA_RANGE[0] || ship.x > SEA_RANGE[1]) {
     ship.x = clamp(ship.x, ...SEA_RANGE);
@@ -44,7 +46,9 @@ function update(dt) {
     }
   }
   const sp = Math.abs(ship.v) / 330;
-  ship.bob = calm ? 0 : Math.sin(time * 1.15) * (0.9 + 1.5 * TIDE.openness()) + Math.sin(time * 2.6) * 2 * sp;
+  ship.bob = calm
+    ? 0
+    : Math.sin(time * 1.15) * (0.9 + 1.5 * TIDE.openness()) + Math.sin(time * 2.6) * 2 * sp + SAIL.lift();
   if (sp > 0.08 && Math.random() < sp * dt * 60) {
     const right = ship.v > 0,
       x = ship.x + (right ? 1118 + extW() : 372);
@@ -140,9 +144,11 @@ function update(dt) {
       } else steer(v);
     }
     if (pressed.down) steer(0);
-    const o = pressed.jump && DAY.near();
+    const k = pressed.jump && SAIL.kind(),
+      o = pressed.jump && !/wave|sail/.test(k) && DAY.near();
     if (o) DAY.hook(o);
-    else if (pressed.act || pressed.jump || pressed.up) player.st = 'walk';
+    else if (pressed.jump) SAIL.press();
+    else if (pressed.act || pressed.up) player.st = 'walk';
     clearPressed();
     return;
   }

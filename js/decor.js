@@ -35,6 +35,7 @@ const DECOR = (() => {
     map: T('Sea map', 'wall', 'map', { keep: 1 }),
     pegs: T('Clothes pegs', 'wall', 'dress', { keep: 1 }),
     lostshelf: T('Shelf for lost things', 'wall', 'lost'),
+    photoframe: T('Frame for a photograph', 'wall', 'photo'),
     cutlamp: T('Lamp with cut-out pictures', 'top', 'light', { off: 1, glow: [17, 21, 104] }),
     globe: T('Globe', 'top', 'map'),
     desk: T('Desk', 'floor', 'journal', { top: 1 }),
@@ -380,6 +381,10 @@ const DECOR = (() => {
       y = Z.y0 - o.y - h(o);
     spr(c, o.off && D(o).off ? o.i + '_off' : o.i, x, y, o.f);
     dark(c, o.i + '_night', x, y, o.f);
+    if (o.i === 'photoframe') {
+      const q = host.sail.inFrame(o);
+      if (q) c.drawImage(q, x + 5, y + 5, 54, 36);
+    }
     if (o.i === 'trough') host.beds(c, x, y, G);
     if (o.i === 'clock') {
       const t = host.world.hour,
@@ -579,6 +584,7 @@ const DECOR = (() => {
       },
     }),
     lost: () => ({ s: 'Look at the lost things', act: 'reach', f: host.finds }),
+    photo: (r, o) => ({ s: 'Another picture', act: 'reach', f: () => host.sail.turn(o) }),
     dress: () => ({ s: 'Change clothes', act: 'reach', f: host.dress }),
     drawer: (r, o) => ({
       s: 'Open the drawer',
@@ -773,6 +779,7 @@ const DECOR = (() => {
     read: 'Tips from Wren’s books',
     sleep: 'In place of your bed: pick the old one in Decorate, then this',
     drawer: 'Two drawers for things from your bag',
+    photo: 'Shows a picture from your album; touch it for the next',
     lost: 'Everything Wren ever lost, and who found it',
     dress: 'Your clothes hang here: shirt, trousers, hat',
     journal: 'Read and write in the logbook here',

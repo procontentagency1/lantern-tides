@@ -877,6 +877,28 @@ Disetujui Ardy, 23 Desember 2026. Setelah rakit, tidak menunggu 2b. Lembar lengk
 
 **Dites:** tangkapan angin dengan sentuhan dan papan ketik · foto tersimpan di simpanan lama dan baru · kapal dengan rakit tetap enak dikemudikan · waktu menggambar sebelum dan sesudah. **Lulus kalau** Ardy berlayar memutar hanya karena enak.
 
+#### Lembar 2a+e
+
+**Cukup:** bagian "Rilis ini" di tabel atas. **Ditinggal:** cakrawala, laut yang berbeda, lagu Kakek (2b).
+
+| Bagian | Angka dan aturan |
+|---|---|
+| **Layar** | Segitiga krem bergaris merah di tiang haluan, dari kit. Terbuka selama anginnya terasa, lalu menggulung sendiri |
+| **Garis angin** | Tujuh garis dalam satu rangkaian, sekitar 1,3 detik satu sama lain. Datang di laut terbuka, saat kapal melaju lebih dari sepertiga. Tertangkap: 45% lebih cepat selama tiga detik, dan satu nada lebih tinggi dari sebelumnya |
+| **Rantai** | Dihitung selama tidak putus lebih dari satu rangkaian. Rekor disimpan. Tujuh berturut-turut: lumba-lumba datang |
+| **Ombak besar** | Sesekali, satu gundukan. Kapal terangkat. Ketuk di puncaknya: meluncur empat detik, percikan besar |
+| **Peluit** | Yang mendengar membalas: perahu jauh, lumba-lumba, camar, atau orang di dermaga. Tidak ada yang mendengar: gemanya |
+| **Album** | Dua belas pemandangan. Satu ketukan, gambarnya sungguhan dari layar, dipotong rapi di sekitar yang indah. Satu foto per pemandangan, bisa diganti. Halaman "Album" di Jurnal |
+| **Bingkai foto** | Benda dinding, dari foto ketiga. Menampilkan foto yang kamu pilih, diketuk untuk ganti |
+| **Duduk di haluan** | "Sit at the bow". Kakinya menjuntai, kucing atau Pip mendekat, kamera menjauh pelan. Tenaga pulih seperti duduk biasa |
+| **Merapat mulus** | Lampu pelampung menyala dan kapal berhenti sendiri di dermaga tanpa dibetulkan: satu kalimat, sekali sehari per tempat |
+
+**Kenapa tidak ada uang di sini:** berlayar tidak boleh menjadi pekerjaan. Hadiahnya kecepatan, musik, foto, dan teman seperjalanan.
+
+**Dua belas foto:** dolphins, a turtle, a leaping fish, gulls, birds far away, a boat with a lantern, a rainbow, sunrise, sunset, the full moon, a harbour from the sea, seven gusts in a row.
+
+**Dites:** `tests/sail.test.js`.
+
 ### 2a+d. Lemari sederhana
 
 Disetujui Ardy, 23 Desember 2026. Setelah rakit. Dimajukan dari babak 3, karena ganti gaya membuat pemain cepat sayang dengan karakternya.

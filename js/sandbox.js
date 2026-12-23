@@ -28,6 +28,9 @@ const SCENES = {
   eyes: { n: 'Two eyes in the greenhouse', icon: 'heart', say: 'Somebody sits behind the plants. There is one tin of sardines. Choose her fur, and give her a name.', hour: 8, at: 'greenhouse', life: () => ({ cat: { st: 0 } }) }, // prettier-ignore
   pot: { n: 'The crab in the pool', icon: 'pip', say: 'Day six on Shell Islet, low tide. Look into the pool, meet Pip, and find him something to eat: it is in the same pool.', hour: 9, at: 'shell', life: () => ({ n: 6, kitchen: 3, gift: true, page: true, dishes: ['broth', 'soup', 'stew'], pip: { st: 0 }, cat: { st: 1, k: 'smoke', name: 'Drizzle', pet: 5, fed: 5, home: null }, folk: MET(), seen: { ...AFTER_START.seen, salma: 1 }, story: { did: { shadow: 1, penny: 2, map: 3, song: 4, pot: 1 }, told: {} } }) }, // prettier-ignore
   errand: { n: 'She fits, you do not', icon: 'heart', say: 'The cat comes along on Shell Islet. A shining paw marks where she can go: touch it. Two errands a day; three such places on every shore.', hour: 9, at: 'shell', life: () => ({ n: 8, kitchen: 3, gift: true, page: true, dishes: ['broth', 'soup', 'stew'], cat: { st: 1, k: 'calico', name: 'Patches', pet: 8, home: null }, pip: { st: 3, fed: 8, pet: 8, home: { k: 'greenhouse1', x: 200 } }, folk: MET(), seen: { ...AFTER_START.seen, salma: 1 }, story: { did: ALL_TOLD, told: {} } }) }, // prettier-ignore
+  wind: { n: 'A row of wind', icon: 'star', say: 'At the helm, under way. Seven gusts come, one after the other. Touch the round sign as each one reaches the mast, and listen.', hour: 11, at: 'helm', life: () => ({ n: 8, kitchen: 3, gift: true, page: true, dishes: ['broth', 'soup', 'stew'], sail: { met: { wind: 1 } } }), sky: { x: 3100, v: 300, call: [] }, blow: 'wind' }, // prettier-ignore
+  swell: { n: 'A long swell', icon: 'clam', say: 'A wave comes. Touch the sign when the boat is on its top, and slide down.', hour: 15, at: 'helm', life: () => ({ n: 8, kitchen: 3, sail: { met: { wind: 1, swell: 1 } } }), sky: { x: 3100, v: 300, call: [] }, blow: 'wave' }, // prettier-ignore
+  album: { n: 'Pictures from the boat', icon: 'glass', say: 'Dolphins beside you. The sign takes a picture of them; the logbook keeps it. With nothing to see it is a whistle: who answers?', hour: 16.9, at: 'helm', life: () => ({ n: 8, kitchen: 3, sail: { met: { wind: 1, swell: 1 } } }), sky: { x: 3000, v: 300, call: ['dolphins'] } }, // prettier-ignore
   scratch: { n: 'Scratched for lantern light', icon: 'pip', say: 'Pip comes along on Shell Islet. Scratches in the stone, the bark, the shell: only his light shows what they are, and one word each.', hour: 19, at: 'shell', life: () => ({ n: 8, kitchen: 3, gift: true, page: true, dishes: ['broth', 'soup', 'stew'], pip: { st: 3, fed: 8, pet: 8, home: null }, cat: { st: 1, k: 'calico', name: 'Patches', pet: 8, home: { k: 'bedroom1', x: 60 } }, folk: MET(), seen: { ...AFTER_START.seen, salma: 1 }, story: { did: ALL_TOLD, told: {} } }) }, // prettier-ignore
   gift: { n: 'A gift from Pip', icon: 'glass', say: 'He had breakfast yesterday, and left something by the bed.', hour: 6.5, at: 'bedroom', life: () => ({ n: 2, inv: { kelp: 3 }, pip: { st: 3, fed: 1, finds: 1, gift: 'glass' } }) }, // prettier-ignore
   hungry: { n: 'Running out of energy', icon: 'broth', say: 'A long day: 8 energy left, and food in the bag. The sign below the menu offers it.', hour: 15, at: 'deck', life: () => ({ n: 3, energy: 8, inv: { broth: 1, radish: 2, kelp: 1 }, pip: { st: 3, fed: 2 } }) }, // prettier-ignore
@@ -174,6 +177,7 @@ function playScene(k) {
   }
   DAY.begin();
   WILD.clear();
+  SAIL.calm();
   c.deep ? DEEP.start() : DEEP.end();
   if (c.sky) {
     player.st = 'helm';
@@ -181,6 +185,7 @@ function playScene(k) {
     moveCamera(0, true);
     c.sky.call.forEach(WILD.call);
     if (c.sky.star) AIR.shoot();
+    if (c.blow) SAIL[c.blow]();
   }
   saveGame();
 }

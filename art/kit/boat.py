@@ -628,6 +628,25 @@ def _(L):
     L.stroke('M106 6Q80 4 60 13Q36 20 14 21.6', 'red_cloth', 0.98, 0.8, 0.5)
 
 
+@part('sail', 0, 0, 128, 356, 58)
+def _(L):
+    """the sail on the mast at the bow: its long edge at x 4 is laced to the mast, the wind stands in its belly"""
+    d = 'M5 5Q34 78 78 172Q112 246 124 331Q112 342 90 344Q48 348 6 338Q9 170 5 5Z'
+    L.shape(d, 'linen', 0.72, g=0.16, grain=80, reach=40, line=1, folds=[('M14 40Q44 170 62 334', 22, 0.12), ('M10 120Q26 240 30 338', 12, -0.12), ('M66 178Q92 250 100 336', 14, -0.13)])
+    k = L.mask(d)
+    for y, h in ((118, 25), (226, 27)):
+        L.shape(f'M0 {y}Q40 {y + 15} 128 {y + 3}V{y + 3 + h}Q40 {y + h + 16} 0 {y + h}Z', 'red_cloth', 0.56, g=0.16, grain=8, reach=30, line=0.3, clip=k)
+    for q in ('M6 62Q22 69 32 66', 'M6 180Q42 193 82 182', 'M6 292Q60 306 114 292'):
+        L.stroke(q, 'walnut', 0.42, 0.8, 0.45)
+    L.shade('M4 4H13V340H4Z', 3, 0.3, clip=k)
+    L.stroke('M112 246Q121 290 122 328', 'cream', 0.95, 1.6, 0.6)
+    L.stroke('M8 333Q50 343 92 339Q110 337 120 329', 'rope', 0.5, 1.6, 0.9)
+    for y in range(24, 334, 30):
+        bent(L, f'M9 {y}L1 {y + 2}', 'rope', 1.7, 0.6)
+    for x, y in ((6, 9), (119, 328), (9, 334)):
+        L.shape(oval(x, y, 2.6, 2.6), 'brass', 0.66, form='dome', line=0.5)
+
+
 def sheet(names, out):
     """a look at them, at three pixels a unit, with the sky and the rooms behind"""
     from PIL import Image

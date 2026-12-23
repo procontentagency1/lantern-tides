@@ -146,6 +146,10 @@ The sign of an action stays where it is and can always be touched. What somebody
 
 Three pages of Wren's letter (`js/first.js`), under a minute. No round X and no closing by a touch beside them: the letter has to be read. The input stands in the upper half, so the keyboard of a phone leaves it in sight. A choice is a swatch, a word, or his own head with the hat on; he stands beside it and changes at once. "Next" sleeps only on the third page, until a friend is chosen. The same swatches open at the pegs in the bedroom.
 
+## The sign at the helm
+
+`#deed`, under the right thumb, 64 px (above the lever on an upright phone). One sign that changes: sail, wave, camera, whistle. Larger when it is about something passing, with a glow while it can be caught, and a number for gusts in a row. It answers as the finger comes down, not as it leaves. Nothing else is added at the helm: a second sign would have to be learned while the wind passes.
+
 ## The paw
 
 A round sign of 31 units, parchment with a brown rim, like the four on the screen but in the world. It shows only when the right friend is there and has an errand left; otherwise a faint print. A thin golden paw was tried first and could not be seen on stone, leaves, or sand.

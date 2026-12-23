@@ -453,6 +453,27 @@ function updateHud() {
     PORTS.forEach((q, i) => $('track').children[i].classList.toggle('to', q === to));
   }
   $('helm').hidden = !atHelm();
+  {
+    /* one sign for whatever can be done: catch the wind, ride the swell, take a picture, blow the whistle */
+    const k = player.on === 'ship' && !player.room && !arranging && !decorZone ? SAIL.kind() : null,
+      d = $('deed');
+    d.hidden = !k;
+    if (k) {
+      const n = `sg ${{ sail: 'sailing', wave: 'swell', photo: 'camera', horn: 'whistle' }[k]}`;
+      if (d.firstChild.className !== n) {
+        d.firstChild.className = n;
+        d.title = { sail: 'Catch the wind (Space)', wave: 'Ride the swell (Space)', photo: 'Take a picture (Space)', horn: 'Blow the whistle (Space)' }[k]; // prettier-ignore
+        d.setAttribute('aria-label', d.title);
+      }
+      d.classList.toggle('hot', SAIL.hot());
+      d.classList.toggle('big', k !== 'horn');
+      const s = k === 'sail' && SAIL.chain ? String(SAIL.chain) : '';
+      if (d.lastChild.textContent !== s) d.lastChild.textContent = s;
+    }
+    const f = $('flash');
+    f.hidden = !SAIL.flash;
+    f.style.opacity = SAIL.flash * 0.9;
+  }
   document.body.classList.toggle('helming', atHelm());
   const kn = $('knob');
   kn.style.left = 50 + ship.thr * 42 + '%';
@@ -485,6 +506,11 @@ function updateHud() {
     canvas.focus();
   };
 }
+$('deed').addEventListener('pointerdown', e => {
+  e.preventDefault(); // at once: the wind does not wait for the finger to leave
+  SAIL.press();
+});
+$('deed').onclick = e => e.detail || SAIL.press(); // from a keyboard
 $('helmOut').onclick = () => {
   player.st = 'walk';
   canvas.focus();

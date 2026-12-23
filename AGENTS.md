@@ -87,6 +87,7 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `pip.js`, `cat.js` | `PIP`: the crab, his pot, what he leaves. `CAT`: Wren's cat, her fur and name |
 | `looks.js`, `first.js` | `LOOKS`: skin, hair, and clothes of the hero, dyed. `OPENING`: the first pages, the pegs, the names, the flag |
 | `errand.js` | `ERRAND`: where the cat and Pip can be sent, what they find, the paws, the page “Finds” |
+| `sail.js` | `SAIL`: wind, swell, whistle, the album of pictures, the seat at the bow, soft landings: one sign at the helm |
 | `sandbox.js` | The sandbox: jump to any moment or place, with a save of its own |
 | `sky.js`, `sea.js`, `wild.js` | `AIR`: colours of the hour, sun, moon, clouds, stars, mist. `TIDE`: ripples, mirrors, glitter, wake, reeds. `WILD`: gulls, fish, dolphins, and who else passes |
 | `settings.js` | Sharpness and effects, chosen by the player and kept on the device; the speed meter |
@@ -131,6 +132,7 @@ Shapes, names, and step-by-step recipes are in `docs/CODE.md`. Good to know:
 | A swap at the market | A row of `SWAPS` (`market.js`). No two rows may make something out of nothing; the test checks |
 | Where somebody stands at the market | `STANDS` (`market.js`) |
 | A place for a friend’s errand | A row of `PLACES` (`errand.js`) |
+| A sight for the album | A row of `VIEWS` (`sail.js`): where it is now, or null |
 | A surprise | A row of `MORNING` or `LATER` (`surprise.js`) |
 | A gift somebody loves | A word in `WHO` (`friends.js`), and an answer in `SAYS` |
 | A person | A row in `PEOPLE` (`art/kit/people.py`) and ones in `TOWNSFOLK`, `ROUTINE`, and `LINES` (`docs/ART.md`, "People") |

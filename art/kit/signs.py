@@ -4,7 +4,7 @@ actions (undo, turn, close) are one bold glyph each. The panels below are cut in
 
 from things import *
 
-ORDER = 'bag menu book map house chair full help anchor step crate undo turn check cross more cup hull reset sand sound soft mute gear boat'.split()
+ORDER = 'bag menu book map house chair full help anchor step crate undo turn check cross more cup hull reset sand sound soft mute gear boat sailing swell camera whistle'.split()
 
 
 def sign(n):
@@ -129,6 +129,41 @@ def _(L):
         L.shape(f'M{16 + q * 11.6} 14.500L{16 + q * 15} 21L{16 + q * 8} 20.600Z', 'steel', 0.6, line=0.45)
     L.shape(oval(16, 5.8, 3.8, 3.8), 'steel', 0.6)
     L.shape(oval(16, 5.8, 1.7, 1.7), 'cream', 0.8, line=0.4)
+
+
+@sign('sailing')
+def _(L):
+    plank(L, 6.4, 2, 3, 28, 'oak', 0.52, veins=False)
+    L.shape('M9.600 3Q22 11 28.500 26Q19 29 9.600 26.500Z', 'linen', 0.74, grain=80, folds=[('M12 8Q19 16 21 26', 3, 0.14)])
+    L.shape('M9.600 14Q16 16.500 23.300 15.700L26.200 20.700Q17 22.500 9.600 20Z', 'red_cloth', 0.56, line=0.3)
+
+
+@sign('swell')
+def _(L):
+    L.shape('M2 27Q9 25 11.500 16Q14.500 5 23 5Q29.500 6 30 13Q26 9.500 22.500 12Q19 15.500 22.500 20Q25.500 24.500 30 27Q16 30.500 2 27Z', 'teal', 0.5, form='roll', grain=20)
+    L.stroke('M12.500 16Q15 6.800 22.600 6.400Q27 6.800 29 10.600', 'cream', 0.9, 2.4, 0.95)
+    L.stroke('M8 25.500Q15 21.500 16.500 15', 'cream', 0.8, 1, 0.6)
+
+
+@sign('camera')
+def _(L):
+    L.shape('M10.500 8L12.500 4H19.500L21.500 8Z', 'walnut', 0.42)
+    L.shape('M4.500 8H27.500Q29.500 8 29.500 10.500V25.500Q29.500 28 27.500 28H4.500Q2.500 28 2.500 25.500V10.500Q2.500 8 4.500 8Z', 'copper', 0.5, form='dome', grain=0)
+    L.shape('M2.500 12.500H29.500V15.500H2.500Z', 'cream', 0.72, line=0.3)
+    L.shape(oval(16, 18.6, 7, 7), 'brass', 0.62, form='dome')
+    L.shape(oval(16, 18.6, 4.8, 4.8), 'ink', 0.3, line=0.4)
+    L.stroke('M13.400 17.400Q14.200 15.600 16 15.200', 'cream', 0.95, 1.2, 0.95)
+    L.shape(oval(25.4, 10.6, 1.3, 1.3), 'red_cloth', 0.6, line=0.3)
+
+
+@sign('whistle')
+def _(L):
+    """the brass horn of the boat, and what comes out of it"""
+    L.shape('M3 14.500H8.500Q15 14 20.500 7.500V26.500Q15 20 8.500 19.500H3Z', 'brass', 0.58, form='roll', grain=0)
+    L.shape(oval(20.5, 17, 2.6, 9.6), 'brass', 0.4, line=0.6)
+    L.shape('M7 19.500H11.500V26H7Z', 'walnut', 0.5, line=0.5)
+    for d in ('M25.500 12.500Q27.200 17 25.500 21.500', 'M28.800 9.500Q31.400 17 28.800 24.500'):
+        L.stroke(d, 'walnut', 0.4, 2, 1, False)
 
 
 @sign('step')

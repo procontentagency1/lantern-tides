@@ -394,6 +394,18 @@ STAGE.sheet('doors', {
     }
   }),
 });
+STAGE.sheet('sail', {
+  flat: true,
+  small: true,
+  res: () => fineness(),
+  where() {
+    const b = !arranging && SAIL.sailBox();
+    return b && shipBox(...b);
+  },
+  always: () => true,
+  every: calm ? 0 : 0.03,
+  paint: aboard(c => SAIL.drawSail(c)),
+});
 STAGE.sheet('flag', {
   flat: true,
   whole: true,
@@ -589,6 +601,18 @@ STAGE.sheet('foam', {
   every: 0.045,
   paint: aboard(drawHullFoam),
 });
+STAGE.sheet('swell', {
+  flat: true,
+  loose: true,
+  small: true,
+  where: V => {
+    const b = !arranging && SAIL.swellBox();
+    return b ? around([b], V, 40) : null;
+  },
+  always: () => true,
+  every: 0.03,
+  paint: (c, L, U, R) => SAIL.drawSwell(c, L, R),
+});
 STAGE.sheet('shore', {
   flat: true,
   loose: true,
@@ -736,6 +760,21 @@ STAGE.sheet('float', {
   always: () => true,
   paint: (c, L, U, R) => VOYAGE.draw(c, L, R, time),
 });
+for (let i = 0; i < 4; i++) {
+  let g = null;
+  STAGE.sheet('gust' + i, {
+    flat: true,
+    loose: true,
+    small: true,
+    where(V) {
+      g = arranging || player.room ? null : SAIL.shown(i, V.L, V.R);
+      return g && { x0: g.x - 200, y0: g.y - 78, x1: g.x + 200, y1: g.y + 60, dx: g.x, dy: g.y };
+    },
+    always: () => true,
+    every: 0.03,
+    paint: c => SAIL.drawGust(c, g),
+  });
+}
 STAGE.sheet('gulls', {
   flat: true,
   loose: true,

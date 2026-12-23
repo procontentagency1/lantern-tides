@@ -4,6 +4,7 @@
 
 ## Now
 
+- **2a+e, sailing, is being built** on the branch `claude/companion` (23 December 2026): `js/sail.js`, `tests/sail.test.js`, kit rows `sail` (boat.py), four signs (signs.py), `photoframe` (library.py). Written, **never run yet**: next `npm run art:pack`, look at every picture, run the test.
 - **2a+p1, errands of the cat and Pip, is built** (23 December 2026): `js/errand.js`; `docs/CODE.md`, "Errands of small friends". In the sandbox: "She fits, you do not", "Scratched for lantern light". With it: length of a day in Settings (Ardy's idea). Next: p2, the sea parrot, after 2a+e.
 - **2a+o, the first pages, is live** (23 December 2026): name, boy or girl, hair, clothes, the boat's name and flag, the cat or Pip as first friend, pegs to change clothes. `js/first.js`, `js/looks.js`; `docs/CODE.md`, "The first pages and his looks". In the sandbox: "The first page", "Under the old pot", "The cat at the pool". Judged by: does a new player reach the deck within a minute, smiling?
 - **Ardy wants to sell the game on Steam and iOS in the end.** Possible with this code; what is missing stands in `docs/PLAN.md`, "Menjual di Steam dan iOS". Nothing begun.

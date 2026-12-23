@@ -4,6 +4,12 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Sailing for its own sake.** Rows of wind come over the open sea: touch the round sign as a gust reaches the mast, the sail opens, and the boat runs. Each one in a row sounds a note higher; seven bring company. A long swell can be ridden down from its top. Leaving them alone costs nothing.
+- **The same sign is a whistle** when there is nothing to do, and whoever hears it answers.
+- **And a camera** when something beautiful is in sight: one touch takes a real picture. Twelve sights for the album in the logbook, and a frame for your wall after the third.
+- **Sit at the bow**, feet over the water. The picture slowly widens.
+- A kind word for a soft landing, when the boat reaches the quay by herself.
+- On a keyboard, Space at the helm works the sign; E lets go of the helm.
 - **Small friends can do what you cannot.** The cat goes into gaps, burrows, and up where it is high, and brings back what Grandpa Wren lost, nine things. Pip’s light shows what was scratched into walls, bark, and stone: nine pictures, and under each one word. With the right friend beside you a round paw marks the place: touch it. Two errands a day. A page “Finds” in the logbook, and for each nine a piece of furniture no shop sells.
 - **Length of a day** in Settings: very long, long, normal, or short, 24 to 8 minutes. Only the clock changes. Energy, crops, and prices stay as they are.
 - **The first pages.** Grandpa Wren's letter has blanks. Write in your name; boy or girl; short hair, bob, braid, or bun; trousers or skirt; the colours of skin, hair, and clothes; and one of six hats. Then the name and the flag of your boat, and who has been waiting: the ship's cat or Pip. All is filled in already except the friend, and a button surprises you.

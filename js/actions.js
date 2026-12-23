@@ -111,6 +111,8 @@ function whatIsHere() {
   if (way) return way;
   const raft = HEN.option() || RAFT.option();
   if (raft) return raft;
+  const seat = SAIL.option();
+  if (seat) return seat;
   if (Math.abs(player.y - DECK) < 3 && Math.abs(player.x - helmX()) < 34)
     return {
       x: player.x,

@@ -93,7 +93,7 @@ function moveCamera(dt, snap) {
     ty = player.y - (small ? 60 : 100);
   }
   const free = !arranging && !player.room && !decorZone && !DEEP.st && player.on === 'ship';
-  if (free) z = Math.max(z * userZoom, fit(2600));
+  if (free) z = Math.max(z * userZoom * (1 - 0.42 * SAIL.away()), fit(2600));
   const h = VIEW_H / z;
   if (free) ty = h >= VIEW_H ? h / 2 : clamp(ty, h / 2 - 0, VIEW_H - h / 2); // tall phones get extra water, where the thumbs are
   if (atHelm()) {

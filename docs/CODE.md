@@ -213,6 +213,13 @@ A card that is asked for more than its largest picture (`MAX_TEXTURE_SIZE`; 4096
 - Each mark is a sheet of its own (in `js/draw.js`), six in sight at most. One sheet around all of them was cut off: a `small` sheet does not hold the width of an island.
 - Look at all places at once before calling them right: the paw must sit on the thing, and people must not stand before it all day.
 
+## Sailing for its own sake
+
+- `js/sail.js`. `kind()` says what the one sign (`#deed`) is now: `wave`, `sail`, `photo`, `horn`, in that order, or nothing. After wind or swell it stays for 0.6 s, so a late finger does not blow the whistle. `press()` does it; a press up to 0.4 s early still counts.
+- Gusts and swell lie in the world, not on the clock: they are placed ahead by her speed when they come (`wind()`, `wave()`). `push()` is how much faster than her engine she wants to go, used once in `js/update.js`; it is zero while she sails by herself, so `js/voyage.js` still reckons right. `lift()` is added to `ship.bob`.
+- Pictures: `STAGE.picture()` cut around the subject, 288 by 192, JPEG. They lie in the browser under the save's name plus `-album`, **apart from the save**, which is written often. The save only knows the day of each (`DAY.state.sail.album`). Sail state: `{ best, soft, album, met, frame, row, called }`.
+- Sitting at the bow is the pose `sit` with `seatTarget` below zero: the deck is the seat.
+
 ## The length of a day
 
 `dayLength` (`js/settings.js`, kept on the device) divides the speed of `world.hour` in `DAY.tick`, and nothing else. What counts in hours (shops, tide, churn, routines) follows by itself. What counts in seconds (walking, bites, errands) stays, so more fits into a long day; energy is what limits it.
