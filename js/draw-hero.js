@@ -108,35 +108,98 @@ function updateHero(dt) {
     },
   });
 }
-/* words over somebody's head: on paper, in as many lines as they need, with a tail that shows whose they are */
-let said = null; // how the last one was laid out
-function drawSpeech({ x, y, s, who }) {
-  const z = ((Math.min(innerWidth, innerHeight) < 500 ? 14 : 16) * (screenW / innerWidth)) / scale / 16,
+/* ---------- signs and words ----------
+   Both are laid out before they are painted, so that words can make way for a sign: a sign is touched, words are only read. */
+const ruler = document.createElement('canvas').getContext('2d'),
+  WRITING = '700 15px Bitter, Georgia, serif';
+const wide = s => ((ruler.font = WRITING), ruler.measureText(s).width),
+  signSize = () => ((Math.min(innerWidth, innerHeight) < 500 ? 14 : 16) * (screenW / innerWidth)) / scale / 16,
+  /* how far a box of width w, meant for x, must move to stay on the screen */
+  inward = (x, w, z) =>
+    clamp(0, (camera.x - viewW / 2 - x) / z + w / 2 + 6, (camera.x + viewW / 2 - x) / z - w / 2 - 6);
+/* a wooden sign: box is its place in the world, left, top, right, bottom */
+function labelAt([x, y, k, s]) {
+  const z = signSize(),
+    w = wide(s) + (k ? 24 : 0) + 24,
+    hx = inward(x, w, z),
+    m = x + hx * z,
+    r = (w / 2 + 2) * z;
+  return { x, y, k, s, z, w, hx, box: [m - r, y - 17 * z, m + r, y + 16 * z] };
+}
+/* what lies on the glass of the screen, over the picture: measured now and then, because measuring makes the browser stop and think */
+const glassy = { at: 0, L: [] };
+function cornersNow() {
+  if (performance.now() - glassy.at > 300) {
+    glassy.at = performance.now();
+    glassy.L = [...document.querySelectorAll("#hud button, #info, [aria-expanded='true'] > .slip, #btns button, #menu")]
+      .map(q => q.getBoundingClientRect())
+      .filter(q => q.width);
+  }
+  const k = viewW / innerWidth,
+    l = camera.x - viewW / 2,
+    u = camera.y - viewH / 2;
+  return glassy.L.map(q => [l + q.left * k, u + q.top * k, l + q.right * k, u + q.bottom * k]);
+}
+let said = null; // how the last words were broken into lines
+function wordsAt({ x, y, s, who }, sign) {
+  const z = signSize(),
     most = Math.min(330, (viewW / z) * 0.86);
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(z, z);
-  ctx.font = '700 15px Bitter, Georgia, serif';
-  ctx.textBaseline = 'middle';
-  ctx.textAlign = 'left';
   if (!said || said.s !== s || said.most !== most) {
     /* lines of about the same length look better than a full one and a rest */
-    const wide = ctx.measureText(s).width,
-      n = Math.ceil(wide / (most - 24)),
-      room = n > 1 ? Math.min(most - 24, (wide / n) * 1.14) : 1e9,
+    const all = wide(s),
+      n = Math.ceil(all / (most - 24)),
+      room = n > 1 ? Math.min(most - 24, (all / n) * 1.14) : 1e9,
       L = [''];
     for (const w of s.split(' ')) {
       const t = L.at(-1) ? L.at(-1) + ' ' + w : w;
-      if (L.at(-1) && ctx.measureText(t).width > room) L.push(w);
+      if (L.at(-1) && wide(t) > room) L.push(w);
       else L[L.length - 1] = t;
     }
-    said = { s, most, L, w: Math.max(...L.map(l => ctx.measureText(l).width)) + 24 };
+    said = { s, most, L, w: Math.max(...L.map(wide)) + 24 };
   }
   const { L, w } = said,
     h = L.length * 19 + 11,
-    hx = clamp(0, (camera.x - viewW / 2 - x) / z + w / 2 + 6, (camera.x + viewW / 2 - x) / z - w / 2 - 6),
     foot = 15,
-    box = (a, b, c, d, r, f) => {
+    up = h + 2 - foot, // from y to the upper edge, and to the lower one, with the tail
+    down = foot + (who ? 12 : 2),
+    r = (w / 2 + 2) * z,
+    gap = 5 * z;
+  const home = inward(x, w, z),
+    box = (hx, y) => [x + hx * z - r, y - up * z, x + hx * z + r, y + down * z],
+    crosses = (q, o) => q[0] < o[2] + gap && q[2] > o[0] - gap && q[1] < o[3] + gap && q[3] > o[1] - gap,
+    seen = q =>
+      q[0] > camera.x - viewW / 2 + 4 * z &&
+      q[2] < camera.x + viewW / 2 - 4 * z &&
+      q[1] > camera.y - viewH / 2 + 4 * z &&
+      q[3] < camera.y + viewH / 2 - 4 * z,
+    corners = cornersNow();
+  let spot = [home, y];
+  if ((sign && crosses(box(...spot), sign.box)) || corners.some(o => crosses(box(...spot), o))) {
+    /* where they could stand: over the sign, beside it, under it; and each of these moved out from under a corner of the screen */
+    const S = sign ? sign.box : box(...spot),
+      over = S[1] - gap * 1.2 - down * z,
+      right = (S[2] + gap * 1.2 + r - x) / z,
+      left = (S[0] - gap * 1.2 - r - x) / z,
+      under = S[3] + gap * 1.2 + up * z,
+      way = [spot, ...(sign ? [[home, over], [right, y], [left, y], [home, under]] : [])]; // prettier-ignore
+    for (const [, v] of [...way])
+      for (const o of corners) way.push([(o[2] + gap * 1.2 + r - x) / z, v], [(o[0] - gap * 1.2 - r - x) / z, v]);
+    const free = way.filter(p => seen(box(...p)) && !(sign && crosses(box(...p), sign.box)));
+    spot = free.find(p => !corners.some(o => crosses(box(...p), o))) || free[0] || [home, sign ? over : y];
+  }
+  const hx = spot[0];
+  y = spot[1];
+  return { x, y, s, who, z, L, w, h, foot, hx, box: box(hx, y) };
+}
+/* words on paper, in as many lines as they need, with a tail that shows whose they are */
+function drawSpeech({ x, y, who, z, L, w, h, foot, hx }) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(z, z);
+  ctx.font = WRITING;
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  const box = (a, b, c, d, r, f) => {
       ctx.fillStyle = f;
       ctx.beginPath();
       ctx.roundRect(a, b, c, d, r);
@@ -160,17 +223,13 @@ function drawSpeech({ x, y, s, who }) {
   L.forEach((l, i) => ctx.fillText(l, hx - w / 2 + 12, foot - h + 15.5 + i * 19));
   ctx.restore();
 }
-/* wooden sign in the world */
-function drawLabel(x, y, k, s) {
-  const z = ((Math.min(innerWidth, innerHeight) < 500 ? 14 : 16) * (screenW / innerWidth)) / scale / 16;
+function drawLabel({ x, y, k, s, z, w, hx }) {
+  const kw = k ? 24 : 0;
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(z, z);
-  ctx.font = '700 15px Bitter, Georgia, serif';
+  ctx.font = WRITING;
   ctx.textBaseline = 'middle';
-  const kw = k ? 24 : 0,
-    w = ctx.measureText(s).width + kw + 24;
-  const hx = clamp(0, (camera.x - viewW / 2 - x) / z + w / 2 + 6, (camera.x + viewW / 2 - x) / z - w / 2 - 6);
   ctx.translate(hx, 0);
   const box = (a, b, c, d, r, f) => {
     ctx.fillStyle = f;

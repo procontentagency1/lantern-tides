@@ -1029,7 +1029,7 @@ let signTurn = 0;
 /* what there is to show; key says when it must be written again */
 function signsNow(V) {
   const o = arranging ? null : nearbyAction(),
-    label =
+    sign =
       o &&
       !decorZone &&
       !(touch && o.quiet) &&
@@ -1048,18 +1048,18 @@ function signsNow(V) {
       FRIENDS.rising.length > 0 ||
       FRIENDS.calls() ||
       fade > 0;
-  if (!label) {
+  if (!sign) {
     actionChip = null;
     signTurn++; // the next one is painted anew, and with it the place that answers a finger
   }
-  const way = !label && !busy && !trip && !decorZone && $('modal').hidden && ASHORE.sign();
-  if (!busy && !label && !trip && !speech && !way) return null;
+  const path = !sign && !busy && !trip && !decorZone && $('modal').hidden && ASHORE.sign();
+  if (!busy && !sign && !trip && !speech && !path) return null;
+  const label = sign && labelAt(sign),
+    way = path && labelAt(path),
+    words = speech && !arranging && wordsAt(speech, label || way);
   /* labels and the marker need a strip of the screen, the rest needs all of it */
-  const z = (innerWidth < innerHeight || innerHeight < 500 ? 1 : 1.1) / ((scale * innerWidth) / screenW),
-    Y = [];
-  if (label) Y.push(label[1] - 20 * z, label[1] + 20 * z);
-  if (way) Y.push(way[1] - 20 * z, way[1] + 20 * z);
-  if (speech) Y.push(speech.y - 64 * z, speech.y + 24 * z);
+  const Y = [];
+  for (const q of [label, way, words]) if (q) Y.push(q.box[1] - 4 * q.z, q.box[3] + 4 * q.z);
   if (trip) {
     const y = trip.goal.land != null ? DECK : floorY(trip.goal.s) + ship.bob;
     Y.push(y - 34, y + 6);
@@ -1067,6 +1067,7 @@ function signsNow(V) {
   return {
     label,
     way,
+    words,
     band:
       arranging || FEEL.flights.length || FRIENDS.rising.length || FRIENDS.calls() || fade > 0
         ? [-FAR, FAR]
@@ -1074,10 +1075,10 @@ function signsNow(V) {
     busy: !!busy,
     key: [
       signTurn,
-      label,
-      way,
+      sign,
+      path,
       trip && trip.goal.x,
-      speech && [speech.x, speech.s],
+      words && [words.x, words.y.toFixed(1), words.hx.toFixed(1), words.s],
       V.L.toFixed(1),
       V.U.toFixed(1),
       V.scale,
@@ -1094,9 +1095,9 @@ function paintSigns(c, L, U, R, B) {
   if (arranging) drawArrange();
   else {
     drawTapMarker();
-    if (signs.label) actionChip = drawLabel(...signs.label);
-    if (signs.way) drawLabel(...signs.way);
-    if (speech) drawSpeech(speech);
+    if (signs.label) actionChip = drawLabel(signs.label);
+    if (signs.way) drawLabel(signs.way);
+    if (signs.words) drawSpeech(signs.words);
   }
   if (fade > 0) {
     c.globalAlpha = Math.min(1, fade);
