@@ -4,6 +4,8 @@
 
 ## Now
 
+- **The repair for older phones is live** since 23 December 2026 (black boxes where pictures were wider than the card allows). Not tried on a real old phone.
+- **2a+s, 2a+l, and the trial 2a+f are built** on `claude/living-town`, 23 December 2026, not live: new shapes for animals and items, lamps outside, fishing with the water below in sight (sandbox only: "Trial: under the water"). In the sandbox: "Lamps along the raft". Ardy judges the trial: ten fish in a row, and does he want the eleventh?
 - **2a+c3, Wren's cat, Pip on Shell Islet, and folded side goals, is built** on `claude/living-town`, 23 December 2026, not live. In the sandbox: "Two eyes in the greenhouse", "The crab in the pool".
 - **2a+c2, the Puffhen and the richer garden, is live** since 23 December 2026, not judged on the phone yet: `js/hen.js`; `docs/CODE.md`, "The Puffhen and the richer garden". In the sandbox: "A house for a Puffhen", "Where is the egg?", "After the full moon". The question it is judged by: does the player go to bed curious about the morning?
 - **2a+c1, the raft and its field, and 2a+i, the small things polished, are live** since 23 December 2026, not judged on the phone yet: `js/raft.js`, `art/kit/raft.py`; `docs/CODE.md`, "The raft". In the sandbox: "Grandpa’s old raft", "The field on the raft". He judges it on the phone: does the boat stay beautiful with it, is clearing satisfying?
@@ -36,8 +38,9 @@ Ardy sleeps and approves everything in this order: go on without asking, decide 
 1. ✅ **2a+c2 to `main`**, after the whole suite passed. This is the one push to `main` he asked for.
 2. **2a+c3** Wren's cat, the first week, folded side goals: built (`js/cat.js`, `js/company.js`), on the branch, waits for Ardy's word
    - then **2a+s**, shapes (Ardy, the same night): animals, things, and items are too round beside the hero, who has corners, folds, and changes of direction. Audit, a rule in `docs/ART.md`, repaint the roundest. Before step 3, because every later step paints new things. The other steps keep their order
-3. **2a+l** lamps along the raft and the deck: Decorate on the raft, a string of lamps ("Kotak ide" in `docs/SYSTEMS.md`)
-4. **2a+f** fishing with the sea below in sight: a trial, in the sandbox only, because Ardy judges it before it replaces anything
+3. ✅ **2a+l** lamps along the raft and the deck: Decorate on the raft, a string of lamps ("Kotak ide" in `docs/SYSTEMS.md`)
+   - then **2a+o**, the opening pages: name, clothes, boat, and the first friend, cat or Pip, chosen by the player (Ardy, 23 December; sheet in `docs/PLAN.md`, **waits for his word on the sheet**). Takes the first part of 2a+d with it. If his word is not there yet, go on with 2a+f
+4. ✅ (the trial is built, he judges it) **2a+f** fishing with the sea below in sight: a trial, in the sandbox only, because Ardy judges it before it replaces anything
 5. **2a+p** one companion, one ability
 6. **2a+e** sailing for its own sake
 7. **2a+d** the wardrobe
@@ -135,7 +138,7 @@ Prompts Ardy can paste into any AI:
 - Closing the page under way stops the boat where she is; the goal is not saved.
 - The end of the content: after the first page the goal reads "Breakwater beacon · page 1 of 3 done", and there is no page 2.
 - Curtains do not sway yet; vines and flag do. All pictures together take about 132 MB of memory once open (74 before the new boat, 106 before the new town); not tried on a phone with little memory.
-- `img/` is at 6.5 MB. The 7 in `tests/structure.test.js` is only a reminder: **raise it when good pictures need it; quality is never cut for file size** (Ardy). What counts is that the game runs lightly: painting time and the memory of open pictures.
+- `img/` is at 6.5 MB. The 9 in `tests/structure.test.js` is only a reminder: **raise it when good pictures need it; quality is never cut for file size** (Ardy). What counts is that the game runs lightly: painting time and the memory of open pictures.
 - Fernwick, the Breakwater, and Shell Islet still show the original picture, with its seams, and the people at Fernwick are painted into it. Seen from land, one and a half times as large, that is plain. Each is painted anew in its own release.
 - The harbour costs more than the open sea: about 5 ms of work a picture instead of 3, with an imitated card. Not measured on a phone.
 - Mira's house, the Guild, the tea house, and the homes cannot be entered yet (1c and 2b). Inside a house nobody walks about, except the seller coming in.

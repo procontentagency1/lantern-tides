@@ -130,8 +130,13 @@ const FISH = (() => {
     for (let i = 0; i < n; i++) addParticle({ x, y, vx: -40 + Math.random() * 80, vy: -50 - Math.random() * 60, g: 260, life: 0.6, r: 1.6, c: '#dff6ff', loc: 0 }); // prettier-ignore
   }
   function landed() {
-    const { k, cm, x, y } = f,
-      B = S().book,
+    const { k, cm, x, y } = f;
+    stop('caught');
+    won(k, cm, x, y);
+  }
+  /* a fish is his: the book, the bag, his arms, what it cost him */
+  function won(k, cm, x, y) {
+    const B = S().book,
       had = B[k],
       long = !had || cm > had[1],
       first = lesson();
@@ -141,7 +146,6 @@ const FISH = (() => {
     splash(x, y, 12);
     SOUND.play('splash', { vol: 0.6, pitch: 1.2 });
     SOUND.play(had ? 'soft' : 'dish');
-    stop('caught');
     HERO.s.show = DAY.shown(k);
     HERO.act('pick');
     if (DAY.crammed(k)) say(`${DAY.ITEMS[k].n}, ${cm} cm. Your bag is full, so it swims home.`);
@@ -210,6 +214,7 @@ const FISH = (() => {
         : '';
   /* the one thing to do now, while he learns */
   function advice() {
+    if (DEEP.trial) return DEEP.advice();
     if (!lesson() || !$('modal').hidden || STORY.talking) return '';
     if (!st) return can() && shadows.some(o => o.a > 0.3 && !o.st) ? 'Touch a shadow in the water' : '';
     if (st === 'cast' || st === 'wait') return 'Wait until the float goes under';
@@ -226,7 +231,9 @@ const FISH = (() => {
     $('lesson').classList.toggle('bad', s.startsWith('It pulls'));
   }
   function update(dt) {
-    swim(dt);
+    DEEP.update(dt);
+    if (!DEEP.ready()) swim(dt);
+    else shadows.length = 0;
     teach();
     if (!st) return;
     if (HERO.doing !== 'fish' || Math.abs(heroX() - from) > 14 || player.st !== 'walk' || !$('modal').hidden)
@@ -295,6 +302,7 @@ const FISH = (() => {
   }
   /* a finger or a key while he fishes: true if it was meant for the fish */
   function press(on) {
+    if (DEEP.st) return DEEP.press(on);
     if (!st) return false;
     down = on;
     if (!on) return true;
@@ -309,6 +317,7 @@ const FISH = (() => {
   }
   /* a touch on the water: a shadow, or close to one */
   function tap(x, y, finger = 8) {
+    if (DEEP.tap(x, y)) return true;
     if (!can() || st) return false;
     const o = shadows.filter(o => o.a > 0.3 && !o.st && Math.abs(o.x - x) < 34 + finger && Math.abs(o.y - y) < 20 + finger).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0]; // prettier-ignore
     if (!o) return false;
@@ -318,7 +327,8 @@ const FISH = (() => {
     return true;
   }
   function option() {
-    if (!can() || st) return null;
+    if (!can() || st || DEEP.st) return null;
+    if (DEEP.ready()) return { x: player.x, y: player.y, quiet: true, s: 'Cast a line', f: () => DEEP.tap(heroX() + player.dir * 150, KEEL + 40) }; // prettier-ignore
     const o = shadows.filter(o => o.a > 0.5 && !o.st && Math.abs(o.x - heroX()) < 200)[0];
     return o && { x: player.x, y: player.y, quiet: true, s: 'Cast a line', f: () => DAY.tired(PULL) || cast(o) }; // prettier-ignore
   }
@@ -338,10 +348,10 @@ const FISH = (() => {
     c.fill();
   }
   /* the tip of his rod, in the world. js/hero.js draws the rod with the same numbers */
-  const lean = () => (st === 'cast' ? -0.9 + Math.min(1, Math.max(0, f.t - 0.15) / 0.25) * 1.75 : st === 'pull' ? (down ? 0.42 : 0.72) + (f.fights ? 0.08 * Math.sin(f.t * 22) : 0) : 0.85); // prettier-ignore
+  const lean = () => (DEEP.st ? DEEP.lean() : st === 'cast' ? -0.9 + Math.min(1, Math.max(0, f.t - 0.15) / 0.25) * 1.75 : st === 'pull' ? (down ? 0.42 : 0.72) + (f.fights ? 0.08 * Math.sin(f.t * 22) : 0) : 0.85); // prettier-ignore
   const HAND = [15, 56],
     LONG = 66;
-  const bend = () => (st === 'pull' ? 0.25 + 0.55 * f.strain + (down ? 0.2 : 0) : 0.06);
+  const bend = () => (DEEP.st ? DEEP.bend() : st === 'pull' ? 0.25 + 0.55 * f.strain + (down ? 0.2 : 0) : 0.06);
   const tip = () => {
     const a = lean() + bend() * 0.55;
     return [heroX() + player.dir * (HAND[0] + Math.sin(a) * LONG), player.y - HAND[1] - Math.cos(a) * LONG + (land() ? 0 : ship.bob)]; // prettier-ignore
@@ -478,5 +488,5 @@ const FISH = (() => {
       .join('')}</div>`;
   }
   const give = n => (S().rod = Math.max(S().rod, n));
-  return { KINDS, PULL, S, rod, lamplit, give, take, tapRod, walkToRod, drawRod, goal, advice, waters, bites, shadows, can, cast, stop, press, tap, option, update, draw, box, page, lean, bend, HAND, LONG, get st() { return st; }, get f() { return f; } }; // prettier-ignore
+  return { KINDS, PULL, S, rod, lamplit, give, take, tapRod, walkToRod, drawRod, goal, advice, waters, bites, shadows, can, cast, stop, press, tap, option, update, won, say, tip, draw, box, page, lean, bend, HAND, LONG, get st() { return DEEP.st || st; }, get f() { return f; } }; // prettier-ignore
 })();

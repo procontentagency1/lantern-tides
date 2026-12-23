@@ -10,10 +10,10 @@ from style import LIT_SIDE
 
 # judged by eye for line and light: patterned or flat, a picture, glowing by itself, hollow, too slender to measure, a fish with a dark back,
 # or glass, where the light falls through to the far side
-FLAT_ART = set('rugR rugT blueprint painting hanglamp hanglamp_off floorlamp floorlamp_off pans kettle flowerbox rug_driftwood rug_captain rug_cottage bench_captain tablelamp_captain tablelamp_captain_off i_ribbon i_mossback i_rod i_feather i_bottle i_glassfin i_eel i_bream i_cauliflower i_berry i_s_moonbean'.split())
+FLAT_ART = set('rugR rugT blueprint painting hanglamp hanglamp_off floorlamp floorlamp_off pans kettle flowerbox rug_driftwood rug_captain rug_cottage bench_captain tablelamp_captain tablelamp_captain_off i_ribbon i_mossback i_rod i_feather i_bottle i_glassfin i_eel i_bream i_cauliflower i_berry i_s_moonbean i_lettuce lampion1 lampion2 lampion3 lampion1_off lampion2_off lampion3_off'.split())
 
 # the measure groups colours, and these groups cut through one gradient: over the whole picture their shadows are the coolest part
-MIXED = {'candle', 'candle_off', 'i_star', 'tablelamp_captain', 'i_custard', 'i_omelette'}
+MIXED = {'candle', 'candle_off', 'i_star', 'tablelamp_captain', 'i_custard', 'i_omelette', 'lampion2'}
 
 
 def judge(z, flat=False, mixed=False):

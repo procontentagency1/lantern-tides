@@ -35,6 +35,7 @@ def plant(L, kind):
 # name of the part: (width, height, how to paint one). The name before a space is the function
 SAMPLES = {
     'plank': (90, 40, lambda L: [plank(L, 6, 5 + i * 11, 78, 10, m) for i, m in enumerate(('oak', 'walnut', 'sage'))]),
+    'hewn': (90, 40, lambda L: [L.shape(d, m, 0.6, form='dome', line=0.7) for d, m in ((oval(22, 20, 16, 13), 'sage'), (hewn(oval(66, 20, 16, 13), 3, 0.3), 'terracotta'))]),
     'panel': (60, 50, lambda L: panel(L, 6, 5, 48, 40)),
     'door': (50, 60, lambda L: door(L, 6, 5, 36, 50)),
     'drawer': (60, 34, lambda L: drawer(L, 6, 6, 48, 20)),

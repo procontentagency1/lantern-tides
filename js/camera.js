@@ -24,7 +24,9 @@ function moveCamera(dt, snap) {
   const px0 = screenW / innerWidth,
     small = innerHeight < 520,
     fit = w => screenW / (w * s0); // fit(w): zoom that shows w units across
-  if (arranging) {
+  if (DEEP.st) {
+    ({ x: tx, y: ty, z } = DEEP.view(s0));
+  } else if (arranging) {
     // ship sits in the space above the panel
     const top = $('bBar').offsetHeight + 14,
       low = drawerHeight('build', 'palette') + 10,
@@ -90,7 +92,7 @@ function moveCamera(dt, snap) {
     tx = px + player.dir * 30 + ship.v * 0.22;
     ty = player.y - (small ? 60 : 100);
   }
-  const free = !arranging && !player.room && !decorZone && player.on === 'ship';
+  const free = !arranging && !player.room && !decorZone && !DEEP.st && player.on === 'ship';
   if (free) z = Math.max(z * userZoom, fit(2600));
   const h = VIEW_H / z;
   if (free) ty = h >= VIEW_H ? h / 2 : clamp(ty, h / 2 - 0, VIEW_H - h / 2); // tall phones get extra water, where the thumbs are

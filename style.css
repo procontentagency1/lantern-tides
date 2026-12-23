@@ -544,6 +544,14 @@ button[aria-expanded='false'] > .slip:not(#info) {
 }
 
 /* a lesson stands above the scene, away from the thumbs, and does not leave by itself */
+/* the trial of js/deep.js: while the line is in the water only his energy stays, and what to do stands at the foot */
+body.deep :is(#goal, #sides, #bSand, #btns, #belt, #toast, #info .coin, #info .when) {
+  visibility: hidden;
+}
+body.deep #lesson {
+  top: auto;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+}
 #lesson {
   position: fixed;
   left: 50%;

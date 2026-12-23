@@ -69,6 +69,7 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `park.js` | `PARK`: the little park of Lantern Harbor: swings, fountain, the ship on dry land, draughts, everybody's flower bed |
 | `story.js` | `STORY`: talks, the chapters of the first days, the questions in the logbook, the scenes of the second heart |
 | `fish.js` | `FISH`: the nine fish, shadows, one cast from throw to catch, the fish book |
+| `deep-art.js`, `deep.js` | `DEEP`: a trial, only in the sandbox: fishing with the water below in sight (2a+f) |
 | `contest.js` | `CONTEST`: the longest fish of the season (2a3) |
 | `raft.js` | `RAFT`: Wren's raft behind the stern, the wreck, its field; `tail()`, `deckAt(x)` |
 | `hen.js` | `HEN`: the coop, the Puffhen, her hidden egg, the churn |

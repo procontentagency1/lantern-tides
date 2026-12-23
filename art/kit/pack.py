@@ -48,6 +48,7 @@ trough 143.8x36.8,tablelamp 27.6x32.2,jarshelf 85.1x32.2,hood 75.9x29.9,pans 34.
 jars 96.6x27.6,smallcrate 34.5x26.4,globe 23x25.3,can 32.2x23,fruit 27.6x20.7,toolbox 23x19.5,books 18.4x14.9,rugR 105.8x13.8,rugT 119.6x13.8
 blueprint 55.2x12.6,plank 85.1x12.6,openbook 29.9x11.5,bread 29.9x10.3
 kettle 26x25,herbs 38x27,candle 15x20,vase 20x33,basket 44x33,telescope 52x76,pippot 35x29
+lampstring 70x34,lampion1 13x21,lampion2 13x21,lampion3 13x21
 longbench 146x52,hookshelf 96x44,birdhouse 40x112""".replace(
             '\n', ','
         ).split(
@@ -199,7 +200,12 @@ def names():
 def main():
     t = time.time()
     with ProcessPoolExecutor(os.cpu_count()) as E:
-        R = list(E.map(paint, names()))
+        R = list(E.map(paint, THINGS))  # the small things first: they take seconds, and a mistake among them ends it here
+        early = [f'{n}: {", ".join(s)}' for n, _, s in R if s] + [f'{n}: a part floats at {q[0][0]},{q[0][1]}' for n, z, _ in R for q in [guard.floats(n, z)] if q]
+        early += [f'{n}: add its size to SIZES' for n in THINGS if n[:2] not in ('o_', 'p_', 'i_', 'u_', 'n_', 'c_', 'w_') and n.removesuffix('_off') not in SIZES]
+        if early:
+            sys.exit('NOT PACKED\n' + '\n'.join(early))
+        R += E.map(paint, [n for n in names() if n not in THINGS])
     P = {n: z for n, z, _ in R}
     leaves = {n: P.pop(n) for n in list(P) if n.startswith(('door_', 'indoor_'))}  # cut from houses that are already looked at
     wrong = [f'{n}: {", ".join(s)}' for n, _, s in R if s]

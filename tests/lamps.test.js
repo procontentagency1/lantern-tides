@@ -19,10 +19,15 @@ test(
     ok(await E(() => !HEN.asleep()), 'near a light the hen is still up at half past eight');
     ok(await E(() => FISH.lamplit()), 'and fish come to it');
 
+    await t.put({ x: -160, y: 591 });
+    await settle();
+    await shot('raft');
     /* one touch puts a string out, a touch on a post takes its strings along */
     await tap(await E(() => DECOR.list('deck').find(o => o.i === 'lampstring').x + 35), await E(() => DECK - 60));
     await idle();
     ok((await strings()).filter(o => o.off).length === 1, 'a touch puts one string out');
+    await t.put({ x: 120, y: 591 });
+    await settle();
     await tap(...(await E(() => [DECOR.list('deck').find(o => o.x === 52).x + 15, DECK - 40])));
     await idle();
     L = await strings();

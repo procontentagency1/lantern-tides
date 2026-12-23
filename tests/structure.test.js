@@ -39,6 +39,7 @@ const pictures = read('js/pictures.js')
       ),
       Object.keys(JSON.parse(read('js/town-art.js').match(/shell: (\{.*\}) \};/)[1]).parts).map(n => 'town_shell_' + n),
     ),
+  deep = Object.keys(JSON.parse(read('js/deep-art.js').match(/= (\{.*\});/)[1])).map(n => 'deep_' + n), // the trial of js/deep.js
   drawn = fs
     .readdirSync(path.join(ROOT, 'img'))
     .filter(f => f.endsWith('.webp'))
@@ -47,11 +48,12 @@ for (const p of pictures) no(!drawn.includes(p), `img/${p}.webp is missing`);
 const size =
   fs.readdirSync(path.join(ROOT, 'img')).reduce((n, f) => n + fs.statSync(path.join(ROOT, 'img', f)).size, 0) / 1e6;
 no(
-  size > 7,
-  `img/ is ${size.toFixed(1)} MB; a reminder at 7: is it all needed? Never cut quality for it (docs/PLAN.md)`,
+  size > 9,
+  `img/ is ${size.toFixed(1)} MB; a reminder at 9: is it all needed? Never cut quality for it (docs/PLAN.md)`,
 );
 const style = read('style.css') + read('js/interface.js');
-for (const p of drawn) no(!pictures.includes(p) && !style.includes(`img/${p}.webp`), `img/${p}.webp is never loaded`);
+for (const p of drawn)
+  no(!pictures.includes(p) && !deep.includes(p) && !style.includes(`img/${p}.webp`), `img/${p}.webp is never loaded`);
 no(
   /\b(dapur|perpus|kamar|bengkel|gudang|tangga)\b/.test(code.replace(read('js/save.js'), '')),
   'an Indonesian room name is back in the code',

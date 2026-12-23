@@ -701,6 +701,13 @@ STAGE.sheet('fish', {
   always: () => true,
   paint: c => FISH.draw(c, time),
 });
+/* the trial of js/deep.js: seen into the water */
+STAGE.sheet('deep', {
+  flat: true,
+  where: () => (DEEP.open > 0 ? across(DECK - 260, FAR) : null),
+  always: () => true,
+  paint: (c, L, U, R, B) => DEEP.draw(c, L, U, R, B, time),
+});
 STAGE.sheet('float', {
   flat: true,
   loose: true,
@@ -1127,7 +1134,7 @@ function signsNow(V) {
     actionChip = null;
     signTurn++; // the next one is painted anew, and with it the place that answers a finger
   }
-  const path = !sign && !busy && !trip && !decorZone && $('modal').hidden && ASHORE.sign();
+  const path = !DEEP.st && !sign && !busy && !trip && !decorZone && $('modal').hidden && ASHORE.sign();
   if (!busy && !sign && !trip && !speech && !path) return null;
   const label = sign && labelAt(sign),
     way = path && labelAt(path),

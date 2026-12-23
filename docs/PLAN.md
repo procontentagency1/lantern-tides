@@ -619,6 +619,54 @@ Pertanyaan Ardy, 23 Desember 2026: *"bisa ga sih kita naruh lampu di sepanjang o
 
 **Dinilai:** apakah pemain memasang tiang kedua sesudah yang pertama? Apakah malamnya indah dan tidak silau?
 
+### 2a+o. Halaman pembuka: siapa kamu, kapalmu, dan temanmu
+
+Ide Ardy, 23 Desember 2026: *"di cerita awal mending usernya bisa milih aja pet bawaannya mau pake apa. Jadi crab tidak perlu digantikan oleh kucing. Siapkan juga rencana saat user awal main perlu mengisi apa aja, misal nama, pakaian, peliharaan awal dsb."* **Direncanakan, belum dibangun.** Usulan urutan: tepat setelah lampu (2a+l), karena hari pertama versi kucing belum naik ke situs.
+
+**Tujuan:** sebelum langkah pertama, pemain sudah merasa ini *kapalku* dan *temanku*. Selesai di bawah satu menit.
+
+**Bentuknya:** surat Kakek Wren yang bagian kosongnya diisi pemain. Tiga halaman, karakternya terlihat di samping dan langsung berubah saat disentuh.
+
+| Halaman | Yang diisi | Isian awal |
+|---|---|---|
+| **1. Kamu** | **Nama** (12 huruf) · warna kemeja · warna celana · topi atau tanpa topi · warna rambut dan kulit | Penampilan karakter sekarang |
+| **2. Kapalmu** | **Nama kapal** (16 huruf) · warna bendera | Satu nama usulan, warna sekarang |
+| **3. Temanmu** | **Kucing kapal Kakek** (empat warna) atau **Pip si kepiting lentera** · namanya (Pip boleh diganti) | Tidak ada yang dipilihkan: ini satu-satunya yang wajib disentuh |
+
+- **Semua sudah terisi** kecuali teman. Yang ingin cepat cukup menyentuh Next, Next, lalu temannya.
+- **Tombol dadu** mengacak penampilan. Tidak ada angka atau bonus: semua pilihan hanya gaya.
+- **Tidak ada penyesalan:** pakaian diganti di lemari kamar (2a+d), nama di buku catatan, dan ini tertulis di halamannya.
+- **Tidak ditanyakan:** tingkat kesulitan, hari lahir, kesukaan. Masing-masing menambah waktu sebelum bermain dan belum ada gunanya. Hari lahir ditambahkan kalau ulang tahun warga dibangun.
+
+#### Teman yang tidak dipilih tidak hilang
+
+| | Memilih kucing | Memilih Pip |
+|---|---|---|
+| **Hari 1, di rumah kaca** | Dua mata di balik tanaman, sekaleng sarden | Ada yang bergerak di bawah pot tua, sepotong kelp |
+| **Hari 3, setengah peta** | Dibawa kucing | Dibawa Pip |
+| **Hari ke-6, Shell Islet** | Pip di kolam pasang | Kucing Kakek duduk di tepi kolam yang sama, menatap ikan. Warna dan namanya dipilih saat itu |
+| **Sesudahnya** | Dua-duanya teman, satu yang ikut jalan (2a+p) | Sama |
+
+Mengganti keputusan "kucing bawaan, Pip ditemukan": sekarang pemain yang menentukan. Nuri laut menjadi pilihan ketiga setelah hewannya dibangun (2a+p).
+
+#### Di mana isiannya terasa
+
+- **Nama pemain:** di surat Kakek dan sesekali di sapaan warga, paling banyak satu dari lima kalimat.
+- **Nama kapal:** di lambungnya, di peta laut, dan di judul buku catatan.
+- **Warna bendera:** berkibar di tiang.
+
+#### Yang dibangun bersama
+
+Bagian pertama **2a+d** (warna kemeja, celana, topi) maju ke sini, karena halaman 1 dan lemari kamar memakai layar yang sama. Sisa 2a+d: syal untuk teman.
+
+**Harus dicek dulu:** apakah warna rambut dan kulit bisa diganti tanpa merusak lukisan wajahnya, dari semua sisi. Kalau hasilnya jelek, dua pilihan itu ditunda, bukan dipaksakan. **Tidak termasuk:** potongan rambut dan baju baru (babak 3).
+
+**Simpanan lama:** tidak mengulang dari awal dan tidak kehilangan teman. Nama dan nama kapal bisa diisi kapan saja di buku catatan; sebelum diisi, kalimatnya tetap seperti sekarang.
+
+**Dites:** kedua jalan (kucing dulu, Pip dulu) dimainkan dari hari 1 sampai 6; papan ketik HP tidak menutupi isian; nama kosong, sangat panjang, dan berhuruf aneh; tiap warna dilihat dari semua sisi; simpanan lama. **Sandbox:** "The first page", dan hari ke-6 untuk kedua jalan.
+
+**Dinilai:** apakah pemain sampai ke geladak dalam satu menit? Apakah ia ingat nama temannya besok?
+
 ### 2a+i. Barang kecil dipoles *(dibangun)*
 
 Masukan Ardy, 23 Desember 2026: botol, benda bulat, makanan, minuman, dan ikan perlu diperiksa dan diperindah. **Batasnya, kata Ardy: "gausah dirombak ulang semuanya, cukup dipoles dan diperbaiki yang jelek. Kalau jeleknya kebangetan baru diubah."** Alat lukis dan gambar yang sudah baik tidak disentuh.
@@ -631,7 +679,7 @@ Masukan Ardy, 23 Desember 2026: botol, benda bulat, makanan, minuman, dan ikan p
 
 ### 2a+f. Percobaan: memancing di atas dan di bawah air
 
-Ide Ardy, 23 Desember 2026, dari Halcyon Drift: "jangan ditiru semuanya karena ini masih jelek". Dicatat dan dirancang, **belum dibangun**. Usulan urutan: tepat setelah 2a+c, dan sebelum joran Pell (2a2) dan lomba (2a3), karena keduanya bergantung padanya.
+Ide Ardy, 23 Desember 2026, dari Halcyon Drift: "jangan ditiru semuanya karena ini masih jelek". Dicatat dan dirancang. **Percobaannya dibangun 23 Desember 2026**, hanya di sandbox: "Trial: under the water". Menunggu dinilai Ardy; cara lama di permainan sebenarnya tidak berubah. Yang berbeda dari rancangan ada di bawah tabel percobaan. Urutannya sebelum joran Pell (2a2) dan lomba (2a3), karena keduanya bergantung padanya.
 
 **Masalah memancing sekarang:** sentuh, tunggu, tahan. Tidak ada yang dipilih, dan sembilan ikan yang sudah dilukis hanya terlihat setelah tertangkap.
 
@@ -727,6 +775,8 @@ Semua tanda disembunyikan, kecuali tenaga. **Tidak ada** meteran tali, tombol be
 | Tiga ikan: **glassfin, puffcod, ribbon** (penasaran, pengganggu, penari) | Enam lainnya, joran Pell, benda di dasar |
 | Siang dan senja | Malam |
 | **Hanya di sandbox**, di samping cara lama | Mengganti cara lama di permainan sebenarnya |
+
+**Yang ternyata berbeda saat dibangun:** bagian bawah kapal ikut dilukis, lengkap dengan baling-baling dan teritipnya, karena tanpa itu kapalnya terlihat terpotong. Dasarnya 284 satuan di bawah permukaan, lebih dangkal dari rencana, supaya ikan cukup besar di HP. Puffcod hanya siang (sebelum 17.00) dan ribbon hanya senja (17.00–21.00), jadi ketiganya tidak pernah muncul bersamaan. Ikan yang tidak suka sesuatu tidak dihukum, hanya diam saja. Belum diukur kecepatannya dengan kartu grafis tiruan, dan belum dicoba di HP sungguhan.
 
 **Lulus kalau** Ardy menangkap sepuluh ikan berturut-turut dan masih ingin yang kesebelas, dan memilihnya dibanding cara lama. **Kalau tidak lulus**, cara lama tetap dipakai, dan lukisan dasarnya dipakai untuk menyelam nanti. Dites: sentuhan dan papan ketik, satu lemparan di bawah 30 detik, tenaga dan harga sama, waktu menggambar paling banyak sedikit di atas pelabuhan biasa, karena atas dan bawah air terlihat bersamaan.
 

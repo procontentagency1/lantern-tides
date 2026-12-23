@@ -151,6 +151,10 @@ A new action is a function there that returns `{ s: sign text, act: gesture, f: 
 
 Things to make at a workbench or toolbox: `CRAFT`. What stands in a new room: `START`.
 
+### The trial under the water
+
+`js/deep.js` is a trial (docs/PLAN.md, 2a+f) that only the sandbox opens, with `DEEP.start()`; the scene is "Trial: under the water". Until then none of its pictures is loaded. While it is open, `FISH.tap`, `press`, `lean`, `bend`, and `FISH.st` hand over to `DEEP`; what a catch costs and brings stays in `FISH.won`. `LIVES` says how deep a fish lives and how it is tempted, `cares` whether it wants the hook now. The camera asks `DEEP.view`. Its pictures come from `python3 art/kit/deep.py`, not from `npm run art:pack`, and are listed in `js/deep-art.js`. If the trial is dropped: remove these files, `img/deep_*`, the sheet `deep` in `js/draw.js`, and the lines with `DEEP` in `fish.js` and `camera.js`.
+
 ### Lamps outside
 
 A string of lamps (`lampstring`, type `string` in `THINGS`) has no place of its own: `spanAt` in `js/decor.js` finds the two neighbouring lantern posts around its middle, `hang` how high it is at a point, `lampsOf` its lamps. After anything on deck was moved, taken away, or put up, call `DECOR.restring()`: strings follow their posts or go into store. `DECOR.bright(x, d)` says if a lamp burns near a place; the hen's bedtime and the fish ask it. The deck and the whole raft are **one zone** (`host.tail`), and `RAFT.lanes()` names what must stay free there.

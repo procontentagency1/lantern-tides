@@ -8,8 +8,15 @@ from crops import tulip_head, pod, coral
 ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod pea tulip s_pea s_tulip peasoup moonbean cauliflower berry s_moonbean s_cauliflower s_berry egg custard dew omelette bake'.split()
 
 
+RECIPE = {}  # the drawing alone: art/kit/deep.py paints the same fish larger
+
+
 def item(n, floor=None, seed=3):
-    return thing('i_' + n, 32, 32, floor, False, seed, 1.22)
+    def g(f):
+        RECIPE[n] = f
+        return thing('i_' + n, 32, 32, floor, False, seed, 1.22)(f)
+
+    return g
 
 
 # ---------- the harvest: drawn small on packets too, so these are plain functions ----------
@@ -858,7 +865,7 @@ def _(L):
     L.shape('M9 13.500Q13 10.500 18 12.600L22.500 10.800L21.800 16L18 14.400Q13 16.600 9 13.500Z', 'cream', 0.9, line=0.55)
     L.shape(oval(11.4, 13.200, 0.6, 0.6), 'walnut', 0.2, line=0)
     for x in (12, 18):
-        L.stroke(f'M{x} 7Q{x - 2} 5 {x} 3.400T{x + 0.4} 0.800', 'cloud', 1, 1.1, 0.6)
+        L.stroke(f'M{x} 9.400Q{x - 2} 5 {x} 3.400T{x + 0.4} 0.800', 'cloud', 1, 1.1, 0.6)
 
 
 @item('rod')
