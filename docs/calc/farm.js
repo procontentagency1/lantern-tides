@@ -43,7 +43,7 @@ for (const w in WATER) console.log(' ', pad(w, 18), 'sekarang (30 ikan):', pad(R
 const PLACE = [
   // nama, koin sehari, detik sehari, modal, catatan
   ['Ladang 8 bak', 8 * rate.panas, 22, 900, 'corong lebar'],
-  ['Puffhen, 2 ekor, custard', 2 * 28 * 3 - 12, 28, 900 + 2 * 350 + 500, ''],
+  ['Puffhen, 2 ekor, custard', 2 * 28 * 3 - 12, 28, 500 + 250 + 500, ''],
   ['Siput, 2 ekor, sabun', 2 * 55 - 8, 18, 800 + 500, 'datang sendiri'],
   ['Kambing, 2 ekor, keju', 2 * 70 * 1.9 * 0.75 - 20, 30, 1500 + 2 * 600 + 500, 'susu tiga dari empat hari'],
   ['Kelinci, 2 ekor, kain', 2 * 105 - 16, 26, 1600 + 2 * 600 + 500, ''],
@@ -54,10 +54,10 @@ for (const [n, v, t, c, x] of PLACE) console.log(' ', pad(n, 26), pad(R(v) + ' k
 
 /* 4. Setahun, empat cara main. b: bak, w: harga, a: hewan (koin, detik) */
 const BUY = [
-  ['Corong lebar', 10, 300, { can: 3 }], ['Rakit dan ladang 1', 12, 0, { beds: 8, deck: 1 }], ['Joran Pell', 9, 400, { rod: 1 }],
-  ['Puffhen', 16, 1250, { v: 78, t: 14, deck: 1 }, 'r'], ['Ladang 2', 21, 900, { beds: 8, deck: 1 }, 'f'], ['Rumah siput', 24, 800, { v: 51, t: 9, deck: 1 }, 'r'],
-  ['Pohon buah', 26, 900, { v: 60, t: 5, deck: 1 }], ['Rakit 2', 29, 2200, { room: 3 }], ['Kambing', 32, 2100, { v: 90, t: 15, deck: 1 }, 'r'], ['Puffhen kedua', 28, 850, { v: 78, t: 14 }, 'r'],
-  ['Penyiram ladang', 36, 1200, { auto: 8 }, 'f'], ['Kolam berang-berang', 40, 1800, { v: 85, t: 12 }], ['Ladang 3', 42, 1400, { beds: 8, deck: 1 }, 'f'], ['Kelinci', 48, 2200, { v: 97, t: 13, deck: 1 }, 'r'],
+  ['Corong lebar', 6, 150, { can: 3 }], ['Rakit dan ladang 1', 5, 0, { beds: 8, deck: 1 }], 
+  ['Puffhen', 9, 500, { v: 78, t: 14, deck: 1 }], ['Joran Pell', 10, 400, { rod: 1 }], ['Ladang 2', 16, 900, { beds: 8, deck: 1 }, 'f'], ['Rumah siput', 18, 800, { v: 51, t: 9, deck: 1 }, 'r'],
+  ['Pohon buah', 26, 900, { v: 60, t: 5, deck: 1 }], ['Rakit 2', 24, 2200, { room: 3 }], ['Kambing', 28, 2100, { v: 90, t: 15, deck: 1 }, 'r'], ['Puffhen kedua', 21, 750, { v: 78, t: 14 }, 'r'],
+  ['Penyiram ladang', 34, 1200, { auto: 8 }, 'f'], ['Kolam berang-berang', 38, 1800, { v: 85, t: 12 }], ['Ladang 3', 42, 1400, { beds: 8, deck: 1 }, 'f'], ['Kelinci', 48, 2200, { v: 97, t: 13, deck: 1 }, 'r'],
   ['Kambing kedua', 46, 1100, { v: 90, t: 15 }, 'r'], ['Rakit 3', 55, 3800, { room: 3 }], ['Penyiram ladang 2', 52, 1500, { auto: 8 }, 'f'], ['Padang lamun, manatee', 62, 2400, { v: 90, t: 10 }], ['Ladang 4', 58, 1800, { beds: 8, deck: 1 }, 'f'],
 ];
 const STYLE = { 'petani': [0.25, 'f'], 'peternak': [0.25, 'r'], 'nelayan': [0.6, '-'], 'campuran': [0.45, 'fr'] };
@@ -66,6 +66,7 @@ console.log('\n4. Setahun. Separuh koin untuk kebun dan ternak, separuh untuk ka
 for (const who in STYLE) {
   const [sea, like] = STYLE[who];
   let purse = 30, beds = 6, can = 1, auto = 0, room = 3, deck = 0, animals = 0, care = 0, rod = 0;
+  const grown = []; // ladang baru baru menghasilkan lima hari kemudian
   const have = new Set(), log = [], inc = [], farm = [], busy = [];
   for (let d = 1; d <= 84; d++) {
     const order = BUY.filter(b => !have.has(b[0]) && d >= b[1] && purse >= b[2] && (!b[3].deck || deck < room) && (!b[4] || !like || like.includes(b[4]) || (like !== '-' && d > b[1] + 14))); // yang bukan kesukaannya menyusul dua minggu kemudian; nelayan tidak membelinya
@@ -75,7 +76,8 @@ for (const who in STYLE) {
       beds += g.beds || 0; can = Math.max(can, g.can || 0); auto += g.auto || 0; room += g.room || 0; deck += g.deck || 0;
       animals += g.v || 0; care += g.t || 0; rod ||= g.rod || 0;
     }
-    const s = S(d), open = s === 'dingin' ? 6 : beds, wet = Math.max(0, open - auto),
+    grown.push(beds);
+    const s = S(d), open = s === 'dingin' ? 6 : beds, bears = Math.min(open, d > 5 ? grown[d - 6] : 0), wet = Math.max(0, open - auto),
       time = wet * (can > 1 ? 1 : 2) + open * 1.1 + care + 40,
       energy = 60 + (d > 5 ? 30 : 0) - wet / can - open / 5,
       n = Math.max(0, Math.min(energy * sea / 5, ((720 - time) * sea) / 20)),
@@ -83,13 +85,13 @@ for (const who in STYLE) {
       f = better * (d < 7 ? fish('pelabuhan siang', n, { old: 1, fresh: 1 }) : (fish('laut lepas sore', n / 2, { old: !rod, fresh: 1 }) + fish('pelabuhan malam', n / 2, { old: !rod, fresh: 1 }))),
       star = 1 + Math.min(0.35, d * 0.005), // bintang naik bersama keahlian dan hati
       jam = d < 25 ? 0 : { petani: 0.4, campuran: 0.2 }[who] || 0, // selai dan jalan Tiller +10%
-      g = (d < 5 ? 0 : open * rate[s] * star * (1 + jam)) + animals * star * (who === 'peternak' && d > 27 ? 1.2 : 1), rest = 20 + d * 2.2; // memungut, papan permintaan, masakan
+      g = bears * rate[s] * star * (1 + jam) + animals * star * (who === 'peternak' && d > 27 ? 1.2 : 1), rest = 20 + d * 2.2; // memungut, papan permintaan, masakan
     inc.push(g + f + rest); farm.push(g); busy.push(time / 720);
     purse += (g + f + rest) * 0.5;
   }
   const at = (L, a, b) => L.slice(a - 1, b).reduce((x, y) => x + y) / (b - a + 1),
     days = log.map(l => l[0]).sort((a, b) => a - b), gap = Math.max(...days.slice(1).map((x, i) => x - days[i]));
-  console.log(' ', pad(who, 9), [[5, 7], [19, 21], [38, 42], [58, 63], [78, 84]].map(([a, b]) => 'h' + b + ' ' + R(at(inc, a, b)) + ' (kebun+ternak ' + R((at(farm, a, b) / at(inc, a, b)) * 100) + '%)').join(' | '), '| setahun', R(inc.reduce((a, b) => a + b)), '| rutinitas paling lama', R(Math.max(...busy) * 100) + '%', '| jeda', gap, 'hari');
+  console.log(' ', pad(who, 9), [[6, 7], [12, 14], [19, 21], [38, 42], [58, 63], [78, 84]].map(([a, b]) => 'h' + b + ' ' + R(at(inc, a, b)) + ' (kebun+ternak ' + R((at(farm, a, b) / at(inc, a, b)) * 100) + '%)').join(' | '), '| setahun', R(inc.reduce((a, b) => a + b)), '| rutinitas paling lama', R(Math.max(...busy) * 100) + '%', '| jeda', gap, 'hari');
   console.log('            ', log.map(l => l[0] + ' ' + l[1]).join(', '));
 }
 

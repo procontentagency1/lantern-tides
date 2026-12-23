@@ -43,14 +43,13 @@ Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah ada
 | **1** | Surat Kakek. Suara garukan dari pot terbalik di rumah kaca: **Pip**, lenteranya padam. Beri kelp, lenteranya menyala. Saat pertama berlayar, bayangan besar lewat di bawah kapal | Apa itu tadi? |
 | **2** | Penny mengantar surat pertama. Tobi bersedia memperbaiki dapur, tetapi tidak mau naik ke kapal | Kenapa Tobi tidak mau naik? |
 | **3** | Terpal dapur ditarik. Pip pulang membawa **setengah peta** yang sobek | Di mana setengahnya lagi? |
-| **4** | Gubuk Kakek di Gullrest. Kapaknya masih menancap di tunggul | Untuk siapa Kakek menebang kayu sebanyak itu? |
+| **4** | Gubuk Kakek di Gullrest. Kapaknya masih menancap di tunggul. Kayunya untuk memperbaiki rakit Kakek, yang muncul di dekat dermaga di hari ke-3 | Untuk siapa Kakek menebang kayu sebanyak itu? |
 | **5** | Warung Salma. Rumor: ada yang bernyanyi di bawah tebing Breakwater | Siapa yang bernyanyi? |
 | **6** | Setengah peta lagi di kolam pasang surut Shell Islet. Petanya menunjuk Breakwater | Apa yang disembunyikan Kakek? |
 | **7** | Pasar bulan purnama. Malamnya lentera Pip berkedip, dan **dari laut ada cahaya yang membalas** | Pip mengenalnya? |
 | **8–10** | Pell memberi joran lama Kakek. Kucing pelabuhan mulai mengikuti | |
-| **12** | Rakit rusak terseret pasang ke buritan | |
+| **9** | Mira menitipkan seekor Puffhen yang butuh rumah | |
 | **14** | Flower Festival | |
-| **16** | Puffhen pertama | |
 | **15–20** | Tiga halaman selesai, suar menyala, dan anak paus muncul membawa pesan Kakek | Kenapa Kakek menitipkannya padaku? |
 
 **Aturan:** pertanyaan dijawab dalam tujuh hari, lalu diganti pertanyaan lain. Tidak ada tanggal yang menghukum. Kalau pemain lambat, urutannya tetap dan harinya bergeser.
@@ -200,9 +199,9 @@ Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah ada
 
 | Hewan | Cara mendapatkannya | Harga | Hasil | Jadi apa |
 |---|---|---|---|---|
-| **Puffhen** | Mira, setelah rakit diperbaiki, sekitar hari 16 | Rumah 900, seekor 350 | Telur, kadang bulu | Custard, kue. Bulu jadi bantal |
-| **Kambing** | Mira, sekitar hari 32 | Rumah 1.500, seekor 600 | Susu | Yoghurt, mentega, keju yang matang di palka |
-| **Siput laut** | Datang sendiri saat hujan kalau ada rumahnya, mulai hari 24 | Rumah 800 | Lendir | Sabun dan losion, wanginya dari bungamu |
+| **Puffhen** | Pemberian Mira, setelah rakit diperbaiki, sekitar hari 9 | Kandang 500, yang kedua 250 | Telur, kadang bulu | Custard, kue. Bulu jadi bantal |
+| **Kambing** | Mira, sekitar hari 28 | Rumah 1.500, seekor 600 | Susu | Yoghurt, mentega, keju yang matang di palka |
+| **Siput laut** | Datang sendiri saat hujan kalau ada rumahnya, mulai hari 18 | Rumah 800 | Lendir | Sabun dan losion, wanginya dari bungamu |
 | **Kelinci** | Mira, sekitar hari 48 | Rumah 1.600, seekor 600 | Wol | Benang, lalu kain berwarna dari tanamanmu |
 | **Berang-berang** | Ditolong dari jaring, lalu memilih tinggal | Kolam 1.800 | Hadiah pagi: kerang, kadang mutiara | Mutiara dipoles |
 | **Manatee** | Datang kalau padang lamunmu lebat | Padang 2.400 | Lamun | Pakan dan kompos. Membantu bagian sebelah |

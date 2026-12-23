@@ -18,6 +18,8 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Corong lebar dijual Tobi sebelum ladang pertama, tidak menunggu pandai besi | Alat penghemat kerja harus datang sebelum pekerjaannya bertambah |
 | Lompat diberi guna: meraih yang melayang, benda yang memantul, dunia yang bereaksi | Ardy: belum ada alasan untuk melompat. Tidak dijadikan ujian, supaya tetap cozy |
 | Mengetuk benda diam di atas membuatnya melompat sendiri. Untuk yang melayang, waktunya milik pemain | Sama dengan kebiasaan mengetuk yang sudah ada, tanpa menghilangkan serunya menangkap |
+| Rakit datang di hari ke-3 sampai 5 dan Puffhen di hari ke-9, bukan 12 dan 16 | Ardy: secepatnya, karena mulai bertani dan beternak paling asyik di Stardew. Dihitung ulang, tetap seimbang |
+| Tiga rakit. Yang keempat untuk akhir permainan dan dirancang nanti | Ardy: ladang Stardew jauh lebih luas, dan layar bisa di-zoom out. Yang penting rakitnya jadi dulu |
 | Satu rilis beres-beres sebelum 2b | File terbesar dan tes yang lama memperlambat tiap rilis |
 
 ## 22 Desember 2026

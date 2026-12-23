@@ -79,7 +79,7 @@
 ### Ternak
 - **Rakit ternak dan ladang** diikat di buritan dan disusun dengan **sistem petak yang sama** seperti ruangan (bagian 7.4).
 - Puffhen (telur), siput laut (sabun), kambing (susu), kelinci (wol), lalu berang-berang dan manatee di bawah air.
-- **Rakit rusak datang hari ke-12, Puffhen pertama sekitar hari ke-16.** Tobi memasang pengaduk bersama kandangnya, supaya telurnya langsung berharga.
+- **Rakit Kakek ditemukan hari ke-3 dan jadi ladang di hari ke-5, Puffhen pertama sekitar hari ke-9.** Tobi memasang pengaduk bersama kandangnya, supaya telurnya langsung berharga.
 - **Tiap hewan punya gerakan sendiri:** Puffhen menyembunyikan telur, kambing diperah mengikuti irama, kelinci disikat searah bulunya, berang-berang diajak lempar-tangkap. Tidak ada yang bisa gagal.
 - **Anak hewan mewarisi warna dan sifat**, lalu bisa diberikan ke warga dan ditemui lagi di kota mereka.
 - **Pameran musim gugur** menjadi tujuan setahun: hewan paling disayang, keju terbaik, tanaman terbesar.
@@ -406,9 +406,9 @@ Ini hitungan kasar: bahan dianggap cukup dan barang kerajinan kecil belum dihitu
 | Waktu | Yang diperkenalkan |
 |---|---|
 | Hari 1–3 | Memperbaiki rumah kaca dan dapur |
-| Hari 4–7 | Meja bengkel dan peti, lalu meja cat |
-| Minggu 2 | Memanjangkan lambung dan cat kapal, rakit rusak dan ladang pertama |
-| Minggu 3 | Puffhen, pengaduk, alat Tembaga, suar pertama |
+| Hari 3–7 | Rakit Kakek dan ladang pertama, meja bengkel dan peti |
+| Minggu 2 | Puffhen dan pengaduk, memanjangkan lambung, cat kapal |
+| Minggu 3 | Ladang kedua, siput, alat Tembaga, suar pertama |
 | Minggu 4–6 | Refit pertama |
 | Sesudahnya | Mesin olahan, sonar, cincin. Sisipan di musim kedua |
 
@@ -716,7 +716,7 @@ Dibuat supaya tidak ada lagi yang hilang tanpa sadar.
 | Sepuluh sumber bonus RPG | Tiga wilayah, bagian 7.10 |
 | Ladang terlalu kecil, 22 tanaman | 38 tanaman, bagian 4 |
 | Kebun kalah dari ternak, 570 lawan 870 koin sehari di musim gugur | Ladang delapan tanaman dan mesin lima barang. Hitungannya naik ke sekitar 980 |
-| Kandang pertama baru hari ke-30 | Rakit hari 12, Puffhen sekitar hari 16 |
+| Kandang pertama baru hari ke-30 | Rakit hari 5, Puffhen sekitar hari 9 |
 | Rute hanya sekitar 12 detik | Sekitar 45 detik antar pelabuhan utama ✅ |
 | Lima versi rancangan, belum pernah dimainkan | Tahap 3 ✅, menunggu kesanmu |
 

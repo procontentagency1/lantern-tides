@@ -20,7 +20,7 @@ Tidak ada yang selalu paling untung. Masing-masing unggul di satu hal:
 |---|---|---|
 | **Memancing** | Uang **hari ini**, tanpa modal | Paling banyak memakan tenaga dan waktu, tidak bertambah sendiri |
 | **Kebun** | Paling banyak hasil **per tenaga**, dan membesar terus | Menunggu, dan mengikuti musim |
-| **Ternak** | Datang **tiap pagi**, juga di musim dingin | Modal besar, balik setelah 13–18 hari |
+| **Ternak** | Datang **tiap pagi**, juga di musim dingin | Modal besar, balik setelah 9–18 hari |
 | **Pohon buah** | Hampir tanpa kerja | Hasilnya kecil |
 
 ## 3. Memancing diseimbangkan
@@ -43,7 +43,7 @@ Tidak ada yang selalu paling untung. Masing-masing unggul di satu hal:
 
 Karena bedanya kecil, memilih benih kembali soal **alasan khususnya** ([SYSTEMS.md](SYSTEMS.md) bagian 6): untuk siapa, jadi apa, dan kapan matang. Yang cepat sedikit lebih murah, yang lama sedikit lebih untung.
 
-**Tenaga:** menyiram dan menanam tetap 1. **Corong lebar** dari Tobi (300 koin, mulai hari ke-10, sebelum ladang pertama) menyiram tiga bak dengan satu tenaga. Tidak perlu menunggu pandai besi. Hujan menyiram semuanya.
+**Tenaga:** menyiram dan menanam tetap 1. **Corong lebar** dari Tobi (150 koin, mulai hari ke-6, sehari setelah ladang pertama) menyiram tiga bak dengan satu tenaga. Tidak perlu menunggu pandai besi. Hujan menyiram semuanya.
 
 **Yang membuat besok ditunggu:**
 
@@ -64,10 +64,10 @@ Karena bedanya kecil, memilih benih kembali soal **alasan khususnya** ([SYSTEMS.
 
 | Hari | Hewan | Rumah + seekor | Hasil bersih seekor sehari | Tentangnya |
 |---|---|---|---|---|
-| **16** | **Puffhen** | 900 + 350 | 78, custard | Menyembunyikan telurnya, tiap pagi di tempat lain |
-| **24** | **Siput laut** | 800, siputnya datang saat hujan | 51, sabun | Wangi sabun mengikuti bunga yang kamu tanam |
-| **32** | **Kambing** | 1.500 + 600 | 90, keju | Memanjat, diperah mengikuti irama |
-| **40** | **Berang-berang** | Kolam 1.800, setelah ditolong dari jaring | 85, kerang dan kadang mutiara | Bermain lempar-tangkap |
+| **9** | **Puffhen** | Kandang 500, ayam pertamanya pemberian Mira. Yang kedua 250 | 78, custard | Menyembunyikan telurnya, tiap pagi di tempat lain |
+| **18** | **Siput laut** | 800, siputnya datang saat hujan | 51, sabun | Wangi sabun mengikuti bunga yang kamu tanam |
+| **28** | **Kambing** | 1.500 + 600 | 90, keju | Memanjat, diperah mengikuti irama |
+| **38** | **Berang-berang** | Kolam 1.800, setelah ditolong dari jaring | 85, kerang dan kadang mutiara | Bermain lempar-tangkap |
 | **48** | **Kelinci** | 1.600 + 600 | 97, kain | Warna kain dari sayurmu |
 | **62** | **Manatee** | Padang lamun 2.400, lalu datang sendiri | 90, pakan dan kompos | Bagian di sebelahnya lebih subur |
 
@@ -80,12 +80,27 @@ Karena bedanya kecil, memilih benih kembali soal **alasan khususnya** ([SYSTEMS.
 
 ## 6. Rakit: pilihan, bukan daftar belanja
 
-Paling banyak tiga bagian: hari ke-12 (rakit rusak, gratis), 29 (2.200), dan 55 (3.800). Tiap bagian punya tiga tempat di geladak, satu di garis air, satu di bawah air.
+**Tiga bagian**, disambung seperti gerbong di belakang kapal: hari ke-5 (rakit Kakek, gratis), 24 (2.200), dan 55 (3.800). Rakit keempat hanya untuk akhir permainan, dan dirancang nanti setelah yang ini jadi.
+
+**Dikenalkan secepatnya**, karena mulai bertani dan beternak adalah bagian yang paling disukai Ardy di Stardew:
+
+| Hari | Yang terjadi |
+|---|---|
+| **1** | Rumah kaca, enam bak: menanam pertama, seperti sekarang |
+| **3** | Rakit tua Kakek tersangkut di dekat dermaga. Papannya patah, tetapi di atasnya masih tumbuh kacang liar |
+| **4** | Kapak dari Gullrest: kayu pertamanya untuk rakit |
+| **5** | Tobi menyambungnya semalam. Ladang Kakek dibersihkan sendiri, dan kacang liarnya memberi tiga benih sea pea |
+| **6** | Corong lebar dijual |
+| **9** | Mira menitipkan seekor Puffhen yang butuh rumah. Kandangnya dibangun Tobi |
+
+Harinya paling cepat, bukan batas. Pemain yang lambat mendapatkannya dengan urutan yang sama, dan simpanan lama yang sudah lewat hari ke-3 menemukan rakitnya di pagi berikutnya.
+
+Tiap bagian punya tiga tempat di geladak, satu di garis air, satu di bawah air.
 
 | Satu tempat di geladak | Koin sehari | Detik sehari | Modal | Kembali |
 |---|---|---|---|---|
 | Ladang, 8 bak | 141 | 22 | 900 | 7 hari |
-| Puffhen, 2 ekor | 156 | 28 | 2.100 | 14 hari |
+| Puffhen, 2 ekor | 156 | 28 | 1.250 | 9 hari |
 | Siput, 2 ekor | 102 | 18 | 1.300 | 13 hari |
 | Kambing, 2 ekor | 180 | 30 | 3.200 | 18 hari |
 | Kelinci, 2 ekor | 194 | 26 | 3.300 | 18 hari |
@@ -93,24 +108,25 @@ Paling banyak tiga bagian: hari ke-12 (rakit rusak, gratis), 29 (2.200), dan 55 
 
 Ladang cepat kembali tetapi **tidur di musim dingin**. Ternak mahal tetapi menghasilkan sepanjang tahun. Pohon untuk yang malas mengurus. Itulah pilihannya.
 
-- **Ladang bertambah pelan:** hari 12, 21 (900), 42 (1.400), 58 (1.800). Penyiram ladang menyusul di hari 36 dan 52, supaya pekerjaan pagi tidak ikut membengkak.
+- **Ladang bertambah pelan:** hari 5, 16 (900), 42 (1.400), 58 (1.800). Penyiram ladang menyusul di hari 34 dan 52, supaya pekerjaan pagi tidak ikut membengkak.
 - **Bertetangga saling membantu**, paling banyak satu bonus tiap tempat dan selalu terlihat: ladang di sebelah siput (bunga jadi wangi), pohon di sebelah kandang (teduh, hati naik lebih cepat), rumput laut di bawah kambing (pakan terisi sendiri).
-- **Di HP:** kamera mengikuti pemain satu bagian tiap kali, jadi tiga bagian tidak perlu muat di satu layar.
+- **Di HP:** cubit untuk melihat kapal dan semua rakit sekaligus; batas zoom out dilonggarkan. Saat jauh, yang siap dipanen diberi tanda. Mengetuk satu ladang membuatnya berlari ke sana dan kameranya mendekat.
+- **Alat selalu datang sebelum pekerjaannya membengkak.** Itulah yang membuat ladang luas di Stardew tetap menyenangkan.
 - Menukar dan memindahkan selalu gratis. Hewannya ikut pindah.
 
 ## 7. Hasil hitungan setahun
 
 | Cara main | Hari 7 | Hari 21 | Hari 42 | Hari 63 | Setahun |
 |---|---|---|---|---|---|
-| **Petani** | 217 | 515 | 1.317 | 2.402 | 107 ribu |
-| **Peternak** | 217 | 558 | 1.390 | 2.188 | 106 ribu |
-| **Nelayan** | 339 | 712 | 1.114 | 1.456 | 93 ribu |
-| **Campuran** | 287 | 735 | 1.581 | 2.607 | 124 ribu |
+| **Petani** | 235 | 595 | 1.416 | 2.179 | 107 ribu |
+| **Peternak** | 235 | 643 | 1.438 | 2.060 | 108 ribu |
+| **Nelayan** | 381 | 798 | 1.248 | 1.558 | 100 ribu |
+| **Campuran** | 319 | 753 | 1.621 | 2.302 | 124 ribu |
 | *Sasaran Halcyon* | *150* | *600* | *1.400* | *2.600* | |
 
 - Nelayan unggul di awal, petani dan peternak menyusul, dan yang mencoba semuanya sedikit lebih kaya. Itu disengaja.
 - Pekerjaan rutin paling lama 29% dari sehari. Batasnya 35%.
-- Pemain campuran mendapat hal baru di kebun atau rakit paling lama tiap 7 hari, belum termasuk upgrade kapal dan alat.
+- Pemain campuran mendapat hal baru di kebun atau rakit paling lama tiap 8 hari, belum termasuk upgrade kapal dan alat.
 
 **Yang belum pasti:** detik per pekerjaan, porsi waktu, dan harga ikan musim berikutnya adalah perkiraan. Isi garis air dan tiram, rumput laut, serta kolam ikan belum dihitung. Sesudah hari ke-7 pun baru di atas kertas: angkanya disetel lagi setelah Ardy bermain.
 
@@ -119,7 +135,7 @@ Ladang cepat kembali tetapi **tidur di musim dingin**. Ternak mahal tetapi mengh
 | Rilis | Isinya |
 |---|---|
 | **2a+** | Ikan diseimbangkan, isi bak 2, dan **dua tanaman baru**: sea pea dan mist tulip. Benih menunjukkan hari matangnya |
-| **2c** | Rakit pertama, ladang, corong lebar, Puffhen dan pengaduk, panen satu baris, tiga tanaman semi terakhir, raksasa, halaman panen |
+| **2c** | Rakit pertama, ladang, corong lebar, Puffhen dan pengaduk, panen satu baris, tiga tanaman semi terakhir, raksasa, halaman panen. Dibangun setelah rakit pertama: apakah kapal yang menariknya tetap indah saat berlayar? |
 | **Babak 3** | Siput, kambing, rakit kedua, pohon buah, kompos |
 | **Babak 5** | Tanaman musim panas, penyiram ladang, berang-berang, kelinci |
 | **Babak 6–8** | Tanaman gugur, rakit ketiga, manatee, pameran |
