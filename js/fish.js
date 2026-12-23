@@ -27,7 +27,7 @@ const FISH = (() => {
   const bites = (place = waters(), h = world.hour) => Object.entries(KINDS).filter(([, q]) => q.where.split(' ').includes(place) && h >= q.h[0] && h < q.h[1]); // prettier-ignore
   function pick(easy) {
     const L = bites().filter(([, q]) => q.easy || !easy),
-      often = q => q.w * (q.easy || rod() > 1 ? 1 : OLD);
+      often = q => q.w * (q.easy ? 1 : (rod() > 1 ? 1 : OLD) * (BEACON.on('angler') ? 2 : 1));
     let v = Math.random() * L.reduce((n, [, q]) => n + often(q), 0);
     return (L.find(([, q]) => (v -= often(q)) < 0) || L[0])[0];
   }
@@ -122,7 +122,7 @@ const FISH = (() => {
   function strike() {
     const q = KINDS[f.k];
     st = 'pull';
-    Object.assign(f, { t: 0, dist: 1, strain: 0, fights: false, turn: 0.7, cm: Math.round(q.cm[0] + (q.cm[1] - q.cm[0]) * Math.random() ** 1.6) }); // prettier-ignore
+    Object.assign(f, { t: 0, dist: 1, strain: 0, fights: false, turn: 0.7, cm: Math.round(q.cm[0] + (q.cm[1] - q.cm[0]) * Math.random() ** (BEACON.on('angler') ? 1 : 1.6)) }); // prettier-ignore
     SOUND.play('splash', { vol: 0.5 });
     FEEL.buzz?.(12);
   }

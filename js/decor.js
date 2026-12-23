@@ -842,7 +842,11 @@ const DECOR = (() => {
     const L = list(r);
     for (const q of L) q.x += n;
     if (n > 0) L.push(o);
-    else L.splice(L.findIndex(q => q.i === o.i), 1); // and back again: another save, or the sandbox
+    else
+      L.splice(
+        L.findIndex(q => q.i === o.i),
+        1,
+      ); // and back again: another save, or the sandbox
   }
   function dawn() {
     // breakfast from the table, warm feet from the rug
@@ -891,6 +895,15 @@ const DECOR = (() => {
     store,
     stock,
     grow,
+    /* a piece by itself, standing on y: the flowers on the quay */
+    pic(c, n, x, y, k = 1) {
+      const q = ART[n];
+      c.save();
+      c.translate(x, y);
+      c.scale(k, k);
+      spr(c, n, -q[4] / 2, -q[5]);
+      c.restore();
+    },
     take,
     clearDeck,
     restring,

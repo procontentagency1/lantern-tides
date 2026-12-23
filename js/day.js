@@ -74,7 +74,8 @@ const DAY = (() => {
     RICH = 'moonbean', // where the last of these stood, the next plant is a night ahead
     COMMON = Object.keys(CROPS).filter(c => c !== 'berry'); // all of them in the harvest book: Wren's pearlberry seeds
   /* the market likes it fresh: so many of each fish a day at the full price, the rest at half (docs/FARM.md, 3) */
-  const FRESH = 5;
+  const FRESH = 5,
+    fresh = () => (host.beacon.whole('sea') ? 8 : FRESH);
   const DISHES = {
     broth: { kelp: 2 },
     soup: { radish: 2, kelp: 1 },
@@ -151,7 +152,7 @@ const DAY = (() => {
     if (state.inv[k] <= 0) delete state.inv[k];
   };
   /* what n of a thing bring together, at a price for one; and how many of this fish still go at the full price today */
-  const fresh5 = k => Math.max(0, FRESH - (state.day.sold?.[k] || 0)),
+  const fresh5 = k => Math.max(0, fresh() - (state.day.sold?.[k] || 0)),
     worthOf = (k, n, one = ITEMS[k].sell) => {
       if (!ITEMS[k].fish) return one * n;
       const full = Math.min(n, fresh5(k));
@@ -554,7 +555,12 @@ const DAY = (() => {
       tobi = who === 'tobi',
       fond = !alone && host.fond(who, 3),
       price = k => Math.round(ITEMS[k].sell * (salma ? 1.25 : fond && SEA.includes(k) ? 1.1 : 1)),
-      cost = k => (tobi && fond ? Math.round(ITEMS[k].buy * 0.8) : ITEMS[k].buy),
+      cost = k =>
+        tobi && fond
+          ? Math.round(ITEMS[k].buy * 0.8)
+          : who === 'marisol' && ITEMS[k].seed && host.beacon.whole('garden')
+            ? Math.round((ITEMS[k].buy * 6) / 7)
+            : ITEMS[k].buy,
       goods = () => sellable().filter(k => !salma || ITEMS[k].dish),
       jobs = () => (tobi && !alone ? host.raft.jobs() : []),
       T = () =>
@@ -757,7 +763,10 @@ const DAY = (() => {
         host.HERO.act('stir', () => {
           if (!all(DISHES[k])) return;
           for (const [i, n] of Object.entries(DISHES[k])) take(i, n);
-          gain(k, 1, host.player.x, host.player.y - 120, 1);
+          /* a Cook fills one bowl more, twice a day */
+          const more = host.beacon.on('cook') && (state.day.bowls || 0) < 2 && host.bag.room(k, 2) ? 1 : 0;
+          if (more) state.day.bowls = (state.day.bowls || 0) + 1;
+          gain(k, 1 + more, host.player.x, host.player.y - 120, 1);
           host.puff(host.player.x + 8, host.player.y - 86, 10);
           if (state.day.u && state.day.u.spice === 1) {
             state.day.u.spice = 2;
@@ -874,6 +883,7 @@ const DAY = (() => {
     const T = [
         ['log', 'Logbook'],
         ['asks', 'Questions'],
+        ...(state.page ? [['beacon', 'Beacon']] : []),
         ['pets', 'Pets'],
         ...(state.harvest || state.hen?.k ? [['harvest', 'Harvest']] : []),
         ...(FISH.rod() ? [['fish', 'Fish']] : []),
@@ -882,7 +892,7 @@ const DAY = (() => {
         ['people', 'People'],
       ],
       li = (s, done) => `<li class="${done ? 'ok' : ''}">${s}</li>`,
-      done = state.page ? 1 : 0;
+      done = host.beacon.pages();
     delete chosen['journal tab'];
     if (T.some(t => t[0] === on)) chosen['journal tab'] = on;
     const log = () =>
@@ -894,12 +904,12 @@ const DAY = (() => {
         .map(q => li(q[0] + (q[2] > 1 ? ` · ${q[1]}/${q[2]}` : ''), q[1] >= q[2]))
         .join(
           '',
-        )}</ul><h3>This season</h3><p>The Breakwater beacon: ${done} of 3 pages. ${done ? 'The next pages are still being written.' : 'Every finished page brings something at the harbor back to life.'}</p></div></div><div class="foot">${btn('names', state.me?.name ? 'Change a name' : 'Write in your name')}</div>`;
+        )}</ul><h3>This season</h3><p>The Breakwater beacon: ${done} of 3 pages. ${done ? 'The other pages hang in the Beacon Guild, and under Beacon in this book.' : 'Every finished page brings something at the harbor back to life.'}</p></div></div><div class="foot">${btn('names', state.me?.name ? 'Change a name' : 'Write in your name')}</div>`;
     panel(
       'journal',
       () => {
         const on = tab('journal', T);
-        return `<h2>${{ log: state.me?.boat ? `Logbook of the ${state.me.boat}` : 'Logbook', asks: 'Questions', harvest: 'Harvest book', fish: 'Fish book', finds: 'Found by small friends', album: 'Album', people: 'People', pets: 'Pets' }[on]} ${tabs('journal', T)}</h2>${{ log, asks: host.story.page, finds: host.errand.page, album: host.sail.page, harvest, fish: FISH.page, people: host.people, pets: host.company.page }[on]()}`;
+        return `<h2>${{ log: state.me?.boat ? `Logbook of the ${state.me.boat}` : 'Logbook', asks: 'Questions', harvest: 'Harvest book', fish: 'Fish book', finds: 'Found by small friends', album: 'Album', people: 'People', pets: 'Pets', beacon: 'The Breakwater beacon' }[on]} ${tabs('journal', T)}</h2>${{ log, asks: host.story.page, finds: host.errand.page, album: host.sail.page, harvest, fish: FISH.page, people: host.people, pets: host.company.page, beacon: host.beacon.book }[on]()}`;
       },
       (a, k) =>
         a === 'names'
@@ -931,7 +941,12 @@ const DAY = (() => {
           : `Mushroom stew for Marisol · mushrooms ${Math.min(2, has('mushroom'))}/2 · radish ${Math.min(1, has('radish'))}/1`;
     if (!state.seen.salma)
       return hour() >= STALL.from ? 'Visit Salma’s stall, far east on the quay' : 'Salma’s stall opens at 17:00';
-    return host.story.goal() || host.fishing() || 'Breakwater beacon · page 1 of 3 done';
+    return (
+      host.story.goal() ||
+      host.fishing() ||
+      host.beacon.goal() ||
+      `Breakwater beacon · ${host.beacon.pages()} pages done`
+    );
   }
 
   /* what is longer than a day: one thing for the week, one for the season. The screen shows them folded, under the star */
@@ -948,7 +963,11 @@ const DAY = (() => {
     if (wreck) L.push(wreck);
     else if (met < all9.length) L.push(`Get to know everybody in town · ${met}/${all9.length}`);
     else if (kinds < COMMON.length) L.push(`Harvest every kind of spring · ${kinds}/${COMMON.length}`);
-    L.push(state.page ? 'Light the Breakwater beacon · page 1 of 3' : 'Finish page 1 of Grandpa’s logbook');
+    L.push(
+      state.page
+        ? `Light the Breakwater beacon · ${Math.min(3, host.beacon.pages())} of 3 pages`
+        : 'Finish page 1 of Grandpa’s logbook',
+    );
     return L;
   }
 
@@ -1022,8 +1041,9 @@ const DAY = (() => {
   function moonlight() {
     const L = everyBed().filter(b => ripe(b) && b.g == null);
     if (!L.length) return [];
-    for (const b of L) if (Math.random() < MOONLIT) b.m = 1;
-    if (!L.some(b => b.m)) L[(Math.random() * L.length) | 0].m = 1; // there is always one
+    for (const b of L) if (Math.random() < MOONLIT * (host.beacon.on('grower') ? 2 : 1)) b.m = 1;
+    for (let i = host.beacon.on('grower') ? 2 : 1; L.filter(b => b.m).length < Math.min(i, L.length); )
+      L[(Math.random() * L.length) | 0].m = 1; // there is always one, for a Grower two
     return [['dew', 'The moon was full, and something in the beds still shines']];
   }
   function evening() {
@@ -1432,6 +1452,7 @@ const DAY = (() => {
     dawn,
     sowing,
     chosen: name => chosen[name],
+    choose: (name, k) => (chosen[name] = k),
     packets: () => Object.keys(ITEMS).filter(k => ITEMS[k].seed && ITEMS[k].buy),
     get state() {
       return state;

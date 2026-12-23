@@ -996,7 +996,7 @@ body.building :is(#hud, #btns, #menu, #helm, #voyage, #toast) {
   flex-direction: column;
   animation: rise 0.18s ease-out;
 }
-#modal > div:has(.shelf, .pages, .chart, .fishes, dl) {
+#modal > div:has(.shelf, .pages, .chart, .fishes, .beacon, .beacons, .paths, dl) {
   width: min(680px, 100%);
 }
 @keyframes rise {
@@ -2264,4 +2264,31 @@ body.talking #voyage {
   #talk .more {
     animation: none;
   }
+}
+/* the pages of the beacon: five places each */
+.beacon {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+.beacon .hole {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  padding: 8px 6px;
+  text-align: center;
+  border: 2px dashed #b98a5c;
+  border-radius: 14px;
+}
+.beacon .hole.ok {
+  border-style: solid;
+  background: #ffe9ae;
+}
+.beacon .hole .ic {
+  opacity: 0.55;
+}
+.beacon .hole.ok .ic {
+  opacity: 1;
 }

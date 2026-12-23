@@ -221,6 +221,7 @@ Promise.all(FIRST.map(loadPicture))
       cat: CAT,
       bird: BIRD,
       contest: CONTEST,
+      beacon: BEACON,
       oven: OVEN,
       company: COMPANY,
       opening: OPENING,

@@ -6,7 +6,8 @@ const BOARD = (() => {
   const STAY = 3,
     A_DAY = 2,
     POINTS = 150,
-    MORE = 1.5;
+    MORE = 1.5,
+    FAR = 2.2; // to be sailed to the Breakwater: only for a Trader (js/beacon.js)
   /* who writes: [what, how many, the note], and what is said when it comes */
   const NOTES = {
     marisol: [
@@ -66,6 +67,7 @@ const BOARD = (() => {
     ],
   };
   const THANKS = {
+    pell: 'You sailed all this way with it. Good. Sit. No? Then take this.',
     marisol: 'You read the board! I told them somebody would. Here, and an orange.',
     tobi: 'Hm. Right size. Right day. Here.',
     edda: 'On time. I had almost given up on the young.',
@@ -82,8 +84,11 @@ const BOARD = (() => {
   const S = () => (DAY.state.board ??= { day: 0, notes: [], done: 0 }),
     open = () => STORY.did('penny'),
     had = k => DAY.state.had?.[k],
-    text = o => NOTES[o.id][o.t],
-    pay = o => Math.round(DAY.ITEMS[o.k].sell * o.n * MORE);
+    text = o =>
+      o.far
+        ? `Wanted at the lighthouse: ${o.n} times ${DAY.ITEMS[o.k].n.toLowerCase()}. Bring it by boat. — Pell, the Breakwater`
+        : NOTES[o.id][o.t],
+    pay = o => Math.round(DAY.ITEMS[o.k].sell * o.n * (o.far ? FAR : MORE));
   const ready = id => id !== 'salma' || DAY.state.page;
   /* new notes for today; the same board whenever one looks */
   function pin() {
@@ -95,7 +100,7 @@ const BOARD = (() => {
     let q = n * 48271 + 11;
     const r = () => (q = (q * 16807) % 2147483647) / 2147483647;
     r();
-    for (let i = 0; i < A_DAY; i++) {
+    for (let i = 0; i < A_DAY + BEACON.whole('harbor'); i++) {
       const L = Object.entries(NOTES).flatMap(([id, T]) =>
         ready(id) && !B.notes.some(o => o.id === id)
           ? T.map(([k, m], t) => ({ id, k, n: m, t })).filter(
@@ -109,7 +114,19 @@ const BOARD = (() => {
       B.last = o.id + o.k;
     }
   }
-  const notes = () => (pin(), S().notes);
+  /* an order from the Breakwater, one a day */
+  const ORDERS = [['kelp', 8], ['wood', 6], ['scrap', 3], ['radish', 4], ['mushroom', 5], ['lettuce', 2], ['soup', 2], ['clam', 4], ['potato', 2]]; // prettier-ignore
+  function abroad() {
+    const B = S(),
+      n = DAY.state.n;
+    if (!open() || !BEACON.on('trader') || B.far === n || B.notes.some(o => o.far)) return;
+    B.far = n;
+    const L = ORDERS.filter(([k]) => had(k));
+    if (!L.length) return;
+    const [k, m] = L[(n * 7) % L.length];
+    B.notes.push({ id: 'pell', k, n: m, t: 0, far: 1, to: n + STAY - 1 });
+  }
+  const notes = () => (pin(), abroad(), S().notes);
   const has = o => DAY.has(o.k) >= o.n;
 
   /* standing before whoever wrote it, with everything it asks for */

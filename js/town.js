@@ -132,11 +132,7 @@ const TOWN = (() => {
     { x: 703, s: 'Drink from the pump', act: 'pluck', from: 1, aim: { x: 725, y: DECK - 36 }, f: pump },
     { x: BENCH, s: 'Sit under the plane tree', f: () => sit() },
     { x: MIRA + 46, s: 'Knock', f: () => ((guest = 2.6), SOUND.play('wood', { vol: 0.7 }), say(PEOPLE.home('mira', 'mira') ? '“In a moment!” Somebody small looks out instead.' : 'She is out. Somebody small looks you over.', MIRA + 70)) }, // prettier-ignore
-    look(
-      1505,
-      'Read the brass plate',
-      '“Beacon Guild. Friends of the light, come in.” Percy opens the hall when there is a light to write down.',
-    ),
+    { x: 1505, get s() { return BEACON.open() ? 'Beacon Guild' : 'Read the brass plate'; }, f: () => BEACON.guild() }, // prettier-ignore
     look(1686, 'Look into the tea house', 'The kettle hums. Tea takes its time here.'),
     knock(2045, 'fisher'),
   ];
@@ -176,6 +172,7 @@ const TOWN = (() => {
     [708, 780, 484, 703],
     [806, 896, 528, BENCH],
     [MIRA + 18, MIRA + 156, 470, MIRA + 46],
+    [1466, 1544, 460, 1505],
     [1612, 1760, 440, 1686],
     [2018, 2072, 470, 2045],
   ];

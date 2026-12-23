@@ -109,9 +109,11 @@ const MARKET = (() => {
     (y > 455 && y < DECK + 8 ? open().find(o => Math.abs(o.x - x) < 62)?.x : undefined) ?? CONTEST.target(x, y);
 
   /* ---------- how it looks ---------- */
+  /* on market nights; every evening once the harbor's page is full (js/beacon.js) */
+  const hung = () => on() || (BEACON.whole('harbor') && world.hour >= FROM);
   const lamps = () => {
     const L = [];
-    if (on())
+    if (hung())
       for (const [i, [a, b, d, e]] of ROPES.entries())
         for (let k = 0; k < 5; k++) {
           const t = (k + 0.5) / 5;
@@ -127,7 +129,7 @@ const MARKET = (() => {
     if (L > 2100 || R < 1100) return;
     if (BIRD.here()) pic(c, 'm_swap', BIRD.CART, 583);
     if (CONTEST.here()) pic(c, 'm_contest', CONTEST.TABLE, 583);
-    if (!on()) return;
+    if (!hung()) return;
     c.strokeStyle = '#4a3428';
     c.lineWidth = 1.5;
     c.beginPath();
@@ -137,6 +139,7 @@ const MARKET = (() => {
     }
     c.stroke();
     for (const [x, y, k] of lamps()) pic(c, ['m_lamp', 'm_lamp2', 'm_lamp3'][k], x + (calm ? 0 : Math.sin(T * 1.1 + x) * 1.2), y - 1); // prettier-ignore
+    if (!on()) return;
     pic(c, 'm_swap', SWAP, 583);
     pic(c, 'm_flowers', FLOWERS, 583);
   }

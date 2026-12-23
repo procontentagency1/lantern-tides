@@ -147,10 +147,22 @@ STAGE.sheet('quay', {
   margin: 0.1,
   where: V =>
     inSight(V).length
-      ? across(DECK - (ISLE.near() ? 400 : PARK.near() || MARKET.on() ? 212 : 170), ISLE.near() ? SHORE + 4 : DECK + 24)
+      ? across(
+          DECK - (ISLE.near() ? 400 : PARK.near() || MARKET.lamps().length ? 212 : 170),
+          ISLE.near() ? SHORE + 4 : DECK + 24,
+        )
       : null, // whole trees stand on Gullrest
   key: () =>
-    DAY.state.n + '' + DAY.state.page + MARKET.on() + CONTEST.here() + SHELLS.low() + SHELLS.built() + !!MOLE.kite,
+    DAY.state.n +
+    '' +
+    DAY.state.page +
+    MARKET.on() +
+    MARKET.lamps().length +
+    BEACON.pages() +
+    CONTEST.here() +
+    SHELLS.low() +
+    SHELLS.built() +
+    !!MOLE.kite,
   every: 0.066,
   always: () => ISLE.near() && ISLE.moving(),
   paint(c, L, U, R) {
@@ -158,6 +170,7 @@ STAGE.sheet('quay', {
     ISLE.draw(c, L, R, time);
     SHELLS.draw(c, L, R, time);
     MOLE.draw(c, L, R);
+    BEACON.draw(c, L, R);
     MARKET.draw(c, L, R, time);
     PARK.draw(c, L, R, time);
     DAY.drawLand(c, L, R, time);
@@ -680,6 +693,16 @@ STAGE.sheet('pigeons', {
   always: () => true,
   paint: c => TOWN.aloft().forEach(b => TOWN.drawBird(c, b, time)),
 });
+BEACON.BOATS.forEach(([x], i) =>
+  STAGE.sheet('moored' + i, {
+    flat: true,
+    loose: true,
+    small: true,
+    where: V => (BEACON.anchored() && V.L < x + 90 && V.R > x - 90 ? { x0: x - 80, y0: SHORE - 110, x1: x + 80, y1: SHORE + 60, dx: 0, dy: 0 } : null), // prettier-ignore
+    every: 0.12,
+    paint: c => BEACON.drawBoats(c, i),
+  }),
+);
 /* the kite over the Breakwater, its line, its tail */
 STAGE.sheet('kite', {
   flat: true,
@@ -1066,7 +1089,7 @@ function paintLight(c, L, U, R, B) {
         if (x > ex && x < ey) bulbs.push([x + w / 2, y + h / 2, n * WINDOW, false]);
       }
   }
-  if (MARKET.on()) for (const [x, y] of MARKET.lamps()) if (!hidden(x, y)) lamp(x, y + 14, 88, n);
+  for (const [x, y] of MARKET.lamps()) if (!hidden(x, y)) lamp(x, y + 14, 88, n);
   if (MARKET.shine()) pool(R - 60, SHORE - 60, 1300, 620, n * MARKET.shine());
   if (DAY.stallOpen()) for (const d of [-46, 0, 46]) lamp(DAY.STALL.x + d, DECK - 95, 70, n);
 }
