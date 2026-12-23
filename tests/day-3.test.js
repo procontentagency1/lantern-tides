@@ -91,6 +91,7 @@ test('day-3', async (t, open) => {
   ok(s.n === 3 && /dozed/.test(await panel()), 'falling asleep at two');
   ok(s.energy === 48, 'tired, but the rug helps');
   await click('#mClose');
+  await wait(400); // the new day has begun for the wind as well
   await E(() => game.saveGame());
   const before = JSON.stringify(await state());
   await t.page.reload();

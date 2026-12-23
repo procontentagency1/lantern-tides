@@ -47,8 +47,21 @@ const serve = () =>
   });
 /* A graphics card, imitated by the processor: right in every dot, but slow. gl: true asks for it; GL=1 in front of the command for every test */
 const CARD = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
+/* those that look at the painting itself get every picture; the others every fourth, and a screenshot is always painted anew */
+const PAINTERS = ['stage', 'glass', 'brush', 'oldcard', 'figure', 'ship', 'sky', 'arrive', 'app'];
 /* test(name, async t => ...): opens the game on the device named on the command line and reports every failed check */
-async function test(name, run, { save, letter = true, device: only, query = '', gl = !!process.env.GL } = {}) {
+async function test(
+  name,
+  run,
+  {
+    save,
+    letter = true,
+    device: only,
+    query = '',
+    gl = !!process.env.GL,
+    every = PAINTERS.includes(name) || gl ? 1 : 4,
+  } = {},
+) {
   const device = only || process.argv[2] || 'phone',
     server = await serve(),
     browser = await chromium.launch({ args: gl ? CARD : [] });
@@ -69,6 +82,7 @@ async function test(name, run, { save, letter = true, device: only, query = '', 
       await context.addInitScript(s => {
         if (!localStorage.getItem('rumah-perahu-1')) localStorage.setItem('rumah-perahu-1', s);
       }, JSON.stringify(saved));
+    await context.addInitScript(n => (window.paintEvery = n), every);
     const page = await context.newPage();
     const told = new Set(); // an error in every frame is still one error
     page.on(
@@ -91,9 +105,14 @@ async function test(name, run, { save, letter = true, device: only, query = '', 
       await page.click('#mBody [data-a=next]');
     }
     await page.waitForTimeout(600);
-    return hands(page, dev, ok, s =>
-      page.screenshot({ path: path.join(OUT, `${name}-${dev}-${String(shots++).padStart(2, '0')}-${s}.png`) }),
-    );
+    return hands(page, dev, ok, async s => {
+      if (every > 1) {
+        await page.evaluate(() => (window.paintEvery = 1));
+        await page.waitForTimeout(120);
+      }
+      await page.screenshot({ path: path.join(OUT, `${name}-${dev}-${String(shots++).padStart(2, '0')}-${s}.png`) });
+      if (every > 1) await page.evaluate(n => (window.paintEvery = n), every);
+    });
   };
   fs.mkdirSync(OUT, { recursive: true });
   try {

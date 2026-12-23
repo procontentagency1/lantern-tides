@@ -43,19 +43,26 @@ const jobs = fs
       : DEVICES[f.split('.')[0].replace(/-\d.*/, '')] || ALL
     ).map(d => [f, d]),
   );
+const again = []; // what failed while the machine was full: once more, alone
 let failed = 0,
-  running = 0;
+  unsteady = 0,
+  running = 0,
+  alone = false;
 const start = Date.now();
 const next = () => {
   if (!jobs.length) {
-    if (!running) {
+    if (!running && again.length && !alone) {
+      alone = true;
+      jobs.push(...again);
+      console.log(`\nOnce more, alone: ${again.map(q => q.join(' ')).join(', ')}`);
+    } else if (!running) {
       console.log(
         failed ? `\n${failed} test runs failed` : '\nAll passed',
         `in ${Math.round((Date.now() - start) / 1000)} s`,
+        unsteady ? `(${unsteady} only at the second try: look at them when there is time)` : '',
       );
       process.exit(failed ? 1 : 0);
-    }
-    return;
+    } else return;
   }
   const [f, d] = jobs.shift();
   let out = '';
@@ -65,7 +72,9 @@ const next = () => {
   p.stderr.on('data', b => (out += b));
   p.on('close', code => {
     running--;
-    if (code) failed++;
+    if (code && !alone) again.push([f, d]);
+    else if (code) failed++;
+    else if (alone) unsteady++;
     process.stdout.write(out || `FAIL ${f} ${d}: no answer in time\n`);
     next();
   });

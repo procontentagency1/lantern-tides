@@ -25,7 +25,7 @@ rate.dingin = 14;
 const now = CROPS.semi.slice(0, 3).map(c => net(c, true));
 console.log('  sekarang, 6 bak:', R(6 * Math.min(...now)) + '-' + R(6 * Math.max(...now)), 'koin sehari | usulan, 6 bak:', R(6 * net(CROPS.semi[0])) + '-' + R(6 * net(CROPS.semi[2])));
 
-/* 2. Ikan: bobot dan harga dari js/fish.js dan js/day.js */
+/* 2. Ikan: bobot dan harga dari js/fish.js dan js/items.js */
 const F = { glassfin: [10, 14], puffcod: [8, 28], ribbon: [9, 24], eel: [6, 62], sunsnapper: [4, 88, 1], ray: [3, 125, 1], bream: [4, 140, 1] };
 const WATER = { 'pelabuhan siang': 'glassfin puffcod', 'pelabuhan malam': 'glassfin eel', 'laut lepas siang': 'glassfin ray', 'laut lepas sore': 'glassfin ray sunsnapper', 'laut lepas malam': 'glassfin ray bream' };
 const fish = (where, n, { old, fresh }) => {

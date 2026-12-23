@@ -70,7 +70,6 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `story.js` | `STORY`: talks, the chapters of the first days, the questions in the logbook, the scenes of the second heart |
 | `fish.js` | `FISH`: the nine fish, shadows, one cast from throw to catch, the fish book |
 | `deep-art.js`, `deep.js` | `DEEP`: a trial, only in the sandbox: fishing with the water below in sight (2a+f) |
-| `contest.js` | `CONTEST`: the longest fish of the season (2a3) |
 | `raft.js` | `RAFT`: Wren's raft behind the stern, the wreck, its field; `tail()`, `deckAt(x)` |
 | `hen.js` | `HEN`: the coop, the Puffhen, her hidden egg, the churn |
 | `shell.js` | `SHELLS`: Shell Islet, its tide, the pool, the castle |
@@ -85,6 +84,7 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `bag.js`, `friends.js` | `BAG`: sixteen squares, the belt, the thing in his hand. `FRIENDS`: hearts, gifts, everybody's card |
 | `furniture.js` | `FURNITURE`: the same ten pieces in three styles, who sells them, how they are made |
 | `decor.js` | `DECOR`: every thing in rooms and on deck, how it is placed, what it does |
+| `items.js` | `TABLES`: every item, crop, dish, and price |
 | `day.js` | `DAY`: the day, energy, coins, beds, cooking, people, shops, goals, logbook |
 | `core.js`, `data.js` | Helpers; sizes, `ROOMS`, `PORTS`, `FOLK` |
 | `sound.js` | `SOUND`: every sound as one row, made by code; the sea, gulls, crickets, engine |
@@ -126,7 +126,7 @@ Shapes, names, and step-by-step recipes are in `docs/CODE.md`. Good to know:
 | A wall, floor, wood, or furniture style | A row in the kit, judged **together** with its neighbours, beauty before variety (`docs/ART.md`, "Beauty first") |
 | A room | A row in `ROOMS` and `ROOFS` (`data.js`), parts `front_*` and `roof_*` (`art/kit/boat.py`), picture `inside_*` (`docs/CODE.md`, "Recipes") |
 | A picture of one place only | Also its list in `LATER` (`pictures.js`), if its name does not begin like the others of that place |
-| A crop | Rows in `CROPS`, `YIELD`, `ITEMS` (`day.js`, new ones at the end; without `buy` no shop sells the seeds), `CROPS` (`crops.py`), icon and packet (`items.py`), `MADE_OF` (`feel.js`), and who likes it (`friends.js`) |
+| A crop | Rows in `CROPS`, `YIELD`, `ITEMS` (`items.js`, new ones at the end; without `buy` no shop sells the seeds), `CROPS` (`crops.py`), icon and packet (`items.py`), `MADE_OF` (`feel.js`), and who likes it (`friends.js`) |
 | A picture | A row in an existing family first (`docs/ART.md`); a new drawing only when no family fits |
 | A place | A row in `PORTS` (`data.js`), its people in `FOLK`; its houses are rows too (`docs/ART.md`, "A town") |
 | A swing | `SWING.add({ x, top, seat })` in the file of its place |
@@ -142,7 +142,7 @@ Shapes, names, and step-by-step recipes are in `docs/CODE.md`. Good to know:
 | A surprise | A row of `MORNING` or `LATER` (`surprise.js`) |
 | A gift somebody loves | A word in `WHO` (`friends.js`), and an answer in `SAYS` |
 | A person | A row in `PEOPLE` (`art/kit/people.py`) and ones in `TOWNSFOLK`, `ROUTINE`, and `LINES` (`docs/ART.md`, "People") |
-| An item, dish, or crop | A row in the tables at the top of `day.js` |
+| An item, dish, or crop | A row in the tables of `items.js` |
 | A creature of sky or sea | A row in `KINDS` (`wild.js`) with its answer to a touch, and a line in `tests/sky.test.js` |
 | A sound, or a kind of work | A row in `SOUNDS` (`sound.js`) or `HITS` (`feel.js`) |
 
@@ -161,7 +161,7 @@ The picture is a stack of sheets (`js/stage.js`, listed in `js/draw.js`). With a
 ## Tests
 
 ```
-node tests/run.js              everything: phone, small phone, portrait, PC
+node tests/run.js              everything: phone, small phone, portrait, PC; what fails is tried once more, alone
 node tests/run.js day touch    only files whose name contains a word
 node tests/run.js quick raft   a small change: the core on two devices, and what has "raft" in its name
 node tests/day-1.test.js pc    one file on one device
@@ -180,10 +180,11 @@ node tests/speed.js ../old     not a test: what a frame costs, beside another ve
 - While building, run what you touch.
 - **How much to test before `main` depends on what can break** (Ardy asked on 23 December 2026 why a small, exact change waits for everything):
   - *words, a number, one drawing, one sign:* `node tests/run.js quick <words>`: the structure, the first day and touch on two devices, and the tests whose names contain the words. About two minutes
-  - *a new system, or a file many others lean on* (`touch.js`, `actions.js`, `route.js`, `day.js`, `draw.js`, `glass.js`, `company.js`, `save.js`, `tests/helpers.js`): everything, once, at the end of the stage. Several small changes share one such run
+  - *a new system, or a file many others lean on* (`touch.js`, `actions.js`, `route.js`, `items.js`, `day.js`, `draw.js`, `glass.js`, `company.js`, `save.js`, `tests/helpers.js`): everything, once, at the end of the stage. Several small changes share one such run
   - *in doubt:* everything
 - A new system gets a test. A bug gets a test that fails first.
 - Any page error or missing file fails a test.
+- Tests paint every fourth picture only (`every` in `tests/helpers.js`); a screenshot is painted anew. A test that measures painting belongs in `PAINTERS` there.
 - Settle before you tap: the camera moves after most actions (`t.settle()`, `t.idle()`). The very first tap of a voyage only brings the camera in.
 
 ## Git and publishing

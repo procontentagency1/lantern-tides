@@ -21,13 +21,19 @@ const SETTINGS = {
     of: { 2: 'All', 1: 'Some', 0: 'Few' },
     say: 'Mist, glitter, mirrors in the water, light on the waves.',
   },
+  thrift: {
+    n: 'Pictures a second',
+    of: { 2: 'As many as possible', 1: '30, saves battery' },
+    say: 'With 30 the phone stays cooler, and movement is a little less smooth.',
+  },
   meter: { n: 'Speed meter', of: { 1: 'On', 0: 'Off' }, say: 'The small numbers at the edge of the picture.' },
 };
 let dayLength = view.day in SETTINGS.day.of ? +view.day : 1;
 let sharpness = view.sharp in SETTINGS.sharp.of ? +view.sharp : 1,
   effects = view.effects in SETTINGS.effects.of ? +view.effects : 2,
-  meter = view.meter in SETTINGS.meter.of ? +view.meter : 1;
-const settingNow = k => String({ sound: SOUND.level, sharp: sharpness, day: dayLength, effects, meter }[k]);
+  meter = view.meter in SETTINGS.meter.of ? +view.meter : 1,
+  thrift = view.thrift in SETTINGS.thrift.of ? +view.thrift : 2;
+const settingNow = k => String({ sound: SOUND.level, sharp: sharpness, day: dayLength, effects, meter, thrift }[k]);
 function setSetting(k, v) {
   if (k === 'sound') {
     SOUND.setLevel(v);
@@ -37,6 +43,7 @@ function setSetting(k, v) {
     resizeCanvas();
   } else if (k === 'day') dayLength = +v;
   else if (k === 'meter') meter = +v;
+  else if (k === 'thrift') thrift = +v;
   else effects = +v;
   keepView({ [k]: v });
 }

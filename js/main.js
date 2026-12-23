@@ -10,7 +10,8 @@ const furniturePrice = (who, k) =>
 let lastFrame = 0,
   hudTime = 0,
   saveTime = 0,
-  paceTime = 0;
+  paceTime = 0,
+  unpainted = 0; // tests paint every fourth picture only (window.paintEvery): the world moves as always, and nobody is looking
 /* The browser may take the graphics card away from a page: memory was short, a driver began anew. Mostly it gives it back within a second, and the brush
    sets itself up again. When it does not, the page is opened again with the voyage saved, at most once in five minutes, instead of staying dark */
 let goneSince = 0;
@@ -26,6 +27,7 @@ function cardGone(now) {
 }
 function frame(now) {
   requestAnimationFrame(frame); // asked for first: one bad frame may never stop the game
+  if (thrift === 1 && now - lastFrame < 30) return; // 30 a second: the owner's wish, in Settings
   const dt = clamp((now - lastFrame) / 1000 || 0, 0, 0.04);
   const gap = now - lastFrame,
     began = performance.now();
@@ -52,7 +54,10 @@ function frame(now) {
     hold = null;
   }
   moveCamera(dt);
-  draw();
+  if (!window.paintEvery || ++unpainted >= window.paintEvery) {
+    unpainted = 0;
+    draw();
+  }
   const at = player.x + (player.on === 'ship' ? ship.x : 0);
   SOUND.mood({
     dt,

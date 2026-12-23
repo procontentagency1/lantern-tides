@@ -118,7 +118,7 @@ New field in `DAY.state`: add it to `fresh()`; old saves then get the default. R
 
 ## Numbers that decide how the game feels
 
-All in the tables at the top of `day.js`.
+All in the tables of `items.js`.
 
 | What | Now |
 |---|---|
