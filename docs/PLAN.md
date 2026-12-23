@@ -42,8 +42,8 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 | Babak | Rilis | Lulus kalau |
 |---|---|---|
 | **1. Tujuh hari** | **1a** suara, rasa kena, dan Pip · **1a2** langit dan laut hidup *(dibangun)* · **1a3** kapal dilukis ulang *(dibangun)* · **1b** turun ke darat sebagai layar sendiri, lalu tas, sabuk, kapak, Gullrest · **1c** cerita hari 1–7, papan permintaan, enam kejutan, kolam Shell Islet, pasar purnama | Setelah hari 7, Ardy membuka hari 8 tanpa disuruh |
-| **2. Suar pertama** | **2a** memancing, Pell, lomba · **2b** hati, dua belas kisah, keahlian, bensin dan Turbo · **2c** rakit, ladang, Puffhen, pengaduk · **2d** kucing dan adopsi, Flower Festival, suar dan jalurnya yang gratis bensin, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
-| **3. Rumahku** | Cat, motif, lukisan · Tinker dan mesin · kambing · ruangan tambahan dan palka · baju | Kapalmu berbeda dari kapal orang lain |
+| **2. Suar pertama** | **2a** memancing, Pell, lomba *(2a1 dibangun)* · **2a+** pesan yang tidak menutupi, bisa dipasang, muat bertahap · **2a++** dapur level 2 · **beres-beres** · **2b** hati, dua belas kisah, keahlian, bensin dan Turbo · **2c** rakit, ladang, Puffhen, pengaduk · **2d** kucing dan adopsi, Flower Festival, suar dan jalurnya yang gratis bensin, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
+| **3. Rumahku** | **Tiga level tiap ruangan** (DESIGN 7.5) · Cat, motif, lukisan · Tinker dan mesin · kambing · ruangan tambahan dan palka · baju | Kapalmu berbeda dari kapal orang lain |
 | **4. Di bawah tebing** | Gua 10 lantai, dua senjata, pandai besi, alat Tembaga, Refit pertama | "Satu lantai lagi" |
 | **5. Musim panas dan Fernwick** | Musim berganti, delapan tanaman, suar kedua, dua festival, penumpang Nell | Pergantian musim ditunggu |
 | **6–8** | Satu wilayah dan satu musim tiap babak: Saltmarrow, Kelp Cathedral, lalu akhir cerita | Tamat, lalu tetap bisa main |
@@ -462,6 +462,40 @@ Hari ke-14, lalu tiap 28 hari, jam 10 sampai 16, di dermaga Lantern Harbor (`js/
 **Tidak termasuk:** ikan legenda (babak cuaca), perangkap dan umpan aroma (2b), hati dan kisah Pell (2b), menyalakan suar (2d).
 
 **Dites:** tiap ikan bisa didapat di tempat dan jam yang ditulis bukunya · tarik-ulur menang dengan jari yang sabar, dan ikan biasa tidak pernah lepas karena tali putus · papan ketik dan sentuhan · simpanan lama terbuka tanpa joran · peserta lomba menurut benih hari, jadi tidak bisa diulang dengan memuat simpanan.
+
+### 2a+. Pesan, pemasangan, dan pemuatan
+
+Disetujui Ardy, 23 Desember 2026. **Dikerjakan sebelum 2a2.** Belum dibangun.
+
+**1. Pesan tidak menutupi tombol.** Ardy menemukannya di HP: "Look into the pool" tertutup ucapan di atasnya. Sebabnya: tanda aksi (`drawLabel`) dan ucapan (`drawSpeech`) muncul di ketinggian yang hampir sama, dan ucapan digambar belakangan.
+
+| Aturan | Isinya |
+|---|---|
+| **Tombol menang** | Tanda aksi tetap di tempatnya dan selalu bisa disentuh. Tidak pernah disembunyikan karena ada pesan |
+| **Pesan mengalah** | Hanya kalau keduanya bertabrakan, pesan naik ke atas tombol |
+| **Satu pesan** | Aksi berikutnya langsung mengganti pesan yang lama |
+| **Selalu di dalam layar** | Tidak cukup ruang di atas: pesan bergeser ke samping |
+
+Obrolan cerita tetap di panel berwajah. Dites: di semua tempat dan ukuran layar, tombol dan pesan tidak pernah bertumpuk, dan tombolnya menjawab selama pesan tampil.
+
+**2. Bisa dipasang seperti aplikasi.** Manifest, ikon, layar penuh tanpa bilah alamat, dan bisa dimainkan tanpa internet. Versi baru harus terambil sendiri saat ada internet: pemain tidak boleh tertahan di versi lama. Simpanan tidak disentuh.
+
+**3. Gambar dimuat sesuai tempat.** Sekarang 5,9 MB harus selesai sebelum main. Nanti kapal dan Lantern Harbor dulu, tempat lain menyusul di latar. Tidak boleh ada gambar kosong saat tiba: kalau belum siap, ditunggu di layar gelap yang sudah ada. Diukur sebelum dan sesudah.
+
+### 2a++. Dapur level 2
+
+Setelah 2a selesai. Percobaan pertama untuk tiga level ruangan (DESIGN 7.5): **oven**, dengan pai ikan dan roti, supaya hasil pancingan punya kegunaan baru. Lima ruangan lain baru dibangun di babak 3, setelah Ardy menilai yang ini seru. Lembar lengkapnya ditulis sebelum dibangun.
+
+### Beres-beres
+
+Setelah 2a++, sebelum 2b. Pemain hampir tidak melihat bedanya.
+
+| Hal | Isinya |
+|---|---|
+| **Kode** | `js/hero.js` (3.852 baris) dan `js/day.js` (1.220) dipecah per urusan. Baris yang terlalu padat dibuka |
+| **Tes** | Sekarang sekitar 23 menit, dan sebagian gagal hanya karena mesin penuh. Jadi menunggu keadaan, bukan waktu, dan lebih cepat. Tidak ada tes yang dihapus |
+| **Dokumen** | Lembar rilis yang selesai dipindah ke arsip, PLAN hanya berisi yang aktif |
+| **Hemat baterai** | Pilihan di Settings, misalnya 30 gambar per detik. Hanya pemain yang memilih, tidak pernah turun sendiri |
 
 ### Dites
 

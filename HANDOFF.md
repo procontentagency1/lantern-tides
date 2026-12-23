@@ -28,24 +28,27 @@
 Ardy approved this order on 23 December 2026: go on without asking, decide alone, write every decision in `docs/DECISIONS.md`. **Quality before speed**, in Ardy's words. The work lies on the branch `claude/living-town`; `main` is published at once, so it waits for Ardy's word. Tick a line here when it is done.
 
 - [x] 1b1c the living town, 1b1d the insides of two houses, 1b1e variety
-- [ ] **1b2, bag, axe, Gullrest** (sheet in `docs/PLAN.md`), built:
+- [x] **1b2, bag, axe, Gullrest** (sheet in `docs/PLAN.md`), built:
   - [x] bag, belt, a thing in his hands, gifts, hearts, cards (`js/bag.js`, `js/friends.js`, `tests/bag.test.js`)
   - [x] Gullrest painted anew, twice, the second time after five forest pictures Ardy likes: deep blue-green shade, few pools of light, leaves as dabs, broken rocks, wildflowers (`art/kit/gullrest.py`; `leafage`, `grown_tree`, `bole`, `boulder`, `wildflowers` in `nature.py`)
   - [x] the isle in play: axe, trees, bridge, nut, swing, fire (`tests/isle.test.js`); every movement looked at frame by frame (`node tests/scenes.js chop heave mend swing campfire`)
   - [x] three things made of logs, Pip and a thing held out, 142 lines
   - [x] pictures 6.0 MB, no older painting changed, speed with an imitated card 2.5 ms a picture in the wood
   - [x] `tests/brush.test.js`: every scene and place painted by the card. It found an error that would have stopped the picture on a real phone
-  - [ ] the whole suite
-- [ ] **1b3, a town to relax in** (sheet in `docs/PLAN.md`), built: `js/park.js`, `art/kit/park.py`, `tests/park.test.js`, documents, sandbox. Still to do:
+  - [x] the whole suite
+- [x] **1b3, a town to relax in** (sheet in `docs/PLAN.md`), built: `js/park.js`, `art/kit/park.py`, `tests/park.test.js`, documents, sandbox. Left over:
   - [ ] `npm run art:pack` once more (only the picture of the play ship was repainted alone after the last pack, so its fingerprint is old), then `npm run art:guard`
-  - [ ] `node tests/run.js park life brush structure`, then `node tests/card.js` (new scene 'in the park'), then the whole suite, for 1b2 as well
+  - [ ] `node tests/card.js` (scene 'in the park')
 - [x] **1c1** (sheet in `docs/PLAN.md`): `js/story.js`, `js/board.js`, `js/surprise.js`, Salma and Mira, `tests/story.test.js`, sandbox, documents
 - [x] **1c2**: Shell Islet, the inside of Wren's hut, the moon market, the light from the sea (`js/shell.js`, `js/market.js`, `tests/shell.test.js`). `img/` is at 5.99 of 6 MB: 2a needs room first
-- [ ] the whole suite on 1c1, 1b2, and 1b3 together (the run on 1b3 alone: 78 of 84; five of the other six passed when run alone, `isle small` needed a repair of the test itself)
+- [x] the whole suite, before the push of 23 December: three runs failed; one was a real fault (menu over the watch, repaired), two passed twice alone
 - [x] a sign on every house, and rooms painted to fit what they are for (rule in `docs/ART.md`)
 - [x] **2a1** fishing (sheet in `docs/PLAN.md`)
+- [ ] **2a+, next** (sheet in `docs/PLAN.md`): 1. a message never covers the sign of an action, 2. the game can be installed, 3. pictures load by place
 - [ ] **2a2** the Breakwater painted anew, Pell, kite, telescope. Started on the branch `claude/breakwater`: the kit file for the Breakwater (all pictures done and good) and Pell's row in `art/kit/people.py`. Missing: its pictures in pack.py, pictures.js, and data.js, a script for the place like `js/shell.js`, Pell's day and lines, `PEOPLE.update` out there, tests. Remove `img/isle_b.webp` then
 - [ ] **2a3** the contest
+- [ ] **2a++** the kitchen, level 2: an oven (three levels for every room: `docs/DESIGN.md` 7.5)
+- [ ] **Tidying**: split `js/hero.js` and `js/day.js`, faster tests, an archive for old sheets, a battery setting
 - [ ] Then tell Ardy plainly what is done and what was not checked, with pictures, and ask about `main`
 - Waiting for Ardy, blocking nothing: lines that touch faith (`HOPES` in `js/sky.js` too), judging the earlier releases on the phone
 

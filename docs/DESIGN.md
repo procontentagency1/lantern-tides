@@ -291,11 +291,39 @@ Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada ya
 | **Ruang pengawetan** *(palka)* | Membuat selai, keju, jus | Memilih mesin | Tingkat kematangan | 🔨 |
 | **Ruang selam** *(palka)* | Turun ke laut, merawat Teacup | Perlengkapan sebelum menyelam | Titik selam yang ramai | 🔨 |
 
-1. **Pulihkan** sekali lewat Tobi.
+1. **Naikkan** lewat Tobi, tiga level (di bawah).
 2. **Isi** dengan mesin, paling banyak **dua per ruangan** (bengkel tiga). Satu mesin menerima **lima barang sekaligus**, supaya hasil panen tidak menumpuk.
 3. **Hias** dengan perabot. Kenyamanan hanya satu angka: tenaga pagi.
 
-**Ruangan tetap bisa makin bagus.** Yang dihapus hanya usulan saya sendiri di versi 2, yaitu membayar Tobi tiga kali untuk setiap ruangan. Sekarang ruangan berkembang lewat perbaikan, mesin yang kamu pilih, perabot, dan Refit yang memperindah seluruh kapal sekaligus.
+#### Tiga level tiap ruangan 🔨
+
+Disetujui Ardy, 23 Desember 2026. Versi 2 pernah punya tiga tingkat yang hanya soal membayar Tobi, dan itu dihapus. Sekarang kembali dengan syarat aturan 7.2: tiap level mengubah cara bermain, dan bedanya terlihat.
+
+| Level | Artinya |
+|---|---|
+| **1. Restored** | Ruangan berfungsi. Dapur diperbaiki di hari-hari pertama ✅, lima lainnya sudah di level ini sejak awal |
+| **2. Renovated** | Kegiatan atau alat baru, dan ruangannya lebih hidup |
+| **3. Signature** | Pilih **satu dari dua** keunggulan. Bisa diganti gratis di Tobi |
+
+| Ruangan | Level 2 | Level 3, pilihan A | Level 3, pilihan B |
+|---|---|---|---|
+| **Dapur** | Oven: pai dan roti | Masak dua sekaligus | Hidangan di meja jadi sarapan otomatis |
+| **Rumah kaca** | Tong hujan: siraman gratis | Penyiram otomatis | Bak khusus tanaman langka |
+| **Kamar tidur** | Bak mandi: tenaga pagi bertambah | Balkon untuk duduk malam | Kasur tamu, teman bisa menginap |
+| **Bengkel** | Mesin olahan pertama | Mesin selesai lebih cepat | Hemat satu bahan |
+| **Perpustakaan** | Meja peta: ikan di tiap tempat terlihat | Teropong untuk melihat jauh | Rak koleksi yang membuka cerita |
+| **Gudang** | Isi peti terbaca di dapur dan bengkel | Kait otomatis di buritan | Ruang dingin untuk menyimpan ikan |
+
+**Aturannya:**
+- Urutannya sama dengan 7.1: incar, kumpulkan, Tobi bekerja semalam, tarik terpalnya sendiri.
+- **Hiasan pemain tidak pernah berubah.** Naik level hanya menambah benda baru; wallpaper, lantai, dan letak perabot tetap. Kalau tempat benda baru terisi, perabot itu digeser, bukan dihapus.
+- **Gambar secukupnya:** ruangan yang sama ditambah benda baru dari kit, bukan tiga lukisan penuh.
+- Dari luar terlihat juga, lewat bagian kecil seperti cerobong oven, tong hujan, atau balkon.
+- Ruangan tambahan (kamar tamu, beranda, palka) mendapat tabelnya sendiri saat dibangun.
+
+**Supaya tidak menumpuk:** 12 upgrade ini **menggantikan**, bukan menambah. Tong air, mesin pertama bengkel, peti yang terhubung, dan koleksi perpustakaan yang tadinya berdiri sendiri pindah ke sini. Batasnya tetap sekitar 46 upgrade sedang dan besar setahun (7.8).
+
+**Diselesaikan sebelum dibangun:** dua keunggulan mirip dengan yang sudah ada, dan salah satunya harus diganti. "Masak dua sekaligus" sama dengan Refit Tembaga pilihan A (7.4), dan "Hemat satu bahan" sama dengan bonus Bengkel + Gudang di bawah. Penyiram otomatis juga disebut di Farming tingkat 9 ([SYSTEMS.md](SYSTEMS.md)).
 
 **Ruangan lebih luas dari dalam** ✅. Fasadnya tetap 275 satuan, sedangkan bagian dalamnya 440 untuk lima ruangan utama dan 300 untuk gudang. Kapal tidak perlu melebar.
 
@@ -362,7 +390,7 @@ Saya menghitung satu tahun main untuk 46 upgrade berukuran sedang dan besar, den
 | Biasa | 39 dari 46 | tiap 2,3 hari | 5 hari | hari 16 |
 | Rajin | 43 dari 46 | tiap 2,0 hari | 5 hari | hari 15 |
 
-Ini hitungan kasar: bahan dianggap cukup dan barang kerajinan kecil belum dihitung. Harga pastinya disetel saat dibangun (`docs/calc/upgrades.js`).
+Ini hitungan kasar: bahan dianggap cukup dan barang kerajinan kecil belum dihitung. Harga pastinya disetel saat dibangun (`docs/calc/upgrades.js`). Dihitung ulang dengan tiga level ruangan (7.5) sebelum dapur level 2 dibangun.
 
 ### 7.9 Batas supaya tidak membingungkan
 

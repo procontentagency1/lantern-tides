@@ -2,6 +2,18 @@
 
 Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di atas. Keputusan yang diganti **tidak dihapus**, tapi ditandai. Rincian isinya ada di [DESIGN.md](DESIGN.md).
 
+## 23 Desember 2026
+
+| Keputusan | Alasan |
+|---|---|
+| Tiap ruangan kapal punya tiga level: Restored, Renovated, Signature. Level 3 memilih satu dari dua | Tanpa tahapan, ruangan kurang punya tujuan jangka panjang. Usul Ardy. Menggantikan keputusan lama yang menghapus tiga tingkat, karena dulu isinya hanya membayar |
+| 12 upgrade ruangan menggantikan upgrade lama, bukan menambah | Pemain biasa hanya menyelesaikan 39 dari 46 dalam setahun |
+| Dapur level 2 dibangun lebih dulu, lima ruangan lain di babak 3 | Merasakan dulu apakah sistemnya seru |
+| Pesan mengalah kepada tombol: naik ke atasnya, tombol tidak pernah disembunyikan | Ardy: aksi tidak boleh tertahan selama ada pesan. Sejalan dengan panduan Android |
+| Game bisa dipasang, dan gambar dimuat sesuai tempat | Layar HP lebih lega, bukaan lebih cepat |
+| Tetap JavaScript biasa dan kit lukis sendiri. Tidak pindah ke mesin game atau Blender | Gaya seragam, ringan, dan yang ada sudah lancar di HP |
+| Satu rilis beres-beres sebelum 2b | File terbesar dan tes yang lama memperlambat tiap rilis |
+
 ## 22 Desember 2026
 
 | Keputusan | Alasan |
