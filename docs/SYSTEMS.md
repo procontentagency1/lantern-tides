@@ -217,6 +217,56 @@ Semua harga dihitung bersama di `docs/calc/farm.js`, dan belum diuji dengan berm
 
 **Batas waktu:** pekerjaan rutin paling banyak 35% dari sehari. Hitungan terbaru: 29% di hari tersibuk ([FARM.md](FARM.md)). Karena itu **alat harus datang sebelum ladang kedua**.
 
+## 7b. Warung terapung, kru, dan membangun kota
+
+Ide Ardy, disetujui 23 Desember 2026. Babak 3 ke atas. **Syaratnya: tetap seru dan tidak membuat kewalahan.** Angkanya belum dihitung.
+
+**Kenapa:** upgrade tahun pertama berjumlah sekitar 113 ribu koin, dan pemain campuran mendapat sekitar 124 ribu (`docs/calc/farm.js`, `docs/calc/upgrades.js`). Sesudah itu uang kehilangan tujuan. Menjual lewat peti juga tidak punya cerita maupun pilihan.
+
+### Warung terapung
+
+1. **Pilih tiga menu** dari hasil kebun, ikan, ternak, dan dapur.
+2. **Buka sore hari** saat merapat, 1–2 menit. Warga naik ke geladak dan memesan, pemain menyajikan.
+3. **Tiap kota punya selera sendiri**, jadi berlayar ke sana ada gunanya.
+
+| Tahap | Isinya |
+|---|---|
+| **Meja kecil** | Tiga menu, beberapa tamu. Salma mengajari caranya; dia guru, bukan saingan |
+| **Warung** | Tenda dan kursi yang dihias sendiri, tamu tetap dengan kesukaan dan ceritanya |
+| **Cabang** | Satu di kota lain, dijaga kru |
+
+Untungnya sedikit di atas peti kirim, karena memakai waktu pemain. Salah menyajikan hanya membuat tamu tertawa. Tidak dibuka pun tidak rugi, dan tidak ada tamu yang kecewa.
+
+### Kru
+
+**Bukan sistem baru:** penumpang (DESIGN bagian 5) yang sudah akrab bisa diajak menetap.
+
+| Kru | Membantu |
+|---|---|
+| **Nell** | Menyiram beberapa tanaman tiap pagi |
+| **Juru masak** | Menjaga warung saat pemain pergi |
+| **Pelaut** | Mengantar barang ke cabang |
+
+- Paling banyak tiga, satu tugas tiap orang. Dua yang terakhir dipilih dari 27 tokoh saat babaknya dirancang.
+- Mereka mendapat kamar dan bagi hasil, bukan gaji harian. Tidak pernah marah, mogok, atau pergi karena uang.
+- Kru mengambil sebagian pekerjaan rutin saja. Bagian yang seru tetap milik pemain.
+
+### Membangun kota
+
+Tujuan uang jangka panjang: lampu jalan, jembatan, taman, kapal baru untuk Tobi. **Satu proyek pada satu waktu**, dibayar sedikit demi sedikit tanpa batas hari. Hasilnya terlihat selamanya, dan warga berubah karenanya.
+
+### Supaya tidak membuat kewalahan
+
+1. **Satu hal baru pada satu waktu:** warung dulu, kru setelah warungnya terasa biasa, cabang dan proyek kota paling akhir.
+2. **Semuanya boleh diabaikan.** Tidak ada yang rusak, basi, atau menagih.
+3. **Satu halaman, tiga pilihan.** Tidak ada tabel stok, laporan keuangan, atau harga yang harus diatur.
+4. **Tidak ada tanda baru di layar utama.** Warung dibuka dari mejanya, kru diajak bicara langsung.
+5. Pekerjaan rutin tetap di bawah 35% dari sehari, termasuk warung.
+6. Penghasilan yang datang sendiri paling banyak seperempat, jadi bermain selalu lebih menguntungkan.
+7. Tidak ada bangkrut, utang berbunga, atau judi.
+
+**Lulus kalau** Ardy membuka warung karena ingin bertemu tamunya, bukan karena merasa harus. Kalau satu tahap tidak seru, tahap berikutnya tidak dibangun.
+
 ## 8. Kucing Kakek, Pip, dan pet
 
 **Diputuskan Ardy, 23 Desember 2026:** piaraan bawaan adalah kucing kapal Kakek, karena tidak semua orang langsung menyukai kepiting. Pip menjadi teman yang ditemukan. **Di game sekarang masih Pip yang bawaan.** Dibangun bersama rakit (2a+c), karena kerangka kaki empatnya dipakai lagi untuk kambing, kelinci, dan anjing.

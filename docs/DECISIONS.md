@@ -27,6 +27,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Dua penyu adopsi diganti anak bebek dan landak | Tiga penyu terlalu mirip. Disetujui Ardy |
 | Lemari sederhana dimajukan ke setelah rakit, dan hewan memakai aksesori kecil | Ardy ingin karakter dan hewannya bisa digayakan. Potongannya sudah ada dari warga |
 | Angin, ombak, peluit, album, dan duduk di haluan dimajukan dari 2b jadi satu rilis berlayar setelah rakit | Ardy ingin berlayar dinikmati karena berlayarnya sendiri |
+| Warung terapung di babak 3, kru dari penumpang, dan membangun kota sebagai tujuan uang jangka panjang | Ide Ardy. Setelah tahun pertama uang kehilangan tujuan. Syaratnya: seru, tidak membuat kewalahan, dan semuanya boleh diabaikan |
 | Tiga rakit. Yang keempat untuk akhir permainan dan dirancang nanti | Ardy: ladang Stardew jauh lebih luas, dan layar bisa di-zoom out. Yang penting rakitnya jadi dulu |
 | Satu rilis beres-beres sebelum 2b | File terbesar dan tes yang lama memperlambat tiap rilis |
 

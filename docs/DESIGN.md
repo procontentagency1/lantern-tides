@@ -168,6 +168,8 @@ Contoh Nell, ahli tanaman yang terpisah dari kebun tehnya:
 
 **Posisinya saya ubah.** Di versi 1 penumpang jadi inti game. Sekarang intinya kegiatan harian ala Stardew, dan penumpang jadi pelengkap ceritanya.
 
+**Yang sudah akrab bisa menetap sebagai kru** dan membantu warung terapung: [SYSTEMS.md](SYSTEMS.md) bagian 7b.
+
 ## 6. Tokoh: 27 orang
 
 **Koreksi:** versi 2 dan 3 menyebut 19 orang. Itu keliru, karena delapan tokoh terlewat. Halcyon punya 27, dan semuanya tetap ada.
