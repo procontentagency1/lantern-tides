@@ -28,6 +28,7 @@
 | **Rilis 1b: turun ke darat** | 🔨 1b1 **live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP |
 | **Rilis 1b2: Gullrest, kapak, tas, hadiah, hati** ✅ | Selesai dibangun 23 Des 2026, di cabang `claude/living-town`, belum di situs |
 | **Rilis 1b3: kota untuk bersantai** ✅ | Selesai dibangun 23 Des 2026, di cabang `claude/living-town`, belum di situs |
+| **Rilis 1c: cerita hari 1–7** | 🔨 1c1 sedang dibangun. Lembarnya di bawah |
 | **Rilis 1b1b: gerakan dan Sail here** | ✅ **Live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP |
 | **Rilis 1b1c: kota hidup** | 🔨 Selesai dibangun 23 Desember 2026. Menunggu Ardy menilai gambar dan kalimatnya, belum live |
 | **Rilis 1b1d: masuk ke bangunan** | 🔨 Selesai dibangun 23 Desember 2026: toko Marisol dan bengkel Tobi, berbelanja di dalam. Belum live |
@@ -394,6 +395,36 @@ Permintaan Ardy, 23 Desember 2026: tempat yang berpenduduk punya benda untuk ber
 **Tidak termasuk:** permainan dengan taruhan, koin permohonan di pancuran, skor atau lomba (lomba ada di 2a).
 
 **Dites:** tiap benda dengan ketukan dan papan ketik; warga benar-benar sampai dan memakainya; dua orang di satu ayunan tidak bertumpuk; kelancaran kota sebelum dan sesudah.
+
+### 1c. Cerita hari 1 sampai 7
+
+Disetujui lewat urutan babak 1 dan perintah Ardy, 23 Desember 2026, untuk terus jalan. Dibagi dua supaya tiap bagian bisa dinilai sendiri.
+
+**Yang dikejar:** tiap malam ada satu pertanyaan yang belum terjawab, dan tiap pagi ada alasan untuk turun ke kota.
+
+#### 1c1. Pertanyaan, papan, dan dua orang baru
+
+| Hal | Isinya |
+|---|---|
+| **Percakapan** (`js/story.js`) | Kotak bicara di bawah layar dengan wajah, nama, dan kadang dua jawaban. Jawaban hanya mengubah kata. Waktu berhenti selama bicara |
+| **Bab cerita** | Bayangan di bawah kapal saat pertama berlayar · surat Penny di pagi ke-2 · setengah peta dari Pip · nyanyian di bawah tebing, dari Salma |
+| **Pertanyaan** | Halaman baru di Logbook: apa yang belum terjawab, dan jawaban yang sudah ditemukan |
+| **Papan permintaan** (`js/board.js`) | Dua catatan sehari, masing-masing bertahan tiga hari. Hanya barang yang pernah kamu punya. Diantar langsung ke orangnya: 1,5 kali harga, dan 150 poin hati |
+| **Salma dan Mira** | Sosok, rumah, jadwal, kalimat, kesukaan, dan hati. Salma berdiri di balik warungnya sendiri |
+| **Adegan hati ke-2** | Marisol, Tobi, Salma, Mira. Tanda hati di atas kepala kalau ada yang ingin bicara. Kenangannya tertinggal di kartu orangnya |
+| **Enam kejutan** (`js/surprise.js`) | Pagi: jamur di geladak, titipan camar, Pip di panci. Siang: botol, pelangi, balapan lumba-lumba. Tidak pernah lebih dari dua hari sepi |
+
+#### 1c2. Tiga tempat
+
+| Hal | Isinya |
+|---|---|
+| **Shell Islet dilukis ulang** | Pantai pasir, kolam pasang untuk merendam kaki, istana pasir. Setengah peta yang lain ada di kolam saat surut |
+| **Gubuk Kakek** | Dibuka dengan kunci di peta. Di dalamnya terjawab untuk siapa kayu sebanyak itu |
+| **Pasar bulan purnama** | Hari ke-7 dan tiap tujuh hari: kios, lentera, semua warga. Malamnya ada cahaya dari laut yang membalas lentera Pip |
+
+**Tidak termasuk:** kucing (2d), gudang Breakwater dan suar (2b), papan pesanan besar (2b), musik (butuh telinga orang, dicatat di HANDOFF).
+
+**Dites:** tiap bab terbuka sekali dan pada waktunya, juga untuk pemain yang lambat · simpanan lama tetap terbuka dan tidak menerima semua bab sekaligus · permintaan selalu bisa dipenuhi · percakapan dengan ketukan dan papan ketik.
 
 ### Dites
 

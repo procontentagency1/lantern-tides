@@ -39,13 +39,13 @@ const docked = () => Math.abs(ship.v) < 3 && ship.thr === 0;
 /* ---------- what E would do here ---------- */
 function nearbyAction() {
   if (player.st === 'helm') return { x: player.x, y: player.y, s: 'Let go of the helm', f: () => (player.st = 'walk') };
-  if (player.st === 'climb' || PARK.leg === 'slide') return null;
+  if (player.st === 'climb' || PARK.leg === 'slide' || STORY.talking) return null;
   if (PARK.aloft()) {
     const o = PARK.option(player.x);
     return o && { x: player.x, y: player.y, ...o };
   }
   if (PIP.showing) return null;
-  const small = PIP.option() || PIP.giftNear();
+  const small = PIP.option() || PIP.giftNear() || SURPRISE.option();
   if (small) return small;
   const way = player.on === 'land' || player.ground ? ASHORE.option() : null;
   if (player.on === 'land') {
@@ -139,8 +139,10 @@ const KNOWN = ['marisol', 'tobi']; // Wren wrote about them
 /* somebody spoken to: whoever stands behind his counter trades, Tobi mends wherever he is; otherwise a line, and later in the day a nod */
 function greet(f) {
   if (f.say) return void (speech = { x: f.x, y: 456, s: f.say, t: 3.5 });
+  if (FRIENDS.rec(f.id).met && STORY.speaks(f)) return;
   if (PARK.shares(f)) return;
   PEOPLE.greet(f);
+  if (f.id === 'salma' && f.spot?.counter) return DAY.people.salma();
   if (f.id === 'tobi' && DAY.state.kitchen < (INDOORS.now() ? 1 : 3)) return DAY.people.tobi();
   if (INDOORS.now()?.host === f.id) return DAY.people.trade(f.id);
   const s = TALK.line(f);

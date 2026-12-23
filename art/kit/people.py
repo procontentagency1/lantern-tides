@@ -84,6 +84,15 @@ PEOPLE = {
         hat=('straw', 'linen', 'rose'), top='rose', skirt=('rose', 30), sash='white', legs='white', shoes='brown', lashes=1, hold='cup',
         habits=['glance'],
     ),
+    'salma': dict(  # upright, dry, sleeves up; the mother of Bas and Kiki
+        size=0.96, leg=1.0, back=1.0, girth=1.04, broad=0.96, limb=1.02, calf=0.7, head=0.98, face=0.99, skin='brown', hair='dark', cut='braid', mood=0.25,
+        hat=('kerchief', 'mustard'), top='plum', skirt=('navy', 31), apron=('linen', 'bib'), legs='ink', shoes='brown', lashes=1, hold='ladle',
+        stand='hip', habits=['glance', 'fold', 'glance'],
+    ),
+    'mira': dict(  # small and quiet, with pockets full of crumbs
+        size=0.92, leg=1.0, back=0.98, girth=0.94, broad=0.86, limb=0.88, head=1.0, face=1.0, skin='tan', hair='brown', cut='bob', mood=0.35, brow=0.9,
+        top='cream', bib='green', legs='green', scarf='mustard', shoes='tan', lashes=1, freckles=1, hold='bowl', habits=['glance'],
+    ),
 }  # fmt: skip
 
 

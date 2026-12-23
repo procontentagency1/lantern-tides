@@ -73,6 +73,14 @@ STAGE.sheet('sky', {
     ((V.t - p.t) * (calm ? 2 : 8) + 0.07 * Math.abs(V.L - p.x) + 0.7 * Math.abs(V.U - p.y)) * Math.min(1.2, V.scale),
   paint: (c, L, U, R) => AIR.drawSky(c, L, U, R),
 });
+STAGE.sheet('rainbow', {
+  flat: true,
+  res: 0.5,
+  margin: 0.05,
+  where: () => (SURPRISE.bow > 0 ? across(-FAR, 471, camera.x * 0.96) : null),
+  key: () => Math.round(SURPRISE.bow * 20),
+  paint: c => SURPRISE.drawBow(c),
+});
 for (const [n, par, y0, y1] of [
   [0, 0.84, 272, 433],
   [1, 0.72, 322, SHORE + 2],
@@ -580,6 +588,21 @@ STAGE.sheet('landing', {
   paint: c => ASHORE.drawLanding(c),
 });
 people('land', () => player.on === 'land');
+/* what a morning left on deck */
+STAGE.sheet('left', {
+  flat: true,
+  loose: true,
+  small: true,
+  where() {
+    const b = !arranging && SURPRISE.box();
+    return b && { x0: ship.x + b[0], y0: b[1] + ship.bob, x1: ship.x + b[2], y1: b[3] + ship.bob, dx: ship.x, dy: ship.bob }; // prettier-ignore
+  },
+  every: 0.1,
+  paint(c) {
+    c.translate(ship.x, ship.bob);
+    SURPRISE.draw(c);
+  },
+});
 STAGE.sheet('drift', {
   flat: true,
   loose: true,
@@ -973,7 +996,13 @@ function signsNow(V) {
       !atHelm()
         ? [o.x + (player.on === 'ship' ? ship.x : 0), o.y - 142, touch ? '' : 'E', o.s]
         : null,
-    busy = arranging || (trip && !calm) || FEEL.flights.length > 0 || FRIENDS.rising.length > 0 || fade > 0;
+    busy =
+      arranging ||
+      (trip && !calm) ||
+      FEEL.flights.length > 0 ||
+      FRIENDS.rising.length > 0 ||
+      FRIENDS.calls() ||
+      fade > 0;
   if (!label) {
     actionChip = null;
     signTurn++; // the next one is painted anew, and with it the place that answers a finger
@@ -994,7 +1023,7 @@ function signsNow(V) {
     label,
     way,
     band:
-      arranging || FEEL.flights.length || FRIENDS.rising.length || fade > 0
+      arranging || FEEL.flights.length || FRIENDS.rising.length || FRIENDS.calls() || fade > 0
         ? [-FAR, FAR]
         : [Math.min(...Y), Math.max(...Y)],
     busy: !!busy,

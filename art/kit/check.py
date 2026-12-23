@@ -34,7 +34,8 @@ def judge(z, flat=False, mixed=False):
         return [], (0, line, 0, 0)
     lab = cv2.cvtColor(f, cv2.COLOR_RGB2LAB)[inner]
     n = min(4, 1 + len(Y) // 400)
-    _, k, _ = cv2.kmeans(np.float32(np.c_[lab[:, 0] * 0.25, lab[:, 1:]]), n, None, (3, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+    cv2.setRNGSeed(7)  # the same painting always gets the same answer
+    _, k, _ = cv2.kmeans(np.float32(np.c_[lab[:, 0] * 0.25, lab[:, 1:]]), n, None, (3, 30, 0.5), 10, cv2.KMEANS_PP_CENTERS)
     k = k[:, 0]
     T = J = W = 0
     q = v[inner]

@@ -5,6 +5,7 @@
                 k: how far the kitchen is (0 broken, 3 done), k0: still broken · gift: Marisol had her stew · page: Salma cooks again
                 pip: Pip is a friend · crop: harvested today · n: from which day on · coins: at least so many
                 hearts: from how many hearts on · axe: he has Wren’s axe · bridge: he mended the bridge on Gullrest
+                page0: Salma does not cook yet · told: they had their long talk (js/story.js) · did: a chapter of the story · board: so many notes done
    After the conditions a line may tell what somebody likes: ['tobi', 'glass'] puts it on his card in the logbook (js/friends.js) */
 'use strict';
 
@@ -51,6 +52,8 @@ const LINES = {
       ['Ask me how I am, and I say busy. You may ask twice.', { hearts: 3 }],
       ['I can manage. I have always managed. Hand me that crate, would you.', { hearts: 4 }],
       ['A quiet harbour is a tidy harbour. I never wanted tidy.', { hearts: 4 }],
+      ['The lantern burns better since you held it. I say it is the wick.', { told: 1 }],
+      ['People read the board again. Percy wants to number the notes. I said no.', { board: 2 }],
     ],
     aside: ['Oranges! Round ones!', 'Now who moved my broom?', 'Lemons today. Real ones.'],
   },
@@ -94,6 +97,8 @@ const LINES = {
       ['That bow is Wren’s work. The stern is mine. We did not talk for a week.', { hearts: 3 }],
       ['Your boat came in late yesterday. I was up anyway. Hm.', { hearts: 3 }],
       ['When it is dark I count the lamps on your boat. Then I can sleep.', { hearts: 4 }],
+      ['Stood on your gangplank this morning. Only stood. Good plank.', { told: 1 }],
+      ['Told you a long story, the other day. Hm. Did not hurt.', { told: 1 }],
     ],
     aside: ['Hm.', 'Who uses a nail here. A nail.', 'Straight. Nearly.'],
   },
@@ -261,6 +266,71 @@ const LINES = {
     ],
     aside: ['Kettle is on.', 'Mint today.', 'Mind, it is hot. It is always hot.'],
   },
+  salma: {
+    first: 'Salma. The first bowl is free. The second one costs a story.',
+    say: [
+      ['I used to cook here. Now I walk past and pretend it is a fence.', { page0: 1 }],
+      ['There is dust on my ladle. Do not look at my ladle.', { page0: 1 }],
+      ['Marisol says somebody will light a stove again. She has said so for years.', { page0: 1 }],
+      ['You bought radishes? For soup? ...I only ask.', { page0: 1 }],
+      ['I sleep until ten. The pot does not mind, and neither do I.', { h: [10, 13] }],
+      ['Soup is ready when it stops arguing.', { page: 1 }],
+      ['Morning people are welcome. In the evening.', { h: [6, 14] }],
+      ['Bas gave my good ladle to a crab. He says they shook on it.', { pip: 1 }],
+      ['Two of my children ran past. I only have two. So that is all of them.', { near: 'kiki' }],
+      ['He puts his shells in my shoes. I shake them out and say nothing.', { near: 'bas' }],
+      ['Otto eats like other people sing.', { near: 'otto' }],
+      ['Edda says it needs salt. It is how she says good evening.', { near: 'edda' }],
+      ['Marisol brings me lemons and takes home my worries. Fair price.', { near: 'marisol' }],
+      ['Water on stone. It sounds like a pan being rinsed. I like it.', { at: 'park' }],
+      ['So. Somebody lit a stove. I may have to dust off mine.', { k: 3, page0: 1 }],
+      ['You smell of mushrooms. That was a question.', {}, ['salma', 'mushroom']],
+      ['Tobi ate here a whole winter and paid with chairs. Nine of them.', { page: 1 }],
+      ['I can tell who had a bad day. They stir before they taste.', { page: 1 }],
+      ['A cook who whistles has forgotten something.'],
+      ['Mira eats standing, near the door. So I put a stool near the door.', {}],
+      ['Somebody brought what the board asked for. People talk about it, you know.', { board: 1 }],
+      ['They still hear it, the two from the boats. Lower now, they say.', { did: 'song' }],
+      ['Sit down before you fall down.', { hearts: 1 }],
+      ['Your stool is the one that does not wobble. I saw to that.', { hearts: 2 }],
+      ['Bas has started to hum as well. We are becoming a noisy house.', { told: 1 }],
+      ['I looked at that shelf today. The high one. I put a plant on it.', { told: 1 }],
+      ['If I am late, stir it for me. You know which way.', { hearts: 4 }],
+    ],
+    aside: ['Hot. I said hot.', 'Who has not eaten?', 'Mind the pot.'],
+  },
+  mira: {
+    first: 'Stand very still. No, stiller. ...There. Now she likes you. I am Mira.',
+    say: [
+      ['The grey one is not hiding. He is just early for bed.', { h: [15, 26] }],
+      ['You walk softly. Somebody taught you, or you were a small brother.'],
+      ['Marisol talks to the cat when she thinks I have left.'],
+      ['That one limps when I look. When I don’t, he runs.', { near: 'ivy' }],
+      ['Pigeons are only gulls with better manners.', { at: 'square' }],
+      ['I put out three bowls. Two come back clean. The third one comes back moved.', { holds: 'bowl' }],
+      ['Milk for the little ones, water for the old one, and a biscuit for me.', { holds: 'bowl' }],
+      ['I buy the bent carrots. They are for somebody with bent ears.', { holds: 'basket' }],
+      ['It is quiet here in the afternoon. You can hear the bees change flowers.', { at: 'park' }],
+      ['She lets me count her feathers now. She has all of them. I counted twice.'],
+      ['Kiki is loud, but she sits down when I ask. Nobody believes me.', { near: 'kiki' }],
+      ['Bas asks them before he touches them. That is all there is to it.', { near: 'bas' }],
+      ['Your crab knocked at my door. He waited until I opened. Who does that?', { pip: 1 }],
+      ['The gulls sit on your chimney now. They only pick warm ones.', { k: 3 }],
+      ['I have a house full of guests, and none of them wipes his feet.'],
+      ['Something with four feet has moved in behind the flower pots. Say nothing.'],
+      ['People ask how many I have. I never know what to say. They have me.'],
+      ['Lettuce, please, if you grow it. Somebody at home dreams about it.', {}, ['mira', 'lettuce']],
+      ['He sits by the door when the boats come in. It is the smell of clams.', {}, ['mira', 'clam']],
+      ['Rusty carries Tobi’s glove about when Tobi is out. Tobi does not know.'],
+      ['When it gets dark they all breathe slower. So do I.', { h: [18, 26] }],
+      ['You came back. Good. He asked. Well, he looked at the door.', { hearts: 1 }],
+      ['I said a whole sentence to Percy today. He wrote it down.', { hearts: 2 }],
+      ['He sat on the step this morning. The step! Not under it.', { told: 1 }],
+      ['He has a name, he let me know. I will tell you when he says I may.', { told: 1, hearts: 3 }],
+      ['I find people difficult. You are only a little difficult.', { hearts: 4 }],
+    ],
+    aside: ['Shh. ...There he is.', 'Good morning, all of you.', 'No, that one is mine.'],
+  },
   bas: {
     first: 'I’m Bas. I want to ride the boat too! Not far. Only to the end of the sea.',
     say: [
@@ -333,6 +403,15 @@ const LINES = {
 
 /* Two who stand together. The first name begins; the lines take turns. A third part, if there is one, holds conditions */
 const DUETS = [
+  ['salma marisol', ['You are open late.', 'You are closed late.', 'We should both sit down.', 'You first.']],
+  ['otto salma', ['Is there more?', 'There is always more, Otto.'], { page: 1 }],
+  ['edda salma', ['A little more salt.', 'You said less, yesterday.', 'Yesterday I was right as well.'], { page: 1 }],
+  ['mira marisol', ['He liked the fish.', 'What fish?', '...I will pay for the fish.']],
+  [
+    'mira bas',
+    ['Hold your hand low. Lower.', 'Is he coming?', 'He is thinking about it.', 'I can wait. I am good at it.'],
+  ],
+  ['kiki salma', ['Mum! I won!', 'What did you win?', 'I do not know yet!']],
   ['edda otto', ['Your move.', 'I know. I am enjoying the one before it.'], { at: 'park' }],
   ['otto edda', ['Is that allowed?', 'It has been allowed since 1804.', 'Hm!'], { at: 'park' }],
   ['rosa marisol', ['Listen.', 'I hear nothing.', 'Yes. Isn’t it good?'], { at: 'park' }],
@@ -381,6 +460,10 @@ const TALK = (() => {
     hearts: (v, q) => FRIENDS.at(q.id, v),
     axe: () => DAY.state.axe,
     bridge: () => DAY.state.isle?.bridge,
+    page0: () => !DAY.state.page,
+    told: (v, q) => !!STORY.memory(q.id),
+    did: v => STORY.did(v),
+    board: v => (DAY.state.board?.done || 0) >= v,
   };
   const fits = (c = {}, q) => Object.entries(c).every(([k, v]) => TEST[k](v, q));
   const pick = L => L[Math.floor(Math.random() * L.length)];

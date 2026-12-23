@@ -4,7 +4,7 @@ Bowls, seed packets, and leafy bunches are families: one row each. ORDER is the 
 
 from things import *
 
-ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy'.split()
+ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map'.split()
 
 
 def item(n, floor=None, seed=3):
@@ -388,3 +388,32 @@ def _(L):
         L.shape(turned(f'M{x - 6} {y - 1.8}L{x + 16} {y - 1.8}L{x + 16} {y + 1.8}L{x - 6} {y + 1.8}Z', 42, x + 5, y), 'cream', 0.72, line=0, clip=k)
     L.shape('M20 3.400Q24 2.300 27.500 2.500Q28.400 6.500 27.300 10.500Q22.500 8.500 20 3.400Z', 'red_cloth', 0.6, line=0, clip=k)
     L.stroke('M4 30Q12 18 26 4', 'cream', 0.9, 1, 1)
+
+
+@item('bottle', (17, 28.5, 9, 1.8))
+def _(L):
+    """green glass from the sea, a rolled letter in it, corked"""
+    body = 'M11.500 13Q12.800 11.500 12.900 8L19.100 8Q19.200 11.500 20.500 13Q24 15.500 24 20L24 25Q24 29 20 29L12 29Q8 29 8 25L8 20Q8 15.500 11.500 13Z'
+    L.shape(body, 'leaf_green', 0.62, form='column', line=0.7, texture=0, mottle=0.05)
+    k = L.mask(body)
+    L.shape('M11.500 16.500L20 14.600L21.500 25L13 27Z', 'cream', 0.9, line=0.5, clip=k)
+    L.stroke('M13.400 18.800L19.200 17.500M13.800 21L19.600 19.700M14.200 23.200L18.200 22.300', 'oak', 0.3, 0.6, 0.7)
+    L.stroke('M20.700 15.800L21.900 24', 'red_cloth', 0.55, 1.2)
+    L.stroke('M10.200 25.500Q9.600 20 11.800 15.800', 'cloud', 1, 1.2, 0.8)
+    L.shape('M12.200 5.800L19.800 5.800L19.800 8.600L12.200 8.600Z', 'leaf_green', 0.75, line=0.55, texture=0)
+    L.shape('M13.600 1.800L18.400 1.800L18.100 6L13.900 6Z', 'pine', 0.55, line=0.55)
+
+
+@item('map', (16, 29, 11, 1.4))
+def _(L):
+    """half of a map in Wren's hand, torn down the middle; a key hangs from it"""
+    paper = 'M3.500 6Q9 3.800 14 5.200Q19 6.400 23 4.600L21.200 8.500L23.600 12L20.600 16L23 20.500L20.400 24.500L21.800 27.500Q16 28.800 11.500 27.300Q7 26.200 3.800 27.800Q4.900 17 3.500 6Z'
+    L.shape(paper, 'cream', 0.74, form='roll', line=0.65, mottle=0.1)
+    k = L.mask(paper)
+    L.shape('M3 14Q8 10.500 11 13.500Q13.500 16 10.500 19Q7 21.500 3 20Z', 'leaf_green', 0.66, line=0.4, clip=k)
+    L.stroke('M10 17Q13 21 15.500 18.500T21 21', 'red_cloth', 0.5, 1, 0.9)
+    L.stroke('M13 8.500L16 7.800M14 10.500L17 9.900', 'oak', 0.3, 0.6, 0.6)
+    L.stroke('M8.500 5.200Q8 1.800 11 1.600', 'red_cloth', 0.5, 0.9)
+    L.shape(oval(24.8, 20, 3.4, 3.4), 'yellow', 0.62, form='dome', line=0.6)
+    L.shape(oval(24.8, 20, 1.4, 1.4), 'cream', 0.6, line=0.45)
+    L.shape('M24 23L25.700 23L25.700 30L28 30L28 28.600L26.600 28.600L26.600 27L24 27Z', 'yellow', 0.55, line=0.5)

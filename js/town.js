@@ -128,10 +128,10 @@ const TOWN = (() => {
     house(234, 'marisol'),
     look(352, 'Look up the steps', 'Ninety-one steps to the upper town. They are being mended.'),
     knock(470, 'post'),
-    { x: 648, s: 'Read the notice board', f: () => (SOUND.play('page'), say('“Lost: one mitten, the left one.” Nothing else today.', 652)) }, // prettier-ignore
+    { x: 648, s: 'Read the notice board', f: () => BOARD.show() },
     { x: 703, s: 'Drink from the pump', act: 'pluck', from: 1, aim: { x: 725, y: DECK - 36 }, f: pump },
     { x: BENCH, s: 'Sit under the plane tree', f: () => sit() },
-    { x: MIRA + 46, s: 'Knock', f: () => ((guest = 2.6), SOUND.play('wood', { vol: 0.7 }), say('“In a moment!” Somebody small looks out instead.', MIRA + 70)) }, // prettier-ignore
+    { x: MIRA + 46, s: 'Knock', f: () => ((guest = 2.6), SOUND.play('wood', { vol: 0.7 }), say(PEOPLE.home('mira', 'mira') ? '“In a moment!” Somebody small looks out instead.' : 'She is out. Somebody small looks you over.', MIRA + 70)) }, // prettier-ignore
     look(
       1505,
       'Read the brass plate',
@@ -295,6 +295,7 @@ const TOWN = (() => {
       drawGuest(c);
       drawDoors(c, L, R);
       drawPump(c, t);
+      if (BOARD.fresh()) DAY.glint(c, 668, GROUND - 92, t);
     }
     for (const b of BIRDS) if (b.x > L - 40 && b.x < R + 40 && b.y > -60) drawBird(c, b, t);
   }
@@ -313,7 +314,7 @@ const TOWN = (() => {
     return true;
   }
   /* windows with someone at home. In the houses of people we know they burn while one of them is in and up; elsewhere most in the evening, few late at night */
-  const HOUSES = [['netloft', -604, -432], ['tall', -396, -262], ['marisol', 44, 280], ['post', 426, 582], ['fisher', 1950, 2088]], // prettier-ignore
+  const HOUSES = [['netloft', -604, -432], ['tall', -396, -262], ['marisol', 44, 280], ['post', 426, 582], ['mira', 968, 1144], ['fisher', 1950, 2088]], // prettier-ignore
     windows = () => {
       const lit = Object.fromEntries(HOUSES.map(([n]) => [n, PEOPLE.lit(n)]));
       return A.windows

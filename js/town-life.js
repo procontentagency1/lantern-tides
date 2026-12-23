@@ -12,6 +12,8 @@ const TOWNSFOLK = {
   ivy: { name: 'Ivy', house: 'marisol', lane: 586, pace: 62, up: 22 },
   percy: { name: 'Percy', house: 'tall', lane: 584.5, pace: 68, up: 24 },
   rosa: { name: 'Rosa', house: 'tall', lane: 585.5, pace: 58, up: 21.5 },
+  salma: { name: 'Salma', house: 'fisher', lane: 584.2, pace: 60, up: 23.5 },
+  mira: { name: 'Mira', house: 'mira', lane: 587.5, pace: 50, up: 21.5 },
   bas: { name: 'Bas', house: 'fisher', lane: 588.5, pace: 74, up: 21 },
   kiki: { name: 'Kiki', house: 'fisher', lane: 589, pace: 80, up: 21 },
 };
@@ -30,7 +32,8 @@ const BEHIND = {
   ],
   fisher: [
     ['bas', 'Giggling. Then a small voice: “We are asleep.”'],
-    ['', 'Boots by the door, still wet. Somebody is asleep.'],
+    ['salma', '“If it is not burning, come back at noon.”'],
+    ['', 'Boots by the door, still wet. Nobody in.'],
   ],
 };
 const SHOP_HOURS = [7, 19]; // Marisol's
@@ -53,6 +56,7 @@ const ROUTINE = (() => {
     rim = (n, sec = 30) => sit([2188, 2244][n], 29, [-1, 1][n], sec),
     stump = (n, sec = 60) => sit([2389, 2475][n], 28, [1, -1][n], sec),
     swing = (n, sec = 26) => ({ x: [2555, 2755][n], dir: 1, sec, seat: 24, swing: n }),
+    counter = (sec = 1e4) => ({ x: 1834, dir: -1, sec, counter: true }), // behind her own stall
     ship = (post, sec = 16) => ({ x: post === 'wheel' ? 2930 : 2886, dir: post === 'wheel' ? 1 : -1, sec, ship: post });
 
   return {
@@ -161,6 +165,39 @@ const ROUTINE = (() => {
       { at: 18.4, hold: 'cup', do: [rim(1, 30), at(2118, 1, 8)] },
       { at: 19.6, hold: 'cup', do: [stay('tall')] },
     ],
+    /* she cooks at night and sleeps late; until the stove of the boat burns again there is no stall, and the evenings are long */
+    salma: [
+      { at: 6, hold: '', do: [stay('fisher')] },
+      { at: 10.6, hold: '', do: [into('fisher', 2), at(2002, -1, 20), at(1980, 1, 6, 'stretch')] },
+      {
+        at: 11.6,
+        hold: '',
+        do: [at(108, -1, 9, 'reach', [-3, 34]), at(150, 1, 16), into('marisol', 7, 'crate'), into('fisher', 6, '')],
+      },
+      { at: 13.8, hold: '', do: [stay('fisher')] },
+      { at: 15.2, hold: '', do: [into('fisher', 2), rim(0, 26), at(2500, 1, 24), at(2120, -1, 10)] },
+      { at: 16.7, hold: 'ladle', page: true, do: [into('fisher', 2, 'ladle'), counter()] },
+      { at: 17.4, hold: '', do: [into('fisher', 2), at(1764, 1, 30), at(2006, -1, 24)] },
+      { at: 17.4, hold: 'ladle', page: true, do: [counter()] },
+      { at: 19.4, hold: '', do: [stay('fisher')] },
+      { at: 19.4, hold: 'ladle', page: true, do: [counter()] },
+      { at: 21.6, hold: '', do: [stay('fisher')] },
+      { at: 21.6, hold: '', page: true, do: [stay('fisher')] },
+    ],
+    mira: [
+      { at: 6, hold: 'bowl', do: [stay('mira')] },
+      { at: 6.4, hold: 'bowl', do: [into('mira', 2, 'bowl'), at(1128, 1, 18), at(1158, 1, 12, 'peer')] },
+      { at: 8.6, hold: '', do: [into('mira', 4, ''), at(612, 1, 16), at(938, -1, 20)] },
+      {
+        at: 11,
+        hold: 'basket',
+        do: [into('mira', 3, 'basket'), at(174, -1, 14), at(1230, 1, 18, 'peer'), at(1128, 1, 14)],
+      },
+      { at: 13, hold: 'basket', do: [stay('mira')] },
+      { at: 14.4, hold: '', do: [into('mira', 2, ''), rim(1, 30), at(2640, 1, 22), at(2316, -1, 14)] },
+      { at: 17.2, hold: 'bowl', do: [into('mira', 5, 'bowl'), at(1128, 1, 22), at(1158, 1, 14, 'peer')] },
+      { at: 19.4, hold: 'bowl', do: [stay('mira')] },
+    ],
     bas: [
       { at: 6, hold: 'boat', do: [stay('fisher')] },
       { at: 7.6, hold: 'boat', do: [into('fisher', 2), at(1940, -1, 9), at(1902, -1, 9)] },
@@ -207,4 +244,5 @@ const HOUSE_NAMES = {
   post: 'the house with the clock',
   guild: 'the Beacon Guild',
   fisher: 'the green house, far east',
+  mira: 'the upturned boat',
 };

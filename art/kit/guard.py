@@ -133,8 +133,8 @@ def main():
 
     N = names()
     with ProcessPoolExecutor(os.cpu_count()) as E:
-        P = {n: z for n, z, _ in E.map(paint, N)}
-    bad = [(n, q) for n in N for q in [floats(n, P[n])] if q]
+        P = {n: z for n, z, _ in E.map(paint, N) if not n.startswith(('door_', 'indoor_'))}  # cut from houses already looked at
+    bad = [(n, q) for n in P for q in [floats(n, P[n])] if q]
     for n, q in bad:
         print(f'floats: {n}', *(f'at {x},{y} ({s} dots)' for x, y, s in q[:4]))
     if 'floats' not in sys.argv:

@@ -28,7 +28,7 @@ const DAY = (() => {
     chowder: { n: 'Clam chowder', sell: 140, eat: 48, dish: 1 },
   };
   const ICONS =
-    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy'.split(
+    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map'.split(
       ' ',
     );
   const CROPS = { radish: 4, lettuce: 5, potato: 6 }; // watered nights until ripe
@@ -46,7 +46,7 @@ const DAY = (() => {
     LATE = 26,
     HOUR = 36,
     FAVOURITE = 'stew',
-    STALL = { x: 1840, from: 17 };
+    STALL = { x: 1840, from: 17, to: 22 };
   const NODES = [
     // things that grow back on the islands
     ...[-15180, -14960, -14620, -14520].map(x => [x, 'mushroom']),
@@ -80,6 +80,7 @@ const DAY = (() => {
     seen: {},
     folk: {}, // whom he met, what they said lately, and how fond they are of him: js/friends.js
     pip: { st: 0 }, // 0 not heard yet, 1 scratching, 2 out and hungry, 3 a friend; home, gift, fed, pet, dry, finds: js/pip.js
+    had: { radish: 1 }, // what he has ever had in his hands: the notice board asks for nothing else
     day: { got: {}, crop: 0, coins: 0 },
   });
   const bed = (c, d = 0) => ({ c, d, w: false });
@@ -91,6 +92,7 @@ const DAY = (() => {
   const has = k => (k === 'coins' ? state.coins : state.inv[k] || 0);
   const give = (k, n = 1) => {
     state.inv[k] = has(k) + n;
+    state.had[k] = 1;
   };
   const take = (k, n = 1) => {
     if (k === 'coins') return void (state.coins -= n);
@@ -100,7 +102,7 @@ const DAY = (() => {
   const all = need => Object.entries(need).every(([k, n]) => has(k) >= n);
   const ripe = b => b && b.d >= CROPS[b.c];
   const hour = () => host.world.hour;
-  const stallOpen = () => state.page && hour() >= STALL.from;
+  const stallOpen = () => state.page && hour() >= STALL.from && hour() < STALL.to;
   function tired(n) {
     if (state.energy >= n) return false;
     host.toast('Too tired for that. Eat something from your bag, or go to bed.');
@@ -168,7 +170,7 @@ const DAY = (() => {
   };
   function hook(o) {
     const p = host.player;
-    if (o.st || crammed(o.k) || tired(COST.hook)) return;
+    if (o.st || (o.k !== 'bottle' && crammed(o.k)) || tired(COST.hook)) return;
     if (Math.abs(o.x - heroX()) > reach())
       return host.toast(p.st === 'helm' ? 'Sail a little closer first.' : 'That is too far to hook from here.');
     if (p.st === 'helm') {
@@ -590,12 +592,15 @@ const DAY = (() => {
           host.redraw();
           host.save();
           host.closeModal();
-          host.toast('Tobi carries his tools aboard. The kitchen will be ready in the morning.', 4.5);
+          host.toast(
+            'Otto carries the parts aboard. Tobi stays on the quay and calls out every screw. Ready in the morning!',
+            4.5,
+          );
         },
       );
     }
     open(
-      `<h2>Tobi, boat builder</h2><p class="quote">“${state.kitchen === 1 ? 'Working through the night. No peeking under the tarp.' : state.kitchen === 2 ? 'All done. Go on, pull the tarp off yourself. That part is yours.' : 'She is starting to look like herself again. Your grandfather would tell me I used too many nails.'}”</p>`,
+      `<h2>Tobi, boat builder</h2><p class="quote">“${state.kitchen === 1 ? 'Otto puts it in, I tell him how. From here. No peeking under the tarp.' : state.kitchen === 2 ? 'All done. Go on, pull the tarp off yourself. That part is yours.' : 'She is starting to look like herself again. Your grandfather would tell me I used too many nails.'}”</p>`,
     );
   }
   function cook(r) {
@@ -720,6 +725,7 @@ const DAY = (() => {
     if (n('pull')) L.push(`${pl(n('pull'), 'plant')} ready to harvest`);
     if (n('water')) L.push(`${pl(n('water'), 'plant')} to water`);
     if (n('sow') && seeds().length) L.push(`${pl(n('sow'), 'empty bed')} to plant`);
+    if (host.board.fresh()) L.push('New notes on the board, on the square');
     if (stallOpen()) L.push('Salma’s stall is open');
     L.push('Something new is drifting by on the tide');
     return L.slice(0, 3);
@@ -727,6 +733,7 @@ const DAY = (() => {
   function journal() {
     const T = [
         ['log', 'Logbook'],
+        ['asks', 'Questions'],
         ['people', 'People'],
       ],
       li = (s, done) => `<li class="${done ? 'ok' : ''}">${s}</li>`,
@@ -746,7 +753,7 @@ const DAY = (() => {
       'journal',
       () => {
         const on = tab('journal', T);
-        return `<h2>${on === 'log' ? 'Logbook' : 'People'} ${tabs('journal', T)}</h2>${on === 'log' ? log() : host.people()}`;
+        return `<h2>${{ log: 'Logbook', asks: 'Questions', people: 'People' }[on]} ${tabs('journal', T)}</h2>${{ log, asks: host.story.page, people: host.people }[on]()}`;
       },
       () => {},
     );
@@ -772,7 +779,7 @@ const DAY = (() => {
           : `Mushroom stew for Marisol · mushrooms ${Math.min(2, has('mushroom'))}/2 · radish ${Math.min(1, has('radish'))}/1`;
     if (!state.seen.salma)
       return hour() >= STALL.from ? 'Visit Salma’s stall, far east on the quay' : 'Salma’s stall opens at 17:00';
-    return 'Breakwater beacon · page 1 of 3 done';
+    return host.story.goal() || 'Breakwater beacon · page 1 of 3 done';
   }
 
   /* ---------- evening and morning ---------- */
@@ -911,8 +918,11 @@ const DAY = (() => {
         }
       }
       if (o.t > 1.08) {
-        gain(o.k, 1, h0().x, h0().y, 0);
-        state.got.push(o.id);
+        if (o.k === 'bottle') host.bottle();
+        else {
+          gain(o.k, 1, h0().x, h0().y, 0);
+          state.got.push(o.id);
+        }
         drift.splice(i, 1);
         if (host.player.back) {
           host.player.back = false;
@@ -1039,17 +1049,26 @@ const DAY = (() => {
     if (state.kitchen === 2) return { s: 'Pull off the tarp', act: 'haul', f: () => unveil(r) };
     return null;
   };
-  const people = { marisol: at => market('marisol', { at }), tobi, trade: (who, alone) => market(who, { alone }) };
+  function salma() {
+    state.seen.salma = 1;
+    host.hello('salma');
+    const f = state.folk.salma,
+      first = !f.met;
+    f.met ||= state.n;
+    if (!first && host.story.speaks({ id: 'salma', x: STALL.x })) return;
+    market('salma');
+  }
+  const people = {
+    marisol: at => market('marisol', { at }),
+    tobi,
+    salma,
+    trade: (who, alone) => market(who, { alone }),
+  };
   const landOption = x => {
     if (state.page && Math.abs(x - STALL.x) < 60)
       return {
         s: stallOpen() ? 'Salma’s night stall' : 'Opens at 17:00',
-        f: () => {
-          if (!stallOpen()) return host.toast('Salma sets up her stall at 17:00.');
-          state.seen.salma = 1;
-          host.hello('salma');
-          market('salma');
-        },
+        f: () => (stallOpen() ? salma() : host.toast('Salma’s stall is open from 17:00 to 22:00.')),
       };
     if (!state.page && Math.abs(x - STALL.x) < 60)
       return { s: 'A boarded-up stall', f: () => host.toast('Boarded up for years. The sign says Salma’s.') };
@@ -1087,6 +1106,7 @@ const DAY = (() => {
     if (d && d.life && d.life.v === 1) {
       const b = fresh();
       state = Object.assign(b, d.life);
+      if (!d.life.had) for (const k of [...Object.keys(state.inv), ...state.dishes]) state.had[k] = 1; // a voyage from before the board
     } else if (d) {
       if (d.veg) give('radish', d.veg);
       if (d.soup) give('soup', d.soup);
@@ -1103,6 +1123,7 @@ const DAY = (() => {
     begin() {
       tide();
       host.pip.settle();
+      host.story.fresh();
       if (!state.seen.letter) letter();
     },
     pack: () => state,
@@ -1121,6 +1142,8 @@ const DAY = (() => {
     near,
     /* something adrift that the goal asks for, near enough to see */
     favour,
+    /* something of its own that drifts by, not from the tide */
+    adrift: (k, x) => drift.push({ id: 'x' + k, x, y: 738, k, st: 0, t: 0 }),
     crammed,
     tired,
     spend,

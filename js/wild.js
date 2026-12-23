@@ -528,6 +528,51 @@ const WILD = (() => {
     },
   };
 
+  /* something large, far down, that nobody can name yet: only js/story.js calls it */
+  KINDS.whale = {
+    often: 0,
+    when: () => false,
+    come: () => [{ q: ship.v > 0 ? -900 : 1900, dir: Math.sign(ship.v) || 1, t: 0 }],
+    step(o, dt) {
+      o.t += dt;
+      o.q += o.dir * 190 * dt;
+      return o.t > 15;
+    },
+    draw(c, o) {
+      const [x, y] = KINDS.whale.at(o),
+        tail = Math.sin(o.t * 1.5) * 15;
+      c.save();
+      c.translate(x, y);
+      c.scale(o.dir, 1);
+      c.fillStyle = '#06284f';
+      for (const [k, a] of [
+        [1.06, 0.12],
+        [1, 0.2],
+        [0.93, 0.12],
+      ]) {
+        c.globalAlpha = a * smooth(Math.min(1, o.t / 2, (15 - o.t) / 2)); // prettier-ignore
+        c.beginPath();
+        c.moveTo(300 * k, 6);
+        c.bezierCurveTo(290 * k, -44 * k, 120, -62 * k, -20, -40 * k);
+        c.quadraticCurveTo(-170, -14 * k, -262 * k, tail * 0.6 - 4);
+        c.lineTo(-352 * k, tail - 34 * k);
+        c.quadraticCurveTo(-330, tail, -352 * k, tail + 34 * k);
+        c.lineTo(-262 * k, tail * 0.6 + 10);
+        c.quadraticCurveTo(-120, 34 * k, 20, 46 * k);
+        c.lineTo(-40, 96 * k);
+        c.quadraticCurveTo(60, 86 * k, 104, 48 * k);
+        c.quadraticCurveTo(270, 42 * k, 300 * k, 6);
+        c.fill();
+      }
+      c.restore();
+    },
+    at: o => [ship.x + o.q, KEEL + 116],
+    r: 300,
+    touch(o) {
+      heard('horn', ship.x + o.q, 0.25, 0.4);
+      say('whale', 'It hears you. For a moment it swims slower.');
+    },
+  };
   const groups = () => new Set(L.map(o => o.g)).size;
   let group = 0;
   function call(k) {

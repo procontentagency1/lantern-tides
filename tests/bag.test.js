@@ -91,7 +91,11 @@ test(
       await settle();
       return E(() => nearbyAction()?.s);
     };
-    await E(() => BAG.hold('glass'));
+    await E(() => {
+      DAY.state.had = {}; // nobody asks for anything on the board
+      DAY.state.board = { day: 0, notes: [], done: 0 };
+      BAG.hold('glass');
+    });
     ok((await by('tobi', 900)) === 'Talk to Tobi', 'first one says hello');
     await tap(900, 540, true);
     await idle();
@@ -190,7 +194,7 @@ test(
     });
     ok(/Logbook/.test(await t.panel()), 'the logbook opens on its own page');
     await click('button[data-a="tab people"]');
-    ok((await t.page.locator('#mBody .slot canvas').count()) === 5, 'five faces, Salma’s stall is still shut');
+    ok((await t.page.locator('#mBody .slot canvas').count()) === 7, 'seven faces, Salma and Mira among them');
     await click('[data-a="pick marisol"]');
     ok(
       /Marisol/.test(await t.panel()) && (await t.page.locator('.hearts .ic').count()) === 10,

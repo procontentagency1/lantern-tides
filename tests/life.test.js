@@ -48,7 +48,7 @@ test(
             Object.assign(w, { st: q.st, hold: q.hold, x: q.x });
             if (world.hour > 22 && q.st !== 'in') note('late', `${q.id} at ${h}`);
           }
-          const L = PEOPLE.lives.filter(q => q.st === 'stay');
+          const L = PEOPLE.lives.filter(q => q.st === 'stay' && !q.spot.counter);
           for (const a of L)
             for (const b of L)
               if (a.id < b.id) {
@@ -61,7 +61,7 @@ test(
         for (let h = 6; h < 26; h += 0.25) {
           world.hour = h;
           PEOPLE.settle();
-          const L = PEOPLE.lives.filter(q => q.st === 'stay');
+          const L = PEOPLE.lives.filter(q => q.st === 'stay' && !q.spot.counter);
           for (const a of L)
             for (const b of L) if (a.id < b.id && Math.abs(a.x - b.x) < 24) note('settle', `${a.id} ${b.id} at ${h}`);
         }
@@ -85,7 +85,7 @@ test(
         Object.values(r.went).every(([a, b]) => b - a > 120),
         'everyone goes somewhere',
       );
-      ok(Object.keys(r.through).length === 9 && Object.values(r.through).every(n => n >= 2), `and through doors ${JSON.stringify(r.through)}`); // prettier-ignore
+      ok(Object.keys(r.through).length === 11 && Object.values(r.through).every(n => n >= 2), `and through doors ${JSON.stringify(r.through)}`); // prettier-ignore
       ok(!r.open, 'no door is left open');
       ok(r.missed.length <= (page ? 6 : 0), `every row has its hour ${r.missed}`);
       ok(r.said.length > 10, `they talk among themselves (${r.said.length} different lines)`);

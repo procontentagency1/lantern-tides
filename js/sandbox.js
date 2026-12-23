@@ -7,6 +7,9 @@ const sandRules = { energy: true, clock: false }; // endless energy, stopped clo
 const EVERYTHING = n => Object.fromEntries(Object.keys(DAY.ITEMS).map(k => [k, n]));
 const AFTER_START = { v: 1, seen: { letter: 1, harvest: 1, water: 1 }, pip: { st: 3, fed: 1 } };
 
+/* everybody is known already, with so many points */
+const MET = (p = 0) => Object.fromEntries(Object.keys(TOWNSFOLK).map(k => [k, { met: 1, day: 0, n: 0, said: {}, p }]));
+
 /* moments of the story: life is what DAY.state holds then (the rest is as on the first morning), at is a place from PLACES */
 const SCENES = {
   first: { n: 'First morning', icon: 's_radish', say: 'A new game: the letter, the first harvest. The boat is new too.', hour: 6.5, at: 'deck', newBoat: true, life: () => ({ v: 1 }) }, // prettier-ignore
@@ -29,6 +32,10 @@ const SCENES = {
   tower: { n: 'A taller house', icon: 'wood', say: 'Another arrangement, three floors high. Move the rooms in Arrange: the roofs follow. Touch the chimney.', hour: 15, at: 'deck', life: () => ({ n: 2, kitchen: 3 }), rooms: 'workshop 0 0,ladder 5 0,library 6 0,kitchen 0 1,ladder 5 1,storeroom 6 1,bedroom 0 2' }, // prettier-ignore
   present: { n: 'A gift in his hands', icon: 'heart', say: 'Touch the bag once: the belt. Choose something, and he holds it. Then touch somebody, or put it on a table. A second touch on the bag opens the whole bag.', hour: 10, at: 'marisol', life: () => ({ n: 3, kitchen: 3, inv: { glass: 1, soup: 1, clam: 3, radish: 4, scrap: 2, stew: 1 } }) }, // prettier-ignore
   park: { n: 'The little park', icon: 'posy', say: 'Afternoon in the park at the east end. Climb the ship, take the wheel, slide down; swing, and push whoever swings; water everybody’s flowers; one puzzle a day at the draughts table.', hour: 13.6, at: 'park', life: () => ({ n: 4, kitchen: 3, park: { bed: 6, cut: 1 }, folk: Object.fromEntries(Object.keys(TOWNSFOLK).map(k => [k, { met: 1, day: 0, n: 0, said: {} }])) }) }, // prettier-ignore
+  board: { n: 'Notes on the board', icon: 'wood', say: 'Two notes hang on the board by the pump. What they ask for is in the bag: bring it to whoever wrote it.', hour: 10, at: 'square', life: () => ({ n: 5, kitchen: 3, had: { radish: 1, wood: 1, clam: 1, kelp: 1, mushroom: 1, scrap: 1 }, inv: { radish: 5, wood: 5, clam: 5, kelp: 5, mushroom: 5, scrap: 5 }, folk: MET(), story: { did: { shadow: 1, penny: 2, map: 3 }, told: {} } }) }, // prettier-ignore
+  talk: { n: 'Something on their mind', icon: 'heart', say: 'Two hearts with everybody, half past five. A heart hangs over whoever wants to talk: Marisol, Tobi, Salma, Mira.', hour: 17.5, at: 'square', life: () => ({ n: 6, kitchen: 3, gift: true, page: true, dishes: ['broth', 'soup', 'stew'], folk: MET(520), seen: { ...AFTER_START.seen, salma: 1 }, story: { did: { shadow: 1, penny: 2, map: 3 }, told: {} } }) }, // prettier-ignore
+  shadow: { n: 'Something under the boat', icon: 'claw', say: 'The first time out on the open sea.', hour: 10, at: 'helm', life: () => ({ n: 1 }), sky: { x: 4200, v: 260, call: [] } }, // prettier-ignore
+  rainbow: { n: 'Six surprises: the rainbow', icon: 'star', say: 'Early afternoon. Touch it. The others: mushrooms on deck, a gull, Pip in the pot, a bottle, dolphins.', hour: 14.1, at: 'deck', life: () => ({ n: 4, energy: 30, sur: { day: 4, am: '', pm: 'rainbow', met: {}, quiet: 0 } }) }, // prettier-ignore
   axe: { n: 'The axe in the stump', icon: 'axe', say: 'Gullrest, the beach. Pull the axe out, fell the two trees on this side, and mend the bridge.', hour: 9, at: 'gullrest', life: () => ({ n: 3, kitchen: 3 }) }, // prettier-ignore
   bridge: { n: 'The mended bridge', icon: 'log', say: 'The wood is open: fell a tree, plant a nut in the bare earth, look into the nest, sit on the swing and touch it as it goes forward.', hour: 9, at: 'wood', life: () => ({ n: 5, kitchen: 3, axe: 1, inv: { nut: 2, wood: 2 }, isle: { bridge: 1, t: { 1: [3], 3: [2], 0: [4] } } }) }, // prettier-ignore
   camp: { n: 'A fire on the beach', icon: 'wood', say: 'Evening at Gullrest. Light the fire and sit down on a log.', hour: 19.6, at: 'gullrest', life: () => ({ n: 5, kitchen: 3, inv: { wood: 2 } }) }, // prettier-ignore
@@ -58,6 +65,7 @@ const PLACES = () => {
       shop: { n: 'Marisol’s shop, inside', land: 40236, dock: 0 },
       shed: { n: 'Tobi’s workshop, inside', land: 42390, dock: 0 },
       square: { n: 'The square', land: 780, dock: 0 },
+      mira: { n: 'Mira’s house', land: 1080, dock: 0 },
       guild: { n: 'Beacon Guild', land: 1505, dock: 0 },
       salma: { n: 'Salma’s stall', land: DAY.STALL.x, dock: 0 },
       park: { n: 'The little park', land: 2300, dock: 0 },

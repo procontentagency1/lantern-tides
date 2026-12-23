@@ -37,6 +37,12 @@ const FRIENDS = (() => {
       meh: ['wood', 'log'],
       no: ['scrap'],
     },
+    mira: {
+      love: ['lettuce', 'clam'],
+      like: ['nut', 'kelp', 'mushroom', 'posy', 'wood', 'radish'],
+      meh: ['chowder', 'stew'],
+      no: ['scrap'],
+    },
     edda: {
       love: ['broth', 'feather'],
       like: ['posy', 'soup', 'lettuce', 'glass', 'stew'],
@@ -86,6 +92,15 @@ const FRIENDS = (() => {
       meh: ['Wet wood, beside my soup. Put it down there. Further.', 'I do not cook that. Yet.'],
       no: ['I will not ask where this has been.'],
       radish: 'A fresh one. Hear it snap? That is the sound of spring.',
+    },
+    mira: {
+      love: ['Oh. For him? For me? ...For us, then. Thank you.', 'You brought exactly this. You listen, don’t you.'], // prettier-ignore
+      like: ['I know somebody who will sleep on this for a week.', 'That is kind. Slowly. ...There. Now he has seen it, too.'], // prettier-ignore
+      ok: ['Thank you. I will find out who likes it.', 'It is quiet. I like that in a thing.'],
+      meh: ['It smells very... far. I will leave it by the door.', 'Hot things make him nervous. I will eat it outside.'], // prettier-ignore
+      no: ['It rattles. We do not rattle here. I am sorry.'],
+      feather: 'She lost this by herself, didn’t she? Good. Then I may be glad about it.',
+      kelp: 'For the nest box. It is as soft as it looks. Feel.',
     },
     edda: {
       love: ['Well. You do have manners. I had begun to give up on boats.', 'I shall write the date of this down. In ink.'], // prettier-ignore
@@ -172,6 +187,8 @@ const FRIENDS = (() => {
 
   /* what the hero can do with the thing in his hand beside this person: { id, name, x }. null: nothing, he only talks */
   function offer(q) {
+    const note = BOARD.offer(q);
+    if (note) return note;
     const k = BAG.held(),
       f = rec(q.id);
     if (!k || !f.met) return null;
@@ -249,20 +266,37 @@ const FRIENDS = (() => {
       next = Object.entries(WHO[id].at || {}).map(
         ([n, s]) => `<p class="taste"><small>${at(id, +n) ? '' : `At ${n} hearts: `}${s}</small></p>`,
       ),
-      where = PEOPLE.who(id) ? PEOPLE.where(id) : DAY.stallOpen() ? 'at her stall, far east' : 'home until 17:00';
-    return `<div class="about person">${face(id, 74)}<div><h3>${name(id)}</h3><small>Now ${where}</small></div>${row(hearts(id))}<div class="bio">${told || '<p class="taste"><small>Listen, or give something, and you find out what is liked.</small></p>'}${next.join('')}<p class="taste"><small>${f.gift === DAY.state.n ? 'Had a gift today' : 'No gift today yet'} · ${inWeek(f)} of ${WEEKLY} this week</small></p></div></div>`;
+      where = PEOPLE.where(id);
+    return `<div class="about person">${face(id, 74)}<div><h3>${name(id)}</h3><small>Now ${where}</small></div>${row(hearts(id))}<div class="bio">${STORY.memory(id) ? `<p class="quote">${STORY.memory(id)}</p>` : ''}${told || '<p class="taste"><small>Listen, or give something, and you find out what is liked.</small></p>'}${next.join('')}<p class="taste"><small>${f.gift === DAY.state.n ? 'Had a gift today' : 'No gift today yet'} · ${inWeek(f)} of ${WEEKLY} this week</small></p></div></div>`;
   }
   const page = () => {
-    const L = Object.keys(WHO)
-      .filter(id => id !== 'salma' || DAY.state.page)
-      .map(id => ({ k: id, name: rec(id).met ? name(id) : 'Somebody', dim: !rec(id).met, art: face(id, 48) }));
+    const L = Object.keys(WHO).map(id => ({
+      k: id,
+      name: rec(id).met ? name(id) : 'Somebody',
+      dim: !rec(id).met,
+      art: face(id, 48),
+    }));
     return DAY.shelf('journal', L, card);
   };
 
+  const telling = q => player.on === 'land' && !STORY.talking && Math.abs(q.x - player.x) < viewW && PEOPLE.outside(q) && STORY.wants(q.id); // prettier-ignore
   function update(dt) {
     for (let i = rising.length; i--; ) if ((rising[i].t += dt) > 1.5) rising.splice(i, 1);
   }
   function draw(c) {
+    /* somebody has something to say: a heart in a bubble over the head */
+    for (const q of PEOPLE.lives)
+      if (telling(q)) {
+        const y = 440 + (1 - FOLK_ART[q.id].look.size) * 118 + (calm ? 0 : Math.sin(time * 2.4) * 2);
+        c.fillStyle = '#fff6dc';
+        c.strokeStyle = '#4a2c1f';
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.ellipse(q.x, y, 14, 12, 0, 0, 7);
+        c.stroke();
+        c.fill();
+        DAY.pic(c, 'heart', q.x, y, 18);
+      }
     for (const o of rising) {
       if (o.t < 0) continue;
       const k = Math.min(1, o.t / 0.3),
@@ -291,6 +325,9 @@ const FRIENDS = (() => {
     page,
     name,
     rising,
+    rise,
+    say,
+    calls: () => PEOPLE.lives.some(telling),
     update,
     draw,
     rec,

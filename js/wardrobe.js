@@ -116,6 +116,15 @@ const WARDROBE = L => {
     hammer(o, b, walks) {
       STAND.wrench(o, b, walks);
     },
+    /* a hand on the hip, the other holds it upright, like somebody who is about to say something */
+    ladle(o, b, walks) {
+      STAND.wrench(o, b, walks);
+    },
+    /* carried low in both hands, so that nothing spills */
+    bowl(o, b) {
+      bent(o, 1, 10, 3.4, 50 + b * 0.3, 0.5, 1);
+      bent(o, 0, 10.6, -3.4, 50 + b * 0.3, 0.5, 1);
+    },
     /* upright beside him, its bristles on the ground */
     broom(o) {
       bent(o, 0, 7, -11, 52, 0.4, 1, 0.95);
@@ -1350,6 +1359,55 @@ const WARDROBE = L => {
       }, 0.9); // prettier-ignore
       line(c, 1.5, '#c4513f', () => (c.moveTo(-2.8, -9), c.lineTo(2.8, -9)));
       c.restore();
+    },
+    ladle(c, { A }) {
+      const { h, e } = A.find(q => q.i === 0),
+        side = h[0] < e[0] ? -1 : 1;
+      c.save();
+      c.translate(h[0], h[1]);
+      c.scale(side, 1);
+      c.rotate(0.24);
+      const shaft = () => (c.moveTo(0, 5.4), c.lineTo(0, -13));
+      line(c, 2.6, LINE, shaft);
+      line(c, 1.5, '#b57a42', shaft);
+      const bowl = () => {
+        c.beginPath();
+        c.moveTo(-1, -15);
+        c.lineTo(8, -15);
+        c.quadraticCurveTo(8, -9.4, 3.5, -9.4);
+        c.quadraticCurveTo(-1, -9.4, -1, -15);
+        c.closePath();
+      };
+      outline(c, bowl, '#c98b4a');
+      c.beginPath();
+      c.ellipse(3.5, -15, 4.5, 1.3, 0, 0, 7);
+      c.fillStyle = '#8a5528';
+      c.fill();
+      c.strokeStyle = LINE;
+      c.lineWidth = 0.4;
+      c.stroke();
+      c.restore();
+    },
+    bowl(c, B) {
+      const [x, m] = middle(B, 5),
+        y = m - 1,
+        dish = () => {
+          c.beginPath();
+          c.moveTo(x - 7, y - 2.6);
+          c.quadraticCurveTo(x - 6.4, y + 3, x - 2.6, y + 3.6);
+          c.lineTo(x + 2.6, y + 3.6);
+          c.quadraticCurveTo(x + 6.4, y + 3, x + 7, y - 2.6);
+          c.closePath();
+        };
+      outline(c, dish, '#d98f6a');
+      line(c, 0.9, '#f3dcae', () => (c.moveTo(x - 6, y + 0.4), c.quadraticCurveTo(x, y + 1.6, x + 6, y + 0.4)), 0.9);
+      c.beginPath();
+      c.ellipse(x, y - 2.6, 7, 1.7, 0, 0, 7);
+      c.fillStyle = '#f6ecd2';
+      c.fill();
+      c.strokeStyle = LINE;
+      c.lineWidth = 0.45;
+      c.stroke();
     },
     can(c, { A, S }) {
       if (s().prop) return; // he waters with it: js/hero.js draws it with its water

@@ -9,7 +9,7 @@ let sitTime = 0,
   startTime = 0;
 function update(dt) {
   time += dt;
-  if (!arranging && !decorZone && $('modal').hidden) DAY.tick(dt); // twelve minutes from six in the morning to two at night
+  if (!arranging && !decorZone && $('modal').hidden && !STORY.talking) DAY.tick(dt); // twelve minutes from six in the morning to two at night
   if (toastTime > 0 && (toastTime -= dt) <= 0) $('toast').classList.remove('on');
   if (speech && (speech.t -= dt) <= 0) speech = null;
   if (fadeAction) {
@@ -28,6 +28,8 @@ function update(dt) {
   INDOORS.update(dt);
   PEOPLE.update(dt);
   VOYAGE.update();
+  STORY.update();
+  SURPRISE.update(dt);
   ship.v += clamp(ship.thr * 330 - ship.v, -dt * 95, dt * 95);
   ship.x += ship.v * dt;
   if (ship.x < SEA_RANGE[0] || ship.x > SEA_RANGE[1]) {
@@ -84,6 +86,11 @@ function update(dt) {
     if (was < 1 && r.a === 1) shipDirty = true; // what he moved, lit, or picked in there shows through the window
   }
 
+  if (STORY.talking) {
+    player.vx = 0;
+    clearPressed();
+    return;
+  }
   if (pressed.build && !fadeAction) decorZone ? setDecorate(null) : toggleArrange();
   if (pressed.esc)
     decorZone ? setDecorate(null) : arranging ? setArrange(false) : player.st === 'helm' && (player.st = 'walk');

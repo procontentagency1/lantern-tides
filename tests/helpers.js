@@ -32,7 +32,8 @@ const REPAIRED = {
   ext: 0,
   x: 0,
   hour: 11,
-  life: { v: 1, kitchen: 3, seen: { letter: 1, harvest: 1, water: 1 } },
+  /* the chapters of the first days are told already, so no letter stands in the way of a test */
+  life: { v: 1, kitchen: 3, seen: { letter: 1, harvest: 1, water: 1 }, story: { did: { shadow: 1, penny: 1, map: 1, song: 1 }, told: {} } }, // prettier-ignore
 };
 const serve = () =>
   new Promise(done => {

@@ -78,9 +78,9 @@ const PEOPLE = (() => {
     ROUTINE[q.id].filter(r => r.at <= world.hour && (!r.page || DAY.state.page)).at(-1) || ROUTINE[q.id][0];
   const place = s => (s.house ? TOWN.doors[s.house].x : s.ship ? PARK.LADDER : s.x);
   const free = (x, me) =>
-    !lives.some(q => q !== me && ((outside(q) && Math.abs(q.x - x) < ROOM) || (/walk|wait|leave/.test(q.st) && q.spot && !q.spot.house && Math.abs(q.spot.x - x) < ROOM))); // prettier-ignore
+    !lives.some(q => q !== me && !q.spot?.counter && ((outside(q) && Math.abs(q.x - x) < ROOM) || (/walk|wait|leave/.test(q.st) && q.spot && !q.spot.house && Math.abs(q.spot.x - x) < ROOM))); // prettier-ignore
   const wants = (q, s) =>
-    s.house || (free(s.x, q) && (s.swing == null || !PARK.SWINGS[s.swing].who) && !(s.ship && lives.some(o => o !== q && (o.st === 'play' || (o.spot?.ship === s.ship && o.st !== 'in'))))); // prettier-ignore
+    s.house || s.counter || (free(s.x, q) && (s.swing == null || !PARK.SWINGS[s.swing].who) && !(s.ship && lives.some(o => o !== q && (o.st === 'play' || (o.spot?.ship === s.ship && o.st !== 'in'))))); // prettier-ignore
   /* what he holds at spot i of a row: whatever the last door before it gave him */
   function holdAt(row, i) {
     for (let k = 1; k <= row.do.length; k++) {
@@ -354,8 +354,9 @@ const PEOPLE = (() => {
   }
   /* with his feet at x, footY. Behind a door he is seen only through it, darker, and the door closes before him */
   function draw(c, q) {
-    const ride = swing(q);
-    if (q.depth < 0.5 && !(q.st === 'play' && q.high > 1)) {
+    const ride = swing(q),
+      behind = q.st === 'stay' && q.spot.counter; // of Salma's stall: only what is above the counter is seen
+    if (!behind && q.depth < 0.5 && !(q.st === 'play' && q.high > 1)) {
       c.fillStyle = `rgba(32,19,10,${(0.26 * (1 - q.depth * 2)).toFixed(3)})`;
       c.beginPath();
       c.ellipse(q.x, footY(q) + 1, 16 * q.size, 2.4, 0, 0, 7);
@@ -372,8 +373,13 @@ const PEOPLE = (() => {
       c.clip();
     }
     c.save();
+    if (behind) {
+      c.beginPath();
+      c.rect(q.x - 60, DECK - 160, 120, 160 - 45);
+      c.clip();
+    }
     if (ride) SWING.lean(c, ride);
-    c.translate(q.x, footY(q));
+    c.translate(q.x, footY(q) + (behind ? 17 : 0));
     c.scale(k, k);
     q.fig.draw(c);
     c.restore();

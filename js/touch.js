@@ -122,10 +122,11 @@ function tapAt(cx, cy) {
     F =
       !player.room && !land && y > KEEL - 24 && DAY.driftAt(wx, y, clamp((30 * screenW) / innerWidth / scale, 36, 80));
   if (F) return hookDrift(F);
+  if (SURPRISE.touchBow(wx, y)) return;
   const finger = clamp((9 * screenW) / innerWidth / scale, 5, 14);
   if (player.st !== 'helm' && PIP.at(wx, y, finger)) return PIP.call();
   if (land) return tapAshore(wx, y, finger);
-  if (player.st !== 'helm' && PIP.tapGift(x, y)) return;
+  if (player.st !== 'helm' && (PIP.tapGift(x, y) || SURPRISE.tap(x, y))) return;
   if (!player.room && ASHORE.hit(x, wx, y, finger)) {
     if (player.st === 'helm') player.st = 'walk';
     return ASHORE.leave();
