@@ -465,7 +465,7 @@ Hari ke-14, lalu tiap 28 hari, jam 10 sampai 16, di dermaga Lantern Harbor (`js/
 
 ### 2a+. Pesan, pemasangan, dan pemuatan
 
-Disetujui Ardy, 23 Desember 2026. **Dibangun 23 Desember 2026**, belum dinilai Ardy di HP.
+Disetujui Ardy, 23 Desember 2026. **Dibangun dan live 23 Desember 2026**, belum dinilai Ardy di HP.
 
 | Yang ternyata berbeda | Sebabnya |
 |---|---|

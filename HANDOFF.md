@@ -4,7 +4,7 @@
 
 ## Now
 
-- **2a+ is built** (23 December 2026), **not on the site, waits for Ardy's word**. In the sandbox: "Learning to fish", "Peas and tulips". Installing and playing without a connection were tested in Chromium on a computer, not on a phone. Next after that: 2a+c, the raft, when he says so.
+- **2a+ is live** since 23 December 2026, not judged by Ardy on his phone yet. In the sandbox: "Learning to fish", "Peas and tulips". Installing and playing without a connection were tested in Chromium on a computer, not on a phone. Next after that: 2a+c, the raft, when he says so.
 - **1b1c to 2a1 are live** since 23 December 2026: the living town, rooms to enter, hearts and gifts, Gullrest, the park, the first story, Shell Islet, the moon market, signs on the houses, and fishing. Not judged by Ardy on his phone yet. Next: 2a2 in the queue below.
 - **Release 1b1 is built, tested, and live** since 22 December 2026: the guard and catalogue of the painting kit, going ashore over a gangplank, Lantern Harbor painted anew from the kit, and eight living townspeople on the hero's own body. Ardy saw pictures and said push; not yet judged in play.
 - **Release 1a is built** (sound, the feel of work, Pip), tested, live since 22 December 2026. After Ardy heard it, every sound was made again, softer (second version), and the Eat sign was added. Not judged yet. The sheet with what turned out differently is in `docs/PLAN.md`.
@@ -45,7 +45,7 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
 - [x] the whole suite, before the push of 23 December: three runs failed; one was a real fault (menu over the watch, repaired), two passed twice alone
 - [x] a sign on every house, and rooms painted to fit what they are for (rule in `docs/ART.md`)
 - [x] **2a1** fishing (sheet in `docs/PLAN.md`)
-- [x] **2a+** (sheet in `docs/PLAN.md`), all five parts, built on `claude/living-town`, not on `main`: words make way, the game can be installed, pictures by place, fish and garden in balance, the fishing lesson
+- [x] **2a+** (sheet in `docs/PLAN.md`), all five parts, live: words make way, the game can be installed, pictures by place, fish and garden in balance, the fishing lesson
 - [ ] **2a+c** the raft, its field, the first Puffhen (`docs/FARM.md`), and the wreck of Wren's raft to clear from day one, the first week's goals in three sizes with folding side goals, Wren's cat as the companion from day one, with Pip found on day 6 (`docs/SYSTEMS.md` 8), right after 2a+
 - [ ] **2a+e** sailing for its own sake: wind, whistle, album, a seat at the bow (sheet in `docs/PLAN.md`)
 - [ ] **2a+d** a simple wardrobe, and a scarf for the cat (sheet in `docs/PLAN.md`)
