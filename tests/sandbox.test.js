@@ -8,6 +8,9 @@ test(
     const { ok, eval: E, page } = t,
       closed = () => E(() => document.getElementById('modal').hidden),
       open = async tab => {
+        await E(() => {
+          for (let i = 0; i < 12 && STORY.talking; i++) STORY.tap({});
+        }); // a place may begin with a talk
         await t.click('#bSand');
         await t.click(`button[data-a="tab ${tab}"]`);
       },

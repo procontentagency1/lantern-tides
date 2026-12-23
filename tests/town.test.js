@@ -28,7 +28,7 @@ test(
       PEOPLE.frozen = true;
       return PEOPLE.lives.map((q, i) => (PEOPLE.put(q.id, -100 + i * 200), [q.id, q.x]));
     });
-    ok(P.length === 9, 'nine people live on the quay');
+    ok(P.length === 11, 'eleven people live on the quay');
     ok(
       await E(() => new Set(Object.values(FOLK_ART).map(q => [q.look.size, q.look.wear.leg, q.look.wear.girth, q.look.wear.broad].join())).size === Object.keys(FOLK_ART).length), // prettier-ignore
       'no two of them are built alike',
@@ -64,7 +64,10 @@ test(
     ok(await E(() => HERO.doing === 'sit'), 'he sits down under the tree');
     await E(() => HERO.cancel());
     await stand(648);
-    ok((await act()).length > 10, 'the notice board has something to say');
+    await E(() => perform(nearbyAction()));
+    await wait(300);
+    ok(/board|wish|note/i.test(await panel()), 'the notice board has something to say');
+    await click('#mClose');
     await stand(1014);
     await act();
     ok(await E(() => TOWN.guest > 0), 'somebody looks out of the round window at Mira’s');

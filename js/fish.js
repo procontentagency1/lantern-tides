@@ -127,7 +127,7 @@ const FISH = (() => {
     DAY.spend(2, 1);
     splash(x, y, 12);
     SOUND.play('splash', { vol: 0.6, pitch: 1.2 });
-    SOUND.play(had ? 'pop' : 'dish');
+    SOUND.play(had ? 'soft' : 'dish');
     stop('caught');
     HERO.s.show = DAY.shown(k);
     HERO.act('pick');
@@ -208,7 +208,7 @@ const FISH = (() => {
           f.dist += 0.12;
           SOUND.play('soft', { pitch: 0.7 });
         } else {
-          SOUND.play('pop', { pitch: 0.6 });
+          SOUND.play('soft', { pitch: 0.6 });
           say('The line sprang back. Somewhere down there somebody is very proud.');
           return stop('away');
         }

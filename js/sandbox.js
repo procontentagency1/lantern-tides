@@ -5,7 +5,12 @@
 const SAND_RULES_KEY = 'lantern-tides-sandbox-rules';
 const sandRules = { energy: true, clock: false }; // endless energy, stopped clock
 const EVERYTHING = n => Object.fromEntries(Object.keys(DAY.ITEMS).map(k => [k, n]));
-const AFTER_START = { v: 1, seen: { letter: 1, harvest: 1, water: 1 }, pip: { st: 3, fed: 1 } };
+const AFTER_START = {
+  v: 1,
+  seen: { letter: 1, harvest: 1, water: 1 },
+  pip: { st: 3, fed: 1 },
+  story: { did: { shadow: 1, penny: 1, map: 1, song: 1 }, told: {} },
+}; // no letter covers the moment; a moment about the story says so itself
 
 /* everybody is known already, with so many points */
 const MET = (p = 0) => Object.fromEntries(Object.keys(TOWNSFOLK).map(k => [k, { met: 1, day: 0, n: 0, said: {}, p }]));

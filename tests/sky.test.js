@@ -35,6 +35,7 @@ test(
       flock: 'o.up > 0',
       sail: 'o.wave > 0',
       dolphins: 'o.high === 2',
+      whale: '/hears you/.test(document.body.textContent)',
     };
     await at(10);
     ok(
@@ -48,6 +49,7 @@ test(
           ship.v = k === 'dolphins' ? 200 : 0; // they only keep company with a boat under way
           WILD.call(k);
           const o = WILD.L[0];
+          if (k === 'whale') o.q = 0;
           o.x += camera.x + 260 - WILD.KINDS[k].at(o)[0];
           if (k === 'dolphins') o.t = 0.4;
           const was = [player.x, trip, player.st].join();
