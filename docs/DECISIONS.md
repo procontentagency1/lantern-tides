@@ -16,6 +16,8 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Memancing jadi 5 tenaga per ikan, dan pasar membayar penuh untuk lima ekor pertama tiap jenis | Sekarang menghasilkan sekitar 20 kali lipat kebun, jadi menanam terasa sia-sia |
 | Satu bak berisi dua atau tiga, bukan satu | Panen terasa murah hati, dan jumlah bak tetap sedikit untuk HP |
 | Corong lebar dijual Tobi sebelum ladang pertama, tidak menunggu pandai besi | Alat penghemat kerja harus datang sebelum pekerjaannya bertambah |
+| Lompat diberi guna: meraih yang melayang, benda yang memantul, dunia yang bereaksi | Ardy: belum ada alasan untuk melompat. Tidak dijadikan ujian, supaya tetap cozy |
+| Mengetuk benda diam di atas membuatnya melompat sendiri. Untuk yang melayang, waktunya milik pemain | Sama dengan kebiasaan mengetuk yang sudah ada, tanpa menghilangkan serunya menangkap |
 | Satu rilis beres-beres sebelum 2b | File terbesar dan tes yang lama memperlambat tiap rilis |
 
 ## 22 Desember 2026

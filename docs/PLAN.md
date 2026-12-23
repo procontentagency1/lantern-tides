@@ -42,7 +42,7 @@ Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa
 | Babak | Rilis | Lulus kalau |
 |---|---|---|
 | **1. Tujuh hari** | **1a** suara, rasa kena, dan Pip · **1a2** langit dan laut hidup *(dibangun)* · **1a3** kapal dilukis ulang *(dibangun)* · **1b** turun ke darat sebagai layar sendiri, lalu tas, sabuk, kapak, Gullrest · **1c** cerita hari 1–7, papan permintaan, enam kejutan, kolam Shell Islet, pasar purnama | Setelah hari 7, Ardy membuka hari 8 tanpa disuruh |
-| **2. Suar pertama** | **2a** memancing, Pell, lomba *(2a1 dibangun)* · **2a+** pesan yang tidak menutupi, bisa dipasang, muat bertahap · **2a++** dapur level 2 · **beres-beres** · **2b** hati, dua belas kisah, keahlian, bensin dan Turbo · **2c** rakit, ladang, Puffhen, pengaduk · **2d** kucing dan adopsi, Flower Festival, suar dan jalurnya yang gratis bensin, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
+| **2. Suar pertama** | **2a** memancing, Pell, lomba *(2a1 dibangun)* · **2a+** pesan yang tidak menutupi, bisa dipasang, muat bertahap · **2a+b** lompat yang ada gunanya · **2a++** dapur level 2 · **beres-beres** · **2b** hati, dua belas kisah, keahlian, bensin dan Turbo · **2c** rakit, ladang, Puffhen, pengaduk · **2d** kucing dan adopsi, Flower Festival, suar dan jalurnya yang gratis bensin, anak paus | Satu musim utuh. Orang lain bisa menamatkannya |
 | **3. Rumahku** | **Tiga level tiap ruangan** (DESIGN 7.5) · Cat, motif, lukisan · Tinker dan mesin · kambing · ruangan tambahan dan palka · baju | Kapalmu berbeda dari kapal orang lain |
 | **4. Di bawah tebing** | Gua 10 lantai, dua senjata, pandai besi, alat Tembaga, Refit pertama | "Satu lantai lagi" |
 | **5. Musim panas dan Fernwick** | Musim berganti, delapan tanaman, suar kedua, dua festival, penumpang Nell | Pergantian musim ditunggu |
@@ -490,6 +490,36 @@ Obrolan cerita tetap di panel berwajah. Dites: di semua tempat dan ukuran layar,
 | **Kebun** | Satu bak berisi dua, sea pea tiga dan berbuah lagi · tanaman baru sea pea dan mist tulip · benih menunjukkan hari matangnya |
 
 Dites: simpanan lama terbuka, bak yang sedang tumbuh tetap tumbuh, harga di warung dan peti kirim sama, dan harga setengah tertulis sebelum menjual.
+
+### 2a+b. Lompat yang ada gunanya
+
+Disetujui Ardy, 23 Desember 2026. Setelah 2a+, sebelum 2a2. Belum dibangun. Sekarang lompat ganda sudah ada, tetapi tidak ada yang membutuhkannya sampai gua di babak 4.
+
+**Yang dikejar:** "itu bisa kuraih nggak ya?" Gagal tidak ada ruginya.
+
+| Bagian | Isinya | Kapan |
+|---|---|---|
+| **1. Meraih yang melayang** | Benih misteri ([FARM.md](FARM.md)), bulu camar, dan daun langka terbawa angin. Ditangkap sebelum hanyut | Rilis ini |
+| **2. Yang memantul dan berbunyi** | Tenda warung memantulkan lebih tinggi, lonceng berdentang, dahan digoyang menjatuhkan buah | Rilis ini |
+| **3. Dunia bereaksi** | Pip ikut melompat, anak-anak menirukan, camar kaget, genangan menciprat | Rilis ini |
+| **4. Rute atap** | Peti, tenda, lalu atap: sarang camar, barang kecil, tempat duduk berpemandangan | Bersama 2b |
+| **5. Lampion malam** | Nyalakan satu per satu, nadanya naik. Kalau semua menyala, kota lebih terang malam itu | Bersama 2b |
+| **6. Terjun ke laut** | Dari atap kapal, lalu naik lewat tangga | Bersama menyelam |
+
+**Ketuk atau manual: keduanya, dan hadiahnya sama.**
+
+| Situasi | Yang terjadi saat diketuk |
+|---|---|
+| Benda diam di atas | Berjalan ke sana, ancang-ancang, melompat sendiri |
+| Benda melayang | Langsung melompat ke arahnya. Waktunya ditentukan pemain, tidak dikejar otomatis |
+| Tempat satu lompatan | Melompat naik ke sana |
+| Rute yang panjang | Tiap lompatan dilakukan sendiri. Mencari jalannya adalah permainannya |
+| Terlalu tinggi | Mendongak dan memberi petunjuk: "Too high from here. Maybe from that crate?" |
+| Langit, dinding, latar | Seperti sekarang, tidak pernah melompat |
+
+**Aturan:** usap ke atas dan Space tetap berfungsi kapan saja · melompat tidak memakan tenaga, dan jatuh tidak menyakitkan · jarak raih longgar untuk jari · barang penting untuk cerita tidak pernah hanya bisa didapat dengan melompat.
+
+**Dites:** tiap benda di atas bisa diraih dengan ketukan dan dengan usapan · mengetuk latar tidak membuatnya melompat · yang terlalu tinggi memberi petunjuk · tidak ada tempat yang membuat pemain terjebak.
 
 ### 2a++. Dapur level 2
 
