@@ -190,8 +190,12 @@ A card that is asked for more than its largest picture (`MAX_TEXTURE_SIZE`; 4096
 
 ## Friends who come along
 
-- `js/company.js`, `COMPANY`: following, staying, strolling at home, for everyone small who lives with him. `COMPANY.walker({ me, S, name, friend, gap, bed, call, nest, stay })` gives one of them his legs: `settle`, `update`, `option` (follow or stay), `visit`. `COMPANY.along(who)` sends everybody else home: **one at a time**. A new pet is a file like `js/cat.js` with its own walker, a sheet in `people()` of `js/draw.js`, a line in `touch.js` and `actions.js`, and `settle` where `PIP.settle` stands.
-- `js/cat.js`, `CAT`: the meeting, fur and name, petting, a fish a day, what she brings. Her parts are on `img/cat.webp`: one row for each fur (`CATS` in `art/kit/creatures.py`), the last row is the shadow before she is known.
+- `js/company.js`, `COMPANY`: following, staying, strolling at home, for everyone small who lives with him. `COMPANY.walker({ me, S, name, friend, gap, bed, call, nest, stay, who, face, can, unmet })` gives one of them his legs: `settle`, `update`, `option` (follow or stay), `visit`. `COMPANY.along(who)` sends everybody else home: **one at a time**. A new pet is a file like `js/cat.js` with its own walker, a sheet in `people()` of `js/draw.js`, a line in `touch.js` and `actions.js`, and `settle` where `PIP.settle` stands.
+- `js/cat.js`, `CAT`: the meeting, fur and name, petting, a fish a day, what she brings. Her parts are on `img/cat.webp`: one row for each fur (`CATS` in `art/kit/creatures.py`), the last fur is the shadow before she is known, and the five rows below hold the legs of her far side, darker. `walking` moves her: `GAITS` has a walk, a trot, and a gallop; `me.step` counts strides by the way she really went, so a paw on the ground does not slide; `limb` bends knee and elbow to reach the paw. Look at it with `node tests/cat-frames.js`.
+- **The page “Pets”** in the logbook is `COMPANY.page()`; `COMPANY.ask('come' or 'go', who)` answers its buttons, from anywhere.
+- **A scarf** is `COMPANY.scarf(c, who, x, y, size, sway)`, drawn from `img/scarf.webp` (`SCARVES` in `art/kit/creatures.py`, one row for each cloth of `js/looks.js`, in the same order). Kept in `S().scarf`.
+- **Clearing the raft** (`js/raft.js`): `want(i)` puts a lump on a list, `begin` works through it in one chain (`DAY.breakChain()` gives the number, `DAY.inChain(id)` asks whether it still counts). What is not `loose` takes `PULLS`.
+- **`FISH.near`** answers a touch anywhere on the water, after everything else had its chance.
 - **Pip** is `st` 2 as soon as the chapter `whole` has happened: `PIP.settle()` looks, so no order of events can lose him.
 - **Longer goals:** `DAY.sides()` says them, `drawSides()` in `interface.js` shows them under the star; `view.sides` is the choice of the device.
 - Tests: `tests/cat.test.js`, `tests/pip.test.js`.

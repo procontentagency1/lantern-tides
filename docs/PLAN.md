@@ -837,6 +837,34 @@ Ide Ardy, 23 Desember 2026. Rancangannya di [SYSTEMS.md](SYSTEMS.md) bagian 8, "
 
 **Yang paling mahal:** nuri, karena sayap dan terbang belum punya rangka. **Lulus kalau** Ardy memilih temannya setiap pagi dengan alasan, bukan asal. Dites: simpanan lama, hewan tidak tersangkut di pintu, tangga, dan titian, barang yang dibawa nuri tidak hilang saat permainan ditutup, dan batas hadiah tetap berlaku.
 
+### 2a+q. Yang dikeluhkan Ardy setelah bermain ✅ dibangun
+
+Laporan Ardy, 23 Desember 2026, didahulukan sebelum syal.
+
+| Keluhannya | Sebabnya | Jawabannya |
+|---|---|---|
+| Kucing berjalan dan berlari tidak alami | Empat kaki kaku satu potong yang mengayun mengikuti waktu | Kaki bersendi, tiga gaya jalan, langkah mengikuti jarak |
+| Ikut atau tinggal tidak jelas | Tandanya hanya muncul 6 detik setelah mengelus | Tanda menyebut namanya dan bertahan 12 detik, dan ada halaman *Pets* di logbook |
+| Kotoran di rakit tidak bisa dibersihkan | Hanya 6 yang longgar per hari, dan sentuhan cepat saling membatalkan | Yang macet ditarik tiga kali, dan sentuhan dikerjakan berurutan |
+| Tidak tahu di mana memancing | Harus menyentuh bayangan ikan tepat | Sentuh air di mana saja, dan permainan menjelaskan kalau tidak bisa |
+| Sandbox kurang luwes | Hanya adegan jadi | Tab *Set up* dan pilihan hari |
+| Tes terlalu lama | Semua perubahan memakai tes penuh | Aturan menurut risiko di `AGENTS.md` |
+
+### 2b1. Halaman suar dan jalur sendiri
+
+Permintaan Ardy, 23 Desember 2026: sistem ala Community Center masih lemah, dan tiap pemain harus punya tujuan pribadi sehingga permainan kedua terasa lain. Rancangan: [DESIGN.md](DESIGN.md), "Jalur sendiri". Setelah 2a++.
+
+| Isi | Sengaja tidak ada |
+|---|---|
+| **Papan suar di Beacon Guild** dan di logbook: empat halaman, gambar tiap barang yang diminta, lubangnya terisi satu per satu | Batas waktu, hukuman |
+| Halaman **The Garden**, **The Sea**, **The Harbor**, di samping The Galley. Tiga dari empat cukup | Halaman suar 2 sampai 5 |
+| Tiap halaman punya **5 tempat, cukup isi 4** | Barang yang hanya bisa didapat dari satu cara |
+| Tiap halaman menghidupkan satu bagian pelabuhan, dengan adegan pendek | |
+| **Satu keahlian per musim** dari guild: Grower, Angler, Cook, Trader | Pohon keahlian bercabang banyak |
+| **Dua susunan permintaan** untuk tiap halaman, dipilih saat permainan baru dimulai | Mengubah halaman yang sudah dimulai |
+
+**Lulus kalau** dua orang yang bermain sampai hari 15 menceritakan minggu yang berbeda. Dites: tiap halaman bisa selesai dengan tiap keahlian, simpanan lama tetap menghitung The Galley, dan tidak ada barang yang mustahil di musimnya.
+
 ### 2c. Pacar sampai menikah
 
 Permintaan Ardy, 23 Desember 2026, dikerjakan setelah antrean sekarang. Rancangan: [PEOPLE.md](PEOPLE.md), "Pacar sampai menikah". Dibagi tiga: **2c1** adegan hati ke-4 sampai ke-8 untuk dua calon, **2c2** pacar dan jalan berdua, **2c3** lamaran, hari pernikahan, dan hidup serumah. Lembarnya ditulis setelah Ardy menjawab empat pertanyaan di sana.
@@ -899,7 +927,9 @@ Disetujui Ardy, 23 Desember 2026. Setelah rakit, tidak menunggu 2b. Lembar lengk
 
 **Dites:** `tests/sail.test.js`.
 
-### 2a+d. Lemari sederhana
+### 2a+d. Lemari sederhana ✅ dibangun
+
+**Yang ternyata berbeda:** pakaian pemain sudah datang bersama halaman pembuka (2a+o). Syalnya untuk kucing dan Pip, delapan warna yang sama dengan kain kemeja pemain, dipilih di halaman *Pets*, gratis.
 
 Disetujui Ardy, 23 Desember 2026. Setelah rakit. Dimajukan dari babak 3, karena ganti gaya membuat pemain cepat sayang dengan karakternya.
 

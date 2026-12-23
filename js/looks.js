@@ -154,5 +154,5 @@ const LOOKS = (() => {
     const { look, im, top } = outfit({ ...FIRST, ...q });
     f.dress(look, im, top);
   }
-  return { PARTS, FIRST, now, wear };
+  return { PARTS, CLOTH, FIRST, now, wear };
 })();

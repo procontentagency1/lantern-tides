@@ -69,7 +69,8 @@ function tapAshore(wx, y, finger) {
       ISLE.tap(wx, y, finger) ||
       WILD.tap(wx, y, finger) ||
       AIR.tap(wx, y) ||
-      TIDE.tap(wx, y))
+      TIDE.tap(wx, y) ||
+      FISH.near(wx, y))
   )
     return;
   if (y < 330 || y > SHORE + 60) return;
@@ -139,7 +140,7 @@ function tapAt(cx, cy) {
   }
   if (HEN.tap(x, y, finger) || RAFT.tap(x, y, finger)) return;
   if (!player.room && tapHouse(x, y)) return;
-  if (!player.room && (WILD.tap(wx, y, finger) || AIR.tap(wx, y) || TIDE.tap(wx, y))) return;
+  if (!player.room && (WILD.tap(wx, y, finger) || AIR.tap(wx, y) || TIDE.tap(wx, y) || FISH.near(wx, y))) return;
   const helm = Math.abs(x - helmX()) < 34 && y > DECK - 90 && y < DECK + 14;
   if (player.st === 'helm') {
     if (helm || (Math.abs(x - player.x) < 24 && y > DECK - 115 && y < DECK)) {

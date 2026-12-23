@@ -1,5 +1,6 @@
-/* node tests/run.js            everything, four at a time (about ten minutes)
+/* node tests/run.js            everything, four at a time (about twenty-five minutes)
    node tests/run.js day touch  only files whose name contains a word
+   node tests/run.js quick raft  a small change: the core on two devices, and what has "raft" in its name
    V=1 node tests/run.js day    also print every passed check */
 'use strict';
 const { spawn } = require('child_process'),
@@ -26,11 +27,22 @@ const DEVICES = {
     touch: ['phone', 'portrait'],
   },
   ALL = ['phone', 'small', 'portrait', 'pc'],
-  words = process.argv.slice(2);
+  quick = process.argv[2] === 'quick', // a small change: the core on two devices, and what the words name
+  CORE = ['structure.', 'day-1.', 'touch.', 'saves.'],
+  words = process.argv.slice(quick ? 3 : 2);
 const jobs = fs
   .readdirSync(__dirname)
-  .filter(f => f.endsWith('.test.js') && (!words.length || words.some(w => f.includes(w))))
-  .flatMap(f => (DEVICES[f.split('.')[0].replace(/-\d.*/, '')] || ALL).map(d => [f, d]));
+  .filter(
+    f =>
+      f.endsWith('.test.js') &&
+      ((!words.length && !quick) || words.some(w => f.includes(w)) || (quick && CORE.some(w => f.startsWith(w)))),
+  )
+  .flatMap(f =>
+    (quick && !DEVICES[f.split('.')[0].replace(/-\d.*/, '')]
+      ? ['phone', 'pc']
+      : DEVICES[f.split('.')[0].replace(/-\d.*/, '')] || ALL
+    ).map(d => [f, d]),
+  );
 let failed = 0,
   running = 0;
 const start = Date.now();

@@ -326,6 +326,24 @@ const FISH = (() => {
     cast(o);
     return true;
   }
+  /* a touch anywhere on the water beside him: the nearest shadow. Where it cannot be, he says why, once in a while */
+  let hinted = -9;
+  function near(x, y) {
+    if (y < KEEL + 8 || st || DEEP.st || DEEP.ready() || player.room || INDOORS.now() || Math.abs(x - heroX()) > REACH + 60) return false; // prettier-ignore
+    const why = s => {
+      if (time - hinted < 12) return false;
+      hinted = time;
+      toast(s, 4);
+      return true;
+    };
+    if (!rod())
+      return waits() && why('Grandpa’s old rod leans behind the crate, at the stern. Take it, and fish from here.');
+    if (!can()) return player.st === 'walk' && !land() && player.y < DECK - 60 && why('Too high up. Fish from the lower deck, the raft, or a quay.'); // prettier-ignore
+    const o = shadows.filter(o => o.a > 0.3 && !o.st && Math.abs(o.x - heroX()) <= REACH).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0]; // prettier-ignore
+    if (!o) return why('Nothing moves down there yet. Wait a moment.');
+    if (!DAY.tired(PULL)) cast(o);
+    return true;
+  }
   function option() {
     if (!can() || st || DEEP.st) return null;
     if (DEEP.ready()) return { x: player.x, y: player.y, quiet: true, s: 'Cast a line', f: () => DEEP.tap(heroX() + player.dir * 150, KEEL + 40) }; // prettier-ignore
@@ -488,5 +506,5 @@ const FISH = (() => {
       .join('')}</div>`;
   }
   const give = n => (S().rod = Math.max(S().rod, n));
-  return { KINDS, PULL, S, rod, lamplit, give, take, tapRod, walkToRod, drawRod, goal, advice, waters, bites, shadows, can, cast, stop, press, tap, option, update, won, say, tip, draw, box, page, lean, bend, HAND, LONG, get st() { return DEEP.st || st; }, get f() { return f; } }; // prettier-ignore
+  return { KINDS, PULL, S, rod, lamplit, give, take, tapRod, walkToRod, drawRod, goal, advice, waters, bites, shadows, can, cast, stop, press, tap, near, option, update, won, say, tip, draw, box, page, lean, bend, HAND, LONG, get st() { return DEEP.st || st; }, get f() { return f; } }; // prettier-ignore
 })();

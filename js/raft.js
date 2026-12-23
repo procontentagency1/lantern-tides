@@ -60,35 +60,71 @@ const RAFT = (() => {
     saveGame();
     updateHud();
   }
+  /* what the tide has not loosened yet takes three pulls and three times the energy; a loose one takes one */
+  const PULLS = 3,
+    pulls = i => (loose(i) ? 1 : PULLS - (S().tugs?.[i] || 0)),
+    way = i => (S().tugs ??= {}) && (S().tugs[i] = (S().tugs[i] || 0) + 1);
+  function pull(i) {
+    if (pulls(i) <= 1) {
+      if (S().tugs) delete S().tugs[i];
+      return clear(i);
+    }
+    way(i);
+    DAY.spend(1);
+    shaken = { i, t: 0.6 };
+    FEEL.wobble('lump' + i, 0.6 + 0.4 * S().tugs[i]);
+    FEEL.hit('snag', at(i), deckAt(at(i)) - 8);
+    if (!DAY.state.seen.stuck) {
+      DAY.state.seen.stuck = 1;
+      toast('It sits fast: a few good pulls. Or wait: every night the tide loosens some for you.', 5);
+    }
+  }
   const lumpOption = i => {
     const K = KIND[LUMPS[i]],
       x = at(i);
-    return loose(i)
-      ? {
-          x: player.x,
-          y: player.y,
-          s: K.say,
-          act: K.act,
-          pre: () => {
-            player.dir = Math.sign(x - player.x) || 1;
-            return !Object.entries(K.gives).some(([k, n]) => DAY.crammed(k, n)) && !DAY.tired(1);
-          },
-          aim: { x, y: deckAt(x) - K.u },
-          f: () => clear(i),
-        }
-      : {
-          x: player.x,
-          y: player.y,
-          quiet: true,
-          s: 'Stuck fast',
-          f: () => {
-            shaken = { i, t: 0.6 };
-            FEEL.wobble('lump' + i, 0.5);
-            SOUND.play('tug', { vol: 0.6 });
-            toast('Stuck fast. Every night the tide loosens a few more.');
-          },
-        };
+    return {
+      x: player.x,
+      y: player.y,
+      s: loose(i) ? K.say : 'Pull it free',
+      act: loose(i) ? K.act : 'heave',
+      pre: () => {
+        player.dir = Math.sign(x - player.x) || 1;
+        return !Object.entries(K.gives).some(([k, n]) => DAY.crammed(k, n)) && !DAY.tired(1);
+      },
+      aim: { x, y: deckAt(x) - K.u },
+      f: () => begin(i, true),
+    };
   };
+  /* touching several lumps, one after the other, is a list: he does them all, in that order. Any other step ends it */
+  let list = [],
+    turn = 0; // the chain (js/day.js) this list belongs to
+  const working = () => list.length > 0 && DAY.inChain(turn);
+  function begin(i, done) {
+    if (!working()) {
+      list = [i];
+      turn = DAY.breakChain();
+    }
+    if (done) pull(i);
+    if (!left().includes(i)) list.shift();
+    const next = list[0];
+    if (next == null) return;
+    const x = at(next),
+      side = player.x < x ? -1 : 1,
+      go = () => {
+        const o = lumpOption(next);
+        if (!DAY.inChain(turn)) return;
+        if (!o.pre()) return void (list = []);
+        HERO.act(o.act, () => (DAY.inChain(turn) ? begin(next, true) : pull(next)), () => ({ x: o.aim.x - player.x, u: player.y - o.aim.y })); // prettier-ignore
+      };
+    if (done && next === i) return void setTimeout(go, 60); // the next pull, from where he stands
+    travel({ x: clamp(x + side * 24, LEFT + 14, bowX()), s: 0, y: DECK, f: go }, true);
+  }
+  function want(i) {
+    FEEL.wobble('lump' + i, 0.35);
+    SOUND.play('soft', { vol: 0.5 });
+    if (!working()) return begin(i);
+    if (!list.includes(i)) list.push(i);
+  }
 
   /* ---------- the field: DAY.work does what it does in the greenhouse ---------- */
   const bedX = i => PLACES[0] + (i - 3.5) * STEP;
@@ -138,8 +174,7 @@ const RAFT = (() => {
       .filter(i => Math.abs(at(i) - x) < 22 + finger && y > d - 40 - finger)
       .sort((a, b) => Math.abs(at(a) - x) - Math.abs(at(b) - x))[0];
     if (i != null) {
-      const side = player.x < at(i) ? -1 : 1;
-      travel({ x: clamp(at(i) + side * 24, LEFT + 14, bowX()), s: 0, y: DECK, f: () => perform(lumpOption(i)) });
+      want(i);
       return true;
     }
     const o = whole() && DECOR.find('deck', x, y, finger);
@@ -273,6 +308,7 @@ const RAFT = (() => {
     if (!L.length || (!aboard() && DAY.state.seen.wreck)) return;
     const x = Math.min(player.x, sternX);
     const i = L.reduce((a, b) => (Math.abs(at(b) - x) < Math.abs(at(a) - x) ? b : a));
+    if (working()) return list.forEach((i, n) => n && DAY.glint(c, at(i) + 12, deckAt(at(i)) - 30, time + n * 0.4)); // what he will do next
     DAY.glint(c, at(i) + 12, deckAt(at(i)) - 30, time);
   }
   const box = () => shipBox(LEFT - 10, HEN.stands() ? DECK - 150 : 498, RIGHT + 10, KEEL + 6); // the coop has a fish on its roof

@@ -1903,7 +1903,7 @@ body.talking #voyage {
   gap: 14px;
   margin: 0 0 10px;
 }
-.hen > div {
+.hen > div:not(.do) {
   flex: 1;
   min-width: 0;
 }
@@ -1917,6 +1917,15 @@ body.talking #voyage {
 }
 .hen small {
   display: block;
+}
+.hen > i {
+  width: 72px;
+  font-size: 44px;
+  text-align: center;
+  opacity: 0.45;
+}
+.hen p {
+  margin: 0;
 }
 .coats {
   display: flex;
@@ -1992,6 +2001,9 @@ body.talking #voyage {
 }
 #boatName {
   width: 11.5em;
+}
+.scarves {
+  margin: 0 0 16px;
 }
 .hues {
   display: flex;

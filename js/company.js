@@ -1,5 +1,6 @@
 /* COMPANY: small friends who live with him. One of them comes along at a time; the others are at home, stroll about, and look up when he enters.
-   js/pip.js and js/cat.js make a walker each: COMPANY.walker({ me, S, name, friend, gap, bed, call, nest, stay }).
+   js/pip.js and js/cat.js make a walker each: COMPANY.walker({ me, S, name, friend, gap, bed, call, nest, stay, who, face, can, unmet }).
+   who, face, can, unmet: his key, his portrait, what he is good at, and where to look before he is found, for the page in the logbook.
    me: where he is this moment (on, room, x, y, way, pace, wait, rest, aim, hop); S().home: null while he comes along, or { k: name of a room or 'deck', x, y } */
 'use strict';
 const COMPANY = (() => {
@@ -185,20 +186,46 @@ const COMPANY = (() => {
     }
     const update = dt => q.friend() && (me.job ? work(dt) : S().home ? stroll(dt) : follow(dt));
 
+    const tell = other => {
+      toast(`${q.name()} comes along.${other ? ` ${other} goes home.` : ''}${DAY.state.seen.pets ? '' : ' The logbook has a page for small friends.'}`, 4); // prettier-ignore
+      DAY.state.seen.pets = 1;
+    };
+    /* from the page in the logbook, wherever he is: at his side at once, or home */
+    function call(on) {
+      let other = '';
+      if (on) {
+        drop();
+        S().home = null;
+        other = along(self);
+        beside();
+        tell(other);
+      } else {
+        goHome();
+        toast(`${q.name()} goes home.`, 2.5);
+      }
+      q.call();
+      saveGame();
+    }
+    const card = () => {
+      if (!q.friend()) return `<div class="hen unmet"><i>?</i><div><h3>Somebody small</h3><small>${q.unmet()}</small></div></div>`; // prettier-ignore
+      const home = S().home,
+        r = home && roomOf(home.k);
+      return `<div class="hen">${q.face()}<div><h3>${q.name()}</h3><p>${home ? `At home, ${r ? `in the ${ROOMS[r.t].name.toLowerCase()}` : 'on deck'}` : '<b>Walks with you</b>'}</p><small>${q.can}</small></div><div class="do">${DAY.btn(`${home ? 'come' : 'go'} ${q.who}`, home ? 'Come with me' : 'Go home', false, !!home)}</div></div><div class="hues scarves"><div class="hue"><b>Scarf</b><div>${Object.entries(LOOKS.CLOTH).map(([k, v]) => `<button data-a="scarf ${q.who}-${k}" aria-label="scarf: ${k}" aria-pressed="${S().scarf === k}" style="--c:${v}"></button>`).join('')}<button class="word" data-a="scarf ${q.who}-" aria-pressed="${!S().scarf}">None</button></div></div></div>`; // prettier-ignore
+    };
     /* right after a greeting: whether he comes along */
     function option() {
       if (me.on !== 'ship' || !(player.room || floorAt(me.y) >= 0)) return null;
       return {
         x: player.x,
         y: player.y,
-        s: S().home ? 'Follow me' : 'Stay here',
+        s: `${q.name()}: ${S().home ? 'come with me' : 'stay here'}`,
         f() {
           me.ask = 0;
           if (S().home) {
             S().home = null;
             trail = [];
             const other = along(self);
-            toast(`${q.name()} comes along.${other ? ` ${other} goes home.` : ''}`, 3);
+            tell(other);
           } else {
             S().home = me.room ? { k: me.room, x: Math.round(me.x - DECOR.zone(roomOf(me.room)).x0) } : { k: 'deck', x: Math.round(me.x), y: me.y }; // prettier-ignore
             toast(q.stay, 2);
@@ -221,7 +248,26 @@ const COMPANY = (() => {
         f,
       });
     }
-    const self = { settle, come, update, option, visit, follows, here, goHome, job, name: q.name };
+    const self = {
+      settle,
+      come,
+      update,
+      option,
+      visit,
+      follows,
+      here,
+      goHome,
+      job,
+      name: q.name,
+      who: q.who,
+      call,
+      card,
+      scarf: () => S().scarf,
+      dress: k => {
+        S().scarf = k;
+        q.call(0.7);
+      },
+    };
     ALL.push(self);
     return self;
   }
@@ -235,5 +281,48 @@ const COMPANY = (() => {
       }
     return name;
   }
-  return { walker, along, come: () => ALL.forEach(w => w.come()), free: () => !ALL.some(w => w.follows()) };
+  /* ---------- a scarf ----------
+     On img/scarf.webp: a row for each cloth, and in it the wrap for the cat, the wrap for Pip, and an end that hangs from the knot at 20, 8 */
+  const SCARF = 40,
+    WRAP = { cat: 0, pip: 1, end: 2 };
+  function scarf(c, who, x, y, k = 1, sway = 0) {
+    const w = ALL.find(w => w.who === who).scarf(),
+      row = Object.keys(LOOKS.CLOTH).indexOf(w);
+    if (row < 0) return;
+    const one = (n, px, py) => c.drawImage(images.scarf, WRAP[n] * SCARF * 3, row * SCARF * 3, SCARF * 3, SCARF * 3, -px, -py, SCARF, SCARF); // prettier-ignore
+    c.save();
+    c.translate(x, y);
+    c.scale(k, k);
+    c.save();
+    c.translate(who === 'cat' ? -6 : 9, who === 'cat' ? 5 : 1.5);
+    c.rotate(sway);
+    one('end', 20, 8);
+    c.restore();
+    one(who, 20, 20);
+    c.restore();
+  }
+  const WORN = {
+    cat: 'She looks at it, and then at you. It may stay.',
+    pip: 'He turns round twice, to see the back of it.',
+  };
+  function wear(who, k) {
+    const w = ALL.find(w => w.who === who);
+    w.dress(k);
+    if (k) toast(LOOKS.now().shirt === k ? 'The two of you match.' : WORN[who], 3);
+    saveGame();
+  }
+  /* the page in the logbook */
+  const page = () =>
+    `<p>One small friend walks with you, the others keep house. Touch a friend to pet them and to ask, or choose here.</p>${ALL.map(w => w.card()).join('')}${HEN.card()}`;
+  const ask = (v, who) => (v === 'scarf' ? wear(...who.split('-')) : ALL.find(w => w.who === who)?.call(v === 'come')); // prettier-ignore
+  return {
+    walker,
+    along,
+    page,
+    ask,
+    wear,
+    scarf,
+    come: () => ALL.forEach(w => w.come()),
+    free: () => !ALL.some(w => w.follows()),
+  };
 })();

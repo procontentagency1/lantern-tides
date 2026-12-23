@@ -183,6 +183,10 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Permintaan papan memberi 150 poin hati | Lebih dari hadiah biasa, karena jarang dan harus dicari |
 | Warung Salma tutup jam 22:00 | Dia sekarang orang sungguhan yang juga pulang |
 | Pelangi berdiri di sisi lain dari matahari | Begitu di alam, dan tidak bertabrakan di gambar |
+| Yang macet di rakit bisa ditarik lepas dengan tiga tarikan, bukan ditolak | Ardy mengeklik dan tidak terjadi apa-apa. Tiap sentuhan harus dijawab. Menunggu air pasang tetap lebih hemat tenaga |
+| Beberapa sentuhan di rakit dikerjakan berurutan | Sentuhan kedua dulu membatalkan yang pertama, padahal orang yang bersih-bersih mengeklik cepat |
+| Menyuruh teman ikut atau pulang juga lewat halaman Pets | Tanda setelah mengelus mudah terlewat. Halaman itu selalu ada |
+| Banyaknya tes mengikuti besarnya risiko | Pertanyaan Ardy, 23 Desember 2026. Perubahan kecil tidak perlu menunggu 25 menit |
 | Rakit setinggi geladak, bukan lebih rendah | Satu cara berjalan dan satu titian. Hanya rongsokannya yang tenggelam, dan terangkat saat dibersihkan |
 | Gumpalan yang lepas duluan ada di dekat kapal | Kerja pertama langsung di depan mata |
 | Simpanan lama menemukan rakit besok paginya, bukan tiba-tiba di belakang kapal | Ada pagi yang menceritakannya |

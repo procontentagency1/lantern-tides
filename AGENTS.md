@@ -157,9 +157,11 @@ The picture is a stack of sheets (`js/stage.js`, listed in `js/draw.js`). With a
 ```
 node tests/run.js              everything: phone, small phone, portrait, PC
 node tests/run.js day touch    only files whose name contains a word
+node tests/run.js quick raft   a small change: the core on two devices, and what has "raft" in its name
 node tests/day-1.test.js pc    one file on one device
 V=1 node tests/run.js doors    print passed checks too
 node tests/scenes.js beds pot  not a test: the hero at work in the game, eight moments in a row
+node tests/cat-frames.js       not a test: the cat walking, trotting, running, and sitting down, eight moments each
 node tests/ui.js flat tall pc  not a test: every sign and page on one sheet per device
 node tests/town.js pc          not a test: along the quay of Lantern Harbor, by day and by night (SHARP=2 for sharp pictures)
 node tests/people.js           not a test: everyone beside the hero, from four sides
@@ -169,7 +171,11 @@ node tests/speed.js ../old     not a test: what a frame costs, beside another ve
 ```
 
 - They play the real game with taps and keys. Screenshots land in `tests/out/`: look at them after any visual change.
-- While building, run what you touch. Before a commit to `main`, run everything.
+- While building, run what you touch.
+- **How much to test before `main` depends on what can break** (Ardy asked on 23 December 2026 why a small, exact change waits for everything):
+  - *words, a number, one drawing, one sign:* `node tests/run.js quick <words>`: the structure, the first day and touch on two devices, and the tests whose names contain the words. About two minutes
+  - *a new system, or a file many others lean on* (`touch.js`, `actions.js`, `route.js`, `day.js`, `draw.js`, `glass.js`, `company.js`, `save.js`, `tests/helpers.js`): everything, once, at the end of the stage. Several small changes share one such run
+  - *in doubt:* everything
 - A new system gets a test. A bug gets a test that fails first.
 - Any page error or missing file fails a test.
 - Settle before you tap: the camera moves after most actions (`t.settle()`, `t.idle()`). The very first tap of a voyage only brings the camera in.
@@ -177,7 +183,7 @@ node tests/speed.js ../old     not a test: what a frame costs, beside another ve
 ## Git and publishing
 
 - `main` is what players get: GitHub Pages publishes it after each push (`.github/workflows/pages.yml`), only what `site/build.js` copies (the game and `lab/`), with a service worker that keeps it on the device. Finished, tested work only.
-- **Push only when Ardy says so.** (He has, on 23 December 2026, for the stages of the night plan in `HANDOFF.md`, each after the whole suite.) Short English subject lines, one subject per commit, `CHANGELOG.md` in the same commit.
+- **Push only when Ardy says so.** (He has, on 23 December 2026, for the stages of the night plan in `HANDOFF.md`, each after the tests its size asks for, see Tests; a stage means the whole suite.) Short English subject lines, one subject per commit, `CHANGELOG.md` in the same commit.
 - Never commit saves, personal details, keys, or `tests/out/`.
 - GitHub is the home of the game. The repository is public. The Claude artifact was only a preview.
 

@@ -126,7 +126,7 @@ const PIP = (() => {
     }
     if (p.st === 3) {
       p.pet = n;
-      me.ask = 6;
+      me.ask = 12;
     }
     me.wait = 3;
     saveGame();
@@ -265,6 +265,10 @@ const PIP = (() => {
     S,
     name,
     friend,
+    who: 'pip',
+    face: () => '<canvas data-pip width="144" height="144" style="width:72px;height:72px"></canvas>',
+    can: 'His lantern shows what was scratched for lantern light. After a breakfast of kelp he may leave something by your bed.',
+    unmet: () => (home() ? 'Something moves under the old pot in the greenhouse.' : 'An old pot with a name in it. Perhaps the sea knows more.'), // prettier-ignore
     gap: GAP,
     bed: BED,
     call: (vol = 1) => SOUND.play('pip_click', { vol }),
@@ -433,6 +437,7 @@ const PIP = (() => {
     c.rotate(walk * 0.05 * Math.sin(s));
     for (const q of [-1, 1]) part(c, 'claw', q * 9.6, -9 + breath, raise + walk * 0.12 * Math.sin(s + q), q, 0.94);
     part(c, 'dark', 0, 0);
+    if (S().st === 3) COMPANY.scarf(c, 'pip', 0, -12.6, 1, 0.1 * walk * Math.sin(s) + 0.05 * breath);
     const flash = me.pulse > 0 ? 0.5 + 0.5 * Math.cos(me.pulse * 14) : 1;
     c.globalAlpha = clamp(me.glow * flash, 0, 1);
     if (c.globalAlpha > 0.01) part(c, 'lit', 0, 0);

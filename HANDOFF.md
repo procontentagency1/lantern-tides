@@ -37,8 +37,8 @@
 
 ## If the work stopped halfway
 
-1. **2a+p1 and 2a+e** are finished on `claude/living-town`. The whole suite has to pass on that commit; then it goes to `main` (Ardy's leave), and the site is looked at. If `origin/main` is that commit already, this is done.
-2. Then the night plan below: step 7, the scarf for the friend, then step 8, and p2.
+1. **2a+p1, 2a+e, 2a+q** (what Ardy reported on 23 December), **and 2a+d** lie on `claude/living-town`. The whole suite has to pass on that commit; then it goes to `main` (Ardy's leave), and the site is looked at. If `origin/main` is that commit already, this is done.
+2. Then the night plan below, from step 8.
 
 Delete this part when it is no longer true.
 
@@ -56,9 +56,12 @@ Ardy sleeps and approves everything in this order: go on without asking, decide 
 4. ✅ (the trial is built, he judges it) **2a+f** fishing with the sea below in sight: a trial, in the sandbox only, because Ardy judges it before it replaces anything
 5. ✅ **2a+p1** the cat and Pip, one ability each. **p2**, the sea parrot and Ondo, comes after 2a+e: wings need a skeleton of their own
 6. ✅ **2a+e** sailing for its own sake
-7. **2a+d** the wardrobe
+   - ✅ then **2a+q**, what Ardy reported after playing: the cat's walk and run, follow or stay, a page for pets, the raft, where to fish, the sandbox, how much to test
+7. ✅ **2a+d** the wardrobe, and a scarf for the cat and for Pip
 8. **2a+b** reasons to jump
-9. **2a2** the Breakwater and Pell, then **2a3** the contest, then **2a++** the kitchen, level 2, then tidying
+9. **2a2** the Breakwater and Pell, then **2a3** the contest, then **2a++** the kitchen, level 2
+10. **2b1** the beacon pages and a path of one's own (Ardy, 23 December: stronger than now, and every player with a goal of his own)
+11. tidying, and faster tests. After that **2c**, which waits for Ardy's four answers
 
 For each: write its sheet in `docs/PLAN.md` first, build, test, look at the pictures beside the old ones, sandbox scenes, documents, the whole suite, commit, push to `claude/living-town`. Then to `main`, once the whole suite passes (Ardy's leave of 23 December, for the stages in this list). Lines that touch faith and anything that costs money wait for him. Tick below what is done.
 
@@ -88,7 +91,7 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
 - [ ] **2a+p** one companion at a time, each with an ability: Wren's cat, Pip, and the sea parrot as a courier (`docs/SYSTEMS.md` 8, sheet in `docs/PLAN.md`; Ardy's idea, order proposed)
 - [ ] **2c** courting and marriage, after this queue (Ardy, 23 December; design in `docs/PEOPLE.md`, four questions open)
 - [x] **2a+e** sailing for its own sake: wind, whistle, album, a seat at the bow (sheet in `docs/PLAN.md`)
-- [ ] **2a+d** a simple wardrobe, and a scarf for the cat (sheet in `docs/PLAN.md`)
+- [x] **2a+d** a simple wardrobe, and a scarf for the cat (sheet in `docs/PLAN.md`)
 - [ ] **2a+b** reasons to jump, and a touch that jumps by itself (sheet in `docs/PLAN.md`)
 - [ ] **2a2** the Breakwater painted anew, Pell, kite, telescope. Started on the branch `claude/breakwater`: the kit file for the Breakwater (all pictures done and good) and Pell's row in `art/kit/people.py`. Missing: its pictures in pack.py, pictures.js, and data.js, a script for the place like `js/shell.js`, Pell's day and lines, `PEOPLE.update` out there, tests. Remove `img/isle_b.webp` then
 - [ ] **2a3** the contest

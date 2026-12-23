@@ -592,6 +592,31 @@ Empat kota terlihat sejak awal. Hanya Kelp Cathedral yang tersembunyi.
 
 Kalau belum memilih, ★ menunjuk langkah yang bisa dikerjakan sekarang. Sumber tujuan lain baru muncul di Jurnal setelah ditemukan, satu per satu.
 
+### Jalur sendiri
+
+Ide Ardy, 23 Desember 2026: Stardew tidak membosankan karena tiap pemain punya skenarionya sendiri, dan hasilnya banyak tapi tetap terawat. Rancangan ini belum dibangun (2b1 di [PLAN.md](PLAN.md)).
+
+**Lima pilihan yang membuat satu permainan berbeda dari yang lain:**
+
+| Pilihan | Contoh | Yang jadi berbeda |
+|---|---|---|
+| **Keahlian musim ini** | Grower, Angler, Cook, Trader | Cara mencari uang, dan pesanan yang datang |
+| **Siapa yang didekati** | Tobi, Mira, nanti pacar dan pasangan | Adegan, resep, dan bantuan yang terbuka |
+| **Bentuk kapal** | Dapur besar, rumah kaca dua, atau kapal tamu | Yang bisa dibuat tiap hari |
+| **Teman hewan** | Kucing, Pip, nuri | Rahasia yang ditemukan duluan |
+| **Halaman yang dilewati** | Tiga dari empat | Bagian kota mana yang pulih lebih dulu |
+
+**Empat keahlian.** Dipilih di Beacon Guild sekitar hari 14, boleh diganti tiap musim, dan semuanya bisa menyelesaikan permainan:
+
+| Keahlian | Rasanya | Bonusnya |
+|---|---|---|
+| **Grower** | Menata ladang, menunggu panen besar | Panen berkilau lebih sering |
+| **Angler** | Mengejar jam dan tempat | Ikan besar lebih sering datang |
+| **Cook** | Bahan murah jadi masakan mahal | Satu porsi tambahan dari tiap masakan |
+| **Trader** | Membeli di satu kota, menjual di kota lain | Satu pesanan jarak jauh setiap hari |
+
+**Supaya banyak tapi tetap terawat:** bonus mengubah *cara bermain*, bukan sekadar persen uang. Penghasilan sehari keempatnya dihitung dulu di tabel ekonomi, dan selisihnya paling banyak seperlima. Tiap dua keahlian yang pernah dipakai membuka satu barang gabungan, misalnya Angler dan Cook membuka sup ikan asap. Jadi ada alasan mencoba yang lain tanpa mengulang dari awal.
+
 ### Cerita: "Love lets go"
 
 Kamu membesarkan anak paus yang dititipkan Kakek Wren, dan menyalakan suar yang menuntun keluarganya pulang.

@@ -291,8 +291,6 @@ const OPENING = (() => {
       $('boardNow').textContent = q.boat;
       $('boatName').oninput = e => ($('boardNow').textContent = tidy(e.target.value, 16) || BOATS[0]);
     }
-    const p = document.querySelector('#mBody [data-pip]');
-    if (p) PIP.portrait(p);
   }
   const STAND = { st: 'walk', on: 'land', x: 0, y: 0, vx: 0, vy: 0, dir: 1, ground: true, jumps: 0 },
     CALM = { v: 0, thr: 0 },

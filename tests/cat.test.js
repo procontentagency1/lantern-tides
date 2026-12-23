@@ -66,10 +66,42 @@ test('cat', async (t, open) => {
   await idle();
   ok(await until(() => player.y < 440 && Math.abs(CAT.me.y - player.y) < 20, 0, 6000), 'and up the ladder');
 
+  /* a paw on the ground stays where it is: the stride belongs to the way she goes */
+  await until(() => !CAT.me.pace);
+  const went = await E(async () => {
+    const at = () => [CAT.me.step, Math.hypot(CAT.me.x, CAT.me.y)],
+      still = at();
+    await new Promise(f => setTimeout(f, 300));
+    const stood = at();
+    CAT.me.wait = 0;
+    player.x += 60; // he is carried a little further, and she goes after him
+    await new Promise(f => setTimeout(f, 900));
+    return { stood: stood[0] - still[0], went: at()[0] - stood[0], far: Math.abs(at()[1] - stood[1]) };
+  });
+  ok(went.stood === 0 && (went.far < 4 || went.went > 0.1), 'standing, her legs stand too: ' + JSON.stringify(went));
+
+  /* the page of small friends: home, and along again, from anywhere */
+  await E(() => DAY.journal('pets'));
+  ok(
+    /Walks with you/.test(await panel()) && /Somebody small/.test(await panel()),
+    'the logbook knows her, and leaves a place for the other',
+  );
+  await shot('pets');
+  await click('#modal [data-a="go cat"]');
+  ok(await E(() => !CAT.WALK.follows()), 'sent home from the logbook');
+  await click('#modal [data-a="come cat"]');
+  await click('#modal [data-a="scarf cat-rust"]');
+  ok(
+    (await state()).cat.scarf === 'rust' && (await t.page.$('#modal [data-a="scarf cat-rust"][aria-pressed="true"]')),
+    'a scarf, chosen on her page',
+  );
+  await click('#mClose');
+  ok(await until(() => CAT.WALK.follows() && Math.abs(CAT.me.x - player.x) < 90, null, 4000), 'and at his side again');
+
   /* petting, staying, and a fish */
   await touch();
   ok(
-    (await state()).cat.pet === 1 && (await E(() => nearbyAction()?.s)) === 'Stay here',
+    (await state()).cat.pet === 1 && (await E(() => nearbyAction()?.s)) === 'Mob: stay here',
     'petted, she may be asked to stay',
   );
   await E(() => {

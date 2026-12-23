@@ -18,7 +18,7 @@ import raft  # its pictures join BOAT
 from buildings import too_alike
 from check import FLAT_ART, MIXED, judge
 import book, guard
-from creatures import CAT, CATS, HEN, HENS, PIP
+from creatures import CAT, CATS, CAT_LEGS, HEN, HENS, PIP, SCARF, SCARVES
 from crops import CROPS
 from inside import STYLES, empty_room
 import indoors
@@ -89,6 +89,14 @@ def frame(z):
     """without the margin: exactly the size of the thing"""
     m = MARGIN * PIXELS
     return z[m:-m, m:-m]
+
+
+def cat_sheet(P):
+    """a row for each fur, and under them the same furs again with only the legs of the far side"""
+    none = np.zeros((56 * PIXELS, 56 * PIXELS, 4), np.uint8)
+    near = [np.hstack([frame(P[f'c_cat_{k}_{n}']) for n in CAT]) for k in CATS]
+    far = [np.hstack([frame(P[f'c_cat_{k}_far_{n}']) if n in CAT_LEGS else none for n in CAT]) for k in CATS]
+    save(np.vstack(near + far), 'cat')
 
 
 JOBS = []
@@ -230,7 +238,8 @@ def main():
     save(np.hstack([frame(P['u_' + n]) for n in SIGNS]), 'signs')
     save(np.hstack([frame(P['c_' + n]) for n in PIP]), 'pip')
     save(np.vstack([np.hstack([frame(P[f'c_{k}_{n}']) for n in HEN]) for k in HENS]), 'hen')
-    save(np.vstack([np.hstack([frame(P[f'c_cat_{k}_{n}']) for n in CAT]) for k in CATS]), 'cat')
+    cat_sheet(P)
+    save(np.vstack([np.hstack([frame(P[f'c_scarf_{k}_{n}']) for n in SCARF]) for k in SCARVES]), 'scarf')
     save(np.hstack([frame(P['w_' + n]) for n in WILD]), 'wild')
     for n in PANELS:
         save(frame(P['n_' + n]), 'ui_' + n, 92)

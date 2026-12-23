@@ -59,7 +59,7 @@ const SCENES = {
   market: { n: 'The moon market', icon: 'glass', say: 'Every seventh evening. Swap, buy seeds, talk to everyone, and wait by the water until half past eight.', hour: 18.6, at: 'guild', life: () => ({ n: 7, kitchen: 3, gift: true, page: true, dishes: ['broth', 'soup', 'stew'], coins: 200, inv: { kelp: 9, clam: 6, wood: 9, scrap: 6, mushroom: 6, glass: 4, radish: 5, log: 5 }, folk: MET(100), seen: { ...AFTER_START.seen, salma: 1 }, story: { did: { shadow: 1, penny: 2, map: 3, song: 5 }, told: {} } }) }, // prettier-ignore
   rod: { n: 'Learning to fish', icon: 'rod', say: 'Wren’s old rod leans behind the crate at the stern. Take it, and do what the words above say.', hour: 9, at: 'deck', life: () => ({ n: 2, kitchen: 1, energy: 60, fish: { rod: 0, float: 0, book: {} }, story: { did: { shadow: 1, penny: 2, map: 3, song: 5 }, told: {} } }) }, // prettier-ignore
   peas: { n: 'Peas and tulips', icon: 'pea', say: 'All is ripe. Pick the peas: the plant stays, and gives again after three watered nights.', hour: 9, at: 'greenhouse', life: () => ({ n: 5, kitchen: 3, inv: { s_pea: 2, s_tulip: 2 }, beds: ['pea', 'pea', 'tulip', 'tulip', 'potato', 'radish'].map(c => ({ c, d: 9, w: false })) }) }, // prettier-ignore
-  wreck: { n: 'Grandpa’s old raft', icon: 'log', say: 'Behind the stern lies a wreck. Touch what lies on it, piece by piece, and watch it rise. What is stuck comes loose with the tides. The wood for Tobi is in the bag.', hour: 9, at: 'stern', life: () => ({ n: 3, kitchen: 3, axe: 1, gift: true, page: true, dishes: ['broth', 'soup', 'stew'], inv: { log: 4, wood: 6 }, folk: MET(), seen: { ...AFTER_START.seen, salma: 1 }, raft: { st: 0, day: 1, off: [0, 3] } }) }, // prettier-ignore
+  wreck: { n: 'Grandpa’s old raft', icon: 'log', say: 'Behind the stern lies a wreck. Touch what lies on it, piece by piece, and watch it rise. What sits fast takes three pulls. The wood for Tobi is in the bag.', hour: 9, at: 'stern', life: () => ({ n: 3, kitchen: 3, axe: 1, gift: true, page: true, dishes: ['broth', 'soup', 'stew'], inv: { log: 4, wood: 6 }, folk: MET(), seen: { ...AFTER_START.seen, salma: 1 }, raft: { st: 0, day: 1, off: [0, 3] } }) }, // prettier-ignore
   field: { n: 'The field on the raft', icon: 'pea', say: 'Half is ripe. Hold a finger ahead of him and lead him along the row, or touch it once. Pinch until the whole boat is in the picture. Tobi sells a wide watering can.', hour: 9, at: 'stern', life: () => ({ n: 8, kitchen: 3, coins: 300, inv: { s_radish: 4, s_tulip: 4 }, folk: MET(), raft: { st: 2, day: 1, off: [], field: ['pea', 'pea', 'tulip', 'tulip', 'lettuce', 'potato'].map((c, i) => ({ c, d: i < 4 ? 9 : 2, w: false })).concat(null, null) } }) }, // prettier-ignore
   coop: { n: 'A house for a Puffhen', icon: 'egg', say: 'The coop stands empty. Talk to Mira, choose one of three, give her a name, and go back to the raft.', hour: 9, at: 'mira', life: () => ({ n: 9, kitchen: 3, coins: 400, gift: true, page: true, folk: MET(), seen: { ...AFTER_START.seen, salma: 1, field: 1 }, raft: { st: 2, day: 1, off: [], field: Array(8).fill(null) }, hen: { st: 2 } }) }, // prettier-ignore
   hen: { n: 'Where is the egg?', icon: 'custard', say: 'Pet her: she looks at where she hid it. Two eggs are in the bag already: put them into the churn. The logbook has a page for her.', hour: 8, at: 'stern', life: () => ({ n: 16, kitchen: 3, gift: true, page: true, dishes: ['broth', 'soup', 'stew'], coins: 300, inv: { egg: 2 }, harvest: { radish: [12, 0], pea: [18, 0] }, folk: MET(), seen: { ...AFTER_START.seen, salma: 1, field: 1, egg: 1 }, raft: { st: 2, day: 1, off: [], field: ['pea', 'pea', 'tulip', 'tulip', null, null, null, null].map(c => c && { c, d: 3, w: false }) }, hen: { st: 2, k: 'biscuit', name: 'Pepper', p: 11, pet: 15, egg: 5, last: 5, n: 1 } }) }, // prettier-ignore
@@ -194,6 +194,7 @@ const SAND_TABS = [
   ['story', 'Story'],
   ['places', 'Places'],
   ['things', 'Things'],
+  ['state', 'Set up'],
   ['day', 'Day'],
 ];
 const SAND_PAGES = {
@@ -223,6 +224,12 @@ const SAND_PAGES = {
           : DAY.about(k, `${DAY.has(k)} in the bag`, DAY.btn('one ' + k, '+1', false, true) + DAY.btn('ten ' + k, '+10') + DAY.btn('none ' + k, 'None', !DAY.has(k))), // prettier-ignore
     ) +
     `<div class="planks">${DAY.btn('fill', 'Twenty of everything')}${DAY.btn('empty', 'Empty the bag')}${DAY.btn('furniture', 'All furniture, into storage')}</div>`,
+  /* any part of the voyage, put the way one wants it */
+  state: () =>
+    `<h3>Raft</h3><div class="planks">${DAY.btn('raft wreck', 'A wreck')}${DAY.btn('raft clear', 'Cleared, for Tobi')}${DAY.btn('raft whole', 'Whole, with a field')}${DAY.btn('raft hen', 'With a Puffhen')}</div>
+    <h3>Kitchen and fishing</h3><div class="planks">${DAY.btn('kitchen 0', 'Kitchen broken')}${DAY.btn('kitchen 3', 'Kitchen repaired')}${DAY.btn('rod 1', 'Grandpa’s rod')}${DAY.btn('rod 2', 'The keeper’s rod')}</div>
+    <h3>Small friends</h3><div class="planks">${DAY.btn('friend cat', 'The cat comes along')}${DAY.btn('friend pip', 'Pip comes along')}</div>
+    <h3>Hearts with everybody</h3><div class="planks">${[0, 2, 4, 7, 10].map(n => DAY.btn('hearts ' + n, n || 'None')).join('')}</div>`,
   day: () =>
     `<h3>Day ${DAY.state.n}</h3><div class="planks">${[
       ['6.5', 'Morning'],
@@ -232,6 +239,7 @@ const SAND_PAGES = {
     ]
       .map(([h, s]) => DAY.btn('hour ' + h, s))
       .join('')}${DAY.btn('morrow', 'Sleep until tomorrow')}</div>
+    <div class="planks">${[1, 5, 12, 20, 28].map(n => DAY.btn('date ' + n, 'Day ' + n)).join('')}</div>
     <h3>Rules</h3><div class="planks">${DAY.btn('rule energy', `Endless energy: ${sandRules.energy ? 'on' : 'off'}`, false, sandRules.energy)}${DAY.btn('rule clock', `Stopped clock: ${sandRules.clock ? 'on' : 'off'}`, false, sandRules.clock)}</div>
     <h3>Garden and sea</h3><div class="planks">${DAY.btn('ripen', 'Ripen all plants')}${DAY.btn('sowall', 'Two of each crop')}${DAY.btn('regrow', 'Bring everything back that was gathered')}</div>
     <h3>This sandbox</h3><div class="planks">${DAY.btn('copy', 'Copy my real game here', !localStorage.getItem(REAL_SAVE_KEY))}${DAY.btn('leave', 'Back to my real game')}</div>`,
@@ -258,6 +266,44 @@ const SAND_ACTS = {
   },
   hour: k => {
     world.hour = +k;
+  },
+  date: k => {
+    DAY.state.n = +k;
+    if (DAY.state.raft) DAY.state.raft.day = Math.min(DAY.state.raft.day, +k);
+    DAY.begin();
+  },
+  raft: k => {
+    const s = DAY.state;
+    if (k === 'wreck' || k === 'clear') {
+      s.raft = { st: 0, day: s.n, off: k === 'clear' ? RAFT.LUMPS.map((_, i) => i) : [] };
+      s.hen = null;
+      s.kitchen = 3; // Tobi does one thing after the other
+    } else {
+      s.raft = { st: 2, day: 1, off: [], field: Array(8).fill(null) };
+      s.hen = k === 'hen' ? { st: 2, k: 'biscuit', name: 'Pepper', p: 11, pet: 0, egg: 5, last: 5, n: 1 } : null;
+    }
+    shipDirty = true;
+    sandGo('stern');
+    return true;
+  },
+  kitchen: k => {
+    DAY.state.kitchen = +k;
+    shipDirty = true;
+  },
+  rod: k => {
+    DAY.state.fish = { float: 0, book: {}, ...DAY.state.fish, rod: +k };
+    sandGo('stern');
+    toast('Tap the water beside him.');
+    return true;
+  },
+  friend: k => {
+    if (k === 'cat')
+      Object.assign(DAY.state.cat, { st: 1, k: DAY.state.cat.k || 'smoke', name: DAY.state.cat.name || 'Drizzle' }); // prettier-ignore
+    else DAY.state.pip.st = 3;
+    COMPANY.ask('come', k);
+  },
+  hearts: k => {
+    for (const id in FRIENDS.WHO) Object.assign(FRIENDS.rec(id), { met: 1, p: FRIENDS.HEART * +k });
   },
   morrow: () => {
     closeModal();

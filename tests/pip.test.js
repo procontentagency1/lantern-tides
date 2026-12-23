@@ -105,7 +105,7 @@ test('pip', async (t, open) => {
   await tapPip();
   await wait(300);
   const chip = await E(() => nearbyAction()?.s);
-  ok(chip === 'Stay here', `the label offers to stay (${chip})`);
+  ok(chip === 'Pip: stay here', `the label offers to stay (${chip})`);
   await E(() => nearbyAction().f());
   ok((await pip()).home?.k === 'kitchen1', 'the kitchen is his home now');
   await t.put({ x: 700 });

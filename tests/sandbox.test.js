@@ -19,7 +19,7 @@ test(
     ok((await t.state()).coins === 77, 'and begins as a copy of the real game');
     await t.click('#mClose');
 
-    for (const tab of ['story', 'places', 'things', 'day']) {
+    for (const tab of ['story', 'places', 'things', 'state', 'day']) {
       await open(tab);
       const bad = await E(() => {
         const m = document.getElementById('mBody'),

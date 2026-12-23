@@ -209,7 +209,8 @@ for n, q in HENS.items():
 
 
 # ---------- Wren's cat, seen from the side, looking right: js/cat.js joins the parts ----------
-CAT = 'body sit curl head leg tail'.split()
+CAT = 'body sit curl head tail arm fore thigh shank paw'.split()
+CAT_LEGS = CAT[5:]  # these five once more in shade, for the two legs on her far side: js/cat.js
 CATS = {  # fur, its value, the pale parts, the marks
     'ginger': ('orange', 0.6, 'cream', 'tabby'),
     'smoke': ('slate', 0.6, 'cloud', 'tabby'),
@@ -333,14 +334,40 @@ def cat_head(L, *coat):
     L.glow(oval(28, 19, 8, 2), 1.5, 0.45, '#fff8e4', k)
 
 
-def cat_leg(L, *coat):
-    """hangs from 28, 18: 17 long, a soft paw that points right"""
-    d = hewn('M23 16.600L25.400 13.600L30.400 13.800L32.800 17L31.800 21.400L30.200 24.600L30.400 28.400L33.800 28.800L36 31L35.600 33.800L32 34.400H26.400L24.800 32.400L25.400 28L24.800 24L25.400 21Z', 0.05, 0.3)
-    k = fur(L, d, coat, 0.5, 'column')
-    marks(L, k, coat, [('M23 20L29 21', 1.4), ('M23 24.500L29 25.500', 1.3)], [])
+def cat_arm(L, *coat):
+    """a front leg from the shoulder at 28, 18 to the elbow at 28, 27"""
+    k = fur(L, hewn('M22.800 17.400L25 13.800L30.600 13.600L33.400 17.400L32.600 22L31.400 27L29.800 30.200H26.400L25 27L23.600 22Z', 0.05, 0.3), coat, 0.2, 'column')
+    marks(L, k, coat, [('M22.500 20.500L30 22', 1.3)], ['M22 12H30V24H22Z'])
+
+
+def cat_fore(L, *coat):
+    """from the elbow at 28, 18 to the wrist at 28, 27.5"""
+    k = fur(L, hewn('M24.800 17.600L26.400 15L30 15.200L31.400 17.800L30.800 23L30.800 28L29.200 30L26.400 29.800L25.200 28L25.400 23Z', 0.05, 0.3), coat, 0.45, 'column')
+    marks(L, k, coat, [('M24 20L29 21', 1.2), ('M24 24L29 25', 1.2)], [])
     if coat[3]:
-        pale(L, k, coat, 'M23 29.500H36.500V35H23Z', 0.9)
-        L.stroke('M31.200 31.400L31.600 33.800M33.400 31.200L33.800 33.600', coat[0], 0.05, 0.5, 0.7)
+        pale(L, k, coat, 'M24 26.500H32V31H24Z', 1)
+
+
+def cat_thigh(L, *coat):
+    """a hind leg from the hip at 28, 18 to the knee at 28, 27"""
+    k = fur(L, hewn('M20.400 17.600L22.600 13L28 11.200L33 13.400L34.800 18L33.200 23.400L31.200 28L29.600 30.400H26.400L24.200 27.200L21.600 23Z', 0.05, 0.3), coat, 0.2)
+    marks(L, k, coat, [('M20 18.500L28 20.500', 1.4), ('M21.500 23L28.500 24.500', 1.3)], ['M19 10H29V22H19Z'])
+
+
+def cat_shank(L, *coat):
+    """from the knee at 28, 18 to the hock at 28, 27.5"""
+    k = fur(L, hewn('M24.200 17.800L26 14.600L30.200 14.600L32 17.800L30.800 23L30.400 28L29 30L26.200 29.600L25.200 27.400L25 22.600Z', 0.05, 0.3), coat, 0.45, 'column')
+    marks(L, k, coat, [('M24 20L29.500 21', 1.2), ('M24 24L29 25', 1.2)], [])
+    if coat[3]:
+        pale(L, k, coat, 'M24 27H32V31H24Z', 1)
+
+
+def cat_paw(L, *coat):
+    """it turns at 28, 18 and stands on y = 22, the toes to the right"""
+    k = fur(L, hewn('M24.800 17.800L26.400 15.600L30 15.600L32.600 16.800L35 19L35.200 21L33.400 22.200H26.200L24.800 20.600Z', 0.05, 0.3), coat, 0.45)
+    if coat[3]:
+        pale(L, k, coat, 'M23 14H37V24H23Z', 0.9)
+        L.stroke('M31.400 19.400L31.800 21.600M33.400 19.400L33.700 21.400', coat[0], 0.05, 0.45, 0.7)
 
 
 def cat_tail(L, *coat):
@@ -353,8 +380,60 @@ def cat_tail(L, *coat):
 
 
 for n, q in CATS.items():
-    for p, f in dict(body=cat_body, sit=cat_sit, curl=cat_curl, head=cat_head, leg=cat_leg, tail=cat_tail).items():
+    for p, f in dict(body=cat_body, sit=cat_sit, curl=cat_curl, head=cat_head, tail=cat_tail, arm=cat_arm, fore=cat_fore, thigh=cat_thigh, shank=cat_shank, paw=cat_paw).items():
         thing(f'c_cat_{n}_{p}', 56, 56, None, False, 5, 1.16)(lambda L, f=f, q=q: f(L, *q))
+        if p in CAT_LEGS:
+            thing(f'c_cat_{n}_far_{p}', 56, 56, None, False, 5, 1.16)(lambda L, f=f, q=q: f(L, q[0], max(0.05, q[1] - 0.13), *q[2:]))
+
+
+# ---------- a scarf for a small friend: js/company.js ties it ----------
+SCARF = 'cat pip end'.split()
+SCARVES = {  # the cloths of js/looks.js, in the same order: material, its value, the stripes
+    'linen': ('cream', 0.9, 'red_cloth'),
+    'straw': ('yellow', 0.7, 'cream'),
+    'rust': ('copper', 0.6, 'cream'),
+    'rose': ('radish', 0.72, 'cream'),
+    'sage': ('sage', 0.62, 'cream'),
+    'sky': ('blue', 0.74, 'cream'),
+    'teal': ('teal', 0.46, 'yellow'),
+    'plum': ('wisteria', 0.42, 'cream'),
+}
+
+
+def scarf_cat(L, m, v, stripe):
+    """round the neck, seen from the side and a little from the front: fuller below the chin"""
+    d = hewn('M8.600 13.600L12 15.800L17 18L22 18.200L27.400 16.400L31.400 13.200L33 16.600L32 20.400L28 23.600L22.400 25.400L16.400 24.800L11 22L7.600 18Z', 0.05, 0.3)
+    L.shape(d, m, v, form='dome', line=0.5, mottle=0.04)
+    k = L.mask(d)
+    for q in ('M10.400 15L10 21', 'M29.800 14.600L30.800 21.600', 'M18.400 18L17.600 25'):
+        inside(L, k, q, stripe, 0.8, 1.1, 0.85)
+    L.shape(hewn('M11.400 21.600L14.600 20.400L17 22.400L16 25.800L12.800 26.600L10.600 24.400Z', 0.05, 0.3), m, v - 0.08, form='dome', line=0.5)  # the knot
+    L.glow('M12 16.800L17 19L22 19.200L28 17.200L22 20.800L16 20.400Z', 0.8, 0.4, '#fff8e4', k)
+
+
+def scarf_pip(L, m, v, stripe):
+    """wound round the foot of the lantern, on top of the shell"""
+    d = hewn('M9.400 18.400L14 19.800L20 20.200L26 19.800L30.600 18.400L31.800 21L30 23.400L25 24.800L20 25.200L15 24.800L10 23.400L8.200 21Z', 0.05, 0.3)
+    L.shape(d, m, v, form='dome', line=0.5, mottle=0.04)
+    k = L.mask(d)
+    for q in ('M12.400 18.600L11.800 24.400', 'M20.200 19.600L20 25.600', 'M25 19.600L25.400 25.200'):
+        inside(L, k, q, stripe, 0.8, 1.1, 0.85)
+    L.shape(hewn('M27 20L30 18.800L32 20.800L31.200 23.800L28.400 24.400L26.400 22.600Z', 0.05, 0.3), m, v - 0.08, form='dome', line=0.5)
+
+
+def scarf_end(L, m, v, stripe):
+    """hangs from the knot at 20, 8, with a fringe"""
+    d = hewn('M17.600 8L22 7.600L23.200 13L24 19.600L17.600 20.200L17.200 14Z', 0.05, 0.3)
+    L.shape(d, m, v - 0.03, form='column', line=0.5, mottle=0.04)
+    k = L.mask(d)
+    for q in ('M16.600 12.400L24 11.800', 'M16.600 16.800L24.600 16.200'):
+        inside(L, k, q, stripe, 0.8, 1.2, 0.85)
+    L.stroke('M18.400 20L18.200 22.400M20.200 20L20.300 22.600M22 19.800L22.400 22.200M23.400 19.600L24.200 21.800', m, max(0.05, v - 0.2), 0.8, 1)
+
+
+for n, q in SCARVES.items():
+    for p, f in dict(cat=scarf_cat, pip=scarf_pip, end=scarf_end).items():
+        thing(f'c_scarf_{n}_{p}', 40, 40, None, False, 5, 1.16)(lambda L, f=f, q=q: f(L, *q))
 
 
 # ---------- the same crab as an icon, and the print of his claw ----------

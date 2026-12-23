@@ -384,9 +384,7 @@ const DAY = (() => {
     };
     go();
   }
-  const breakChain = () => {
-    chain++;
-  };
+  const breakChain = () => ++chain;
 
   /* what grows between two points of the coast: [kind, picked there before] */
   const finds = ([a, b]) => {
@@ -862,6 +860,7 @@ const DAY = (() => {
     const T = [
         ['log', 'Logbook'],
         ['asks', 'Questions'],
+        ['pets', 'Pets'],
         ...(state.harvest || state.hen?.k ? [['harvest', 'Harvest']] : []),
         ...(FISH.rod() ? [['fish', 'Fish']] : []),
         ...(host.errand.begun() ? [['finds', 'Finds']] : []),
@@ -886,9 +885,10 @@ const DAY = (() => {
       'journal',
       () => {
         const on = tab('journal', T);
-        return `<h2>${{ log: state.me?.boat ? `Logbook of the ${state.me.boat}` : 'Logbook', asks: 'Questions', harvest: 'Harvest book', fish: 'Fish book', finds: 'Found by small friends', album: 'Album', people: 'People' }[on]} ${tabs('journal', T)}</h2>${{ log, asks: host.story.page, finds: host.errand.page, album: host.sail.page, harvest, fish: FISH.page, people: host.people }[on]()}`;
+        return `<h2>${{ log: state.me?.boat ? `Logbook of the ${state.me.boat}` : 'Logbook', asks: 'Questions', harvest: 'Harvest book', fish: 'Fish book', finds: 'Found by small friends', album: 'Album', people: 'People', pets: 'Pets' }[on]} ${tabs('journal', T)}</h2>${{ log, asks: host.story.page, finds: host.errand.page, album: host.sail.page, harvest, fish: FISH.page, people: host.people, pets: host.company.page }[on]()}`;
       },
-      a => a === 'names' && host.opening.names(),
+      (a, k) =>
+        a === 'names' ? host.opening.names() : void (['come', 'go', 'scarf'].includes(a) && host.company.ask(a, k)),
     );
   }
   /* the one star on the screen: always something that can be done now */
@@ -1369,6 +1369,7 @@ const DAY = (() => {
     goal,
     sides,
     breakChain,
+    inChain: id => id === chain,
     ITEMS,
     ICONS,
     pic,

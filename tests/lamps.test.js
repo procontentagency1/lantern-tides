@@ -52,14 +52,15 @@ test(
         .filter(o => o.i === 'lantern')
         .map(o => o.x),
     );
-    ok(!after.includes(-220) && after.some(x => x < -220 && x > -300), 'the post stands somewhere else: ' + after);
+    /* near the edge of a narrow screen the picture comes along with the finger, so it may go a little further */
+    ok(!after.includes(-220) && after.some(x => x < -220 && x > -350), 'the post stands somewhere else: ' + after);
     ok(
       (await strings()).every((o, i) => o.x !== L[i].x || i === 2),
       'its strings came along',
     );
     /* without a second post there is nothing to hang from */
     await E(() => {
-      selectedThing = DECOR.list('deck').find(o => o.i === 'lantern' && o.x < -300);
+      selectedThing = DECOR.list('deck').find(o => o.i === 'lantern' && o.x === -360);
       $('dStore').onclick();
     });
     ok(

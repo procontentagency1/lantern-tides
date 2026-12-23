@@ -35,7 +35,19 @@ test(
       return { low, now, loose: [17, 18].map(RAFT.loose), s: RAFT.option().s };
     });
     ok(b.now < b.low - 6, 'the more is gone, the higher it floats: ' + JSON.stringify(b));
-    ok(b.loose.join() === 'true,false' && b.s === 'Stuck fast', 'six a day come loose; the rest says so');
+    ok(b.loose.join() === 'true,false' && b.s === 'Pull it free', 'six a day come loose; the rest says so');
+    /* a stuck one: one touch, three pulls. Two touches quickly one after the other: both are done */
+    await W(() => {
+      Object.assign(DAY.state.raft, { off: RAFT.LUMPS.map((k, i) => i).filter(i => i < 15), tugs: {} });
+      DAY.state.energy = 50;
+      player.x = RAFT.at(20) - 40;
+    });
+    await w.settle();
+    await w.tap(await W(() => RAFT.at(20)), 588);
+    await w.tap(await W(() => RAFT.at(16)), 588);
+    ok(await w.until(() => DAY.state.raft.off.includes(20) && DAY.state.raft.off.includes(16), null, 20000), 'two quick touches: he does both, one after the other'); // prettier-ignore
+    ok(await W(() => DAY.state.energy) === 46, 'three pulls for the stuck one, one for the loose one: ' + (await W(() => DAY.state.energy))); // prettier-ignore
+    await w.idle();
     /* over the wreck to an island in the west, and back */
     await W(() => {
       ship.x = 0;

@@ -214,6 +214,7 @@ Promise.all(FIRST.map(loadPicture))
       raft: RAFT,
       hen: HEN,
       cat: CAT,
+      company: COMPANY,
       opening: OPENING,
       errand: ERRAND,
       sail: SAIL,
