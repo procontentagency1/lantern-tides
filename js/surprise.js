@@ -126,9 +126,9 @@ const SURPRISE = (() => {
   let bow = 0,
     dropped = 0;
   const FROM = 14,
-    TO = 16.4;
+    TO = 15.8;
   const shown = () => S().pm === 'rainbow' && world.hour > FROM && world.hour < TO && !player.room;
-  const bowAt = () => [camera.x * 0.96 - 300, 470, Math.min(330, viewH * 0.62)]; // it stays with the sky, as the sun does
+  const bowAt = () => [camera.x * 0.96 + Math.min(560, viewW * 0.34), 470, Math.min(330, viewH * 0.62)]; // it stays with the sky, as the sun does
   function drawBow(c) {
     if (bow <= 0) return;
     const [x, y, R] = bowAt(),

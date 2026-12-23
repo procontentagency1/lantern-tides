@@ -247,6 +247,14 @@ A row may say `most`, how far it goes: two swings under one tree must not meet. 
 
 `js/friends.js`: `WHO` says what everybody loves, `SAYS` what they answer, `LEVEL` how many points it brings. The numbers are Stardew Valley's (`docs/PEOPLE.md`). With something in his hand, a touch on a person offers it (`FRIENDS.offer`). The four without hearts look at it and give it back (`KEEPS`), and so does Pip (`THINKS` in `js/pip.js`).
 
+`js/story.js`: a talk is a list of beats, `[who, words]`, `{ pick }`, or a function. While `STORY.talking` the clock (`DAY.tick`) and the feet stand still, and the key that ends a talk does nothing else. `CHAPTERS` are tried every step; at most one a day opens by itself, so an old voyage does not get them all at once. Only the shadow under the boat is free of that rule. Kept: `DAY.state.story = { did: { chapter: day }, told: { person: day } }`. `goal()` feeds the star once page 1 is done.
+
+`js/board.js`: `pin()` hangs two notes a day, drawn from the day's number, so the board is the same whenever one looks. A note asks only for what is in `DAY.state.had` (set by `DAY.give`; a voyage from before is seeded from its bag and dishes). `FRIENDS.offer` asks `BOARD.offer` first: a note is handed over before a gift or a greeting.
+
+`js/surprise.js`: `plan()` settles the day's two at dawn, also from the day's number: none within five days of the last time, never more than two quiet days. The rainbow is a sheet of its own at half resolution, and it stays with the sky.
+
+**Tests that need a quiet voyage** use `REPAIRED`: its chapters are told already. Without that, Penny's letter opens over the test.
+
 ## Going ashore
 
 `player.on` is `ship` or `land`, and only `ASHORE` (`js/ashore.js`) changes it. A docked boat that has stopped has a gangplank at the end that lies at a quay, the bow first (`ASHORE.plank()`). On land the boat and everything on it are out of the picture, the camera comes closer, and the sign of this place brings him home. If neither end reaches a short quay, the boat drifts on by itself until one does (`moor`). In a test: `await t.ashore()`, `await t.aboard()`.

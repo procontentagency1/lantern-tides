@@ -287,7 +287,11 @@ const FRIENDS = (() => {
     /* somebody has something to say: a heart in a bubble over the head */
     for (const q of PEOPLE.lives)
       if (telling(q)) {
-        const y = 440 + (1 - FOLK_ART[q.id].look.size) * 118 + (calm ? 0 : Math.sin(time * 2.4) * 2);
+        const y =
+          440 +
+          (1 - FOLK_ART[q.id].look.size) * 118 -
+          (Math.abs(q.x - player.x) < 90 ? 34 : 0) +
+          (calm ? 0 : Math.sin(time * 2.4) * 2); // over the sign, when he stands there
         c.fillStyle = '#fff6dc';
         c.strokeStyle = '#4a2c1f';
         c.lineWidth = 1.6;
@@ -328,6 +332,8 @@ const FRIENDS = (() => {
     rise,
     say,
     calls: () => PEOPLE.lives.some(telling),
+    /* one of them is right here: then Pip waits his turn */
+    calling: () => PEOPLE.lives.some(q => Math.abs(q.x - player.x) < 80 && telling(q)),
     update,
     draw,
     rec,

@@ -105,6 +105,14 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Captain dijual Tobi, Cottage dijual Marisol; tiga dari sepuluh tiap hari | Breakwater dan Fernwick belum punya toko. Pilihan yang berganti memberi alasan mampir besok |
 | Perabot baru langsung menggantikan yang lama kalau yang lama dipilih dulu | Tidak perlu membongkar kamar. Isi laci ikut pindah |
 | Barang di tangan warga hanya berganti di balik pintu | Tidak ada yang muncul dari udara |
+| Percakapan muncul di langit, bukan di bawah layar | Di HP papan di bawah menutupi kedua orang yang sedang bicara |
+| Jawaban di percakapan hanya mengubah kata, tidak pernah hasil | Tidak ada jawaban salah, jadi tidak perlu takut memilih |
+| Bab cerita terbuka karena apa yang sudah dilakukan, bukan tanggal, paling banyak satu sehari | Pemain lambat tidak ketinggalan. Simpanan lama tidak kebanjiran |
+| Tobi tidak pernah naik kapal; Otto yang mengangkut kompor | Jadi pertanyaan yang jawabannya ada di hati ke-2 Tobi |
+| Papan hanya meminta barang yang pernah dimiliki, dan catatan yang lewat hilang tanpa hukuman | Selalu bisa dipenuhi, tidak jadi kewajiban |
+| Permintaan papan memberi 150 poin hati | Lebih dari hadiah biasa, karena jarang dan harus dicari |
+| Warung Salma tutup jam 22:00 | Dia sekarang orang sungguhan yang juga pulang |
+| Pelangi berdiri di sisi lain dari matahari | Begitu di alam, dan tidak bertabrakan di gambar |
 | Kerusakan lambung dihapus | Menghukum, tidak menambah seru |
 | Bensin tetap ada, dibuat ringan | Memberi arti pada jarak tanpa membuat kesal |
 | Penumpang, gua, senjata, ternak, musim, memancing, menyelam, dan pet dipertahankan | Bagian paling seru. Halcyon jangan asal dipangkas |

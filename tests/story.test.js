@@ -233,7 +233,7 @@ test(
     ok(
       await E(() => {
         const R = Math.min(330, viewH * 0.62) * 0.92;
-        return SURPRISE.touchBow(camera.x * 0.96 - 300, 470 - R);
+        return SURPRISE.touchBow(camera.x * 0.96 + Math.min(560, viewW * 0.34), 470 - R);
       }),
       'a rainbow answers a touch',
     );

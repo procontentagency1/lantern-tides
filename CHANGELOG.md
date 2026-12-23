@@ -4,6 +4,14 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **The story of the first seven days, first half.** Something large passes under the boat. Penny leaves a letter. Pip drags in half a map with a key. Salma has heard somebody sing under a cliff. What nobody can answer yet stands on a new page of the logbook, **Questions**.
+- **Real talks.** A sign with a face; touch anywhere to go on, and now and then choose an answer. The clock waits meanwhile.
+- **Two people more:** Salma, now behind her own stall and out and about before it opens, and Mira from the upturned boat, who knows every animal in the harbor. More than fifty new lines, six new talks between neighbours.
+- **A heart over somebody's head** means they would like to talk. At two hearts Marisol, Tobi, Salma, and Mira each tell what they have carried about for a long time. It stays on their card.
+- **The notice board works.** Two notes a day, each stays three days, and they ask only for what you have had before. Bring it to whoever wrote it: half as much again as Marisol pays, and hearts.
+- **Six surprises** in the morning or later in the day: mushrooms between the boards, a present from the gull, Pip in the soup pot, a bottle with a letter, a rainbow that answers a touch, and dolphins that want a race.
+- Tobi no longer comes aboard to mend the kitchen. Otto carries the parts, and there is a reason for it.
+- Salma's stall closes at ten in the evening.
 - **A little park at the east end of Lantern Harbor.** A rose arch, an old wisteria, a white fence, and lupins. Everything in it can be used, and the townspeople use it too.
 - **Two swings** under the wisteria. Bas and Kiki swing after lunch; touch them and he gives them a push.
 - **A ship on dry land.** Up the ladder, take the wheel, call out, down the slide. With Bas or Kiki on board he is made crew.

@@ -25,7 +25,8 @@ test(
     ok((await E(() => game.player.x)) < (await X(742)), 'and no way leads past it');
     await tap(await X(676), 560, true);
     await idle();
-    for (let i = 0; i < 2; i++) {
+    /* on a narrow screen the step towards it can already be a pull */
+    for (let i = 0; i < 2 && !(await E(() => DAY.state.axe)); i++) {
       await tap(await X(676), 560, true);
       await wait(520);
       await shot('heave');

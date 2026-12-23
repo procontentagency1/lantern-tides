@@ -28,7 +28,7 @@
 | **Rilis 1b: turun ke darat** | 🔨 1b1 **live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP |
 | **Rilis 1b2: Gullrest, kapak, tas, hadiah, hati** ✅ | Selesai dibangun 23 Des 2026, di cabang `claude/living-town`, belum di situs |
 | **Rilis 1b3: kota untuk bersantai** ✅ | Selesai dibangun 23 Des 2026, di cabang `claude/living-town`, belum di situs |
-| **Rilis 1c: cerita hari 1–7** | 🔨 1c1 sedang dibangun. Lembarnya di bawah |
+| **Rilis 1c: cerita hari 1–7** | 🔨 1c1 selesai dibangun 23 Des 2026, di cabang. 1c2 berikutnya. Lembarnya di bawah |
 | **Rilis 1b1b: gerakan dan Sail here** | ✅ **Live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP |
 | **Rilis 1b1c: kota hidup** | 🔨 Selesai dibangun 23 Desember 2026. Menunggu Ardy menilai gambar dan kalimatnya, belum live |
 | **Rilis 1b1d: masuk ke bangunan** | 🔨 Selesai dibangun 23 Desember 2026: toko Marisol dan bengkel Tobi, berbelanja di dalam. Belum live |
@@ -406,7 +406,7 @@ Disetujui lewat urutan babak 1 dan perintah Ardy, 23 Desember 2026, untuk terus 
 
 | Hal | Isinya |
 |---|---|
-| **Percakapan** (`js/story.js`) | Kotak bicara di bawah layar dengan wajah, nama, dan kadang dua jawaban. Jawaban hanya mengubah kata. Waktu berhenti selama bicara |
+| **Percakapan** (`js/story.js`) | Papan bicara di langit dengan wajah, nama, dan kadang dua jawaban. Jawaban hanya mengubah kata. Waktu berhenti selama bicara |
 | **Bab cerita** | Bayangan di bawah kapal saat pertama berlayar · surat Penny di pagi ke-2 · setengah peta dari Pip · nyanyian di bawah tebing, dari Salma |
 | **Pertanyaan** | Halaman baru di Logbook: apa yang belum terjawab, dan jawaban yang sudah ditemukan |
 | **Papan permintaan** (`js/board.js`) | Dua catatan sehari, masing-masing bertahan tiga hari. Hanya barang yang pernah kamu punya. Diantar langsung ke orangnya: 1,5 kali harga, dan 150 poin hati |

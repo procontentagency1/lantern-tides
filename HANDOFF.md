@@ -38,7 +38,9 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
 - [ ] **1b3, a town to relax in** (sheet in `docs/PLAN.md`), built: `js/park.js`, `art/kit/park.py`, `tests/park.test.js`, documents, sandbox. Still to do:
   - [ ] `npm run art:pack` once more (only the picture of the play ship was repainted alone after the last pack, so its fingerprint is old), then `npm run art:guard`
   - [ ] `node tests/run.js park life brush structure`, then `node tests/card.js` (new scene 'in the park'), then the whole suite, for 1b2 as well
-- [ ] **1c** (`docs/PLAN.md`): the story of days 1 to 7, request board, surprises, Shell Islet, full moon market, the inside of Wren's hut
+- [x] **1c1** (sheet in `docs/PLAN.md`): `js/story.js`, `js/board.js`, `js/surprise.js`, Salma and Mira, `tests/story.test.js`, sandbox, documents
+- [ ] **1c2**: Shell Islet painted anew (frees room in `img/`, which is at 5.997 of 6 MB), the inside of Wren's hut, full moon market, the light from the sea
+- [ ] the whole suite on 1c1, 1b2, and 1b3 together (the run on 1b3 alone: 78 of 84; five of the other six passed when run alone, `isle small` needed a repair of the test itself)
 - [ ] **2a**: write its sheet first, then fishing, Pell, the contest, the Breakwater painted anew
 - [ ] Then tell Ardy plainly what is done and what was not checked, with pictures, and ask about `main`
 - Waiting for Ardy, blocking nothing: lines that touch faith (`HOPES` in `js/sky.js` too), judging the earlier releases on the phone

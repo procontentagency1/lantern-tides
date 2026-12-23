@@ -45,7 +45,7 @@ function nearbyAction() {
     return o && { x: player.x, y: player.y, ...o };
   }
   if (PIP.showing) return null;
-  const small = PIP.option() || PIP.giftNear() || SURPRISE.option();
+  const small = (!FRIENDS.calling() && PIP.option()) || PIP.giftNear() || SURPRISE.option();
   if (small) return small;
   const way = player.on === 'land' || player.ground ? ASHORE.option() : null;
   if (player.on === 'land') {

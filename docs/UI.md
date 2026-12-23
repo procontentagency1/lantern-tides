@@ -136,3 +136,10 @@ The sheets are `tests/out/ui_<device>.png`. Look at all three after any change h
 
 - The belt with eight places (release 1b) has to fit these rules: small, at the bottom, and away when nothing in it can be used.
 - Whether the bag should sit at the bottom right, nearer to the thumb. It would lie where people tap to walk, so it is at the top for now.
+
+## Talks and the board
+
+- A talk is a sign at the top of the screen, never at the foot: the two who talk stay in sight. Everything else on the screen steps back.
+- A touch anywhere goes on. An answer has to be touched itself; the first one has the focus for the keyboard.
+- A white bubble with a heart over somebody's head means: a talk is waiting. It moves up when the hero's own sign needs the room.
+- Notes on the board are paper with a pin, one rule each: what, how much, how long, and where that person is now.

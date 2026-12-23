@@ -106,7 +106,7 @@ Delapan orang di kota sekarang sudah punya badan dan baju. Usulannya:
 | Anak kecil | **Bas**. Kiki dibuat dari satu baris baru |
 | Kuli, penjual bunga, juru tulis, tamu warung teh | **Tetangga**: Otto, Ivy, Percy, Rosa. Punya nama, jadwal, dan sekitar 15 kalimat. Tanpa hati dulu |
 
-Salma dan Mira belum punya badan. Keduanya dibuat dari resep yang sama.
+Salma dan Mira punya badan, rumah, dan jadwal sejak 1c1. Adegan hati ke-2 keempatnya ada di `HEARTS` (`js/story.js`).
 
 ## 5. Contoh kalimat untuk dinilai
 
