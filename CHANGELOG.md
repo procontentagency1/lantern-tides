@@ -9,6 +9,7 @@ Newest first. Add an entry in the same commit as the change: what the player not
 - **Pip is found, not given.** The old pot is empty now and has a name scratched inside. Whose it is, Shell Islet answers around the sixth day. Whoever has Pip already keeps him.
 - **One friend comes along at a time.** Ask one to follow, and the other goes home.
 - **Longer goals, folded.** Under the star hangs a small sign, "2 more": one thing for the week, one for the season. A touch opens it, another folds it away, and the choice is remembered.
+- Fixed: on older phones pigeons, fish, and what drifts by were black boxes. Their graphics cards take no picture wider than 4096 dots, and two of ours are wider. Such a picture is now handed over in pieces; and where memory runs out, a picture is shown a little softer instead of black.
 - **A Puffhen.** From day 8 Tobi builds a coop on the raft for 500 coins and six driftwood. Mira gives you the first hen at a special price: choose one of three, each with her own ways, and name her. Pet her in the morning, and tomorrow an egg is hidden somewhere on the raft or the deck; when you pet her, she cannot help looking at the place. An egg you do not find waits in the nest. With two hearts she comes running, with five there are sometimes two eggs.
 - **The churn** beside the coop makes custard of up to three eggs, in three hours.
 - **Three more spring crops:** moonbeans, which leave the bed better than they found it; coral cauliflower, slow and worth it; and pearlberries, which no shop sells.

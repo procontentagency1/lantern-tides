@@ -5,7 +5,7 @@
    and gradients that run straight down. The fine one (GLASS.figure) paints the hero: any outline, bent or hollow, any clip, any gradient, with edges
    as soft as those of a canvas. Neither can write; words stay on a small canvas of their own.
    GLASS is null where there is no card, or where the page may not read its own pictures (opened by double-click). js/stage.js then goes the old way.
-   ?gl=off in the address turns it off, ?gl=on asks for it even where the card is only imitated (tests). */
+   ?gl=off in the address turns it off, ?gl=on asks for it even where the card is only imitated (tests), ?glmax=2048 imitates an old card. */
 'use strict';
 const wantGl = new URLSearchParams(location.search).get('gl');
 /* 'glass': the card paints. 'paper': there is a card, but it may not read our pictures. 'film': no card at all */
@@ -71,6 +71,7 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
     buffer,
     samplers,
     textures = new WeakMap(),
+    parts = new WeakMap(), // pictures too large for this card, in pieces
     layers = {},
     blank,
     lost = false,
@@ -124,8 +125,9 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     gl.disable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
-    limit = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+    limit = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), +new URLSearchParams(location.search).get('glmax') || 1e9);
     textures = new WeakMap();
+    parts = new WeakMap();
     layers = {};
     gl.bindTexture(gl.TEXTURE_2D, (blank = gl.createTexture()));
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
@@ -152,6 +154,8 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
     if (q && q.v === im.v) return q;
     if (!q) textures.set(im, (q = { tex: gl.createTexture() }));
     gl.bindTexture(gl.TEXTURE_2D, q.tex);
+    const drawn = im instanceof HTMLImageElement || !!im.piece;
+    if (drawn) while (gl.getError() && !gl.isContextLost()); // what went wrong before is not the fault of this one
     if (q.w === im.width && q.h === im.height)
       gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, from);
     else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, from);
@@ -159,10 +163,58 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
     q.h = im.height;
     q.v = im.v;
     /* smaller copies only of what was drawn by hand; a canvas already has the size it is shown in */
-    q.mip = im instanceof HTMLImageElement;
-    if (q.mip) gl.generateMipmap(gl.TEXTURE_2D);
+    q.mip = drawn;
+    if (q.mip) {
+      /* a card short of memory refuses, and would then show black: half the size is better than nothing */
+      for (let k = 2; k <= 8 && gl.getError() === gl.OUT_OF_MEMORY; k *= 2) {
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.ceil(im.width / k));
+        c.height = Math.max(1, Math.ceil(im.height / k));
+        c.getContext('2d').drawImage(from, 0, 0, c.width, c.height);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+      }
+      gl.generateMipmap(gl.TEXTURE_2D);
+    }
+    GLASS_COUNT.largest = Math.max(GLASS_COUNT.largest || 0, im.width, im.height);
     GLASS_COUNT.uploads++;
     return q;
+  }
+
+  /* Many older phones take no picture wider or higher than 4096 and show black instead. Such a picture is cut into pieces that overlap by LAP, so that
+     anything small lies whole in one of them. Gives [[piece, source x, y, w, h, place x, y, w, h] …] for one drawImage */
+  const LAP = 512;
+  function inPieces(im, sx, sy, sw, sh, x, y, w, h) {
+    let P = parts.get(im);
+    if (!P) parts.set(im, (P = new Map()));
+    /* where to cut one direction: [start of the piece, from, to] */
+    const cuts = (a, len, all) => {
+      if (all <= limit) return [[0, a, a + len]];
+      const L = [],
+        step = limit - LAP;
+      for (let p = a; p < a + len - 1e-6; ) {
+        const o = Math.max(0, Math.floor(p / step)) * step,
+          e = Math.min(a + len, o + limit);
+        L.push([o, p, e]);
+        p = e;
+      }
+      return L;
+    };
+    const out = [];
+    for (const [oy, y0, y1] of cuts(sy, sh, im.height))
+      for (const [ox, x0, x1] of cuts(sx, sw, im.width)) {
+        const key = ox + ' ' + oy;
+        let c = P.get(key);
+        if (!c) {
+          c = document.createElement('canvas');
+          c.width = Math.min(limit, im.width - ox);
+          c.height = Math.min(limit, im.height - oy);
+          c.getContext('2d').drawImage(im, -ox, -oy);
+          c.piece = true;
+          P.set(key, c);
+        }
+        out.push([c, x0 - ox, y0 - oy, x1 - x0, y1 - y0, x + ((x0 - sx) / sw) * w, y + ((y0 - sy) / sh) * h, ((x1 - x0) / sw) * w, ((y1 - y0) / sh) * h]); // prettier-ignore
+      }
+    return out;
   }
 
   /* ---------- the brush ---------- */
@@ -431,6 +483,10 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
       const M = this.m;
       if (unseen(M[0] * x + M[2] * y + M[4], M[1] * x + M[3] * y + M[5], M[0] * w, M[1] * w, M[2] * h, M[3] * h))
         return;
+      if (!im.layer && (im.width > limit || im.height > limit)) {
+        for (const p of inPieces(im, sx, sy, sw, sh, x, y, w, h)) this.drawImage(...p);
+        return;
+      }
       room();
       const q = textureOf(im);
       run(q.tex, q.mip && this.imageSmoothingQuality !== 'low', 0, pen.guard, !target.fine && !this.wash);
@@ -1172,9 +1228,27 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
     figure,
     paint,
     /* from: the same picture, unpacked beforehand on another thread, so the game does not wait for it */
-    load: (im, from) => lost || void textureOf(im, from),
+    load(im, from) {
+      if (lost) return;
+      if (im.width <= limit && im.height <= limit) return void textureOf(im, from);
+      for (const [p] of inPieces(im, 0, 0, im.width, im.height, 0, 0, 1, 1)) textureOf(p);
+    },
     /* after a loss every layer is empty */
     layers: () => layers,
+    limit: () => limit,
+    /* for tests: the dots of one piece of a picture, as this card paints it, from the top */
+    proof(im, x, y, w, h) {
+      paint(w, h, c => {
+        c.fillStyle = '#fff';
+        c.fillRect(0, 0, w, h);
+        c.drawImage(im, x, y, w, h, 0, 0, w, h);
+      });
+      const up = new Uint8Array(w * h * 4),
+        d = new Uint8Array(w * h * 4);
+      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, up);
+      for (let i = 0; i < h; i++) d.set(up.subarray(i * w * 4, (i + 1) * w * 4), (h - 1 - i) * w * 4);
+      return d;
+    },
   };
 })();
 /* for the speed test and the tests: what the card was asked for since somebody last set it back to nothing */
