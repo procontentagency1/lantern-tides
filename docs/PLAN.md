@@ -834,6 +834,7 @@ Diukur di komputer kerja, 22 Desember 2026: **seluruh 115 lukisan 15 detik**, sa
 - **Wallpaper disimpan sebagai potongan motif kecil yang diulang,** bukan satu gambar penuh. Kalau penuh, 40 wallpaper memakan sekitar 2 MB. Seluruh `img/` sekarang 3 MB.
 - **Satu gambar untuk semua warna.** ✅ Terbukti di kit dan di browser, belum di HP. Berkasnya 4–5 kali gambar biasa, jadi hanya dipakai untuk benda yang memang bisa dicat.
 - **Ukuran berkas tidak boleh membatasi kualitas** (Ardy, 23 Desember 2026). Angka 6 MB di `tests/structure.test.js` hanya pengingat: kalau gambar yang bagus melewatinya, naikkan angkanya, jangan kecilkan gambarnya. Unduhan dipercepat dengan cara lain, mulai dari gambar yang dimuat sesuai tempat (2a+).
+- **Naiknya bertahap** (Ardy): paling banyak 1 MB tiap rilis, hanya kalau rilis itu membutuhkannya, dan alasannya ditulis di lembarnya. Sebelum menaikkan, pastikan gambarnya sudah efisien: dari kit, dipakai bersama, tidak ada yang tersimpan dua kali, dan yang lama sudah dihapus.
 - Yang tetap dijaga adalah **ringannya game saat dimainkan**: waktu menggambar dan memori gambar yang terbuka sekaligus (sekarang sekitar 132 MB). Tempat yang jauh tidak perlu ikut terbuka.
 
 ### Untuk pemain
