@@ -31,7 +31,7 @@ function frame(now) {
   const at = player.x + (player.on === 'ship' ? ship.x : 0);
   SOUND.mood({
     dt,
-    inside: !!player.room,
+    inside: !!(player.room || INDOORS.now()),
     speed: Math.abs(ship.v) / 330,
     night: nightNow(),
     shore: clamp(1.4 - Math.min(...PORTS.map(q => Math.max(q.quay[0] - at, at - q.quay[1], 0))) / 1200, 0, 1),
@@ -273,6 +273,7 @@ window.game = {
   WILD,
   SOUND,
   PEOPLE,
+  INDOORS,
   ROOMS,
   toShip,
   hookDrift,

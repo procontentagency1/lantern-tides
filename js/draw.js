@@ -145,6 +145,19 @@ STAGE.sheet('quay', {
     DAY.drawLand(c, L, R, time);
   },
 });
+/* inside a house in town (js/indoors.js) the room covers everything outside; the dark round it is painted with it */
+STAGE.sheet('indoors', {
+  flat: true,
+  opaque: true,
+  margin: 0.1,
+  where: () => (INDOORS.now() ? across(-FAR, FAR) : null),
+  key: () => INDOORS.now().n,
+  paint(c, L, U, R, B) {
+    c.fillStyle = '#1b1626';
+    c.fillRect(L, U, R - L, B - U);
+    INDOORS.draw(c);
+  },
+});
 /* everyone on the quay, each on a sheet of his own like the hero, painted more often while he moves */
 for (const [i, q] of PEOPLE.lives.entries())
   STAGE.sheet('folk-' + q.id, {
@@ -161,6 +174,22 @@ for (const [i, q] of PEOPLE.lives.entries())
     pace: () => (player.on === 'land' ? 1 : 2), // seen from the boat they are small
     paint: c => PEOPLE.draw(c, q),
   });
+/* inside a house in town: a counter hides whoever stands behind it */
+STAGE.sheet('counter', {
+  flat: true,
+  where() {
+    const r = INDOORS.now();
+    if (!r) return null;
+    const [x, y, w, h] = INDOORS.front(r).box;
+    return { x0: x - 2, y0: y - 2, x1: x + w + 2, y1: y + h + 2, dx: x, dy: y };
+  },
+  key: () => INDOORS.now().n,
+  paint(c) {
+    const { img, box } = INDOORS.front(INDOORS.now());
+    c.drawImage(img, ...box);
+  },
+});
+
 /* ---------- water ---------- */
 /* a harbour is mirrored where it stands; without one only the hills are mirrored, and they move with the camera */
 STAGE.sheet('sea', {
@@ -673,6 +702,7 @@ function paintLight(c, L, U, R, B) {
   c.fillStyle = `rgb(${day.map(Math.round)})`;
   c.fillRect(L, U, R - L, B - U);
   AIR.cutLight(c, night, L, R);
+  const room = INDOORS.now();
   const pool = (x, y, rx, ry, a) => {
       if (a < 0.01 || x + rx < L || x - rx > R) return;
       c.globalAlpha = a;
@@ -682,6 +712,20 @@ function paintLight(c, L, U, R, B) {
       pool(x, y, r, r, a * 0.9);
       if (x > ex && x < ey) bulbs.push([x, y, a, aboard]);
     };
+  if (room) {
+    /* evening in a room: its lamp burns, and the corners stay dim */
+    c.globalAlpha = Math.min(1, n * 1.3);
+    c.fillStyle = '#a98d8f';
+    c.fillRect(L, U, R - L, B - U);
+    c.globalAlpha = (day[2] < 250 ? 1 : 0) * (1 - Math.min(1, n * 1.3));
+    c.fillStyle = '#fff4e2';
+    c.fillRect(L, U, R - L, B - U);
+    const q = INDOORS.frame(room),
+      [x, y, reach] = room.lamp;
+    pool(q.x + x, q.y + y + 40, reach * 1.6, reach * 1.05, n * 0.95);
+    bulbs.push([q.x + x, q.y + y, n, false]);
+    return;
+  }
   const aboat = player.on === 'ship'; // ashore the boat is out of the picture, and so are its lamps
   let aboard = aboat;
   for (const r of aboat ? ship.rooms : []) {
@@ -851,6 +895,12 @@ STAGE.sheet('gleam', {
   },
 });
 
+/* inside a house in town nothing of the world outside is painted */
+for (const q of STAGE.sheets)
+  if (!/^(indoors|counter|folk-.*|hero-land|pip-land|bits-?.*|light|halos-land|game)$/.test(q.name) && q.where) {
+    const f = q.where;
+    q.where = V => (INDOORS.now() ? null : f(V));
+  }
 /* on land the boat is out of the picture */
 for (const q of STAGE.sheets)
   if (/^(boat|boatmirror|ondeck|gangplank|doors|flag|pip-deck|front\d+|foam|wake|drift)$/.test(q.name)) {

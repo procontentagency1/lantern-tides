@@ -17,6 +17,7 @@
 - **On GitHub since 22 December 2026**, under its new name. The working title was Rumah Perahu; saves still use the key `rumah-perahu-1`, on purpose.
 - **Arms and hands are redone** (22 December 2026, after Ardy found holding and folding unnatural): a true elbow in the sleeve, a hand that closes, things held by one hand. `docs/ART.md`, "Movement". Tested, live since 22 December 2026. The rest of the gestures followed in 1b1b.
 - **1b1c, the living town, is built** (23 December 2026), not pushed: `js/town-life.js`, `js/town-talk.js`, `js/people.js`; `docs/CODE.md`, "People and gestures". In the sandbox: "The town wakes up", "Evening in town". Waiting for Ardy: his word on the lines (about 12 a person now, the rest after it) and on pushing. Then 1b1d, the insides of two buildings.
+- **1b1d, the insides of two houses, is built** (23 December 2026), not pushed: `js/indoors.js`, `art/kit/indoors.py`; `docs/CODE.md`, "Inside the houses of a town". In the sandbox: "Marisol’s shop, inside" and "Tobi’s workshop, inside".
 - **1b1b is live** since 22 December 2026: "Sail here" on the sea map (`js/voyage.js`; `docs/CODE.md`, "Sailing"), the buoy and the shining anchor (repainted after Ardy found the flag ugly; that part is not live yet), and the last gestures. Not judged on the phone yet.
 
 ## Next
@@ -76,7 +77,7 @@ Prompts Ardy can paste into any AI:
 - Curtains do not sway yet; vines and flag do. All pictures together take about 132 MB of memory once open (74 before the new boat, 106 before the new town); not tried on a phone with little memory.
 - Fernwick, the Breakwater, and Shell Islet still show the original picture, with its seams, and the people at Fernwick are painted into it. Seen from land, one and a half times as large, that is plain. Each is painted anew in its own release.
 - The harbour costs more than the open sea: about 5 ms of work a picture instead of 3, with an imitated card. Not measured on a phone.
-- Townspeople stand where they are: no walks, no daily round yet. Mira's house, the Guild, and the other doors do not open.
+- Mira's house, the Guild, the tea house, and the homes cannot be entered yet (1c and 2b). Inside a house nobody walks about, except the seller coming in.
 - Workshop and Storeroom are free in Arrange. In the design they are earned.
 - Only Tobi, Marisol, and Salma have something to say beyond one line.
 - The big picture sources in `art/sources/` belong to Ardy's reference. Check the rights before any commercial use.

@@ -26,7 +26,8 @@ const TOWN = (() => {
       say(BEHIND[house].find(([id]) => !id || PEOPLE.home(house, id))[1], x);
     },
     knock = (x, house) => ({ x, s: 'Knock', f: () => behind(house, x) }),
-    shopOpen = () => world.hour >= SHOP_HOURS[0] && world.hour < SHOP_HOURS[1],
+    /* one that can be entered: what the sign says depends on the hour */
+    house = (x, n) => ({ x, get now() { return INDOORS.outside(n); } }), // prettier-ignore
     look = (x, name, s) => ({ x, s: name, f: () => say(s, x) });
   let swing = 0, // the handle of the pump
     guest = 0; // someone at Mira's window
@@ -121,10 +122,10 @@ const TOWN = (() => {
     MIRA = 968;
   /* where one stands, what the sign says, what happens. act: the movement of the hero; from: he faces right (1) or left (-1) */
   const SPOTS = [
-    knock(-555, 'netloft'),
+    house(-555, 'netloft'),
     knock(-299, 'tall'),
     look(-135, 'Look over the gate', 'Lemon trees, and a path that climbs the hill.'),
-    { x: 234, get s() { return shopOpen() ? 'Go in to Marisol' : 'Knock'; }, f: () => (shopOpen() ? DAY.people.marisol() : behind('marisol', 234)) }, // prettier-ignore
+    house(234, 'marisol'),
     look(352, 'Look up the steps', 'Ninety-one steps to the upper town. They are being mended.'),
     knock(470, 'post'),
     { x: 648, s: 'Read the notice board', f: () => (SOUND.play('page'), say('“Lost: one mitten, the left one.” Nothing else today.', 652)) }, // prettier-ignore
@@ -150,7 +151,8 @@ const TOWN = (() => {
   }
   /* what E would do on this spot */
   function option(x) {
-    const o = SPOTS.filter(o => Math.abs(o.x - x) < 22).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
+    const p = SPOTS.filter(o => Math.abs(o.x - x) < 22).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0],
+      o = p?.now ? { x: p.x, ...p.now } : p;
     return (
       o && {
         s: o.s,
@@ -339,7 +341,6 @@ const TOWN = (() => {
     GROUND,
     doors,
     drawLeaf,
-    shopOpen,
     BIRDS,
     SPOTS,
   };

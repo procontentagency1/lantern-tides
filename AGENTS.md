@@ -62,6 +62,7 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `hero.js` | The jointed figure and every movement: `makeFigure(ART)`, `HERO` |
 | `town-life.js`, `town-talk.js` | Data only: who lives where and does what at which hour (`ROUTINE`), and what they say (`LINES`, `DUETS`) |
 | `wardrobe.js`, `people.js` | `WARDROBE`: hair, hats, and clothes on the hero's joints. `PEOPLE`: everyone on the quays, alive |
+| `indoors.js` | `INDOORS`: inside the houses of a town, where one trades |
 | `ashore.js`, `town.js` | `ASHORE`: the gangplank, land and back. `TOWN`: a town of the kit, and what answers on its square |
 | `decor.js` | `DECOR`: every thing in rooms and on deck, how it is placed, what it does |
 | `day.js` | `DAY`: the day, energy, coins, beds, cooking, people, shops, goals, logbook |

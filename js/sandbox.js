@@ -49,6 +49,8 @@ const PLACES = () => {
     'Lantern Harbor': {
       marisol: { n: 'Marisol', land: 160, dock: 0 },
       tobi: { n: 'Tobi', land: 370, dock: 0 },
+      shop: { n: 'Marisol’s shop, inside', land: 40236, dock: 0 },
+      shed: { n: 'Tobi’s workshop, inside', land: 42390, dock: 0 },
       square: { n: 'The square', land: 780, dock: 0 },
       guild: { n: 'Beacon Guild', land: 1505, dock: 0 },
       salma: { n: 'Salma’s stall', land: DAY.STALL.x, dock: 0 },

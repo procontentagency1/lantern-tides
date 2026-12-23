@@ -65,7 +65,16 @@ function moveCamera(dt, snap) {
     tx = ship.x + 800;
     ty = 449;
   } // opening shot = the picture
-  else if (player.on === 'land') {
+  else if (INDOORS.now()) {
+    // a room in town, like a room on the boat
+    const q = INDOORS.frame(INDOORS.now()),
+      top = small ? 8 : $('hud').offsetHeight + 18,
+      css = Math.min((innerHeight - top - 8) / (q.h + 8), Math.max(innerWidth / (q.w + 24), innerWidth / 300), 3),
+      half = innerWidth / css / 2;
+    z = (css * px0) / s0;
+    tx = half * 2 >= q.w ? q.x + q.w / 2 : clamp(player.x + player.dir * 20, q.x + half - 10, q.x + q.w - half + 10);
+    ty = q.y + q.h / 2 - (top - 8) / 2 / css;
+  } else if (player.on === 'land') {
     // the place fills the screen, and one strip of water lies below
     z = Math.min(1.55, fit(520)) * userZoom;
     z = Math.max(z, fit(2600));

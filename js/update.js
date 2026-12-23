@@ -23,6 +23,7 @@ function update(dt) {
   /* ship */
   ASHORE.update(dt);
   TOWN.update(dt);
+  INDOORS.update(dt);
   PEOPLE.update(dt);
   VOYAGE.update();
   ship.v += clamp(ship.thr * 330 - ship.v, -dt * 95, dt * 95);
@@ -286,9 +287,11 @@ function update(dt) {
   } else {
     if (player.y >= DECK) landOn(DECK);
     else player.ground = false;
-    const q =
-      quayAt(player.x) ||
-      PORTS.reduce((a, b) => (Math.abs(portX(a) - player.x) < Math.abs(portX(b) - player.x) ? a : b));
+    const room = INDOORS.now(),
+      q = room
+        ? { quay: [room.x0 + 12, room.x1 - 12] }
+        : quayAt(player.x) ||
+          PORTS.reduce((a, b) => (Math.abs(portX(a) - player.x) < Math.abs(portX(b) - player.x) ? a : b));
     player.x = clamp(player.x, q.quay[0] + 14, q.quay[1] - 14);
   }
   if (

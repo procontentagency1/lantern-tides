@@ -4,6 +4,9 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Go inside.** Marisol's shop and Tobi's workshop open their doors. He walks on to the counter by himself; Marisol comes in behind him if she was out. Buying, selling, and gifts happen at her counter, from seven to seven.
+- **Tobi sells wood and scrap metal** in his workshop, until eight. When he is out, take what you need and leave the coins in the tin.
+- Whoever is in the shop at that hour is seen there and can be talked to. Fruit, seed drawers, the plan on the wall, and half a raft answer a touch.
 - **The living town.** Nine people with names, houses, and a day of their own: Marisol sweeps before she opens, Tobi mends the old steps, Otto carries crates, Ivy waters the pots, Percy keeps the Guild, Rosa pours tea, Edda walks at three, and the twins Bas and Kiki run after pigeons. At ten in the evening everyone is home.
 - **Doors open.** The leaf swings, they step inside, and it falls shut behind them.
 - **They talk.** One touch, one short line that fits the hour, the place, and what you have done. Two a day, then a nod. When two of them meet they talk to each other. Words hang over whoever speaks and go with him.

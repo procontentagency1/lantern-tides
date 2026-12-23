@@ -39,6 +39,7 @@ The numbers live in `art/kit/style.py`: 45 materials, the light, line, and shado
 | `boat.py` | The boat from outside, made of those parts: one `@part` for each room front, roof, edge, vine, hull, mast, and flag. `python3 art/kit/boat.py out.png roof_kitchen` shows one |
 | `signs.py` | The interface: icons, frames, buttons, the watch, the sea map (`docs/UI.md`) |
 | `inside.py`, `outside.py` | The empty rooms; stall, tarp, crate, boards, clouds, the moon, water plants |
+| `indoors.py` | Rooms inside the town's houses: a row like in `rooms.py`, what stands along the wall, and the counter as a picture of its own |
 | `catalogue.py` | Loads all recipes |
 | `pack.py` | **Paints everything and puts it into the game** |
 | `pictures.py` | Small paintings to hang: a scene, a subject, a frame |

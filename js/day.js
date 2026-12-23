@@ -404,40 +404,45 @@ const DAY = (() => {
       },
     );
   }
-  function market(who) {
+  /* alone: the seller is out, and the tin takes the coins. at: which side is open first */
+  function market(who, { alone = false, at = '' } = {}) {
     const salma = who === 'salma',
+      tobi = who === 'tobi',
       price = k => Math.round(ITEMS[k].sell * (salma ? 1.25 : 1)),
       goods = () => sellable().filter(k => !salma || ITEMS[k].dish),
       T = () =>
-        salma
-          ? [
-              ['sell', 'Sell dishes'],
-              ['eat', 'Supper'],
-            ]
-          : goods().length
+        tobi
+          ? [['buy', 'Wood and scrap']]
+          : salma
             ? [
-                ['sell', 'Sell'],
-                ['buy', 'Seeds'],
+                ['sell', 'Sell dishes'],
+                ['eat', 'Supper'],
               ]
-            : [
-                ['buy', 'Seeds'],
-                ['sell', 'Sell'],
-              ];
+            : goods().length
+              ? [
+                  ['sell', 'Sell'],
+                  ['buy', 'Seeds'],
+                ]
+              : [
+                  ['buy', 'Seeds'],
+                  ['sell', 'Sell'],
+                ];
     delete chosen[who + ' tab']; // every visit opens on what is most useful now
+    if (at) chosen[who + ' tab'] = at;
     const first = T(),
       /* the story first; else what she has to say today, one line for the whole visit */
-      story = !salma && state.kitchen === 3 && !state.gift,
-      said = !salma && !story && host.line('marisol');
+      story = who === 'marisol' && state.kitchen === 3 && !state.gift,
+      said = alone ? 'Out. Take what you need. Coins in the tin. T.' : !salma && !story && host.line(who);
     panel(
       who,
       () => {
         const on = tab(who, first),
-          gift = !salma && state.kitchen === 3 && !state.gift && has(FAVOURITE);
+          gift = story && has(FAVOURITE);
         const say = salma
           ? 'Nobody sails home hungry while my lamps are lit.'
           : story
             ? 'You fixed the kitchen! I love mushroom stew, just so you know. Mushrooms grow on Fernwick.'
-            : said || 'Back again? Good. What have you got for me?';
+            : said || (tobi ? 'Hm. Good wood today.' : 'Back again? Good. What have you got for me?');
         const body =
           on === 'sell'
             ? goods().length
@@ -461,17 +466,19 @@ const DAY = (() => {
               : shelf(
                   who,
                   Object.keys(ITEMS)
-                    .filter(k => ITEMS[k].seed)
+                    .filter(k => (tobi ? k === 'wood' || k === 'scrap' : ITEMS[k].seed))
                     .map(k => ({ ...count(k), dim: state.coins < ITEMS[k].buy })),
                   k =>
                     about(
                       k,
-                      `Ripe after ${CROPS[ITEMS[k].seed]} watered nights · sells for ${ITEMS[ITEMS[k].seed].sell}`,
+                      tobi
+                        ? `${has(k)} in your bag`
+                        : `Ripe after ${CROPS[ITEMS[k].seed]} watered nights · sells for ${ITEMS[ITEMS[k].seed].sell}`,
                       btn('buy ' + k, `Buy · ${ITEMS[k].buy}`, state.coins < ITEMS[k].buy, true) +
                         (state.coins >= ITEMS[k].buy * 5 ? btn('buyfive ' + k, `Five · ${ITEMS[k].buy * 5}`) : ''),
                     ),
                 );
-        return `<h2>${salma ? 'Salma’s night stall' : 'Marisol’s'} ${tabs(who, first)}${coins(state.coins)}</h2>${
+        return `<h2>${salma ? 'Salma’s night stall' : tobi ? 'Tobi’s workshop' : 'Marisol’s'} ${tabs(who, first)}${coins(state.coins)}</h2>${
           gift
             ? `<div class="job line"><div class="now">${icon(FAVOURITE, 34)}Her favourite dish is in your bag.</div><div class="do">${btn('gift', 'Give her the stew', false, true)}</div></div>`
             : `<p class="quote">“${say}”</p>`
@@ -959,7 +966,7 @@ const DAY = (() => {
     if (state.kitchen === 2) return { s: 'Pull off the tarp', act: 'haul', f: () => unveil(r) };
     return null;
   };
-  const people = { marisol: () => market('marisol'), tobi };
+  const people = { marisol: at => market('marisol', { at }), tobi, trade: (who, alone) => market(who, { alone }) };
   const landOption = x => {
     if (state.page && Math.abs(x - STALL.x) < 60)
       return {

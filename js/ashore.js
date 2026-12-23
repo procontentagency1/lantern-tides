@@ -147,5 +147,5 @@ const ASHORE = (() => {
       [x0, y0] = at('landing');
     if (p) c.drawImage(images.landing, p.land + x0, DECK + y0, images.landing.width / BOAT_ART.k, images.landing.height / BOAT_ART.k); // prettier-ignore
   }
-  return { LONG, plank, reaches, leave, home, goAshore, goAboard, option, hit, hint, update, box, draw, sign, landingBox, drawLanding, busy: () => asked > 0 || !seen() }; // prettier-ignore
+  return { LONG, through, plank, reaches, leave, home, goAshore, goAboard, option, hit, hint, update, box, draw, sign, landingBox, drawLanding, busy: () => asked > 0 || !seen() }; // prettier-ignore
 })();

@@ -220,6 +220,20 @@ function hands(page, device, ok, shot) {
     }
     ok(await inside(t), 'enter the ' + t);
   };
+  /* into a house in town, by its door: he goes on to the counter by himself, and whoever sells there comes too */
+  const goIn = async house => {
+    const x = await eval_(h => {
+      Object.assign(game.player, { x: TOWN.doors[h].x + 60, vx: 0, st: 'walk' });
+      for (const q of PEOPLE.lives)
+        if (PEOPLE.outside(q) && Math.abs(q.x - TOWN.doors[h].x) < 90) PEOPLE.keep(q, h, 99);
+      return TOWN.doors[h].x;
+    }, house);
+    await tap(x, 540, true);
+    await until(h => game.INDOORS.now()?.n === h && !fade, house, 20000);
+    await idle();
+    await wait(2200);
+    await settle();
+  };
   const drag = async (from, dx, dy) => {
     const s = await eval_(() => (innerHeight / 898) * game.camera.z),
       [x, y] = await toScreen(from.x, from.y);
@@ -261,6 +275,7 @@ function hands(page, device, ok, shot) {
     inside,
     put,
     enter,
+    goIn,
     drag,
     until,
   };

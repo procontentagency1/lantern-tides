@@ -62,9 +62,13 @@ test('day-3', async (t, open) => {
   await use('kitchen', 'stove');
   await t.act('cook stew');
   await wait(2600);
-  await E(() => Object.assign(game.player, { room: null, on: 'land', x: 200, y: 591 }));
+  await E(() => {
+    Object.assign(game.player, { room: null, on: 'land', x: 200, y: 591 });
+    game.world.hour = 12;
+  });
   await wait(500);
-  await tap(await E(() => PEOPLE.put('marisol', 122, -1).x), 540, true);
+  await t.goIn('marisol');
+  await tap(await E(() => PEOPLE.who('marisol').x), 520, true);
   await idle();
   await click('button[data-a=gift]');
   await wait(300);

@@ -5,7 +5,7 @@ const { test, REPAIRED } = require('./helpers');
 test(
   'life',
   async t => {
-    const { ok, eval: E, wait, ashore, state, panel, click, shot } = t;
+    const { ok, eval: E, wait, ashore, state, panel, shot } = t;
     await ashore();
     const day = page =>
       E(page => {
@@ -154,11 +154,8 @@ test(
       speech = null;
       for (const o of PEOPLE.lives) if (Math.abs(o.x - 234) < 80) PEOPLE.put(o.id, 700 + 40 * PEOPLE.lives.indexOf(o));
       Object.assign(game.player, { x: 234, vx: 0 });
-      perform(nearbyAction());
     });
-    await t.idle();
-    ok(/Marisol/.test(await panel()), 'her door opens to the shop by day');
-    await click('#mClose');
+    ok(await E(() => /Go in/.test(nearbyAction()?.s)), 'her door opens by day');
     await E(() => {
       world.hour = 21.5;
       PEOPLE.settle();
@@ -167,7 +164,7 @@ test(
     await wait(300);
     await E(() => perform(nearbyAction()));
     await t.idle();
-    ok(!(await panel()) && (await E(() => /Closed/.test(speech?.s))), 'and is shut in the evening');
+    ok(!(await panel()) && (await E(() => /Seven to seven/.test(speech?.s))), 'and is shut in the evening');
     ok((await state()).folk.edda.met, 'whom he met is kept');
   },
   { save: REPAIRED },

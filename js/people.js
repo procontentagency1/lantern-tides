@@ -79,6 +79,7 @@ const PEOPLE = (() => {
   /* everyone where he belongs at this hour, without walking there: after a night, a voyage, a jump of the clock */
   function settle() {
     talk = null;
+    for (const q of lives) q.lane = TOWNSFOLK[q.id].lane;
     for (const d of Object.values(TOWN.doors)) Object.assign(d, { open: 0, by: null });
     for (const q of lives) Object.assign(q, { st: 'in', inside: q.house, spot: null, pause: 0, v: 0 });
     for (const q of lives) {
@@ -175,7 +176,7 @@ const PEOPLE = (() => {
       const to = place(q.spot),
         d = to - q.x,
         far = Math.abs(d),
-        most = q.spot.run ? RUN : q.pace;
+        most = q.spot.pace || (q.spot.run ? RUN : q.pace);
       if (far > 2) {
         q.dir = Math.sign(d);
         q.v = Math.min(q.v + 260 * dt, most, Math.sqrt(2 * 200 * far) + 6);
@@ -391,12 +392,15 @@ const PEOPLE = (() => {
     page = false;
   /* the clock jumped, or the town comes into sight: everyone to his place */
   function arrive() {
-    if (Math.abs(world.hour - last) > 0.3 || page !== DAY.state.page) settle();
+    const jump = Math.abs(world.hour - last) > 0.3 || page !== DAY.state.page;
     last = world.hour;
     page = DAY.state.page;
+    if (!jump) return;
+    settle();
+    INDOORS.again(); // whoever was with him in a room
   }
   function update(dt) {
-    if (!TOWN.near()) {
+    if (!TOWN.near() && !INDOORS.now()) {
       last = -1;
       return;
     }
@@ -410,6 +414,7 @@ const PEOPLE = (() => {
   }
   /* for tests, pictures, and the sandbox: he stands there and stays */
   function put(id, x, dir = 1, hold = '') {
+    arrive(); // else the next frame would send him where he belongs
     const q = who(id);
     Object.assign(q, {
       st: 'stay',
@@ -427,7 +432,24 @@ const PEOPLE = (() => {
     carry(q, hold);
     return q;
   }
-  const quarter = x => QUARTERS.find(([b]) => x < b)[1];
+  /* inside a house (js/indoors.js): he walks to x and stays; afterwards he is behind that door for a while */
+  const send = (q, x, dir) => Object.assign(q, { st: 'walk', spot: { x, dir, sec: 1e9, pace: 105 }, t: 0 });
+  function keep(q, house, sec) {
+    q.fig?.cancel();
+    Object.assign(q, {
+      st: 'in',
+      inside: house,
+      depth: 1,
+      v: 0,
+      pause: 0,
+      left: sec,
+      lane: TOWNSFOLK[q.id].lane,
+      x: TOWN.doors[house].x,
+    });
+    carry(q, q.hold);
+  }
+  const sign = (x, s) => (speech = { x, y: 452, s, t: Math.max(4, long(s)) }); // words that belong to a thing
+  const quarter = x => INDOORS.now()?.part || QUARTERS.find(([b]) => x < b)[1];
   return {
     make,
     lives,
@@ -442,6 +464,9 @@ const PEOPLE = (() => {
     hail,
     speak,
     put,
+    send,
+    keep,
+    sign,
     quarter,
     frozen: false,
     /* the nearest one within reach. Whoever only passes by does not count */

@@ -16,19 +16,14 @@ const TOWNSFOLK = {
   kiki: { name: 'Kiki', house: 'fisher', lane: 589, pace: 80, up: 21 },
 };
 
-/* What is behind a door when one knocks. The first line that fits: [who must be home, or '' for nobody, what one hears] */
+/* What is behind a door when one knocks (those one can enter: js/indoors.js). The first line that fits: [who must be home, or '' for nobody, what one hears] */
 const BEHIND = {
-  netloft: [
-    ['tobi', '“Hm. Tomorrow.”'],
-    ['', 'Nobody home. It smells of tar and salt.'],
-  ],
   tall: [
     ['percy', 'A piano stops, listens, and goes on.'],
     ['edda', '“Wipe your shoes, whoever you are.”'],
     ['rosa', '“The tea house is that way!”'],
     ['', 'Nobody home. Three names at the bell: Edda, Rosa, Percy.'],
   ],
-  marisol: [['', 'Closed. “Seven to seven. Even I must sleep.”']],
   post: [
     ['otto', '“Post is closed! I only live here!”'],
     ['', '“Back when the mail boat is. The post office.”'],

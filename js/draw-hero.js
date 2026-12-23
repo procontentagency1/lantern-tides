@@ -56,7 +56,11 @@ function moveDoors(dt) {
 }
 /* what is under his feet */
 const footing = q =>
-  q.on === 'land' ? 'step_' + (quayAt(q.x)?.ground || 'stone') : q.room ? 'step_floor' : 'step_wood';
+  q.on === 'land'
+    ? 'step_' + (INDOORS.now()?.step || quayAt(q.x)?.ground || 'stone')
+    : q.room
+      ? 'step_floor'
+      : 'step_wood';
 let lastRung = 0;
 function updateHero(dt) {
   const a = dt ? (ship.v - lastShipSpeed) / dt : 0;

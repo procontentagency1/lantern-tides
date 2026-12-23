@@ -28,7 +28,8 @@
 | **Rilis 1b: turun ke darat** | 🔨 1b1 **live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP. Lalu 1b1b, lalu 1b2 |
 | **Rilis 1b1b: gerakan dan Sail here** | ✅ **Live sejak 22 Desember 2026**, menunggu penilaian Ardy di HP |
 | **Rilis 1b1c: kota hidup** | 🔨 Selesai dibangun 23 Desember 2026. Menunggu Ardy menilai gambar dan kalimatnya, belum live |
-| **Rilis 1b1d: masuk ke bangunan** | Berikutnya: toko Marisol dan bengkel Tobi, berbelanja di dalam |
+| **Rilis 1b1d: masuk ke bangunan** | 🔨 Selesai dibangun 23 Desember 2026: toko Marisol dan bengkel Tobi, berbelanja di dalam. Belum live |
+| **Rilis 1b1e: ragam** | Sedang dikerjakan: bahan, wallpaper, benda, dan bangunan dibuat lebih beragam, atas permintaan Ardy |
 | Naik ke GitHub | ✅ Sebagai Lantern Tides |
 
 ## Urutan babak
@@ -285,6 +286,25 @@ Disetujui Ardy, 23 Desember 2026 ("mulai kota hidup sekarang"), sebelum 1b2. Kep
 **Dites:** `tests/life.test.js` menjalani satu hari penuh, dengan dan tanpa warung Salma: tidak ada yang bertumpuk, macet, atau pulang terlambat; tidak ada pintu tertinggal terbuka.
 
 **Lulus kalau** Ardy berdiri di alun-alun beberapa menit hanya untuk melihat mereka.
+
+### 1b1d. Masuk ke bangunan
+
+Ardy menyerahkan keputusannya, 23 Desember 2026.
+
+| Hal | Isinya |
+|---|---|
+| **Toko Marisol** | Buka jam 7 sampai 19. Ketuk pintunya, masuk, dan ia berjalan sendiri ke meja. Marisol berdiri di belakang meja; di situlah jual beli dan hadiah sup. Kalau ia sedang di luar, ia menyusul masuk |
+| **Bengkel Tobi** | Di gudang jaring, buka jam 7 sampai 20. Menjual kayu dan besi tua. Kalau Tobi pergi, ada kaleng uang: ambil sendiri, bayar di kaleng. Rakit setengah jadi menunggu babak 2 |
+| **Pengunjung** | Siapa pun yang sedang di dalam toko menurut jadwalnya terlihat di dalam, dan bisa diajak bicara |
+| **Isi ruangan menjawab** | Laci benih, timbangan, buah, rakit, papan alat, dan kopi yang dingin |
+
+**Aturannya:** berbelanja tidak boleh terasa lebih lama: masuk, langsung sampai di meja, satu ketukan · tiap bangunan yang bisa dimasuki punya kegunaan · perbaikan dapur tetap bisa diminta dari Tobi di mana pun.
+
+**Yang tidak termasuk:** rumah warga, Guild, kedai teh, rumah Mira (1c dan 2b) · berjalan-jalan warga di dalam ruangan.
+
+**Dites:** masuk dan keluar di empat layar, toko tutup, Marisol menyusul, jual beli di dalam, bengkel tanpa Tobi, jam terus berjalan, kembali ke kapal dari dalam.
+
+**Lulus kalau** Ardy tidak mencari Marisol di luar lagi.
 
 ### 1b2. Gullrest, kapak, dan tas
 

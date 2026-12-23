@@ -143,8 +143,8 @@ def floor(L, W, q):
     L.shade(rect(0, 180, W, 5), 3, 0.5)
 
 
-def empty_room(name, night=False):
-    q = STYLES[name]
+def bare(q):
+    """wall, floor, door, and beams, still wet: indoors.py goes on painting on it"""
     W = q['width']
     L = Painting(W, H, 0, q['seed'])
     dict(paper=wallpaper, boards=boards, glass=glass)[q['kind']](L, W, q)
@@ -157,13 +157,18 @@ def empty_room(name, night=False):
     the_door(L, *q['door'])
     plank(L, -4, -2, W + 8, 12, 'walnut', 0.5, line=0, reach=30)
     L.shade(rect(0, 9.5, W, 3), 2.4, 0.6)
-    for x in (70, 214, 318):
+    for x in (70, 214, 318, 452):
         if x < W - 20:
             plank(L, x, 1, 13, 16, 'oak', 0.5, line=0.4)  # ends of the beams
             L.shade(rect(x - 4, 16, 15, 4), 2, 0.4)
     plank(L, -4, 206, W + 8, 6, 'walnut', 0.34, line=0)
     plank(L, -3, 0, 7, H, 'walnut', 0.4, line=0)
     plank(L, W - 4, 0, 7, H, 'walnut', 0.34, line=0)
+    return L
+
+
+def empty_room(name, night=False):
+    L = bare(STYLES[name])
     return L.night() if night else L.finish(False)
 
 

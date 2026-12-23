@@ -20,6 +20,7 @@ import book, guard
 from creatures import PIP
 from crops import CROPS
 from inside import STYLES, empty_room
+import indoors
 from items import ORDER
 from outside import CLOUDS
 from people import everyone
@@ -63,6 +64,8 @@ def paint(n):
         return n, BOAT[n[2:]][1](), []
     if n.startswith('inside_'):
         return n, empty_room(n[7:]), []
+    if n.startswith('indoor_'):
+        return n, indoors.front(n[7:-6]) if n.endswith('_front') else indoors.room(n[7:]), []
     if n.startswith('door_'):
         return n, paint_door(n[5:]), []
     if n.startswith('t_'):
@@ -178,6 +181,7 @@ def names():
         *('door_' + d[0] for d in doors()),
         *('b_' + b for b in BOAT),
         *('inside_' + s for s in STYLES),
+        *(f'indoor_{r}{k}' for r in indoors.ROOMS for k in ('', '_front')),
         *(g + '_night' for g in GLASS),
         *(f'room_{s}_night' for s in STYLES),
     ]
@@ -188,7 +192,7 @@ def main():
     with ProcessPoolExecutor(os.cpu_count()) as E:
         R = list(E.map(paint, names()))
     P = {n: z for n, z, _ in R}
-    leaves = {n: P.pop(n) for n in list(P) if n.startswith('door_')}  # cut from houses that are already looked at
+    leaves = {n: P.pop(n) for n in list(P) if n.startswith(('door_', 'indoor_'))}  # cut from houses that are already looked at
     wrong = [f'{n}: {", ".join(s)}' for n, _, s in R if s]
     wrong += [f'{n}: a part floats at {q[0][0]},{q[0][1]}' for n in P for q in [guard.floats(n, P[n])] if q]
     for n, (w, h, _) in THINGS.items():
@@ -220,6 +224,9 @@ def main():
     for n in CLOUDS:
         z = frame(P['o_' + n])  # the painted sky has one pixel per unit
         save(np.array(Image.fromarray(z).resize((z.shape[1] // PIXELS, z.shape[0] // PIXELS), Image.LANCZOS)), n)
+    for r in indoors.ROOMS:
+        save(leaves['indoor_' + r], 'indoor_' + r, 86)
+        save(frame(leaves[f'indoor_{r}_front']), f'indoor_{r}_front', 88)
     boat(P)
     town(P | leaves)
     guard.write(P)

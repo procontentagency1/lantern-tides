@@ -203,6 +203,16 @@ A door is `leaf` in `ROOMS`: its edges, height, and knob in the front picture. `
 
 `makeFigure({ part, pos, look })` gives a figure. Without `look.wear` it is the hero. With it, `WARDROBE(L)` (`js/wardrobe.js`) is asked at each step of `draw` for what belongs there: `hairBack`, `below` (skirt), `chest`, `around` (shawl, coat), `sleeve`, `beard`, `hat`. After any change to `hero.js`, the hero himself must look the same, dot for dot.
 
+## Inside the houses of a town
+
+`INDOORS` (`js/indoors.js`). A room is a place on land far beyond the map (`x0`, 40000 and more), so walking, talking, and touching work in it unchanged. `INDOORS.now()` tells by `player.x` which room he is in, or null.
+
+- A row in `ROOMS_IN`: `door`, `host` and `at` (who sells, where he stands), `counter` (its picture lies in front of him), `guests`, `lamp`, `open` (hours), `spots` (what answers), `free` (one may pay into the tin when nobody is there). x counts from the left wall.
+- Pictures: `ROOMS` in `art/kit/indoors.py`; the places in both files must match.
+- The town stands still meanwhile. Whoever is `in` that house by his routine is shown as a guest; on leaving, everyone goes back behind the door.
+- Sheets: `indoors` (opaque), then the people, then `counter`. Every other outdoor sheet rests; a new sheet that belongs indoors must be added to the list in `js/draw.js`.
+- A new house: a row in both files, `house(x, name)` in `SPOTS` (`js/town.js`), a place in the sandbox. **It needs a use of its own.** `tests/indoors.test.js`; in a test `t.goIn('marisol')`.
+
 ## Going ashore
 
 `player.on` is `ship` or `land`, and only `ASHORE` (`js/ashore.js`) changes it. A docked boat that has stopped has a gangplank at the end that lies at a quay, the bow first (`ASHORE.plank()`). On land the boat and everything on it are out of the picture, the camera comes closer, and the sign of this place brings him home. If neither end reaches a short quay, the boat drifts on by itself until one does (`moor`). In a test: `await t.ashore()`, `await t.aboard()`.

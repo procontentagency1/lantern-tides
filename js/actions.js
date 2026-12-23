@@ -48,14 +48,19 @@ function nearbyAction() {
     if (way) return way;
     const f = FOLK.find(f => Math.abs(f.x - player.x) < 34);
     if (f) return { x: player.x, y: player.y, s: 'Say hello', act: 'wave', f: () => greet(f) };
-    const o = DAY.landOption(player.x) || TOWN.option(player.x),
-      q = PEOPLE.near(player.x) || (!o && PEOPLE.near(player.x, 34, true));
+    const o = INDOORS.option(player.x) || DAY.landOption(player.x) || TOWN.option(player.x),
+      q = PEOPLE.near(player.x, INDOORS.now() ? 58 : 34) || (!o && PEOPLE.near(player.x, 34, true));
     /* somebody stands here too: he goes first, unless the hero is right in front of the thing */
-    if (q && !(o && (o.far ?? 20) < Math.abs(q.x - player.x) - 6))
+    if (q && (INDOORS.now()?.host === q.id || !(o && (o.far ?? 20) < Math.abs(q.x - player.x) - 6)))
       return {
         x: player.x,
         y: player.y,
-        s: TALK.met(q.id) || KNOWN.includes(q.id) ? 'Talk to ' + q.name : 'Say hello',
+        s:
+          INDOORS.now()?.host === q.id
+            ? 'Trade with ' + q.name
+            : TALK.met(q.id) || KNOWN.includes(q.id)
+              ? 'Talk to ' + q.name
+              : 'Say hello',
         act: 'wave',
         f: () => greet(q),
       };
@@ -118,12 +123,12 @@ function nearbyAction() {
     : PIP.nearby();
 }
 const KNOWN = ['marisol', 'tobi']; // Wren wrote about them
-/* somebody spoken to: Marisol sells when she stands at her shop, Tobi mends wherever he is; otherwise a line, and later in the day a nod */
+/* somebody spoken to: whoever stands behind his counter trades, Tobi mends wherever he is; otherwise a line, and later in the day a nod */
 function greet(f) {
   if (f.say) return void (speech = { x: f.x, y: 456, s: f.say, t: 3.5 });
   PEOPLE.greet(f);
-  if (f.id === 'marisol' && TOWN.shopOpen() && PEOPLE.quarter(f.x) === 'shop') return DAY.people.marisol();
-  if (f.id === 'tobi' && DAY.state.kitchen < 3) return DAY.people.tobi();
+  if (f.id === 'tobi' && DAY.state.kitchen < (INDOORS.now() ? 1 : 3)) return DAY.people.tobi();
+  if (INDOORS.now()?.host === f.id) return DAY.people.trade(f.id);
   const s = TALK.line(f);
   if (s) PEOPLE.speak(f, s, Math.max(3.5, 2 + s.length * 0.055));
   updateHud();
