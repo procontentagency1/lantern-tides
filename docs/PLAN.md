@@ -512,13 +512,27 @@ Dites: simpanan lama terbuka, bak yang sedang tumbuh tetap tumbuh, harga di waru
 
 Urutannya disetujui Ardy, 23 Desember 2026: langsung setelah 2a+. Isi dan angkanya di [FARM.md](FARM.md), kucingnya di [SYSTEMS.md](SYSTEMS.md) bagian 8. **Ditambahkan:** rakit terbengkalai sejak hari pertama (FARM bagian 6), jadwal minggu pertama dan tiga ukuran tujuan (SYSTEMS bagian 2), dan misi sampingan yang dilipat ([UI.md](UI.md)). Lembar lengkapnya ditulis sebelum dibangun.
 
-### 2a+f. Percobaan: memancing di bawah air
+### 2a+f. Percobaan: memancing di atas dan di bawah air
 
 Ide Ardy, 23 Desember 2026, dari Halcyon Drift: "jangan ditiru semuanya karena ini masih jelek". Dicatat dan dirancang, **belum dibangun**. Usulan urutan: tepat setelah 2a+c, dan sebelum joran Pell (2a2) dan lomba (2a3), karena keduanya bergantung padanya.
 
 **Masalah memancing sekarang:** sentuh, tunggu, tahan. Tidak ada yang dipilih, dan sembilan ikan yang sudah dilukis hanya terlihat setelah tertangkap.
 
 **Yang dikejar:** *aku melihatnya, aku menginginkannya, dan aku tahu cara membujuknya.* Pengetahuan pemain yang bertambah, bukan angkanya.
+
+#### Gabungan, bukan tiruan
+
+**Koreksi Ardy, 23 Desember 2026:** jangan meniru Halcyon, cukup sedikit inspirasinya, dan gabungkan dengan cara memancing yang sudah ada. Rancangan pertama saya berpindah penuh ke layar bawah laut. Diganti:
+
+**Satu gambar, dua dunia.** Saat kail dilempar, kamera hanya turun sedikit. Sepertiga atas tetap memperlihatkan pemain dengan jorannya, geladak, dan kota di belakangnya. Di bawah garis air, lautnya menjadi bening dan ikannya terlihat. Tidak ada layar baru dan tidak ada perpindahan: memancing tetap terjadi di rumahnya sendiri.
+
+| Dari mana | Yang dipakai |
+|---|---|
+| **Cara kita sekarang** (dasarnya) | Sentuh air untuk melempar, tahan dan lepas, pose memancing, pelajaran, buku ikan, tenaga, dan harga |
+| **Halcyon** (hanya satu hal) | Ikannya terlihat di dalam air |
+| **Baru, milik kita** | Atas dan bawah air dalam satu gambar, watak tiap ikan, membujuk dengan satu gerakan, buku yang mencatat pengetahuan |
+
+Tidak diambil dari Halcyon: layar penuh bawah laut, tuas kedalaman, tombol besar, meteran tali, angka kedalaman, garis batas, umpan yang dihitung, tampilan, dan gambarnya.
 
 #### Satu gerakan untuk semuanya
 
@@ -532,12 +546,12 @@ Rencana pertama saya adalah menyeret kail dengan jari. **Saya ganti:** jarinya m
 
 #### Satu lemparan, 15 sampai 30 detik
 
-1. **Sentuh air.** Kail terbang, kamera mengikutinya menembus permukaan. Suara menjadi teredam.
+1. **Sentuh air.** Kail terbang, kamera turun sedikit, dan airnya menjadi bening.
 2. **Turun.** Ikan berenang di sekitarnya, masing-masing dengan urusannya. Tiga lapisan: terang, biru, gelap.
 3. **Bujuk** ikan yang diinginkan dengan cara yang ia suka.
 4. **Ia menggigit:** tahan. Sekaligus mulai menarik, tanpa ketukan terpisah.
 5. **Tarik:** tahan, dan lepas saat ia melawan. Ketegangan terlihat dari tali yang menegang dan memerah serta suaranya, bukan dari meteran.
-6. **Menembus permukaan:** ikan melompat, kamera kembali ke geladak, dan ia memegangnya.
+6. **Ikan melompat keluar dari air** ke tangannya, dan kamera naik kembali.
 
 Menahan sampai kail tiba di atas berarti selesai. Tidak perlu tombol keluar. Ikan pertama tetap tidak bisa lepas, dan ikan biasa tidak pernah memutus tali.
 
@@ -568,7 +582,7 @@ Ini intinya. Pemandangan yang indah cepat biasa kalau semua ikan bertingkah sama
 
 #### Layarnya
 
-Semua tanda disembunyikan, kecuali tenaga. **Tidak ada** meteran tali, tombol besar, angka kedalaman, atau garis batas: tali yang habis cukup terasa berhenti. Itu perbaikan terbesar dari Halcyon, yang tulisannya menutupi lautnya. Air dilukis berlapis, dengan berkas matahari, plankton, dan lambung kapal dari bawah.
+Semua tanda disembunyikan, kecuali tenaga. **Tidak ada** meteran tali, tombol besar, angka kedalaman, atau garis batas: tali yang habis cukup terasa berhenti. Air dilukis berlapis, dengan berkas matahari dan plankton. Lambung kapal menyambung ke bawah garis air, dan warga tetap berjalan di dermaga di atasnya.
 
 #### Yang tidak berubah
 
@@ -583,9 +597,9 @@ Semua tanda disembunyikan, kecuali tenaga. **Tidak ada** meteran tali, tombol be
 | Siang dan senja | Malam |
 | **Hanya di sandbox**, di samping cara lama | Mengganti cara lama di permainan sebenarnya |
 
-**Lulus kalau** Ardy menangkap sepuluh ikan berturut-turut dan masih ingin yang kesebelas, dan memilihnya dibanding cara lama. **Kalau tidak lulus**, cara lama tetap dipakai, dan lukisan dasarnya dipakai untuk menyelam nanti. Dites: sentuhan dan papan ketik, satu lemparan di bawah 30 detik, tenaga dan harga sama, waktu menggambar di bawah air tidak lebih berat dari di pelabuhan.
+**Lulus kalau** Ardy menangkap sepuluh ikan berturut-turut dan masih ingin yang kesebelas, dan memilihnya dibanding cara lama. **Kalau tidak lulus**, cara lama tetap dipakai, dan lukisan dasarnya dipakai untuk menyelam nanti. Dites: sentuhan dan papan ketik, satu lemparan di bawah 30 detik, tenaga dan harga sama, waktu menggambar paling banyak sedikit di atas pelabuhan biasa, karena atas dan bawah air terlihat bersamaan.
 
-**Risikonya:** kalau turunnya terasa lama, memancing jadi pekerjaan. Karena itu glassfin selalu ada di dekat permukaan, dan ikan biasa bisa didapat dalam sekitar sepuluh detik.
+**Risikonya:** layar HP pendek, jadi bagian atas dan bawah harus sama-sama cukup besar; ini dilihat dulu sebagai gambar sebelum dibangun. Dan kalau turunnya terasa lama, memancing jadi pekerjaan. Karena itu glassfin selalu ada di dekat permukaan, dan ikan biasa bisa didapat dalam sekitar sepuluh detik.
 
 ### 2a+p. Teman jalan
 

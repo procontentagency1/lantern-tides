@@ -47,7 +47,7 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
 - [x] **2a1** fishing (sheet in `docs/PLAN.md`)
 - [x] **2a+** (sheet in `docs/PLAN.md`), all five parts, live: words make way, the game can be installed, pictures by place, fish and garden in balance, the fishing lesson
 - [ ] **2a+c** the raft, its field, the first Puffhen (`docs/FARM.md`), and the wreck of Wren's raft to clear from day one, the first week's goals in three sizes with folding side goals, Wren's cat as the companion from day one, with Pip found on day 6 (`docs/SYSTEMS.md` 8), right after 2a+
-- [ ] **2a+f** a trial of fishing under water: one place, three fish, in the sandbox only (sheet in `docs/PLAN.md`; Ardy's idea, order proposed)
+- [ ] **2a+f** a trial of fishing with the sea below the waterline in sight, hero and town above, not a copy of Halcyon: one place, three fish, in the sandbox only (sheet in `docs/PLAN.md`; Ardy's idea, order proposed)
 - [ ] **2a+p** one companion at a time, each with an ability: Wren's cat, Pip, and the sea parrot as a courier (`docs/SYSTEMS.md` 8, sheet in `docs/PLAN.md`; Ardy's idea, order proposed)
 - [ ] **2a+e** sailing for its own sake: wind, whistle, album, a seat at the bow (sheet in `docs/PLAN.md`)
 - [ ] **2a+d** a simple wardrobe, and a scarf for the cat (sheet in `docs/PLAN.md`)

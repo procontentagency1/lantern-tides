@@ -101,7 +101,7 @@
 - **Peningkatan dari saya:** pet hidup di seluruh kapal, tidak menunggu di satu tempat. Kucing tidur di dapur yang hangat, anjing berlari menyambut saat kamu pulang, dan penumpang bermain dengan mereka.
 
 ### Memancing
-- **Akan pindah ke bawah air** (ide Ardy, 23 Desember 2026): pemain melihat ikannya dan memilih. Dicoba dulu di satu tempat; lembarnya di [PLAN.md](PLAN.md), 2a+f.
+- **Laut di bawah garis air akan terlihat saat memancing** (ide Ardy, 23 Desember 2026): pemain dan kota tetap di atas, ikannya terlihat di bawah dan bisa dipilih. Dicoba dulu di satu tempat; lembarnya di [PLAN.md](PLAN.md), 2a+f.
 - Mini-game tarik-ulur yang ramah untuk ikan biasa dan menantang untuk ikan langka.
 - Ikan berbeda menurut musim, cuaca, jam, dan tempat. Tiap musim punya satu ikan legenda.
 
