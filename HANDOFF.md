@@ -4,6 +4,7 @@
 
 ## Now
 
+- **2a+b, 2a+p2, 2a2, 2a3, 2a++, and the first part of 2b1 are built** (23 December 2026): reasons to jump, Ondo and the sea parrot, the Breakwater and Pell, the longest fish, the oven, the beacon pages with four paths. One suite for all of them. In the sandbox each has its scene. What each still lacks stands under its heading in `docs/PLAN.md`. Judged by: do two people who play to day 15 tell of different weeks?
 - **2a+e, sailing for its own sake, is built** (23 December 2026): `js/sail.js`; `docs/CODE.md`, "Sailing for its own sake". In the sandbox: "A row of wind", "A long swell", "Pictures from the boat". Judged by: does Ardy sail a detour only because it feels good?
 - **2a+p1, errands of the cat and Pip, is built** (23 December 2026): `js/errand.js`; `docs/CODE.md`, "Errands of small friends". In the sandbox: "She fits, you do not", "Scratched for lantern light". With it: length of a day in Settings (Ardy's idea). Next: p2, the sea parrot, after 2a+e.
 - **2a+o, the first pages, is live** (23 December 2026): name, boy or girl, hair, clothes, the boat's name and flag, the cat or Pip as first friend, pegs to change clothes. `js/first.js`, `js/looks.js`; `docs/CODE.md`, "The first pages and his looks". In the sandbox: "The first page", "Under the old pot", "The cat at the pool". Judged by: does a new player reach the deck within a minute, smiling?
@@ -59,8 +60,8 @@ Ardy sleeps and approves everything in this order: go on without asking, decide 
    - ✅ then **2a+q**, what Ardy reported after playing: the cat's walk and run, follow or stay, a page for pets, the raft, where to fish, the sandbox, how much to test
 7. ✅ **2a+d** the wardrobe, and a scarf for the cat and for Pip
 8. ✅ **2a+b** reasons to jump
-9. **2a2** the Breakwater and Pell, then **2a3** the contest, then **2a++** the kitchen, level 2
-10. **2b1** the beacon pages and a path of one's own (Ardy, 23 December: stronger than now, and every player with a goal of his own)
+9. ✅ **2a2** the Breakwater and Pell, then **2a3** the contest, then **2a++** the kitchen, level 2
+10. ✅ **2b1** the beacon pages and a path of one's own (Ardy, 23 December: stronger than now, and every player with a goal of his own)
 11. tidying, and faster tests. After that **2c**, which waits for Ardy's four answers
 
 For each: write its sheet in `docs/PLAN.md` first, build, test, look at the pictures beside the old ones, sandbox scenes, documents, the whole suite, commit, push to `claude/living-town`. Then to `main`, once the whole suite passes (Ardy's leave of 23 December, for the stages in this list). Lines that touch faith and anything that costs money wait for him. Tick below what is done.
@@ -93,9 +94,9 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
 - [x] **2a+e** sailing for its own sake: wind, whistle, album, a seat at the bow (sheet in `docs/PLAN.md`)
 - [x] **2a+d** a simple wardrobe, and a scarf for the cat (sheet in `docs/PLAN.md`)
 - [x] **2a+b** reasons to jump, and a touch that jumps by itself (sheet in `docs/PLAN.md`)
-- [ ] **2a2** the Breakwater painted anew, Pell, kite, telescope. Started on the branch `claude/breakwater`: the kit file for the Breakwater (all pictures done and good) and Pell's row in `art/kit/people.py`. Missing: its pictures in pack.py, pictures.js, and data.js, a script for the place like `js/shell.js`, Pell's day and lines, `PEOPLE.update` out there, tests.
-- [ ] **2a3** the contest
-- [ ] **2a++** the kitchen, level 2: an oven (three levels for every room: `docs/DESIGN.md` 7.5)
+- [x] **2a2** the Breakwater painted anew, Pell, kite, telescope. (sheet in `docs/PLAN.md`)
+- [x] **2a3** the contest
+- [x] **2a++** the kitchen, level 2: an oven (three levels for every room: `docs/DESIGN.md` 7.5)
 - [ ] **Tidying**: split `js/hero.js` and `js/day.js`, faster tests, an archive for old sheets, a battery setting
 - [ ] Then tell Ardy plainly what is done and what was not checked, with pictures, and ask about `main`
 - Waiting for Ardy, blocking nothing: lines that touch faith (`HOPES` in `js/sky.js` too), judging the earlier releases on the phone
@@ -155,10 +156,10 @@ Prompts Ardy can paste into any AI:
 - Pip walks through a closed door behind you without opening it, and he cannot be put in a place by hand, only told to stay.
 - Gestures without an aim yet: stirring. It looks right where he stands now, but nothing measures it.
 - Closing the page under way stops the boat where she is; the goal is not saved.
-- The end of the content: after the first page the goal reads "Breakwater beacon · page 1 of 3 done", and there is no page 2.
+- The end of the content: once three pages of the beacon are full, the light is not lit yet (stage 2d), and the game says so.
 - Curtains do not sway yet; vines and flag do. All pictures together take about 132 MB of memory once open (74 before the new boat, 106 before the new town); not tried on a phone with little memory.
 - `img/` is at 6.5 MB. The 9 in `tests/structure.test.js` is only a reminder: **raise it when good pictures need it; quality is never cut for file size** (Ardy). What counts is that the game runs lightly: painting time and the memory of open pictures.
-- Fernwick, the Breakwater, and Shell Islet still show the original picture, with its seams, and the people at Fernwick are painted into it. Seen from land, one and a half times as large, that is plain. Each is painted anew in its own release.
+- Fernwick still shows the original picture, with its seams, and the people at Fernwick are painted into it. Seen from land, one and a half times as large, that is plain. It is painted anew in its own release.
 - The harbour costs more than the open sea: about 5 ms of work a picture instead of 3, with an imitated card. Not measured on a phone.
 - Mira's house, the Guild, the tea house, and the homes cannot be entered yet (1c and 2b). Inside a house nobody walks about, except the seller coming in.
 - Workshop and Storeroom are free in Arrange. In the design they are earned.

@@ -32,7 +32,7 @@ const MARKET = (() => {
     salma: [2006, -1, 'ladle'],
   };
   const rows = {};
-  const row = id => BIRD.row(id) || CONTEST.row(id) || (on() && (id !== 'salma' || !DAY.state.page) ? (rows[id] ??= { at: FROM, hold: STANDS[id][2], do: [{ x: STANDS[id][0], dir: STANDS[id][1], sec: 1e4 }] }) : null); // prettier-ignore
+  const row = id => BIRD.row(id) || CONTEST.row(id) || (on() && STANDS[id] /* Pell keeps his light, Ondo her days */ && (id !== 'salma' || !DAY.state.page) ? (rows[id] ??= { at: FROM, hold: STANDS[id][2], do: [{ x: STANDS[id][0], dir: STANDS[id][1], sec: 1e4 }] }) : null); // prettier-ignore
 
   /* ---------- swaps: [this many of that, for this many of this] ---------- */
   const SWAPS = [

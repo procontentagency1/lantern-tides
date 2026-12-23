@@ -1700,7 +1700,9 @@ body.helming #belt {
   .tabs {
     order: 9;
     flex-basis: 100%;
-    margin-right: -26px;
+  }
+  h2 .tabs {
+    margin-right: -26px; /* a heading keeps that much free for the way out */
   }
   .tabs button {
     flex: 1;

@@ -446,7 +446,9 @@ Lembar ini ditulis agen pada 23 Desember 2026 dengan izin Ardy untuk memutuskan 
 | **Dua masakan** | Ikan bakar dan pai ikan |
 | **Tenaga** | 2 per lemparan yang mendapat ikan. Lepas tidak memakan tenaga |
 
-#### 2a2. Breakwater dan Pell
+#### 2a2. Breakwater dan Pell ✅ dibangun
+
+`js/breakwater.js`. **Dibangun 23 Desember 2026**, belum dinilai Ardy. Di sandbox: "Pell and the Breakwater". Umpan menjadi satu pelampung gabus yang dipakai terus, supaya tidak ada barang habis pakai yang harus diingat. Tambahan: lonceng kabut.
 
 | Hal | Isinya |
 |---|---|
@@ -455,7 +457,9 @@ Lembar ini ditulis agen pada 23 Desember 2026 dengan izin Ardy untuk memutuskan 
 | **Layang-layang** | Di bukit: sentuh kiri atau kanan supaya dia menukik dan berputar |
 | **Teropong** | Satu pandangan sehari: paus, perahu Salma, cahaya di laut |
 
-#### 2a3. Lomba
+#### 2a3. Lomba ✅ dibangun
+
+**Dibangun 23 Desember 2026**, belum dinilai Ardy.
 
 Hari ke-12, lalu tiap 28 hari, jam 10 sampai 16, di dermaga Lantern Harbor (`js/contest.js`). Yang diukur ikan terpanjang. Semua yang ikut mendapat sesuatu; juara mendapat pita untuk dipajang. Tanpa uang pendaftaran dan tanpa taruhan.
 
@@ -852,7 +856,9 @@ Laporan Ardy, 23 Desember 2026, didahulukan sebelum syal.
 | Sandbox kurang luwes | Hanya adegan jadi | Tab *Set up* dan pilihan hari |
 | Tes terlalu lama | Semua perubahan memakai tes penuh | Aturan menurut risiko di `AGENTS.md` |
 
-### 2b1. Halaman suar dan jalur sendiri
+### 2b1. Halaman suar dan jalur sendiri ✅ bagian pertama dibangun
+
+**Dibangun 23 Desember 2026**, belum dinilai Ardy. `js/beacon.js`. **Belum ada:** adegan pendek untuk tiap halaman (sekarang satu halaman dengan kata Kakek), dan barang gabungan dari dua keahlian.
 
 Permintaan Ardy, 23 Desember 2026: sistem ala Community Center masih lemah, dan tiap pemain harus punya tujuan pribadi sehingga permainan kedua terasa lain. Rancangan: [DESIGN.md](DESIGN.md), "Jalur sendiri". Setelah 2a++.
 
@@ -943,11 +949,11 @@ Disetujui Ardy, 23 Desember 2026. Setelah rakit. Dimajukan dari babak 3, karena 
 
 Hanya gaya, tidak memberi bonus. Dites: tiap topi dan warna dilihat di semua gerakan, juga dari belakang.
 
-### 2a+b. Lompat yang ada gunanya ✅ bagian 1–3 dibangun
+### 2a+b. Lompat yang ada gunanya ✅ dibangun
 
 **Yang ternyata berbeda:** loncengnya tiga lonceng angin dari kaca di pohon platan; kalau ketiganya berbunyi dalam 7 detik, angin membawa sesuatu, jadi ada gunanya. Genangan belum ada, karena gimnya belum punya hujan. Lima benda melayang sehari paling banyak, mulai hari ke-2. Bagian 4–6 tetap menunggu 2b.
 
-Disetujui Ardy, 23 Desember 2026. Setelah rakit, sebelum 2a2. Belum dibangun. Sekarang lompat ganda sudah ada, tetapi tidak ada yang membutuhkannya sampai gua di babak 4.
+Disetujui Ardy, 23 Desember 2026. `js/leap.js`. Sebelum ini lompat ganda sudah ada, tetapi tidak ada yang membutuhkannya sampai gua di babak 4.
 
 **Yang dikejar:** "itu bisa kuraih nggak ya?" Gagal tidak ada ruginya.
 
@@ -975,7 +981,9 @@ Disetujui Ardy, 23 Desember 2026. Setelah rakit, sebelum 2a2. Belum dibangun. Se
 
 **Dites:** tiap benda di atas bisa diraih dengan ketukan dan dengan usapan · mengetuk latar tidak membuatnya melompat · yang terlalu tinggi memberi petunjuk · tidak ada tempat yang membuat pemain terjebak.
 
-### 2a++. Dapur level 2
+### 2a++. Dapur level 2 ✅ dibangun
+
+**Dibangun 23 Desember 2026**, belum dinilai Ardy. `js/oven.js`. Di sandbox: "A corner with an oven". **Belum ada:** cerobong kedua di atap (dari luar, kapalnya belum menunjukkan dapur yang membesar).
 
 Percobaan pertama untuk tiga level ruangan (DESIGN 7.5). Lima ruangan lain menunggu Ardy menilai yang ini seru. Lembar ini ditulis 23 Desember 2026, sebelum dibangun.
 

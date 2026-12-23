@@ -594,7 +594,7 @@ Kalau belum memilih, ★ menunjuk langkah yang bisa dikerjakan sekarang. Sumber 
 
 ### Jalur sendiri
 
-Ide Ardy, 23 Desember 2026: Stardew tidak membosankan karena tiap pemain punya skenarionya sendiri, dan hasilnya banyak tapi tetap terawat. Rancangan ini belum dibangun (2b1 di [PLAN.md](PLAN.md)).
+Ide Ardy, 23 Desember 2026: Stardew tidak membosankan karena tiap pemain punya skenarionya sendiri, dan hasilnya banyak tapi tetap terawat. **Bagian pertamanya dibangun 23 Desember 2026**: tiga halaman, empat keahlian (2b1 di [PLAN.md](PLAN.md)). Barang gabungan belum.
 
 **Lima pilihan yang membuat satu permainan berbeda dari yang lain:**
 
@@ -612,7 +612,7 @@ Ide Ardy, 23 Desember 2026: Stardew tidak membosankan karena tiap pemain punya s
 |---|---|---|
 | **Grower** | Menata ladang, menunggu panen besar | Panen berkilau lebih sering |
 | **Angler** | Mengejar jam dan tempat | Ikan besar lebih sering datang |
-| **Cook** | Bahan murah jadi masakan mahal | Satu porsi tambahan dari tiap masakan |
+| **Cook** | Bahan murah jadi masakan mahal | Satu porsi tambahan dari dua masakan pertama tiap hari |
 | **Trader** | Membeli di satu kota, menjual di kota lain | Satu pesanan jarak jauh setiap hari |
 
 **Supaya banyak tapi tetap terawat:** bonus mengubah *cara bermain*, bukan sekadar persen uang. Penghasilan sehari keempatnya dihitung dulu di tabel ekonomi, dan selisihnya paling banyak seperlima. Tiap dua keahlian yang pernah dipakai membuka satu barang gabungan, misalnya Angler dan Cook membuka sup ikan asap. Jadi ada alasan mencoba yang lain tanpa mengulang dari awal.
