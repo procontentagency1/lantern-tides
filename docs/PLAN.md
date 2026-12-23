@@ -542,7 +542,7 @@ Isinya besar, jadi dibangun dalam tiga langkah. Tiap langkah bisa dimainkan dan 
 
 #### 2a+c2. Puffhen dan kebun yang lebih kaya
 
-Ardy: "mulai Puffhen sekarang", 23 Desember 2026. **Dibangun hari itu juga**, belum naik ke situs.
+Ardy: "mulai Puffhen sekarang", 23 Desember 2026. **Dibangun hari itu juga**, di situs sejak 23 Desember 2026.
 
 **Tujuan:** sebelum tidur, pemain sudah menebak-nebak apa yang menunggu besok pagi.
 
