@@ -198,13 +198,13 @@ const STORY = (() => {
       with: 'He was three days adrift the night the lamps went out. It is not the boat.',
     },
     map: {
-      when: () => early() && DAY.state.n >= 3 && DAY.state.kitchen === 3 && DAY.state.pip.st === 3 && world.hour < 12,
+      when: () => early() && DAY.state.n >= 3 && DAY.state.kitchen === 3 && CAT.friend() && world.hour < 12,
       go() {
         SOUND.play('scratch');
         DAY.open(
-          `<h2>Pip has been digging</h2><div class="find">${DAY.icon('map', 96)}</div><p>He drags it over the boards and lets go at your feet, very pleased. Half a map, torn down the middle, in Grandpa’s hand. A key is tied to it, and one word on the label: “Gullrest.”</p>`,
+          `<h2>${CAT.S().name} has been hunting</h2><div class="find">${DAY.icon('map', 96)}</div><p>She drags it over the boards, longer than she is, and lets go at your feet. Half a map, torn down the middle, in Grandpa’s hand. A key is tied to it, and one word on the label: “Gullrest.”</p>`,
           null,
-          'Good crab',
+          'Good cat',
         );
       },
       ask: 'Where is the other half of the map?',
@@ -216,10 +216,11 @@ const STORY = (() => {
       when: () => false, // js/shell.js finds it
       go() {
         SOUND.play('dish');
+        PIP.settle(); // he has been watching the whole time
         DAY.open(
-          `<h2>The other half</h2><div class="find">${DAY.icon('map', 96)}</div><p>It was rolled up in a bottle, under a stone in the pool. The two halves fit. Now one can read the whole line: “Gullrest. The hut. Lift the door a little, it is stiff.”</p><p class="quote">On the back: “If you found this, you sat down for a minute. Good. W.”</p>`, // prettier-ignore
+          `<h2>The other half</h2><div class="find">${DAY.icon('map', 96)}</div><p>It was rolled up in a bottle, under a stone in the pool. The two halves fit. Now one can read the whole line: “Gullrest. The hut. Lift the door a little, it is stiff.”</p><p class="quote">On the back: “If you found this, you sat down for a minute. Good. W.”</p><p>Beside the pool something red has not moved for a while. It has claws, and a lantern that is out.</p>`, // prettier-ignore
           null,
-          'To the hut',
+          'Look at it',
         );
       },
       ask: 'What does Grandpa’s key open?',
@@ -268,6 +269,14 @@ const STORY = (() => {
       ask: 'Who answered Pip’s lantern?',
       hint: 'On the wall of Wren’s hut the coast has one lamp too many.',
     },
+    pot: {
+      when: () => false, // the old pot in the greenhouse: js/pip.js
+      go: () => toast('Scratched inside, in Grandpa’s hand: “Pip’s. Knock first.” Nobody is home.', 5),
+      ask: 'Who is Pip?',
+      by: 'crab',
+      with: 'A crab, with a lantern on his back. He was in the pool on Shell Islet, and he knocks first.',
+    },
+    crab: { when: () => false, go() {} },
     song: {
       when: () => false, // Salma tells it: see speaks()
       ask: 'Who sings under the Breakwater cliff?',
@@ -373,7 +382,7 @@ const STORY = (() => {
       if (on && !talk.pick) next();
       return;
     }
-    if (HERO.busy() || PIP.showing) return;
+    if (HERO.busy()) return;
     for (const [k, q] of Object.entries(CHAPTERS))
       if (!did(k) && (/shadow|hut|light/.test(k) || last !== DAY.state.n) && q.when()) {
         if (k !== 'shadow' && k !== 'hut') last = DAY.state.n;

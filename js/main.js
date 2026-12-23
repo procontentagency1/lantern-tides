@@ -23,6 +23,7 @@ function frame(now) {
     update(dt);
     updateHero(dt);
     PIP.update(dt);
+    CAT.update(dt);
     HEN.update(dt);
     FEEL.update(dt);
     FRIENDS.update(dt);
@@ -87,7 +88,6 @@ Promise.all(FIRST.map(loadPicture))
       hit: FEEL.hit,
       sway: FEEL.sway,
       usePot: PIP.usePot,
-      potOpening: () => PIP.opening,
       night: nightNow,
       perform,
       state: () => DAY.state,
@@ -184,6 +184,7 @@ Promise.all(FIRST.map(loadPicture))
       fly: FEEL.fly,
       stillness: () => FEEL.still,
       pip: PIP,
+      CAT,
       puff,
       redraw: () => (shipDirty = true),
       fading: () => !!fadeAction,
@@ -194,6 +195,7 @@ Promise.all(FIRST.map(loadPicture))
       story: STORY,
       raft: RAFT,
       hen: HEN,
+      cat: CAT,
       fishing: () => FISH.goal(),
       board: BOARD,
       bottle: SURPRISE.open,
@@ -318,6 +320,7 @@ window.game = {
   DAY,
   DECOR,
   PIP,
+  CAT,
   FEEL,
   AIR,
   TIDE,

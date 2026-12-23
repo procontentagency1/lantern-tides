@@ -40,7 +40,7 @@ const ASHORE = (() => {
       f();
       player.vx = player.vy = 0;
       landOn(DECK);
-      PIP.come();
+      COMPANY.come();
       epoch++;
       moveCamera(0, true);
       saveGame();

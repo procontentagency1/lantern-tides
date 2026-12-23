@@ -23,7 +23,7 @@ Ardy's words: too many signs, crowded, confusing, nothing hideable, everything a
 
 1. **Quiet by default.** A walk on deck shows four round signs, the one sign of this place (below), and energy and coins beside the watch. Nothing else. Under 9 % of the smallest screen, about 5 % of Ardy's (`tests/ui.test.js` measures it).
 2. **News shows itself, then leaves.** The day and the goal slide out when they change and fold away. A tap brings them back. The watch stays open for who wants it, remembered on the device (`lantern-tides-view`).
-   **Planned (Ardy, 23 December 2026): side goals fold.** The screen keeps the one star. Under it a small arrow with a count ("2 more") opens the goals of the week and the season; another tap hides them. Folded at first, and the choice is remembered on the device. At most two lines of side goals, never over the hero or a sign; the full list is on the front page of the logbook, where each group folds the same way. Something new shows as a dot on the arrow, not as an opened list.
+   **Side goals fold (Ardy, 23 December 2026; built).** The screen keeps the one star. Under it a small arrow with a count ("2 more") opens the goals of the week and the season; another tap hides them. Folded at first, and the choice is remembered on the device. At most two lines of side goals, never over the hero or a sign; the full list is on the front page of the logbook, where each group folds the same way. Something new shows as a dot on the arrow, not as an opened list.
 3. **Only when it is useful.** The lever and the route at the helm, Turn and Put away when a thing is chosen, Undo when there is something to undo.
 4. **Three weights.**
 

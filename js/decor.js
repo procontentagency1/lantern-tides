@@ -334,8 +334,7 @@ const DECOR = (() => {
   }
   const draw = (c, r) => {
     const Z = zone(r);
-    for (const o of order(list(r)))
-      if (o.i !== 'pippot' || !host.potOpening()) host.sway(c, o, Z.x0 + mid(o), Z.y0 - o.y, () => one(c, Z, o));
+    for (const o of order(list(r))) host.sway(c, o, Z.x0 + mid(o), Z.y0 - o.y, () => one(c, Z, o));
   };
   /* the room opens out from its own wall when you step in: k runs from 0 (closed) to 1 */
   function inside(c, r, k) {

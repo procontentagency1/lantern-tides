@@ -8,7 +8,8 @@ const EVERYTHING = n => Object.fromEntries(Object.keys(DAY.ITEMS).map(k => [k, n
 const AFTER_START = {
   v: 1,
   seen: { letter: 1, harvest: 1, water: 1 },
-  pip: { st: 3, fed: 1 },
+  pip: { st: 3, fed: 1, home: null },
+  cat: { st: 1, k: 'smoke', name: 'Drizzle', pet: 0, home: { k: 'bedroom1', x: 150 } },
   story: { did: { shadow: 1, penny: 1, map: 1, song: 1 }, told: {} },
 }; // no letter covers the moment; a moment about the story says so itself
 
@@ -18,7 +19,8 @@ const MET = (p = 0) => Object.fromEntries(Object.keys(TOWNSFOLK).map(k => [k, { 
 /* moments of the story: life is what DAY.state holds then (the rest is as on the first morning), at is a place from PLACES */
 const SCENES = {
   first: { n: 'First morning', icon: 's_radish', say: 'A new game: the letter, the first harvest. The boat is new too.', hour: 6.5, at: 'deck', newBoat: true, life: () => ({ v: 1 }) }, // prettier-ignore
-  pot: { n: 'Under the old pot', icon: 'pip', say: 'The first radish is harvested. Something moves in the greenhouse. Kelp drifts by the boat.', hour: 8, at: 'greenhouse', life: () => ({ pip: { st: 0 } }) }, // prettier-ignore
+  eyes: { n: 'Two eyes in the greenhouse', icon: 'heart', say: 'Somebody sits behind the plants. There is one tin of sardines. Choose her fur, and give her a name.', hour: 8, at: 'greenhouse', life: () => ({ cat: { st: 0 } }) }, // prettier-ignore
+  pot: { n: 'The crab in the pool', icon: 'pip', say: 'Day six on Shell Islet, low tide. Look into the pool, meet Pip, and find him something to eat: it is in the same pool.', hour: 9, at: 'shell', life: () => ({ n: 6, kitchen: 3, gift: true, page: true, dishes: ['broth', 'soup', 'stew'], pip: { st: 0 }, cat: { st: 1, k: 'smoke', name: 'Drizzle', pet: 5, fed: 5, home: null }, folk: MET(), seen: { ...AFTER_START.seen, salma: 1 }, story: { did: { shadow: 1, penny: 2, map: 3, song: 4, pot: 1 }, told: {} } }) }, // prettier-ignore
   gift: { n: 'A gift from Pip', icon: 'glass', say: 'He had breakfast yesterday, and left something by the bed.', hour: 6.5, at: 'bedroom', life: () => ({ n: 2, inv: { kelp: 3 }, pip: { st: 3, fed: 1, finds: 1, gift: 'glass' } }) }, // prettier-ignore
   hungry: { n: 'Running out of energy', icon: 'broth', say: 'A long day: 8 energy left, and food in the bag. The sign below the menu offers it.', hour: 15, at: 'deck', life: () => ({ n: 3, energy: 8, inv: { broth: 1, radish: 2, kelp: 1 }, pip: { st: 3, fed: 2 } }) }, // prettier-ignore
   parts: { n: 'Parts for Tobi', icon: 'scrap', say: 'Everything for the kitchen is in the bag.', hour: 10, at: 'tobi', life: () => ({ inv: { wood: 4, scrap: 2 } }) }, // prettier-ignore
@@ -129,6 +131,7 @@ function sandGo(k) {
   } else player.x = p.land ?? p.deck;
   if (p.over) (DAY.state.isle ??= { t: {} }).bridge = 1; // nobody gets there without it
   PIP.settle();
+  CAT.settle();
   HEN.settle();
   closeModal();
   moveCamera(0, true);

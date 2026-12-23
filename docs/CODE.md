@@ -29,7 +29,7 @@ There are three ways to put them on the screen. The game chooses by itself, and 
 |---|---|
 | `where(V)` | The box it fills, in world units, or null for nothing. `dx`, `dy` in it: how far it has moved along, so a sheet that rides on the boat or slides with the hills is not painted for that |
 | `paint(c, L, U, R, B)` | Paint that piece of the world. `c` is a 2d context or the brush of the card (`c.glass`) |
-| `flat` | The brush of the card can paint it. Every sheet of the world is flat, except the broken kitchen and Pip's pot as it opens |
+| `flat` | The brush of the card can paint it. Every sheet of the world is flat, except the broken kitchen |
 | `figure` | Painted with the fine brush, as often as `always` and `every` say: the hero, and each person on a quay (`plain`: one size and fewer samples, for they are small) |
 | `own` | A canvas on top even with a card: the signs, for they hold writing |
 | `key(V)`, `every`, `drift`, `always(V)` | When a kept picture must be painted again (film and paper) |
@@ -96,7 +96,8 @@ There are three ways to put them on the screen. The game chooses by itself, and 
 | `got`, `picked` | Drift hooked today; the day each gathering spot was last picked |
 | `dishes`, `gift`, `page` | Progress of the first logbook page |
 | `seen` | First times: `letter`, `harvest`, `water`, `salma` |
-| `pip` | `st` 0 not heard yet, 1 scratching, 2 out and hungry, 3 a friend; `fed`, `pet` the day it last happened; `dry` breakfasts without a find; `finds`; `gift` waiting by the bed; `home` where he was told to stay |
+| `pip` | `st` 0 not found yet, 2 found and hungry (in the pool on Shell Islet), 3 a friend; `fed`, `pet` the day it last happened; `dry` breakfasts without a find; `finds`; `gift` waiting by the bed; `home` where he was told to stay |
+| `cat` | `st` 0 two eyes in the greenhouse, 1 a friend; `k` her fur, `name`; `home` as for Pip; `pet`, `fed` the day it last happened; `finds`, `dry` |
 | `day` | Only today: finds, earnings, and `u`, what was used once today |
 
 `DECOR` keeps a list per zone (`k` of a room, or `deck`) of `{ i: thing, x, y }`, with `off` for a lamp that is out, `h` for food on a table, `b` for goods in a crate, and `stash` for things in store: a list of the same objects without a place, so a thing keeps what it remembers. `stock(i)` counts, `take(i)` takes one out, `store(zone, thing)` puts one away.
@@ -156,7 +157,7 @@ Things to make at a workbench or toolbox: `CRAFT`. What stands in a new room: `S
 - **A sound** is a row in `SOUNDS` in `sound.js`. `SOUND.play(name, { pitch, vol, pan })` plays it; each time a little different. `v` is how loud. No permission, no sound, no error: it starts with the first touch and stops when the tab is hidden. `lab/sound.html` gets a button by itself. `tests/sound.test.js` records every row and checks loudness, length, and that every name the game asks for exists.
 - **A kind of work** is a row in `HITS` in `feel.js`: how long the arm rests, how far the picture jumps, the sound, the bits. `FEEL.hit(kind, x, y, { loc, key })`; `loc` 1 is on the ship, 0 in the world, `key` names what sways. `FEEL.fly` sends a find to the bag; `gain` in `day.js` calls it. The number in the bag is right at once, the flight is only a picture.
 - `day.js` and `decor.js` reach both through `host` (`sound`, `hit`, `sway`, `fly`).
-- **Pip** walks exactly where the hero walked, a little behind (`trail` in `pip.js`), so he needs no route of his own. Call `PIP.settle()` after anything that moves the hero or the rooms in one jump. He is drawn by `PIP.draw` in three places: on deck, on land, in the open room.
+- **Pip** walks exactly where the hero walked, a little behind (`trail` in `company.js`), so he needs no route of his own. Call `PIP.settle()` after anything that moves the hero or the rooms in one jump. He is drawn by `PIP.draw` in three places: on deck, on land, in the open room.
 - When he is owed a label it comes from `PIP.option` (just greeted), then the room and its things, and last `PIP.nearby`.
 
 ## Sailing
@@ -172,6 +173,14 @@ Things to make at a workbench or toolbox: `CRAFT`. What stands in a new room: `S
 - **Rows of beds:** `DAY.work(row, i)` works for any row: `{ beds, x(i), go(x), y, u, key, free }`. The greenhouse is `house(room)`, the field is `plot()`. `everyBed()` is all of them, for the night and for counting. `state.can` is 2 with the wide watering can: three beds in one go.
 - **Drawn** on the sheets `raft` (boards, lumps), `raftplants` (what grows, signs from far away), and `raftmirror`. Pictures: `art/kit/raft.py`, which join `BOAT_ART`. How far one may look: `leastZoom()`.
 - A voyage from before the raft has no `state.raft` until the next `dawn`. Test: `tests/raft.test.js`.
+
+## Friends who come along
+
+- `js/company.js`, `COMPANY`: following, staying, strolling at home, for everyone small who lives with him. `COMPANY.walker({ me, S, name, friend, gap, bed, call, nest, stay })` gives one of them his legs: `settle`, `update`, `option` (follow or stay), `visit`. `COMPANY.along(who)` sends everybody else home: **one at a time**. A new pet is a file like `js/cat.js` with its own walker, a sheet in `people()` of `js/draw.js`, a line in `touch.js` and `actions.js`, and `settle` where `PIP.settle` stands.
+- `js/cat.js`, `CAT`: the meeting, fur and name, petting, a fish a day, what she brings. Her parts are on `img/cat.webp`: one row for each fur (`CATS` in `art/kit/creatures.py`), the last row is the shadow before she is known.
+- **Pip** is `st` 2 as soon as the chapter `whole` has happened: `PIP.settle()` looks, so no order of events can lose him.
+- **Longer goals:** `DAY.sides()` says them, `drawSides()` in `interface.js` shows them under the star; `view.sides` is the choice of the device.
+- Tests: `tests/cat.test.js`, `tests/pip.test.js`.
 
 ## The Puffhen and the richer garden
 

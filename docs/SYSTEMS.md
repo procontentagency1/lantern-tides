@@ -352,7 +352,7 @@ Tujuan uang jangka panjang: lampu jalan, jembatan, taman, kapal baru untuk Tobi.
 
 ## 8. Kucing Kakek, Pip, dan pet
 
-**Diputuskan Ardy, 23 Desember 2026:** piaraan bawaan adalah kucing kapal Kakek, karena tidak semua orang langsung menyukai kepiting. Pip menjadi teman yang ditemukan. **Di game sekarang masih Pip yang bawaan.** Dibangun bersama rakit (2a+c), karena kerangka kaki empatnya dipakai lagi untuk kambing, kelinci, dan anjing.
+**Diputuskan Ardy, 23 Desember 2026:** piaraan bawaan adalah kucing kapal Kakek, karena tidak semua orang langsung menyukai kepiting. Pip menjadi teman yang ditemukan. **Dibangun 23 Desember 2026** (2a+c3), karena kerangka kaki empatnya dipakai lagi untuk kambing, kelinci, dan anjing.
 
 ### Kucing kapal, milik Kakek
 

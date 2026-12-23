@@ -564,6 +564,36 @@ Ardy: "mulai Puffhen sekarang", 23 Desember 2026. **Dibangun hari itu juga**, di
 
 **Tidak ada:** ayam kedua (setelah yang pertama dinilai), pakan yang harus dibeli, bulu, Puffhen emas. **Tes:** `tests/hen.test.js`.
 
+#### 2a+c3. Kucing Kakek dan minggu pertama
+
+Bagian dari rencana malam 23 Desember 2026. Dibangun di cabang, dinilai Ardy sebelum naik ke situs.
+
+**Tujuan:** hari pertama punya seseorang yang menunggu di rumah, dan sebuah pertanyaan yang baru terjawab di hari keenam.
+
+| Bagian | Isi dan angkanya |
+|---|---|
+| **Pertemuan** | Setelah panen pertama, dua mata menyala di balik tanaman rumah kaca. Kakek meninggalkan satu kaleng sarden. Setelah makan ia keluar ke cahaya; pemain memilih satu dari empat warna bulu dan memberi nama |
+| **Tingkahnya** | Berjalan, duduk, menjilat kaki, meringkuk tidur. Di rumah ia berkeliling sendiri, dan malamnya tidur di ranjang |
+| **Ikut** | "Follow me" dan "Stay here". **Satu teman sekaligus:** mengajak yang satu membuat yang lain pulang |
+| **Ikan** | Satu ikan sehari kalau mau. Esok paginya, saat dielus, 40% ia menjatuhkan sesuatu di kakimu; yang pertama pasti |
+| **Setengah peta** | Sekarang dibawa kucing, bukan Pip |
+| **Pot tua** | Kosong sejak hari pertama, dengan tulisan Kakek "Pip's. Knock first." Pertanyaannya: *Who is Pip?* |
+| **Pip** | Di kolam Shell Islet, di sebelah setengah peta yang kedua, lenteranya padam. Kelp ada di kolam itu juga |
+| **Misi sampingan** | Panah kecil di bawah ★ dengan jumlahnya. Paling banyak dua baris: satu minggu ini, satu musim ini. Pilihannya diingat di perangkat |
+
+**Simpanan lama:** Pip yang sudah menjadi teman tetap teman, dan kucingnya datang sebagai tambahan. Pip yang belum berteman menunggu di Shell Islet.
+
+**Tidak ada:** kemampuan khusus (2a+p), syal (2a+d), lapar yang menghukum. **Tes:** `tests/cat.test.js`, `tests/pip.test.js`.
+
+#### 2a+s. Bentuk yang tidak serba bulat
+
+Permintaan Ardy, 23 Desember 2026: *"bentuk hewan, objek, dan item banyak yang terlalu membulat, padahal karakter kita tidak serounded itu dan ada banyak lekukan."* Disisipkan setelah c3 dan sebelum lampu; urutan lain tetap.
+
+1. **Audit:** semua hewan, item, dan benda dijejerkan dengan karakter utama. Yang garis luarnya hanya oval ditandai.
+2. **Aturan bentuk** di [ART.md](ART.md), dipakai semua lukisan berikutnya.
+3. **Dilukis ulang hanya yang terlalu bulat.** Yang memang bulat (telur, buah, mutiara) tetap bulat, tetapi mendapat satu lekuk khasnya.
+4. **Dinilai** berdampingan dengan karakter utama, pada ukuran game.
+
 ### 2a+i. Barang kecil dipoles *(dibangun)*
 
 Masukan Ardy, 23 Desember 2026: botol, benda bulat, makanan, minuman, dan ikan perlu diperiksa dan diperindah. **Batasnya, kata Ardy: "gausah dirombak ulang semuanya, cukup dipoles dan diperbaiki yang jelek. Kalau jeleknya kebangetan baru diubah."** Alat lukis dan gambar yang sudah baik tidak disentuh.

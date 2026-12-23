@@ -37,7 +37,7 @@ The numbers live in `art/kit/style.py`: 45 materials, the light, line, and shado
 | `furniture.py` | Families that rooms share: cupboards, tables, shelves, crates, rugs, windows |
 | `plants.py`, `rooms.py`, `crops.py` | Every plant, wall, floor, and crop as one row of numbers |
 | `seats.py`, `kitchen.py`, `library.py`, `bedroom.py`, `garden.py`, `workshop.py`, `items.py` | Recipes by place, and the icons of the bag |
-| `creatures.py` | Pip in five parts (body dark and lit, claw, leg, eye), his pot, his icons; and the Puffhen in five parts, three colours (`HENS`), on `img/hen.webp`. `js/pip.js` and `js/hen.js` put the parts together and move them |
+| `creatures.py` | Pip in five parts (body dark and lit, claw, leg, eye), his pot, his icons; and the Puffhen in five parts, three colours (`HENS`), on `img/hen.webp`; and Wren's cat in six parts, four furs (`CATS`), on `img/cat.webp`. `js/pip.js`, `js/cat.js`, and `js/hen.js` put the parts together and move them |
 | `wild.py` | Gulls, fish, dolphin, turtle, small boat, leaves: one row on `img/wild.webp`, in the order of `WILD`, which must match `PICS` in `js/wild.js` |
 | `house.py` | Parts of a house from outside: walls, roofs, dormers, windows, doors, lanterns, chimneys, vines, flower boxes, railings, crates, barrels. The boat and the towns share them |
 | `boat.py` | The boat from outside, made of those parts: one `@part` for each room front, roof, edge, vine, hull, mast, and flag. `python3 art/kit/boat.py out.png roof_kitchen` shows one |

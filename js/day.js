@@ -120,7 +120,8 @@ const DAY = (() => {
     page: false,
     seen: {},
     folk: {}, // whom he met, what they said lately, and how fond they are of him: js/friends.js
-    pip: { st: 0 }, // 0 not heard yet, 1 scratching, 2 out and hungry, 3 a friend; home, gift, fed, pet, dry, finds: js/pip.js
+    pip: { st: 0 }, // 0 not found yet, 2 out and hungry, 3 a friend; home, gift, fed, pet, dry, finds: js/pip.js
+    cat: { st: 0 }, // js/cat.js
     had: { radish: 1 }, // what he has ever had in his hands: the notice board asks for nothing else
     raft: { st: 0, day: 1, off: [] }, // Wren's raft behind the stern: js/raft.js. can: 2 once he has the wide watering can
     day: { got: {}, crop: 0, coins: 0 },
@@ -892,6 +893,7 @@ const DAY = (() => {
     const kit = host.ship.rooms.some(r => r.t === 'kitchen');
     if (!kit) return 'Put the kitchen back with Arrange';
     if (!state.seen.harvest && state.beds.some(ripe)) return 'Harvest the ripe radish in the greenhouse';
+    if (host.cat.goal()) return host.cat.goal();
     if (host.pip.goal()) return host.pip.goal();
     if (!state.seen.water) return 'Water the plants in the greenhouse';
     if (state.kitchen === 0)
@@ -911,6 +913,21 @@ const DAY = (() => {
     if (!state.seen.salma)
       return hour() >= STALL.from ? 'Visit Salma’s stall, far east on the quay' : 'Salma’s stall opens at 17:00';
     return host.story.goal() || host.fishing() || 'Breakwater beacon · page 1 of 3 done';
+  }
+
+  /* what is longer than a day: one thing for the week, one for the season. The screen shows them folded, under the star */
+  function sides() {
+    if (!state.seen.water || !state.seen.harvest) return [];
+    const L = [],
+      all9 = Object.keys(FRIENDS.WHO),
+      met = all9.filter(id => FRIENDS.rec(id).met).length,
+      wreck = host.raft.side(),
+      kinds = COMMON.filter(c => state.harvest?.[c]).length;
+    if (wreck) L.push(wreck);
+    else if (met < all9.length) L.push(`Get to know everybody in town · ${met}/${all9.length}`);
+    else if (kinds < COMMON.length) L.push(`Harvest every kind of spring · ${kinds}/${COMMON.length}`);
+    L.push(state.page ? 'Light the Breakwater beacon · page 1 of 3' : 'Finish page 1 of Grandpa’s logbook');
+    return L;
   }
 
   /* ---------- evening and morning ---------- */
@@ -1023,6 +1040,7 @@ const DAY = (() => {
     host.redraw();
     host.bed();
     host.pip.settle();
+    host.cat.settle();
     host.hen.settle();
     host.save();
     host.sound('morning');
@@ -1306,6 +1324,7 @@ const DAY = (() => {
       tide();
       host.raft.fresh();
       host.pip.settle();
+      host.cat.settle();
       host.hen.settle();
       host.story.fresh();
       if (!state.seen.letter) letter();
@@ -1343,6 +1362,7 @@ const DAY = (() => {
     crate,
     journal,
     goal,
+    sides,
     breakChain,
     ITEMS,
     ICONS,

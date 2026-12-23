@@ -18,7 +18,7 @@ import raft  # its pictures join BOAT
 from buildings import too_alike
 from check import FLAT_ART, MIXED, judge
 import book, guard
-from creatures import HEN, HENS, PIP
+from creatures import CAT, CATS, HEN, HENS, PIP
 from crops import CROPS
 from inside import STYLES, empty_room
 import indoors
@@ -224,6 +224,7 @@ def main():
     save(np.hstack([frame(P['u_' + n]) for n in SIGNS]), 'signs')
     save(np.hstack([frame(P['c_' + n]) for n in PIP]), 'pip')
     save(np.vstack([np.hstack([frame(P[f'c_{k}_{n}']) for n in HEN]) for k in HENS]), 'hen')
+    save(np.vstack([np.hstack([frame(P[f'c_cat_{k}_{n}']) for n in CAT]) for k in CATS]), 'cat')
     save(np.hstack([frame(P['w_' + n]) for n in WILD]), 'wild')
     for n in PANELS:
         save(frame(P['n_' + n]), 'ui_' + n, 92)

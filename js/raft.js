@@ -196,6 +196,13 @@ const RAFT = (() => {
     ];
   }
   /* what the star on the screen says about it, or null */
+  /* the wreck is the work of the first week: always a piece to take away in passing */
+  const side = () =>
+    !S() || whole() || S().st
+      ? ''
+      : left().length
+        ? `Clear Grandpa’s raft · ${LUMPS.length - left().length}/${LUMPS.length}`
+        : 'Have Tobi mend the raft';
   function star() {
     if (!here() || DAY.state.kitchen < 3) return null;
     const n = k => Math.min(NEED[k], DAY.has(k));
@@ -325,6 +332,7 @@ const RAFT = (() => {
     hire,
     dawn,
     star,
+    side,
     draw,
     plants,
     marks,

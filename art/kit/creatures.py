@@ -196,6 +196,147 @@ for n, q in HENS.items():
         thing(f'c_{n}_{p}', 56, 56, None, False, 5, 1.16)(lambda L, f=f, q=q: f(L, *q))
 
 
+# ---------- Wren's cat, seen from the side, looking right: js/cat.js joins the parts ----------
+CAT = 'body sit curl head leg tail'.split()
+CATS = {  # fur, its value, the pale parts, the marks
+    'ginger': ('orange', 0.6, 'cream', 'tabby'),
+    'smoke': ('slate', 0.6, 'cloud', 'tabby'),
+    'calico': ('cream', 0.9, 'cloud', 'patches'),
+    'ink': ('ink', 0.42, 'cloud', 'socks'),
+    'shade': ('ink', 0.14, 'ink', ''),  # before he has seen her in the light
+}
+
+
+def fur(L, d, coat, line=0.55, form='dome'):
+    """one piece of the cat in her own colour; returns its mask"""
+    m, v = coat[:2]
+    L.shape(d, m, v, form=form, line=line, mottle=0.03)
+    return L.mask(d)
+
+
+def inside(L, k, d, *how):
+    """a stroke that ends where the piece ends"""
+    was = {n: v.copy() for n, v in vars(L).items() if isinstance(v, np.ndarray)}
+    L.stroke(d, *how)
+    for n, v in was.items():
+        now = getattr(L, n)
+        if now.shape[:2] == k.shape:
+            z = k if now.ndim == 2 else k[..., None]
+            now[:] = v + (now - v) * z
+
+
+def marks(L, k, coat, stripes=(), spots=()):
+    """what the fur has on it, only inside the piece"""
+    if coat[3] == 'tabby':
+        for d, w in stripes:
+            inside(L, k, d, coat[0], 0.2, w, 0.62)
+    if coat[3] == 'patches':
+        for i, d in enumerate(spots):
+            L.shape(d, 'orange' if i % 2 == 0 else 'ink', 0.58 if i % 2 == 0 else 0.3, line=0, clip=k)
+
+
+def pale(L, k, coat, d, blur=1.2):
+    if coat[3]:
+        L.glow(d, blur, 0.95, '#fff6e8', k)
+
+
+def cat_body(L, *coat):
+    """from the shoulder to the hip, walking; the legs hang from 41, 38 and 18, 38, the head sits at 45, 27, the tail at 11, 31"""
+    d = 'M10.500 33Q9.500 26 16 24.600Q23 23.600 30 25Q36 23.600 42 22.600Q49 23 49.600 30Q50 37 44 40.600Q36 42.400 28 41.200Q19 43.400 13 40.400Q10.600 37.600 10.500 33Z'
+    k = fur(L, d, coat)
+    marks(L, k, coat, [('M17 22Q19 28 17.600 33', 1.7), ('M22.500 22Q24.500 28 23 33.500', 1.7), ('M28 23Q30 28 28.600 33.500', 1.7), ('M34 23Q35.600 28 34.400 32.500', 1.6), ('M12 28Q14.500 32 13.600 37', 1.5)],
+          ['M12 22Q24 20 26 28Q23 34 15 32Q9 30 12 22Z', 'M31 21Q41 20 40 27Q35 31 30 28Z'])  # fmt: skip
+    pale(L, k, coat, 'M20 43Q30 38.500 44 40Q50 36 49 30Q46.500 34 43 37Q32 38 20 43Z')
+    L.shade('M10 38Q26 45 48 39V46H9Z', 2.2, 0.26, '#4a3560', clip=k)
+    L.glow('M16 26Q28 24.600 40 24.400Q28 27 16 26Z', 1.2, 0.5, '#fff8e4', k)
+
+
+def cat_sit(L, *coat):
+    """upright on her haunches, front paws together; the head sits at 36, 22, the tail is painted along"""
+    t = 'M15 50Q7 50.500 6.500 45.500Q7 41.500 10.500 42Q10 45.600 14 46Q20 46.500 27 48.500Q29 51 26.500 53Q20 53.600 15 50Z'
+    k = fur(L, t, coat, 0.5)
+    marks(L, k, coat, [('M12 45L11 50', 1.4), ('M17 45.500L16 52', 1.4), ('M21 46L20.500 53', 1.4)], ['M5 40H13V48H5Z'])
+    d = 'M34 22Q41.500 25 41 34Q40.600 42 41 53.400H33Q30 53.800 24 53.600Q12.500 53 13 43Q14 33.500 22 28Q26 21 34 22Z'
+    k = fur(L, d, coat)
+    marks(L, k, coat, [('M20 30Q25 32 26.500 36.500', 1.6), ('M16.500 35Q22 36.500 23 41', 1.6), ('M14 41Q19 42 20.500 46', 1.6), ('M25 25Q29.500 27 31 31', 1.5)],
+          ['M20 26Q30 24 28 34Q22 40 14 37Z', 'M12 44Q22 40 25 48Q22 56 12 54Z'])  # fmt: skip
+    pale(L, k, coat, 'M34 25Q40 28 39.600 36Q37 42 34.500 36Q32 30 34 25Z', 1.6)
+    if coat[3] in ('socks', 'patches', 'tabby'):
+        pale(L, k, coat, 'M32.500 50.500H42V54H32.500Z', 0.8)
+    L.stroke('M34.500 41Q35.400 47 35 53', coat[0], 0.06, 0.6, 0.6)  # between the front legs
+    L.stroke('M17.500 47Q19.500 39 26.500 40.500Q31.500 43 30 50.500', coat[0], 0.08, 0.6, 0.55)  # the thigh
+    L.stroke('M37.600 51.600V53.200M39.400 51.600V53.200', coat[0], 0.05, 0.4, 0.6)
+    L.glow('M22 31Q27 24.600 33 24Q27 28 22 31Z', 1.3, 0.5, '#fff8e4', k)
+
+
+def cat_ear(L, coat, d, inner):
+    L.shape(d, coat[0], max(0.05, coat[1] - 0.08), line=0.5)
+    if coat[3]:
+        L.shape(inner, 'radish', 0.72, line=0, a=0.75)
+
+
+def cat_curl(L, *coat):
+    """asleep: a round loaf, the nose under the tail"""
+    d = 'M7.500 46Q8 35.500 19 32.500Q31 30 42 34.500Q51 39 51 46.500Q49.500 53.400 38 53.800H18Q8 53.400 7.500 46Z'
+    k = fur(L, d, coat)
+    marks(L, k, coat, [('M17 31Q21 36 20 42', 1.7), ('M23.500 30Q27.500 35 26.500 41', 1.7), ('M30 30Q34 35 33 40', 1.7), ('M11 36Q15 40 14.500 46', 1.6)],
+          ['M10 32Q24 28 25 38Q20 46 8 43Z', 'M30 29Q41 30 38 37Q32 40 28 36Z'])  # fmt: skip
+    L.glow('M17 35.500Q28 32 38 35Q28 35.500 17 35.500Z', 1.4, 0.55, '#fff8e4', k)
+    cat_ear(L, coat, 'M34.500 39.500L34.800 31.600L41 36Z', 'M35.800 38L36 34L39 36.600Z')
+    cat_ear(L, coat, 'M43 36L48.600 32.400L49.400 40Z', 'M45 36.400L47.800 34.600L48.200 38.600Z')
+    h = 'M32.500 44Q32.600 36.600 41.500 36Q50.500 36.400 51 43.600Q50.500 50.600 41.600 51Q33 50.600 32.500 44Z'
+    k = fur(L, h, coat, 0.5)
+    marks(L, k, coat, [('M39 35V39', 1.2), ('M41.800 35V39.600', 1.2), ('M44.600 35V39', 1.2)], ['M31 34H41V43H31Z', 'M44 34H53V42H44Z'])
+    if coat[3]:
+        pale(L, k, coat, oval(42, 47.6, 4.6, 3), 1)
+        L.stroke('M35.600 43.600Q37.200 45.200 39 43.800M44.800 43.800Q46.600 45.200 48.200 43.600', 'ink', 0.1, 0.75, 1)
+        L.shape('M40.900 45.400H43.100L42 46.800Z', 'radish', 0.6, line=0.2)
+    t = 'M9 48Q12 55 25 54.600Q36 54.400 41.500 50.800Q44 48.400 41.800 47Q34 49.600 25 49Q15 48.400 12 44Q8.600 44 9 48Z'
+    k = fur(L, t, coat, 0.5)
+    marks(L, k, coat, [('M16 46L14.500 53', 1.5), ('M22 47L21 55', 1.5), ('M28.500 47L28 55', 1.5), ('M35 46.500L35.500 54', 1.5)], ['M30 45H45V56H30Z'])
+
+
+def cat_head(L, *coat):
+    """turned a little towards us; it turns at 26, 34. Eyes are drawn by the game at 22, 26.6 and 34, 26.6"""
+    cat_ear(L, coat, 'M14.600 24L13.800 9.600Q20.500 11 25.500 17Z', 'M16.600 21L16.400 13.200Q20 14.600 22.400 17.600Z')
+    cat_ear(L, coat, 'M31 17Q35.500 11 42.200 9.800L41.600 24Z', 'M33.800 17.600Q36.400 14.600 39.800 13.400L39.600 21Z')
+    d = 'M12.600 27.500Q12.800 16.600 28 16.200Q43.400 16.600 43.800 27.500Q43 33 45 34.400Q40 38.600 28.200 39Q16.500 38.600 11.400 34.400Q13.400 33 12.600 27.500Z'
+    k = fur(L, d, coat)
+    marks(L, k, coat, [('M24 14.500V20.500', 1.5), ('M28.200 14.500V21.500', 1.5), ('M32.400 14.500V20.500', 1.5), ('M11 29L16 29.600', 1.2), ('M11 33L16.500 32.400', 1.2), ('M45.500 29L40.600 29.600', 1.2), ('M45.500 33L40 32.400', 1.2)],
+          ['M10 12H25Q26 22 21 27Q15 30 10 26Z', 'M33 12H47V26Q39 29 34 23Z'])  # fmt: skip
+    if coat[3]:
+        pale(L, k, coat, 'M28.200 24Q30 30 36 32Q35 38 28.200 38.200Q21.500 38 20.500 32Q26.500 30 28.200 24Z', 1)
+        L.shape('M26.600 30.400H29.900Q29.600 32.200 28.200 32.800Q26.900 32.200 26.600 30.400Z', 'radish', 0.6, line=0.3)
+        L.stroke('M28.200 32.800V34M28.200 34Q26.600 36 24.600 34.800M28.200 34Q29.800 36 31.800 34.800', 'plum', 0.12, 0.6, 0.95)
+        for x in (18.4, 38):
+            L.shape(oval(x, 32.2, 2, 1.2), 'radish', 0.7, line=0, a=0.4, clip=k)
+    L.glow(oval(28, 19, 8, 2), 1.5, 0.45, '#fff8e4', k)
+
+
+def cat_leg(L, *coat):
+    """hangs from 28, 18: 17 long, a soft paw that points right"""
+    d = 'M23.800 17Q24 14 28 14Q32.200 14 32 18Q31.600 24 31 28.600Q35 28.800 35.200 32Q35 34 32 34H26Q24.600 33.800 24.800 31Q25 24 23.800 17Z'
+    k = fur(L, d, coat, 0.5, 'column')
+    marks(L, k, coat, [('M23 20L29 21', 1.4), ('M23 24.500L29 25.500', 1.3)], [])
+    if coat[3]:
+        pale(L, k, coat, 'M23 29.500H36.500V35H23Z', 0.9)
+        L.stroke('M31.800 32V33.600M33.400 32V33.600', coat[0], 0.05, 0.4, 0.6)
+
+
+def cat_tail(L, *coat):
+    """from its root at 40, 44 up to a soft tip; it swings there"""
+    d = 'M42.600 46Q34 49.600 27.600 43Q22 36 23.500 26Q24 19.600 20.600 16.600Q19 13.800 22 12.400Q27.600 13.400 28.800 20Q29.600 28 30.400 33.600Q33 41 41 41.200Z'
+    k = fur(L, d, coat)
+    marks(L, k, coat, [('M22 30L31 28', 1.6), ('M23 36.500L32 33', 1.6), ('M27 43L34 38', 1.6), ('M22 23.500L30 22', 1.6)], ['M18 10H31V24H18Z'])
+    if coat[3] == 'socks':
+        pale(L, k, coat, oval(22, 14.6, 3.6, 3), 0.8)
+
+
+for n, q in CATS.items():
+    for p, f in dict(body=cat_body, sit=cat_sit, curl=cat_curl, head=cat_head, leg=cat_leg, tail=cat_tail).items():
+        thing(f'c_cat_{n}_{p}', 56, 56, None, False, 5, 1.16)(lambda L, f=f, q=q: f(L, *q))
+
+
 # ---------- the same crab as an icon, and the print of his claw ----------
 def flip(p):
     """the same path in a mirror that stands at x = 20"""

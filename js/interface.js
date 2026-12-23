@@ -41,6 +41,7 @@ function openPanel(html, f, close) {
   } else m.parentElement.style.animation = '';
   PEOPLE.portraits(m);
   HEN.portraits(m);
+  CAT.portraits(m);
   m.onclick = e => {
     const b = e.target.closest('button[data-a]');
     if (b && f) f(b.dataset.a);
@@ -230,6 +231,26 @@ $('goal').onclick = () => {
     canvas.focus();
   }
 };
+/* the longer goals hang under the star: an arrow with their number while the star is open, and the list for whoever wants it always */
+let sidesShown = '';
+function drawSides() {
+  const L = $('modal').hidden ? DAY.sides() : [],
+    on = L.length && (view.sides || slips.goal.t > 0),
+    now = on ? (view.sides ? 'v|' : '>|') + L.join('|') : '';
+  if (now === sidesShown) return;
+  sidesShown = now;
+  const b = $('sides');
+  b.hidden = !on;
+  b.setAttribute('aria-expanded', !!view.sides);
+  b.innerHTML = view.sides ? L.map(s => `<span>${s}</span>`).join('') : `<span>${L.length} more</span>`;
+}
+$('sides').onclick = () => {
+  keepView({ sides: !view.sides });
+  if (!view.sides) showSlip('goal', 3);
+  SOUND.play('soft', { vol: 0.4 });
+  drawSides();
+  canvas.focus();
+};
 /* Grandpa Wren's watch: the sun or moon crosses the sky from left to right, the ring is what energy is left */
 const watchCase = new Image();
 watchCase.onload = () => (dialShown = '');
@@ -395,6 +416,7 @@ function updateHud() {
   drawDial(world.hour, e);
   if ($('goalS').textContent !== G) $('goalS').textContent = G;
   BAG.follow();
+  drawSides();
   if ($('modal').hidden && started) {
     // nobody reads a slip under an open panel, so news waits until it is closed
     if (!shown || shown.n !== S.n) showSlip('status', 6);

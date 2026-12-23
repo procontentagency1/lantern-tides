@@ -418,26 +418,30 @@ function people(place, here, room, extra = {}) {
       const [x, y] = o();
       c.translate(x, y);
     };
-  STAGE.sheet('pip-' + place, {
-    flat: () => !PIP.opening,
-    loose: true,
-    small: true,
-    fine: 1,
-    margin: 1,
-    marginY: 1,
-    ...extra,
-    where() {
-      const b = here() && !arranging && !(room && decorZone) && PIP.box(room ? room() : place),
-        [x, y] = o();
-      return b && { x0: x + b[0], y0: y + b[1], x1: x + b[2], y1: y + b[3], dx: x, dy: y };
-    },
-    always: () => PIP.lively(),
-    every: 0.06,
-    paint(c) {
-      at(c);
-      PIP.draw(c, room ? room() : place);
-    },
-  });
+  for (const [name, who] of [
+    ['cat', () => CAT],
+    ['pip', () => PIP],
+  ])
+    STAGE.sheet(name + '-' + place, {
+      flat: true,
+      loose: true,
+      small: true,
+      fine: 1,
+      margin: 1,
+      marginY: 1,
+      ...extra,
+      where() {
+        const b = here() && !arranging && !(room && decorZone) && who().box(room ? room() : place),
+          [x, y] = o();
+        return b && { x0: x + b[0], y0: y + b[1], x1: x + b[2], y1: y + b[3], dx: x, dy: y };
+      },
+      always: () => who().lively(),
+      every: 0.06,
+      paint(c) {
+        at(c);
+        who().draw(c, room ? room() : place);
+      },
+    });
   STAGE.sheet('hero-' + place, {
     figure: true,
     loose: true,
@@ -1068,14 +1072,17 @@ STAGE.sheet('gleam', {
 
 /* inside a house in town nothing of the world outside is painted */
 for (const q of STAGE.sheets)
-  if (!/^(indoors|counter|folk-.*|hero-land|pip-land|bits-?.*|light|halos-land|game)$/.test(q.name) && q.where) {
+  if (
+    !/^(indoors|counter|folk-.*|hero-land|pip-land|cat-land|bits-?.*|light|halos-land|game)$/.test(q.name) &&
+    q.where
+  ) {
     const f = q.where;
     q.where = V => (INDOORS.now() ? null : f(V));
   }
 /* on land the boat is out of the picture */
 for (const q of STAGE.sheets)
   if (
-    /^(boat|boatmirror|raft|raftmirror|raftplants|churn|egg|hen|ondeck|gangplank|doors|flag|pip-deck|front\d+|foam|wake|drift)$/.test(
+    /^(boat|boatmirror|raft|raftmirror|raftplants|churn|egg|hen|ondeck|gangplank|doors|flag|pip-deck|cat-deck|front\d+|foam|wake|drift)$/.test(
       q.name,
     )
   ) {

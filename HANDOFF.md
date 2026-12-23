@@ -4,6 +4,7 @@
 
 ## Now
 
+- **2a+c3, Wren's cat, Pip on Shell Islet, and folded side goals, is built** on `claude/living-town`, 23 December 2026, not live. In the sandbox: "Two eyes in the greenhouse", "The crab in the pool".
 - **2a+c2, the Puffhen and the richer garden, is live** since 23 December 2026, not judged on the phone yet: `js/hen.js`; `docs/CODE.md`, "The Puffhen and the richer garden". In the sandbox: "A house for a Puffhen", "Where is the egg?", "After the full moon". The question it is judged by: does the player go to bed curious about the morning?
 - **2a+c1, the raft and its field, and 2a+i, the small things polished, are live** since 23 December 2026, not judged on the phone yet: `js/raft.js`, `art/kit/raft.py`; `docs/CODE.md`, "The raft". In the sandbox: "Grandpa’s old raft", "The field on the raft". He judges it on the phone: does the boat stay beautiful with it, is clearing satisfying?
 - **2a+ is live** since 23 December 2026, not judged by Ardy on his phone yet. In the sandbox: "Learning to fish", "Peas and tulips". Installing and playing without a connection were tested in Chromium on a computer, not on a phone. Next after that: 2a+c, the raft, when he says so.
@@ -33,7 +34,8 @@
 Ardy sleeps and approves everything in this order: go on without asking, decide alone, save after every step, keep the documents current. **Quality before speed.**
 
 1. ✅ **2a+c2 to `main`**, after the whole suite passed. This is the one push to `main` he asked for.
-2. **2a+c3** Wren's cat, the first week, folded side goals
+2. **2a+c3** Wren's cat, the first week, folded side goals: built (`js/cat.js`, `js/company.js`), on the branch, waits for Ardy's word
+   - then **2a+s**, shapes (Ardy, the same night): animals, things, and items are too round beside the hero, who has corners, folds, and changes of direction. Audit, a rule in `docs/ART.md`, repaint the roundest. Before step 3, because every later step paints new things. The other steps keep their order
 3. **2a+l** lamps along the raft and the deck: Decorate on the raft, a string of lamps ("Kotak ide" in `docs/SYSTEMS.md`)
 4. **2a+f** fishing with the sea below in sight: a trial, in the sandbox only, because Ardy judges it before it replaces anything
 5. **2a+p** one companion, one ability
@@ -119,7 +121,6 @@ Prompts Ardy can paste into any AI:
 | Question | Blocks |
 |---|---|
 | Which sounds are good, which must change? | Nothing, but nobody else can answer it |
-| The fishing contest (2a3) and the Flower Festival are both written for day 14. Which one moves? | 2a3 |
 | Do storm and lightning wait for the weather of stage 5? | Nothing now |
 | After three days of play, do you want a fourth? | Everything after release 1. Tests cannot answer it |
 

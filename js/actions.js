@@ -48,8 +48,8 @@ function whatIsHere() {
     const o = PARK.option(player.x);
     return o && { x: player.x, y: player.y, ...o };
   }
-  if (PIP.showing) return null;
-  const small = (!FRIENDS.calling() && PIP.option()) || PIP.giftNear() || HEN.eggNear() || SURPRISE.option();
+  const small =
+    (!FRIENDS.calling() && (PIP.option() || CAT.option())) || PIP.giftNear() || HEN.eggNear() || SURPRISE.option();
   if (small) return small;
   const way = player.on === 'land' || player.ground ? ASHORE.option() : null;
   if (player.on === 'land') {
@@ -83,7 +83,7 @@ function whatIsHere() {
         ...FRIENDS.offer(q), // with something in his hand he gives it
       };
     if (o) return { x: player.x, y: player.y, ...o };
-    return PIP.nearby();
+    return PIP.nearby() || CAT.nearby();
   }
   if (player.room) {
     const r = player.room,
@@ -103,7 +103,7 @@ function whatIsHere() {
           player.st = 'walk';
         },
       };
-    return PIP.nearby();
+    return PIP.nearby() || CAT.nearby();
   }
   if (!player.ground) return null;
   if (way) return way;
@@ -142,7 +142,7 @@ function whatIsHere() {
   }
   return r
     ? { x: player.x, y: player.y, door: true, s: 'Enter the ' + ROOMS[r.t].name.toLowerCase(), f: () => openDoor(r) }
-    : PIP.nearby();
+    : PIP.nearby() || CAT.nearby();
 }
 const toSalma = () => FRIENDS.offer({ id: 'salma', name: 'Salma', x: DAY.STALL.x });
 const KNOWN = ['marisol', 'tobi']; // Wren wrote about them

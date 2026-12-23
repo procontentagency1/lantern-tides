@@ -26,6 +26,12 @@ const SHELLS = (() => {
   ];
 
   function look() {
+    const p = DAY.state.pip;
+    if (p.st === 2 && !DAY.has('kelp')) {
+      if (DAY.crammed('kelp')) return;
+      DAY.gain('kelp', 1, POOL + 30, DECK - 10, 0);
+      return say('Kelp, caught under a stone. Somebody beside you is watching it very closely.', POOL);
+    }
     if (!low()) return say('The tide is in. One sees only sky. It goes out again at six in the evening.', POOL);
     if (STORY.did('map') && !STORY.did('whole')) return STORY.tell('whole');
     say(['A starfish, thinking.', 'A small crab looks up. No lantern. Pip will want to hear about this.', 'Something waves back, with nine arms.'][today() % 3], POOL); // prettier-ignore

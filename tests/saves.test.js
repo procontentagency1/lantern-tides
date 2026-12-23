@@ -31,6 +31,11 @@ const BEFORE_DAYS = {
   x: 900,
   hour: 11,
 };
+/* past the first harvest, from before the raft, the cat, and the empty pot */
+const BEFORE_CAT = {
+  ...BEFORE_DAYS,
+  life: { v: 1, n: 3, kitchen: 3, seen: { letter: 1, harvest: 1, water: 1 }, pip: { st: 3, fed: 2, home: null } },
+};
 test(
   'saves',
   async (t, open) => {
@@ -72,6 +77,8 @@ test(
       (await o.eval(() => game.ship.rooms.map(r => r.t).join())) === 'kitchen,library',
       'a save from before the day loop keeps its rooms',
     );
+    const c = await open('phone', BEFORE_CAT);
+    ok(await c.eval(() => PIP.WALK.follows() && CAT.S().st === 0 && DAY.sides().length > 0), 'a voyage from before the cat keeps Pip'); // prettier-ignore
     const broken = await open('phone', { rooms: 'x' });
     ok((await broken.eval(() => game.ship.rooms.length)) === 6, 'a broken save starts a new voyage');
   },

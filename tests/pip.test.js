@@ -1,4 +1,4 @@
-/* Pip: the scratching pot, the first meal, following, staying, and what he leaves in the morning. */
+/* Pip: the empty pot, the pool on Shell Islet, the first meal, following, staying, and what he leaves in the morning. */
 'use strict';
 const { test, REPAIRED } = require('./helpers');
 test('pip', async (t, open) => {
@@ -16,34 +16,52 @@ test('pip', async (t, open) => {
   await click('#mClose');
   await enter('greenhouse');
   await use('greenhouse', 'pippot');
-  ok(/heavier/.test(await toast()), 'before the first harvest it is only an old pot');
-  /* the first radish wakes him */
-  const trough = await t.thing('greenhouse', 'trough');
-  await tap(trough.x - 55, trough.y);
-  await idle();
-  ok((await state()).inv.radish === 2, 'the first two radishes');
-  ok(await until(() => game.DAY.state.pip.st === 1), 'something scratches');
-  ok(/old pot/.test(await goal()) || (await until(() => /old pot/.test(document.getElementById('goalS').textContent))), 'the star says where'); // prettier-ignore
-  await use('greenhouse', 'pippot');
-  await wait(500);
-  await shot('eyes');
-  ok(await until(() => !document.getElementById('modal').hidden), 'he comes out and the page opens');
-  await shot('page');
-  ok(/Knock first/.test(await panel()), 'the writing in the pot');
+  ok(/Knock first.*Nobody/.test(await toast()), 'the old pot is empty, and has a name in it');
+  ok(await E(() => /Who is Pip/.test(STORY.page())), 'and leaves a question in the logbook');
+
+  /* the pool on Shell Islet: the other half of the map, and he sits beside it */
+  await E(() => {
+    Object.assign(DAY.state, { kitchen: 3, n: 6, cat: { st: 1, k: 'ink', name: 'Pickle', pet: 6, home: null } });
+    Object.assign(DAY.state.seen, { harvest: 1, water: 1 });
+    Object.assign(STORY.fresh() || DAY.state.story, {
+      did: { ...DAY.state.story.did, shadow: 1, penny: 2, map: 3, song: 4 },
+    });
+    world.hour = 9;
+    CAT.settle();
+    PIP.settle();
+  });
+  ok(await E(() => DAY.state.pip.st === 0 && !PIP.box('land')), 'before that nobody is there');
+  await E(() => {
+    sandGo('shell');
+    Object.assign(player, { x: SHELLS.POOL + 58 });
+    STORY.tell('whole');
+  });
+  ok(/lantern that is out/.test(await panel()), 'something red beside the pool');
   await click('#mClose');
-  await wait(400);
-  await shot('out');
-  ok(/to eat/.test(await goal()), 'the star asks for food');
+  await wait(500);
+  await shot('found');
+  ok(/hungry/.test(await goal()) || (await until(() => /hungry/.test(document.getElementById('goalS').textContent))), 'the star says what he needs'); // prettier-ignore
   await tapPip();
-  ok(/then at the sea/.test(await toast()), 'without kelp he looks at the sea');
-  ok(await E(() => !!game.DAY.wantedNear(760)), 'kelp is adrift within sight');
-  await E(() => game.DAY.give('kelp', 3));
-  await wait(300);
+  ok(/three letters/i.test(await toast()), 'the lantern says his name');
+  await E(
+    () =>
+      nearbyAction &&
+      SHELLS.spots()
+        .find(o => /Look into/.test(o.s))
+        .f(),
+  );
+  ok((await state()).inv.kelp === 1, 'there is kelp in the pool');
   await tapPip();
-  ok(await until(() => game.DAY.state.pip.st === 3), 'he eats, and is a friend');
-  ok((await state()).inv.kelp === 2, 'one kelp is gone');
+  ok(await until(() => DAY.state.pip.st === 3), 'he eats, and is a friend');
+  ok(await E(() => /in the pool on Shell Islet, and he knocks/.test(STORY.page())), 'the question is answered');
+  ok(await E(() => PIP.WALK.follows() && !CAT.WALK.follows()), 'he comes along, and the cat goes home');
   await wait(2200);
   await shot('lit');
+  await E(() => {
+    sandGo('greenhouse');
+    game.DAY.give('kelp', 2);
+  });
+  await wait(500);
 
   /* he comes along: out of the door, down the ladder */
   const me = await E(() => game.player.room.k);
@@ -136,9 +154,7 @@ test('pip', async (t, open) => {
   });
   ok(dry[0] === 4 && !dry[1], `with bad luck the fourth breakfast is certain, without breakfast nothing (${dry})`);
 
-  /* a voyage from before Pip */
-  const old = await open(t.device, REPAIRED);
-  ok(await old.eval(() => game.DECOR.list(game.ship.rooms.find(r => r.t === 'greenhouse')).some(o => o.i === 'pippot')), 'an old voyage gets its pot'); // prettier-ignore
-  await old.enter('greenhouse');
-  ok(await old.until(() => game.DAY.state.pip.st === 1), 'and hears him on the next visit');
+  /* a voyage in which he was still under the pot */
+  const old = await open(t.device, { ...REPAIRED, life: { ...REPAIRED.life, pip: { st: 1 } } });
+  ok(await old.eval(() => DECOR.list(ship.rooms.find(r => r.t === 'greenhouse')).some(o => o.i === 'pippot') && DAY.state.pip.st === 0), 'an old voyage gets its pot, and he waits on the islet'); // prettier-ignore
 });

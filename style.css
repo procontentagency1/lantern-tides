@@ -418,6 +418,46 @@ button[aria-expanded='false'] > .slip:not(#info) {
   width: max-content;
   max-width: min(330px, 74vw);
 }
+/* the longer goals under the star: folded to a number, or one below the other */
+#hud #sides {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  min-width: 44px;
+  min-height: 30px;
+  padding: 2px 6px 6px calc(var(--disc) * 0.5 - 8px);
+  background: none;
+  border: 0;
+}
+#hud #sides[hidden] {
+  display: none;
+}
+#sides span {
+  padding: 2px 11px 3px 10px;
+  font-size: 12.5px;
+  line-height: 1.25;
+  text-align: left;
+  max-width: min(270px, 56vw);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--cream) 90%, transparent);
+  border: 1.5px solid var(--wood);
+  border-radius: 5px 12px 12px 5px;
+}
+#sides[aria-expanded='false'] span::after,
+#sides[aria-expanded='true'] span:last-child::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 1px 3px 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+#sides[aria-expanded='true'] span:last-child::after {
+  rotate: 225deg;
+  margin-bottom: -1px;
+}
 #goal.new .disc {
   animation: hop 0.7s 2;
 }
@@ -1774,6 +1814,23 @@ body.talking #voyage {
 }
 .hen small {
   display: block;
+}
+.coats {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+.coats button {
+  padding: 2px 4px;
+  background: #fff3d2;
+  border: 2px solid #c9a06a;
+  border-radius: 12px;
+}
+.coats button[aria-pressed='true'] {
+  background: #fffaf0;
+  border-color: var(--teal, #2b7f7b);
+  box-shadow: 0 0 0 2px var(--teal, #2b7f7b);
 }
 .hen input {
   box-sizing: border-box;
