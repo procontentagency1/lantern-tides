@@ -6,8 +6,17 @@ test(
   async t => {
     const { eval: E, wait, until, ok } = t,
       is = (s, v) => ok(v, s);
-    is('without a rod no shadow answers', await E(() => !FISH.can() && !FISH.option() && !FISH.tap(player.x, 684)));
-    is('an old save opens without a rod', await E(() => FISH.S().rod === 0 && !Object.keys(FISH.S().book).length));
+    is(
+      'without a rod no shadow answers',
+      await E(
+        () =>
+          (DAY.state.fish = { rod: 0, float: 0, book: {} }) &&
+          !FISH.can() &&
+          !FISH.option() &&
+          !FISH.tap(player.x, 684),
+      ),
+    );
+    is('an old save finds the rod on deck, and an empty book', await until(() => FISH.S().rod === 1 && !Object.keys(FISH.S().book).length, null, 9000).then(() => true, () => false)); // prettier-ignore
     is(
       'every fish bites somewhere, at an hour the game has',
       await E(() => {

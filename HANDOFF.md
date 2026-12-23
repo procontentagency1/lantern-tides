@@ -43,7 +43,7 @@ Ardy approved this order on 23 December 2026: go on without asking, decide alone
 - [ ] the whole suite on 1c1, 1b2, and 1b3 together (the run on 1b3 alone: 78 of 84; five of the other six passed when run alone, `isle small` needed a repair of the test itself)
 - [x] a sign on every house, and rooms painted to fit what they are for (rule in `docs/ART.md`)
 - [x] **2a1** fishing (sheet in `docs/PLAN.md`)
-- [ ] **2a2** the Breakwater painted anew, Pell, kite, telescope
+- [ ] **2a2** the Breakwater painted anew, Pell, kite, telescope. Started on the branch `claude/breakwater`: `art/kit/breakwater.py` (all pictures done and good), Pell's row in `art/kit/people.py`. Missing: `mole_game()` in pack.py, pictures.js, data.js, `js/breakwater.js`, Pell's day and lines, `PEOPLE.update` out there, tests. Remove `img/isle_b.webp` then
 - [ ] **2a3** the contest
 - [ ] Then tell Ardy plainly what is done and what was not checked, with pictures, and ask about `main`
 - Waiting for Ardy, blocking nothing: lines that touch faith (`HOPES` in `js/sky.js` too), judging the earlier releases on the phone

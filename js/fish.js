@@ -141,7 +141,15 @@ const FISH = (() => {
     updateHud();
     saveGame();
   }
+  /* from the second day on the rod turns up on deck; Pell will have a better one (2a2) */
+  function find() {
+    if (rod() || DAY.state.n < 2 || player.on !== 'ship' || player.room || player.st !== 'walk' || !$('modal').hidden || STORY.talking) return; // prettier-ignore
+    give(1);
+    toast('Behind the crate: Grandpa Wren’s old rod. Touch a shadow in the water to cast.', 7);
+    saveGame();
+  }
   function update(dt) {
+    find();
     swim(dt);
     if (!st) return;
     if (HERO.doing !== 'fish' || Math.abs(heroX() - from) > 14 || player.st !== 'walk' || !$('modal').hidden)

@@ -451,7 +451,7 @@ Lembar ini ditulis agen pada 23 Desember 2026 dengan izin Ardy untuk memutuskan 
 | Hal | Isinya |
 |---|---|
 | **Breakwater dilukis ulang** | Pemecah gelombang dari granit, mercusuar putih yang padam, pondok Pell beratap rumput, bukit angin. Gambar lama dihapus |
-| **Pell** | Penjaga suar. Memberi joran lama Kakek saat pertama bertemu. Menjual umpan dan joran yang lebih baik |
+| **Pell** | Penjaga suar. Menjual umpan dan joran yang lebih baik. Joran lama Kakek sudah ditemukan sendiri di geladak sejak hari ke-2 (2a1), supaya memancing tidak menunggu Pell |
 | **Layang-layang** | Di bukit: sentuh kiri atau kanan supaya dia menukik dan berputar |
 | **Teropong** | Satu pandangan sehari: paus, perahu Salma, cahaya di laut |
 

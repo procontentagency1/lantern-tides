@@ -4,7 +4,7 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
-- **Fishing** (with Grandpa Wren's old rod; Pell will hand it over). Shadows swim in the water: touch one and he casts there, from the deck or from any quay. When the float goes under, touch; hold to reel, let go while the line is red. Nine kinds, each with its own waters and hours, a **fish book** in the logbook, and two dishes: grilled glassfin and fish pie. One that gets away costs nothing.
+- **Fishing.** From the second day on, Grandpa Wren's old rod turns up on deck. Shadows swim in the water: touch one and he casts there, from the deck or from any quay. When the float goes under, touch; hold to reel, let go while the line is red. Nine kinds, each with its own waters and hours, a **fish book** in the logbook, and two dishes: grilled glassfin and fish pie. One that gets away costs nothing.
 - **Every house now tells who lives in it:** half a boat for Tobi, three bells for Edda, Rosa, and Percy, a sealed letter, a sleeping cat, a cup with its steam, one big fish and two small ones.
 - **Tobi's workshop painted anew:** raw pine, a blue net with floats, paint pots, a tar bucket, shavings on the floor.
 - **Shell Islet is a place of its own now.** Painted anew: a white stone arch, an old leaning pine, a beach full of shells. The sea goes out before noon and again in the evening, and leaves a pool behind. Put your feet in it once a day for 6 energy.
