@@ -4,6 +4,7 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- Fixed: on older phones pigeons, fish, and what drifts by were black boxes. Their graphics cards take no picture wider than 4096 dots, and two of ours are wider. Such a picture is now handed over in pieces; and where memory runs out, a picture is shown a little softer instead of black.
 - **A Puffhen.** From day 8 Tobi builds a coop on the raft for 500 coins and six driftwood. Mira gives you the first hen at a special price: choose one of three, each with her own ways, and name her. Pet her in the morning, and tomorrow an egg is hidden somewhere on the raft or the deck; when you pet her, she cannot help looking at the place. An egg you do not find waits in the nest. With two hearts she comes running, with five there are sometimes two eggs.
 - **The churn** beside the coop makes custard of up to three eggs, in three hours.
 - **Three more spring crops:** moonbeans, which leave the bed better than they found it; coral cauliflower, slow and worth it; and pearlberries, which no shop sells.
