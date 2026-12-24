@@ -90,7 +90,7 @@ async function test(
     const fast = !process.env.REAL && !PAINTERS.includes(name) && !gl && !steady;
     if (fast) await context.addInitScript(CLOCK);
     const page = await context.newPage();
-    if (process.env.MAP) await reach.begin(page);
+    if (process.env.MAP && !/small|portrait/.test(dev)) await reach.begin(page);
     if ((page.fast = fast)) {
       pages.push(page);
       /* on a busy computer a finger can take longer to arrive than nine seconds of a hurrying world */
@@ -160,7 +160,7 @@ async function test(
     ok(false, 'stopped: ' + e.message.split('\n').slice(0, 3).join(' '));
   }
   console.log(`${failed ? 'FAIL' : 'ok  '} ${name} ${device}: ${passed} passed${failed ? `, ${failed} failed` : ''}`);
-  if (process.env.MAP && !failed) await reach.write(`${name} ${device}`);
+  if (reach.L.length && !failed) await reach.write(`${name} ${device}`);
   await browser.close();
   server.close();
   process.exit(failed ? 1 : 0);
