@@ -124,6 +124,41 @@ Mainan terpisah, bukan bagian dari game: tiga lantai di atas, bagian bawah rakit
 - Penggemar cozy bisa takut melihat pabrik. Karena itu bahannya kayu, tembaga, dan tali; tidak ada layar angka, dan **tidak ada tujuan yang mewajibkannya**.
 - Kisi kotaknya terlihat seperti papan percobaan. Di game ia harus menjadi rangka kayu yang cantik.
 
+## 3c. Puncaknya: pohon everfig dan Kincir Raya 🔨
+
+*(ide Ardy, disetujui 25 Desember 2026: "semacam superfruit dan mesin super yang sering berbuah konstan? Jadi animasinya selalu ada?")* **Tahun kedua, tahap K**, sesudah talang dan kincir biasa terbukti seru. Nama dan angkanya usulan kita.
+
+**Yang diimpikan:** sore di tahun kedua. Kamu duduk di haluan, dan di belakangmu rumahnya bekerja: buah jatuh, menggelinding, diperas, masuk botol, naik ke menara peti. Tidak pernah berhenti, dan semuanya kamu yang menyusun.
+
+**Pohon everfig.**
+- **Hasil cangkokan, bukan sihir.** Tiga ranting dari tiga pohon ara tua: teras teh ibu Nell di Fernwick, bangkai kapal di Saltmarrow, dan pulau kecil di Kelp Cathedral. Nell mengajari menyambungnya ke satu batang muda. Sesudah dua minggu, berbuah mulai sekitar hari 98.
+- **Malamnya dua puluh empat buah kecil siap, siangnya jatuh satu demi satu.** Satu hari kita 12 menit, jadi satu pohon menjatuhkan satu buah tiap setengah menit, dua pohon tiap seperempat menit. Tiap buah berjalan sekitar dua puluh detik lewat talang dan mesin, jadi dengan dua pohon hampir tidak pernah kosong. Jadi aturan "tanaman tumbuh per malam" tetap berlaku, tetapi selalu ada yang bergerak. Ia tidak menunggu tuas: ini satu-satunya yang jatuh sepanjang hari sejak awal.
+- **Tidak ada di musim dingin?** Tetap berbuah. Itu yang membuatnya istimewa, dan rumah tetap hidup di musim yang sepi.
+- **Paling banyak dua pohon**, masing-masing 3 kolom. Pohon kedua dari cangkokan pohon pertama, mulai sekitar hari 126.
+- Yang jatuh paling tinggi perak. **Yang dipetik sendiri dari dahannya bisa emas atau ungu**, untuk hadiah dan masakan.
+
+**Kincir Raya, empat bagian.** Dibeli satu per satu, berdiri besok pagi, dan **tiap bagian berguna sendiri**:
+
+| Bagian | Koin | Besok, yang berubah |
+|---|---|---|
+| **Poros besar** | 12.000 | Tuas punya kait. Dipasang: panen di seluruh rakit jatuh satu demi satu sepanjang hari. Dilepas: menunggu ditarik seperti biasa |
+| **Pemeras** | 16.000 | Buah dan sayur di talang yang melewatinya menjadi jus untuk dapur dan kedai |
+| **Pembotol** | 20.000 | Jusnya masuk botol, + 4 koin tiap buah, paling banyak 48 sehari |
+| **Menara peti** | 24.000 | Yang sampai di ujung dipilah dan naik ke kotak jual, kulkas, atau peti pilihanmu |
+
+**Kenapa pemeras biasa tetap berguna:** Kincir Raya menambah sedikit dengan jumlah tetap, jadi baik untuk yang murah dan banyak. Panen mahal tetap lebih untung di pemeras bengkel atau dipetik sendiri.
+
+**Yang dijaga:**
+1. **Hasilnya dihitung dari jam, bukan dari yang ditonton.** Di gua, tidur, atau di kota: petinya sama. Kembali di tengah hari, kamu langsung melihat yang berikutnya jatuh.
+2. **Tetap nyaman didengar.** Nadanya lembut, berganti-ganti, makin pelan saat kamu menjauh, dan ada pengaturnya sendiri di Settings. Malam hari hampir diam.
+3. **Paling banyak dua belas benda bergerak sekaligus**, lebih sedikit di pengaturan efek rendah. Diukur dengan `node tests/card.js` dan di HP Ardy sebelum naik.
+4. **Tidak wajib.** Tidak ada cerita, suar, atau proyek kota yang memintanya. Kait dan tiap bagian bisa dimatikan.
+5. **Kayu, tembaga, dan tali**, bukan pabrik.
+
+**Dibanding Stardew:** buah kunonya berbuah sekali seminggu dan ditanam seluas-luasnya, lalu uangnya meledak. Di sini hanya dua pohon, uangnya kecil, dan yang didapat adalah rumah yang terlihat hidup. Yang bisa jatuh di bawah: orang yang mengejar uang akan kecewa kalau harganya tidak jelas, jadi kartunya jujur menulis hasil per harinya.
+
+**Hitungannya:** [ECONOMY.md](ECONOMY.md) 5b. **Lulus kalau** Ardy berdiri menontonnya tanpa sedang mengerjakan apa pun, dan masih memetik kebunnya dengan tangan minggu berikutnya.
+
 ## 4. Hewan
 
 - Kandang ditaruh di mana saja. **Hewan berjalan bebas sampai ke pagar.** Kamu yang menentukan halamannya besar atau kecil.

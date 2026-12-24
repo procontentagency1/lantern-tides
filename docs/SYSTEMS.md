@@ -367,7 +367,7 @@ Menggantikan tiga belas mesin. Disetujui Ardy, dengan syarat seimbang.
 | **1. Meja lipat** | Musim panas, hari 24 | Tiga barang, dan kamu melihat siapa yang membeli |
 | **2. Kedai beratap** | Musim panas | Enam barang, dan pesanan untuk besok |
 | **3. Selera pelabuhan** | Musim gugur | Papan tiap dermaga menulis satu barang yang dicari |
-| **4. Pegawai** | Tahun kedua | Kedai tetap buka selagi kamu pergi |
+| **4. Pegawai** | Tahun kedua | Kedai tetap buka selagi kamu pergi, dan ada kabar saat kamu pulang |
 | **5. Pasar malam di geladakmu** | Tahun kedua | Pedagang lain menyewa tempat |
 | **Cabang** | Tahun kedua, sesudah tingkat 5 | Satu kedai di kota lain, dijaga pegawaimu |
 
@@ -377,17 +377,22 @@ Menggantikan tiga belas mesin. Disetujui Ardy, dengan syarat seimbang.
 
 ### Pegawai
 
-- **Paling banyak tiga**, dari penumpang yang sudah akrab: Nell menyiram beberapa tanaman tiap pagi, juru masak menjaga kedai, pelaut mengantar barang ke cabang.
+**Mesin mengurus barang, orang mengurus orang** *(disetujui Ardy, 25 Desember 2026)*. Menyiram dan memanen adalah tugas talang dan tuas yang kamu susun sendiri ([BUILD.md](BUILD.md) 3b), jadi tidak ada pegawai yang mengambilnya.
+
+- **Paling banyak tiga**, dari penumpang yang sudah akrab:
+  - **Nell, tuan rumah kedai.** Ia menyambut tamu, mengingat pesanan langganan, dan sepulangmu menceritakan satu kabar yang ia dengar: "Farro was looking for a pumpkin. For the festival, he said." Kabarnya selalu benar dan bisa ditindaklanjuti: permintaan, kejadian besok, atau rahasia kecil. Paling banyak satu sehari, dan masuk ke baris Today hanya kalau kamu mau.
+  - **Juru masak** menjaga kedai dan melayani pembeli selagi kamu pergi.
+  - **Pelaut** mengantar barang ke cabang di kota lain.
+- **Melayani sendiri tetap lebih baik:** hasilnya sedikit lebih besar, dan hanya itu yang mendekatkanmu dengan tamunya. Pegawai untuk hari saat kamu ingin memancing atau masuk gua.
 - **Gaji diambil sendiri dari hasil kedai.** Kedai tutup berarti tidak ada gaji dan tidak ada utang. Tidak ada hari gajian yang harus diingat.
 - **Kalau mau, beri bonus:** satu ketukan, dan orangnya membalas dengan cerita atau hadiah kecil. Tidak memberi bonus tidak menurunkan hati.
-- Mereka mengambil sebagian pekerjaan rutin saja. Bagian yang seru tetap milikmu.
 - Besar gaji belum dihitung. Syaratnya selalu lebih kecil daripada yang dihasilkan bantuannya.
 
 ### Supaya tidak membuat kewalahan
 
 1. **Sekali buka paling lama dua menit, dan boleh dilewati.** Barang yang tidak laku kembali ke peti.
 2. **Satu halaman, tiga pilihan.** Tidak ada tabel stok atau laporan keuangan.
-3. Penghasilan yang datang sendiri paling banyak seperempat, jadi bermain selalu lebih menguntungkan.
+3. Penghasilan yang datang sendiri paling banyak seperempat, jadi bermain selalu lebih menguntungkan. **Pegawai, cabang, everfig, dan Kincir Raya dihitung bersama** di batas ini ([ECONOMY.md](ECONOMY.md) 5b).
 4. Tidak ada bangkrut, utang berbunga, atau judi.
 
 **Lulus kalau** Ardy membuka kedai karena ingin bertemu tamunya, bukan karena merasa harus.

@@ -200,9 +200,11 @@ Isi The Deep kita putuskan lalu laporkan.
 |---|---|---|---|
 | K1 | **Enam impian rumah**, dicicil, pemain memilih urutannya | [ECONOMY.md](ECONOMY.md) 5 | Ia menabung untuk impian kesukaannya |
 | K2 | **Bintang ungu**, katalog musim, barang langka Moon Market dan Auntie Ondo, jamuan | [ECONOMY.md](ECONOMY.md) 4 | Uang tidak menganggur lebih dari lima hari |
-| K3 | Bangunan tingkat 4 dan 5, anak tangga 4: pesanan besar, pegawai dan cabang kedai ([SYSTEMS.md](SYSTEMS.md) 7b) | [BUILDINGS.md](BUILDINGS.md), [ECONOMY.md](ECONOMY.md) 4 | – |
+| K3 | Bangunan tingkat 4 dan 5, anak tangga 4: pesanan besar, pegawai (Nell jadi tuan rumah kedai) dan cabang kedai ([SYSTEMS.md](SYSTEMS.md) 7b) | [BUILDINGS.md](BUILDINGS.md), [ECONOMY.md](ECONOMY.md) 4 | – |
 | K4 | Kota yang berubah sendiri: satu kabar kota tiap musim, bantuan sahabat | [PEOPLE.md](PEOPLE.md) 8, P4 dan P5 | – |
 | K5 | Kalimat tahun kedua untuk semua orang | [PEOPLE.md](PEOPLE.md) 8 | – |
+| K6 | **Pohon everfig:** tiga ranting, mencangkok bersama Nell, buah yang jatuh sepanjang hari | [BUILD.md](BUILD.md) 3c | Ia berhenti sejenak untuk melihat buahnya lewat |
+| K7 | **Kincir Raya**, empat bagian yang dibeli satu per satu. Diukur di HP Ardy | [BUILD.md](BUILD.md) 3c, [ECONOMY.md](ECONOMY.md) 5b | Kebun tangan tetap dipakai minggu berikutnya, dan HP tidak melambat |
 
 ### Tahap L. Poles dan versi 1 · M
 

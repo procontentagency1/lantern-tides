@@ -195,7 +195,7 @@ Menebang pohon di Stardew terasa enak karena satu ketukan memberi banyak tanggap
 Contoh Nell, ahli tanaman yang terpisah dari kebun tehnya:
 1. Kamu bertemu Nell di pelabuhan. Nell ingin pulang ke Fernwick.
 2. Kamu membangun **kamar tamu**, lalu Nell naik.
-3. Selama tinggal, Nell berjalan-jalan di kapal, makan masakanmu, dan tiap pagi menyiram beberapa tanaman.
+3. Selama tinggal, Nell berjalan-jalan di kapal, makan masakanmu, merawat satu pot teh di geladak, dan mengomentari kebunmu. Menyiram tetap tugasmu dan talangmu ([SYSTEMS.md](SYSTEMS.md) 7b).
 4. Kalian makin dekat. Kamu membantu menyiapkan bahan untuk suar Fernwick.
 5. Nell pulang, suarnya menyala, dan pulaunya ramai. Nell membuka toko benih langka dan sesekali menginap lagi.
 

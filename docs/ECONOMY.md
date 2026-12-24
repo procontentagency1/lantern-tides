@@ -184,9 +184,32 @@ Permintaan Ardy, 24 Desember 2026: *"wajib selalu pastikan intuitif dan mudah di
 | **Rajin** | 5, hari 19 sampai 106 | 6 dari 6, selesai hari 154 | **15,6 hari, di atas batas lima hari** | 34 ribu |
 
 - **Pemain santai sekarang ikut melihat kotanya berubah,** dan itu tujuan perubahan ini.
-- **Pemain rajin kehabisan tujuan dua minggu sebelum akhir tahun kedua.** Belum ditutup. Diperiksa lagi di tahap K, dan isi sesudah versi 1 adalah jawabannya.
+- **Pemain rajin kehabisan tujuan dua minggu sebelum akhir tahun kedua.** Ditutup di hitungan oleh Kincir Raya (5b). Diperiksa lagi di tahap K.
 - **Hitungannya memakai pembelian bangunan yang sudah jadi,** lalu mengurangi proyek kota. Uangnya sempat kurang sampai sekitar 1.600 koin, artinya sebagian bangunan tertunda beberapa hari. Tanggal suar juga tebakan.
 - **Belum dihitung:** bahan untuk proyek kota dan impian, dan aturan seperempat per tanaman (3.4).
+
+## 5b. Dihitung: everfig dan Kincir Raya
+
+*(idenya dari Ardy, disetujui 25 Desember 2026; angkanya dari kita. Rancangannya di [BUILD.md](BUILD.md) 3c)* `node docs/calc/super.js`
+
+**Angkanya:** sebuah everfig 5 koin, dua puluh empat buah kecil tiap pohon sehari, paling banyak dua pohon. Botol menambah 4 koin tiap buah, paling banyak 48 sehari. Buahnya kecil dan banyak supaya selalu ada yang bergerak. Mesin lengkap 72.000 koin.
+
+| Aturan yang sudah ada | Hasilnya |
+|---|---|
+| Tidak ada satu cara main yang jauh paling untung: selisih paling banyak seperlima | Dua pohon 240 koin sehari, 11% pendapatan. Dengan mesin lengkap 432, **19%** |
+| Penghasilan yang datang sendiri paling banyak seperempat | Masih muat. **Sisa untuk pegawai dan cabang kedai sekitar 6%**, dihitung bersama di K3 |
+| Panen tangan bermutu lebih tinggi | Yang jatuh paling tinggi perak. 24 petak kembang kol yang dipetik sendiri memberi sekitar 520 sehari, lebih dari dua kali kedua pohon itu |
+| Tanaman tumbuh per malam | Buahnya siap di malam hari, hanya jatuhnya yang disebar sepanjang hari |
+
+| Pemain | Yang tercapai sampai hari 168 | Uang menganggur, tahun kedua |
+|---|---|---|
+| **Rajin** | Enam impian lain **dan** dua bagian mesin, atau mesin lengkap dan lima impian | **Dari 15,6 menjadi sekitar 4 hari.** Masalah lama di bagian 5 tertutup di hitungan |
+| **Biasa** | Lima impian lain, atau mesin lengkap dan tiga impian | 3,7 sampai 4,0 hari |
+| **Santai** | Dua pohon; bagian mesin pertama kalau didahulukan | Sekitar 3 hari |
+
+- **Ini impian, bukan investasi.** Botolnya sendiri baru balik modal sesudah sekitar 375 hari. Kalau dibuat cepat balik modal, semua orang wajib membelinya dan kebun biasa kehilangan gunanya.
+- **Angka pertama yang dicoba terlalu besar:** 624 koin sehari, atau 28%, melewati batas. Karena itu diturunkan.
+- **Belum dihitung:** pasar kenyang (bagian 4) harus punya batas sendiri untuk buah kecil ini, karena batas biasa sekitar 12 per jenis. Musim dingin juga belum, saat pendapatan lain turun. Di musim dingin bagiannya lebih besar dari 19%; diperiksa di K7 dengan `tests/play.js`.
 
 ## 6. Dihitung: bintang mutu
 
