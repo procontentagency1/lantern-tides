@@ -4,7 +4,7 @@
 
 Ditulis untuk AI yang membangun, dan bisa dibaca Ardy. Isi tiap sistem ada di dokumen rumahnya; di sini hanya **urutan, ukuran, dan kapan boleh lanjut**. Urutan lama di dokumen lain (bagian 9) sekarang menjadi langkah rinci di dalam tahap di bawah.
 
-**Tahap A dimulai 25 Desember 2026.** **Tiap tahap naik ke game live, lalu berhenti sampai Ardy mencobanya dan bilang "mulai" untuk tahap berikutnya** (Ardy, 25 Desember 2026). Di dalam satu tahap semuanya dikerjakan penuh tanpa bertanya; hanya tahap B berhenti sekali di tengah, sesudah B1.
+**Tahap A dimulai 25 Desember 2026.** **Tiap tahap naik ke game live, lalu berhenti sampai Ardy mencobanya dan bilang "mulai" untuk tahap berikutnya** (Ardy, 25 Desember 2026). Di dalam satu tahap semuanya dikerjakan penuh tanpa bertanya. Tahap B dibangun sekali jalan di cabang `tahap-b` dan diperiksa sebelum `main`.
 
 ## 1. Apa itu versi 1
 
@@ -84,7 +84,7 @@ Semua yang sudah ada menjadi mudah dipahami, sebelum ada yang baru.
 
 ### Tahap B. Rumah yang ditata sendiri · L
 
-**Lembar kerjanya sudah ditulis:** [PLAN.md](PLAN.md), "Tahap B". Di sana dipecah menjadi delapan rilis kecil. **⚑ Berhenti sekali sesudah B1:** Ardy mencoba kebun bebas di HP.
+**Lembar kerjanya sudah ditulis:** [PLAN.md](PLAN.md), "Tahap B". Di sana dipecah menjadi delapan rilis kecil. Dibangun sekali jalan oleh Opus di cabang `tahap-b`, tanpa jeda sesudah B1, lalu diperiksa sebelum `main`.
 
 | Rilis | Isinya | Dokumen | Lulus kalau |
 |---|---|---|---|

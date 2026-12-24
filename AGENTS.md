@@ -42,6 +42,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | Shapes, names, recipes, past mistakes in the code | `docs/CODE.md` | The code's shapes change |
 | Pictures, people, movement, light | `docs/ART.md` | The kit or the style changes |
 | Everything on the screen that is not the world: signs, pages, icons | `docs/UI.md` | A sign or page is added or changes |
+| What the builder of stage B hands to the checker, release by release | `docs/CHECK-B.md` (Indonesian) | At the end of every release of stage B; it goes away once stage B is live |
 | What changed for players | `CHANGELOG.md` | In the same commit as the change |
 
 | Task | Read besides the two above |
@@ -234,7 +235,8 @@ Ardy, 25 December 2026: quality matters more than speed, and this runs by itself
 **Where we still stop:**
 - **after every stage:** it goes live, Ardy plays it, and the next one starts only when Ardy says "mulai" (Ardy, 25 December 2026: "tiap tahap selesai dipush dulu saya biar coba dulu bro di live gamenya")
 - marriage, and every line or thing that touches faith: always ask
-- once inside stage B, after B1 (the free garden), for Ardy to try it on the phone; and the whole first spring is judged after stage C with D1 and D2. We can check that the game is right, not that it is fun
+- **stage B is the exception to "who builds" and "after every release"** (Ardy, 25 December 2026): Opus builds all of it in one run on the branch `tahap-b`, without a stop after B1, and never pushes to `main`; it is checked whole, release by release, before `main` (`docs/PLAN.md`, "Tahap B")
+- the whole first spring is judged after stage C with D1 and D2. We can check that the game is right, not that it is fun
 - when Ardy says stop. And nothing agreed with Ardy is cut without explaining it first
 
 ## Git and publishing

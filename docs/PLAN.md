@@ -823,9 +823,28 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 
 ### Tahap B. Rumah yang ditata sendiri: lembar kerja 🔨
 
-**Ditulis 25 Desember 2026 oleh model yang lebih kuat, untuk dikerjakan model lain. Belum dibangun; menunggu Ardy mencoba Tahap A dan bilang "mulai".** Arah: [BUILD.md](BUILD.md) 3 dan 8, [BUILDINGS.md](BUILDINGS.md) 2 dan 4. Kalau lembar ini dan dokumen itu berbeda soal *apa yang dibangun di tahap B*, lembar ini yang berlaku. Nama berkas dan fungsi baru di bawah adalah saran; perilakunya tidak.
+**Ditulis 25 Desember 2026. Belum dibangun; dimulai sesudah Tahap A live dan Ardy memulainya.** Arah: [BUILD.md](BUILD.md) 3 dan 8, [BUILDINGS.md](BUILDINGS.md) 2 dan 4. Kalau lembar ini dan dokumen itu berbeda soal *apa yang dibangun di tahap B*, lembar ini yang berlaku. Nama berkas dan fungsi baru di bawah adalah saran; perilakunya tidak.
 
 **Tujuan satu kalimat:** pemain menggeser satu bak karena ingin, lalu tidak sadar setengah jam lewat, dan besoknya bangun untuk melihat airnya mengalir.
+
+#### Cara tahap ini dikerjakan: sekali jalan, di cabang `tahap-b`
+
+*(Ardy, 25 Desember 2026: memilih seluruh tahap sekaligus, "yang full dan relatif aman juga", dikerjakan Opus effort low di percakapan Claude Code sendiri. Ini menggantikan jeda sesudah B1 dan Sonnet, **hanya untuk tahap B**.)*
+
+**Sebelum mulai:** A0 sampai A5 sudah ada di `main` ([ROADMAP.md](ROADMAP.md) 4). Kalau belum, berhenti dan katakan itu. Buat cabang `tahap-b` dari `main` terbaru. Baca [AGENTS.md](../AGENTS.md), [HANDOFF.md](../HANDOFF.md), lembar ini sampai habis, lalu [CODE.md](CODE.md) bagian rakit, simpanan, dan panggung, serta [ART.md](ART.md) sebelum melukis.
+
+1. **Urutan tetap, satu per satu:** B1a, B1b, B2a, B2b, B2c, B3, B4a, B4b. Tiap rilis satu commit atau lebih, dan commit penutupnya berjudul kode rilisnya, misalnya `B1a: single beds that can be moved`. Push ke `tahap-b` tiap rilis selesai, supaya tidak ada yang hilang kalau percakapannya terputus.
+2. **Rilis berikutnya baru dimulai kalau yang sekarang utuh:** tabel kasusnya lulus, `node tests/run.js changed` lulus, dan gambarnya dilihat sendiri di HP, HP kecil, dan PC, siang dan malam. Sesudah B1b, B2c, dan B4b: seluruh tes. Tabel W, H, dan C ditulis sebagai tes **sebelum** kodenya, begitu juga contoh simpanan di B4a.
+3. **Tidak pernah push ke `main`**, juga kalau semuanya lulus. `main` adalah game yang dimainkan orang.
+4. **Yang tidak jelas diputuskan sendiri,** dengan pilihan yang paling mudah dibatalkan, lalu ditulis di `docs/CHECK-B.md`. Tidak boleh diputuskan sendiri: pernikahan, agama, menghapus sesuatu yang sudah disetujui, dan mengubah simpanan di luar tabel B4a.
+5. **Kalau satu syarat tidak tercapai sesudah tiga cara yang berbeda:** catat apa adanya di `docs/CHECK-B.md` dan lanjutkan rilis yang tidak bergantung padanya. **Berhenti sepenuhnya** kalau yang gagal itu simpanan lama, hasil air dan panen, atau tes yang tadinya lulus. Tes tidak pernah dilemahkan supaya lulus.
+6. **Melanjutkan di percakapan baru:** baca `docs/CHECK-B.md` dan `git log`, lalu teruskan dari rilis pertama yang belum ditutup.
+
+**`docs/CHECK-B.md` sudah ada, masih kosong,** dan diisi tiap rilis menurut daftar "Yang diserahkan ke pemeriksa" di akhir lembar ini. Gambarnya disimpan di `docs/img/check-b/`, kecil saja, dan dihapus lagi sesudah lulus.
+
+**Sesudah B4b:** push, lalu katakan ke Ardy bahwa cabangnya siap diperiksa. Pemeriksa (bukan pembangunnya) membaca seluruh perubahan per rilis, melihat gambarnya, menjalankan tesnya, dan membuka sendiri simpanan lama. Lulus: digabung ke `main`. Belum: daftar perbaikannya dikerjakan di cabang yang sama.
+
+**Risiko yang diterima:** rasa menggeser bak (B1) baru dicoba Ardy di akhir. Karena itu ukuran jarinya di "Empat hal yang belum terbukti" nomor 1 **diukur dengan tes sentuh**, sepuluh seretan di dua ukuran HP, dan bagian yang bisa disetel (jarak pegang, waktu tahan, lebar pandangan) dikumpulkan sebagai angka di satu tempat supaya mudah diperbaiki tanpa membongkar B2 sampai B4.
 
 #### Urutannya: delapan rilis kecil
 
@@ -833,7 +852,6 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 |---|---|---|
 | **B1a** | Bak satuan yang bisa digeser, laci Garden | Sandbox |
 | **B1b** | Lantai atas dan tangga | Sandbox |
-| **⚑ Berhenti** | **Ardy mencoba kebun bebasnya di HP, sekitar sepuluh menit.** B2a baru dimulai sesudah jawabannya | |
 | **B2a** | Kincir 1: satu tong, tiga talang | Sandbox |
 | **B2b** | Kincir 2: tong dan talang ditambah, panen jatuh ke talang | Sandbox |
 | **B2c** | Bawah rakit: tali kelp, tali kerang, dan rantai naik | Sandbox |
@@ -841,8 +859,8 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 | **B4a** | Kandang dan pengaduk bisa digeser; simpanan lama pindah | Sandbox, lalu tes simpanan |
 | **B4b** | Semuanya masuk game biasa dengan harga dan hari | **Game biasa** |
 
-- Tiap rilis naik ke `main` sendiri sesudah diperiksa ([AGENTS.md](../AGENTS.md), "Who builds, who checks"). Sampai B4b, pemain biasa tidak melihat perubahan apa pun: kebun bebas hanya hidup kalau simpanan punya `spots` (di bawah), dan hanya sandbox yang membuatnya.
-- **B2a sampai B2c (aliran) dan B4a (simpanan) paling mahal kalau salah,** jadi dikerjakan model yang lebih kuat ([AGENTS.md](../AGENTS.md)). Tabel kasusnya ditulis sebagai tes **lebih dulu**, sebelum kodenya.
+- Semuanya naik ke `main` bersama, sesudah diperiksa. Selama belum B4b, game biasa di cabang itu tidak boleh berubah apa pun: kebun bebas hanya hidup kalau simpanan punya `spots` (di bawah), dan hanya sandbox yang membuatnya.
+- **B2a sampai B2c (aliran) dan B4a (simpanan) paling mahal kalau salah,** jadi dikerjakan dengan paling hati-hati. Tabel kasusnya ditulis sebagai tes **lebih dulu**, sebelum kodenya.
 
 #### Kisi: satu ukuran untuk semuanya
 
@@ -961,7 +979,7 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 
 **Lulus kalau** rakit penuh dengan dua lantai masih enak dilihat di HP Ardy pada siang dan malam. 
 
-**⚑ Tahap B berhenti di sini, satu kali** (usul yang disetujui Ardy, 25 Desember 2026). Kebun bebasnya sudah di sandbox game live. Tiga hal untuk dicoba di HP: geser satu bak, pasang sebaris bak dengan menahan dan menggeser, lalu bangun lantai atas dan panen di sana. Satu pertanyaan: *kamu merombaknya lagi tanpa disuruh?* Kalau tidak, menggesernya diperbaiki dulu; air dan rantai tidak dibangun di atas rasa yang belum enak.
+**Tidak berhenti di sini** (diganti Ardy, 25 Desember 2026; lihat "Cara tahap ini dikerjakan"). Tiga hal ini dicoba Ardy di akhir tahap: geser satu bak, pasang sebaris bak dengan menahan dan menggeser, lalu bangun lantai atas dan panen di sana. Satu pertanyaan: *kamu merombaknya lagi tanpa disuruh?*
 
 ---
 
@@ -1092,7 +1110,7 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 | C7 | Kelp di 6, rantai di 7, jalur 0: 8, 9, 10, tong T0(11), peti di 6 | Air mengalir ke kiri dari tong, jadi kelp ikut turun ke kaki rantai: tumpukan di kolom 7 |
 | C8 | Seperti C3, tiga malam tanpa diambil | Peti +12 kelp, karena talinya kosong lagi tiap pagi |
 
-**Gambar, satu contoh dulu:** jendela air bening, satu tali kelp, satu tali kerang, dan rantai, dinilai Ardy bersama hasil B2b sebelum dilukis lengkap. Ini gaya baru. Tali paling panjang 110, jadi masih terlihat tanpa menurunkan kamera. Di luar Build airnya tetap seperti sekarang, dengan bayangan tali yang samar. Percobaan 2a+f (`js/deep.js`, `js/deep-art.js`) sudah punya air dan tanaman laut yang bisa dipakai lagi. Gerakan menarik diperiksa alat gerak dari A0.
+**Gambar, satu contoh dulu:** jendela air bening, satu tali kelp, satu tali kerang, dan rantai, dilihat di sebelah tokoh dan rakit sebelum sisanya dilukis. Ini gaya baru, jadi gambarnya masuk `docs/CHECK-B.md` paling atas supaya Ardy bisa menilainya. Tali paling panjang 110, jadi masih terlihat tanpa menurunkan kamera. Di luar Build airnya tetap seperti sekarang, dengan bayangan tali yang samar. Percobaan 2a+f (`js/deep.js`, `js/deep-art.js`) sudah punya air dan tanaman laut yang bisa dipakai lagi. Gerakan menarik diperiksa alat gerak dari A0.
 
 **Yang mudah terlewat:** bayangan cermin rakit tidak menutupi jendela bening · kapal yang sedang berlayar membuat tali condong ke belakang · di Shell Islet saat surut tali tetap di air · simpul harus tetap bisa diketuk di belakang bak.
 
