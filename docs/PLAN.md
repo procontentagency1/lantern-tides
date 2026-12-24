@@ -1148,12 +1148,29 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 
 ---
 
+#### Cermin Stardew untuk tahap B
+
+Cara menilainya di [LESSONS.md](LESSONS.md) 4b. **Semuanya masih di atas kertas**; pemeriksa menulis ulang kolom terakhir dari hasil jadinya. Fakta penyiram dan Junimo dari wikinya, sisanya dari pengetahuan umum tentang Stardew.
+
+| Rilis | Di Stardew | Di sini | Yang harus melebihi | Yang bisa jatuh di bawah |
+|---|---|---|---|---|
+| **B1a** | Tanaman yang sudah ditanam tidak bisa dipindah; mencangkulnya berarti kehilangan. Salah taruh dibongkar satu-satu | Bak digeser bersama tanamannya, dan ada Undo | **Bebas:** salah menanam tidak pernah merugikan | **Enak dipakai:** petak Stardew tepat dan pasti. Seretan jari kita harus sama pastinya |
+| **B1b** | Ladangnya rata; ruang bertambah ke samping | Kebun bertingkat dengan tangga | **Indah dan bebas:** ruang bertambah ke atas | **Enak dipakai:** satu lantai lebih sederhana. Satu ketukan harus tetap cukup |
+| **B2a** | Penyiram membasahi 4, 8, atau 24 petak di sekitarnya, diam-diam tiap pagi. Pemain menghafal susunan terbaik | Air terlihat berjalan dari tong ke bak | **Puas dan dalam:** jalurnya dirangkai sendiri dan ditonton | **Mudah dipahami:** penyiram cukup ditaruh. Talang harus sama jelasnya, karena itu Tobi memasang yang pertama |
+| **B2b** | Gubuk Junimo memanen sendiri di sekitarnya, tetapi baru sangat jauh di permainan | Panen jatuh ke talang mulai musim semi pertama | **Puas:** terlihat jatuh dan menggelinding | **Mudah dipahami:** hanya bak atas yang bertalang yang jatuh. Kalau orang bertanya kenapa, petunjuknya kurang |
+| **B2c** | Perangkap kepiting diambil satu-satu, dan umumnya perlu umpan tiap kali | Tali terisi sendiri, rantai mengangkat yang bersebelahan | **Indah dan hidup:** kebun kedua di bawah kakimu | **Mudah dipahami:** tiga jalur sekaligus. Tab Below tidak boleh muncul sebelum pemain memakai talang |
+| **B3** | Gudang yang bisa dihias bebas, tetapi berdiri sendiri | Gubuk dengan nama pilihanmu, dan panen masuk lewat lubangnya | **Bebas:** ruangannya tersambung dengan kebun | **Banyak perabot:** Stardew jauh lebih banyak. Diterima, menyusul di tahap E |
+| **B4** | Bangunan baru dipesan lewat menu tukang kayu di rumahnya | Kartu di laci, bayangannya ditaruh dulu, lalu dibayar | **Enak dipakai:** lihat dulu, bayar kemudian, bisa dibatalkan | **Ingin besok:** di Stardew orang menunggu bangunannya jadi. Di sini bak langsung ada, tetapi Kincir dan gubuk tetap menunggu pagi |
+
+**Akibatnya untuk bangunan besar:** Kincir dan gubuk dibeli hari ini dan berdiri **besok pagi**, lengkap dengan suara Tobi pergi saat pemain bangun. Undo untuk keduanya hanya berlaku sebelum tidur.
+
 #### Yang diserahkan ke pemeriksa di tiap rilis
 
 1. Nama cabang dan commit, serta hasil tes apa adanya, termasuk yang gagal.
 2. Gambar: HP mendatar, HP kecil, dan PC; siang dan malam; **sebelum dan sesudah berdampingan** untuk yang mengubah sesuatu yang lama. Untuk gerak: delapan saat berurutan.
 3. Yang berbeda dari lembar ini, dan sebabnya.
 4. Yang tidak sempat diperiksa.
+5. Baris cermin Stardew rilis itu, ditulis ulang dari yang benar-benar terlihat, dengan buktinya.
 
 ### Beres-beres ✅
 

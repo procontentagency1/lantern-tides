@@ -173,6 +173,39 @@ Enam pertanyaan. Sepuluh aturan lengkapnya di [DESIGN.md](DESIGN.md) 1b.
 5. **Bagaimana kita tahu ini berhasil?** Sebutkan yang akan terlihat saat dimainkan.
 6. ([CLARITY.md](CLARITY.md)) **Bisakah orang yang tidak membaca apa pun memahaminya dalam satu menit, hanya dengan melihat dan mencoba?** Kalau perlu penjelasan, sederhanakan dulu. Paling banyak **satu hal baru yang harus dipelajari dalam sehari bermain**, dan yang rumit baru muncul saat pemain sudah membutuhkannya.
 
+## 4b. Cermin Stardew: menilai tiap rilis
+
+Ardy, 25 Desember 2026: *evaluasi dibandingkan secara eksplisit dengan Stardew, dan dibuat menjadi next level Stardew dalam aspek apa pun, termasuk mudah dipahami dan intuitif.*
+
+Berlaku untuk **tiap rilis**, sesudah tes dan gambarnya diperiksa. Yang dibandingkan adalah **bagian yang disentuh rilis itu**, bukan seluruh game. Lembar rilis mengisi tabelnya lebih dulu; pemeriksa menilai hasil jadinya, bukan rencananya.
+
+**Tujuh kaca:**
+
+| Kaca | Pertanyaannya | Yang dihitung, kalau bisa |
+|---|---|---|
+| **Mudah dipahami** | Apakah penyuka Stardew tahu apa yang harus dilakukan tanpa membaca? | Percobaan yang salah sebelum berhasil, dan jumlah kata yang harus dibaca |
+| **Enak dipakai** | Apakah jari melakukan yang dimaksud? | Ketukan untuk hal yang sama di sana dan di sini, salah sentuh |
+| **Puas** | Apakah ada yang terasa dan terdengar saat berhasil? | Delapan saat berurutan, dilihat |
+| **Bebas** | Adakah lebih dari satu cara yang masuk akal? | Dua susunan berbeda yang sama-sama jalan |
+| **Dalam** | Apakah pilihan hari ini mengubah besok? | Hitungan di `docs/calc/` |
+| **Ingin besok** | Apa yang ditunggu saat tidur? | Satu kalimat: "besok pagi aku mau lihat ..." |
+| **Indah dan hidup** | Apakah enak dilihat dan bergerak wajar? | Gambar siang dan malam |
+
+**Tiga nilai saja:** di bawah, setara, melebihi. Untuk tiap nilai ditulis apa yang Stardew lakukan, apa yang kita lakukan, dan **buktinya**: *dimainkan orang*, *terlihat di game*, atau *baru di atas kertas*. Tidak ada angka 1 sampai 10 per rilis, karena angka itu selalu condong murah hati.
+
+**Lulus kalau:**
+1. **Mudah dipahami** dan **enak dipakai** tidak di bawah Stardew. Tidak ada pengecualian; kalau di bawah, diperbaiki dulu.
+2. Kaca lain yang di bawah punya sebab yang tertulis, dan rilis mana yang memperbaikinya.
+3. **Paling sedikit satu kaca melebihi**, dalam satu kalimat yang bisa dilihat pemain: "Di Stardew ..., di sini ...". Rilis yang hanya setara boleh naik kalau ia alat kerja atau perbaikan, bukan fitur.
+4. Melebihi berarti **lebih baik untuk pemain, bukan lebih banyak.** Tambahan yang membuatnya lebih sulit dipahami bukan kelebihan.
+5. Banyaknya isi tidak dinilai per rilis. Stardew dikerjakan bertahun-tahun, dan kita masih di bawah di sini sampai tahap akhir.
+
+**Batas kejujurannya:** pemeriksa mengenal Stardew dari wikinya dan pengetahuan umum, bukan dari jarinya. Ia bisa menilai kejelasan, ketukan, dan gambar; **"seru" dan "intuitif" baru terbukti oleh orang.** Jadi di akhir tiap tahap:
+- Ardy menjawab satu pertanyaan sesudah bermain: *bagian mana yang masih lebih enak di Stardew?*
+- Kalau ada, satu penyuka Stardew yang belum pernah membuka game ini mengerjakan tiga tugas dalam lima menit tanpa bantuan. Dicatat di mana ia berhenti. Selama belum ada orangnya, "mudah dipahami" paling tinggi ditulis *setara, belum terbukti*.
+
+Tabel skor di bab 1 hanya diperbarui di akhir tahap, dan hanya kolom yang punya bukti baru.
+
 ## 5. Cara menambah
 
 - **Ardy menolak atau membetulkan sesuatu:** tambah satu baris K di hari yang sama, dengan sebab sebenarnya, bukan hanya kejadiannya.
@@ -183,4 +216,4 @@ Enam pertanyaan. Sepuluh aturan lengkapnya di [DESIGN.md](DESIGN.md) 1b.
 
 ## Sumber tentang Stardew
 
-[Carpenter's Shop](https://stardewvalleywiki.com/Carpenter%27s_Shop) · [Coop](https://stardewvalleywiki.com/Coop) · [Barn](https://stardewvalleywiki.com/Barn) · [Fish Pond](https://stardewvalleywiki.com/Fish_Pond) · [Farmhouse](https://stardewvalleywiki.com/Farmhouse) · [Artisan Goods](https://stardewvalleywiki.com/Artisan_Goods) · [The Mines](https://stardewvalleywiki.com/The_Mines) · [Skull Cavern](https://stardewvalleywiki.com/Skull_Cavern) · [Tools](https://stardewvalleywiki.com/Tools) · [Cindersap Forest](https://stardewvalleywiki.com/Cindersap_Forest) · [Sprinklers](https://stardewvalleywiki.com/Crafting#Sprinklers) · [Farm Maps](https://stardewvalleywiki.com/Farm_Maps)
+[Carpenter's Shop](https://stardewvalleywiki.com/Carpenter%27s_Shop) · [Coop](https://stardewvalleywiki.com/Coop) · [Barn](https://stardewvalleywiki.com/Barn) · [Fish Pond](https://stardewvalleywiki.com/Fish_Pond) · [Farmhouse](https://stardewvalleywiki.com/Farmhouse) · [Artisan Goods](https://stardewvalleywiki.com/Artisan_Goods) · [The Mines](https://stardewvalleywiki.com/The_Mines) · [Skull Cavern](https://stardewvalleywiki.com/Skull_Cavern) · [Tools](https://stardewvalleywiki.com/Tools) · [Cindersap Forest](https://stardewvalleywiki.com/Cindersap_Forest) · [Sprinklers](https://stardewvalleywiki.com/Crafting#Sprinklers) · [Farm Maps](https://stardewvalleywiki.com/Farm_Maps) · [Sprinkler](https://stardewvalleywiki.com/Sprinkler) · [Junimo Hut](https://stardewvalleywiki.com/Junimo_Hut)
