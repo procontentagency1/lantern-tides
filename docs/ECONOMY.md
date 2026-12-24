@@ -1,0 +1,71 @@
+# Ekonomi: uang, harga, dan bahan
+
+**Rumah topik ini: semua tentang uang dan keseimbangannya.** Permintaan Ardy, 24 Desember 2026: *"audit ekonomi ... Stardew tetap sebagai panduan, tapi kita buat lebih bagus lagi."* Hitungan rinci tetap di dokumen asalnya (bagian 2). Aturannya di [RULES.md](RULES.md) F.
+
+## 1. Tiga game dibandingkan
+
+| | Stardew | Halcyon Drift | Lantern Tides, rencana sekarang |
+|---|---|---|---|
+| **Pendapatan utama** | Kebun dan olahan (tong, stoples) | Kebun dan ikan | Kebun 41%, hewan 18%, olahan 19%, laut 17%, kedai 5% |
+| **Ke mana uangnya** | Alat, rumah, bangunan Robin | Papan kerja Tobi, alat, rakit | Sepuluh bangunan, alat Bram, Refit |
+| **Harga alat** | 2.000 · 5.000 · 10.000 · 25.000 | 1.200 · 3.000 · 6.000 · 15.000 | Ikut Halcyon |
+| **Diuji dengan** | Dimainkan bertahun-tahun | Simulator ekonomi tiap rilis, 36 pelayaran | `docs/calc/economy.js`, `seasons.js`, `cave.js`, `dive.js`, dan `tests/play.js` |
+| **Kekuatan** | Selalu ada yang ingin dibeli di tiap ukuran. Pilihan "jual sekarang atau olah dulu". Musim memaksa memilih tanaman | Semuanya dihitung sebelum dibangun. Gerbang lewat kegiatan, bukan uang saja | Batas yang terlihat, seperti ikan. Pengali kecil dengan tempat terbatas. Bahan ikut menahan |
+| **Kelemahan** | **Satu jawaban terbaik:** buah kuno dan anggur di tong. **Uang tak berguna** sesudah tahun kedua | **Terlalu rumit:** gerbang dua belas petikan, banyak pengecualian | Lihat bagian 3 |
+
+## 2. Di mana angka-angkanya
+
+| Topik | Dokumen |
+|---|---|
+| Harga sepuluh bangunan, uang setahun, pengali, bahan | [BUILDINGS.md](BUILDINGS.md) 6 dan 6b |
+| Cara main dan pendapatannya, aturan harga menurut hari kerja, impian | [FARM.md](FARM.md) 7 dan 8 |
+| Kapan barang pertama terbeli, dan dua harga yang diusulkan turun | [BACKBONE.md](BACKBONE.md) 9 |
+| Dua tahun dengan musim dingin | [SEASONS.md](SEASONS.md) 6 |
+| Gua dan bahannya | [CAVE.md](CAVE.md) |
+| Laut dan menyelam | [SEA.md](SEA.md) |
+| Warung, kru, dan membangun kota | [SYSTEMS.md](SYSTEMS.md) 7b |
+
+## 3. Audit, 24 Desember 2026
+
+Dibahas satu per satu bersama Ardy. ❓ = belum diputuskan.
+
+### 3.1 Uang menumpuk di tahun kedua ❓
+
+**Yang terjadi:** semua bangunan selesai sekitar hari 113. Di akhir tahun kedua pemain biasa memegang **sekitar 115 ribu koin tanpa tujuan** (`node docs/calc/seasons.js`). Ini kelemahan Stardew yang sama.
+
+**Usul:** **proyek kota** dirancang rinci dan dihitung, sebagai tujuan besar tahun kedua:
+- Kira-kira dua belas proyek, sekitar 120 ribu semuanya, satu terbuka tiap minggu di tahun kedua.
+- **Tiap proyek milik satu orang dan mengubah kotanya**, misalnya penggilingan Farro berputar lagi dan tepung masuk toko. Jadi uang juga menghidupkan orang ([PEOPLE.md](PEOPLE.md) 8, P4).
+- Sesudahnya: koleksi, hiasan, dan gaya kapal, yang terus bertambah lewat data.
+
+### 3.2 Ekonomi tercecer di tujuh dokumen ❓
+
+Ada angka lama yang masih tertulis, misalnya tabel impian di [FARM.md](FARM.md) 8 (lambung pertama hari 11 seharga 500) yang sudah diganti oleh Lambung hari 20 seharga 800 di [BUILDINGS.md](BUILDINGS.md). **Puffhen** juga punya dua harga: 500 sebagai rumah hewan tingkat 1, dan usulan 350 di [BACKBONE.md](BACKBONE.md) 9.
+
+**Usul:** dokumen ini menjadi rumahnya. Angka lama ditandai, dan satu harga Puffhen dipilih.
+
+### 3.3 Tiga aturan "adil" yang berbeda ❓
+
+- Satu kegiatan paling banyak **1,5 kali** kegiatan lain dengan waktu yang sama ([FARM.md](FARM.md) 8).
+- Kartu jalan berbeda paling banyak **seperlima** pendapatan ([DESIGN.md](DESIGN.md) 8).
+- **Koin per tenaga sama** antara memancing, menyelam, dan gua ([RULES.md](RULES.md) F5).
+
+**Usul:** satu aturan dengan dua ukuran: kegiatan paling banyak 1,5 kali per tenaga, dan kartu jalan paling banyak seperlima per hari.
+
+### 3.4 Satu tanaman terlalu kuat ❓
+
+Di game sekarang **sea pea** memberi seperlima sampai setengah pendapatan ([FARM.md](FARM.md) 7). Di Stardew masalahnya buah kuno. Rencana sudah punya pasar yang kenyang, tetapi belum ada pemeriksaan per tanaman.
+
+**Usul:** aturan baru: **tidak ada satu tanaman yang lebih dari seperempat pendapatan kebun semusim.** Diperiksa dengan hitungan. Harga sea pea di game menunggu kata Ardy.
+
+### 3.5 Tenaga belum dihitung ❓
+
+Hitungan uang memakai waktu, tetapi tenaga 100 sehari belum dihitung per kegiatan. Padahal aturan F5 bergantung padanya.
+
+**Usul:** menambahkan tenaga ke `docs/calc/economy.js`, lalu memeriksa bahwa hari penuh tetap mungkin dengan tenaga yang ada.
+
+### 3.6 Cook lebih kaya dari Grower ❓
+
+Di game sekarang Cook sekitar setengah kali lebih banyak dari Grower, lewat batas seperlima ([FARM.md](FARM.md) 7). Rencana bangunan belum memeriksa keempat kartu jalan.
+
+**Usul:** keempat kartu dihitung ulang dengan rencana sekarang sebelum harga game diubah.

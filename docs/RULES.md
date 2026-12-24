@@ -112,6 +112,8 @@ Seperti Stardew: tiap toko adalah pekerjaan yang sudah dikenal (Ardy, 24 Desembe
 
 ## F. Uang dan harga
 
+Rumah topiknya: [ECONOMY.md](ECONOMY.md).
+
 1. **Harga di game tidak diubah tanpa kata Ardy.**
 2. **Pengali kecil, dan tiap langkah punya tempat terbatas** ([BUILDINGS.md](BUILDINGS.md) 6b).
 3. **Tiap batas harga ditunjukkan seperti harga ikan sekarang:** seseorang mengatakannya sekali, terlihat di bendanya, dan ada tulisan kecil atau panah di samping harga ([CLARITY.md](CLARITY.md) 3.4).
