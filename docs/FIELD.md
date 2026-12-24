@@ -96,7 +96,7 @@ Sudah dirancang di [FARM.md](FARM.md), 4: **bintang, cepat, atau basah dua hari*
 
 ### Keputusan 4: tempat dan tetangganya 🔨
 
-**Diusulkan diganti** oleh [HOUSE.md](HOUSE.md): sepuluh pasangan ini terlalu banyak untuk dihafal.
+**Ditahan.** Ardy menolak bonus antartetangga karena terasa seperti template (24 Desember 2026). Jangan dibangun.
 
 Tujuh hal bisa mengisi satu tempat di geladak rakit. Sepuluh pasangan saling membantu. **Paling banyak satu bantuan tiap tempat**, jadi tidak perlu menghitung.
 

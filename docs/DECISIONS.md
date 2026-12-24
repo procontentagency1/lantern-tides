@@ -6,7 +6,8 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
-| *(usulan saya, menunggu Ardy)* Satu aturan untuk kapal dan rakit: tiap tempat memberi satu hal dan menyukai dua ([HOUSE.md](HOUSE.md)) | Ardy membolehkan sistem lama dirombak. Lima belas pasangan yang harus dihafal adalah daftar, bukan kedalaman |
+| **Ditolak:** aturan memberi dan menyukai untuk kapal dan rakit ([HOUSE.md](HOUSE.md)) | Ardy, 24 Desember 2026: bonus antartetangga terasa seperti template dan tidak fleksibel. Yang ia minta: **leluasa mengotak-atik kebun, kapal, dan rumah utama sendiri**, seperti keseruan utama Stardew |
+| *(usulan lama saya, ditolak di atas)* Satu aturan untuk kapal dan rakit | Ardy membolehkan sistem lama dirombak. Lima belas pasangan yang harus dihafal adalah daftar, bukan kedalaman |
 | **Aturan kedalaman:** sepuluh aturan untuk tiap ide baru ([DESIGN.md](DESIGN.md), 1b) | Ardy, 24 Desember 2026: mendalam, saling terkait, intuitif, mirip Stardew, seimbang, dan kaya. Yang membatasi kita adalah tempat di rakit sendiri |
 | *(usulan saya)* Ladang yang kecil, bertingkat, dan ikut berlayar ([FIELD.md](FIELD.md)) | Luasnya tidak bisa menyamai Stardew. Dihitung: tanpa bantuan tetangga, jawaban terbaik selalu delapan kembang kol |
 | **Rencana isi dan variasi:** satu musim penuh, enam cara hidup, impian pilihan sendiri, permainan kedua ([VARIETY.md](VARIETY.md)) | Ardy, 24 Desember 2026: Stardew tidak membosankan karena tiap pemain punya skenario dan tujuannya sendiri. Rincian di dalamnya usulan saya, belum dibangun |

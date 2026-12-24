@@ -229,7 +229,7 @@ Ditambah Grandpa Wren lewat tulisannya, kucing kapalnya, Pip, Penny si camar pos
 
 ## 7. Upgrade dan modifikasi
 
-**Diusulkan dirombak** (24 Desember 2026, belum diputuskan): [HOUSE.md](HOUSE.md), satu aturan untuk kapal, rakit, dan upgrade, dengan satu layar untuk menatanya.
+**Arah baru dari Ardy (24 Desember 2026):** leluasa mengotak-atik kebun, kapal, dan rumah. Bonus antartetangga ditolak ([HOUSE.md](HOUSE.md)). Rancangan penggantinya sedang dibicarakan.
 
 **Rasanya harus seperti ini:** *"tinggal kurang dua kayu lagi"*, lalu *"besok pagi jadi"*, lalu *"wah, sekarang bisa begini!"*
 
