@@ -12,6 +12,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 |---|---|---|
 | Where the project stands, next step, open questions, known limits, prompts | `HANDOFF.md` | At the end of every session |
 | Rules, structure, tests, publishing | `AGENTS.md` | A rule or the structure changes |
+| **The road to version 1: every stage and release in order, when to stop, which decision of Ardy each needs** | `docs/ROADMAP.md` (Indonesian) | A stage is done, or the order changes |
 | Stages, releases, **the sheet of the next release**, and how each is judged | `docs/PLAN.md` (Indonesian) | A release is done or changes |
 | Sheets of finished releases, 1a to 1c, as they were | `docs/ARCHIVE.md` (Indonesian) | Never, except when another finished sheet moves there |
 | How the game should be: systems, people, story, numbers | `docs/DESIGN.md` (Indonesian, long: read only your section) | Ardy decides something |
@@ -47,7 +48,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | A new idea, plan, system, or item | **`docs/LESSONS.md` first**, then the section in `docs/DESIGN.md`, `docs/CODE.md` |
 | Pictures or movement | `docs/ART.md` |
 | Buttons, pages, icons | `docs/UI.md` |
-| "What next?" | `docs/PLAN.md` |
+| "What next?" | `docs/ROADMAP.md`, then the sheet in `docs/PLAN.md` |
 
 ## The owner and the goal
 

@@ -37,6 +37,8 @@
 
 ## Urutan babak
 
+**Diganti 24 Desember 2026 oleh [ROADMAP.md](ROADMAP.md)**, jalan bertahap sampai versi 1. Tabel di bawah tetap sebagai sejarah; lembar rilis tetap ditulis di dokumen ini.
+
 Disetujui Ardy, 22 Desember 2026. Disusun per **waktu bermain**: tiap babak bisa dimainkan dari awal sampai akhir. Isi tiap sistem ada di [SYSTEMS.md](SYSTEMS.md).
 
 | Babak | Rilis | Lulus kalau |

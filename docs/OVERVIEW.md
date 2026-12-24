@@ -50,6 +50,10 @@ Seperti Stardew, tiap orang adalah pekerjaan yang sudah kamu kenal ([RULES.md](R
 - Tidak ada yang wajib. Cara hidup yang tidak kamu suka boleh dilewati.
 - Aturan lengkapnya ada di [RULES.md](RULES.md).
 
+## Urutan membangunnya
+
+Dua belas tahap, dari "terlihat dan jelas" sampai versi 1, ada di [ROADMAP.md](ROADMAP.md). Titik tinjau terbesar: musim semi pertama harus nagih dulu, baru lanjut.
+
 ## Yang masih terbuka
 
 - Tingkat 10 keahlian, isi The Deep, dan kalender musim panas.

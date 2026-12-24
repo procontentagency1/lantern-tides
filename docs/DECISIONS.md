@@ -8,6 +8,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Rencana lama | Artinya dulu | Sekarang | Kenapa |
 |---|---|---|---|
+| **Urutan babak 1 sampai 8, dan sembilan daftar urutan di dokumen lain** ([PLAN.md](PLAN.md), Urutan babak) | Tiap dokumen punya urutannya sendiri | **Diganti** oleh satu jalan bertahap, [ROADMAP.md](ROADMAP.md). Daftar lama menjadi langkah rinci | Urutan tercecer dan saling bertentangan, misalnya "tiga level tiap ruangan" di babak 3 |
 | **Tiga toko perlengkapan** ([DESIGN.md](DESIGN.md) 7.3) | Pancing dari Pell, tas dan lampu dari Ondo, sonar dari Anwen | **Diganti:** tas di Marisol, lampu di Bram, sonar barang cerita, Ondo hanya yang langka | Pedagang keliling tidak bisa ditebak datangnya |
 | **Tiga tanda jalan turun di gua yang sama pentingnya** ([CAVE.md](CAVE.md) 3) | Batu lebih gelap, lumut condong, dan tetesan lebih cepat | **Diganti:** satu tanda utama, tetesan air, dan jaminan tidak buntu | Terlalu halus untuk layar HP |
 | **Nama ganda untuk tempat yang sama:** palka, ruang kaca, akuarium, kamar bawah laut, ruang selam, kincir angin, kincir air | Dokumen dari waktu yang berbeda memberi nama yang berbeda | **Satu nama** tiap tempat ([RULES.md](RULES.md), nama resmi) | Pembaca mengira ada tujuh tempat, padahal tiga |
@@ -34,6 +35,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Keputusan | Alasan |
 |---|---|
+| **Jalan ke versi 1** ([ROADMAP.md](ROADMAP.md)): dua belas tahap A sampai L, titik tinjau terbesar di akhir musim semi, keputusan Ardy dipetakan ke tahap yang membutuhkannya | Ardy, 24 Desember 2026: rencana bertahap yang lengkap untuk AI sampai versi 1 |
 | **Ekonomi: empat anak tangga cuan, pasar kenyang per jenis, banyak tujuan uang di tiap ukuran, dua belas proyek kota di tahun kedua; adegan hati di dalam dunia game; kalimat ditulis AI saat membuat game, dinilai Ardy** ([ECONOMY.md](ECONOMY.md) 4–5, [PEOPLE.md](PEOPLE.md) 8) | Ardy, 24 Desember 2026: "Iya setuju semua". Dihitung: `docs/calc/year2.js` |
 | **Orang dan hubungan naik ke 8** (disetujui Ardy, 24 Desember 2026; empat keputusan romansa masih terbuka): watak untuk sembilan belas orang lain, hati ke-10 mengubah dunia, berteman lewat kegiatan bersama, satu kabar kota tiap musim, bantuan sahabat, kartu orang dengan keinginan musim ini, paling banyak empat orang baru seminggu ([PEOPLE.md](PEOPLE.md) 8) | Ardy, 24 Desember 2026: naikkan skornya minimal 8 |
 | **Satu halaman ringkas untuk Ardy** ([OVERVIEW.md](OVERVIEW.md)): seluruh game sebagai satu hari dan satu tahun, tanpa aturan baru, diperbarui tiap keputusan besar | Ardy, 24 Desember 2026: "Setuju" |
