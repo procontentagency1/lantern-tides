@@ -118,6 +118,8 @@ The seven design questions were answered on 22 December 2026, all yes (`docs/DEC
 
 Prompts Ardy can paste into any AI:
 
+- **A large audit beside Stardew**, to send to another AI: `docs/AUDIT-PROMPT.md`.
+
 > Lanjutkan game Lantern Tides dari repo ini. Baca AGENTS.md dan HANDOFF.md dulu, lalu bagian lain hanya sesuai kebutuhan. Ringkas status, langkah berikutnya, dan rencanamu dalam bahasa Indonesia sebelum mengubah apa pun.
 
 > Kerjakan rilis berikutnya sesuai docs/PLAN.md. Baca AGENTS.md dan HANDOFF.md dulu, jelaskan rencananya singkat dalam bahasa Indonesia, dan tunggu persetujuan saya.
