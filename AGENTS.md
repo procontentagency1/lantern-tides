@@ -22,6 +22,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | The ten buildings, their five levels, rooms of one's own, how large home can grow | `docs/BUILDINGS.md` (Indonesian), numbers from `docs/calc/buildings.js` and `docs/calc/economy.js` | Ardy decides something, or a level is built |
 | **All game rules in one place**, one line each with a link to the details. New rules are written here first | `docs/RULES.md` (Indonesian) | A rule is added or changed |
 | Old plans that no longer count (rejected, replaced, withdrawn): never propose them again without a new reason | `docs/DECISIONS.md`, first section | A plan is replaced |
+| Regions and places: what each promises, its people, dive site, secret and key, and why one returns | `docs/REGIONS.md` (Indonesian) | Ardy decides something, or a place is painted |
 | The sea: everything it gives, dive sites, and its balance against fishing and the cave | `docs/SEA.md` (Indonesian), numbers from `docs/calc/dive.js` | Ardy decides something, or a part is built |
 | Ease of understanding: rules, what was tidied, the audit of what still confuses | `docs/CLARITY.md` (Indonesian) | Ardy decides something, or a test with a newcomer |
 | Seasons and weather: what each opens, the deck of weather, winter, the turn of a season | `docs/SEASONS.md` (Indonesian), numbers from `docs/calc/seasons.js` | Ardy decides something, or a part is built |

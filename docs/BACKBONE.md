@@ -172,6 +172,8 @@ Di Stardew bahan pokoknya sedikit: kayu, batu, serat, tanah liat, batu bara, dan
 
 ## 6. Tempat
 
+**Rumah topik wilayah: [REGIONS.md](REGIONS.md).** Kalau berbeda dengan di bawah, berkas itu yang berlaku.
+
 **Satu tempat, satu janji.** Pemain harus bisa menjawab sendiri, "Butuh besi tua? Shell Islet." Sekali jalan sekitar 25 detik sampai 1 menit, jadi jarak bukan masalahnya; yang kurang selama ini alasannya.
 
 | Tempat | Sekarang ✅ | Janjinya 🔨 | Yang tertutup | Yang membuatnya berubah |

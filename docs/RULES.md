@@ -78,12 +78,20 @@ Seperti Stardew: tiap toko adalah pekerjaan yang sudah dikenal (Ardy, 24 Desembe
 | **Tobi**, tukang kapal | Semua yang menempel di rumah: ruangan, lambung, rakit, Refit. Jadi semalam | Robin |
 | **Bram**, pandai besi | Alat dan senjata, bijih, membuka Knockstone | Clint |
 | **Mira** | Hewan | Marnie |
-| **Pell, Ondo, Anwen**, perlengkapan | Pancing; tas dan lampu; sonar | Willy |
+| **Pell** | Pancing | Willy |
+| Tas di **Marisol**, lampu di **Bram** | Perlengkapan yang dibawa | Tas di Pierre |
+| **Dr. Anwen Ka** | Sonar, satu barang istimewa bersama ceritanya di Saltmarrow | – |
+| **Auntie Ondo**, pedagang keliling | Hanya yang langka: baju, benih langka, barang aneh. Tidak pernah yang wajib | Traveling Cart |
 | **Meja bengkelmu** | Barang kecil yang kamu buat dan taruh sendiri | Meja kerajinan |
 
 - **Tiap kartu barang menyebut ke mana harus pergi.**
 - **Tiap orang menjelaskan tugasnya dalam satu kalimat** saat pertama bertemu.
 - **Satu pekerjaan sekaligus di Tobi, dan satu di Bram.**
+- **Barang penting selalu dari toko yang tetap.** Pedagang keliling hanya menjual yang langka.
+
+## D0. Wilayah
+
+**Satu tempat, satu janji; satu wilayah baru tiap musim; bagian yang tertutup punya kunci yang terlihat; wilayah baru memberi jenis barang baru, bukan koin lebih banyak** ([REGIONS.md](REGIONS.md) 2).
 
 ## D. Bangunan dan upgrade
 

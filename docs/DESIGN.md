@@ -270,7 +270,7 @@ Penyiram otomatis didapat terpisah. Saat itu menyiram bukan lagi kewajiban, dan 
 |---|---|
 | **Tobi** | Semua yang menempel di kapal dan rakit: ruangan, lambung, kandang, Refit |
 | **Pandai besi** | Alat dan senjata, lima tingkat: Biasa, Tembaga, Besi, Perak, Emas |
-| **Toko** | Perlengkapan tiga tingkat: pancing (Pell), tas dan lampu (Ondo), sonar (Anwen) |
+| **Toko** | Pancing dari Pell, tas dari Marisol, lampu dari Bram, dan sonar dari Anwen bersama ceritanya. Auntie Ondo hanya menjual yang langka (Ardy, 24 Desember 2026; [RULES.md](RULES.md), siapa mengurus apa) |
 | **Meja bengkelmu** | Barang kecil: peti, mesin, umpan, perabot, sisipan |
 
 Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada yang ditunggu tanpa menumpuk.
@@ -494,7 +494,7 @@ Pet tidak memberi bonus angka. Gunanya kasih sayang, hadiah kecil, dan trik.
 
 **Tas** 🔨
 - **Sabuk delapan slot** muncul saat tas diketuk, sisanya dibuka dengan satu ketukan lagi. Yang dipilih terlihat di tangan.
-- Tas mulai 16 slot, lalu 24 dan 32 dari Ondo. Satu slot memuat 99 barang sejenis.
+- Tas mulai 16 slot, lalu 24 dan 32 dari **Marisol** (dulu Ondo; dipindah 24 Desember 2026 karena pedagang keliling tidak bisa ditebak datangnya). Satu slot memuat 99 barang sejenis.
 - Tas penuh tidak pernah menghilangkan barang. Barangnya menunggu di tempat.
 - Satu tombol merapikan, dan satu tombol "simpan yang sudah ada di peti".
 - Barang yang dipilih **terlihat di tangan karakter**.
@@ -546,6 +546,8 @@ Jumlahnya dicapai bertahap. Senjata berjumlah 15 karena lima jenisnya punya bebe
 - **Teknologinya hangat:** kuningan, kayu, kaca, layar, dan mesin kecil. Tidak ada layar digital.
 
 ### Tempat
+
+**Rumah topik wilayah: [REGIONS.md](REGIONS.md).** Kalau berbeda dengan di bawah, berkas itu yang berlaku.
 
 | Di game sekarang ✅ | Isinya sekarang | Rencananya |
 |---|---|---|
