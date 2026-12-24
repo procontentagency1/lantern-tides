@@ -90,7 +90,7 @@ Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew.
 **Gua Dalam itu apa?** Ini seperti tambang di Stardew: tempat turun lantai demi lantai untuk mencari bijih sambil menghadapi makhluk. Bijihnya dipakai untuk menaikkan alat, senjata, dan kapal.
 
 - **Lantai 1–20 kering, dijelajahi jalan kaki.** Lari, lompat, dan tangga kita sudah jadi.
-- **Lantai 21–30 terendam, dimasuki dengan Teacup.** Jadi pertarungan kapal selam Halcyon tetap ada, dan guanya terasa baru lagi di tengah permainan.
+- **Bagian terendam dimasuki dengan Teacup** dan menjadi The Deep, tanpa dasar ([CAVE.md](CAVE.md) 7b; dulu lantai 21–30). Jadi pertarungan kapal selam Halcyon tetap ada, dan guanya terasa baru lagi di tengah permainan.
 - Tiap 5 lantai ada titik lanjut, tiap 10 lantai ada bos.
 - **Lima senjata Halcyon:** Harpun, Peniup gelembung, Gema sonar, Suar, dan Torpedo. Bisa digenggam di gua kering dan dipasang di Teacup, jadi tidak ada dua set senjata.
 - Makhluknya berubah karena gelap. Saat kalah, mereka pecah menjadi cahaya. Ikan biasa tidak pernah ditembak.
@@ -747,7 +747,7 @@ Babak, rilis, dan syarat lulusnya ada di [PLAN.md](PLAN.md). Angka babak di bagi
 
 ## 12. Keputusan
 
-**Sudah diputuskan:** isi Halcyon dipakai dan Lantern Tides jadi penerusnya · penumpang tetap ada · kerusakan lambung dihapus · bensin ringan · teks game berbahasa Inggris · gua lantai 1–20 jalan kaki dan 21–30 dengan Teacup · 13 nama tokoh dan nama tempat Halcyon · semua usulan audit versi 5 · tidak ada benda yang cuma pajangan · lima suar.
+**Sudah diputuskan:** isi Halcyon dipakai dan Lantern Tides jadi penerusnya · penumpang tetap ada · kerusakan lambung dihapus · bensin ringan · teks game berbahasa Inggris · gua lantai 1–20 jalan kaki, lalu The Deep dengan Teacup · 13 nama tokoh dan nama tempat Halcyon · semua usulan audit versi 5 · tidak ada benda yang cuma pajangan · lima suar.
 
 **Arah gaya:** [contoh kamar](img/style-bedroom.webp) sudah dinilai jauh lebih bagus. Semua ruangan mengikutinya di rilis 1. Catatan lengkap dengan alasannya di [DECISIONS.md](DECISIONS.md).
 

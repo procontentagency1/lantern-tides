@@ -355,18 +355,18 @@ Permintaan Ardy, 24 Desember 2026. **Yang dibandingkan seluruh rencana terbaru k
 | **Nagih** | **Bisa setara** | Selalu ada yang hampir terbeli, setiap malam ada yang ditunggu, dan guanya bisa memberi "satu lantai lagi" ([CAVE.md](CAVE.md)) |
 | **Intuitif** | **Belum setara** | Aturannya mudah ditebak, tetapi jenis hal yang harus dipahami lebih banyak |
 | **Dalam: rumah dan kebun** | **Bisa melebihi** | Semua bangunan tumbuh, saling memberi, dan bisa dirangkai |
-| **Dalam: petualangan** | **Bisa setara dalam rasa.** Lebih beragam, tetapi lebih pendek | Gua kering, gua terendam, menyelam, dan lima wilayah; guanya seperempat kedalaman mereka |
+| **Dalam: petualangan** | **Bisa setara dalam rasa.** Lebih beragam, tetapi lebih pendek | Gua kering, gua terendam, menyelam, dan lima wilayah; gua jalan kakinya seperenam lantai mereka |
 | **Banyaknya isi** | Di bawah, dan tidak dikejar | Kita kaya dari hubungan antarbarang |
 
 ### Petualangan: tambang Stardew dan rencana kita
 
 | | [Tambang Stardew](https://stardewvalleywiki.com/The_Mines) | Rencana kita |
 |---|---|---|
-| Kedalaman | 120 lantai, tiga suasana | Gua Dalam 30 lantai: 20 jalan kaki, 10 terendam dengan kapal selam Teacup |
+| Kedalaman | 120 lantai, tiga suasana | Gua Dalam 20 lantai jalan kaki, lalu The Deep yang tanpa dasar dengan kapal selam Teacup |
 | Titik lanjut | Tiap 5 lantai | Tiap 5 lantai |
 | Hadiah besar | Lantai hadiah tiap 10 | Bos tiap 10 |
 | Kalau kalah | Kehilangan koin, dan bisa kehilangan barang | Bangun di kapal, **semua barang tetap ada** |
-| Selain gua | Tambang kedua di gurun | Menyelam bebas, bangkai kapal, dan lima wilayah dengan 20 tempat |
+| Selain gua | Skull Cavern: tanpa dasar, selalu mulai dari atas | Menyelam bebas, bangkai kapal, dan lima wilayah dengan 20 tempat |
 | Turunnya | **Tangganya tersembunyi:** pecahkan batu atau kalahkan makhluk sampai muncul | **Air tahu jalannya:** batu basah, lumut, dan tetesan menunjukkan sumbatnya |
 | Bahan | Tembaga, besi, emas, arang, batu, permata | Tembaga, besi, perak, arang, batu, permata |
 

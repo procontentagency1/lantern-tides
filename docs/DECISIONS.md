@@ -6,6 +6,8 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| **Batu menjadi bahan baru** (mengganti "tanpa batu" dari Halcyon), dan **gua terbuka sekitar hari 17** ([CAVE.md](CAVE.md)) | Ardy, 24 Desember 2026: "setuju dua2nya" |
+| **Bagian kapal selam berfungsi seperti Skull Cavern** ([CAVE.md](CAVE.md) 7b). Mengganti lantai 21–30. Rinciannya usulan saya | Ardy, 24 Desember 2026: "itu lebih mirip Skull Cavern fungsinya" |
 | *(usulan saya)* Isi Gua Dalam: jalan turun dibaca dari air, tembaga, besi, dan perak menurut kedalaman, batu dan arang sebagai bahan baru, terbuka sekitar hari 17 ([CAVE.md](CAVE.md)) | Ardy, 24 Desember 2026: matangkan guanya, dan kuatkan bahannya seperti Stardew. Batu mengganti keputusan Halcyon "tanpa batu" |
 | **Belum membangun apa pun.** Rencana dan pelajarannya dicatat dulu; membangun menunggu kata "mulai" | Ardy, 24 Desember 2026: "Jangan dibangun dulu cukup catat semua dokumentasi" |
 | Perbandingan dengan Stardew memakai seluruh rencana terbaru, termasuk Gua Dalam | Ardy, 24 Desember 2026, membetulkan saya |

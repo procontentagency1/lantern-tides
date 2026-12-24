@@ -1,6 +1,6 @@
 # Gua Dalam: petualangan, dan sumber bahan
 
-Permintaan Ardy, 24 Desember 2026: *"Matangkan rencana guanya, catat di dokumen aja dulu. Guanya juga buat jadi kuat dalam resource seperti Stardew."* **Belum ada yang dibangun, dan semua angka usulan.** Yang sudah diputuskan dulu tetap: di bawah tebing Breakwater, lantai 1–20 jalan kaki, 21–30 terendam dengan Teacup, titik lanjut tiap 5 lantai, bos tiap 10, dan **semua barang tetap ada kalau kalah** ([DESIGN.md](DESIGN.md) 4).
+Permintaan Ardy, 24 Desember 2026: *"Matangkan rencana guanya, catat di dokumen aja dulu. Guanya juga buat jadi kuat dalam resource seperti Stardew."* **Belum ada yang dibangun, dan semua angka usulan.** **Disetujui Ardy hari itu juga:** batu menjadi bahan baru, guanya terbuka sekitar hari 17, dan bagian kapal selam berfungsi seperti Skull Cavern (7b). Yang tetap dari dulu: di bawah tebing Breakwater, lantai 1–20 jalan kaki, titik lanjut tiap 5 lantai, bos tiap 10, dan **semua barang tetap ada kalau kalah** ([DESIGN.md](DESIGN.md) 4).
 
 ## 1. Intinya
 
@@ -18,7 +18,7 @@ Dari wikinya: [The Mines](https://stardewvalleywiki.com/The_Mines), [Furnace](ht
 
 | Di Stardew | Kenapa bekerja | Kita |
 |---|---|---|
-| Lantai 2–39 tembaga, 41–79 besi, 80 ke bawah emas | Kedalaman **adalah** bahan. Selalu tahu harus sedalam apa | Lantai 1–10 tembaga, 11–20 besi, 21–30 perak |
+| Lantai 2–39 tembaga, 41–79 besi, 80 ke bawah emas | Kedalaman **adalah** bahan. Selalu tahu harus sedalam apa | Lantai 1–10 tembaga, 11–20 besi, lalu perak di The Deep, makin dalam makin banyak |
 | Tangga tersembunyi di bawah batu atau dijatuhkan makhluk | Batu berikutnya mungkin jawabannya | Jalan airnya (3) |
 | Lima bijih dan satu arang menjadi satu batang, dan butuh waktu | Pulang membawa pekerjaan untuk rumah | Empat bijih dan satu arang, sama dengan empat besi tua |
 | Tungku datang pagi hari sesudah bijih pertama | Alat muncul tepat saat dibutuhkan | Sama: Bram mengantarnya |
@@ -32,7 +32,7 @@ Dari wikinya: [The Mines](https://stardewvalleywiki.com/The_Mines), [Furnace](ht
 - **Aturannya sama dengan di rumah.** Air di gua mengalir seperti air di talang kebunmu.
 - **Rumahmu berlabuh tepat di atasnya.** Naik dari gua berarti langsung ke dapurmu sendiri.
 
-**Yang tetap kalah:** mereka 120 lantai dengan makhluk jauh lebih banyak. Kita 30.
+**Yang tetap kalah:** mereka 120 lantai dengan makhluk jauh lebih banyak. Kita 20, ditambah The Deep yang tidak berdasar.
 
 ## 3. Satu lantai: air tahu jalannya
 
@@ -79,7 +79,7 @@ Di atas tanah tetap lima bahan. **Gua menambah keluarganya sendiri**, dan datang
 | **Coal** | Semua | Melebur · panggangan dan pengasap · peledak kecil |
 | **Copper ore** | 1–10 | Alat dan pipa · mesin · bangunan tingkat 1–3 |
 | **Iron ore** | 11–20 | Alat · Teacup · bangunan tingkat 4 |
-| **Silver ore** | 21–30 | Alat · bangunan tingkat 5 · lonceng dan lampu |
+| **Silver ore** | The Deep | Alat · bangunan tingkat 5 · lonceng dan lampu |
 
 | Temuan | Guna |
 |---|---|
@@ -119,10 +119,10 @@ Ditambah kayu, sea glass, kelp, dan tembaga. Daftar lengkapnya di `docs/calc/cav
 | **Beliung** | 17 | 200 koin, 2 tembaga | Reruntuhan di mulut gua. Lantai 1–10 |
 | **Beliung besi** | 35 | 700 koin, 4 tembaga, 4 arang | Lantai 11–20 |
 | **Kapak besi**, **kait besi** | 46–58 | 900 koin, 3 besi | Pohon tua; peti dari dasar laut |
-| **Teacup** | 65 | 2.500 koin, 8 besi, 6 good log | Lantai 21–30, dan laut dalam |
-| **Beliung perak** | 87 | 1.600 koin, 4 perak, 6 arang | Batu paling keras dalam satu ayunan |
+| **Teacup** | 65 | 2.500 koin, 8 besi, 6 good log | **The Deep**, dan laut dalam yang tenang (7b) |
+| **Beliung perak** | 87 | 1.600 koin, 4 perak, 6 arang | Batu paling keras dalam satu ayunan. Capitnya dipasang juga di Teacup |
 
-Harinya untuk pemain biasa. **Emas** disimpan untuk lantai tanpa akhir sesudah cerita tamat.
+Harinya untuk pemain biasa. **Emas** hanya ada di The Deep, jauh di bawah.
 
 **Yang disiapkan rumahmu, satu pilihan sebelum berangkat:**
 
@@ -152,16 +152,54 @@ Harinya untuk pemain biasa. **Emas** disimpan untuk lantai tanpa akhir sesudah c
 - **Bos lantai 10: Old Barnacle**, kepiting raksasa yang duduk di atas sumbat terbesar. Tiga kali airnya dipasang-surutkan, dan ia terbalik. Hadiahnya lift sampai lantai 10 dan catatan Kakek.
 - **Tenaga habis:** kamu bangun di kapal dengan semua barang.
 
-## 7. Empat suasana
+## 7. Tiga suasana
 
 | Lantai | Tempat | Rasa |
 |---|---|---|
 | **1–10** | **The Old Works** | Tambang tua dari kayu dan kuningan, bekas orang Breakwater. Hangat, lampu berayun |
 | **11–20** | **The Singing Stone** | Batu biru, tetesannya bernada. Memukul urut-urutan kristal membuka ruang rahasia |
-| **21–30** | **The Drowned Hall** | Terendam. Teacup, akar kelp raksasa, dan cahaya dari jauh |
-| **Sesudah tamat** | **The Long Way Down** | Tanpa akhir. Emas |
+| **The Deep** | Terendam, tanpa dasar | Teacup, akar kelp raksasa, dan cahaya dari jauh |
 
 **Kenapa orang ingin tahu apa di bawah:** catatan Kakek menunjukkan ia pernah turun, dan berhenti di lantai 20. Di sana ada sesuatu untuk The Lamp ([DESIGN.md](DESIGN.md) 8).
+
+## 7b. The Deep: kapal selam, dan Skull Cavern kita
+
+Ide Ardy, 24 Desember 2026: bagian kapal selam lebih mirip [Skull Cavern](https://stardewvalleywiki.com/Skull_Cavern) daripada tambang biasa. **Mengganti "lantai 21–30".** Rinciannya usulan.
+
+**Bedanya dengan gua jalan kaki:**
+
+| | Gua, lantai 1–20 | The Deep |
+|---|---|---|
+| Rasanya | Pelan, membaca air, menabung kedalaman | Satu penyelaman yang menegangkan: *sedalam apa aku hari ini?* |
+| Mulai dari | Titik lanjut terakhir | **Selalu dari atas** |
+| Dasarnya | Lantai 20 | Tidak ada |
+| Yang membatasi | Tenaga | **Lampu Teacup**, sekitar lima menit |
+| Dicari untuk | Batu, arang, tembaga, besi | Perak, emas, dan yang langka |
+
+**Yang ditiru dari Skull Cavern:** tanpa titik lanjut, makin dalam makin kaya, dan lubang yang menjatuhkan beberapa lantai sekaligus. Seperlima jalan turun adalah **arus turun**: Teacup terseret 3 sampai 8 lapis.
+
+**Yang tidak ditiru:** kehilangan uang dan barang. Saat lampunya padam, tali kapalmu menarik Teacup pulang, dan **semua yang didapat tetap milikmu**. Yang dipertaruhkan hanya waktu dan rekormu.
+
+**Satu lapis:** ruang bawah air yang dijelajahi ke segala arah. Airnya tetap menunjukkan jalan: **gelembung dan rumput laut tertarik ke arah lubang**. Senjatanya membidik sendiri, seperti di Halcyon.
+
+### Yang didapat
+
+| Kedalaman | Yang mulai muncul | Untuk apa |
+|---|---|---|
+| **1 ke bawah** | Perak, sedikit lalu makin banyak | Bangunan tingkat 5, beliung perak |
+| **5** | Mutiara besar, peti bangkai kapal | Ruang laut, hadiah; perabot dan resep yang tidak dijual |
+| **10** | Permata lebih sering, karang dalam | Bangunan tingkat 5, kebun karang |
+| **15** | **Penghuni bercahaya** yang tersesat | Diantar pulang ke ruang lautmu, dan tinggal di sana |
+| **25** | **Emas** | Alat tingkat terakhir, lonceng jam, piala. Tidak pernah wajib |
+| Rekor 10, 25, 50, 100 | Sesuatu yang hanya sekali | Catatan Kakek, lampu Teacup baru, teman laut yang ikut |
+
+**Persiapannya terasa seperti Skull Cavern:** lampu yang lebih tahan dari bengkel, masakan dari dapur, peledak, dan teropong yang melihat hari dengan arus turun terbanyak.
+
+**Papan rekor** ada di dinding ruang peta: penyelaman terdalammu, dan apa yang kamu temukan.
+
+### Teacup punya satu tugas lain, dan itu tenang
+
+Di **laut dalam terbuka**, Teacup dipakai menjelajah tanpa makhluk dan tanpa lampu yang habis: bangkai kapal pertama Kakek, rahasia, dan jalan ke Kelp Cathedral ([DESIGN.md](DESIGN.md) 4 dan 8). Yang tegang hanya di The Deep, jadi yang ingin ceritanya saja tidak perlu ke sana.
 
 ## 8. Hari pertama di gua
 
@@ -182,15 +220,16 @@ Jatuhnya di antara rumah hewan (14) dan lambung (19), jadi tetap satu hal besar 
 
 | | Turun | Pendapatan setahun | Bangunan dan alat yang belum terbeli |
 |---|---|---|---|
-| **Penambang**, dua hari sekali | 47 kali | 187 ribu | Tidak ada |
-| **Biasa**, dua kali seminggu | 27 kali | 184 ribu | Tidak ada |
+| **Penambang**, dua hari sekali | 47 kali, 16 di antaranya The Deep | 183 ribu | Tidak ada |
+| **Biasa**, dua kali seminggu | 27 kali, 8 di antaranya The Deep | 181 ribu | Tidak ada |
 | **Santai**, sekali seminggu | 13 kali | 140 ribu | 16, untuk tahun kedua |
 | **Tidak suka gua** | 0 | 178 ribu, 20 ribu untuk Bram | 3 |
 
 - **Tidak ada yang dipaksa.** Yang tidak suka gua membayar sekitar sepersembilan pendapatannya, dan tetap hampir selesai.
-- **Gua bukan mesin uang.** Hanya 2–8% pendapatan datang langsung dari sana. Nilainya ada pada bahan.
-- **Batu paling longgar:** pemain biasa sisa sekitar 330. Itu untuk jalan setapak, kolam, dan dinding pilihannya sendiri.
-- **Besi paling pas:** pemain biasa memakai 53, sisa 11. Itulah alasan kembali.
+- **Gua bukan mesin uang.** Hanya 2–7% pendapatan datang langsung dari sana. Nilainya ada pada bahan.
+- **Batu paling longgar:** pemain biasa sisa sekitar 170. Itu untuk jalan setapak, kolam, dan dinding pilihannya sendiri.
+- **Besi pas:** pemain biasa memakai 53, sisa 18.
+- **Perak paling ketat:** semua 32 terpakai, dan sebagian dibeli dari Bram. Itulah alasan menyelam lebih dalam.
 
 **Yang belum pasti:** detik, tenaga, dan jatuhannya perkiraan. Risiko terbesarnya bukan angka, melainkan **apakah memukul dan menghindar enak di layar HP**. Itu tidak bisa dihitung.
 
@@ -202,12 +241,11 @@ Jatuhnya di antara rumah hewan (14) dan lambung (19), jadi tetap satu hal besar 
 | **2. Lima lantai** | Tembaga, batu, arang, tungku, lift, dua makhluk, harpun | "Satu lantai lagi" |
 | **3. Sepuluh lantai** | Enam macam lantai, empat makhluk, Old Barnacle, permata, Knockstone, Bram | Sebuah bangunan membuatnya ingin turun |
 | **4. The Singing Stone** | Lantai 11–20, besi | – |
-| **5. The Drowned Hall** | Teacup, lantai 21–30, perak | – |
+| **5. The Deep** | Teacup, lampu, arus turun, perak. Lima lapis dulu di sandbox | "Sekali lagi, tadi hampir sampai sepuluh" |
 
 **Kalau langkah 1 tidak seru, berhenti di situ.** Makhluk dan hadiah tidak akan memperbaikinya.
 
 ## 11. Menunggu keputusan Ardy ❓
 
-- Batu sebagai bahan baru, mengganti keputusan Halcyon "tanpa batu".
-- Guanya terbuka sekitar hari 17, bukan di bab 2 seperti di Halcyon.
+- Rincian The Deep: mulai dari atas tiap kali, dibatasi lampu, dan tidak pernah kehilangan barang.
 - Nama makhluk, suasana, dan bosnya.

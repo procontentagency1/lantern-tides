@@ -14,7 +14,7 @@ Permintaan Ardy, 24 Desember 2026: *"Setiap pembelajaran dari Stardew kamu catat
 | **Rumah yang ikut bepergian** | **Melebihi** | Melebihi | Jangan pernah menyuruh pemain meninggalkan rumahnya untuk maju |
 | **Tahu harus ke mana** | **Melebihi** | Bisa melebihi | Kartu dan petunjuk di dalam game ([BACKBONE.md](BACKBONE.md) 8) |
 | **Nagih** | Setara | Bisa setara | Pandangan sebelum tidur ([BUILDINGS.md](BUILDINGS.md) 9) |
-| **Petualangan** | Setara dalam rasa | Bisa setara: Gua Dalam 30 lantai, menyelam, Teacup, lima wilayah ([DESIGN.md](DESIGN.md) 4 dan 8) | Apakah memukul dan menghindar enak di HP. Hanya bisa dicoba ([CAVE.md](CAVE.md)) |
+| **Petualangan** | Setara dalam rasa | Bisa setara: Gua Dalam 20 lantai, The Deep tanpa dasar, menyelam, lima wilayah ([DESIGN.md](DESIGN.md) 4 dan 8) | Apakah memukul dan menghindar enak di HP. Hanya bisa dicoba ([CAVE.md](CAVE.md)) |
 | **Orang dan hubungan** | Setara dalam rasa, bukan jumlah | Bisa setara ([PEOPLE.md](PEOPLE.md)) | 2c menunggu "setuju" |
 | **Mudah dipahami** | Setara | **Belum setara** | Diuji pada orang yang belum pernah melihat game-nya |
 | **Banyaknya isi** | Tidak dikejar | Di bawah | Kaya dari hubungan antarbarang |
@@ -38,7 +38,8 @@ Faktanya dari wikinya (tautan di bawah). Kolom "kenapa bekerja" adalah tafsiran 
 | S11 | Orang yang makin dekat, sampai menikah (kata Ardy) | Alasan bersemangat yang bukan uang | Direncanakan, menunggu "setuju" untuk 2c | [PEOPLE.md](PEOPLE.md) |
 | S12 | Lahan awalnya berantakan | Tangan selalu punya kerjaan, dan kemajuannya terlihat | Rakit kedua dibersihkan sedikit demi sedikit | [BACKBONE.md](BACKBONE.md) 7 |
 | S13 | Tangga di tambang tersembunyi: pecahkan batu atau kalahkan makhluk sampai muncul | Batu berikutnya mungkin jawabannya, jadi sulit berhenti | Air tahu jalannya: tandanya bisa dibaca, bukan hanya ditebak | [CAVE.md](CAVE.md) 3 |
-| S14 | Makin dalam, makin banyak bijih; titik lanjut tiap 5 lantai | Berani turun, dan boleh pulang kapan saja | Tembaga, besi, perak, tiap 10 lantai | [CAVE.md](CAVE.md) |
+| S14 | Makin dalam, makin banyak bijih; titik lanjut tiap 5 lantai | Berani turun, dan boleh pulang kapan saja | Tembaga lalu besi tiap 10 lantai, kemudian perak di The Deep | [CAVE.md](CAVE.md) |
+| S17 | Skull Cavern: tanpa lift, selalu mulai dari atas, makin dalam makin banyak iridium, dan lubang yang menjatuhkan beberapa lantai | Sesudah tambang habis, ada tantangan yang tidak pernah habis | The Deep dengan Teacup, ide Ardy. Tanpa kehilangan barang | [CAVE.md](CAVE.md) 7b |
 | S15 | Bijih butuh arang dan waktu untuk dilebur; tungkunya datang pagi sesudah bijih pertama | Pulang dari petualangan membawa pekerjaan untuk rumah | Sama, dan driftwood bisa menjadi arang | [CAVE.md](CAVE.md) 4 |
 | S16 | Pandai besi menjual bijih dengan harga tinggi | Yang tidak suka tambang tidak pernah buntu | Bram, paling banyak dua sehari | [CAVE.md](CAVE.md) 9 |
 
@@ -96,4 +97,4 @@ Lima pertanyaan. Sepuluh aturan lengkapnya di [DESIGN.md](DESIGN.md) 1b.
 
 ## Sumber tentang Stardew
 
-[Carpenter's Shop](https://stardewvalleywiki.com/Carpenter%27s_Shop) · [Coop](https://stardewvalleywiki.com/Coop) · [Barn](https://stardewvalleywiki.com/Barn) · [Fish Pond](https://stardewvalleywiki.com/Fish_Pond) · [Farmhouse](https://stardewvalleywiki.com/Farmhouse) · [Artisan Goods](https://stardewvalleywiki.com/Artisan_Goods) · [The Mines](https://stardewvalleywiki.com/The_Mines) · [Tools](https://stardewvalleywiki.com/Tools) · [Cindersap Forest](https://stardewvalleywiki.com/Cindersap_Forest) · [Sprinklers](https://stardewvalleywiki.com/Crafting#Sprinklers) · [Farm Maps](https://stardewvalleywiki.com/Farm_Maps)
+[Carpenter's Shop](https://stardewvalleywiki.com/Carpenter%27s_Shop) · [Coop](https://stardewvalleywiki.com/Coop) · [Barn](https://stardewvalleywiki.com/Barn) · [Fish Pond](https://stardewvalleywiki.com/Fish_Pond) · [Farmhouse](https://stardewvalleywiki.com/Farmhouse) · [Artisan Goods](https://stardewvalleywiki.com/Artisan_Goods) · [The Mines](https://stardewvalleywiki.com/The_Mines) · [Skull Cavern](https://stardewvalleywiki.com/Skull_Cavern) · [Tools](https://stardewvalleywiki.com/Tools) · [Cindersap Forest](https://stardewvalleywiki.com/Cindersap_Forest) · [Sprinklers](https://stardewvalleywiki.com/Crafting#Sprinklers) · [Farm Maps](https://stardewvalleywiki.com/Farm_Maps)

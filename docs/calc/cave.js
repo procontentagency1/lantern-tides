@@ -65,15 +65,23 @@ function cave(go, n = 5) {
   if (!go) return { mat, other: [], shop: SHOP, day: () => ({ t: 0, coin: 0 }), deep: () => 0, runs: () => 0, got: {} };
   let deep = 0,
     runs = 0,
-    owe = 0;
-  const got = { t: 0, o: 0, c: 0, i: 0, v: 0, m: 0 },
+    owe = 0,
+    dives = 0,
+    record = 0;
+  const got = { t: 0, o: 0, c: 0, i: 0, v: 0, m: 0, gold: 0 },
     ore = { c: 0, i: 0, v: 0 };
+  const smelt = bag => {
+    /* 4 bijih dan 1 arang; tembaga hanya kalau belum punya delapan. Arang juga dari 6 driftwood */
+    while (bag.o < 6 && bag.w > 60) ((bag.w -= 6), bag.o++);
+    for (const k of ['v', 'i', 'c']) while (ore[k] >= 4 && bag.o >= 1 && (k !== 'c' || bag.c < 8)) ((ore[k] -= 4), bag.o--, bag[k]++, got[k]++);
+  };
   return {
     mat,
     other,
     shop: SHOP,
     got,
     deep: () => deep,
+    sea: () => [dives, record],
     runs: () => runs,
     day(d, bag, at) {
       if (!at.Beliung1 || d <= at.Beliung1) return { t: 0, coin: 0 };
@@ -81,7 +89,27 @@ function cave(go, n = 5) {
       if (owe < 1) return { t: 0, coin: 0 };
       owe--;
       runs++;
-      const top = at['Beliung besi1'] ? (at.Teacup1 ? 30 : 20) : 10,
+      /* The Deep: tiap turun mulai dari atas lagi, lampu Teacup yang membatasi; seperlima lubang adalah arus turun, 3 sampai 8 lapis */
+      if (at.Teacup1 && d > at.Teacup1 && runs % 3) {
+        dives++;
+        let x = 0,
+          coin = 0;
+        for (let k = 8 + Math.min(4, Math.floor(dives / 3)) + (at['Beliung perak1'] ? 2 : 0); k > 0; k--) {
+          x += r() < 0.2 ? 3 + Math.floor(r() * 6) : 1;
+          ore.v += 0.3 + 0.07 * Math.min(x, 30);
+          ore.i += 0.4;
+          bag.o += 0.6;
+          const gem = 0.06 + 0.008 * Math.min(x, 30);
+          bag.m += gem * 0.5;
+          got.m += gem;
+          got.gold += x > 25 ? 0.3 : 0;
+          coin += gem * 0.5 * 140 + 6 + 0.5 * Math.min(x, 30); // permata, peti bangkai, mutiara
+        }
+        record = Math.max(record, x);
+        smelt(bag);
+        return { t: 0.42, coin };
+      }
+      const top = at['Beliung besi1'] ? 20 : 10,
         from = Math.max(0, Math.min(deep, top - n));
       deep = Math.max(deep, Math.min(top, from + n - (runs % 2))); // kadang pulang satu lantai lebih awal
       let coin = 0;
@@ -99,9 +127,7 @@ function cave(go, n = 5) {
         got.m += gem;
         coin += gem * 0.5 * 140 + 0.4 * [35, 60, 95][b] + [5, 10, 16][b]; // permata, batu pecah, jatuhan makhluk
       }
-      /* melebur: 4 bijih dan 1 arang; tembaga hanya kalau belum punya delapan. Arang juga dari 6 driftwood */
-      while (bag.o < 6 && bag.w > 60) ((bag.w -= 6), bag.o++);
-      for (const k of ['v', 'i', 'c']) while (ore[k] >= 4 && bag.o >= 1 && (k !== 'c' || bag.c < 8)) ((ore[k] -= 4), bag.o--, bag[k]++, got[k]++);
+      smelt(bag);
       return { t: 0.42, coin };
     },
   };
@@ -113,7 +139,7 @@ function tell(name, go, spend = 0.8, share = 0.6) {
   const C = cave(go),
     Y = year({ ...LAST, share }, spend, C),
     T = Object.values(Y.total).reduce((a, b) => a + b, 0);
-  console.log(`\n${name}: turun ${C.runs()} kali, sampai lantai ${C.deep()}`);
+  console.log(`\n${name}: turun ${C.runs()} kali, sampai lantai ${C.deep()}${C.sea ? `; dengan Teacup ${C.sea()[0]} kali, paling dalam ${C.sea()[1]}, bijih emas ${Math.round(C.got.gold)}` : ''}`);
   console.log('  koin sehari: ' + Object.entries(Y.log).map(([d, l]) => `hari ${d} ${l[0]}`).join(' · ') + ` | sisa akhir ${Y.log[112][2]}`); // prettier-ignore
   console.log(`  setahun ${Math.round(T)}, dari gua ${Math.round((Y.total.cave / T) * 100)}% | dibayar ke Bram ${Y.paid}`);
   console.log('  terpakai/sisa/menunggu: ' + K.map(k => `${NAME[k]} ${Y.used[k]}/${Math.round(Y.bag[k])}/${Y.wait[k]}`).join('  '));
