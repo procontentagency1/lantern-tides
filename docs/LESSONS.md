@@ -19,6 +19,27 @@ Permintaan Ardy, 24 Desember 2026: *"Setiap pembelajaran dari Stardew kamu catat
 | **Mudah dipahami** | Setara | **Belum setara** | Diuji pada orang yang belum pernah melihat game-nya |
 | **Banyaknya isi** | Tidak dikejar | Di bawah | Kaya dari hubungan antarbarang |
 
+### Skor tiga pihak, atas permintaan Ardy, 24 Desember 2026
+
+**Pendapat perancang, 1 sampai 10.** Skor Stardew terbukti oleh jutaan pemain; skor kita hanya di atas kertas. "Lama" adalah rencana sebelum perombakan 24 Desember: ruangan bertingkat tiga, ladang kotak delapan bak, bonus bertetangga, penyiram bulat, enam rumah hewan, dan gua yang baru garis besar.
+
+| Aspek | Stardew | Rencana lama | Rencana terbaru |
+|---|---|---|---|
+| Nagih | 9 | 6 | 8 |
+| Mudah dipahami | 9 | 6 | 7 |
+| Puasnya upgrade | 8 | 6 | 9 |
+| Tiap upgrade membuka hal baru | 7 | 5 | 9 |
+| Bebas menata | 8 | 4 | 9 |
+| Otomatisasi | 8 | 5 | 9 |
+| Petualangan dan tambang | 10 | 6 | 8 |
+| Ekonomi seimbang | 7 | 4 | 7 |
+| Musim dan cuaca | 8 | 4 | 8 |
+| Orang dan hubungan | 9 | 6 | 6 |
+| Saling terkait | 8 | 6 | 9 |
+| Banyaknya isi | 10 | 4 | 4 |
+
+Game yang bisa dimainkan sekarang masih jauh di bawah semua kolom ini. Skor naik hanya kalau dimainkan, bukan kalau direncanakan lagi (K10, K11).
+
 ## 2. Yang kita pelajari dari Stardew
 
 Faktanya dari wikinya (tautan di bawah). Kolom "kenapa bekerja" adalah tafsiran kita.
