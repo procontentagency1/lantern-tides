@@ -295,7 +295,7 @@ Tiap bangunan meminta campuran yang berbeda, jadi **apa yang ingin kamu bangun m
 | Mutiara, karang | Kebun karang | Lampu, bunga silang, hadiah besar |
 | Tembaga | Tobi, 4 besi tua | Pipa, mesin, alat |
 
-Enam belas barang, sekitar seperempat dari yang ada sekarang. Mereka datang bersama bangunannya, jadi paling banyak dua sekaligus.
+Tiga belas barang baru, sekitar seperempat dari yang ada sekarang. Mereka datang bersama bangunannya, jadi paling banyak dua sekaligus.
 
 **Yang tadinya hanya bisa dijual atau dihadiahkan sekarang berguna:**
 - **Feather:** bantal untuk kamar berdua, dan pena untuk ruang peta.
