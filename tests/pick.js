@@ -90,7 +90,7 @@ function gather() {
 }
 
 /* ---------- choosing ---------- */
-const CORE = ['structure', 'day-1', 'touch', 'saves'],
+const CORE = ['structure', 'day-1', 'touch', 'saves', 'coins'],
   PAGES = ['ui', 'screens', 'signs', 'first', 'bag', 'cat', 'beacon', 'sandbox', 'story', 'fish'],
   /* files that are only tables: no function tells who reads them */
   TABLES = {

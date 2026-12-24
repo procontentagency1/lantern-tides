@@ -564,7 +564,7 @@ const DAY = (() => {
                       k =>
                         about(
                           k,
-                          tobi ? `${has(k)} in your bag` : sowing(k),
+                          ITEMS[k].seed ? sowing(k) : `${has(k)} in your bag`,
                           host.bag.room(k)
                             ? btn('buy ' + k, `Buy · ${cost(k)}`, state.coins < cost(k), true) +
                                 (state.coins >= cost(k) * 5 && host.bag.room(k, 5)
