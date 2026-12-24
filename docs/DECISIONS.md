@@ -8,6 +8,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Rencana lama | Artinya dulu | Sekarang | Kenapa |
 |---|---|---|---|
+| **Cabang keahlian di tingkat 5** ([SYSTEMS.md](SYSTEMS.md) 4, [VARIETY.md](VARIETY.md) 3) | Pilih satu dari dua keunggulan, misalnya Tiller atau Rancher | **Dihapus.** Kartu jalan di Beacon Guild menjadi profesinya | Isinya sama dengan kartu jalan |
 | **"Pasang hari ini" sebagai keberuntungan** ([SYSTEMS.md](SYSTEMS.md) 9) | Tiap pagi laut tenang, murah hati, atau ramai, dan itu diam-diam mengubah hasil hari | **Diganti** oleh air surut atau tinggi yang terlihat ([SEASONS.md](SEASONS.md) 3) | Tidak terlihat, dan kata *pasang* dipakai untuk dua hal |
 | **Hari-hari musim semi pertama yang tersebar** di banyak dokumen | Tiap sistem memilih harinya sendiri: kabut 16, angin 12, rumah hewan 14, lambung 19, kedai 22 | **Diganti** oleh satu kalender ([BACKBONE.md](BACKBONE.md) 2) | Empat belas hal baru dalam lima belas hari |
 | **Bonus bertetangga** ([HOUSE.md](HOUSE.md), [DESIGN.md](DESIGN.md) 7.4) | Ruangan atau bagian rakit yang bersebelahan saling memberi bonus, misalnya dapur di sebelah gudang | **Ditolak.** Yang menyambungkan adalah talang dan rantai yang dipasang sendiri ([BUILD.md](BUILD.md) 3b) | Ardy: terasa seperti template, selalu ada satu susunan terbaik |
@@ -30,6 +31,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Keputusan | Alasan |
 |---|---|
+| **Kartu jalan tetap sebagai profesi; cabang keahlian di tingkat 5 dihapus;** kartu dan keahlian di satu halaman "You"; impian terpisah, disarankan Guild sesuai kartu ([VARIETY.md](VARIETY.md) 3) | Ardy, 24 Desember 2026: "Setuju". Dua pilihan keunggulan yang mirip membingungkan |
 | **Tidak ada keberuntungan tersembunyi.** Pasang berarti air surut atau tinggi yang terlihat; keduanya membuka kegiatan berbeda, dan bulan purnama adalah surut terjauh. Radio Dot satu kalimat untuk cuaca dan air ([SEASONS.md](SEASONS.md) 3) | Ardy, 24 Desember 2026: "Setuju" |
 | **Satu kalender musim semi pertama:** paling banyak satu hal besar tiap dua hari, hari festival hanya festival. Kincir 8, Puffhen 10, kapak tembaga 12, kapal dan Breakwater 15, gua 17, lambung 20; kabut dan kedai pindah ke musim panas ([BACKBONE.md](BACKBONE.md) 2) | Ardy, 24 Desember 2026: "Setuju". Dulu empat belas hal baru dalam lima belas hari |
 | **Kincir tetap, hanya satu**, dengan tenaga yang dibagi; pembagiannya terlihat dan baru terasa di tingkat 3. **Semua cara upgrade tetap:** bangunan lima tingkat, ruangan custom (dibuka satu per satu), dan Refit dengan pilihan A atau B. Bigger, Better, New ditandai sudah diganti. Yang dirapikan hanya dokumennya ([CLARITY.md](CLARITY.md)) | Ardy, 24 Desember 2026: "jelasin dulu setiap fungsi dan cara kerjanya sebelum main hapus"; "Setuju, rapikan dokumennya" |

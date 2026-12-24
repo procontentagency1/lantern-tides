@@ -144,14 +144,16 @@ Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), 
 | 2 | Pengaduk (custard) | Perangkap kepiting | Jalan setapak, pagar | Peledak kecil | Bekal: biskuit pelaut |
 | 3 | Rak pengering | Pengasap | **Turbo** | Penanda lubang turun | Peralatan pet |
 | 4 | Stoples selai, panci sabun | Pelampung tenang | Pohon bisa ditanam | Cincin pertama | Masak dua porsi |
-| **5** | **Tiller** atau **Rancher** *(tetap)* | **Angler** atau **Trapper** | **Woodwright** atau **Beachcomber** | **Delver** atau **Diver** | **Chef** atau **Tinkerer** |
+| **5** | ~~Tiller atau Rancher~~ Satu barang besar | ~~Angler atau Trapper~~ Satu barang besar | ~~Woodwright atau Beachcomber~~ Satu barang besar | ~~Delver atau Diver~~ Satu barang besar | ~~Chef atau Tinkerer~~ Satu barang besar |
 | 6 | Penyiram satu baris, pemeras | Pemoles mutiara | Peta menandai kawanan ikan | Kantong bijih | Resep perabot kedua |
 | 7 | Alat tenun | Umpan aroma | Batang keras sekali angkut | Lompat dua lantai turun | Bumbu: masakan naik bintang |
 | 8 | Resep jus dan teh | Ikan kecil langsung tertangkap | Kapal berbelok tajam | Cincin kedua | Mesin menerima sepuluh |
 | 9 | Penyiram otomatis penuh | Petunjuk ikan legenda | Suar kilat pulang | Tahan arus dalam | Barang buatan bertanda namamu |
 | **10** | Empat jalan akhir *(tetap)* | Empat jalan akhir | Empat jalan akhir | Empat jalan akhir | Empat jalan akhir |
 
-**Cabang tingkat 5, isinya:**
+**Cabang tingkat 5: dihapus** (Ardy, 24 Desember 2026). Kartu jalan di Beacon Guild menggantikannya ([VARIETY.md](VARIETY.md) 3). Tabel di bawah tinggal sejarah. **Empat jalan akhir di tingkat 10** juga pilihan keunggulan, jadi menunggu keputusan dengan alasan yang sama ([CLARITY.md](CLARITY.md) 3.3).
+
+**Cabang tingkat 5, isinya dulu:**
 
 | Keahlian | Pilihan A | Pilihan B |
 |---|---|---|

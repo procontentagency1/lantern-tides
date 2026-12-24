@@ -64,13 +64,12 @@ Dua rakit di musim pertama punya **enam tempat**; hitungannya memakai lima yang 
 
 **Kelemahannya:** ini pemain sempurna di atas kertas. Koinnya sekitar 1.500 sampai 1.800 sehari, jauh di atas pemain otomatis kita sekarang (306 sampai 640), jadi **hanya perbandingannya yang dipakai, bukan angkanya**. Memancing juga masih menjadi sampingan terbaik untuk hampir semua orang. Semuanya diuji lagi dengan `node tests/play.js` saat dibangun.
 
-## 3. Tujuh pilihan yang membentuk satu permainan
+## 3. Pilihan yang membentuk satu permainan
 
 | Pilihan | Berapa | Kapan | Bisa diganti? | Yang berubah |
 |---|---|---|---|---|
 | **Isi enam tempat rakit** | Enam jenis | Mulai hari 5 | Kapan saja, gratis | Kerja harian dan rupa rumah |
 | **Kartu** | Enam | Sekitar hari 14 | Tiap musim | Satu keunggulan |
-| **Cabang keahlian** | Dua di tiap keahlian | Tingkat 5 | Di Pell | Cara melakukan sesuatu |
 | **Ruangan yang ditambah dan level 3-nya** | Satu dari dua | Setelah kapal panjang | Gratis di Tobi | Yang bisa dibuat tiap hari |
 | **Siapa yang didekati** | Sekitar sepuluh | Sejak hari 1 | Bebas | Resep, cerita, bantuan |
 | **Pasangan** | Dua, lalu enam | Musim panas | Tidak | Hidup di rumah |
@@ -78,7 +77,13 @@ Dua rakit di musim pertama punya **enam tempat**; hitungannya memakai lima yang 
 
 **Aturan pilihan yang bagus:** tidak ada jawaban salah · bedanya terasa di kegiatan besok, bukan hanya di angka · terlihat di rumah · bisa dicoba tanpa mengulang dari awal. Hanya pasangan yang menetap, karena janji memang begitu.
 
-### Cabang keahlian, tiga dulu
+### Keahlian, tiga dulu
+
+**Disetujui Ardy, 24 Desember 2026: tidak ada cabang di tingkat 5.** Kartu jalan di Beacon Guild sudah menjadi "profesi" kita, dan bisa diganti tiap musim. Dua pilihan yang mirip di dua tempat membingungkan ([CLARITY.md](CLARITY.md) 3.3).
+
+- **Satu halaman Logbook, "You":** kartu jalan di atas, keahlian di bawah, seperti halaman keahlian Stardew.
+- **Impian tetap di halamannya sendiri.** Saat memilih kartu, Guild menyarankan satu impian yang cocok, misalnya Cook dengan *A Table for Nine*.
+- **Tingkat 5 membuka satu barang besar,** bukan pilihan. Isinya menyusul.
 
 | Tingkat | Farming | Fishing | Voyaging |
 |---|---|---|---|
@@ -86,7 +91,7 @@ Dua rakit di musim pertama punya **enam tempat**; hitungannya memakai lima yang 
 | 2 | Stoples | Perangkap | Jalan setapak, pagar |
 | 3 | Rak pengering | Pengasap | Melihat barang hanyut dari jauh |
 | 4 | Pemeras | Pelampung tenang | Pohon bisa ditanam di mana saja |
-| **5** | **Tiller** (panen +10%) atau **Rancher** (ternak +20%) | **Deep hand** (ikan besar +25%) atau **Trapper** (perangkap selalu terisi) | **Beachcomber** (temuan +25%) atau **Woodwright** (satu Good log lagi tiap pohon) |
+| **5** | Satu barang besar, isinya menyusul | Satu barang besar | Satu barang besar |
 
 Tingkat 6 sampai 10, Exploring, dan Crafting menunggu. Isi lamanya di [SYSTEMS.md](SYSTEMS.md), 4.
 

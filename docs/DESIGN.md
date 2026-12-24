@@ -483,7 +483,7 @@ Bagian ini terlewat di versi 1 sampai 4. Semuanya dari Halcyon.
 |---|---|---|
 | Sebelum pergi | Senjata, masakan, cincin. Teman laut kalau memakai Teacup | Tiap berangkat |
 | Rumah | Yang bersebelahan saling membantu | Saat menyusun |
-| Jangka panjang | Cabang keahlian dan Refit | Beberapa kali setahun |
+| Jangka panjang | Kartu jalan dan Refit | Beberapa kali setahun |
 
 Pet tidak memberi bonus angka. Gunanya kasih sayang, hadiah kecil, dan trik.
 

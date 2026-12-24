@@ -34,18 +34,17 @@ Dulu ada empat belas hal baru dalam lima belas hari, dan di empat hari ada dua s
 
 Dulu ada cuaca dan "Pasang hari ini" (tenang, murah hati, ramai) sebagai keberuntungan tersembunyi. Keduanya mengubah seberapa bagus hari itu, yang kedua tidak terlihat, dan kata *pasang* sudah berarti air surut di cerita Shell Islet. Peramal keberuntungan di Stardew juga sering diabaikan pemainnya. **Disetujui Ardy, 24 Desember 2026:** keberuntungan tersembunyi dihapus, dan pasang adalah air surut atau tinggi yang terlihat ([SEASONS.md](SEASONS.md) 3).
 
-### 3.3 Empat hal yang mirip keahlian ❓
+### 3.3 Empat hal yang mirip keahlian ✔ diputuskan
 
-| | Apa | Padanannya di Stardew |
-|---|---|---|
-| **Keahlian** | Naik sendiri karena dilakukan | Ada, sama persis |
-| **Cabang di tingkat 5** | Pilih satu dari dua | Ada: profesi |
-| **Kartu cara hidup** ✅ | Empat kartu di Beacon Guild, diganti tiap musim | **Tidak ada** |
-| **Impian** | Tujuan yang dipilih sendiri, dicatat di Logbook | Tidak ada di game; pemain membuatnya di kepala |
+Keahlian, cabang di tingkat 5, kartu jalan ✅, dan impian. Cabang dan kartu isinya hampir sama: pilih satu keunggulan. Usul pertama (kartu dilebur ke impian) ditarik, karena kartu sudah ada di game dan punya keunggulan sungguhan.
 
-Kartu cara hidup sudah ada di game, tetapi isinya mirip dengan impian dan cabang keahlian. Pemain akan bertanya apa bedanya.
+**Disetujui Ardy, 24 Desember 2026:**
+- **Kartu jalan tetap** sebagai "profesi" kita, dan bisa diganti tiap musim.
+- **Cabang di tingkat 5 dihapus.**
+- Keahlian dan kartu tampil di satu halaman Logbook, "You".
+- **Impian tetap terpisah;** Guild menyarankan satu yang cocok dengan kartu.
 
-**Usul:** kartu cara hidup **dilebur ke impian**, menjadi saran impian pertama yang diberikan Guild. Yang tersisa dua hal yang mudah dibedakan: **keahlian**, yang naik sendiri, dan **impian**, yang kamu pilih sendiri.
+Rinciannya di [VARIETY.md](VARIETY.md) 3. **Masih terbuka:** empat jalan akhir di tingkat 10 ([SYSTEMS.md](SYSTEMS.md) 4) juga pilihan keunggulan, jadi masalahnya sama.
 
 ### 3.4 Harga yang turun tanpa terlihat ❓
 
