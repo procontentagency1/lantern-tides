@@ -69,7 +69,7 @@ function install() {
     if (!hurry) step(gone);
   })();
   /* run ahead until done() or for so many milliseconds of the game. The browser gets its turn every few milliseconds, so that pictures arrive */
-  async function run(ms, done) {
+  async function run(ms, done, show = true) {
     const end = now + ms,
       every = window.paintEvery;
     let began = real.now(),
@@ -81,9 +81,10 @@ function install() {
       styled = now;
     };
     hurry++;
-    if (every !== 1) window.paintEvery = Math.max(every || 1, 12); // 1: a test that looks at every picture
+    if (every !== 1) window.paintEvery = Math.max(every || 1, 60); // 1: a test that looks at every picture
     try {
       while (now < end - 0.01) {
+        if (show && end - now <= STEP) window.paintEvery = 1; // what the test looks at next is painted as it is now
         step(Math.min(STEP, end - now));
         await null; // what was promised in this picture happens before the next
         if (done?.()) return true;
@@ -101,7 +102,7 @@ function install() {
     }
     return false;
   }
-  /* a finger or a key needs a moment of the browser until it reaches the page. It arrives first, then the world runs ahead */
+  /* a finger or a key needs a moment of the browser until it reaches the page. It arrives first (felt, arrived: tests/helpers.js), then the world runs ahead */
   const arrived = async () => {
     for (let i = 0; i < 2; i++) await new Promise(real.raf);
   };
@@ -116,19 +117,19 @@ function install() {
     async felt(k, n) {
       for (let i = 0; i < 120 && heard[k] <= n; i++) await new Promise(real.raf);
     },
-    run: async ms => (await arrived(), run(ms)),
+    run,
+    arrived,
     /* go on in steps of ms while more() says so, at most n times */
     async steps(ms, n, more) {
-      await arrived();
       for (let i = 0; i < n; i++) {
-        await run(ms);
-        if (!more()) return;
+        await run(ms, null, false);
+        if (!more()) break;
       }
+      await run(STEP);
     },
     /* true as soon as f says so. When the time of the game is over, the wall clock goes on to the same length: what f waits for may be on its way over the network */
     async until(f, a, ms) {
       const start = real.now();
-      await arrived();
       let yes = false;
       const look = () => (yes = f(a));
       if (await look()) return true;

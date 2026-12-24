@@ -61,7 +61,7 @@ async function test(
     query = '',
     gl = !!process.env.GL,
     steady = false, // true: the clock on the wall, for a test that looks at time itself
-    every = PAINTERS.includes(name) || gl ? 1 : 4,
+    every = PAINTERS.includes(name) || gl ? 1 : 20,
   } = {},
 ) {
   const device = only || process.argv[2] || 'phone',
@@ -99,6 +99,19 @@ async function test(
           await does(...a);
           await page.evaluate(([k, n]) => window.CLOCK?.felt(k, n), [k, n]).catch(() => {}); // or the page is on its way to another
         };
+      };
+      const move = page.mouse.move.bind(page.mouse);
+      page.mouse.move = async (...a) => (await move(...a), page.evaluate(() => CLOCK.arrived()));
+      const talk = context.newCDPSession.bind(context); // fingers moved by hand
+      context.newCDPSession = async p => {
+        const c = await talk(p),
+          send = c.send.bind(c);
+        c.send = async (what, q) => {
+          const r = await send(what, q);
+          if (/^Input/.test(what)) await p.evaluate(() => CLOCK.arrived());
+          return r;
+        };
+        return c;
       };
       feel(page.touchscreen, 'tap', 'pointerup');
       feel(page.mouse, 'down', 'pointerdown');
@@ -237,6 +250,31 @@ function hands(page, device, ok, shot) {
     }
   };
   const click = async s => {
+    /* what stands still, can be seen, and is covered by nothing, is touched at once, in its middle */
+    const q =
+      page.fast &&
+      (await eval_(async s => {
+        let e = null;
+        try {
+          e = document.querySelector(s);
+        } catch {
+          return null; // words of Playwright: it finds the button itself
+        }
+        if (!e || e.disabled) return null;
+        e.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        const at = () => (({ x, y, width, height }) => [x, y, width, height])(e.getBoundingClientRect()),
+          a = at();
+        await CLOCK.arrived();
+        const b = at(),
+          p = [b[0] + b[2] / 2, b[1] + b[3] / 2];
+        return b[2] &&
+          b[3] &&
+          a.every((v, i) => Math.abs(v - b[i]) < 0.5) &&
+          e.contains(document.elementFromPoint(...p))
+          ? p
+          : null;
+      }, s));
+    if (q) return press(q);
     const l = page.locator(s).first();
     await l.scrollIntoViewIfNeeded();
     const n = page.fast && (await eval_(() => CLOCK.heard.pointerup));
