@@ -93,7 +93,9 @@ Ardy, 24 Desember 2026: *otomatisasi dan menata letak adalah kepuasan tersendiri
 | Di rantai | Barang **naik** |
 | Di perut kapal | Kering, jadi jatuh lagi, masuk ke panci dan peti |
 
-Satu talang membawa air **dan** panen. Sayur matang yang di bawahnya ada talang akan jatuh sendiri ke sana.
+Satu talang membawa air **dan** panen. Sayur matang yang di bawahnya ada talang jatuh ke sana.
+
+**Pertunjukannya menunggu pemain** (Ardy, 25 Desember 2026). Orang tidak selalu ada di rakit saat panen jatuh, dan tontonan yang tidak dilihat percuma. Jadi yang matang bergoyang di tangkainya sampai **tuas** di tong ditarik: satu tarikan untuk seluruh rakit. Lupa menarik tidak merugikan: besok paginya semua jatuh sendiri, dan itu pun menunggu sampai rakitnya terlihat. Hasilnya selalu dihitung lebih dulu, jadi tidak ada yang hilang kalau tidak ditonton. Rinciannya di [PLAN.md](PLAN.md), B2b.
 
 **Tidak pernah macet.** Yang tidak diterima satu panci lewat begitu saja ke bawah. Yang jatuh ke lantai tinggal diambil. Kesalahan menghasilkan pemandangan lucu, bukan kerugian.
 
@@ -115,7 +117,7 @@ Mainan terpisah, bukan bagian dari game: tiga lantai di atas, bagian bawah rakit
 
 **Menyambungkan lebih berharga daripada memperbanyak.** Itu yang membuat orang ingin merombak lagi.
 
-**Kecepatannya untuk mencoba, bukan untuk game.** Di game, tanaman tetap tumbuh per malam, jadi rangkaian bekerja sekali setiap pagi, sekitar satu menit yang enak ditonton. Harganya dihitung ulang sebelum masuk game.
+**Kecepatannya untuk mencoba, bukan untuk game.** Di game, tanaman tetap tumbuh per malam, jadi rangkaian bekerja sekali sehari, saat tuasnya ditarik, beberapa detik yang enak ditonton. Harganya dihitung ulang sebelum masuk game.
 
 **Kritik terhadap ide ini:**
 - Kalau semua otomatis, tidak ada lagi yang dikerjakan tangan. Karena itu **memasak sendiri dan memetik sendiri menghasilkan mutu yang lebih baik** (usulan: yang jatuh ke talang paling tinggi perak), dan rangkaian menang di jumlah.

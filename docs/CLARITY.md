@@ -84,7 +84,7 @@ Satu aturan dengan tiga arah, dan semuanya sudah dikenal dari dunia nyata. **Tet
 
 1. Air turun, bersama kincir.
 2. Rantai naik, di kincir tingkat 2.
-3. Panen ikut jatuh ke talang.
+3. Panen ikut jatuh ke talang, saat tuas ditarik.
 4. Mengapung, bersama ruang laut.
 
 ### 3.9 Ke mana membeli apa ✔ diputuskan (tetap)

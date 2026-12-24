@@ -853,7 +853,7 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 | **B1a** | Bak satuan yang bisa digeser, laci Garden | Sandbox |
 | **B1b** | Lantai atas dan tangga | Sandbox |
 | **B2a** | Kincir 1: satu tong, tiga talang | Sandbox |
-| **B2b** | Kincir 2: tong dan talang ditambah, panen jatuh ke talang | Sandbox |
+| **B2b** | Kincir 2: tong dan talang ditambah, panen jatuh ke talang saat tuas ditarik | Sandbox |
 | **B2c** | Bawah rakit: tali kelp, tali kerang, dan rantai naik | Sandbox |
 | **B3** | Gubuk kecil di rakit dengan nama dan lubang talang | Sandbox |
 | **B4a** | Kandang dan pengaduk bisa digeser; simpanan lama pindah | Sandbox, lalu tes simpanan |
@@ -1031,9 +1031,26 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 
 #### B2b. Kincir 2: panen ikut jatuh
 
-**Yang baru:** tong dan talang boleh ditambah sebanyak yang dimiliki, dan **panen matang di lantai atas jatuh sendiri** ke talang yang tepat di bawahnya, lalu menggelinding ke peti.
+**Yang baru:** tong dan talang boleh ditambah sebanyak yang dimiliki, dan **panen matang di lantai atas jatuh ke talang** yang tepat di bawahnya, lalu menggelinding ke peti. **Pertunjukannya menunggu pemain** (disetujui Ardy, 25 Desember 2026: "tapi kadang kan player ga terus menerus melihat waktu panen").
 
-**Yang dilihat pemain:** pagi itu, sesudah airnya, dua lobak lepas dari bak atas, jatuh *tok, tok* ke talang di bawah, menggelinding, dan masuk ke peti yang terbuka. Peti yang berisi sedikit bergoyang dan bisa diketuk: **Take all**.
+**Yang dilihat pemain:**
+1. Pagi itu dua lobak di bak atas sudah matang. Mereka **bergoyang pelan** di tangkainya dan belum jatuh. Di tong ada **tuas** kayu dengan gagang merah; pada pagi pertama ia berkilau sekali.
+2. Ia mengetuk tuas: orangnya berjalan ke sana dan menariknya. *Klak.* Yang matang lepas **berurutan**, dari yang paling dekat tong, *tok, tok, tok* ke talang, menggelinding, dan masuk ke peti yang terbuka.
+3. Peti yang berisi sedikit bergoyang dan bisa diketuk: **Take all**.
+4. Hari lain ia lupa. Besok paginya, saat ia pertama kali melihat rakit, yang tertinggal kemarin jatuh sendiri. Ia tetap menontonnya.
+
+**Tuas:**
+- Datang bersama Kincir 2, menempel di tong pertama, tidak memakai kolom. Kalau tongnya di lantai atas, talinya menjuntai ke papan bawah, jadi ia tidak perlu memanjat. **Satu tuas untuk seluruh rakit**, berapa pun tongnya.
+- Boleh ditarik kapan saja dan berapa kali saja sehari. Tanpa tenaga. Tidak ada yang siap: *klak* kecil, setetes air, dan satu kalimat.
+- Tidak ada tombol tetap baru: tuasnya sendiri yang diketuk, dan tandanya muncul saat dekat seperti benda lain.
+
+**Yang lupa tidak rugi:** semua yang siap dan tidak ditarik **jatuh sendiri pada fajar berikutnya, sebelum tanaman tumbuh**. Jadi yang berbuah lagi tidak kehilangan satu malam pun; hanya bak yang harus ditanam ulang kosong sehari lebih lambat. Kalau tidak ada yang perlu dijatuhkan, tidak ada tanda atau teguran.
+
+**Hasil dulu, gambarnya menyusul** (sama seperti air di B2a). Saat tuas ditarik atau fajar datang, isi peti dan bak **langsung** berubah dan disimpan. Yang dilihat pemain hanya tayangan dari yang sudah terjadi:
+- Paling lama enam detik. Banyak yang jatuh berarti jaraknya makin rapat, bukan makin lama.
+- Ia bebas berjalan dan bekerja selama itu. Bak atau peti yang disentuh sebelum tayangannya selesai langsung menunjukkan keadaan sebenarnya.
+- Tayangan fajar **menunggu sampai rakit pertama kali terlihat hari itu**: air lebih dulu, lalu panen. Pergi beberapa hari: yang ditayangkan paling banyak delapan buah dari fajar terakhir, dan petinya sudah penuh sejak awal.
+- Tidur, berlayar, atau menutup game di tengahnya tidak mengubah hasil apa pun. Dengan `calm`: isi peti bertambah satu per satu tanpa benda yang terbang.
 
 **Aturan panen jatuh:**
 1. Hanya bak di **lantai 1** yang kolomnya punya talang di **jalur 0**. Bak di lantai 0 tetap dipetik tangan sampai ada ruang di bawah rakit.
@@ -1044,7 +1061,9 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 6. Menanam lagi tetap dengan tangan.
 7. Sesudah bintang ada (C0): yang jatuh paling tinggi perak.
 
-**Urutan fajar:** kejutan kebun (`wonders`) ✅, tumbuh ✅, panen jatuh, lalu air. Satu kali tiap malam.
+**Urutan fajar:** panen yang sudah siap kemarin jatuh, kejutan kebun (`wonders`) ✅, tumbuh ✅, lalu air. Satu kali tiap malam. Tuas menjalankan langkah pertama itu saja, dengan fungsi yang sama.
+
+**H1 sampai H7 dites dua kali:** dengan menarik tuas, dan dengan tidur satu malam tanpa menariknya. Isi petinya harus sama.
 
 | | Susunan (tong T1(8), papan 4–19) | Hasil |
 |---|---|---|
@@ -1056,14 +1075,21 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 | H6 | Raksasa di lantai 1 kolom 10–12; jalur 0: 9–12 | Tetap di bak |
 | H7 | Jalur 0: 9–27, radish matang di lantai 1 kolom 11 | Tumpukan di kolom 27 |
 | H8 | Dua malam tanpa diambil | Peti memuat keduanya |
+| H9 | H1 tepat sesudah fajar saat radish baru matang, tuas belum ditarik | Tetap di bak, bergoyang |
+| H10 | Tuas ditarik dua kali berturut-turut | Sekali panen saja, yang kedua hanya *klak* |
+| H11 | Tuas ditarik, lalu game ditutup setengah detik kemudian | Sesudah dibuka: peti +2, bak kosong |
+| H12 | H5 ditarik siang ini, dan H5 yang jatuh fajar besok | Sea pea berbuah lagi pada malam yang sama |
+| H13 | Tiga hari di kota, lalu naik kapal | Semua isi peti benar, tayangan paling lama enam detik |
 
-**Kalimat:** `Harvest crate` · `Take all` · tas penuh memakai kalimat tas yang sudah ada ✅ · pagi pertama `Two radishes let themselves down.` (jumlah dan nama menyesuaikan)
+**Kalimat:** `Harvest crate` · `Take all` · tas penuh memakai kalimat tas yang sudah ada ✅ · tanda tuas `Let it fall` · tidak ada yang siap `Nothing is ready to fall yet.` · pertama kali jatuh sendiri `Two radishes let themselves down.` (jumlah dan nama menyesuaikan)
 
 **Sengaja tidak di sini:** rantai naik (B2c), batu giling, sisipan, saringan, lonceng, dan mengapung.
 
-**Sandbox:** "It lets itself down": dua lantai, kincir 2, delapan bak matang di atas, peti di ujung. Tidur sekali.
+**Sandbox:** "It lets itself down": dua lantai, kincir 2, delapan bak matang di atas, peti di ujung, dan tuas yang siap ditarik. Lalu "While you were away": sama, tetapi baru pulang sesudah tiga hari.
 
-**Lulus kalau** Ardy mengubah susunannya sesudah melihat panen pertama jatuh.
+**Gerakan menarik tuas** diperiksa alat gerak dari A0: tangan benar-benar sampai di gagang, badan ikut turun.
+
+**Lulus kalau** Ardy mengubah susunannya sesudah melihat panen pertama jatuh, dan menarik tuas lagi besoknya karena ingin, bukan karena takut rugi.
 
 ---
 
@@ -1076,7 +1102,7 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 2. Ia menyeret **Kelp rope** ke bawah papan. Talinya jatuh, basah, lalu bergoyang mengikuti arus.
 3. Besok pagi daunnya penuh. Di tepi papan, tepat di atas tali itu, ada simpul yang ikut bergoyang; **simpul itulah yang diketuk** di luar Build. Orangnya membungkuk, menarik dua tarikan, dan kelp masuk ke tas. Tanpa tenaga.
 4. **Clam rope** sama, dengan keranjang kecil. Lebih jarang, lebih mahal.
-5. Dengan Kincir 2, **rantai** ikut datang. Ditaruh di sebelah sebaris tali, ia berputar pelan, dan tiap pagi mengangkat isinya: keranjang naik, terbalik di atas, *tok*, lalu menggelinding di talang ke peti yang sama dengan lobak dari atas.
+5. Dengan Kincir 2, **rantai** ikut datang. Ditaruh di sebelah sebaris tali, ia berputar pelan, dan **saat tuas ditarik** mengangkat isinya (lupa ditarik: fajar berikutnya, seperti panen): keranjang naik, terbalik di atas, *tok*, lalu menggelinding di talang ke peti yang sama dengan lobak dari atas.
 
 **Angka awal** (diputuskan model, boleh diubah Ardy; dicatat di [ECONOMY.md](ECONOMY.md) saat dibangun):
 
@@ -1095,11 +1121,11 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 3. Di atas, isinya jatuh ke talang jalur 0 yang menempel di kolom rantai. Dua sisi bertalang: ke kanan. Tanpa talang: tumpukan kecil di kaki rantai, di papan.
 4. Talang yang hanya tersambung ke rantai mengalir menjauhi rantai. Kalau juga tersambung ke tong, **arah airnya yang menang**. Setelah itu berlaku aturan panen jatuh nomor 3.
 5. Kelp dan kerang tidak ikut hitungan panen kebun.
-6. **Urutan fajar yang lengkap:** kejutan kebun, tumbuh (tanaman dan tali), rantai, panen jatuh, lalu air.
+6. **Urutan fajar yang lengkap:** rantai mengangkat tali yang siap sejak kemarin, panen yang siap sejak kemarin jatuh, kejutan kebun, tumbuh (tanaman dan tali), lalu air. **Satu tuas untuk rantai dan panen sekaligus:** yang dari bawah naik lebih dulu, lalu yang dari atas turun, dan keduanya bertemu di talang yang sama.
 
 **Tabel kasus. Tulis sebagai tes sebelum kodenya.** Semua di jalur bawah dan jalur 0, tanpa tong kecuali disebut, semua tali siap.
 
-| | Susunan | Hasil pagi |
+| | Susunan | Hasil sesudah tuas, atau sesudah satu fajar tanpa tuas |
 |---|---|---|
 | C1 | Kelp di 5, tanpa rantai | Tali siap, tidak ada yang berpindah |
 | C2 | Kelp di 5 dan 6, rantai di 7, tanpa talang | Tumpukan 4 kelp di kolom 7 |
@@ -1108,7 +1134,7 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 | C5 | Kerang di 8, rantai di 7, jalur 0: 6, 5, peti di 4 | Peti +1 clam |
 | C6 | Kelp di 6, rantai di 7, jalur 0: 6 dan 8, peti di 5 dan 9 | Peti di 9 yang terisi |
 | C7 | Kelp di 6, rantai di 7, jalur 0: 8, 9, 10, tong T0(11), peti di 6 | Air mengalir ke kiri dari tong, jadi kelp ikut turun ke kaki rantai: tumpukan di kolom 7 |
-| C8 | Seperti C3, tiga malam tanpa diambil | Peti +12 kelp, karena talinya kosong lagi tiap pagi |
+| C8 | Seperti C3, tiga fajar tanpa tuas dan tanpa mengambil | Peti +12 kelp, dan talinya penuh lagi |
 
 **Gambar, satu contoh dulu:** jendela air bening, satu tali kelp, satu tali kerang, dan rantai, dilihat di sebelah tokoh dan rakit sebelum sisanya dilukis. Ini gaya baru, jadi gambarnya masuk `docs/CHECK-B.md` paling atas supaya Ardy bisa menilainya. Tali paling panjang 110, jadi masih terlihat tanpa menurunkan kamera. Di luar Build airnya tetap seperti sekarang, dengan bayangan tali yang samar. Percobaan 2a+f (`js/deep.js`, `js/deep-art.js`) sudah punya air dan tanaman laut yang bisa dipakai lagi. Gerakan menarik diperiksa alat gerak dari A0.
 
@@ -1118,7 +1144,7 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 
 **Sengaja tidak di sini:** tiram, jaring, taman karang, lampu ikan malam (tahap G) · panci yang memasak sendiri · rantai sampai lantai atas.
 
-**Sandbox:** "What hangs below": enam tali dan rantai di laci, kincir 2, satu peti, lobak matang di atas. Tidur sekali.
+**Sandbox:** "What hangs below": enam tali dan rantai di laci, kincir 2, satu peti, lobak matang di atas. Tarik tuasnya.
 
 **Lulus kalau** Ardy membuka tab Below lagi keesokan harinya untuk melihatnya, dan satu orang lain menaruh rantai di sebelah tali tanpa dijelaskan.
 
@@ -1151,6 +1177,8 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 #### B4a. Kandang bebas dan simpanan lama
 
 - **Kandang dan pengaduk** bisa digeser seperti bak; kandang 6 kolom, pengaduk 2. Di `js/hen.js` tempatnya sekarang angka tetap (`COOP`, `DOOR`, `CHURN`, `LANES`, `FOOT`, `HIDES`): semuanya menjadi hitungan dari tempat kandang. Puffhen yang sedang di luar berjalan ke pintu barunya, tidak meloncat. Telur dan custard yang sedang jadi ikut.
+- **Telur menunggu dilihat juga** (disetujui Ardy, 25 Desember 2026). Mencari telur yang disembunyikan ✅ **tidak berubah**: itu permainannya, bukan pekerjaan. Yang baru hanya untuk telur yang **tidak ditemukan**, yang hari ini diam-diam pindah ke sarang ✅: saat pemain pertama kali lewat, ia melihatnya menggelinding masuk ke sarang. Kalau ada talang jalur 0 yang menempel di dinding kandang, telur itu menggelinding terus ke peti, dengan aturan arah dan tumpukan yang sama seperti panen. Talang yang tersambung ke tong ikut arah airnya; kalau tidak, menjauhi kandang.
+  - Kasus: N1 tanpa talang, telur kemarin ada di sarang · N2 talang di sebelah kandang dan peti di ujungnya, peti +1 telur · N3 talang tanpa peti, tumpukan 1 telur · N4 telur hari ini yang masih tersembunyi tidak pernah ikut · N5 tiga hari pergi, jumlahnya sama dengan sekarang · N6 air mengalir ke arah kandang, telur tetap di sarang.
 - Kandang baru yang dibeli di Tobi muncul di tempat bebas terdekat dari tempat lamanya. Kalau penuh, ia menunggu di laci, dan pagi mengatakannya.
 
 **Memindahkan simpanan lama**, sekali, saat dimuat, di `js/save.js` atau `DAY.load`:
@@ -1221,7 +1249,7 @@ Cara menilainya di [LESSONS.md](LESSONS.md) 4b. **Semuanya masih di atas kertas*
 | **B1a** | Tanaman yang sudah ditanam tidak bisa dipindah; mencangkulnya berarti kehilangan. Salah taruh dibongkar satu-satu | Bak digeser bersama tanamannya, dan ada Undo | **Bebas:** salah menanam tidak pernah merugikan | **Enak dipakai:** petak Stardew tepat dan pasti. Seretan jari kita harus sama pastinya |
 | **B1b** | Ladangnya rata; ruang bertambah ke samping | Kebun bertingkat dengan tangga | **Indah dan bebas:** ruang bertambah ke atas | **Enak dipakai:** satu lantai lebih sederhana. Satu ketukan harus tetap cukup |
 | **B2a** | Penyiram membasahi 4, 8, atau 24 petak di sekitarnya, diam-diam tiap pagi. Pemain menghafal susunan terbaik | Air terlihat berjalan dari tong ke bak | **Puas dan dalam:** jalurnya dirangkai sendiri dan ditonton | **Mudah dipahami:** penyiram cukup ditaruh. Talang harus sama jelasnya, karena itu Tobi memasang yang pertama |
-| **B2b** | Gubuk Junimo memanen sendiri di sekitarnya, tetapi baru sangat jauh di permainan | Panen jatuh ke talang mulai musim semi pertama | **Puas:** terlihat jatuh dan menggelinding | **Mudah dipahami:** hanya bak atas yang bertalang yang jatuh. Kalau orang bertanya kenapa, petunjuknya kurang |
+| **B2b** | Gubuk Junimo memanen sendiri di sekitarnya, tetapi baru sangat jauh di permainan | Panen matang menunggu di tangkainya; satu tarikan tuas menjatuhkan semuanya ke talang | **Puas:** pemain yang memulainya, dan selalu melihatnya | **Mudah dipahami:** hanya bak atas yang bertalang yang jatuh. Kalau orang bertanya kenapa, petunjuknya kurang |
 | **B2c** | Perangkap kepiting diambil satu-satu, dan umumnya perlu umpan tiap kali | Tali terisi sendiri, rantai mengangkat yang bersebelahan | **Indah dan hidup:** kebun kedua di bawah kakimu | **Mudah dipahami:** tiga jalur sekaligus. Tab Below tidak boleh muncul sebelum pemain memakai talang |
 | **B3** | Gudang yang bisa dihias bebas, tetapi berdiri sendiri | Gubuk dengan nama pilihanmu, dan panen masuk lewat lubangnya | **Bebas:** ruangannya tersambung dengan kebun | **Banyak perabot:** Stardew jauh lebih banyak. Diterima, menyusul di tahap E |
 | **B4** | Bangunan baru dipesan lewat menu tukang kayu di rumahnya | Kartu di laci, bayangannya ditaruh dulu, lalu dibayar | **Enak dipakai:** lihat dulu, bayar kemudian, bisa dibatalkan | **Ingin besok:** di Stardew orang menunggu bangunannya jadi. Di sini bak langsung ada, tetapi Kincir dan gubuk tetap menunggu pagi |

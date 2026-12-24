@@ -270,7 +270,7 @@ Dengan itu olahan menjadi 19% pendapatan, kebun 40%, laut 17%, hewan 18%, kedai 
 ### Waktu pagi: tadinya terlalu penuh
 
 Dengan semua bangunan, urusan rumah memakan **41%** hari. Batas kita 35%. Sesudah diperbaiki paling tinggi 34%, sekitar hari 63, lalu turun ke 28%:
-- Kincir tidak hanya menyiram. **Panen yang matang ikut jatuh ke talang**, seperti di mainan percobaan.
+- Kincir tidak hanya menyiram. **Panen yang matang ikut jatuh ke talang** saat tuasnya ditarik, atau sendiri keesokan paginya ([BUILD.md](BUILD.md) 3b).
 - Hewan tingkat 4 ke atas makan sendiri. Yang tersisa hanya elusan.
 
 ### Bahan: lima di atas tanah

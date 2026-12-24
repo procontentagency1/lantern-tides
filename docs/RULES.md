@@ -117,6 +117,7 @@ Seperti Stardew: tiap toko adalah pekerjaan yang sudah dikenal (Ardy, 24 Desembe
 6. **Ruangan custom tetap ada**, dan tambahannya dibuka satu per satu ([BUILDINGS.md](BUILDINGS.md) 2).
 7. **Tidak ada bonus bertetangga.** Yang menyambungkan adalah talang dan rantai yang dipasang sendiri ([BUILD.md](BUILD.md) 3b).
 8. **Memindah selalu gratis dan bisa diurungkan.** Kesalahan menghasilkan pemandangan lucu, bukan kerugian.
+9. **Yang seru dari otomatisasi menunggu pemain melihatnya,** tetapi hasilnya tidak pernah bergantung pada ditonton atau tidak. Tayangannya beberapa detik saja, dan boleh ditinggal jalan ([BUILD.md](BUILD.md) 3b).
 
 ## E. Keahlian dan tujuan
 
