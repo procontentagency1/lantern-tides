@@ -1,5 +1,6 @@
-/* Somebody plays the game for weeks, in minutes: node tests/play.js [days] [styles...]
+/* Somebody plays the game for weeks, in minutes: node tests/play.js [days] [styles...] [--runs 3] [--seed 1]
      node tests/play.js                 28 days, every style, four at a time
+     node tests/play.js 14 saver spender friend --runs 3      newcomers, three games each: the middle one and the spread
      node tests/play.js 60 cook         one style for longer;  V=1 prints every day
    The player below knows only what the screen offers: he presses the real buttons, walks, waters, waits for the fish, sails, and sleeps, all in the
    game itself and on its own clock (tests/clock.js). Only his ways on foot are shortened: he stands there at once, and the time it takes goes by.
@@ -19,12 +20,34 @@ const STYLES = {
   cook: { path: 'cook', fish: 0.2, cook: 1, grow: 1, goes: 0.5, till: 22 },
   trader: { path: 'trader', fish: 0.3, cook: 0.3, grow: 0.8, goes: 0.8, till: 23 },
   easy: { path: '', fish: 0.1, cook: 0.2, grow: 0.5, goes: 0.15, till: 18, lazy: 1 }, // plays an hour here and there, and forgets things
+  /* The five above play as if they knew everything: how rich one can get at best. The three below have played Stardew and open this game for the first
+     time (docs/PLAN.md, A0): they bring its habits, learn only what the screen shows them, make mistakes, forget, and grow tired of the same day.
+     How often they do is a guess, until it is set beside Ardy's own play. */
+  saver: { human: 'saver', path: '', fish: 0.3, cook: 0.2, grow: 1, goes: 0.3, till: 21 },
+  spender: { human: 'spender', path: '', fish: 0.2, cook: 0.3, grow: 0.7, goes: 0.4, till: 22 },
+  friend: { human: 'friend', path: '', fish: 0.2, cook: 0.5, grow: 0.6, goes: 0.4, till: 21 },
 };
+/* how often a newcomer slips */
+const SLIPS = { forget: 0.12, seeds: 0.1, late: 0.1, short: 0.15, bored: 3 };
 
 /* ---------- in the page ---------- */
-async function live({ days, style }) {
-  const S = () => DAY.state,
-    log = { days: [], bought: [], wrong: [], seen: {}, first: {}, titles: {}, income: {}, items: {} },
+async function live({ days, style, seed, slips }) {
+  style = { ...style };
+  /* the same number, the same game: every throw of the dice from here on, the game's own too */
+  let dice = seed >>> 0;
+  Math.random = () => {
+    let t = (dice = (dice + 0x6d2b79f5) >>> 0);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const human = style.human,
+    lucky = p => Math.random() < p,
+    S = () => DAY.state,
+    log = { days: [], bought: [], wrong: [], seen: {}, first: {}, titles: {}, income: {}, items: {}, forgot: 0, mistakes: 0, short: 0, bored: [], learned: {} }, // prettier-ignore
+    /* what a newcomer believes and has yet to find out */
+    knows = k => !human || log.learned[k] != null,
+    learn = k => (log.learned[k] ??= S().n),
     has = k => DAY.has(k),
     DISHES = TABLES.DISHES,
     WALK = 260, // pixels in a second, at a run
@@ -57,7 +80,8 @@ async function live({ days, style }) {
     b.click();
     return true;
   };
-  const awake = () => world.hour < style.till && !fadeAction;
+  let tonight = style.till; // a newcomer now and then stays out, or has only a little time
+  const awake = () => world.hour < tonight && !fadeAction;
   const calm = () => pass(20, () => !HERO.acting && !trip && !fadeAction);
   /* to a place: the quay, a room, or the deck */
   async function to(x, { on = 'ship', room = null } = {}) {
@@ -132,6 +156,8 @@ async function live({ days, style }) {
   const gain = c => (DAY.ITEMS[c].sell * DAY.YIELD[c] * (DAY.AGAIN[c] ? 1 + Math.min(DAY.AGAIN[c].times - 1, (28 - DAY.CROPS[c]) / DAY.AGAIN[c].nights) : 1) - (DAY.ITEMS['s_' + c].buy || 0)) / (DAY.CROPS[c] + (DAY.AGAIN[c] ? 10 : 0)); // prettier-ignore
   async function garden() {
     const F = [];
+    const forgot = human && lucky(slips.forget); // he harvests what he sees, and walks past the dry beds
+    if (forgot) log.forgot++;
     for (const r of ship.rooms.filter(r => r.t === 'greenhouse')) F.push([r, S().beds]);
     if (S().raft?.field) F.push([RAFT.plot(), S().raft.field]);
     for (const [r, B] of F) {
@@ -139,7 +165,7 @@ async function live({ days, style }) {
       await (r.beds ? to(RAFT.LEFT + 60) : to(roomX(r) + 160, { room: r }));
       for (let i = 0; i < 40; i++) {
         const ripe = B.some(DAY.ripe),
-          dry = B.some(b => b && !DAY.ripe(b) && !b.w),
+          dry = !forgot && B.some(b => b && !DAY.ripe(b) && !b.w),
           seed = B.some(b => !b) && Object.keys(S().inv).find(k => DAY.ITEMS[k].seed);
         if (!ripe && !(dry || seed)) break;
         if (!ripe && !eat()) break;
@@ -182,8 +208,9 @@ async function live({ days, style }) {
     if ($('modal').hidden) return; // a talk came first
     for (let i = 0; i < 40; i++) {
       press('tab sell');
-      const k = [...$('mBody').querySelectorAll('[data-a^="pick "]')].map(b => b.dataset.a.slice(5)).find(k => !keep(k) && !(style.cook > 0.5 && who !== 'salma' && DAY.ITEMS[k].dish && S().page) && !(DAY.ITEMS[k].fish && i < 20 && (S().day.sold?.[k] || 0) >= DAY.FRESH)); // prettier-ignore
+      const k = [...$('mBody').querySelectorAll('[data-a^="pick "]')].map(b => b.dataset.a.slice(5)).find(k => !keep(k) && !(style.cook > 0.5 && who !== 'salma' && DAY.ITEMS[k].dish && S().page) && !(knows('fresh') && DAY.ITEMS[k].fish && i < 20 && (S().day.sold?.[k] || 0) >= DAY.FRESH)); // prettier-ignore
       if (!k) break;
+      if (human && DAY.ITEMS[k].fish && (S().day.sold?.[k] || 0) >= DAY.FRESH) learn('fresh'); // the price has just halved before his eyes
       press('pick ' + k);
       const kind = DAY.ITEMS[k].fish ? 'fish' : DAY.ITEMS[k].dish ? 'dishes' : DAY.CROPS[k] ? 'crops' : ['egg', 'custard', 'dew'].includes(k) ? 'hen' : 'found'; // prettier-ignore
       const n = count(() => {
@@ -207,7 +234,9 @@ async function live({ days, style }) {
     for (let i = 0; i < want; i++) {
       const L = DAY.packets().filter(k => DAY.ITEMS[k].buy <= S().coins - (S().kitchen === 0 ? 40 : 0)).sort((a, b) => gain(DAY.ITEMS[b].seed) - gain(DAY.ITEMS[a].seed)); // prettier-ignore
       /* what the harvest book and the beacon still lack goes first, then what pays */
-      const k = L.find(k => !S().harvest?.[DAY.ITEMS[k].seed] && !has(k) && ![...S().beds, ...(S().raft?.field || [])].some(b => b?.c === DAY.ITEMS[k].seed)) || L[(i / 3) % Math.min(3, L.length) | 0]; // prettier-ignore
+      let k = L.find(k => !S().harvest?.[DAY.ITEMS[k].seed] && !has(k) && ![...S().beds, ...(S().raft?.field || [])].some(b => b?.c === DAY.ITEMS[k].seed)) || L[(i / 3) % Math.min(3, L.length) | 0]; // prettier-ignore
+      if (human && !knows('many crops')) k = L[0]; // "plant the best one", as in the game he knows
+      if (human && k && lucky(slips.seeds)) (log.mistakes++, (k = L[(Math.random() * L.length) | 0]));
       if (!k) break;
       press('pick ' + k);
       if (!press('buy ' + k)) break;
@@ -265,6 +294,7 @@ async function live({ days, style }) {
     }
     if (S().page) {
       await to(1505, { on: 'land' });
+      if (human) learn('many crops'); // the beacon's page asks for more than one kind
       BEACON.guild();
       for (const p in BEACON.PAGES) {
         press('tab ' + p);
@@ -297,6 +327,42 @@ async function live({ days, style }) {
       shut();
     }
   }
+  /* what a newcomer does that an optimiser never would */
+  async function habits() {
+    if (human === 'spender' && S().n % 2 === 0)
+      await door('marisol', () => {
+        DAY.people.trade('marisol', false);
+        press('tab home');
+        const b = [...$('mBody').querySelectorAll('[data-a^="pick "]')];
+        if (!b.length) return;
+        b[(Math.random() * b.length) | 0].click();
+        const buyIt = [...$('mBody').querySelectorAll('[data-a^="home "]')].find(q => !q.disabled);
+        if (!buyIt) return;
+        const was = S().coins;
+        buyIt.click();
+        if (S().coins < was) buy('furniture', was - S().coins);
+      });
+    if (human === 'friend') {
+      /* whoever would be glad of something in the bag; the same face as yesterday first */
+      const spare = Object.keys(S().inv).filter(k => !keep(k)),
+        there = PEOPLE.lives.filter(q => FRIENDS.WHO[q.id] && q.st !== 'in' && world.hour > 8).sort((a, b) => (b.id === log.fav) - (a.id === log.fav)), // prettier-ignore
+        fit = (q, how) => spare.find(k => how.includes(FRIENDS.level(q.id, k))),
+        glad = q => fit(q, ['love', 'like']),
+        q = there.find(glad) || there.find(q => q.id === log.fav) || there[0];
+      if (!q) return;
+      log.fav ??= q.id;
+      await to(q.x - 20, { on: 'land' });
+      FRIENDS.hello(q.id);
+      S().folk[q.id].met ||= S().n;
+      const k = glad(q) || fit(q, ['ok']); // nothing he likes today: something small is still a visit
+      if (!k) return;
+      BAG.hold(k);
+      const o = FRIENDS.offer(q);
+      if (o) (o.f(), await pass(1), shut(), (log.gifts = (log.gifts || 0) + 1));
+      if (BAG.held()) BAG.hold(k);
+    }
+  }
+
   /* every seventh evening: seeds at half price */
   async function fair() {
     if (!MARKET.on()) return;
@@ -384,7 +450,7 @@ async function live({ days, style }) {
       await to(DAY.CRATE);
       if (!(await here(/old rod/))) return wrong('the old rod cannot be taken');
     }
-    const end = Math.min(world.hour + hours, style.till);
+    const end = Math.min(world.hour + hours, tonight);
     let idle = 0;
     await to(560);
     while (world.hour < end && eat() && idle < 6 && BAG.room('glassfin')) {
@@ -542,12 +608,25 @@ async function live({ days, style }) {
   }
 
   /* ---------- his days ---------- */
+  for (const a of ['next', 'next', 'who cat', 'next']) {
+    await CLOCK.run(500, null, false);
+    $('mBody').querySelector(`[data-a="${a}"]`).click(); // the first pages
+  }
   hasMoved = true;
   window.paintEvery = 1e9;
   shut();
+  let dull = 0; // days in a row with nothing new
+  const things = () => Object.keys(S().had).length + Object.keys(FISH.S().book).length + S().dishes.length + Object.keys(log.first).length;
   while (S().n <= days) {
-    const lucky = p => Math.random() < p,
-      skip = style.lazy && lucky(0.25); // an evening on which he only looks in
+    let skip = style.lazy && lucky(0.25); // an evening on which he only looks in
+    tonight = style.till;
+    if (human) {
+      if (lucky(slips.late)) tonight = 25.5;
+      if (lucky(slips.short)) (log.short++, (tonight = 13), (skip = lucky(0.5)));
+    }
+    const had = things();
+    /* the other shores come into his head one after another, not all on the first morning */
+    if (human) for (const [i, d] of [[0, 1], [1, 2], [3, 4], [4, 6]]) if (S().n >= d) learn('shore ' + i); // prettier-ignore
     await kitchen();
     await garden();
     await raft();
@@ -556,13 +635,15 @@ async function live({ days, style }) {
     if (!skip) {
       if (world.hour < 8.2) await pass((8.2 - world.hour) * 36);
       await town();
+      if (human) await habits();
       await garden(); // what he has just bought
-      const shores = [0, 1, 3, 4].sort(() => Math.random() - 0.5);
+      const shores = [0, 1, 3, 4].filter(i => knows('shore ' + i)).sort(() => Math.random() - 0.5);
       for (let i = 0; i < 2; i++) {
         /* there is still day left, and strength: to another shore */
         const away = !S().page || lucky(style.goes) || (S().energy > 25 && !style.lazy);
         if (!awake() || !away || world.hour > 15 || !eat()) break;
         const need = !S().page ? [0, 1][(S().n + i) % 2] : shores[i];
+        if (need == null || !knows('shore ' + need)) break;
         if (S().kitchen === 0 && S().n < 2) await hook();
         else if (await sail(need)) {
           await hook();
@@ -602,6 +683,15 @@ async function live({ days, style }) {
       await kitchen();
     }
     if (world.hour < 17 && S().page && !style.lazy) await pass((17.1 - world.hour) * 36);
+    if (human) {
+      /* grown tired of the same day, he goes and does something else */
+      dull = things() > had ? 0 : dull + 1;
+      if (dull >= slips.bored) {
+        log.bored.push(S().n);
+        dull = 0;
+        Object.assign(style, lucky(0.5) ? { fish: 0.9, goes: 0.3 } : { fish: 0.1, goes: 0.9 });
+      }
+    }
     const n = S().n;
     await night();
     if (S().n === n) {
@@ -633,22 +723,22 @@ async function live({ days, style }) {
 }
 
 /* ---------- outside ---------- */
-async function play(browser, url, name, days) {
+async function play(browser, url, name, days, seed = 1) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, serviceWorkers: 'block' }),
     page = await context.newPage(),
     bad = [];
   page.setDefaultTimeout(0);
   page.on('pageerror', e => bad.push('page error: ' + e.stack.split('\n').slice(0, 3).join(' ')));
-  await page.addInitScript(CLOCK);
+  await page.addInitScript(CLOCK, { start: 1000, still: true }); // the clock starts at the same number for every game
   await page.route(/fonts\./, r => r.abort());
   await page.goto(url);
-  await page.waitForFunction(() => window.game && document.getElementById('load').classList.contains('off'));
-  await page.waitForFunction(() => ARRIVALS.whole.size === Object.keys(LATER).length);
-  for (const a of ['next', 'next', 'who cat', 'next']) await page.click(`#mBody [data-a="${a}"]`);
+  await page.waitForFunction(() => window.game && document.getElementById('load').classList.contains('off'), null, { polling: 100 }); // prettier-ignore
+  await page.waitForFunction(() => ARRIVALS.whole.size === Object.keys(LATER).length, null, { polling: 100 });
+  await page.evaluate(() => (CLOCK.asleep = true)); // from here only the player's own waiting moves the world
   const began = Date.now(),
-    r = await page.evaluate(live, { days, style: STYLES[name] });
+    r = await page.evaluate(live, { days, style: STYLES[name], seed, slips: SLIPS });
   await context.close();
-  return { name, sec: Math.round((Date.now() - began) / 1000), bad: [...new Set(bad)], ...r };
+  return { name, seed, sec: Math.round((Date.now() - began) / 1000), bad: [...new Set(bad)], ...r };
 }
 function serve() {
   const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png' }; // prettier-ignore
@@ -666,7 +756,7 @@ function report(r, days) {
   const at = d => r.days.find(q => q.n === d)?.coins ?? '-',
     spent = r.bought.reduce((s, [, , c]) => s + c, 0),
     all = Object.values(r.income).reduce((a, b) => a + b, 0);
-  console.log(`\n${r.name}: ${r.days.length} days in ${r.sec} s`);
+  console.log(`\n${r.name}${r.seed > 1 || STYLES[r.name].human ? ' #' + r.seed : ''}: ${r.days.length} days in ${r.sec} s`);
   console.log('  coins', [1, 3, 5, 7, 10, 14, 21, 28, 42, 60].filter(d => d <= days).map(d => `day ${d}: ${at(d)}`).join('  ')); // prettier-ignore
   console.log(`  earned ${all}, ${Math.round(all / r.days.length)} a day:`, Object.entries(r.income).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${Math.round((n / all) * 100)}%`).join(', ')); // prettier-ignore
   console.log('  most from:', Object.entries(r.items).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, n]) => `${k} ${n}`).join(', ')); // prettier-ignore
@@ -674,6 +764,10 @@ function report(r, days) {
   console.log(`  still for sale: ${r.shelf[0]} pieces of furniture for ${r.shelf[1]}`);
   console.log('  reached:', Object.entries(r.first).map(([k, d]) => `${k} day ${d}`).join(', '), `| ${r.pages} pages`); // prettier-ignore
   const mid = f => (r.days.reduce((s, q) => s + f(q), 0) / r.days.length).toFixed(1);
+  if (STYLES[r.name].human) {
+    console.log(`  forgot to water ${r.forgot} days, bought the wrong seeds ${r.mistakes} times, ${r.short} short days; bored on day ${r.bored.join(', ') || 'never'}; gifts ${r.gifts || 0}${r.fav ? ', mostly to ' + r.fav : ''}`); // prettier-ignore
+    console.log(`  found out: ${Object.entries(r.learned).map(([k, d]) => `${k} day ${d}`).join(', ') || 'nothing'}; never: ${['fresh', 'many crops'].filter(k => r.learned[k] == null).join(', ') || '-'}`); // prettier-ignore
+  }
   console.log(`  to bed at ${mid(q => q.hour)} with ${mid(q => q.left)} energy, ${mid(q => q.bag)} squares full`);
   console.log(`  dishes ${r.dishes.length}, kinds of fish ${Object.keys(r.book).length}; never held: ${r.never.join(' ') || 'nothing'}`); // prettier-ignore
   if (process.env.V) {
@@ -688,20 +782,43 @@ function report(r, days) {
   for (const [s, d] of Object.entries(W)) console.log(`  WRONG ${s} (day ${d.slice(0, 5).join(', ')}${d.length > 5 ? `, ${d.length} times` : ''})`); // prettier-ignore
   return Object.keys(W).length;
 }
+/* several games of one kind: the middle one, and how far apart they lie */
+function spread(all, days) {
+  const names = [...new Set(all.map(r => r.name))];
+  console.log('\nThe middle game of each kind, and the lowest and highest:');
+  for (const n of names) {
+    const L = all.filter(r => r.name === n),
+      mid = f => {
+        const v = L.map(f).sort((a, b) => a - b);
+        return `${v[(v.length - 1) >> 1]} (${v[0]}–${v.at(-1)})`;
+      };
+    console.log(`  ${n}, ${L.length} games: coins on day ${days} ${mid(r => r.coins)}, bored ${mid(r => r.bored.length)} times, forgot ${mid(r => r.forgot)} days`); // prettier-ignore
+  }
+}
 if (require.main === module)
   (async () => {
     const words = process.argv.slice(2),
+      oi = words.indexOf('--runs'),
+      runs = oi < 0 ? 1 : +words.splice(oi, 2)[1],
+      si = words.indexOf('--seed'),
+      seed = si < 0 ? 1 : +words.splice(si, 2)[1],
       days = +words.find(w => /^\d+$/.test(w)) || 28,
       who = words.filter(w => STYLES[w]),
-      L = who.length ? who : Object.keys(STYLES);
+      L = (who.length ? who : Object.keys(STYLES)).flatMap(n => Array.from({ length: runs }, (_, i) => [n, seed + i])),
+      all = [];
     const server = await serve(),
       browser = await chromium.launch(),
       url = `http://localhost:${server.address().port}/`;
     let wrong = 0;
     const one = async () => {
-      for (let n; (n = L.shift()); ) wrong += report(await play(browser, url, n, days), days);
+      for (let n; (n = L.shift()); ) {
+        const r = await play(browser, url, n[0], days, n[1]);
+        all.push(r);
+        wrong += report(r, days);
+      }
     };
     await Promise.all(Array.from({ length: Math.min(4, L.length) }, one));
+    if (runs > 1) spread(all, days);
     await browser.close();
     server.close();
     process.exit(wrong ? 1 : 0);

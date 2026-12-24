@@ -742,16 +742,16 @@ Disetujui Ardy 24 Desember 2026, dengan pesan: tidak sembrono, dan mutunya tidak
 | **Tes maju cepat** (`tests/clock.js`) | ✅ Tes lengkap dari sekitar 33 menit menjadi 10 sampai 13 |
 | **Tes pilih sendiri** (`tests/pick.js`, `node tests/run.js changed`) | ✅ Biasanya setengah sampai tiga menit |
 | **Simulasi** (`tests/play.js`) | ✅ Lima gaya main, 28 hari, sekitar tiga menit. Hasilnya di [FARM.md](FARM.md), 7 |
-| **Bangku animasi:** satu perintah, satu lembar gerakan dari awal sampai akhir, tiga sisi, lama di samping baru | Berikutnya |
-| **Pemeriksa badan:** bahu mengecil, siku terbalik, kaki meluncur, sendi melompat, dengan detiknya | Bersama bangku animasi |
+| **Bangku animasi:** satu perintah, satu lembar gerakan dari awal sampai akhir, tiga sisi, lama di samping baru | ✅ `node tests/bench.js` |
+| **Pemeriksa badan:** bahu mengecil, siku terbalik, kaki meluncur, sendi melompat, dengan detiknya | ✅ di bangku yang sama |
 | Membungkus satu keluarga gambar saja | Sesudahnya |
 | Fitur yang mendaftarkan dirinya sendiri, satu berkas per fitur | Terakhir, dipindah satu per satu |
 
 Gerakan yang mengubah cara bermain tetap lewat jalan panjang: rancangan disetujui Ardy, sandbox, tes lengkap dan simulasi, lalu dinilai di HP.
 
-### A0. Bangku animasi dan pemain manusiawi 🔨
+### A0. Bangku animasi dan pemain manusiawi ✅ dibangun
 
-Lembar rilis pertama di [ROADMAP.md](ROADMAP.md). Alat kerja saja: **tidak ada yang berubah di game.** Isinya disetujui Ardy, 24 Desember 2026; menunggu kata "mulai".
+Lembar rilis pertama di [ROADMAP.md](ROADMAP.md). Alat kerja saja: **tidak ada yang berubah di game.** Dibangun 25 Desember 2026: `node tests/bench.js` (tes `tests/bench.test.js`) dan pemain `saver`, `spender`, `friend` di `tests/play.js` (`--runs 3 --seed 1`; nomor yang sama terbukti memberi permainan yang sama sampai baris terakhir). Isinya disetujui Ardy, 24 Desember 2026; menunggu kata "mulai".
 
 **1. Bangku animasi dan pemeriksa badan.** Isinya di tabel di atas. Lulus kalau ia menemukan sendiri kesalahan badan yang sengaja dipasang, dan semua gerakan yang sekarang sudah diperiksa.
 
@@ -774,6 +774,8 @@ Lembar rilis pertama di [ROADMAP.md](ROADMAP.md). Alat kerja saja: **tidak ada y
 - **Batasnya:** seberapa sering orang lupa atau bosan hanyalah perkiraan, sampai dicocokkan dengan permainan Ardy. Ia tidak bisa menilai apakah game ini seru, dan tidak menggantikan uji pemain baru ([CLARITY.md](CLARITY.md) 5).
 
 Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda, nomor yang sama memberi permainan yang sama, dan lupa atau bosannya terlihat di laporan. **Selesai sebelum rilis A3**, karena harga diuji di sana.
+
+**Temuan pertama pemeriksa badan (dicatat, belum diperbaiki karena rilis ini tidak mengubah game):** siku sekejap terbalik saat mendarat dari lompat, sendi melompat satu gambar saat mendarat sambil berlari dan saat mulai melempar kait, dan kaki yang sedikit meluncur di awal berhenti. Pukulan cepat (menebang, palu, memperbaiki) juga ditandai, dan itu wajar.
 
 ### Beres-beres ✅
 
