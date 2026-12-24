@@ -75,6 +75,7 @@ Semua yang sudah ada menjadi mudah dipahami, sebelum ada yang baru.
 | A1 | Baris alat, kartu barang dengan "Found at", "Good for", "Show me" | [BACKBONE.md](BACKBONE.md) 12a | Penyuka Stardew yang baru membuka game ini tahu apa yang bisa dibuka kapaknya |
 | A2 | Satu kalimat tugas dari tiap orang, tas pindah ke Marisol, kartu barang menyebut tempat membeli | [RULES.md](RULES.md), siapa mengurus apa | Pemain tahu ke mana membeli apa tanpa bertanya |
 | A3 | Pasar kenyang terlihat untuk semua hasil kebun, seperti ikan | [ECONOMY.md](ECONOMY.md) 4 | "Apa yang paling laku hari ini?" terjawab dari label harga |
+| A4 | **Kapal yang terbaca:** kotak surat dengan bendera, kotak jual yang jelas, bunga lebih sedikit, dan kota di belakang lebih pucat saat kamu di kapal. Naik terpisah, supaya A1 sampai A3 tidak menunggu | [PLAN.md](PLAN.md), "A4" | Orang baru menunjuk kotak jual dan kotak surat dalam lima detik |
 
 **Sudah diputuskan untuk A3** ([ECONOMY.md](ECONOMY.md) 3.2, 3.4, 3.6): Puffhen dan kandang 350, harga sea pea tetap dengan pasar kenyang untuk hasil kebun, Cook dan Grower digeser ke tengah. Diperiksa dengan `node tests/play.js` sebelum naik.
 
@@ -106,8 +107,10 @@ Mengikuti kalender di [BACKBONE.md](BACKBONE.md) 2, hari demi hari.
 | C5 | Flower Festival (hari 14) dan Kite Day (hari 19). Lomba mancing pindah ke hari 11; di game sekarang masih hari 12 (`js/contest.js`) | [SEASONS.md](SEASONS.md) | Ardy menunggu festivalnya |
 | C6 | **Suar pertama dan anak paus** (hari 18), dengan momen kecil mingguannya. **Babak 1 cerita:** kartu dari Ibu, kursi kedua, tangki Pell, rencana pensil biru. Dipecah menjadi rilis kecil saat lembarnya ditulis | [STORY.md](STORY.md), [DESIGN.md](DESIGN.md) 8 | Ardy mencarinya lagi keesokan harinya, dan penasaran dengan Ibu |
 | C6b | **Panggung dermaga**, proyek kota pertama: warga memintanya sesudah suar menyala, dibayar bahan, dan besoknya ada malam musik | [ECONOMY.md](ECONOMY.md) 5 | Ardy berkata kotanya berubah, tanpa diberi tahu |
+| C6c | **Halaman kelima suar terlihat di Logbook** dan boleh diisi lebih awal. Logbook selalu menawarkan **tiga yang bisa dikejar**: rumah, suar, dan warga atau petualangan | [DESIGN.md](DESIGN.md) 8, "Logbook Wren" | Ardy menyimpan sesuatu untuk halaman yang jauh |
 | C7 | **Rumah teh Rosa** bisa dimasuki, malam teh, empat bahan liar, tujuh masakan | [FOOD.md](FOOD.md) | Ia duduk lebih dari satu menit tanpa disuruh |
 | C8 | **Contoh dapur, hanya di sandbox:** kelima tingkatnya dari luar, dari pudar tetapi indah sampai istimewa, dengan tiga pilihan di tiap slot. Belum masuk game biasa, supaya satu ruangan tidak pudar sendirian di antara yang lain | [CUSTOMIZE.md](CUSTOMIZE.md) 8b | Gambarnya bisa diurutkan tanpa label, dan Ardy tetap menyebut tingkat 1 indah |
+| C9 | **Musik pertama:** beberapa contoh pendek dulu, Ardy yang memilih, lalu lagu untuk siang, malam, dan berlayar. Lagu Wayfin untuk cerita menyusul dari tema yang sama | [LESSONS.md](LESSONS.md) 1 | Ardy tidak mematikan suaranya |
 
 **⚑ Titik tinjau terbesar: akhir tahap C bersama D1 dan D2,** karena gua dibuka hari 17 dan musim semi tanpanya belum utuh. Ardy dan satu pemain baru memainkan musim semi pertama, 21 hari. **Kalau belum nagih, berhenti dan perbaiki di sini.** Tahap berikutnya memakai pola yang sama, jadi kesalahannya akan terulang ([LESSONS.md](LESSONS.md), K10 dan K11).
 

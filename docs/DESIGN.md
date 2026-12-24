@@ -603,6 +603,8 @@ Empat kota terlihat sejak awal. Hanya Kelp Cathedral yang tersembunyi.
 2. Tiap halaman meminta 3–4 barang dari kegiatan berbeda.
 3. Halaman selesai berarti **sesuatu di dunia pulih**, dan satu kenangan Kakek terbuka.
 4. Tiga halaman selesai berarti suar siap dinyalakan.
+5. *(disetujui Ardy, 25 Desember 2026: progres lebih mirip Stardew)* **Halaman semua suar terlihat sejak Logbook dibuka, dan boleh diisi lebih awal,** seperti Community Center. Jadi ada alasan menyimpan permata yang ditemukan di musim semi. **Suarnya tetap menyala berurutan,** karena ceritanya berurutan. Barang yang belum pernah dilihat tampil sebagai bayangan dan petunjuk tempat, bukan nama.
+6. **Tiga yang bisa dikejar.** Logbook selalu menawarkan satu untuk rumah, satu untuk suar, dan satu untuk warga atau petualangan. Pemain memilih satu untuk ★ di layar ([RULES.md](RULES.md)). **Kalender di [BACKBONE.md](BACKBONE.md) 2 tetap berlaku:** ia mengatur kapan hal baru dikenalkan, dan tiga ini mengisi hari di antaranya.
 
 | Halaman suar pertama | Yang diminta | Yang pulih |
 |---|---|---|

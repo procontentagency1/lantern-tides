@@ -42,6 +42,9 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Keputusan | Alasan |
 |---|---|
+| **Kapal yang terbaca, A4** ([PLAN.md](PLAN.md)): kotak surat merah, kotak jual kuning, bunga dikurangi, kota memucat saat di kapal | Ardy, 25 Desember 2026: "kapalnya aga terlalu rame", lalu "Saya setuju semua bro dengann semua saranmu". Contoh gambarnya dinilai dulu |
+| **Halaman semua suar terlihat sejak awal, dan tiga yang bisa dikejar** ([DESIGN.md](DESIGN.md) 8). Kalender tetap | Ardy: "progresnya kalau bisa dibuat mirip dengan stardew". Membuang kalender diusulkan lalu ditarik, karena kalender menjaga supaya tidak menumpuk |
+| **Musik masuk tahap C** (C9), Ardy memilih dari contoh | Disetujui bersama yang di atas |
 | **Proyek kota jadi lima, satu sesudah tiap suar** ([ECONOMY.md](ECONOMY.md) 5) | Ide Ardy, 25 Desember 2026: "Proyek kota itu konsekuensi dari menyalakan beacon ya?", lalu "ini rencana lebih baik bro, nanti ekonominya kamu pikir lagi" |
 | *(keputusan saya, atas izin Ardy)* **Enam impian rumah menggantikan proyek kota sebagai tujuan uang tahun kedua** | Uangnya kembali ke rumah, hal yang paling disukai Ardy dari Stardew. Dihitung di `docs/calc/year2.js`; pemain rajin masih kehabisan tujuan |
 | **Malam badai dipindah ke dermaga dan dimainkan sendiri** ([STORY.md](STORY.md) 4, babak 5) | Ardy, 25 Desember 2026: "Kalau emang beneran sulit banget cari pendekatan lain aja". Banyak orang di dalam susunan rumah yang bebas adalah bagian tersulitnya |
