@@ -84,6 +84,8 @@ const CORE = ['structure', 'day-1', 'touch', 'saves'],
     'js/town-talk.js': ['life', 'town'],
     'js/town-life.js': ['life', 'town', 'park', 'indoors'],
     'js/looks.js': ['first', 'figure', 'oldcard'],
+    'js/install.js': ['app'],
+    'js/pictures.js': ['arrive', 'app', 'oldcard'],
     'js/settings.js': ['sky', 'app', 'errand', 'screens'],
   },
   WIDE = ['js/interface.js', 'js/touch.js', 'js/camera.js', 'style.css', 'index.html']; // the shape of the screen matters: all four devices
@@ -129,13 +131,14 @@ function choose() {
         half = map.tests.length / 2;
       if (!L) {
         want(named(f), f + ' is new');
-        if (!named(f).length) notes.push(`${f} is new and has no test of its own`);
+        if (TABLES[f]) want(TABLES[f], f);
+        else if (!named(f).length) notes.push(`${f} is new and has no test of its own`);
         continue;
       }
       const of = q => (q[3] === 'all' ? map.tests : q[3] ? q[3].split(' ').map(n => map.tests[n]) : []),
         long = Math.max(...L.map(q => q[1]));
       const H = hunks(map.at, f);
-      if (H.length) want(named(f), f);
+      if (H.length) want([...named(f), ...(TABLES[f] || [])], f);
       for (const h of H) {
         const a = h.at,
           b = h.n ? h.at + h.n - 1 : h.at + 1; // what is only put in lies between two lines

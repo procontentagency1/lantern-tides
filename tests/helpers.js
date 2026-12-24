@@ -253,30 +253,40 @@ function hands(page, device, ok, shot) {
     }
   };
   const click = async s => {
-    /* what stands still, can be seen, and is covered by nothing, is touched at once, in its middle */
+    /* what stands still, can be seen, and is covered by nothing, is touched in its middle. What still unfolds is waited for */
     const q =
       page.fast &&
       (await eval_(async s => {
-        let e = null;
+        const find = () => document.querySelector(s);
         try {
-          e = document.querySelector(s);
+          find();
         } catch {
           return null; // words of Playwright: it finds the button itself
         }
-        if (!e || e.disabled) return null;
-        e.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-        const at = () => (({ x, y, width, height }) => [x, y, width, height])(e.getBoundingClientRect()),
-          a = at();
-        await CLOCK.arrived();
-        const b = at(),
-          p = [b[0] + b[2] / 2, b[1] + b[3] / 2];
-        return b[2] &&
-          b[3] &&
-          a.every((v, i) => Math.abs(v - b[i]) < 0.5) &&
-          e.contains(document.elementFromPoint(...p))
-          ? p
-          : null;
+        const unfolds = e => document.getAnimations().some(q => q.playState === 'running' && q.effect?.target?.contains(e) && q.effect.getComputedTiming().iterations < 99); // prettier-ignore
+        let why = '';
+        for (let i = 0; i < 60; i++) {
+          const e = find(),
+            at = () => (({ x, y, width, height }) => [x, y, width, height])(e.getBoundingClientRect());
+          if (!e) why = 'is not there';
+          else if (e.disabled) why = 'cannot be pressed';
+          else {
+            e.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            const a = at();
+            await CLOCK.arrived();
+            const b = e.isConnected ? at() : [0, 0, 0, 0],
+              p = [b[0] + b[2] / 2, b[1] + b[3] / 2],
+              top = document.elementFromPoint(...p);
+            if (!b[2] || !b[3]) why = 'is not shown';
+            else if (!a.every((v, i) => Math.abs(v - b[i]) < 0.5) || unfolds(e)) why = 'does not stand still';
+            else if (!e.contains(top)) why = `is covered by ${top?.id || top?.className || 'nothing we know'}`;
+            else return p;
+          }
+          await CLOCK.run(70);
+        }
+        return why;
       }, s));
+    if (typeof q === 'string') throw Error(`${s} ${q}`);
     if (q) return press(q);
     const l = page.locator(s).first();
     await l.scrollIntoViewIfNeeded();

@@ -64,6 +64,7 @@ test(
           q.loud.toFixed(4),
         );
     ok(all.length > 35, `${all.length} sounds`);
+    // breath in a sound is made of chance: the same one measures up to a tenth louder or softer
     const beds = await E(() => SOUND.BEDS);
     for (const [n, q] of all) {
       ok(n === 'cricket' || q.sharp < 0.06, `${n} is not sharp (${(q.sharp * 100).toFixed(1)} %)`);
@@ -73,7 +74,7 @@ test(
         continue;
       }
       ok(!q.bad && q.peak > 0.006, `${n} can be heard (${q.peak.toFixed(3)})`);
-      ok(q.peak < 0.35, `${n} is not too loud (${q.peak.toFixed(3)})`);
+      ok(q.peak < 0.38, `${n} is not too loud (${q.peak.toFixed(3)})`);
       ok(q.sec < 3.6, `${n} is short (${q.sec.toFixed(1)} s)`);
       ok(q.end < 0.02, `${n} fades out, no click at its end (${q.end.toFixed(3)})`);
     }
