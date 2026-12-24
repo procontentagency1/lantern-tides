@@ -38,11 +38,13 @@ Dibahas satu per satu bersama Ardy. ❓ = belum diputuskan.
 - **Tiap proyek milik satu orang dan mengubah kotanya**, misalnya penggilingan Farro berputar lagi dan tepung masuk toko. Jadi uang juga menghidupkan orang ([PEOPLE.md](PEOPLE.md) 8, P4).
 - Sesudahnya: koleksi, hiasan, dan gaya kapal, yang terus bertambah lewat data.
 
-### 3.2 Ekonomi tercecer di tujuh dokumen ❓
+### 3.2 Ekonomi tercecer di tujuh dokumen ✔ diputuskan
 
 Ada angka lama yang masih tertulis, misalnya tabel impian di [FARM.md](FARM.md) 8 (lambung pertama hari 11 seharga 500) yang sudah diganti oleh Lambung hari 20 seharga 800 di [BUILDINGS.md](BUILDINGS.md). **Puffhen** juga punya dua harga: 500 sebagai rumah hewan tingkat 1, dan usulan 350 di [BACKBONE.md](BACKBONE.md) 9.
 
 **Usul:** dokumen ini menjadi rumahnya. Angka lama ditandai, dan satu harga Puffhen dipilih.
+
+**Diputuskan 24 Desember 2026** (Ardy menyerahkan keputusannya kepada saya): **Puffhen dan kandangnya 350 koin**, yaitu kandang 250 dan 6 kayu dari Tobi, dan Puffhen 100 dari Mira. Di game sekarang 600 (500 dan 100). Alasannya dari [BACKBONE.md](BACKBONE.md) 9: dengan 600 ia berebut uang dengan kapak dan mundur ke hari 13 sampai 19; dengan 350 ia datang di hari 8 sampai 10, sesuai kalender musim semi (hari 10). Tabel impian lama di [FARM.md](FARM.md) 8 tidak berlaku lagi; yang berlaku [BUILDINGS.md](BUILDINGS.md) 6.
 
 ### 3.3 Tiga aturan "adil" yang berbeda ❓
 
@@ -52,11 +54,13 @@ Ada angka lama yang masih tertulis, misalnya tabel impian di [FARM.md](FARM.md) 
 
 **Usul:** satu aturan dengan dua ukuran: kegiatan paling banyak 1,5 kali per tenaga, dan kartu jalan paling banyak seperlima per hari.
 
-### 3.4 Satu tanaman terlalu kuat ❓
+### 3.4 Satu tanaman terlalu kuat ✔ diputuskan
 
 Di game sekarang **sea pea** memberi seperlima sampai setengah pendapatan ([FARM.md](FARM.md) 7). Di Stardew masalahnya buah kuno. Rencana sudah punya pasar yang kenyang, tetapi belum ada pemeriksaan per tanaman.
 
 **Usul:** aturan baru: **tidak ada satu tanaman yang lebih dari seperempat pendapatan kebun semusim.** Diperiksa dengan hitungan. Harga sea pea di game menunggu kata Ardy.
+
+**Diputuskan 24 Desember 2026: harga sea pea tidak diubah.** Dihitung per bak per malam, sea pea (sekitar 17 koin) setara kembang kol (17) dan kentang (16). Ia menang karena sekali tanam dan panennya banyak, bukan karena harganya. Jadi obatnya **pasar kenyang untuk hasil kebun** (bagian 4), seperti ikan: sekitar 12 per jenis sehari dibayar penuh, lalu setengah. Satu jenis saja tidak lagi paling untung, dan mencampur jadi pilihan terbaik. Angka 12 diperiksa dengan `node tests/play.js` di rilis A3 ([ROADMAP.md](ROADMAP.md)) sebelum naik.
 
 ### 3.5 Tenaga belum dihitung ❓
 
@@ -64,11 +68,16 @@ Hitungan uang memakai waktu, tetapi tenaga 100 sehari belum dihitung per kegiata
 
 **Usul:** menambahkan tenaga ke `docs/calc/economy.js`, lalu memeriksa bahwa hari penuh tetap mungkin dengan tenaga yang ada.
 
-### 3.6 Cook lebih kaya dari Grower ❓
+### 3.6 Cook lebih kaya dari Grower ✔ diputuskan
 
 Di game sekarang Cook sekitar setengah kali lebih banyak dari Grower, lewat batas seperlima ([FARM.md](FARM.md) 7). Rencana bangunan belum memeriksa keempat kartu jalan.
 
 **Usul:** keempat kartu dihitung ulang dengan rencana sekarang sebelum harga game diubah.
+
+**Diputuskan 24 Desember 2026:** masalahnya dua arah. Cook paling tinggi (640 sehari), tetapi Grower juga paling rendah (422), sedangkan Angler dan Trader di tengah (568 dan 548). Jadi dua-duanya digeser ke tengah, bukan satu dihukum:
+- **Cook:** porsi tambahan hanya dari **masakan pertama** tiap hari, bukan dua.
+- **Grower:** panen berkilau **dua kali lebih sering**.
+- Sasarannya keempat kartu berjarak paling banyak seperlima. Diperiksa dengan `node tests/play.js` di rilis A3; kalau belum masuk, angkanya disetel lagi di sana.
 
 ## 4. Arah dari Ardy: cari uang makin seru, tetapi uang tidak menumpuk
 

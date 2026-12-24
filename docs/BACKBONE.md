@@ -333,7 +333,7 @@ Semua angka ini penilaian, bukan pengukuran. Kolom ketiga baru terbukti setelah 
 
 ## 13. Menunggu keputusan Ardy ❓
 
-1. Puffhen dan kandangnya 350 koin, bukan 600?
+1. ~~Puffhen dan kandangnya 350 koin, bukan 600?~~ **Diputuskan 24 Desember 2026: 350** (kandang 250 dan 6 kayu, Puffhen 100). [ECONOMY.md](ECONOMY.md) 3.2
 2. Tobi hanya menjual dua besi tua sehari?
 3. Rumput laut kecil tiap pagi di rakit: mau atau tidak?
 4. Kapan mulai langkah a?

@@ -230,7 +230,7 @@ Harga kandang lama di FARM.md dan SYSTEMS.md diganti oleh tabel ini saat dibangu
 | Rumah kaca | ✅ | 700 | 1.400 | 2.800 | 4.600 |
 | Ruang peta | ✅ | 500 | 1.200 | 2.500 | 4.400 |
 | Kamar tidur | ✅ | 700 | 1.400 | 2.600 | 4.000 |
-| Rumah hewan | 500 | 1.000 | 1.200 | 1.700 | 3.400 |
+| Rumah hewan | 350 | 1.000 | 1.200 | 1.700 | 3.400 |
 | Kincir | 300 | 600 | 1.300 | 2.600 | 4.200 |
 | Lambung | 800 | 1.000 | 1.900 | 2.900 | 4.600 |
 | Kedai | 350 | 900 | 1.800 | 3.000 | 4.600 |

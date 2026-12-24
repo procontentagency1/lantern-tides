@@ -60,7 +60,7 @@ Semua yang sudah ada menjadi mudah dipahami, sebelum ada yang baru.
 | A2 | Satu kalimat tugas dari tiap orang, tas pindah ke Marisol, kartu barang menyebut tempat membeli | [RULES.md](RULES.md), siapa mengurus apa | Pemain tahu ke mana membeli apa tanpa bertanya |
 | A3 | Pasar kenyang terlihat untuk semua hasil kebun, seperti ikan | [ECONOMY.md](ECONOMY.md) 4 | "Apa yang paling laku hari ini?" terjawab dari label harga |
 
-**Butuh keputusan Ardy sebelum A3:** harga sea pea, Cook dibanding Grower, dan harga Puffhen ([ECONOMY.md](ECONOMY.md) 3.2, 3.4, 3.6).
+**Sudah diputuskan untuk A3** ([ECONOMY.md](ECONOMY.md) 3.2, 3.4, 3.6): Puffhen dan kandang 350, harga sea pea tetap dengan pasar kenyang untuk hasil kebun, Cook dan Grower digeser ke tengah. Diperiksa dengan `node tests/play.js` sebelum naik.
 
 ### Tahap B. Rumah yang ditata sendiri · L
 
@@ -203,7 +203,7 @@ Dikerjakan sesudah tahap F, kapan saja sebelum tahap K. **Tidak dimulai sebelum 
 
 | Keputusan | Dibutuhkan sebelum |
 |---|---|
-| Harga sea pea, Cook dibanding Grower, harga Puffhen | A3 |
+| ~~Harga sea pea, Cook dibanding Grower, harga Puffhen~~ | ✔ Diputuskan 24 Desember 2026 ([ECONOMY.md](ECONOMY.md) 3.2, 3.4, 3.6) |
 | Nama makhluk gua | D2 |
 | Tingkat 10 keahlian | E5 |
 | Kalender musim panas, gugur, dingin (AI menulis, Ardy menyetujui) | G0, I0, J0 |
