@@ -142,6 +142,33 @@ Delapan orang di kota sekarang sudah punya badan dan baju. Usulannya:
 
 Salma dan Mira punya badan, rumah, dan jadwal sejak 1c1. Adegan hati ke-2 keempatnya ada di `HEARTS` (`js/story.js`).
 
+### Orang di wilayah lain
+
+**Usulan, 24 Desember 2026, menunggu Ardy.** Dulu sembilan belas orang ini hanya punya nama dan tugas. Kolom terakhir adalah **perubahan di hati ke-10 yang terlihat di dunia** (bagian 8, P2).
+
+| Orang | Suara | Ingin | Beban | Hati ke-10 mengubah dunia | Sangat suka |
+|---|---|---|---|---|---|
+| **Pell**, Breakwater, suar dan pancing | Hemat kata, bicara lewat angin dan cuaca | Suarnya menyala lagi | Ia berjaga malam lampu padam, dan masih merasa bersalah meski bukan salahnya | Kunci menara: kamu boleh naik dan melihat badai dari atas | Teh panas, ikan malam |
+| **Bram**, pandai besi | Suara besar, tertawa keras, menilai orang dari tangannya | Punya murid | Tangannya mulai gemetar | Ia mengaku, lalu mengajarimu satu tempaan. Satu upgrade alat tiap musim jadi sehari lebih cepat | Bijih langka, roti panggang |
+| **Dot**, radio | Ceria, bicara seperti siaran | Ada yang menjawab di frekuensinya | Saudaranya berlayar jauh dan berhenti menelepon | Kamu bisa memanggilnya dari kapal mana pun | Kerang goreng, kabel |
+| **Halvard**, nelayan badai | Cerita panjang yang dilebihkan | Melihat ikan legenda sekali lagi | Kakinya tidak kuat lagi menghadapi badai | Ia memberi peta ikan legenda, dan menonton dari dermaga saat kamu menangkapnya | Ikan badai, kopi kental |
+| **Nell**, Fernwick, tanaman | Sabar, selalu kembali ke tanah | Kebun teh tua hidup lagi | Kebun ibunya mengering waktu suar padam | Benih langka dari kebunnya masuk ke toko Marisol | Bunga, kompos yang baik |
+| **Linnet**, penjahit | Cepat, memperhatikan baju orang | Bajunya dipakai di festival | Tidak pernah menjahit untuk dirinya | Seisi kota memakai baju buatannya di festival berikutnya | Pewarna, kain |
+| **Farro**, penggilingan | Lambat, menghitung sambil bicara | Penggilingan ayahnya berputar lagi | Takut merusak peninggalan ayahnya | Tepungnya dijual di toko, dan resep roti terbuka | Gandum, roti |
+| **Sora dan Ilo**, studio kaca | Sora bicara, Ilo menyelesaikan kalimatnya | Membuat lampu untuk suar terakhir | Berselisih soal warna sejak lama | Kaca berwarna dari kaca lautmu, dan jendela studio menyala tiap malam | Kaca laut, pasir halus |
+| **Cleo**, pelukis | Menanyakan warna segala hal | Melukis kapal Kakek | Tidak pernah menyelesaikan lukisan | Lukisan kapalmu tergantung di pelabuhan, dan cat kapal baru terbuka | Bunga, pewarna |
+| **Dr. Anwen Ka**, Saltmarrow, peneliti laut | Teliti, membaca dari catatan | Memahami lagu paus | Dulu tidak percaya cerita Kakek | Ia ikut mendengarkan anak paus dari kapalmu | Contoh karang, teh |
+| **Juno**, penyelam | Berani, singkat | Menemukan bangkai kapal pertama Kakek | Diam-diam takut gelap yang dalam | Ia menyelam bersamamu sebagai penumpang | Tiram, kerang |
+| **Gil**, mesin | Menirukan bunyi mesin | Mesin tua hidup lagi | Ia yang terakhir memperbaiki mesin Kakek | Satu suku cadang gratis tiap musim | Besi tua, minyak |
+| **Captain Brandt**, kapten tua | Resmi, penuh kenangan | Berlayar sekali lagi | Ia selamat dari kapal Kakek, dan Kakek tidak | Ia ikut pelayaran ke Moonwell | Peta, teh hitam |
+| **Skerry**, suar Spireback | Bicara pada burung | Punya teman | Sendirian di menara badai | Ia turun ke Moon Market tiap bulan | Biji, roti |
+| **Hum**, Tidefolk, penyanyi | Bernyanyi alih-alih bicara | Lagu Wayfin dinyanyikan lagi | Lupa satu nada | Lagunya terdengar di festival musim dingin | Kerang, karang |
+| **Lilt**, guru lagu | Sabar, tegas | Ada murid baru | Takut lagunya hilang bersamanya | Ia mengajar anak-anak pelabuhan | Kelp, kaca laut |
+| **Trill**, anak Tidefolk | Bertanya terus | Melihat daratan | Pernah tersesat dan ditolong | Ia naik kapalmu dan melihat pelabuhan | Kerang berwarna |
+| **Auntie Ondo**, pedagang keliling | Ramah, tawar-menawar yang lucu | Tempat berlabuh | Tidak pernah berhenti di satu tempat | Lapak tetap di Moon Market sekali sebulan | Barang aneh, teh |
+
+**Anak-anak (Kiki, Bas, Trill) hanya berteman,** seperti aturan romansa.
+
 ## 5. Contoh kalimat untuk dinilai
 
 Ujinya: tutup namanya, dan kamu tetap tahu siapa yang bicara.
@@ -190,3 +217,51 @@ Di urutan lama, hati baru datang di 2b. Usulannya dimajukan sedikit demi sedikit
 - Sedikitnya tiga orang lain disebut, dan satu kalimat memperhatikan sesuatu yang dilakukan pemain.
 - Romansa hanya di kalimat pacar dan pasangan, hangat dan sopan. Tidak ada umpatan, alkohol, judi, atau ejekan tentang badan, iman, atau asal seseorang.
 - Kalimat yang menyentuh agama diperiksa Ardy dulu.
+
+## 8. Supaya orang dan hubungan setara Stardew, lalu melebihinya
+
+**Permintaan Ardy, 24 Desember 2026:** *"naikkan skornya jadi minimal 8."* Di skor ulang ([LESSONS.md](LESSONS.md) 1) bagian ini mendapat 6, Stardew 9. Usulan di bawah, menunggu Ardy.
+
+### Kenapa tadinya 6
+
+1. **Hanya delapan dari 27 orang yang punya watak.** Sembilan belas lainnya hanya nama dan tugas. Sekarang sudah diisi (bagian 4).
+2. **Hati ke-10 hanya mengubah orangnya**, tidak mengubah dunia.
+3. **Orang tidak saling berubah.** Pendapat mereka tentang satu sama lain tetap sepanjang tahun.
+4. **Berteman hanya lewat obrolan dan hadiah**, sama dengan kelemahan Stardew.
+5. **Romansa punya empat keputusan yang belum diambil** (bagian 2).
+
+### Yang kurang di Stardew
+
+- **Mendekati orang terasa seperti tugas:** ajak bicara, beri hadiah, ulangi.
+- **Sesudah hati ke-10 tidak ada apa-apa** untuk sahabat.
+- **Kesukaan orang ditebak lewat wiki.**
+- **Kota hampir tidak berubah**, kecuali beberapa kisah seperti Pam dan Shane.
+- **Tiga puluh orang datang sekaligus** di minggu pertama.
+- **Pasangan sesudah menikah mengulang kalimat yang sama.**
+
+### Tujuh perbaikan
+
+| | Perbaikan | Contoh | Melawan kelemahan |
+|---|---|---|---|
+| **P1** | **Tiap orang punya watak lengkap** sebelum satu kalimat ditulis | Bagian 4 | Orang yang kosong |
+| **P2** | **Hati ke-10 mengubah dunia**, bukan hanya kalimatnya | Tobi berlayar lagi, dan ikut kapalmu. Salma membuka warung musim dingin. Pell memberi kunci menara | Sesudah hati 10 tidak ada apa-apa |
+| **P3** | **Berteman lewat kegiatan bersama.** Sekali seminggu kamu bisa mengajak seseorang melakukan kegiatannya: memancing dengan Pell, ke gua dengan Bram, menyelam dengan Juno. **Nilainya sama dengan hadiah yang disukai (+45) dan memakai salah satu dari dua jatah hadiah seminggu**, jadi kecepatan berteman tidak berubah | Juno menunjukkan titik selam rahasianya | Berteman terasa seperti tugas |
+| **P4** | **Kota yang berubah sendiri.** Satu kabar kota tiap musim yang mengubah hubungan dua orang, dan terlihat di dunia | Musim panas Sora dan Ilo berdamai, dan jendela studio berganti warna. Musim gugur Edda dan Brandt menemukan buku pinjaman Kakek | Kota yang beku |
+| **P5** | **Sahabat membantu.** Tiap sahabat di hati ke-10 memberi satu bantuan tiap musim, sesuai tugasnya | Tobi menyelesaikan satu pekerjaan dalam setengah malam | Hati penuh tanpa arti |
+| **P6** | **Kartu orang menjawab semuanya**: di mana ia sekarang, kesukaan yang sudah diketahui, ulang tahun, dan **keinginannya musim ini** | "Nell wants to see the tea terraces bloom" | Menebak lewat wiki |
+| **P7** | **Datang bertahap: paling banyak empat orang baru seminggu.** Pelabuhan di minggu pertama, Breakwater di hari 15, lalu satu wilayah tiap musim ([REGIONS.md](REGIONS.md)) | Musim panas: enam orang Fernwick, dalam dua minggu | Tiga puluh orang sekaligus |
+
+**Penumpang menyatukan semuanya.** Orang yang ikut kapalmu ([DESIGN.md](DESIGN.md) 5) adalah cara paling dekat untuk mengenal mereka: mereka mengobrol di geladak, membantu satu kegiatan, dan bermain dengan petmu. Penumpang yang diusulkan: Tobi, Nell, Anwen, Juno, Trill, dan Vale.
+
+### Keseimbangan
+
+- **Kecepatan berteman tetap sama dengan Stardew** (bagian 2): kegiatan bersama memakai jatah hadiah, tidak menambahnya.
+- **Bantuan sahabat tidak memberi koin.** Bentuknya waktu atau barang kecil, sekali tiap musim.
+- **Tulisan tetap biaya terbesar.** Bertahap seperti bagian 6.
+
+### Masih menunggu Ardy, dibahas satu per satu
+
+1. Calon pasangan: mulai dari dua (Tobi dan Mira), atau lebih.
+2. Pasangan untuk pemain laki-laki dan perempuan.
+3. Bentuk upacara pernikahan.
+4. Apakah ada anak.

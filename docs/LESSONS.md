@@ -52,7 +52,7 @@ Diminta Ardy sesudah sepuluh temuan [CLARITY.md](CLARITY.md) selesai. Masih pend
 | Ekonomi seimbang | 7 | 7 | **8** | 6 | Laut dan wilayah dihitung: koin per tenaga sama, wilayah baru memberi jenis barang, bukan koin |
 | Musim dan cuaca | 8 | 8 | **9** | 2 | Tiap cuaca punya satu hadiah, air surut terlihat, kabut memunculkan pulau |
 | Tempat dan wilayah | 9 | 6 | **8** | 5 | Tiap wilayah punya janji, rahasia, dan kunci; dua nama kosong menjadi pulau kabut |
-| Orang dan hubungan | 9 | 6 | **6** | 5 | Belum disentuh audit ini |
+| Orang dan hubungan | 9 | 6 | **8** | 5 | Sesudah [PEOPLE.md](PEOPLE.md) 8, kalau disetujui: semua orang punya watak, hati ke-10 mengubah dunia, berteman lewat kegiatan, kota berubah sendiri. Masih di bawah Stardew karena tulisannya belum ada |
 | Banyaknya isi | 10 | 4 | **4** | 3 | Rencana bertambah rapi, bukan bertambah isi yang jadi |
 
 **Paling lemah:** orang dan hubungan, dan banyaknya isi yang sudah jadi. **Bahaya terbesar sekarang bukan rencananya, tetapi terlalu lama merencanakan** (K10, K11): skor "game sekarang" hanya naik kalau dibangun.

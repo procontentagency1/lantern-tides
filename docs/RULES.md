@@ -140,3 +140,6 @@ Seperti Stardew: tiap toko adalah pekerjaan yang sudah dikenal (Ardy, 24 Desembe
 4. **Nilai Islam hadir lewat perbuatan,** tanpa ceramah. **Ardy memeriksa tiap kalimat tentang agama.**
 5. **Romansa hanya untuk orang dewasa, hangat dan sopan, dan tidak pernah wajib** ([PEOPLE.md](PEOPLE.md)).
 6. **Kalimat warga paling panjang 90 huruf,** dan tidak pernah disalin dari game lain.
+7. **Tiap orang punya watak lengkap sebelum kalimatnya ditulis, dan hati ke-10 mengubah sesuatu di dunia** ([PEOPLE.md](PEOPLE.md) 8).
+8. **Paling banyak empat orang baru seminggu.**
+9. **Kecepatan berteman sama dengan Stardew.** Kegiatan bersama memakai jatah hadiah, tidak menambahnya.
