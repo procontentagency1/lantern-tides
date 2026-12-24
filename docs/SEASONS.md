@@ -30,6 +30,21 @@ Setiap pagi kamu membuka pintu, melihat langit, dan berpikir: *"Oh, hari ini ena
 
 **Aturannya:** tidak ada cuaca buruk. Tiap cuaca punya satu yang hanya ada hari itu, satu yang jadi lebih mudah, dan satu rasa.
 
+**Satu hadiah besar tiap cuaca, sisanya ditemukan sendiri** (disetujui Ardy, 24 Desember 2026; [CLARITY.md](CLARITY.md) 3.7):
+
+| Cuaca | Hadiah besar, yang disebut radio dan diingat pemain |
+|---|---|
+| Clear | Laut jernih, hari terbaik untuk menyelam |
+| Rain | Kebun tersiram dan tong penuh |
+| Windy | Berlayar ke mana pun tanpa bensin |
+| Foggy | Pulau kecil yang hanya muncul hari itu |
+| Storm | Berkumpul di warung Salma, dan besok pantai penuh barang hanyut |
+| Snow | Jejak kaki yang bisa diikuti |
+
+- **Yang lain di tabel di bawah tetap ada, tetapi tidak diumumkan.** Pemain menemukannya sendiri, lalu tercatat di Logbook dan di kartu barang (*Found at: the harbor, on rainy days*).
+- **Tiap hal kecil punya satu petunjuk dari dunia,** misalnya warga bergumam *"Snails love this weather"*. Tidak ada halaman penjelasan.
+- **Ramalan utama hanya radio Dot.** Tanda di langit sore adalah hadiah untuk yang jeli, bukan kewajiban. Teropong ruang peta tetap upgrade untuk merencanakan perjalanan.
+
 | Cuaca | Hanya hari itu | Lebih mudah | Rasanya |
 |---|---|---|---|
 | **Clear** | Laut jernih: dasar yang jauh terlihat, tempat selam terbaik. Malamnya bintang | Kedai ramai, pengering lebih cepat | Berangkat |
@@ -61,7 +76,7 @@ Tiap musim punya kartu cuaca yang **jumlahnya pasti dan urutannya dikocok**. Tid
 
 ### Membaca besok
 
-**Sama seperti air di gua, tandanya bisa dibaca.** Sorenya, dari geladak:
+**Bonus untuk yang jeli, bukan kewajiban.** Sorenya, dari geladak:
 
 | Tanda | Besok |
 |---|---|

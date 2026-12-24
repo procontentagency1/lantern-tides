@@ -67,11 +67,25 @@ Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew.
 | Kegiatan | Di mana | Caranya | Yang didapat | Ada makhluk berbahaya? |
 |---|---|---|---|---|
 | **Memancing** | Dari geladak, di mana saja di laut | Lempar kail, tarik-ulur | **Semua ikan.** Ikan tidak pernah didapat dengan menyelam | Tidak |
-| **Menyelam** | Laut dangkal dekat pulau | Berenang bebas ke segala arah, tanpa meter oksigen | Kerang, mutiara, rumput laut, kepiting | Tidak |
+| **Menyelam** | Titik selam dangkal, ditandai pelampung | Berenang bebas ke segala arah, tanpa meter oksigen | Kerang, mutiara, rumput laut, kepiting | Tidak |
 | **Gua Dalam** | Di bawah tebing Breakwater | Jalan kaki, lompat, tangga, senjata | Bijih logam, peti, permata | **Ya** |
-| **Kapal selam Teacup** | Laut dalam, dan bagian gua yang terendam | Mengemudi ke segala arah | Bangkai kapal, ikan laut dalam lewat pancing, rahasia | Hanya di gua terendam |
+| **Kapal selam Teacup** | Titik selam dalam, dan The Deep di gua terendam | Mengemudi ke segala arah | Bangkai kapal, ikan laut dalam lewat pancing, rahasia | Hanya di gua terendam |
 
 **Rancangan lengkapnya: [CAVE.md](CAVE.md).** Kalau berbeda, yang di sana yang berlaku.
+
+#### Titik selam, bukan laut bebas
+
+**Disetujui Ardy, 24 Desember 2026.** Bentuknya dari Halcyon, isi dan rupanya milik kita.
+
+- **Tiap wilayah punya satu atau dua titik selam**, ditandai pelampung khusus (tabel wilayah di bagian 8). Tiap titik kira-kira dua sampai tiga layar HP, dibatasi dinding karang supaya tidak tersesat.
+- **Kapal berlabuh tepat di atasnya.** Naik ke permukaan selalu kembali ke kapal.
+- **Titik dangkal:** berenang sendiri. Kepiting, kerang, mutiara, kuda laut, dan rumput laut.
+- **Titik dalam:** dengan Teacup. Kawanan ikan laut dalam, bangkai kapal, dan makhluk legenda.
+- **Ada sesuatu tiap 15 sampai 20 detik:** bangkai kapal, gua kecil dengan kantong udara, taman karang, kawanan ikan, dan sedikit cerita.
+- **Berubah tiap hari:** air surut membuat karang lebih dekat, cuaca cerah membuat air jernih, dan tiap musim penghuninya berganti ([SEASONS.md](SEASONS.md)).
+- **Ikan tetap dari pancing.** Dari Teacup, kawanan ikan dipancing dengan gerakan yang sama seperti di geladak.
+- **Kenapa bukan laut bebas:** laut luas cepat terasa kosong dan butuh gambar yang sangat banyak, mudah tersesat, dan berat untuk HP. Stardew juga memakai tempat kecil yang padat: lantai tambang dan titik pancing.
+- **The Deep tetap terpisah:** petualangan di gua terendam, bukan titik selam.
 
 **Gua Dalam itu apa?** Ini seperti tambang di Stardew: tempat turun lantai demi lantai untuk mencari bijih sambil menghadapi makhluk. Bijihnya dipakai untuk menaikkan alat, senjata, dan kapal.
 

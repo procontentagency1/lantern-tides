@@ -64,6 +64,7 @@ Rinciannya di [CLARITY.md](CLARITY.md).
 | **Teacup** | Kapal selam kecil milik Kakek, diperbaiki Tobi. Digantung di bawah kapal, dimasuki lewat pintu bulat di lantai lambung | – |
 | **Gua Dalam** | Gua 20 lantai, berjalan kaki | Tambang |
 | **The Deep** | Penyelaman tanpa dasar dengan Teacup. Bukan bagian rumah | Lantai 21–30 |
+| **Titik selam** | Tempat menyelam kecil yang ditandai pelampung, dangkal atau dalam. Bukan laut bebas | Laut dangkal dekat pulau |
 | **Kartu jalan** | Profesi yang dipilih di Beacon Guild, ganti tiap musim | Kartu cara hidup |
 | **Pasang** | Air surut atau air tinggi | "Pasang hari ini" sebagai keberuntungan, sudah dihapus |
 
@@ -96,8 +97,9 @@ Rinciannya di [CLARITY.md](CLARITY.md).
 1. **Tidak ada cuaca buruk.** Tiap cuaca membuka satu hal yang hanya ada hari itu ([SEASONS.md](SEASONS.md) 3).
 2. **Badai tidak pernah merusak apa pun.**
 3. **Tanaman yang tidak sempat matang menjadi kompos, dan benihnya kembali.**
-4. **Cuaca setumpuk kartu:** jumlahnya pasti tiap musim, urutannya dikocok. Festival selalu cerah.
-5. **Aturan kejutan:** paling banyak dua sehari, tidak pernah lebih dari dua hari sepi, dan tiap kejutan bisa disentuh ([SYSTEMS.md](SYSTEMS.md) 9).
+4. **Satu hadiah besar tiap cuaca, sisanya ditemukan sendiri.** Ramalan utama hanya radio Dot ([SEASONS.md](SEASONS.md) 3).
+5. **Cuaca setumpuk kartu:** jumlahnya pasti tiap musim, urutannya dikocok. Festival selalu cerah.
+6. **Aturan kejutan:** paling banyak dua sehari, tidak pernah lebih dari dua hari sepi, dan tiap kejutan bisa disentuh ([SYSTEMS.md](SYSTEMS.md) 9).
 
 ## H. Menghias
 

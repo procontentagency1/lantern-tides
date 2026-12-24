@@ -74,11 +74,9 @@ Masalahnya ternyata nama, bukan jumlah: lambung juga disebut palka, dan ruang la
 
 Dulu tiga tanda halus (batu lebih gelap, lumut condong, tetesan lebih cepat), yang mungkin tidak terlihat di layar HP. Stardew memakai tangga acak yang tidak pernah buntu: mudah dipahami, tetapi tanpa keahlian. **Disetujui Ardy, 24 Desember 2026:** satu tanda jelas berupa tetesan air ke batu yang benar, dua tanda lain menjadi bonus, dan jalan turun muncul sendiri sesudah sekitar lima batu ([CAVE.md](CAVE.md) 3).
 
-### 3.7 Cuaca: banyak akibat ❓
+### 3.7 Cuaca: banyak akibat ✔ diputuskan
 
-Enam cuaca dengan tiga akibat masing-masing, lima tanda di langit sore, radio, dan teropong.
-
-**Usul:** tiap cuaca **satu hadiah besar yang diingat**. Hujan berarti kebun tersiram, angin berarti berlayar gratis, dan kabut berarti pulau rahasia. Akibat lainnya tetap ada tetapi diam-diam, dan ditemukan sendiri. Tanda langit menjadi hiasan yang bisa dipelajari, bukan kewajiban.
+Tiap cuaca punya sampai tujuh akibat yang ditulis sama pentingnya, ditambah lima tanda langit, radio, dan teropong. Stardew: tiap cuaca diingat karena satu hal, dan akibat kecilnya ditemukan sendiri. **Disetujui Ardy, 24 Desember 2026:** satu hadiah besar tiap cuaca yang diumumkan, sisanya ditemukan sendiri dengan satu petunjuk dari dunia, ramalan utama radio Dot, dan tanda langit menjadi bonus ([SEASONS.md](SEASONS.md) 3).
 
 ### 3.8 Barang yang jatuh, mengapung, dan naik
 
