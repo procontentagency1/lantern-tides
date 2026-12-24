@@ -87,11 +87,11 @@ Satu aturan dengan tiga arah, dan semuanya sudah dikenal dari dunia nyata. **Tet
 3. Panen ikut jatuh ke talang.
 4. Mengapung, bersama ruang laut.
 
-### 3.9 Ke mana membeli apa
+### 3.9 Ke mana membeli apa ✔ diputuskan (tetap)
 
 Tobi, Bram, Marisol, bengkel, dan Otto. **Stardew juga punya lima toko**: Pierre, Clint, Robin, Marnie, dan Willy. Itu tidak membingungkan, karena tiap toko adalah pekerjaan yang dikenal.
 
-**Usul:** **tetap**, dengan satu aturan bahwa tiap kartu barang selalu menyebut tempat mendapatkannya. Ini sudah tertulis di [BUILDINGS.md](BUILDINGS.md) 9.
+**Disetujui Ardy, 24 Desember 2026:** tetap. Tiap kartu barang menyebut tempatnya, tiap orang menjelaskan tugasnya dalam satu kalimat saat pertama bertemu, dan satu pekerjaan sekaligus di Tobi dan di Bram ([RULES.md](RULES.md), siapa mengurus apa).
 
 ### 3.10 Dokumen untuk Ardy ❓
 

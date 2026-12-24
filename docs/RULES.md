@@ -68,6 +68,23 @@ Rinciannya di [CLARITY.md](CLARITY.md).
 | **Kartu jalan** | Profesi yang dipilih di Beacon Guild, ganti tiap musim | Kartu cara hidup |
 | **Pasang** | Air surut atau air tinggi | "Pasang hari ini" sebagai keberuntungan, sudah dihapus |
 
+### Siapa mengurus apa
+
+Seperti Stardew: tiap toko adalah pekerjaan yang sudah dikenal (Ardy, 24 Desember 2026; [DESIGN.md](DESIGN.md) 7.3).
+
+| Orang | Mengurus | Padanannya di Stardew |
+|---|---|---|
+| **Marisol**, toko | Benih, barang jadi, membeli hasil panen dan ikan | Pierre |
+| **Tobi**, tukang kapal | Semua yang menempel di rumah: ruangan, lambung, rakit, Refit. Jadi semalam | Robin |
+| **Bram**, pandai besi | Alat dan senjata, bijih, membuka Knockstone | Clint |
+| **Mira** | Hewan | Marnie |
+| **Pell, Ondo, Anwen**, perlengkapan | Pancing; tas dan lampu; sonar | Willy |
+| **Meja bengkelmu** | Barang kecil yang kamu buat dan taruh sendiri | Meja kerajinan |
+
+- **Tiap kartu barang menyebut ke mana harus pergi.**
+- **Tiap orang menjelaskan tugasnya dalam satu kalimat** saat pertama bertemu.
+- **Satu pekerjaan sekaligus di Tobi, dan satu di Bram.**
+
 ## D. Bangunan dan upgrade
 
 1. **Tiap bangunan punya keahlian yang hanya ada padanya, dan keahlian itu yang naik tingkat** ([BUILD.md](BUILD.md) 6).
