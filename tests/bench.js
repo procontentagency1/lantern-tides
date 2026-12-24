@@ -82,7 +82,7 @@ function install() {
       tick = () => F.update(1 / FPS, p, still, env);
     for (let i = 0; i < 90; i++) tick(); // he comes to rest first
     F.draw(scrap);
-    const width = dist(F.s.rig.arms[0][0], F.s.rig.arms[1][0]);
+    const width = F.s.rig ? dist(F.s.rig.arms[0][0], F.s.rig.arms[1][0]) : 0; // a version before the bench only draws
     if (A) F.act(name, () => {});
     for (let n = 0; n <= Math.round(d * FPS); n++) {
       M?.f?.(n / FPS, p, env);
