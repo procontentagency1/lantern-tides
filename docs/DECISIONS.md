@@ -6,6 +6,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| Ruangan custom yang kosong dipertahankan, di samping bangunan yang punya fungsi khusus. Batasan boleh, asal tetap seru | Ardy, 24 Desember 2026 |
 | Tiap bangunan punya fungsi khusus yang unik dan bisa terus di-upgrade; dekorasi yang bisa disentuh hanya pelengkap | Ardy, 24 Desember 2026: itu yang membuat Stardew seru |
 | Otomatisasi seperti di `lab/flow.html` disetujui | Ardy, 24 Desember 2026, sesudah mencobanya |
 | Pemain **tidak** ikut membangun saat upgrade; masuk Kotak ide untuk nanti | Ardy, 24 Desember 2026: sudah berbeda dari tujuan kita |

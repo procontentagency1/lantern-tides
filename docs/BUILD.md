@@ -159,6 +159,12 @@ Dapur, kamar, rumah kaca, perpustakaan, bengkel, dan gudang yang sekarang tetap 
 
 **Tiap bangunan punya fungsi khusus yang hanya ada padanya, dan fungsi itu yang terus di-upgrade.** Ardy, 24 Desember 2026: *itu yang membuat Stardew seru; dekorasi yang bisa disentuh hanya pelengkap.* Ini menggantikan usulan saya sebelumnya, "tidak ada jenis ruangan". Bentuk dan letaknya tetap bebas, dan bangunan yang disatukan **menyimpan kedua fungsinya**, tanpa bonus tersembunyi. Tangga upgrade tiap bangunan belum dirinci; daftar di 6b adalah bahannya.
 
+**Ruangan custom tetap ada di samping bangunan yang sudah jadi.** Ardy, 24 Desember 2026: kotak kosong itu juga seru, asal bangunan dengan fungsinya sendiri tetap tersedia; batasan boleh, yang penting tetap seru dan menarik.
+
+- **Bangunan jadi** (dapur, bengkel, kandang, dan lainnya): datang dengan keahliannya, dan keahlian itu yang naik tingkat.
+- **Ruangan custom:** datang kosong. Boleh diisi mesin, peti, bak, perabot, atau hewan kecil, dan boleh diberi nama sendiri. Yang naik adalah ruangannya: lebih lebar, dinding kaca, lantai setengah.
+- *(usulan saya)* **Batasnya:** keahlian khusus tetap milik bangunannya. Mesin dari bengkel boleh bekerja di ruangan custom, tetapi memasak hidangan tetap di dapur.
+
 Tempatnya sendiri ada lima macam:
 
 | Tempat | Sifatnya, yang sudah jelas dari bentuknya |
