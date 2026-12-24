@@ -260,7 +260,7 @@ Semua harga dihitung bersama di `docs/calc/farm.js`, dan belum diuji dengan berm
 
 ### Mesin olahan: enam, dan masing-masing paling baik untuk sesuatu
 
-**Angka stoples dan pemeras diganti** di [VARIETY.md](VARIETY.md), 2: pemeras yang mengalikan tanpa batas membuat semua orang menanam kembang kol.
+**Pengali pemeras sekarang × 1,6**, dan rak lambung paling banyak × 1,4 ([BUILDINGS.md](BUILDINGS.md), 6b). **Angka stoples dan pemeras diganti** di [VARIETY.md](VARIETY.md), 2: pemeras yang mengalikan tanpa batas membuat semua orang menanam kembang kol.
 
 Menggantikan tiga belas mesin. Disetujui Ardy, dengan syarat seimbang.
 

@@ -445,7 +445,7 @@ Dihitung dengan orang yang serakah, yang membelanjakan semua uangnya untuk bak (
 | 28 | 402 | 717 | **676** |
 | 42 | 479 | 1.200, dan 18 ribu menganggur | **837**, hampir tanpa sisa |
 
-- **Harga baru (usulan):** bak tambahan pertama 80 koin dan empat kayu, dan tiap bak berikutnya 10 koin lebih mahal. Pasar membayar penuh untuk sebagian panen, lalu separuh, seperti ikan ✅. Jadi kebun raksasa butuh dapur dan mesin, bukan hanya pasar.
+- **Harga baru (usulan):** bak tambahan pertama 80 koin dan dua kayu (empat ternyata merebut kayu dari bangunan, [BUILDINGS.md](BUILDINGS.md) 6b), dan tiap bak berikutnya 10 koin lebih mahal. Pasar membayar penuh untuk sebagian panen, lalu separuh, seperti ikan ✅. Jadi kebun raksasa butuh dapur dan mesin, bukan hanya pasar.
 - **Uang yang menumpuk sesudah hari 14 ikut teratasi**, karena selalu ada papan, talang, atau bak berikutnya.
 - **Belum dibuktikan:** hitungannya menganggap lima kayu sehari dan setengah hari untuk kegiatan lain. Pemain sungguhan pasti berbeda.
 - Rakit penuh sayur berarti tidak ada halaman, tamu, pohon, atau tempat duduk. Itu boleh, dan itu pilihan.

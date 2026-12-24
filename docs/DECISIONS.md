@@ -6,6 +6,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| *(usulan saya)* Pengali harga kecil dan tiap langkah olahan bertempat terbatas; bak dua kayu; cuaca dibangun lebih awal ([BUILDINGS.md](BUILDINGS.md), 6b) | Dihitung setahun: kalau semua pengali ditumpuk, 248 ribu koin menganggur. Tiga bangunan menunggu cuaca |
 | **Disetujui Ardy:** sepuluh bangunan, masing-masing lima tingkat, dan ruangan custom di kapal, rakit, dan bawah air ([BUILDINGS.md](BUILDINGS.md)): gudang dilebur ke lambung, tiga ruang laut jadi satu, enam rumah hewan jadi satu, ditambah kincir dan kedai ([BUILD.md](BUILD.md), 6a) | Ardy meminta audit serius dan mengizinkan menambah, merombak, menghapus. Dihitung: ada yang baru paling lama tiap empat hari |
 | *(usulan saya)* Batas ukuran: 17 petak, tiga lantai di atas air, dua di bawah, tiga rakit; paling banyak 14 ruangan di kapal | Tempat yang terbatas membuat pilihan terasa, dan semuanya harus terbaca di HP |
 | Ruangan custom yang kosong dipertahankan, di samping bangunan yang punya fungsi khusus. Batasan boleh, asal tetap seru | Ardy, 24 Desember 2026 |

@@ -112,6 +112,8 @@ Dua hadiah, bukan satu penantian panjang seharga 4.500. **Putaran ini baru diban
 
 ## 5. Bahan
 
+Pemakaian setahun oleh sepuluh bangunan, dan guna baru untuk barang yang menganggur: [BUILDINGS.md](BUILDINGS.md), 6b.
+
 Di Stardew bahan pokoknya sedikit: kayu, batu, serat, tanah liat, batu bara, dan logam. Semuanya dipakai berulang kali, jadi pemain hafal tanpa belajar. Kita mengikuti cara itu: **sedikit bahan, banyak guna.**
 
 | Bahan | Tempat utamanya | Guna sekarang ✅ | Guna yang ditambah 🔨 | Padanan di Stardew |

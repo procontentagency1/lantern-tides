@@ -217,6 +217,8 @@ Tempatnya di bawah rakit.
 
 ## 6. Harga dan waktu (usulan)
 
+Harga kandang lama di FARM.md dan SYSTEMS.md diganti oleh tabel ini saat dibangun. Oven yang sudah ada tetap dengan harganya sekarang.
+
 | Koin | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | Dapur | ✅ | 450 | 1.100 | 2.400 | 4.800 |
@@ -236,12 +238,93 @@ Dihitung dengan 55% pendapatan untuk bangunan, dan orang yang membeli **semuanya
 - **Ada yang baru paling lama tiap empat hari.**
 - Yang terakhir hari 116, sedikit lewat dari setahun (112 hari). Itu disengaja: setahun cukup untuk memuncakkan sebagian besar, dan orang yang menekuni tiga bangunan memuncakkannya jauh lebih awal.
 
-**Belum dihitung:** kayu, tembaga, dan kaca yang dibutuhkan; malam menunggu; tambahan pendapatan dari bangunannya sendiri. Harga lama di FARM.md dan SYSTEMS.md untuk kandang diganti oleh tabel ini saat dibangun. Oven yang sudah ada tetap dengan harganya sekarang.
+## 6b. Akibatnya untuk barang, bahan, dan ekonomi
+
+Permintaan Ardy, 24 Desember 2026. Dihitung setahun penuh, uang, bahan, dan waktu pagi sekaligus: `node docs/calc/economy.js`. Semua angkanya perkiraan sebelum dimainkan.
+
+### Uang: satu bahaya besar, sudah ditutup
+
+Harga satu lobak bisa dinaikkan berkali-kali: diperas, lalu dimatangkan di lambung, lalu dijual di kedai. **Kalau semuanya mengalikan tanpa batas, uangnya meledak:**
+
+| | Koin sehari, hari 63 | Hari 112 | Uang menganggur di akhir tahun |
+|---|---|---|---|
+| Semua ditumpuk, tanpa batas | 5.854 | 7.498 | **248 ribu** |
+| **Usulan akhir** | 1.824 | 2.535 | 19 ribu |
+| Usulan akhir, orang santai | 1.406 | 2.097 | 1 ribu |
+| *Sasaran di [FARM.md](FARM.md), petani* | *2.179* | – | |
+
+**Tiga aturan yang menutupnya:**
+1. **Pengalinya kecil:** pemeras × 1,6 (dulu 1,9), rak lambung paling banyak × 1,4, kedai + 15%. Kembang kol 260 koin paling tinggi menjadi 670, bukan 1.284.
+2. **Tiap langkah punya tempat terbatas.** Mesin, rak, dan meja kedai cepat penuh. Yang tidak muat dijual biasa. Jadi pertanyaannya: *yang mana yang layak ditunggu?*
+3. **Pasar tetap kenyang** ✅, seperti pada ikan.
+
+Dengan itu olahan menjadi 19% pendapatan, kebun 40%, laut 17%, hewan 18%, kedai 6%.
+
+**Sisa masalahnya:** sesudah sekitar hari 84 semua yang besar sudah terbeli, dan koin mulai menumpuk lagi. Itu wajar di akhir tahun pertama, dan jawabannya membangun kota ([SYSTEMS.md](SYSTEMS.md) 7b), yang belum dirancang rinci.
+
+### Waktu pagi: tadinya terlalu penuh
+
+Dengan semua bangunan, urusan rumah memakan **41%** hari. Batas kita 35%. Sesudah diperbaiki paling tinggi 34%, sekitar hari 63, lalu turun ke 28%:
+- Kincir tidak hanya menyiram. **Panen yang matang ikut jatuh ke talang**, seperti di mainan percobaan.
+- Hewan tingkat 4 ke atas makan sendiri. Yang tersisa hanya elusan.
+
+### Bahan: lima, dan tidak ditambah
+
+| Bahan | Dipakai setahun | Keadaannya |
+|---|---|---|
+| **Driftwood** | sekitar 290 | Longgar. Tetapi bak yang butuh 4 kayu merebutnya dari bangunan selama berminggu-minggu, jadi **bak cukup 2 kayu** |
+| **Good log** | 260 | Pas |
+| **Tembaga** | 87, sama dengan 348 besi tua | Pas. Inilah alasan mengunjungi bangkai kapal |
+| **Sea glass** | 150 | **Yang paling ketat**, untuk rumah kaca dan ruang laut. Shell Islet jadi penting |
+| **Kelp** | 98 | Terlalu banyak sisa. Diberi guna: pakan kambing, kompos, tali |
+
+Tiap bangunan meminta campuran yang berbeda, jadi **apa yang ingin kamu bangun menentukan ke mana kamu berlayar**. Rumah kaca: ke Shell Islet. Rumah hewan: menebang di Gullrest. Kincir: mencari bangkai.
+
+### Barang baru, dan barang lama yang tadinya menganggur
+
+**Aturannya: tiap barang punya sedikitnya dua kegunaan selain dijual.** Yang tidak lolos tidak dibuat.
+
+| Barang baru | Dari | Dipakai untuk |
+|---|---|---|
+| Susu | Kambing | Keju, pai, custard |
+| Keju, selai, acar | Lambung, stoples | Makan malam pelabuhan, pesanan, hadiah |
+| Tepung ✅, minyak | Batu giling | Roti; lampu dan sabun |
+| Lendir, lalu sabun | Siput laut | Bak mandi, hadiah |
+| Wol, lalu kain | Kelinci | Baju kerja, layar perahu kecil, tenda kedai |
+| Telur ikan | Ruang laut | Masakan, permintaan ikan lain |
+| Mutiara, karang | Kebun karang | Lampu, bunga silang, hadiah besar |
+| Tembaga | Tobi, 4 besi tua | Pipa, mesin, alat |
+
+Enam belas barang, sekitar seperempat dari yang ada sekarang. Mereka datang bersama bangunannya, jadi paling banyak dua sekaligus.
+
+**Yang tadinya hanya bisa dijual atau dihadiahkan sekarang berguna:**
+- **Feather:** bantal untuk kamar berdua, dan pena untuk ruang peta.
+- **Golden leaf:** cap rumah dagang.
+- **Moondew:** menyilangkan bunga.
+- **Clam:** makanan ikan di ruang laut, dan chowder ✅.
+- **Posy:** hiasan depan kedai yang memanggil pembeli.
+
+**Tas** ✅ berisi enam belas tempat dan akan terasa sempit. Karena itu semua peti tersambung sudah di lambung tingkat 1, bukan nanti.
+
+### Tingkat yang menunggu sistem lain
+
+| Tingkat | Menunggu |
+|---|---|
+| Ruang peta 3 (cuaca besok), kamar tidur 3 (baju hujan), rumah hewan 3 (siput saat hujan) | **Cuaca**, yang belum ada sama sekali |
+| Kamar tidur 4 | Teman menginap, dan 2c |
+| Kedai 3, lambung 5, ruang peta 5 | Pelabuhan kedua yang utuh |
+| Rumah kaca 5 | Tempat menanam di alun-alun |
+
+**Akibatnya: cuaca naik ke urutan yang lebih awal**, karena tiga bangunan bergantung padanya. Sampai saat itu, siput datang bersama kabut pagi ✅, dan teropong menunjukkan apa yang lewat malam ini saja.
+
+### Yang masih belum dihitung
+
+Tenaga pemain, malam menunggu saat dua bangunan dipesan sekaligus, dan persediaan kayu di Gullrest kalau semua pemain menebang tiap hari. Kecepatan mendapat bahan adalah perkiraan. **Ukurannya baru benar sesudah `node tests/play.js` memainkannya.**
 
 ## 7. Yang bisa salah
 
 1. **Terlalu banyak sekaligus.** Bangunan baru dikenalkan satu per satu, oleh orangnya. Yang belum waktunya tidak terlihat.
-2. **Urusan pagi menumpuk.** Kebun, hewan, ikan, dan rak bersama-sama paling lama sepertiga hari. Otomatisasi datang sebelum terasa berat.
+2. **Urusan pagi menumpuk.** Kebun, hewan, ikan, dan rak bersama-sama paling lama sepertiga hari (dihitung di 6b). Otomatisasi datang sebelum terasa berat.
 3. **Kedai menjadi kerja jaga toko.** Kalau Ardy mulai melewatinya, kedai dikecilkan.
 4. **Pekerjaannya besar:** sekitar 40 tingkat baru dengan gambar. Dibangun satu bangunan sampai tingkat 3, dinilai, baru yang berikutnya.
 
