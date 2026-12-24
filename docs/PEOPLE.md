@@ -144,7 +144,7 @@ Salma dan Mira punya badan, rumah, dan jadwal sejak 1c1. Adegan hati ke-2 keempa
 
 ### Orang di wilayah lain
 
-**Usulan, 24 Desember 2026, menunggu Ardy.** Dulu sembilan belas orang ini hanya punya nama dan tugas. Kolom terakhir adalah **perubahan di hati ke-10 yang terlihat di dunia** (bagian 8, P2).
+**Disetujui Ardy, 24 Desember 2026.** Dulu sembilan belas orang ini hanya punya nama dan tugas. Kolom terakhir adalah **perubahan di hati ke-10 yang terlihat di dunia** (bagian 8, P2).
 
 | Orang | Suara | Ingin | Beban | Hati ke-10 mengubah dunia | Sangat suka |
 |---|---|---|---|---|---|
@@ -220,7 +220,7 @@ Di urutan lama, hati baru datang di 2b. Usulannya dimajukan sedikit demi sedikit
 
 ## 8. Supaya orang dan hubungan setara Stardew, lalu melebihinya
 
-**Permintaan Ardy, 24 Desember 2026:** *"naikkan skornya jadi minimal 8."* Di skor ulang ([LESSONS.md](LESSONS.md) 1) bagian ini mendapat 6, Stardew 9. Usulan di bawah, menunggu Ardy.
+**Permintaan Ardy, 24 Desember 2026:** *"naikkan skornya jadi minimal 8."* Di skor ulang ([LESSONS.md](LESSONS.md) 1) bagian ini mendapat 6, Stardew 9. **Disetujui Ardy, 24 Desember 2026.** Empat keputusan romansa di akhir masih terbuka.
 
 ### Kenapa tadinya 6
 

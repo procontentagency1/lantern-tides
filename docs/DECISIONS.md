@@ -34,7 +34,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Keputusan | Alasan |
 |---|---|
-| *(usulan saya)* **Orang dan hubungan naik ke 8:** watak untuk sembilan belas orang lain, hati ke-10 mengubah dunia, berteman lewat kegiatan bersama, satu kabar kota tiap musim, bantuan sahabat, kartu orang dengan keinginan musim ini, paling banyak empat orang baru seminggu ([PEOPLE.md](PEOPLE.md) 8) | Ardy, 24 Desember 2026: naikkan skornya minimal 8 |
+| **Orang dan hubungan naik ke 8** (disetujui Ardy, 24 Desember 2026; empat keputusan romansa masih terbuka): watak untuk sembilan belas orang lain, hati ke-10 mengubah dunia, berteman lewat kegiatan bersama, satu kabar kota tiap musim, bantuan sahabat, kartu orang dengan keinginan musim ini, paling banyak empat orang baru seminggu ([PEOPLE.md](PEOPLE.md) 8) | Ardy, 24 Desember 2026: naikkan skornya minimal 8 |
 | **Satu halaman ringkas untuk Ardy** ([OVERVIEW.md](OVERVIEW.md)): seluruh game sebagai satu hari dan satu tahun, tanpa aturan baru, diperbarui tiap keputusan besar | Ardy, 24 Desember 2026: "Setuju" |
 | **Wilayah dimatangkan di satu dokumen** (disetujui Ardy, 24 Desember 2026): janji, orang, titik selam, rahasia dan kuncinya tiap wilayah; Coral Mesas dan Moonglass Flats menjadi pulau kabut; Coralcourt cukup "studio kaca" ([REGIONS.md](REGIONS.md)) | Ardy, 24 Desember 2026: matangkan wilayah. Info wilayah tadinya tercecer di empat dokumen |
 | **Perlengkapan dijual oleh pekerjaan yang dikenal:** pancing Pell, tas Marisol, lampu Bram, sonar dari Anwen bersama ceritanya. Barang penting selalu dari toko tetap; Auntie Ondo hanya yang langka | Ardy, 24 Desember 2026: "Setuju" |
