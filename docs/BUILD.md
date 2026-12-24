@@ -74,6 +74,77 @@ Dari sinilah rasa ingin meng-upgrade datang sendiri: kebun membesar, pagi terasa
 
 Dapur, kamar, rumah kaca, perpustakaan, bengkel, dan gudang yang sekarang tetap ada. Dapur level 2 yang sudah dibangun tetap berlaku.
 
+## 6b. Kedalaman: tiap ruangan adalah satu hobi 🔨
+
+Ardy, 24 Desember 2026: variasi dan kedalaman tiap ruangan, dan upgrade yang intuitif, melebihi Stardew. Audit jujurnya: sebelum bagian ini ditulis, rencana di atas **bebas tetapi dangkal**. Ruangan bisa ditaruh di mana saja, tetapi sesudah itu tidak ada yang dikejar di dalamnya.
+
+### Kenapa upgrade Stardew terasa enak
+
+Kesimpulan kami dari halaman wikinya dan dari pengalaman bermain secara umum, bukan pernyataan pembuatnya:
+
+1. **Kamu merasakan repotnya dulu, baru obatnya datang.** Berhari-hari menyiram dengan tangan, lalu penyiram pertama.
+2. **Upgrade membuka kegiatan, bukan hanya angka.** Rumah pertama yang diperbesar memberi dapur, dan sejak itu kamu memasak.
+3. **Yang satu membuatmu ingin yang berikutnya.** Kandang, lalu ayam, lalu telur, lalu mesin mayones.
+4. **Hasilnya terlihat** setiap kali kamu lewat.
+
+**Yang lemah di Stardew, dan jadi peluang kita:** rumahnya hanya diperbesar tiga kali. Kecuali dapur, ruangannya terutama untuk dihias. Kegiatan utamanya ada di luar.
+
+### Tiga macam upgrade, dan hanya tiga
+
+| | Artinya | Contoh | Caranya |
+|---|---|---|---|
+| **Bigger** | Tempatnya lebih luas | Dapur melebar | Tobi, jadi besok pagi |
+| **Better** | Barang lama diganti yang lebih bagus | Kompor satu panci menjadi dua panci | Beli atau buat, langsung |
+| **New** | Barang baru, kegiatan baru | Pengasap ikan | Beli, buat, atau hadiah teman; taruh sendiri |
+
+Ini menggantikan tiga level dan pilihan A atau B. Semuanya boleh dimiliki. Yang membatasi hanya ruang, koin, dan bahan. Dapur level 2 yang sudah ada sama dengan satu *Bigger* dan satu *New* (oven).
+
+**Ujian tiap upgrade:** *apa yang bisa kulakukan besok, yang kemarin tidak bisa?* Kalau tidak ada jawabannya, upgrade itu tidak dibuat.
+
+### Sepuluh tempat, sepuluh hobi
+
+| Tempat | Yang dilakukan tangan | Lebih bagus | Barang baru | Impian besarnya |
+|---|---|---|---|---|
+| **Dapur** | Memasak dan membumbui | Satu panci, dua, lalu empat | Oven ✅, pengasap, stoples, kotak dingin, meja panjang | Makan malam untuk seluruh pelabuhan |
+| **Kamar tidur** | Tidur, berdandan, mengenang | Ranjang yang memberi tenaga lebih | Bak mandi, lemari, kotak musik, balkon | Kamar untuk berdua |
+| **Rumah kaca** | Merawat yang langka, di musim apa pun | Bak yang lebih dalam | Pembuat benih, penghangat, meja silang | **Bunga jenis baru, dengan nama pilihanmu** |
+| **Perpustakaan** | Membaca, memecahkan catatan Kakek | Peta yang makin lengkap | Lemari koleksi, meja surat, teropong bintang | Peta laut yang utuh, buatanmu sendiri |
+| **Bengkel** | Membuat dan memperbaiki | Meja kerja yang membuka barang lebih sulit | Meja barang lama, tungku tembaga, alat tenun, meja cat | **Perahu kecil buatan sendiri**, untuk masuk ke tempat dangkal |
+| **Gudang** | Menata dan mengirim | Peti yang lebih besar | Peti terhubung, ruang dingin, rak keju, buku pesanan | Rumah dagang dengan pelanggan tetap |
+| **Kebun rakit** | Menanam dan memanen | Penyiram kecil, sedang, besar | Rak, teralis, kompos, sarang lebah, pohon | Panen raksasa untuk festival |
+| **Kandang** | Merawat dan mencari telur | Kandang lebih luas | Hewan baru, mainan, tempat teduh | Tiap hewan mengenalmu |
+| **Sudut mancing** | Memancing dan memasang perangkap | Perangkap yang lebih banyak | Pengasap, kolam simpan, lampu malam | Ikan tua yang belum pernah tertangkap |
+| **Kemudi dan geladak** | Berlayar dan mengait | Mesin lebih kuat, kait lebih jauh | Derek, tangga renang, lampu sorot | Semua suar menyala |
+
+**Ruangan kosong** adalah yang kesebelas. Hobinya kamu yang menentukan.
+
+### Hobi yang saling memberi makan
+
+Telur dari kandang, sayur dari kebun, dan ikan dari sudut mancing bertemu di dapur. Tungku di bengkel membuat penyiram untuk kebun. Bunga dari rumah kaca menjadi hadiah. **Kamu tidak perlu menekuni semuanya.** Yang tidak kamu tekuni bisa dibeli atau diminta kepada teman.
+
+### Contoh: perjalanan satu dapur
+
+1. Hari ketiga dapurnya jadi. Satu panci, satu masakan sekali jalan.
+2. Kamu punya lima ikan dan mulai sebal menunggu. Kompor dua panci terlihat di toko.
+3. Salma mampir dan bilang ikanmu enak kalau diasap. Beberapa hari lagi kamu punya pengasap.
+4. Asapnya penuh, bahannya tidak muat. Dapurnya diperbesar.
+5. Ada tempat kosong, jadi masuklah meja panjang. Suatu sore tiga orang datang makan.
+6. Kamu mulai membayangkan seluruh pelabuhan duduk di sana.
+
+Tidak ada langkah yang disuruh. Tiap langkah lahir dari yang sebelumnya.
+
+### Cara pemain tahu apa yang berikutnya
+
+- Di tiap ruangan, **satu** barang berikutnya terlihat sebagai bayangan samar di tempat yang masih kosong. Ketuk untuk melihat apa itu, butuh apa, dan di mana mencarinya. Bisa disembunyikan.
+- **Orang yang memperkenalkannya**, bukan daftar: Salma untuk dapur, Tobi untuk bengkel, Marisol untuk kebun.
+- Hobi yang belum disentuh tidak menagih apa pun.
+
+### Apakah sepuluh kali Stardew?
+
+**Secara keseluruhan tidak, dan tidak dijanjikan.** Isi Stardew jauh lebih banyak. **Untuk rumahnya, bisa jauh melebihi:** di sana rumah terutama dihias, di sini tiap ruangan punya kegiatan, perjalanan, dan impiannya sendiri.
+
+**Harganya mahal:** sekitar lima puluh barang baru, masing-masing dengan gambar dan kegunaan. Karena itu dibangun per hobi, sampai tuntas, bukan sepuluh sekaligus. **Kebun rakit dulu, lalu dapur.** Dua hobi yang dalam lebih baik daripada sepuluh yang dangkal.
+
 ## 7. Kapal
 
 **Upgrade kapal berarti lahan bermain bertambah**, bukan angka yang naik.
@@ -150,7 +221,8 @@ Yang membatasi hanya tiga: **tempat, koin, dan waktu pagimu.**
 |---|---|---|
 | **1. Kebun bebas, di sandbox** | Bak satuan, pagar, tong air, penyiram, kandang yang bisa digeser, tombol Build | Ardy betah menggeser-geser tanpa disuruh |
 | **2. Ke atas** | Rak, teralis, mesin dan peti | Rakitnya masih enak dilihat |
-| **3. Rumah** | Ruangan kosong satu ukuran, balkon, teras atap | – |
+| **3. Dapur sampai tuntas** | Dua panci, pengasap, stoples, kotak dingin, meja panjang (6b) | Ardy ingin barang berikutnya tanpa disuruh |
+| **3b. Rumah** | Ruangan kosong satu ukuran, balkon, teras atap, lalu hobi berikutnya satu per satu | – |
 | **4. Kapal** | Kapal panjang diperoleh, rakit kedua | – |
 | **5. Belakangan** | Tiga lebar ruangan, lantai bawah air, rakit ketiga | – |
 

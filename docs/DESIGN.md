@@ -334,6 +334,8 @@ Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada ya
 
 #### Tiga level tiap ruangan 🔨
 
+**Diusulkan diganti** oleh [BUILD.md](BUILD.md), 6b: *Bigger, Better, New*, dan tiap ruangan satu hobi. Dapur level 2 yang sudah dibangun tetap.
+
 Disetujui Ardy, 23 Desember 2026. Versi 2 pernah punya tiga tingkat yang hanya soal membayar Tobi, dan itu dihapus. Sekarang kembali dengan syarat aturan 7.2: tiap level mengubah cara bermain, dan bedanya terlihat.
 
 | Level | Artinya |
