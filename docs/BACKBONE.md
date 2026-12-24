@@ -211,7 +211,7 @@ Ini kelemahan terbesar kita. Dari sekitar 450 kalimat warga, tiga menyebut Gullr
 | Cara Stardew | Yang membuatnya berhasil | Versi kita |
 |---|---|---|
 | **Surat:** Willy, hari ke-2, mengundang ke pantai dan memberi pancing | Tempat baru datang bersama hadiah | Surat atau undangan untuk tiap tempat baru, dengan sesuatu di ujungnya |
-| **TV:** tips tiap Senin dan Kamis, ramalan cuaca dan keberuntungan tiap hari | Pagi punya alasan memilih rencana | Catatan pagi: "Low tide at Shell Islet before noon" |
+| **TV:** tips tiap Senin dan Kamis, ramalan cuaca dan keberuntungan tiap hari | Pagi punya alasan memilih rencana | Radio Dot, satu kalimat: cuaca dan air surut atau tinggi. Tanpa keberuntungan ([SEASONS.md](SEASONS.md) 3) |
 | **Catatan rahasia:** 27, ditemukan sambil bekerja | Rahasia terasa milik sendiri | Halaman logbook Kakek di dalam botol |
 | **Pintu yang terlihat** | Penasaran dulu, alat belakangan | Batang, rakit tenggelam, arus |
 | **Clint datang** sehari setelah bijih tembaga pertama | Orangnya datang tepat waktu | Tobi melihat mata kapakmu sehari setelah batangnya menolak |

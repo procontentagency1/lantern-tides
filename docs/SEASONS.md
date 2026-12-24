@@ -71,7 +71,19 @@ Tiap musim punya kartu cuaca yang **jumlahnya pasti dan urutannya dikocok**. Tid
 | Udara diam, embun di kaca | Foggy |
 | Camar pulang ke darat, dua sore berturut-turut | Storm |
 
-Yang tidak mau menebak mendengar **radio Dot** pagi dan malam: satu kalimat, bersama pasang airnya. Ruang peta tingkat 3 melihat **tiga hari ke depan**, sehingga perjalanan bisa direncanakan.
+Yang tidak mau menebak mendengar **radio Dot** pagi dan malam: satu kalimat untuk cuaca dan air, misalnya *"Rain tomorrow, low water in the morning."* Ruang peta tingkat 3 melihat **tiga hari ke depan**, sehingga perjalanan bisa direncanakan.
+
+### Air surut dan air tinggi
+
+**Disetujui Ardy, 24 Desember 2026.** Rumah topik pasang air ada di sini.
+
+- **Tidak ada keberuntungan tersembunyi.** Rencana lama "Pasang hari ini: tenang, murah hati, ramai" dihapus. Ia tidak terlihat, dan memakai kata *pasang* untuk dua hal berbeda ([CLARITY.md](CLARITY.md) 3.2).
+- **Pasang artinya air yang naik dan turun, dan selalu terlihat:** di lambung kapal, tiang dermaga, dan karang.
+- **Air surut:** karang muncul, Shell Islet bisa dijalani, ada kerang dan kolam batu.
+- **Air tinggi:** lebih banyak barang hanyut masuk ke pelabuhan, dan ikan besar mendekat ke dermaga.
+- Tidak ada yang lebih buruk, hanya kegiatannya berbeda, seperti cuaca.
+- **Bulan purnama, malam Moon Market, adalah surut terjauh:** karang yang jarang terlihat muncul semua. Polanya ditemukan sendiri, tidak dijelaskan.
+- **Belum pasti:** bedanya harus jelas di layar HP. Dicoba dulu di sandbox bersama hujan.
 
 ## 4. Empat musim
 
@@ -143,7 +155,7 @@ Hitungan sepuluh bangunan dan gua kemarin memakai **112 hari, panjang tahun Star
 - **Pintu pagi:** saat keluar, tokohnya bereaksi. Menengadah, menahan topi, atau membuka payung.
 - **Kartu barang** menyebutnya: *Found at: the harbor, on rainy days.*
 - **Tidak ada yang wajib menurut cuaca.** Cerita utama tidak pernah menunggu hujan, dan yang butuh hujan paling lama menunggu beberapa hari, karena jumlah kartunya pasti.
-- Pasang air tetap menjadi hal terpisah, dan disebut dalam kalimat ramalan yang sama.
+- Air surut dan tinggi disebut dalam kalimat ramalan yang sama, dan terlihat sendiri di dermaga.
 
 ## 8. Gambar dan suara: yang belum pasti
 
@@ -168,5 +180,6 @@ Hitungan sepuluh bangunan dan gua kemarin memakai **112 hari, panjang tahun Star
 
 - **Badai ada, dan tidak pernah merusak apa pun.** Mengganti "tanpa badai dulu" dari Halcyon.
 - **Tanaman yang tidak sempat matang menjadi kompos, dan benihnya kembali.**
+- **Tidak ada keberuntungan tersembunyi; pasang berarti air surut atau tinggi yang terlihat** (3, "Air surut dan air tinggi").
 
 Rincian lain di dokumen ini masih usulan, dan dinilai saat dicoba di sandbox.

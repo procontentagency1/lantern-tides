@@ -30,13 +30,9 @@ Diurutkan dari yang paling terasa oleh pemain baru.
 
 Dulu ada empat belas hal baru dalam lima belas hari, dan di empat hari ada dua sekaligus. Puffhen dan rumah hewan, yang sebenarnya satu hal, juga tertulis dua kali dengan hari yang berbeda. **Disetujui Ardy, 24 Desember 2026:** paling banyak satu hal besar tiap dua hari, dan hari festival hanya festival. Kalendernya sekarang di satu tempat: [BACKBONE.md](BACKBONE.md) 2.
 
-### 3.2 Dua ramalan tiap pagi ❓
+### 3.2 Dua ramalan tiap pagi ✔ diputuskan
 
-Ada **cuaca** ([SEASONS.md](SEASONS.md)), dan juga **"Pasang hari ini"**: tenang, murah hati, atau ramai ([SYSTEMS.md](SYSTEMS.md) 9). Dua-duanya diumumkan Dot, dua-duanya mengubah hasil hari itu.
-
-**Stardew** punya keduanya juga, yaitu cuaca dan keberuntungan, di satu TV. Tetapi keberuntungan di sana hampir tidak terasa, dan banyak pemain mengabaikannya.
-
-**Usul:** jadikan **satu kalimat** dari Dot, misalnya *"Rain tomorrow, and a generous tide."* Pasang air juga harus terlihat: airnya tinggi atau surut, dan Shell Islet tampak atau tidak. Yang tidak bisa dilihat dihapus.
+Dulu ada cuaca dan "Pasang hari ini" (tenang, murah hati, ramai) sebagai keberuntungan tersembunyi. Keduanya mengubah seberapa bagus hari itu, yang kedua tidak terlihat, dan kata *pasang* sudah berarti air surut di cerita Shell Islet. Peramal keberuntungan di Stardew juga sering diabaikan pemainnya. **Disetujui Ardy, 24 Desember 2026:** keberuntungan tersembunyi dihapus, dan pasang adalah air surut atau tinggi yang terlihat ([SEASONS.md](SEASONS.md) 3).
 
 ### 3.3 Empat hal yang mirip keahlian ❓
 

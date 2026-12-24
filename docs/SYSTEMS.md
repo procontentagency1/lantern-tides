@@ -517,7 +517,7 @@ Simulasi 4.000 tahun main dengan aturan ini: **62%** hari punya kejutan, jeda se
 
 **Enam pertama,** di minggu pertama: botol, jamur geladak, lumba-lumba, camar menitipkan benda, pelangi, Pip di panci.
 
-**Pasang hari ini** jadi pengganti "keberuntungan": tenang, murah hati, atau ramai. Dot meramalkannya di radio, sehingga pagi hari kamu punya alasan memilih rencana.
+~~Pasang hari ini: tenang, murah hati, atau ramai, sebagai pengganti keberuntungan.~~ **Diganti** (Ardy, 24 Desember 2026): air surut atau tinggi yang terlihat, tanpa keberuntungan tersembunyi ([SEASONS.md](SEASONS.md) 3).
 
 ### Kalender: 19 hari acara dari 84
 
