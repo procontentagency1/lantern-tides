@@ -1,6 +1,6 @@
 # Musim dan cuaca
 
-Permintaan Ardy, 24 Desember 2026: *"Rencanakan musim dan cuacanya dulu, catat di dokumen aja."* **Belum ada yang dibangun. Semua rincian di sini usulan.** Yang sudah diputuskan sebelumnya tetap: empat musim, **21 hari** semusim, 84 hari setahun, delapan festival ([SYSTEMS.md](SYSTEMS.md) 9), 24 tanaman ([SYSTEMS.md](SYSTEMS.md) 6), satu wilayah baru tiap musim ([DESIGN.md](DESIGN.md) 8).
+Permintaan Ardy, 24 Desember 2026: *"Rencanakan musim dan cuacanya dulu, catat di dokumen aja."* **Belum ada yang dibangun.** Dua aturan pokoknya disetujui Ardy (10); rincian lainnya usulan. Yang sudah diputuskan sebelumnya tetap: empat musim, **21 hari** semusim, 84 hari setahun, delapan festival ([SYSTEMS.md](SYSTEMS.md) 9), 24 tanaman ([SYSTEMS.md](SYSTEMS.md) 6), satu wilayah baru tiap musim ([DESIGN.md](DESIGN.md) 8).
 
 ## 1. Intinya
 
@@ -164,7 +164,9 @@ Hitungan sepuluh bangunan dan gua kemarin memakai **112 hari, panjang tahun Star
 
 **Dites:** jumlah kartu tiap musim tepat · festival cerah · badai tidak merusak apa pun · benih yang tidak sempat memberi tahu · simpanan lama terbuka di musim semi · hujan tidak memperlambat HP.
 
-## 10. Menunggu keputusan Ardy ❓
+## 10. Sudah diputuskan Ardy, 24 Desember 2026
 
-- Badai ada tetapi tidak merusak. (Di Halcyon badai pernah ditunda.)
-- Tanaman yang tidak sempat matang menjadi kompos, dan benihnya kembali.
+- **Badai ada, dan tidak pernah merusak apa pun.** Mengganti "tanpa badai dulu" dari Halcyon.
+- **Tanaman yang tidak sempat matang menjadi kompos, dan benihnya kembali.**
+
+Rincian lain di dokumen ini masih usulan, dan dinilai saat dicoba di sandbox.
