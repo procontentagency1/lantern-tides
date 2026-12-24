@@ -164,9 +164,13 @@ The picture is a stack of sheets (`js/stage.js`, listed in `js/draw.js`). With a
 ```
 node tests/run.js              everything: phone, small phone, portrait, PC; what fails is tried once more, alone
 node tests/run.js day touch    only files whose name contains a word
-node tests/run.js quick raft   a small change: the core on two devices, and what has "raft" in its name
+node tests/run.js changed      what your change asks for, chosen by the map of the last whole run; in doubt everything
+node tests/run.js changed list the same, only told: which tests, and why
+node tests/run.js quick raft   the core on two devices, and what has "raft" in its name
 node tests/day-1.test.js pc    one file on one device
 V=1 node tests/run.js doors    print passed checks too
+node tests/play.js 28 cook     not a test: somebody plays for four weeks in minutes, five styles; coins, purchases, what goes wrong
+REAL=1 node tests/run.js day   on the clock on the wall, without running ahead
 node tests/scenes.js beds pot  not a test: the hero at work in the game, eight moments in a row
 node tests/cat-frames.js       not a test: the cat walking, trotting, running, and sitting down, eight moments each
 node tests/ui.js flat tall pc  not a test: every sign and page on one sheet per device
@@ -180,12 +184,14 @@ node tests/speed.js ../old     not a test: what a frame costs, beside another ve
 - They play the real game with taps and keys. Screenshots land in `tests/out/`: look at them after any visual change.
 - While building, run what you touch.
 - **How much to test before `main` depends on what can break** (Ardy asked on 23 December 2026 why a small, exact change waits for everything):
-  - *words, a number, one drawing, one sign:* `node tests/run.js quick <words>`: the structure, the first day and touch on two devices, and the tests whose names contain the words. About two minutes
-  - *a new system, or a file many others lean on* (`touch.js`, `actions.js`, `route.js`, `items.js`, `day.js`, `draw.js`, `glass.js`, `company.js`, `save.js`, `tests/helpers.js`): everything, once, at the end of the stage. Several small changes share one such run
+  - *a change of any size:* `node tests/run.js changed`. Mostly half a minute to three minutes. If it says `Note: no test comes through …`, that function has no test: write one, or say so
+  - *movement or a mechanic that changes how the game is played, several systems at once, a stage, or saves:* everything, and `node tests/play.js`
   - *in doubt:* everything
 - A new system gets a test. A bug gets a test that fails first.
 - Any page error or missing file fails a test.
-- Tests paint every fourth picture only (`every` in `tests/helpers.js`); a screenshot is painted anew. A test that measures painting belongs in `PAINTERS` there.
+- **The clock of a test runs ahead** (`tests/clock.js`): while a test waits, the world goes on picture by picture as fast as it can be worked out, and nothing is left out. The game knows nothing of it. Everything takes about ten minutes instead of thirty-three.
+- Tests paint every twentieth picture only (`every` in `tests/helpers.js`); a screenshot is painted anew. A test that measures painting belongs in `PAINTERS` there: it runs on the clock on the wall and paints everything.
+- **`tests/map.json` is written by every whole run that passes** with `js/` committed: which test comes through which function. Commit it with the change. Tables of numbers have no function that tells who reads them: `TABLES` in `tests/pick.js` says it by hand, so a new table needs a row there.
 - Settle before you tap: the camera moves after most actions (`t.settle()`, `t.idle()`). The very first tap of a voyage only brings the camera in.
 
 ## Git and publishing

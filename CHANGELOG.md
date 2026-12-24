@@ -4,6 +4,8 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Flour can be bought.** Marisol's page stopped as soon as flour was chosen, because it asked when the flour would ripen; so the oven ran out after its first four bags. Found by `tests/play.js`.
+- **The flower cart on market evenings** answers with its own sign and to the E key, also when the boat's plank comes down right in front of it. Before, both offered "Back aboard".
 - **The cat walks and runs like a cat.** Four legs with knees, elbows, and paws; a quiet walk, a trot, and a gallop in which her back bends and stretches. A paw on the ground stays where it is. Before she sits down she stands for a moment.
 - **Long pages can be read to their end on a large screen.** Pages are shown a quarter larger there, and the limit of their height had not been told.
 - **The logbook fits a phone held upright.** With many tabs it had grown wider than the screen, and the way out lay outside. The tabs take a second row now.

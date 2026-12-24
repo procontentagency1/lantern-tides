@@ -191,6 +191,11 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Yang macet di rakit bisa ditarik lepas dengan tiga tarikan, bukan ditolak | Ardy mengeklik dan tidak terjadi apa-apa. Tiap sentuhan harus dijawab. Menunggu air pasang tetap lebih hemat tenaga |
 | Beberapa sentuhan di rakit dikerjakan berurutan | Sentuhan kedua dulu membatalkan yang pertama, padahal orang yang bersih-bersih mengeklik cepat |
 | Menyuruh teman ikut atau pulang juga lewat halaman Pets | Tanda setelah mengelus mudah terlewat. Halaman itu selalu ada |
+| Jam tes boleh berlari mendahului jam dinding (24 Desember 2026) | Permintaan Ardy: lebih cepat tanpa mengurangi mutu. Tiap gambar tetap dijalani, hanya tidak ditunggu. Yang menilai lukisan tetap memakai jam asli |
+| Tes dipilih dari peta fungsi, bukan dari nama berkas | `day.js` disentuh hampir semua tes, tapi satu fungsinya hanya oleh beberapa. Kalau ragu, semuanya dijalankan |
+| Pemilih tes diuji dengan 14 kerusakan sengaja | 10 ketahuan tes yang terpilih, 2 meminta semua tes, 2 memang belum punya tes dan sekarang punya (`tests/coins.test.js`) |
+| Simulasi memainkan game aslinya, bukan rumus | Rumus di `docs/calc` tidak melihat tombol yang macet. Pemain otomatis menemukan tepung yang tidak bisa dibeli |
+| Harga tidak diubah dari angka simulasi saja | Pemain otomatis tidak menikmati apa-apa dan tidak membeli perabot. Arah perubahannya diputuskan Ardy |
 | Banyaknya tes mengikuti besarnya risiko | Pertanyaan Ardy, 23 Desember 2026. Perubahan kecil tidak perlu menunggu 25 menit |
 | Rakit setinggi geladak, bukan lebih rendah | Satu cara berjalan dan satu titian. Hanya rongsokannya yang tenggelam, dan terangkat saat dibersihkan |
 | Gumpalan yang lepas duluan ada di dekat kapal | Kerja pertama langsung di depan mata |

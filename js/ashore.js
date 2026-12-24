@@ -91,7 +91,9 @@ const ASHORE = (() => {
     const p = plank();
     if (!p) return null;
     if (onLand())
-      return Math.abs(player.x - p.land) < 24 ? { x: player.x, y: player.y, s: 'Back aboard', f: goAboard } : null;
+      return Math.abs(player.x - p.land) < 24
+        ? { x: player.x, y: player.y, s: 'Back aboard', far: Math.abs(player.x - p.land), f: goAboard }
+        : null;
     return !player.room && Math.abs(player.y - deckAt(player.x)) < 3 && (player.x - p.x) * p.side > -12
       ? { x: player.x, y: player.y, s: 'Go ashore', f: leave }
       : null;

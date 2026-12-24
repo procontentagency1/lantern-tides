@@ -4,7 +4,7 @@ const { test, REPAIRED } = require('./helpers');
 test(
   'coins',
   async t => {
-    const { ok, eval: E } = t;
+    const { ok, eval: E, tap, until, idle } = t;
     /* every shelf of every seller, whatever has been built so far: each thing is touched, bought, and paid */
     const shops = await E(() => {
       const L = [];
@@ -64,6 +64,32 @@ test(
     });
     ok(sent[0] === sent[1] && sent[1] > 0, `a note sent by courier is paid (${sent[0]} of ${sent[1]})`);
     ok(sent[2] === 2 && !sent[3] && sent[4] === 1, 'and what it asked for has left the bag');
+
+    /* the boat, come home by herself, lays her plank down right before the flower cart: a touch on the cart is still the cart, and the plank still the way home */
+    await E(async () => {
+      closeModal();
+      VOYAGE.go(PORTS[3]);
+      for (let i = 0; i < 300 && VOYAGE.to; i++) await new Promise(f => setTimeout(f, 200));
+      VOYAGE.go(PORTS[2]);
+      for (let i = 0; i < 300 && VOYAGE.to; i++) await new Promise(f => setTimeout(f, 200));
+    });
+    await until(() => ASHORE.plank(), null, 5000);
+    const land = await E(() => {
+      Object.assign(DAY.state, { n: 7, coins: 200, inv: {} });
+      world.hour = 18;
+      PEOPLE.settle();
+      if (!$('modal').hidden) closeModal();
+      Object.assign(player, { on: 'land', room: null, x: 1560, y: DECK, ground: true, st: 'walk', vx: 0 });
+      return ASHORE.plank().land;
+    });
+    ok(Math.abs(land - 1660) < 40, `the plank lies near the cart (${Math.round(land)})`);
+    await tap(1652, 520, true);
+    await idle();
+    ok(await until(() => /flower cart/.test($('mBody').textContent) && !$('modal').hidden, null, 6000), 'a touch on the flower cart opens it'); // prettier-ignore
+    ok(await E(() => player.on === 'land'), 'and does not send him aboard');
+    await E(() => closeModal());
+    ok(await E(() => ((player.x = 1660), nearbyAction()?.s === 'Seeds at half price')), 'and the sign beside him says the cart too, for the keyboard'); // prettier-ignore
+    ok(await E(x => ((player.x = x), nearbyAction()?.s === 'Back aboard'), land), 'on the plank itself he goes aboard');
   },
   { save: REPAIRED },
 );

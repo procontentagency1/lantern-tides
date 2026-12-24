@@ -710,6 +710,22 @@ Percobaan pertama untuk tiga level ruangan (DESIGN 7.5). Lima ruangan lain menun
 
 **Dites:** hiasan pemain tidak bergeser dari dinding kanan · simpanan lama terbuka · loyang selamat melewati tidur dan simpan-muat · tas penuh tidak menghilangkan roti · penghasilan sehari tidak lewat dari hidangan kompor terbaik lebih dari seperlima.
 
+### Cara kerja yang lebih cepat 🔨
+
+Disetujui Ardy 24 Desember 2026, dengan pesan: tidak sembrono, dan mutunya tidak boleh turun sama sekali.
+
+| Langkah | Status |
+|---|---|
+| **Tes maju cepat** (`tests/clock.js`) | ✅ Tes lengkap dari sekitar 33 menit menjadi 10 sampai 13 |
+| **Tes pilih sendiri** (`tests/pick.js`, `node tests/run.js changed`) | ✅ Biasanya setengah sampai tiga menit |
+| **Simulasi** (`tests/play.js`) | ✅ Lima gaya main, 28 hari, sekitar tiga menit. Hasilnya di [FARM.md](FARM.md), 7 |
+| **Bangku animasi:** satu perintah, satu lembar gerakan dari awal sampai akhir, tiga sisi, lama di samping baru | Berikutnya |
+| **Pemeriksa badan:** bahu mengecil, siku terbalik, kaki meluncur, sendi melompat, dengan detiknya | Bersama bangku animasi |
+| Membungkus satu keluarga gambar saja | Sesudahnya |
+| Fitur yang mendaftarkan dirinya sendiri, satu berkas per fitur | Terakhir, dipindah satu per satu |
+
+Gerakan yang mengubah cara bermain tetap lewat jalan panjang: rancangan disetujui Ardy, sandbox, tes lengkap dan simulasi, lalu dinilai di HP.
+
 ### Beres-beres ✅
 
 **Selesai 23 Desember 2026.** Tabel barang pindah ke `js/items.js`; `js/hero.js` sengaja tetap satu berkas ([DECISIONS.md](DECISIONS.md)). Tes melukis satu dari empat gambar, dan yang gagal diulang sendirian di akhir.

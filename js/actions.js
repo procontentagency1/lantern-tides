@@ -56,6 +56,9 @@ function whatIsHere() {
   if (small) return small;
   const way = player.on === 'land' || player.ground ? ASHORE.option() : null;
   if (player.on === 'land') {
+    /* on market evenings a cart may stand where the plank comes down: the nearer of the two */
+    const cart = way && MARKET.option(player.x);
+    if (cart && cart.far <= way.far) return { x: player.x, y: player.y, ...cart };
     if (way) return way;
     const f = FOLK.find(f => Math.abs(f.x - player.x) < 34);
     if (f) return { x: player.x, y: player.y, s: 'Say hello', act: 'wave', f: () => greet(f) };

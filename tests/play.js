@@ -24,7 +24,7 @@ const STYLES = {
 /* ---------- in the page ---------- */
 async function live({ days, style }) {
   const S = () => DAY.state,
-    log = { days: [], bought: [], wrong: [], seen: {}, first: {}, titles: {}, income: {} },
+    log = { days: [], bought: [], wrong: [], seen: {}, first: {}, titles: {}, income: {}, items: {} },
     has = k => DAY.has(k),
     DISHES = TABLES.DISHES,
     WALK = 260, // pixels in a second, at a run
@@ -179,6 +179,7 @@ async function live({ days, style }) {
   };
   function sell(who) {
     DAY.people[who === 'salma' ? 'salma' : 'trade'](who, false);
+    if ($('modal').hidden) return; // a talk came first
     for (let i = 0; i < 40; i++) {
       press('tab sell');
       const k = [...$('mBody').querySelectorAll('[data-a^="pick "]')].map(b => b.dataset.a.slice(5)).find(k => !keep(k) && !(style.cook > 0.5 && who !== 'salma' && DAY.ITEMS[k].dish && S().page) && !(DAY.ITEMS[k].fish && i < 20 && (S().day.sold?.[k] || 0) >= DAY.FRESH)); // prettier-ignore
@@ -190,10 +191,11 @@ async function live({ days, style }) {
         while (!keep(k) && press('sell ' + k)) press('pick ' + k);
       });
       if (n <= 0) {
-        wrong(`${k} cannot be sold`);
+        wrong(`${k} cannot be sold: ${$('mBody').textContent.slice(0, 200)}`);
         break;
       }
       earn(kind, n);
+      log.items[k] = (log.items[k] || 0) + n;
     }
   }
   const beds = () => S().beds.length + (S().raft?.field?.length || 0);
@@ -280,11 +282,12 @@ async function live({ days, style }) {
       }
       shut();
     }
-    if (PARK.X?.bed && has('posy') < 3) {
+    if (!style.lazy) {
+      await to(PARK.X.bed - 36, { on: 'land' });
+      await here(/^Water/);
       await to(PARK.X.bed + 34, { on: 'land' });
-      await here(/posy/);
+      if (has('posy') < 3) await here(/posy/);
     }
-    if (MARKET.on()) await fair();
     if (CONTEST.due?.()) {
       await to(CONTEST.TABLE, { on: 'land' });
       earn(
@@ -294,10 +297,16 @@ async function live({ days, style }) {
       shut();
     }
   }
-  /* every seventh evening: seeds at half price, and a swap */
+  /* every seventh evening: seeds at half price */
   async function fair() {
+    if (!MARKET.on()) return;
     await to(1660, { on: 'land' });
-    if (await here(/half price/)) wrong('the cart opens no page');
+    const o = nearbyAction();
+    if (!/half price/.test(o?.s)) return wrong(`the flower cart offers: ${o?.s}`);
+    perform(o);
+    for (const k of ['s_moonbean', 's_pea', 's_cauliflower', 's_potato'])
+      for (let i = 0; i < 2; i++) press('half ' + k);
+    shut();
   }
   async function supper() {
     if (!DAY.stallOpen() || !VOYAGE.here(PORTS[2]) || !Object.keys(S().inv).some(k => DAY.ITEMS[k].dish)) return;
@@ -316,6 +325,14 @@ async function live({ days, style }) {
     if (await pass(150, () => !VOYAGE.to && Math.abs(ship.v) < 1)) return true;
     wrong(`the boat does not reach ${PORTS[i].name}`);
     return false;
+  }
+  /* out to where no quay is near, and stop there */
+  async function toSea(i) {
+    await to(700);
+    const way = i === 3 ? -1 : 1;
+    ship.x += way * 1400; // a quarter of an hour under way
+    ship.v = ship.thr = 0;
+    await pass(9);
   }
   async function hook() {
     for (let i = 0; i < 8 && eat(); i++) {
@@ -481,6 +498,7 @@ async function live({ days, style }) {
   async function night() {
     shut();
     await sail(2); // home, so that the morning begins in town
+    await fair();
     await supper();
     await raft();
     if (BAG.squares().length > 11 || world.hour > 17) {
@@ -503,6 +521,7 @@ async function live({ days, style }) {
       hour = world.hour,
       sum = Object.entries(S().crate).reduce((s, [k, m]) => s + DAY.worthOf(k, m), 0);
     earn('crate', sum);
+    for (const [k, m] of Object.entries(S().crate)) log.items[k] = (log.items[k] || 0) + DAY.worthOf(k, m);
     /* the voyage opened again is the same voyage */
     saveGame();
     const a = JSON.stringify(JSON.parse(localStorage.getItem(SAVE_KEY)).life);
@@ -570,8 +589,14 @@ async function live({ days, style }) {
                 shut();
               }
           }
-          if (style.fish) await fish(style.fish * 5);
+          if (style.fish && style.fish < 0.6) await fish(style.fish * 5);
         }
+      }
+      /* the great ones come in the evening, each to its own water */
+      if (style.fish > 0.5 && FISH.rod()) {
+        if (world.hour < 16) await pass((16 - world.hour) * 36);
+        const i = [2, 3, 4, 2, 1][S().n % 5];
+        if (S().page && (await sail(i)) && S().n % 2) await toSea(i);
       }
       if (awake() && style.fish && S().n > 1) await fish(style.fish * 8);
       await kitchen();
@@ -589,6 +614,12 @@ async function live({ days, style }) {
   return {
     ...log,
     never: known.filter(k => !log.seen[k] && !S().had[k]),
+    /* every piece of furniture the shops ever show, once: what his coins could still go to */
+    shelf: (() => {
+      const L = {};
+      for (const who of ['marisol', 'tobi']) for (let d = 1; d <= 84; d++) for (const [k, c] of FURNITURE.today(who, d)) L[k] = c; // prettier-ignore
+      return [Object.keys(L).length, Object.values(L).reduce((a, b) => a + b, 0)];
+    })(),
     pages: BEACON.pages(),
     page: S().page,
     axe: !!S().axe,
@@ -638,7 +669,9 @@ function report(r, days) {
   console.log(`\n${r.name}: ${r.days.length} days in ${r.sec} s`);
   console.log('  coins', [1, 3, 5, 7, 10, 14, 21, 28, 42, 60].filter(d => d <= days).map(d => `day ${d}: ${at(d)}`).join('  ')); // prettier-ignore
   console.log(`  earned ${all}, ${Math.round(all / r.days.length)} a day:`, Object.entries(r.income).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${Math.round((n / all) * 100)}%`).join(', ')); // prettier-ignore
+  console.log('  most from:', Object.entries(r.items).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, n]) => `${k} ${n}`).join(', ')); // prettier-ignore
   console.log(`  bought for ${spent}:`, r.bought.map(([d, n]) => `${n} (day ${d})`).join(', ') || 'nothing');
+  console.log(`  still for sale: ${r.shelf[0]} pieces of furniture for ${r.shelf[1]}`);
   console.log('  reached:', Object.entries(r.first).map(([k, d]) => `${k} day ${d}`).join(', '), `| ${r.pages} pages`); // prettier-ignore
   const mid = f => (r.days.reduce((s, q) => s + f(q), 0) / r.days.length).toFixed(1);
   console.log(`  to bed at ${mid(q => q.hour)} with ${mid(q => q.left)} energy, ${mid(q => q.bag)} squares full`);
