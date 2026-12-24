@@ -201,6 +201,31 @@ Tidak ada cabang di tingkat 5 maupun 10. Isi barang besar dan barang puncak meny
 
 **Aturan *(tetap dari Halcyon)*:** setiap barang punya minimal tiga kegunaan, dan ada tes yang menolak barang buntu.
 
+## 5b. Bintang mutu: biasa, perak, emas, dan ungu
+
+**Rumah topik ini.** Arahnya disetujui Ardy, 25 Desember 2026 ("Oke setuju semua"): dibangun di tahap C, berlaku untuk panen, ikan, bahan liar, dan hasil hewan, tingkat keempat yang langka untuk tahun kedua, dan bahan berbintang menghasilkan olahan berbintang. Rinciannya usulan. Harganya di [ECONOMY.md](ECONOMY.md) 6.
+
+| Dari | Bintangnya naik karena | Terlihat di mana |
+|---|---|---|
+| **Panen** | Tingkat Farming, dan kompos ([FARM.md](FARM.md) 4) | Di tanamannya, sejak pagi ia matang |
+| **Ikan** | Tangkapan yang mulus: talinya tidak pernah memerah | Saat ikannya terangkat |
+| **Bahan liar** | Tingkat Voyaging, dan cuaca kesukaannya: jamur sesudah hujan | Di bendanya, sebelum dipetik |
+| **Telur, susu, wol** | Hati hewannya | Di hasilnya pagi itu |
+
+1. **Panen pertama selalu punya satu perak,** jadi pemain melihat bintang sejak minggu pertama. Penyuka Stardew langsung paham, jadi ini tidak dihitung hal besar baru.
+2. **Peluangnya tertulis di kartu,** misalnya *"Silver: 1 in 5"*. Tidak ada keberuntungan tersembunyi.
+3. **Mesin meneruskan bintangnya:** susu emas menjadi keju emas. **Ini beda dari Stardew,** yang sebagian besar mesinnya mengabaikan bintang bahan ([Artisan Goods](https://stardewvalleywiki.com/Artisan_Goods)).
+4. **Masakan** mengikuti rata-rata bintang bahannya, dibulatkan ke bawah. Autumn shallot dan Crafting tingkat 7 menaikkannya satu. Masakan berbintang memberi tenaga lebih.
+5. **Rak lambung menaikkan bintang,** satu demi satu, seperti tong Stardew: tingkat 2 sampai perak, tingkat 3 dan 4 sampai emas, tingkat 5 sampai ungu. Bintang **adalah** kenaikan harganya, jadi tidak ada dua pengali yang bertumpuk.
+6. **Ungu hanya di tahun kedua:** dari rak lambung tingkat 5, dan sesekali dari pemain dengan keahlian tingkat 9 ke atas. Tahun pertama berhenti di emas.
+7. **Emas dan ungu lebih berguna daripada mahal:** hadiah ([PEOPLE.md](PEOPLE.md) 2), Harvest Fair, bangunan tingkat 5, dan sebagian proyek kota memintanya. Selalu ada jalan lain, jadi tidak pernah buntu.
+8. **Di tas:** semua bintang sejenis memakai satu slot. Yang dipakai dan dijual lebih dulu yang terendah, kecuali pemain memilih sendiri. Jatah harga penuh di pasar dihitung per jenis, bukan per bintang.
+9. **Barang di simpanan lama** menjadi biasa. Tidak ada yang hilang.
+
+**Tidak berbintang:** kayu, batu, bijih, kaca laut, benih, dan perabot.
+
+**Lulus kalau** pemain berhenti sebentar sebelum menjual yang emas: dijual, dimasak, atau disimpan untuk seseorang?
+
 ## 6. Kebun
 
 **Angka dan jadwal terbaru ada di [FARM.md](FARM.md).** Rumah hewan yang terpisah-pisah menjadi satu bangunan yang tumbuh ke atas: [BUILDINGS.md](BUILDINGS.md), 4. 24 tanaman *(tetap)*, hari tumbuh dari Halcyon. **Ini alasan khusus tiap tanaman**, supaya memilih benih bukan soal harga saja.
@@ -292,7 +317,7 @@ Menggantikan tiga belas mesin. Disetujui Ardy, dengan syarat seimbang.
 ### Penyederhanaan lain, disetujui Ardy
 
 - **Jenis bonus di tahun pertama lima**, dikenalkan satu per satu: bintang, kompos, Refit, tingkat bangunan, keahlian. *(Ruangan bersebelahan dihapus, [RULES.md](RULES.md) D7.)*
-- **Bintang tiga tingkat:** biasa, perak, emas. Semua tingkat memakai satu slot tas. Yang dipakai dan dijual lebih dulu selalu yang terendah, kecuali pemain memilih sendiri.
+- **Bintang empat tingkat:** biasa, perak, emas, lalu ungu di tahun kedua. Aturannya di bagian 5b.
 - **Tiga kartu upgrade:** yang murah, yang berguna, dan yang diimpikan. Sisanya di "See all".
 - **Tiap barang di tas menjawab satu hal:** "Good for: cooking, gift for Mira, sell 32."
 - **Kartu upgrade** menunjukkan gambar sebelum dan sesudah, bukan persen.
@@ -538,7 +563,7 @@ Ada di [PLAN.md](PLAN.md): babak, lembar rilis, dan cara kerja.
 - **Memasak sebagai permainan kecil** (Ardy, 23 Desember 2026). Belum diputuskan. Sekarang memasak hanya: pilih hidangan, "Cook", satu gerakan mengaduk, jadi. Usulan:
   - *Di dapurnya sendiri, tanpa layar baru,* 8 sampai 10 detik, tiga langkah dengan bahasa jari yang sama dengan memancing: **ketuk** untuk memasukkan atau memotong bahan · **tahan** untuk mengaduk, lepas saat hampir meluap · **ketuk** untuk mengangkat saat uapnya keemasan.
   - *Tiap jenis punya satu langkah khas:* sup diaduk, ikan dibalik, salad dipotong, pai dilipat pinggirnya.
-  - *Tidak pernah gagal.* Hasil biasa tetap jadi. Hasil bagus jadi hidangan berbintang: tenaga dan harga naik sedikit (angka dihitung dulu, supaya uang tidak terlalu mudah).
+  - *Tidak pernah gagal.* Hasil biasa tetap jadi. Hasil bagus menaikkan bintangnya satu (5b): tenaga dan harga naik sedikit (angka dihitung dulu, supaya uang tidak terlalu mudah).
   - *Tidak wajib diulang:* hidangan yang pernah berbintang boleh dimasak cepat, dengan hasil biasa.
   - *Mencoba resep:* masukkan dua atau tiga bahan sesukanya. Ini mengisi "eksperimen resep" yang sudah direncanakan.
   - Usulan tempat: bersama dapur level 2 (2a++), didahului percobaan satu sup di sandbox.

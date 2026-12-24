@@ -412,7 +412,7 @@ Saya mencoba ini dengan aturan tumpu kita. Dengan 7 ruangan di lambung 14 petak,
 | Feather | Lompat lebih tinggi |
 
 - **Barang olahan membawa jejak kebunmu** (keputusan Halcyon): sabun memakai wangi bungamu, kain memakai warna tanamanmu, dan namanya ikut berubah.
-- **Bintang kualitas** tiga tingkat: biasa, perak, emas. Bahan bagus menghasilkan olahan bagus.
+- **Bintang mutu** empat tingkat, dan bahan bagus menghasilkan olahan bagus: [SYSTEMS.md](SYSTEMS.md) 5b.
 - **Setiap barang punya minimal tiga kegunaan**, jadi tidak ada sampah.
 
 ### 7.7 Mengubah dan menghias 🔨

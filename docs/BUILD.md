@@ -118,7 +118,7 @@ Mainan terpisah, bukan bagian dari game: tiga lantai di atas, bagian bawah rakit
 **Kecepatannya untuk mencoba, bukan untuk game.** Di game, tanaman tetap tumbuh per malam, jadi rangkaian bekerja sekali setiap pagi, sekitar satu menit yang enak ditonton. Harganya dihitung ulang sebelum masuk game.
 
 **Kritik terhadap ide ini:**
-- Kalau semua otomatis, tidak ada lagi yang dikerjakan tangan. Karena itu **memasak sendiri dan memetik sendiri menghasilkan mutu yang lebih baik**, dan rangkaian menang di jumlah.
+- Kalau semua otomatis, tidak ada lagi yang dikerjakan tangan. Karena itu **memasak sendiri dan memetik sendiri menghasilkan mutu yang lebih baik** (usulan: yang jatuh ke talang paling tinggi perak), dan rangkaian menang di jumlah.
 - Penggemar cozy bisa takut melihat pabrik. Karena itu bahannya kayu, tembaga, dan tali; tidak ada layar angka, dan **tidak ada tujuan yang mewajibkannya**.
 - Kisi kotaknya terlihat seperti papan percobaan. Di game ia harus menjadi rangka kayu yang cantik.
 

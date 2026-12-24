@@ -65,6 +65,7 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 | 21 | Moon Market, lalu malamnya musim berganti | Tidak |
 
 - **Hari 18 mengikuti pemain.** Kalau tiga halaman sudah penuh lebih awal, Pell terlihat menyiapkan sumbunya sampai malam itu, jadi pemain tahu ada yang datang. Kalau belum penuh, suarnya menyala di malam sesudah halaman ketiga selesai.
+- **Bintang mutu** terlihat sejak panen pertama ([SYSTEMS.md](SYSTEMS.md) 5b). Hal kecil: penyuka Stardew sudah mengenalnya.
 - **Kabut pertama** pindah ke musim panas ([SEASONS.md](SEASONS.md) 3).
 - **Hal besar di hari 8 sampai 21: enam**, dulu sekitar sepuluh, dengan empat hari berisi dua hal sekaligus.
 - Kenapa: Stardew di musim semi pertama hanya menyodorkan pancing (hari 2), tambang (hari 5), dan dua festival; sisanya pemain yang memilih ([CLARITY.md](CLARITY.md) 3.1).

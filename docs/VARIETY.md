@@ -186,7 +186,7 @@ Sekarang hanya ada satu simpanan. Itu menghalangi orang mencoba hidup yang lain.
 - **Ini yang membuat bangkai perahu di Shell Islet tidak membosankan.**
 
 ### Panen berbintang
-Biasa, perak (+25%), emas (+50%). Naik dari kompos, keahlian, dan hati hewan. Dipakai untuk festival, pesanan besar, dan hadiah. Mesin tidak melihat bintang, seperti sebagian besar mesin Stardew, jadi yang berbintang dijual atau disimpan dan yang biasa diolah.
+Panen, ikan, bahan liar, dan hasil hewan bisa berbintang, dan bintangnya ikut ke olahan dan masakan. Aturannya di [SYSTEMS.md](SYSTEMS.md) 5b, harganya di [ECONOMY.md](ECONOMY.md) 6. *Diganti 25 Desember 2026; dulu di sini tertulis mesin tidak melihat bintang.*
 
 ### Dua belas kisah dan festival
 Kisahnya sudah dirancang di [SYSTEMS.md](SYSTEMS.md), 3. Flower Festival di hari 14 ([SYSTEMS.md](SYSTEMS.md), 9). **Yang paling mahal di seluruh rencana ini adalah tulisan dan adegannya**, bukan gambarnya.

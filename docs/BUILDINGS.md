@@ -197,7 +197,7 @@ Tempatnya di bawah rakit.
 | | Yang terasa merepotkan | Yang terbuka |
 |---|---|---|
 | **1** | Peti tersebar, lupa apa ada di mana | Dipompa kering, dan semua peti di kapal tersambung |
-| **2** | Selai dan keju dijual murah | Rak sejuk: makin lama makin mahal, warnanya berubah tiap minggu |
+| **2** | Selai dan keju dijual murah | Rak sejuk: makin lama makin tinggi bintangnya ([SYSTEMS.md](SYSTEMS.md) 5b), warnanya berubah tiap minggu |
 | **3** | Mengantar pesanan memakan waktu | Pintu muat: pesanan berangkat sendiri dengan perahu pos |
 | **4** | Ikan harus dijual hari itu juga | Ruang es: tetap segar sampai kota lain |
 | **5** | Barangmu terkenal, tetapi tanpa nama | **Rumah dagang:** cap buatanmu di tiap peti, dan pelanggan tetap di tiap pelabuhan. Kamu melihat barangmu dipakai di sana |

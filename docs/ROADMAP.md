@@ -95,6 +95,7 @@ Mengikuti kalender di [BACKBONE.md](BACKBONE.md) 2, hari demi hari.
 
 | Rilis | Isinya | Dokumen | Lulus kalau |
 |---|---|---|---|
+| C0 | **Bintang mutu:** perak dan emas untuk panen, ikan, bahan liar, telur, dan custard. Tas, toko, kartu barang, hadiah, dan simpanan lama ikut | [SYSTEMS.md](SYSTEMS.md) 5b, [ECONOMY.md](ECONOMY.md) 6 | Ia ragu: dijual, dimasak, atau disimpan? |
 | C1 | **Putaran 1:** batang raksasa, bangkai perahu, tembaga, kapak tembaga (hari 12), kapal lebih panjang (hari 15). Museum pindah ke E5 | [BACKBONE.md](BACKBONE.md) 3 | Ardy kembali ke Shell Islet tanpa disuruh |
 | C2 | **Hujan** (hari 9): kebun tersiram, tong penuh, ikan hujan, payung warga | [SEASONS.md](SEASONS.md) 9.1 | Ardy tetap di geladak hanya untuk mendengarnya |
 | C3 | **Angin**, radio Dot, air surut dan tinggi, **hari dengan dua hal bagus** | [SEASONS.md](SEASONS.md) 3 dan 9.2 | Ia mengubah rencananya karena langit |
@@ -104,6 +105,8 @@ Mengikuti kalender di [BACKBONE.md](BACKBONE.md) 2, hari demi hari.
 | C7 | **Rumah teh Rosa** bisa dimasuki, malam teh, empat bahan liar, tujuh masakan | [FOOD.md](FOOD.md) | Ia duduk lebih dari satu menit tanpa disuruh |
 
 **⚑ Titik tinjau terbesar: akhir tahap C bersama D1 dan D2,** karena gua dibuka hari 17 dan musim semi tanpanya belum utuh. Ardy dan satu pemain baru memainkan musim semi pertama, 21 hari. **Kalau belum nagih, berhenti dan perbaiki di sini.** Tahap berikutnya memakai pola yang sama, jadi kesalahannya akan terulang ([LESSONS.md](LESSONS.md), K10 dan K11).
+
+**C0 dikerjakan paling dulu di tahap ini.**
 
 ### Tahap D. Gua Dalam · M
 
@@ -121,7 +124,7 @@ Gua dibuka hari 17. **Butuh keputusan Ardy:** nama makhluk.
 |---|---|---|---|
 | E1 | Dapur 3 dan 4, Lambung 2, stoples dan pemeras. **Anak tangga 2: olahan** | [BUILDINGS.md](BUILDINGS.md) 8.3, [ECONOMY.md](ECONOMY.md) 4 | Ia ragu sebelum menjual panennya |
 | E2 | Kedai 1 dan 2, ruang peta 2 | [BUILDINGS.md](BUILDINGS.md) 8.4 | Ia berlayar karena sebuah potongan peta |
-| E3 | Rakit kedua, benda kerja yang ditaruh bebas (jaring, meja makan, meja bengkel, gudang), panen berbintang, kompos | [VARIETY.md](VARIETY.md) 11c–d | Dua penguji membangun rakit yang berbeda |
+| E3 | Rakit kedua, benda kerja yang ditaruh bebas (jaring, meja makan, meja bengkel, gudang), kompos yang menaikkan bintang | [VARIETY.md](VARIETY.md) 11c–d | Dua penguji membangun rakit yang berbeda |
 | E4 | Menghias, bagian pertama: meja cat, warna, motif | [CUSTOMIZE.md](CUSTOMIZE.md) 11 | Ia mengecat ulang kamar tanpa disuruh |
 | E5 | **Museum**, 12 benda pertama. Keahlian Crafting | [VARIETY.md](VARIETY.md) 7 | Ia membuka laci Edda sebelum menjual temuannya |
 | E6 | **Hitung ulang** dengan `tests/play.js` dan `docs/calc/`: empat kartu jalan, uang menganggur, aturan seperempat per tanaman | [ECONOMY.md](ECONOMY.md) 3 | Semua batas lolos |
@@ -186,7 +189,7 @@ Dikerjakan sesudah tahap F, kapan saja sebelum tahap K. **Tidak dimulai sebelum 
 | Rilis | Isinya | Dokumen | Lulus kalau |
 |---|---|---|---|
 | K1 | **Dua belas proyek kota**, satu ditawarkan pada satu waktu, dan masing-masing mengubah harimu | [ECONOMY.md](ECONOMY.md) 3.1 dan 5 | Ia menabung untuk proyek kesukaannya |
-| K2 | Katalog musim, barang langka Moon Market dan Auntie Ondo, jamuan | [ECONOMY.md](ECONOMY.md) 4 | Uang tidak menganggur lebih dari lima hari |
+| K2 | **Bintang ungu**, katalog musim, barang langka Moon Market dan Auntie Ondo, jamuan | [ECONOMY.md](ECONOMY.md) 4 | Uang tidak menganggur lebih dari lima hari |
 | K3 | Bangunan tingkat 4 dan 5, anak tangga 4: pesanan besar, pegawai dan cabang kedai ([SYSTEMS.md](SYSTEMS.md) 7b) | [BUILDINGS.md](BUILDINGS.md), [ECONOMY.md](ECONOMY.md) 4 | – |
 | K4 | Kota yang berubah sendiri: satu kabar kota tiap musim, bantuan sahabat | [PEOPLE.md](PEOPLE.md) 8, P4 dan P5 | – |
 | K5 | Kalimat tahun kedua untuk semua orang | [PEOPLE.md](PEOPLE.md) 8 | – |

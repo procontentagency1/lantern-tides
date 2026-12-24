@@ -22,8 +22,8 @@ const SMALL = [
   ['jamuan untuk warga', 7, 400, 0.5],
   ['Auntie Ondo', 10, 600, 0.6],
 ];
-function run(name, go, spend, share, lift, wants) {
-  const Y = year({ ...LAST, share }, spend, cave(go));
+function run(name, go, spend, share, lift, wants, star, quiet) {
+  const Y = year({ ...LAST, share, star }, spend, cave(go));
   let out = 0,
     idle = 0,
     idleDay = 0,
@@ -59,11 +59,15 @@ function run(name, go, spend, share, lift, wants) {
     if (d > 84 && inc > 0 && left / inc > idle) ((idle = left / inc), (idleDay = d));
   }
   const end = Y.log[168][2] + (lift - 1) * Y.log[168][0] * 84 * 0.5 - out;
+  if (quiet) return { Y, town, townAt, idle, idleDay, end };
   console.log(`  ${name.padEnd(13)} proyek kota selesai ${town}/12 (hari ${townAt.join(', ')})`);
   console.log(`  ${''.padEnd(13)} uang menganggur di tahun kedua paling banyak ${idle.toFixed(1)} hari pendapatan (hari ${idleDay}) | sisa h168 ${Math.round(end)} | dulu ${Y.log[168][2]} | terendah ${Math.round(low)}`);
   console.log(`  ${''.padEnd(13)} dipakai: proyek kota ${Math.round(spent.town)}, barang kecil dan jamuan ${Math.round(spent.small)}, impian lain ${Math.round(spent.dream)} (${DREAM.map(q => q.done || '-').join(', ')})`);
 }
+module.exports = { run };
+if (require.main === module) {
 console.log('Tahun kedua dengan tujuan uang baru (ECONOMY.md 4)');
 run('biasa', 0.29, 0.8, 0.6, 1.15, 1);
 run('santai', 0.15, 0.5, 0.4, 1.1, 0.6);
 run('rajin', 0.4, 0.9, 0.7, 1.25, 1);
+}

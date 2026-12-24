@@ -72,20 +72,22 @@ function year(R, spend = 0.8, C = null) {
       crop = good * (15 + Math.min(d, 112) * 0.06) * SE.crop + green * SE.green,
       water = free * (190 + 3.4 * Math.min(d, 112)) * SE.sea, // memancing, mengait, dan pulau, makin jauh makin baik
       animal = [0, 45, 125, 190, 270, 310][L('AnimalHouse')] + [0, 50, 95, 170, 230, 290][L('SeaRoom')];
+    /* bintang (stars.js): harga rata-rata naik sekian; tempat di mesin dan rak dihitung per barang, jadi nilainya ikut naik */
+    const star = R.star ? R.star(d) : { land: 1, sea: 1, make: 1 };
     /* mengolah */
-    const raw = crop + animal,
-      slots = [0, 0, 90, 190, 260, 300][L('Workshop')], // senilai berapa koin yang muat di mesin sehari
+    const raw = (crop + animal) * star.land,
+      slots = [0, 0, 90, 190, 260, 300][L('Workshop')] * star.make, // senilai berapa koin yang muat di mesin sehari
       through = Math.min(raw * R.share, slots * (R.free ? 9 : 1)),
       pressed = through * (R.press - 1) * (L('Workshop') > 1),
-      aged = L('Hold') > 1 ? Math.min(through + pressed, R.free ? 1e9 : [0, 0, 150, 190, 230, 270][L('Hold')]) * (R.age - 1) : 0,
-      cook = [0, 40, 70, 105, 150, 170][L('Kitchen')],
+      aged = L('Hold') > 1 ? Math.min(through + pressed, R.free ? 1e9 : [0, 0, 150, 190, 230, 270][L('Hold')] * star.make) * (R.age - 1) : 0,
+      cook = [0, 40, 70, 105, 150, 170][L('Kitchen')] * star.make,
       make = pressed + aged + cook,
-      sold = raw + water + make,
+      sold = raw + water * star.sea + make,
       stall = L('Stall') ? Math.min(sold, R.free ? 1e9 : [0, 260, 420, 700, 900, 1200][L('Stall')]) * R.stall : 0;
     const inc = dive.coin + (sold + stall) * Math.min(1, 0.4 + 0.035 * d); // minggu pertama semuanya masih belajar
-    total.crop += crop;
-    total.water += water;
-    total.animal += animal;
+    total.crop += crop * star.land;
+    total.water += water * star.sea;
+    total.animal += animal * star.land;
     total.make += make;
     total.stall += stall;
     total.cave += dive.coin;

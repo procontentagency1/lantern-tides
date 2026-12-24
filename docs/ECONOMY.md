@@ -24,6 +24,7 @@
 | Gua dan bahannya | [CAVE.md](CAVE.md) |
 | Laut dan menyelam | [SEA.md](SEA.md) |
 | Proyek kota | Bagian 5 di bawah |
+| Bintang mutu | Bagian 6 di bawah |
 
 ## 3. Audit, 24 Desember 2026
 
@@ -180,3 +181,21 @@ Permintaan Ardy, 24 Desember 2026: *"wajib selalu pastikan intuitif dan mudah di
 
 - **Tidak ada yang memberi koin langsung.** Yang diberi waktu, tempat, dan kabar.
 - Dua proyek pertama dicoba dulu di rilis K1 sebelum sepuluh lainnya dibuat.
+
+## 6. Dihitung: bintang mutu
+
+`node docs/calc/stars.js`, 25 Desember 2026. Aturannya di [SYSTEMS.md](SYSTEMS.md) 5b. **Seberapa sering tiap bintang muncul masih tebakan;** yang diuji hanya harganya.
+
+**Harga usulan: perak +10%, emas +20%, ungu +40%.** *Menunggu kata Ardy, karena ini harga baru (dulu tertulis +25% dan +50%).*
+
+| Pemain biasa | Tahun pertama | Tingkat 5 pertama | Uang menganggur paling lama, tahun kedua | Pemain rajin: sisa di hari 168 |
+|---|---|---|---|---|
+| Tanpa bintang | 107 ribu | hari 88 | 3,8 hari | 7 ribu |
+| Harga Stardew (+25%, +50%, +100%) | 127 ribu | hari 80 | 9,6 hari | **118 ribu** |
+| Harga usulan, semua dijual | 115 ribu | hari 84 | 7,8 hari | 52 ribu |
+| **Harga usulan, sebagian dipakai** | 112 ribu | hari 86 | **3,8 hari** | 6 ribu |
+
+- **Harga Stardew terlalu tinggi untuk kita.** Pemain rajin menumpuk sekitar 118 ribu koin tanpa tujuan di akhir tahun kedua, masalah yang baru saja kita tutup.
+- **Harga kecil saja belum cukup.** Yang menutupnya: mulai musim dingin sekitar tiga dari sepuluh barang emas dan ungu **dipakai**, bukan dijual, untuk hadiah, festival, bangunan, dan proyek kota.
+- **Pemain rajin** paling lama 11,7 hari, tidak lebih buruk daripada tanpa bintang (13,2). Yang sangat teliti mengejar bintang mendapat 13% lebih banyak daripada yang tidak peduli, di bawah batas 20%.
+- **Belum dihitung:** harga bak dan bangunan tidak diubah, dan enam cara hidup belum dibandingkan dengan bintang. Diulang dengan `tests/play.js` di rilis C0 dan E6.

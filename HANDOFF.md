@@ -147,6 +147,7 @@ Prompts Ardy can paste into any AI:
 |---|---|
 | ~~Puffhen with coop for 350~~ (decided: 350, `docs/ECONOMY.md` 3.2). Tobi sells two scrap a day at most? Small weeds on the raft each morning? (`docs/BACKBONE.md`, 13) | 2b2, from step b on |
 | The Long Dark 15 years ago instead of 40, so that Tobi is about 35? (`docs/PEOPLE.md` 8) | F2 |
+| Prices of quality stars: +10 %, +20 %, +40 %? (`docs/ECONOMY.md` 6) | C0 |
 | Are the six ways to live right? (`docs/VARIETY.md`, 12) | 2b2, step d |
 | A small gift from where one spends the night? (`docs/FIELD.md`, 3) | Nothing now |
 | Is the toy `lab/flow.html` fun? What feels wrong? Then: the free garden in the sandbox (`docs/BUILDINGS.md`, 8) | 2b2 |
