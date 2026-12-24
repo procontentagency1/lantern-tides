@@ -68,7 +68,7 @@ Masalahnya ternyata nama, bukan jumlah: lambung juga disebut palka, dan ruang la
 - **Ruang laut:** terang, dengan jendela besar dan kolam ikan.
 - Ruangan custom di bawah air tetap boleh, karena itu ruangan pemain sendiri.
 - **The Deep bukan bagian rumah**, tetapi tempat yang dituju seperti gua. Rumah kedua di bawah air masuk Kotak ide ([SYSTEMS.md](SYSTEMS.md)).
-- **Tempat Teacup ❓:** Ardy menyetujui usul "ditambat di bawah rakit". Sesudah itu ditemukan rencana lama yang lebih baik: Teacup **digantung di bawah kapal dan diturunkan dari lambung** ([DESIGN.md](DESIGN.md) 4, "Di atas dan di bawah air"). Menunggu pilihan Ardy.
+- **Tempat Teacup ✔:** **digantung di bawah kapal, dan dimasuki lewat pintu bulat di lantai lambung** (Ardy, 24 Desember 2026, memilih rencana lama daripada usul "di bawah rakit"). Satu tangga untuk semua yang di bawah kapal ([DESIGN.md](DESIGN.md) 4, "Di atas dan di bawah air").
 
 ### 3.6 Jalan turun di gua terlalu halus ❓
 

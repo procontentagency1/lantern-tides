@@ -280,7 +280,7 @@ Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada ya
 - Awalnya terendam dan gelap. Tobi memompanya kering, lalu dua tempat bisa diisi. Tempat ketiga terbuka setelah lambung dipanjangkan.
 - Isinya: akuarium, kamar bawah laut, ruang pengawetan, gudang, atau ruang selam.
 - Jendela bulat di lambung kita sudah pas menjadi jendelanya. Saat kamu turun, air dibuka seperti potongan sehingga dalam laut terlihat.
-- Pintu selam dan Teacup ada di ujung tangga, jadi tidak pernah tertutup pilihan ruangan.
+- Teacup digantung di bawah kapal dan dimasuki lewat **pintu bulat di lantai lambung** (Ardy, 24 Desember 2026). Pintu selam ruang laut untuk berjalan ke kebun karang.
 
 **Rakit.** Sistem Halcyon cocok, dengan ukuran yang disesuaikan ([sketsa rakit dan palka](img/sketch-raft-hold.webp)).
 

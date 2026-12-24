@@ -32,6 +32,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Keputusan | Alasan |
 |---|---|
+| **Teacup digantung di bawah kapal, dimasuki lewat pintu bulat di lantai lambung.** Menggantikan usul "ditambat di bawah rakit" yang sempat disetujui | Ardy, 24 Desember 2026: "Di bawah kapal". Satu tangga untuk semua yang di bawah |
 | **Tiga tempat bawah air, satu nama masing-masing:** bawah rakit, lambung, ruang laut. Ruangan custom bawah air tetap boleh. Sikap kita: pembuat Stardew yang membuat versi berikutnya, intuitif dan tidak membanjiri ([RULES.md](RULES.md) A8) | Ardy, 24 Desember 2026: "Alhamdulillah saya setuju" |
 | **Semua aturan game di satu dokumen, [RULES.md](RULES.md).** Aturan kedalaman pindah dari DESIGN 1b ke sana | Ardy, 24 Desember 2026: dokumen rapi untuk aturan game, tidak tercecer |
 | **Tiap batas harga ditunjukkan seperti harga ikan sekarang;** selera pelabuhan cukup satu papan di tiap dermaga ([CLARITY.md](CLARITY.md) 3.4) | Ardy, 24 Desember 2026: "Setuju" |

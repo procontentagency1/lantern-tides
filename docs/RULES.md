@@ -60,7 +60,7 @@ Rinciannya di [CLARITY.md](CLARITY.md).
 | **Bawah rakit** | Bagian bawah rakit yang terbuka ke laut | – |
 | **Lambung** | Lantai sejuk dan gelap di dalam kapal: peti, rak, pengiriman | Palka, ruang pengawetan, gudang |
 | **Ruang laut** | Lantai paling bawah, jendela besar dan kolam ikan | Ruang kaca, akuarium, kamar bawah laut, ruang selam |
-| **Teacup** | Kapal selam kecil milik Kakek, diperbaiki Tobi | – |
+| **Teacup** | Kapal selam kecil milik Kakek, diperbaiki Tobi. Digantung di bawah kapal, dimasuki lewat pintu bulat di lantai lambung | – |
 | **Gua Dalam** | Gua 20 lantai, berjalan kaki | Tambang |
 | **The Deep** | Penyelaman tanpa dasar dengan Teacup. Bukan bagian rumah | Lantai 21–30 |
 | **Kartu jalan** | Profesi yang dipilih di Beacon Guild, ganti tiap musim | Kartu cara hidup |
