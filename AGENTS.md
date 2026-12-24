@@ -218,7 +218,7 @@ node tests/speed.js ../old     not a test: what a frame costs, beside another ve
 ## Git and publishing
 
 - `main` is what players get: GitHub Pages publishes it after each push (`.github/workflows/pages.yml`), only what `site/build.js` copies (the game and `lab/`), with a service worker that keeps it on the device. Finished, tested work only.
-- **Push only when Ardy says so.** (He has, on 23 December 2026, for the stages of the night plan in `HANDOFF.md`, each after the tests its size asks for, see Tests; a stage means the whole suite.) Short English subject lines, one subject per commit, `CHANGELOG.md` in the same commit.
+- **Ardy, 25 December 2026: every finished release of the stage he started goes to `main` at once,** after the tests its size asks for (`docs/ROADMAP.md`, 2). Work that belongs to no started stage: push only when Ardy says so. (He has, on 23 December 2026, for the stages of the night plan in `HANDOFF.md`, each after the tests its size asks for, see Tests; a stage means the whole suite.) Short English subject lines, one subject per commit, `CHANGELOG.md` in the same commit.
 - Never commit saves, personal details, keys, or `tests/out/`.
 - GitHub is the home of the game. The repository is public. The Claude artifact was only a preview.
 

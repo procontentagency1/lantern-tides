@@ -4,7 +4,7 @@
 
 Ditulis untuk AI yang membangun, dan bisa dibaca Ardy. Isi tiap sistem ada di dokumen rumahnya; di sini hanya **urutan, ukuran, dan kapan boleh lanjut**. Urutan lama di dokumen lain (bagian 9) sekarang menjadi langkah rinci di dalam tahap di bawah.
 
-**Tidak ada yang dibangun sampai Ardy berkata "mulai"** untuk tahap itu.
+**Tahap A dimulai 25 Desember 2026.** Tahap berikutnya dibangun sesudah Ardy berkata "mulai" untuk tahap itu.
 
 ## 1. Apa itu versi 1
 
@@ -32,7 +32,7 @@ Sama untuk semua tahap. Ini memperjelas [PLAN.md](PLAN.md), "Cara kerja".
 4. **Paling banyak satu hal besar baru per rilis.** Rilis kecil lebih baik daripada rilis besar.
 5. **Tes:** `node tests/run.js changed`, lalu `node tests/run.js` sebelum naik. Tes baru untuk yang baru. Simpanan lama dibuka di tiap rilis.
 6. **Dokumen ikut diperbarui** di rilis yang sama: rumah sistemnya, [OVERVIEW.md](OVERVIEW.md) kalau besar, dan status di bagian 4 di bawah.
-7. **Kerja di cabang.** Naik ke `main` (langsung live) **hanya kalau Ardy bilang**.
+7. **Tiap rilis yang lulus tes langsung naik ke `main`** (Ardy, 25 Desember 2026: "semua wajib langsung dipush ke main"). Dibangun di cabang, dites sesuai ukurannya ([AGENTS.md](../AGENTS.md), "Tests"), lalu dinaikkan. Harga baru dan kalimat yang menyentuh agama tetap menunggu Ardy.
 8. **Selesai artinya Ardy sudah memainkannya di HP** dan menjawab "lulus kalau".
 9. **Harga dan keseimbangan di game tidak diubah tanpa kata Ardy.** Angka baru diusulkan bersama hitungannya.
 10. **Kalimat warga:** sepuluh contoh per orang dinilai Ardy dulu, lalu sisanya ditulis dan diperiksa skrip. Kalimat yang menyentuh agama selalu dinilai Ardy.
@@ -52,7 +52,9 @@ Game di `main` sama dengan cabang kerja untuk kodenya. Ringkasnya ada di [OVERVI
 
 Ukuran: **S** satu rilis kecil, **M** dua sampai tiga rilis, **L** empat rilis atau lebih.
 
-### Tahap 0. Tiga percobaan kecil · S
+### Tahap 0. Tiga percobaan kecil · dilewati
+
+**Dilewati atas permintaan Ardy, 25 Desember 2026:** "Gausah kebun saya mau dengan segera langsung fokus eksekusi sampe game final". Pertanyaannya tetap dijawab di tahapnya sendiri: 0a di B1, 0b di D1, 0c di akhir tahap C. Tabel di bawah untuk diingat.
 
 *(keputusan saya, atas izin Ardy, 25 Desember 2026)* **Sebelum membangun dua belas tahap, buktikan dulu tiga hal yang menopang semuanya.** Semuanya di sandbox, boleh jelek gambarnya, dan boleh dibuang.
 
