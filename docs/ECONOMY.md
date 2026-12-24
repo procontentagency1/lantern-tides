@@ -29,7 +29,7 @@
 
 Dibahas satu per satu bersama Ardy. ❓ = belum diputuskan.
 
-### 3.1 Uang menumpuk di tahun kedua ❓
+### 3.1 Uang menumpuk di tahun kedua ✔ disetujui, dihitung di bagian 5
 
 **Yang terjadi:** semua bangunan selesai sekitar hari 113. Di akhir tahun kedua pemain biasa memegang **sekitar 115 ribu koin tanpa tujuan** (`node docs/calc/seasons.js`). Ini kelemahan Stardew yang sama.
 
@@ -72,7 +72,7 @@ Di game sekarang Cook sekitar setengah kali lebih banyak dari Grower, lewat bata
 
 ## 4. Arah dari Ardy: cari uang makin seru, tetapi uang tidak menumpuk
 
-**Permintaan Ardy, 24 Desember 2026:** *"tetap seru bisnis dan cari uang makin mudah, tapi uang tidak menumpuk terlalu cepat karena ada banyak yang bisa dibeli ... barang yang cuan tidak apa-apa, asal tidak cuma satu, ada level atau tier."* Usulan saya, menunggu Ardy. Angkanya dihitung sesudah arahnya disetujui.
+**Permintaan Ardy, 24 Desember 2026:** *"tetap seru bisnis dan cari uang makin mudah, tapi uang tidak menumpuk terlalu cepat karena ada banyak yang bisa dibeli ... barang yang cuan tidak apa-apa, asal tidak cuma satu, ada level atau tier."* **Disetujui Ardy, 24 Desember 2026**, bersama bentuk adegan hati ([PEOPLE.md](PEOPLE.md) 8). Hitungannya di bagian 5.
 
 ### Tangga cuan: empat anak tangga
 
@@ -116,3 +116,19 @@ Permintaan Ardy, 24 Desember 2026: *"wajib selalu pastikan intuitif dan mudah di
 3. **Kartu barang menyebut gunanya**, bukan angkanya: "sells well in Fernwick", "Nell wants this".
 4. **Barang baru paling banyak dua sekaligus**, datang bersama bangunannya ([BUILDINGS.md](BUILDINGS.md) 6b).
 5. **Ujinya:** pemain baru bisa menjawab "apa yang paling laku hari ini?" hanya dengan melihat label harga.
+
+## 5. Dihitung: tahun kedua dengan tujuan uang baru
+
+`node docs/calc/year2.js`. Dua belas proyek kota seharga 120 ribu, satu terbuka tiap minggu mulai hari 85 dan boleh dicicil; katalog musim, barang langka Moon Market, Auntie Ondo, dan jamuan; dua impian lain (cabang warung 15 ribu, kapal kecil kedua 25 ribu); pendapatan tahun kedua naik pelan karena anak tangga 4.
+
+| Pemain | Proyek kota selesai | Uang menganggur paling lama di tahun kedua | Sisa di hari 168 | Dulu, tanpa tujuan baru |
+|---|---|---|---|---|
+| **Biasa** | 11 dari 12, hari 116 sampai 163 | **3,9 hari pendapatan** | 7 ribu | 116 ribu |
+| **Santai** | 1, hari 164: masih menyelesaikan bangunan | 3,3 hari | 6 ribu | 4 ribu |
+| **Rajin** | 12, hari 104 sampai 168, dan dua impian lain | 11,2 hari, **sambil menabung untuk kapal kecil** | 8 ribu | 157 ribu |
+
+- **Masalah utamanya tertutup:** uang tidak lagi menumpuk ratusan ribu, dan pemain biasa tidak pernah memegang uang tanpa tujuan lebih dari empat hari.
+- **Pemain rajin** menabung sebelas hari untuk impian yang terlihat di stoples tabungan ([FARM.md](FARM.md) 8). Itu sengaja: impian boleh dicicil.
+- **Pemain santai** masih punya sebelas proyek untuk tahun ketiga.
+- **Tahun ketiga belum dihitung.** Sesudah dua belas proyek, pemain rajin perlu tujuan baru: lingkaran proyek kedua di wilayah lain, dan koleksi.
+- **Belum bisa dihitung:** aturan seperempat per tanaman (3.4), karena hitungannya belum memisahkan tanaman. Diperiksa sesudah `docs/calc/economy.js` diberi daftar tanaman.

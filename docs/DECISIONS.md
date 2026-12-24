@@ -34,6 +34,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Keputusan | Alasan |
 |---|---|
+| **Ekonomi: empat anak tangga cuan, pasar kenyang per jenis, banyak tujuan uang di tiap ukuran, dua belas proyek kota di tahun kedua; adegan hati di dalam dunia game; kalimat ditulis AI saat membuat game, dinilai Ardy** ([ECONOMY.md](ECONOMY.md) 4–5, [PEOPLE.md](PEOPLE.md) 8) | Ardy, 24 Desember 2026: "Iya setuju semua". Dihitung: `docs/calc/year2.js` |
 | **Orang dan hubungan naik ke 8** (disetujui Ardy, 24 Desember 2026; empat keputusan romansa masih terbuka): watak untuk sembilan belas orang lain, hati ke-10 mengubah dunia, berteman lewat kegiatan bersama, satu kabar kota tiap musim, bantuan sahabat, kartu orang dengan keinginan musim ini, paling banyak empat orang baru seminggu ([PEOPLE.md](PEOPLE.md) 8) | Ardy, 24 Desember 2026: naikkan skornya minimal 8 |
 | **Satu halaman ringkas untuk Ardy** ([OVERVIEW.md](OVERVIEW.md)): seluruh game sebagai satu hari dan satu tahun, tanpa aturan baru, diperbarui tiap keputusan besar | Ardy, 24 Desember 2026: "Setuju" |
 | **Wilayah dimatangkan di satu dokumen** (disetujui Ardy, 24 Desember 2026): janji, orang, titik selam, rahasia dan kuncinya tiap wilayah; Coral Mesas dan Moonglass Flats menjadi pulau kabut; Coralcourt cukup "studio kaca" ([REGIONS.md](REGIONS.md)) | Ardy, 24 Desember 2026: matangkan wilayah. Info wilayah tadinya tercecer di empat dokumen |
