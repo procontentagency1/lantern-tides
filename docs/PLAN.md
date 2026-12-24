@@ -749,6 +749,32 @@ Disetujui Ardy 24 Desember 2026, dengan pesan: tidak sembrono, dan mutunya tidak
 
 Gerakan yang mengubah cara bermain tetap lewat jalan panjang: rancangan disetujui Ardy, sandbox, tes lengkap dan simulasi, lalu dinilai di HP.
 
+### A0. Bangku animasi dan pemain manusiawi 🔨
+
+Lembar rilis pertama di [ROADMAP.md](ROADMAP.md). Alat kerja saja: **tidak ada yang berubah di game.** Isinya disetujui Ardy, 24 Desember 2026; menunggu kata "mulai".
+
+**1. Bangku animasi dan pemeriksa badan.** Isinya di tabel di atas. Lulus kalau ia menemukan sendiri kesalahan badan yang sengaja dipasang, dan semua gerakan yang sekarang sudah diperiksa.
+
+**2. Pemain manusiawi**, di `tests/play.js`. Orangnya: **pernah main Stardew, baru pertama kali membuka game ini.**
+
+| | |
+|---|---|
+| **Sudah ia kira sejak awal** | Menyiram pagi hari, menjual hasil, menabung untuk alat, memberi hadiah, tidur sebelum kemalaman, musim berganti |
+| **Belum ia tahu, sampai melihat atau diberi tahu** | Air surut, ikan segar lima ekor, halaman suar, siapa mengurus apa, tempat bahan. Ia hanya memakai yang pernah muncul di layarnya |
+| **Dugaan yang salah** | Membawa kebiasaan Stardew, misalnya mengira satu tanaman terbaik cukup ditanam terus. Dicatat berapa hari sampai ia sadar |
+| **Kebiasaan** | Penabung, pemboros yang membeli hiasan, atau yang setiap hari menemui orang kesukaannya |
+| **Salah dan lupa** | Lupa menyiram, salah beli benih, kemalaman di pulau |
+| **Bosan** | Beberapa hari sama tanpa hal baru: ia pindah kegiatan, dan harinya dicatat |
+| **Tidak teratur** | Bermain sebentar, berhenti, lalu lupa tadi sedang apa |
+
+- **Aturan biasa di dalam skrip, tanpa AI yang dipanggil saat berjalan**, jadi tidak ada biaya tiap kali. AI yang bermain dengan melihat layar ditolak Ardy: terlalu boros.
+- **Kebetulannya memakai nomor**, supaya permainan yang sama bisa diulang. Tiap gaya dimainkan beberapa kali, dan yang dilaporkan nilai tengah serta jangkauannya.
+- **Gaya lama yang serba untung tetap ada**, sebagai batas atas: seberapa kaya orang kalau bermain sempurna.
+- **Laporannya:** koin tiap hari, hari yang membosankan, yang tidak pernah ditemukan, dan yang lama disalahpahami.
+- **Batasnya:** seberapa sering orang lupa atau bosan hanyalah perkiraan, sampai dicocokkan dengan permainan Ardy. Ia tidak bisa menilai apakah game ini seru, dan tidak menggantikan uji pemain baru ([CLARITY.md](CLARITY.md) 5).
+
+Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda, nomor yang sama memberi permainan yang sama, dan lupa atau bosannya terlihat di laporan. **Selesai sebelum rilis A3**, karena harga diuji di sana.
+
 ### Beres-beres ✅
 
 **Selesai 23 Desember 2026.** Tabel barang pindah ke `js/items.js`; `js/hero.js` sengaja tetap satu berkas ([DECISIONS.md](DECISIONS.md)). Tes melukis satu dari empat gambar, dan yang gagal diulang sendirian di akhir.

@@ -35,6 +35,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Keputusan | Alasan |
 |---|---|
+| **Pemain simulasi dibuat manusiawi**: seperti orang yang pernah main Stardew dan baru membuka game ini; masuk A0 bersama bangku animasi ([PLAN.md](PLAN.md), A0). AI yang bermain dengan melihat layar **ditolak** | Ardy, 24 Desember 2026: cara kedua "terlalu boros", cukup seolah manusia yang pernah main Stardew |
 | *(keputusan saya, atas izin Ardy)* **Puffhen dan kandang 350; harga sea pea tetap, hasil kebun ikut pasar kenyang; Cook satu porsi tambahan sehari, panen berkilau Grower dua kali lebih sering** ([ECONOMY.md](ECONOMY.md) 3) | Ardy, 24 Desember 2026: "putuskan yang terbaik paling masuk akal menurutmu". Dibangun di rilis A3, diperiksa dengan `node tests/play.js` |
 | **Jalan ke versi 1** ([ROADMAP.md](ROADMAP.md)): dua belas tahap A sampai L, titik tinjau terbesar di akhir musim semi, keputusan Ardy dipetakan ke tahap yang membutuhkannya | Ardy, 24 Desember 2026: rencana bertahap yang lengkap untuk AI sampai versi 1 |
 | **Ekonomi: empat anak tangga cuan, pasar kenyang per jenis, banyak tujuan uang di tiap ukuran, dua belas proyek kota di tahun kedua; adegan hati di dalam dunia game; kalimat ditulis AI saat membuat game, dinilai Ardy** ([ECONOMY.md](ECONOMY.md) 4–5, [PEOPLE.md](PEOPLE.md) 8) | Ardy, 24 Desember 2026: "Iya setuju semua". Dihitung: `docs/calc/year2.js` |

@@ -62,7 +62,7 @@ Semua yang sudah ada menjadi mudah dipahami, sebelum ada yang baru.
 
 **Sudah diputuskan untuk A3** ([ECONOMY.md](ECONOMY.md) 3.2, 3.4, 3.6): Puffhen dan kandang 350, harga sea pea tetap dengan pasar kenyang untuk hasil kebun, Cook dan Grower digeser ke tengah. Diperiksa dengan `node tests/play.js` sebelum naik.
 
-**Alat kerja, disarankan sebelum A1 (A0):** bangku animasi dan pemeriksa badan ([PLAN.md](PLAN.md), "Cara kerja yang lebih cepat"). Disetujui Ardy 24 Desember 2026, belum dibangun, dan tadinya terlewat di dokumen ini. Tidak mengubah apa pun di game. Paling lambat selesai sebelum B, karena sejak itu hampir tiap rilis membawa gerakan baru. **Lulus kalau** ia menemukan sendiri kesalahan badan yang sengaja dipasang, dan gerakan yang sekarang sudah diperiksa semuanya.
+**A0, alat kerja, sebelum A1:** bangku animasi dengan pemeriksa badan, dan **pemain manusiawi** untuk simulasi: orang yang pernah main Stardew tetapi baru membuka game ini. Lembarnya di [PLAN.md](PLAN.md), "A0". Isinya disetujui Ardy, 24 Desember 2026; belum dibangun, dan tidak mengubah apa pun di game. Pemain manusiawi harus selesai sebelum A3, bangku animasi sebelum B.
 
 ### Tahap B. Rumah yang ditata sendiri · L
 
