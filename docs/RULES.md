@@ -129,14 +129,15 @@ Seperti Stardew: tiap toko adalah pekerjaan yang sudah dikenal (Ardy, 24 Desembe
 
 Rumah topiknya: [ECONOMY.md](ECONOMY.md).
 
-1. **Harga di game tidak diubah tanpa kata Ardy.**
+1. **Tiap perubahan harga punya hitungan, dicatat, dan dilaporkan ke Ardy** (sejak 25 Desember 2026 kita yang memutuskan).
 2. **Pengali kecil, dan tiap langkah punya tempat terbatas** ([BUILDINGS.md](BUILDINGS.md) 6b).
 3. **Tiap batas harga ditunjukkan seperti harga ikan sekarang:** seseorang mengatakannya sekali, terlihat di bendanya, dan ada tulisan kecil atau panah di samping harga ([CLARITY.md](CLARITY.md) 3.4).
 4. **Tiap tempat punya keluarga bahannya sendiri:** gua memberi batu, logam, dan permata; laut memberi ikan, kerang, mutiara, karang, dan kaca laut ([SEA.md](SEA.md) 1).
 5. **Koin per tenaga sama antara kegiatan yang memakai tenaga** (memancing, menyelam, gua), sehingga tidak ada satu jawaban terbaik.
 6. **Pasar kenyang, satu aturan untuk semua barang:** ikan 5 sejenis sehari ✅, hasil kebun 12 sejenis, olahan dan barang langka 5 sejenis dibayar penuh. Sesudah itu setengah ([ECONOMY.md](ECONOMY.md) 4).
 7. **Bintang mutu empat tingkat,** dan ikut dari bahan ke olahan ([SYSTEMS.md](SYSTEMS.md) 5b). Naiknya harga kecil; yang emas dan ungu lebih berguna daripada mahal ([ECONOMY.md](ECONOMY.md) 6).
-8. **Tidak ada bangkrut, utang berbunga, atau judi** ([SYSTEMS.md](SYSTEMS.md) 7).
+8. **Makanan tidak pernah busuk.** Memasak memakai isi tas dan kulkas sejak dapur pertama ([SYSTEMS.md](SYSTEMS.md) 7a).
+9. **Tidak ada bangkrut, utang berbunga, atau judi** ([SYSTEMS.md](SYSTEMS.md) 7).
 
 ## G. Musim, cuaca, dan kejutan
 
@@ -160,6 +161,8 @@ Rumah topiknya: [FOOD.md](FOOD.md).
 ## H. Menghias
 
 **Tujuh aturan menghias** ada di [CUSTOMIZE.md](CUSTOMIZE.md) 2. Yang terpenting: rupa dan kekuatan dipisah, dan tidak ada pilihan yang jelek.
+
+**Tiap tingkat bangunan membuka satu slot untuk bagian luarnya.** Slotnya langsung terisi bagian yang bagus, tiga pilihan pertama gratis, dan tingkat 1 pudar tetapi tetap indah ([CUSTOMIZE.md](CUSTOMIZE.md) 8b).
 
 ## I. Dunia, cerita, dan nilai
 

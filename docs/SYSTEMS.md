@@ -36,7 +36,7 @@ Nilai 0–10 dibanding Stardew. Ini penilaian saya dari membaca rancangan dan ko
 
 ## 2. Cerita: tiga minggu pertama
 
-Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah adalah **satu pertanyaan kecil hampir tiap hari** sebelum anak paus muncul.
+Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. **Ceritanya yang utuh ada di [STORY.md](STORY.md).** Yang ditambah adalah **satu pertanyaan kecil hampir tiap hari** sebelum anak paus muncul.
 
 | Hari | Yang terjadi | Pertanyaan yang tertinggal |
 |---|---|---|
@@ -187,7 +187,7 @@ Tidak ada cabang di tingkat 5 maupun 10. Isi barang besar dan barang puncak meny
 
 | Keluarga | Jumlah | Contoh |
 |---|---|---|
-| Penyimpanan | 6 | Peti besar, kotak benih, kotak es dapur |
+| Penyimpanan | 6 | Peti besar, kotak benih, kulkas kedua (yang pertama sudah ada, bagian 7a) |
 | Kebun | 11 | Kompos tiga jenis, penyiram tiga tingkat, para-para, orang-orangan |
 | Memancing | 10 | Umpan, umpan aroma, perangkap, pelampung |
 | Gua | 9 | Peledak, tungku kecil, penanda jalan |
@@ -203,7 +203,7 @@ Tidak ada cabang di tingkat 5 maupun 10. Isi barang besar dan barang puncak meny
 
 ## 5b. Bintang mutu: biasa, perak, emas, dan ungu
 
-**Rumah topik ini.** Arahnya disetujui Ardy, 25 Desember 2026 ("Oke setuju semua"): dibangun di tahap C, berlaku untuk panen, ikan, bahan liar, dan hasil hewan, tingkat keempat yang langka untuk tahun kedua, dan bahan berbintang menghasilkan olahan berbintang. Rinciannya usulan. Harganya di [ECONOMY.md](ECONOMY.md) 6.
+**Rumah topik ini.** Arahnya disetujui Ardy, 25 Desember 2026 ("Oke setuju semua"): dibangun di tahap C, berlaku untuk panen, ikan, bahan liar, dan hasil hewan, tingkat keempat yang langka untuk tahun kedua, dan bahan berbintang menghasilkan olahan berbintang. Rinciannya usulan. Harganya disetujui: +10%, +20%, +40%, di [ECONOMY.md](ECONOMY.md) 6.
 
 | Dari | Bintangnya naik karena | Terlihat di mana |
 |---|---|---|
@@ -293,7 +293,7 @@ Semua harga dihitung bersama di `docs/calc/farm.js`, dan belum diuji dengan berm
 
 ### Mesin olahan: enam, dan masing-masing paling baik untuk sesuatu
 
-**Pengali pemeras sekarang × 1,6**, dan rak lambung paling banyak × 1,4 ([BUILDINGS.md](BUILDINGS.md), 6b). **Angka stoples dan pemeras diganti** di [VARIETY.md](VARIETY.md), 2: pemeras yang mengalikan tanpa batas membuat semua orang menanam kembang kol.
+Angka stoples dan pemeras berasal dari [VARIETY.md](VARIETY.md) 2: pemeras yang mengalikan tanpa batas membuat semua orang menanam kembang kol.
 
 Menggantikan tiga belas mesin. Disetujui Ardy, dengan syarat seimbang.
 
@@ -302,17 +302,28 @@ Menggantikan tiga belas mesin. Disetujui Ardy, dengan syarat seimbang.
 | Mesin | Untuk | Kelebihannya | Usulan angka |
 |---|---|---|---|
 | **Pengaduk** | Telur dan susu: custard, mentega, yoghurt | Bahan masakan terbaik | Datang bersama Puffhen |
-| **Stoples** | Sayur dan buah: selai, acar | **Cepat.** Terbaik untuk panen murah | 1 malam, harga + 20 |
-| **Pemeras** | Jus, minyak, keju | **Lambat tetapi mahal.** Terbaik untuk panen mahal | 3 malam, harga × 1,9 |
+| **Stoples** | Sayur dan buah: selai, acar | **Cepat.** Terbaik untuk panen murah | 1 malam, harga + 26. **Yang pertama hari 13**, isi tiga |
+| **Pemeras** | Jus, minyak, keju | **Lambat tetapi mahal.** Terbaik untuk panen mahal | 3 malam, harga + 60%, paling banyak + 50 |
 | **Pengering** | Ikan asap, buah kering, teh | **Bekal:** tahan lama dan memberi tenaga untuk gua | 2 malam |
 | **Panci sabun** | Lendir, bunga | **Hadiah**, wanginya dari bungamu | 2 malam |
 | **Alat tenun** | Wol | **Gaya:** kain untuk baju dan perabot | 2 malam |
 
-- Titik imbang stoples dan pemeras ada di harga sekitar 67 koin, jadi pilihannya bergantung pada panennya.
-- Lima barang sekali isi, paling banyak dua mesin per ruangan (bengkel tiga). Mesin tidak pernah merusak isinya.
+- **Per buah** pemeras menang mulai harga sekitar 43 koin. **Per malam** stoples selalu menang, karena pemeras butuh tiga malam. Ini perlu ditimbang lagi saat pemeras dibangun (E1).
+- Lima barang sekali isi (stoples pertama tiga), paling banyak dua mesin per ruangan (bengkel tiga). Mesin tidak pernah merusak isinya.
 - Menjual mentah tetap berguna untuk uang cepat, dan yang mentah dipakai memasak, hadiah, dan pesanan.
 - Mesin kelewat tidak rugi: hasilnya menunggu.
 - **Dihitung sebelum dibangun:** tidak ada mesin yang untungnya per malam lebih dari satu setengah kali mesin lain pada panen yang cocok untuknya, dan olahan paling banyak sekitar sepertiga pendapatan.
+
+### Stoples pertama: hari 13
+
+*(disetujui Ardy, 25 Desember 2026: "Bismillah setuju semua". Rinciannya usulan.)*
+
+- **Rosa memberikannya di malam teh pertama,** bersama satu sendok selai untuk dicicipi. Tanpa koin dan tanpa bahan.
+- **Cara pakainya sama dengan pengaduk telur ✅** yang sudah dikenal sejak hari 10: masukkan, tidur, ambil besok. Karena itu ia hal kecil di kalender, bukan pelajaran baru.
+- **Isi tiga buah.** Boleh ditaruh di dapur, di geladak, atau di rakit. Warnanya mengikuti isinya, dan paginya tutupnya berbunyi "pop".
+- **Bengkel tingkat 2** membuka stoples berikutnya, dan semua stoples lalu berisi lima.
+- Pilihannya terasa sejak malam pertama: tiga Bubble radish dijual sekarang 96 koin, atau besok pagi 174. Hitungannya di [ECONOMY.md](ECONOMY.md) 6b.
+- **Lulus kalau** pemain tidur sambil menunggu isinya, dan mengisinya lagi tanpa disuruh.
 
 ### Penyederhanaan lain, disetujui Ardy
 
@@ -321,6 +332,31 @@ Menggantikan tiga belas mesin. Disetujui Ardy, dengan syarat seimbang.
 - **Tiga kartu upgrade:** yang murah, yang berguna, dan yang diimpikan. Sisanya di "See all".
 - **Tiap barang di tas menjawab satu hal:** "Good for: cooking, gift for Mira, sell 32."
 - **Kartu upgrade** menunjukkan gambar sebelum dan sesudah, bukan persen.
+
+## 7a. Menyimpan: kulkas dan peti
+
+**Rumah topik ini.** Disetujui Ardy, 25 Desember 2026 ("Bismillah setuju semua"). Rinciannya usulan. Dibangun di C0.
+
+| Kapan | Yang terbuka |
+|---|---|
+| Sekarang ✅ | Tas 16 tempat; peti, peti kecil, dan keranjang tanpa batas isi. Barang ditaruh satu jenis demi satu jenis, dan memasak hanya memakai isi tas |
+| **Dapur pertama diperbaiki** | **Kulkas.** Memasak memakai isi tas dan kulkas sekaligus |
+| **Rilis yang sama** | Tombol **Simpan yang sejenis** di kulkas dan tiap peti |
+| Hari 20, Lambung 1 | Semua peti di kapal tersambung ([BUILDINGS.md](BUILDINGS.md) 5) |
+| Dapur 3 | Memasak memakai isi semua peti |
+
+1. **Kulkas adalah satu benda di dapur,** muncul bersama kompor yang diperbaiki Tobi. Simpanan lama yang dapurnya sudah jadi langsung mendapatkannya, dan tidak ada barang yang dipindahkan sendiri.
+2. **Isinya semua yang bisa dimasak atau dimakan.** Tidak ada makanan yang busuk, di kulkas maupun di luar, jadi pemain tidak pernah rugi karena lupa.
+3. **Kartu masakan menghitung keduanya:** *"Potato 3: 1 in your bag, 2 in the fridge."* Yang dipakai dulu isi kulkas, supaya bekal di tas tidak habis diam-diam. Bintang terendah lebih dulu (bagian 5b).
+4. **Simpan yang sejenis** (*"Put in what matches"*): sekali ketuk, barang di tas yang jenisnya sudah ada di peti itu ikut masuk. Isi sabuk dan benda di tangan tidak pernah ikut. Sesudahnya tertulis apa yang masuk, dengan tombol **Undo**.
+5. **Sesudah peti tersambung,** tombol yang sama mengirim tiap barang ke peti yang berisi jenisnya, di mana pun petinya.
+6. Kalau tidak ada yang cocok, tombolnya redup, bukan hilang.
+
+**Belum beres:** Lambung 4 menjanjikan ikan "tetap segar" ([BUILDINGS.md](BUILDINGS.md)), padahal ikan memang tidak busuk. Gunanya harus dibuat jelas sebelum tingkat itu dibangun.
+
+**Beda dari Stardew:** di sana kulkas menunggu rumah diperbesar, dan peti lain tidak terbaca saat memasak. Di sini kulkas datang bersama dapur pertama.
+
+**Lulus kalau** pemain memasak tanpa bolak-balik ke peti, dan pulang dari pulau lalu merapikan tasnya dalam beberapa detik.
 
 ## 7b. Bisnis: satu tangga, dari meja lipat sampai cabang
 
@@ -358,7 +394,7 @@ Menggantikan tiga belas mesin. Disetujui Ardy, dengan syarat seimbang.
 
 ### Membangun kota
 
-Dua belas proyek, satu ditawarkan pada satu waktu, dibayar sedikit demi sedikit tanpa batas hari. Daftarnya di [ECONOMY.md](ECONOMY.md) 5.
+Lima proyek, satu sesudah tiap suar, dibayar kebanyakan dengan bahan, sedikit demi sedikit tanpa batas hari. Daftarnya di [ECONOMY.md](ECONOMY.md) 5.
 
 ## 8. Kucing Kakek, Pip, dan pet
 

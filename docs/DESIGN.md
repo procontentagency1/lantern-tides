@@ -327,7 +327,7 @@ Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada ya
 | **Rumah kaca** | Menanam, menyiram, memanen | Tong air menggratiskan siraman, letak bak, pembuat benih | Tumbuhnya tanaman | ✅ dasar |
 | **Bengkel** | Membuat perabot dan mesin | Tiga mesin olahan pilihan | Isi mesin yang selesai | ✅ kerajinan |
 | **Perpustakaan** | Membaca, membuka peta, merangkai catatan Kakek | Koleksi yang dipajang di rak membuka cerita baru | Satu buku petunjuk per hari | ✅ baca dan peta, 🔨 koleksi |
-| **Gudang** | Menata peti | **Isi semua peti terbaca di dapur dan bengkel**, jadi bahan tidak perlu dibawa | Kiriman masuk | ✅ peti, 🔨 terhubung |
+| **Gudang** | Menata peti | **Isi semua peti terbaca di dapur dan bengkel**, jadi bahan tidak perlu dibawa | Kiriman masuk | ✅ peti, 🔨 terhubung dan kulkas ([SYSTEMS.md](SYSTEMS.md) 7a) |
 | **Kamar tamu** | Mengobrol, bermain papan bersama tamu | Perabot kesukaan tamu membuatnya lebih betah dan membantu lebih banyak | Cerita dan permintaan tamu | 🔨 |
 | **Beranda pancing** | Mancing dari kursi, memasang jaring | Pengasap ikan | Isi jaring | 🔨 |
 | **Pojok hewan** | Main dan melatih trik | Mainan menentukan trik | Tingkah pet | 🔨 |
@@ -342,7 +342,7 @@ Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada ya
 
 #### Tiga level tiap ruangan 🔨
 
-**Diganti** oleh lima tingkat tiap bangunan di [BUILDINGS.md](BUILDINGS.md). *Bigger, Better, New* di [BUILD.md](BUILD.md) 6b juga sudah diganti. Dapur level 2 yang sudah dibangun tetap.
+**Diganti** oleh lima tingkat tiap bangunan di [BUILDINGS.md](BUILDINGS.md). *Bigger, Better, New* di [BUILD.md](BUILD.md) 6b juga sudah diganti. Dapur level 2 yang sudah dibangun tetap. **Pilihan A atau B di level 3 ikut diganti:** semua keunggulannya boleh dimiliki lewat tingkatnya, dan yang dipilih pemain sekarang rupanya ([CUSTOMIZE.md](CUSTOMIZE.md) 8b). A atau B tinggal ada di Refit.
 
 Disetujui Ardy, 23 Desember 2026. Versi 2 pernah punya tiga tingkat yang hanya soal membayar Tobi, dan itu dihapus. Sekarang kembali dengan syarat aturan 7.2: tiap level mengubah cara bermain, dan bedanya terlihat.
 
@@ -366,7 +366,7 @@ Disetujui Ardy, 23 Desember 2026. Versi 2 pernah punya tiga tingkat yang hanya s
 - **Hiasan pemain tidak pernah berubah.** Naik level hanya menambah benda baru; wallpaper, lantai, dan letak perabot tetap. Kalau tempat benda baru terisi, perabot itu digeser, bukan dihapus.
 - **Makin luas dari dalam:** lebar 440 → 490 → 540 (gudang 300 → 335 → 370). Angkanya usulan, dinilai di HP bersama dapur level 2: di level 3 kamera mungkin harus mengikuti pemain.
 - **Yang bertambah punya wujud**, bukan lantai kosong: sudut oven, ceruk baca, teras kaca. Ruangannya memanjang ke sisi yang jauh dari pintu, jadi semua perabot tetap di tempatnya.
-- **Dari luar ukurannya tetap**, hanya bentuknya yang berubah: cerobong oven, tong hujan, lalu balkon, jendela menonjol, atau atap baru di level 3. Susunan kapal tidak terganggu.
+- **Dari luar ukurannya tetap**, hanya bentuknya yang berubah. Susunan kapal tidak terganggu. Yang berubah dipilih pemain lewat satu slot tiap tingkat ([CUSTOMIZE.md](CUSTOMIZE.md) 8b), menggantikan cerobong, tong, dan balkon yang ditentukan game.
 - **Cara melukis:** satu lukisan terlebar tiap ruangan, dan level di bawahnya menampilkan sebagian. Kalau tiap level lebih indah dilukis sendiri, lukis sendiri.
 - Ruangan tambahan (kamar tamu, beranda, palka) mendapat tabelnya sendiri saat dibangun.
 
@@ -545,7 +545,7 @@ Jumlahnya dicapai bertahap.
 
 - **Lumora**, planet laut dengan bulan pucat raksasa bernama **Ama**.
 - **Wayfin**, paus raksasa lembut yang dulu menuntun kapal. Jalur lentera adalah jalur mereka.
-- **The Long Dark**, badai 15 tahun lalu saat semua suar padam (dulu tertulis 40 tahun; diganti supaya Tobi, Salma, dan Marisol, yang sudah dewasa malam itu, tidak menjadi terlalu tua, *menunggu dibaca Ardy*). Sesudahnya kota-kota menjauh. Masa itu disebut **the Quiet**.
+- **The Long Dark**, badai 15 tahun lalu saat semua suar padam (dulu tertulis 40 tahun; diganti supaya Tobi, Salma, dan Marisol, yang sudah dewasa malam itu, tidak menjadi terlalu tua). Sesudahnya kota-kota menjauh. Masa itu disebut **the Quiet**.
 - **Tidefolk**, bangsa pemalu yang hidup di laut dan darat, penjaga lagu Wayfin. Mereka diperlihatkan pelan-pelan: bayangan, jejak kaki basah, seorang anak, baru desanya.
 - **Kota sepi, bukan kota mati.** Semua bisa dikunjungi sejak awal dan tetap cerah. Suar membuatnya ramai lagi.
 - **Tidak ada sihir atau hantu.** Semua keajaiban adalah makhluk atau alam. Surat Kakek ditulis semasa hidup.
@@ -574,7 +574,7 @@ Ditambah yang belum dibangun: **Saltmarrow** dengan menara badai **Spireback**, 
 | **Lantern Harbor** | Toko, warung malam, museum | Hutan Gullrest: menebang, jamur, sarang | Karang dangkal, untuk belajar menyelam | Bengkel lama Kakek di bawah dermaga |
 | **The Breakwater** | Suar, pandai besi | Tebing angin dan **Gua Dalam** | Celah penuh kepiting | Teluk Hush |
 | **Fernwick** | Penjahit, penggilingan, studio kaca | Teras teh dan hutan bambu, serangga malam | Padang lamun | Rumah kaca yang terlupakan |
-| **Saltmarrow** | Laboratorium, bengkel mesin | Kuburan kapal saat air surut | Bangkai kapal pertama Kakek | Ruang radio Spireback |
+| **Saltmarrow** | Laboratorium, bengkel mesin | Kuburan kapal saat air surut | Bangkai kapal lama Kakek | Ruang radio Spireback |
 | **Kelp Cathedral** | Desa Tidefolk | Lorong kelp yang disusuri dengan berjalan | Laut dalam bersama Teacup | Panggung lagu Wayfin |
 
 Totalnya **20 tempat utama**, ditambah Coral Mesas, Moonglass Flats, Shell Islet, dan Moonwell. Aturannya:
@@ -603,6 +603,8 @@ Empat kota terlihat sejak awal. Hanya Kelp Cathedral yang tersembunyi.
 2. Tiap halaman meminta 3–4 barang dari kegiatan berbeda.
 3. Halaman selesai berarti **sesuatu di dunia pulih**, dan satu kenangan Kakek terbuka.
 4. Tiga halaman selesai berarti suar siap dinyalakan.
+5. *(disetujui Ardy, 25 Desember 2026: progres lebih mirip Stardew)* **Halaman semua suar terlihat sejak Logbook dibuka, dan boleh diisi lebih awal,** seperti Community Center. Jadi ada alasan menyimpan permata yang ditemukan di musim semi. **Suarnya tetap menyala berurutan,** karena ceritanya berurutan. Barang yang belum pernah dilihat tampil sebagai bayangan dan petunjuk tempat, bukan nama.
+6. **Tiga yang bisa dikejar.** Logbook selalu menawarkan satu untuk rumah, satu untuk suar, dan satu untuk warga atau petualangan. Pemain memilih satu untuk ★ di layar ([RULES.md](RULES.md)). **Kalender di [BACKBONE.md](BACKBONE.md) 2 tetap berlaku:** ia mengatur kapan hal baru dikenalkan, dan tiga ini mengisi hari di antaranya.
 
 | Halaman suar pertama | Yang diminta | Yang pulih |
 |---|---|---|
@@ -673,17 +675,19 @@ Ide Ardy, 23 Desember 2026: Stardew tidak membosankan karena tiap pemain punya s
 
 ### Cerita: "Love lets go"
 
+**Rumah cerita utama sejak 25 Desember 2026: [STORY.md](STORY.md).** Di sana ceritanya utuh: apa yang sebenarnya terjadi, hubungannya dengan rumahmu, dan akhirnya. Di bawah hanya ringkasannya.
+
 Kamu membesarkan anak paus yang dititipkan Kakek Wren, dan menyalakan suar yang menuntun keluarganya pulang.
 
 | Suar | Yang terjadi | Pertanyaan yang membuat penasaran |
 |---|---|---|
 | **1 · Breakwater** | Anak paus ditemukan di teluk Hush, dengan pesan Kakek: "Look after her for me." | Kenapa Kakek begitu peduli pada paus ini? |
-| **2 · Fernwick** | Orang Fernwick bilang Kakek meninggalkan keluarganya. Tobi mengaku masih marah. Trill, anak Tidefolk, ditolong | Benarkah Kakek pergi begitu saja? |
-| **3 · Saltmarrow** | Jurnal di kapal pertama Kakek: induk paus mati menyelamatkannya, dan ia berjanji mengantar anaknya pulang | Siapa yang masih ingat lagunya? |
-| **4 · Kelp Cathedral** | Anak paus menuntun kapal menembus kabut. Tidefolk memperlihatkan desanya, dan Hum mengajarkan lagu Wayfin | Kenapa semua suar padam malam itu? |
-| **5 · Serikat Suar, Lantern Harbor** | Badai besar. Anak paus terdampar, dan seisi pelabuhan menemaninya semalaman. Vale mengaku dialah penyebabnya, lalu dimaafkan | Bisakah kamu melepasnya? |
-| **Moonwell** | Mesin kapal mati dan Tobi menariknya, seperti dulu Kakek menarik Tobi. Keluarga paus datang | – |
-| **Sesudahnya** | Esok paginya anak paus menyapa di mulut pelabuhan. Game berlanjut tanpa batas | – |
+| **2 · Fernwick** | Orang Fernwick bilang Kakek meninggalkan keluarganya, dan **itu keluargamu**. Lima belas ikat kayu untuk ibumu, Hazel, tidak pernah dikirim | Kalau ia menyiapkan kamar untuk Ibu, kenapa ia tidak pernah datang? |
+| **3 · Saltmarrow** | Jurnal di kapal lama Kakek berhenti sebelum badai musim dingin lalu. Halaman terakhirnya disimpan Captain Brandt: induk paus melindungi kapalnya, dan rumah kapal ini dibangun untuk kalian | Maukah Ibu datang? |
+| **4 · Kelp Cathedral** | Anak paus menuntun kapal menembus kabut. Tidefolk memperlihatkan desanya, dan anak paus mengingat nada yang hilang. Arsip menunjukkan kenapa semua suar padam | Beranikah kamu menyalakan suar terakhir? |
+| **5 · Serikat Suar, Lantern Harbor** | Badai besar. Anak paus terdampar, seisi pelabuhan mengoper ember di dermaga bersamamu, dan rumahmu menyala di sebelahnya ([STORY.md](STORY.md) 4). Ibu datang. Vale mengaku, dimaafkan, dan menyalakan lampu terakhir | Bisakah kamu melepasnya? |
+| **Moonwell** | Mesin kapal mati dan Tobi menariknya, seperti dulu Kakek menarik Tobi. Semua lampu rumahmu menyala, dan keluarga paus menjawab | – |
+| **Sesudahnya** | Makan malam di meja panjang. Paginya anak paus menyapa di mulut pelabuhan, dan ia kembali tiap musim. Game berlanjut tanpa batas | – |
 
 **Yang saya tingkatkan:**
 1. **Suar terakhir terlihat sejak menit pertama**, tepat di atas rumahmu. Halcyon menaruhnya di tempat terjauh.

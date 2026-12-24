@@ -6,6 +6,14 @@
 
 ## Now
 
+- **25 December 2026: A5 joins stage A, an easier way ashore** (`docs/PLAN.md`, "A5"): a larger gangplank that no longer fights with the helm for the finger. The fourth sample is the reference for A4: fewer flowers at the left, prettier boxes.
+- **25 December 2026: A4 joins stage A, a boat one can read** (`docs/PLAN.md`, "A4"): a mailbox with a flag, a selling box one can see, fewer vines, a paler town while aboard. Ardy judged the sample picture: larger boxes, flowers stay but cover nothing. It is built after A3 and goes live on its own. Also agreed: all beacon pages visible from the start (C6c) and the first music (C9).
+- **25 December 2026, plan only: five town projects, one after each beacon**, instead of twelve in the second year; six dreams for the house take their place as a goal for coins (`docs/ECONOMY.md` 5, `docs/calc/year2.js`). The storm night moves to the quay and is played, not watched (`docs/STORY.md` 4). What is expansive waits for a DLC or update (`docs/ROADMAP.md` 8).
+- **25 December 2026, plan only: the main story is whole** (`docs/STORY.md`, agreed with Ardy in its direction): Wren built the houseboat for his own family and never dared to knock; the player finishes it. It mends four holes in the old story. Act 1 belongs to stage C. The line that mentions Wren’s death is shown to Ardy first.
+- **25 December 2026: a stronger model writes the sheets and checks every release before `main`** (`AGENTS.md`, "Who builds, who checks"). The sheet of stage B is written (`docs/PLAN.md`, "Tahap B"); stage B waits until Ardy has played stage A live and says "mulai", and stops once after B1.
+- **25 December 2026: Ardy trusts us with prices, names, The Deep, pictures, dialogue, and the depth of people.** Decide, write it down, report at the end of the stage. Marriage and faith still wait for Ardy (`AGENTS.md`, "Who builds, who checks"). This replaces "Ardy decides prices" below. Every stage goes live and then stops until Ardy has played it and says "mulai".
+- **25 December 2026, plan only: storage, the first jar, star prices** (agreed by Ardy). Fridge with the first kitchen and one button that stows what matches: C0 (`docs/SYSTEMS.md` 7a). The first jar on day 13, from Rosa: C4 (`docs/SYSTEMS.md` 7, counted by `docs/calc/jar.js`). Stars sell for +10, +20, +40 %.
+- **25 December 2026, plan only: every building level opens one slot for its outside** (Ardy’s idea, agreed): colour, roof and chimney, windows and door, ornament; level 1 is faded but still beautiful. `docs/CUSTOMIZE.md` 8b. The kitchen comes first, sandbox only (C8), and Ardy judges it before the other buildings (E4).
 - **25 December 2026: Ardy started stage A** (A0, A1, A2, A3; `docs/ROADMAP.md` 4, sheets in `docs/PLAN.md`). Stage 0 is skipped at his wish. Each release goes to `main` once its tests pass. **This replaces every "waits for mulai" below, for stage A only.** Next: A0, then A1.
 - **25 December 2026: the first summer has a calendar, days 22 to 42** (`docs/BACKBONE.md` 2, agreed with Ardy). Rule from Ardy: outline now, details when a stage is built.
 - **25 December 2026: the plan was audited again and repaired** (documents only, no game code; branch `claude/project-thread-9t5cya`, not merged). New: `docs/FOOD.md` (22 wild things, 52 dishes, Rosa's tea house), a **stage 0 with three small trials before anything large** (`docs/ROADMAP.md` 4), days with two good things (`docs/SEASONS.md` 3), the first beacon and the calf on day 18 (`docs/DESIGN.md` 8), one market rule and six town projects (`docs/ECONOMY.md`), a temptation on every cave floor (`docs/CAVE.md` 3). Agreed with Ardy one by one: rich content, but one thing at a time (`docs/BACKBONE.md` 2, the table by season): one business ladder, 3 weapons and a torpedo for the Teacup, 6 rings, 5 pets, skills without choices, fuel only for Turbo, tool inserts gone. **Never cut anything before explaining it to Ardy.** **Ardy has not read it yet**; above all The Long Dark, now 15 years ago instead of 40. What makes Stardew hard to put down, in Ardy's words and ours: `docs/LESSONS.md` 2. Next: Ardy says "mulai" for stage 0. This replaces "start with stage A" below.
@@ -134,7 +142,7 @@ Prompts Ardy can paste into any AI:
 
 - Writes casual Indonesian, often from the phone, often with a screenshot. Several short messages can belong to one thought.
 - Looks closely. Has caught a neck, a shoulder, a nodding head, and leaves that grew from nothing. Look for such things first: does every part join something? Does it move like a body?
-- **Nothing of the new plans is built until Ardy says "mulai"** (again on 24 December 2026: only document).
+- **Every stage goes live, then waits until Ardy has played it and says "mulai"** (25 December 2026). Within a stage: no questions, except the one stop after B1.
 - **When Ardy compares with Stardew, they mean the whole newest plan**, not the game as it is. Read `docs/LESSONS.md` before proposing or comparing.
 - Prefers one honest number or picture over a promise. Wants to know what was not checked.
 - Asks for ideas "dulu" when nothing should be changed yet.
@@ -146,8 +154,6 @@ Prompts Ardy can paste into any AI:
 | Question | Blocks |
 |---|---|
 | ~~Puffhen with coop for 350~~ (decided: 350, `docs/ECONOMY.md` 3.2). Tobi sells two scrap a day at most? Small weeds on the raft each morning? (`docs/BACKBONE.md`, 13) | 2b2, from step b on |
-| The Long Dark 15 years ago instead of 40, so that Tobi is about 35? (`docs/PEOPLE.md` 8) | F2 |
-| Prices of quality stars: +10 %, +20 %, +40 %? (`docs/ECONOMY.md` 6) | C0 |
 | Are the six ways to live right? (`docs/VARIETY.md`, 12) | 2b2, step d |
 | A small gift from where one spends the night? (`docs/FIELD.md`, 3) | Nothing now |
 | Is the toy `lab/flow.html` fun? What feels wrong? Then: the free garden in the sandbox (`docs/BUILDINGS.md`, 8) | 2b2 |

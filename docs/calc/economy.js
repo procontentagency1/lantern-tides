@@ -81,7 +81,7 @@ function year(R, spend = 0.8, C = null) {
       pressed = through * (R.press - 1) * (L('Workshop') > 1),
       aged = L('Hold') > 1 ? Math.min(through + pressed, R.free ? 1e9 : [0, 0, 150, 190, 230, 270][L('Hold')] * star.make) * (R.age - 1) : 0,
       cook = [0, 40, 70, 105, 150, 170][L('Kitchen')] * star.make,
-      make = pressed + aged + cook,
+      make = pressed + aged + cook + (R.jar ? R.jar(d) * star.make : 0), // stoples pertama (jar.js)
       sold = raw + water * star.sea + make,
       stall = L('Stall') ? Math.min(sold, R.free ? 1e9 : [0, 260, 420, 700, 900, 1200][L('Stall')]) * R.stall : 0;
     const inc = dive.coin + (sold + stall) * Math.min(1, 0.4 + 0.035 * d); // minggu pertama semuanya masih belajar

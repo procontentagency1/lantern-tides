@@ -1,0 +1,207 @@
+# Cerita utama: rumah yang pintunya terbuka
+
+**Disetujui arahnya oleh Ardy, 25 Desember 2026:** keluarga yang ditinggalkan Kakek adalah keluarga pemain; akhirnya bahagia; dan ceritanya *"sangat sangat relevan juga dengan aspek membangun kapal kita. Buat ini pixar level story!"* Rincian di bawah kami yang menulis atas kepercayaan Ardy, dan boleh diubah kapan saja. **Belum ada yang dibangun**, kecuali yang bertanda ✅.
+
+Berkas ini **rumah cerita utama**. Kalau dokumen lain berbeda soal cerita, berkas ini yang berlaku. Watak tiap orang tetap di [PEOPLE.md](PEOPLE.md).
+
+## 1. Intinya
+
+> **Kakek membangun rumah untuk keluarganya, tetapi tidak pernah berani mengetuk pintu mereka. Kamu menyelesaikan rumah itu, satu ruangan demi satu ruangan, sampai semua orang yang ia sayangi duduk di meja yang sama. Lalu kamu belajar hal yang tidak sempat ia pelajari: membuka pintu, dan membiarkan yang kamu sayangi pergi dan pulang sendiri.**
+
+- **Temanya:** *rumah itu tempat yang pintunya terbuka dari dua sisi.* "Love lets go" tetap, dan sekarang punya pasangan: *and leaves a light on.*
+- **Yang kamu inginkan:** menyelesaikan logbook Kakek dan menyalakan suar.
+- **Yang sebenarnya kamu butuhkan:** keluargamu utuh lagi, dan berani melepas.
+- **Gambar pertama:** satu kursi, satu cangkir ✅ di gubuk Kakek. **Gambar terakhir:** meja panjang yang tumpah dari rumahmu ke dermaga, dan kursinya tidak cukup.
+
+**Kenapa rumah dan cerita menjadi satu hal.** Di banyak game, membangun rumah dan mengikuti cerita adalah dua kegiatan. Di sini **rumah kapal itu sendiri permintaan maaf Kakek yang belum selesai.** Tiap kali kamu membangun, kamu melanjutkan kalimatnya.
+
+## 2. Yang sebenarnya terjadi
+
+Pemain mengetahuinya sedikit demi sedikit. Penulis harus tahu semuanya sejak awal.
+
+**Dulu.** Lima suar dinyalakan berurutan tiap malam. Lampu Lantern Harbor lebih dulu, yang lain menjawab. Jalur cahaya itu juga jalan pulang para Wayfin, paus besar yang menuntun kapal. Kakek Wren tinggal di Fernwick bersama putrinya, **Hazel**, ibumu, dan kamu yang masih kecil.
+
+**The Long Dark, 15 tahun lalu.** Vale, waktu itu juru tulis muda, menandatangani satu lembar: *lampu pelabuhan tidak dinyalakan satu malam, untuk menghemat minyak.* Langitnya tenang. Aturannya: kalau lampu pelabuhan gelap, suar lain ikut istirahat. Tengah malam badai datang. Badai itu memecahkan lampu-lampu suar, dan tiga hari laut tanpa cahaya.
+
+**Malam itu Kakek pergi menolong.** Ia menarik pulang sebelas orang, Tobi yang terakhir ✅. Hazel menunggu tiga malam di dermaga Fernwick sambil memangku kamu yang tertidur, tanpa tahu ayahnya masih hidup. Kakek pulang, minum air, lalu berangkat lagi mencari yang lain. Hazel berkata satu kalimat: *"You found everybody but us."* Lalu ia membawamu pindah jauh ke hulu sungai, tempat laut tidak terlihat.
+
+**Keduanya salah paham.** Hazel mengira ayahnya memilih laut. Kakek mengira putrinya tidak ingin bertemu lagi. Tidak ada yang jahat, dan tidak ada yang mengetuk.
+
+**Lima belas tahun sunyi.** Lampu suar tidak bisa diperbaiki satu kota sendirian: kacanya dari Fernwick, besinya dari Breakwater, mesinnya dari Saltmarrow, lagunya dari Tidefolk. Tanpa cahaya, orang berhenti berlayar; tanpa berlayar, tidak ada yang bisa membawa semuanya ke satu tempat. **Karena itu butuh rumah yang bisa berlayar**, dan karena itu harus kamu.
+
+**Yang Kakek lakukan.** Ia menebang kayu untuk semua orang dan menaruhnya malam-malam ✅, karena memberi mudah baginya dan bicara tidak. Dan ia membangun **kapal rumah**, dengan pensil biru, untuk tiga orang.
+
+**Musim dingin lalu.** Dari kapal lamanya, yang ia pakai supaya rumah itu tidak ikut terancam, Kakek menemukan induk Wayfin dan bayinya, tersesat karena tidak ada suar. Badai lagi. Lentera kecil Kakek satu-satunya cahaya di laut, jadi induk itu mendekat, dan tubuhnya menahan ombak untuk kapal itu. Ia tidak selamat. Kapalnya tenggelam di Saltmarrow. Kakek dan Captain Brandt membawa bayinya ke teluk Hush, dan Tidefolk berjanji menjaganya diam-diam. Kakek sakit karena dinginnya laut. Ia menulis surat untukmu ✅ dan satu halaman terakhir, lalu meninggal dengan tenang di rumah Brandt sebelum musim semi.
+
+**Hari pertama permainan** adalah pagi sesudah surat itu sampai kepadamu.
+
+## 3. Rumahmu menceritakannya
+
+| Yang sudah ada di game ✅ | Artinya nanti |
+|---|---|
+| Rencana kapal dengan pensil biru di dinding Tobi, "a small heart where the stove goes" | Rencana itu tidak lengkap: tepinya terlipat ke dalam. Terbuka selipat demi selipat |
+| **Anak tangga ketiga** yang longgar "for as long as you can remember", dan nuri yang terus berkata "Mind the third step!" | Kakek membuatnya longgar seperti tangga rumah lama di Fernwick, supaya Hazel mengenalinya |
+| Satu kursi, satu cangkir di gubuk | Kakek tidak pernah menyiapkan tempat untuk tamu. Kamu yang melakukannya |
+| "Knock first" di pot Pip | Kakek menulisnya untuk orang lain, dan ia sendiri tidak pernah bisa |
+| Bayangan besar di bawah kapal, hari 1 | Keluarga anak paus, yang sudah lama mencari |
+| Lampu di sepanjang rakit | Cahaya terakhir yang mereka ikuti |
+
+**Rencana pensil biru.** Tergantung di ruang peta kapalmu sesudah Tobi memberikannya. Ada empat lipatan:
+
+| Lipatan | Terbuka saat | Yang terlihat |
+|---|---|---|
+| 1 | Dapur menyala ✅ | Dapur, dengan hati kecil |
+| 2 | Suar pertama | Kamar kecil dengan tempat tidur pendek. Di sampingnya tinggi badan seorang anak, umur tujuh. **Itu kamu** |
+| 3 | Suar kedua | Kamar dengan jendela ke timur. Tulisannya: *"H. likes the morning."* |
+| 4 | Suar ketiga | Meja panjang. Enam belas kursi, dan satu kalimat: *"If they come."* |
+
+- **Tobi menggambar rumahmu yang sebenarnya di atasnya**, dengan pensil merah: tiap ruangan yang kamu bangun, di tempat kamu menaruhnya. Di akhir cerita, biru dan merah menjadi satu gambar yang hanya dimiliki permainanmu.
+- **Rencana itu tidak pernah menyuruh.** Tidak ada susunan yang benar, tidak ada ruangan yang wajib ditiru, tidak ada hadiah karena mengikutinya ([RULES.md](RULES.md) B). Kakek salah tentang satu hal yang ia rencanakan sendirian, dan itu bagian dari ceritanya.
+
+**Penumpang** ([DESIGN.md](DESIGN.md) 5) adalah latihannya: tiap tamu membutuhkan tempat, tinggal sebentar, meninggalkan satu benda, lalu pulang. Rumahmu penuh oleh orang yang pernah kamu lepas.
+
+## 4. Perjalanannya
+
+Satu babak satu suar. Tiap babak menjawab satu pertanyaan dan membuka yang berikutnya. Tiga utas selalu bergerak bersama: **rumah, anak paus, keluarga.**
+
+### Babak 1. Kursi kedua · musim semi, sampai hari 18
+- **Rumah:** kapal yang dingin menjadi rumah yang berasap ✅. Orang pertama yang mampir duduk di kursi kedua, yang kamu buat atau beli.
+- **Keluarga:** Penny mengantar kartu pendek dari Ibu, sekitar seminggu sekali. Ia bertanya apakah kamu makan. Ia tidak pernah bertanya tentang laut. Kartu ketiga: *"Does the third step still squeak?"*
+- **Suar:** Pell mengulang satu hal yang mengganggunya 15 tahun: *"They say the oil ran out. My tank was full."*
+- **Akhir babak:** suar menyala. Di teluk Hush ada anak paus, dan tulisan Kakek: *"Look after her for me. She is waiting for her family. I know how that is."* Kamu memberinya nama.
+- **Pertanyaan:** *Kenapa Kakek tahu rasanya?*
+
+### Babak 2. Lima belas ikat · musim panas, sampai hari 41
+- **Hari 28, surut terjauh:** bengkel lama Kakek di bawah dermaga terlihat. Di dalamnya kayu, lima belas ikat, satu tiap musim dingin, dan semuanya bertuliskan satu nama: *Hazel*. Nama ibumu.
+- **Hari 29:** Nell ingin pulang, dan butuh tempat tidur di rumahmu. Penumpang pertama. Ia bercerita di geladak malam-malam tentang gadis yang menunggu di dermaga.
+- **Fernwick:** orang bilang Wren meninggalkan keluarganya. Rumah lamamu masih ada, kosong. Tangganya berderit di anak tangga ketiga. Rumah kaca yang terlupakan di belakangnya milik Hazel.
+- **Tobi marah:** *"He found me. Nobody asked who waited."* Ia baru tahu malam itu berapa harga pertolongannya.
+- **Anak paus** menirukan peluitmu, dan mulai tidur di bayangan rakit.
+- **Akhir babak:** suar Fernwick. Lipatan ketiga. Kakek menyiapkan kamar untuk Ibu.
+- **Pertanyaan:** *Kalau ia menyiapkan kamar, kenapa ia tidak pernah datang?*
+
+### Babak 3. Halaman terakhir · musim gugur
+- **Kapal lama Kakek** di dasar Saltmarrow. Jurnalnya berhenti sebelum badai: *"She has a little one with her. I shall show them home."*
+- **Brandt** menyimpan halaman terakhir, dan menunggu orang yang bertanya dengan duduk dulu.
+- **Halaman itu:** isinya di bagian 6.
+- **Kamu mengirimkannya kepada Ibu** lewat Penny. **Tidak ada balasan.** Kartu mingguannya berhenti.
+- **Ini titik terendah cerita,** dan game tidak menghukum: malam itu Salma datang membawa panci, Tobi membawa kursi buatannya, dan tidak ada yang bertanya. Rumahmu yang menghibur.
+- **Akhir babak:** suar Saltmarrow. Lipatan keempat, meja panjang.
+- **Pertanyaan:** *Maukah ia datang? Dan siapa yang tahu jalan pulang anak paus?*
+
+### Babak 4. Lagu yang kurang satu nada · musim dingin
+- **Anak paus** sekarang sepanjang rakit, dan menuntun kapal menembus kabut. Tidefolk menunjukkan desanya. Merekalah yang dulu menjawab lentera Pip ✅ dan bernyanyi di bawah tebing ✅ supaya bayi itu tidak takut.
+- **Hum** lupa satu nada. Anak paus mengingatnya.
+- **Lagunya dinyanyikan dari rumah.** Keluarga paus hanya datang ke cahaya yang menyala dan suara yang mereka kenal. Kalau ia ikut lagu itu, ia akan pergi.
+- **Edda dan Percy** menemukan satu lembar di arsip: *"Lamp, harbour, off, one night. Reason: oil."* Tanda tangannya V.
+- **Akhir babak:** suar keempat. Kamu tahu kapan ia harus dilepas: malam suar terakhir menyala.
+- **Pertanyaan:** *Beranikah kamu menyalakannya?*
+
+### Babak 5. Rumah yang penuh · musim semi tahun kedua
+
+*(diubah 25 Desember 2026: Ardy meminta pendekatan lain kalau adegannya terlalu sulit. Versi lama, dengan semua orang bekerja di dalam susunan rumahmu, ada di [ROADMAP.md](ROADMAP.md) 8.)* **Kerumunannya di dermaga, bukan di dalam rumahmu.** Dermaga rata, tempatnya tetap, dan sudah bisa memuat warga ✅ (pasar malam). Rumahmu tertambat di sebelahnya dan terlihat seperti yang kamu susun.
+
+1. **Badai seperti dulu.** Anak paus terdampar di air dangkal tepat di samping dermaga, dan kulitnya tidak boleh kering sampai pasang pagi.
+2. **Barisan ember.** Warga berdiri berjajar di dermaga dan mengoper ember. **Kamu yang memegangnya:** isi, bawa, siram, dengan ketukan yang sama seperti menyiram kebun. Tidak bisa gagal. Rumahmu ikut menolong di belakang: jendelanya menyala, cerobong dapurnya berasap, dan kalau kamu punya Kincir, **airnya mengalir lewat satu talang ke paus**. Tobi melangkah naik ke rumahmu untuk mengambil selimut, tanpa berpikir.
+3. **Tengah malam, perahu pos.** Seseorang turun membawa lentera. Tangga dermaga itu buatan Kakek juga, dan ia **melangkahi anak tangga ketiga tanpa melihat.** Ibu mengambil ember dari tanganmu. *"You're holding it too high."* Tidak ada pidato.
+4. **Vale mengaku**, basah kuyup, di barisan ember. Yang lama diam adalah Pell. Lalu ia memberi Vale embernya. Paginya **Vale yang diminta menyalakan lampu terakhir.**
+5. **Moonwell.** Mesinmu mati, dan Tobi menarikmu dengan tali, seperti dulu Kakek menariknya. Laut gelap. Lalu **semua jendela dan lampu rumahmu menyala**, satu per satu, dalam susunan yang kamu buat sendiri. Dari jauh, sesuatu menjawab.
+6. **Kamu melepasnya.** Satu tombol, dan game menunggu selama yang kamu mau. Ibu berdiri di sebelahmu. *"He never learned this part."*
+7. **Meja panjang.** Rumahmu tidak cukup untuk semua orang, jadi mejanya tumpah ke dermaga. Tiap orang membawa kursinya sendiri dari rumah, dan ada yang duduk di anak tangga ketiga.
+
+**Dibuat sebagai adegan pendek yang terpisah,** masing-masing bisa diuji sendiri: 1 dan 2 dimainkan, 3 dan 4 paling banyak tiga orang bicara, 5 hanya cahaya, 6 hanya tiga sosok, 7 pesta di dermaga.
+
+| Yang dibutuhkan | Sudah ada? |
+|---|---|
+| Warga berkumpul di dermaga | ✅ pasar malam |
+| Kartu bicara dan pilihan jawaban | ✅ `STORY.play` |
+| Mengisi dan menyiram | ✅ gerakan menyiram |
+| Rumah dengan jendela sesuai susunan | ✅ |
+| Hujan, angin, badai | Dibuat di C dan G untuk cuaca biasa |
+| Anak paus | Dibuat di C6, tumbuh sesudahnya |
+| **Mengoper ember**, Hazel, tangga dermaga, lagu | **Baru** |
+
+**Yang hilang:** orang tidak terlihat sibuk di dalam ruanganmu. **Yang didapat:** pemain mengerjakan adegannya sendiri, bukan menontonnya, dan adegannya tidak bisa rusak karena susunan rumah yang aneh.
+
+### Sesudahnya
+- **Paginya** ia muncul di mulut pelabuhan, menirukan peluitmu, dengan nada yang benar. **Ia datang tiap pergantian musim**, dan tahun berikutnya tidak sendirian. Dilepas tidak sama dengan hilang.
+- **Ibu tinggal di pelabuhan**, dan punya tempat di rumahmu kalau kamu membuatkannya. Ia membuka lagi rumah kaca di Fernwick. Hubungan kalian baru mulai, dan punya adegannya sendiri.
+- **Rencana biru dan merah** dibingkai. Di sudutnya ada tulisan baru dari Tobi: *"Finished. Hm. For now."*
+- Game berlanjut tanpa batas.
+
+## 5. Yang ditanam, dan kapan dipetik
+
+Pemain harus bisa berkata "oh, ternyata itu dari dulu". **Tidak ada kejutan tanpa tanaman.**
+
+| Ditanam | Dipetik |
+|---|---|
+| Anak tangga ketiga: minggu 1, nuri ✅, kartu Ibu, rumah Fernwick | Ibu melangkahinya di malam badai |
+| "My tank was full," Pell, sekitar hari 15 | Lembar arsip, musim dingin |
+| Formulir Percy yang lucu, "Fire, one, small" ✅ | Bentuk formulir yang sama memadamkan suar. Yang dulu lucu jadi sedih |
+| Vale mengingatkan semua orang soal hal kecil yang aman | Ia pernah mengabaikan satu hal kecil |
+| Sembilan ikat kayu ✅ | Lima belas ikat untuk satu nama |
+| Tobi tidak mau naik kapal ✅ | Naik tanpa sadar karena ada yang perlu ditolong |
+| Air di talang dan menyiram kebun tiap pagi | Air untuk paus |
+| Satu kursi ✅ | Meja panjang |
+| Bayangan besar hari 1 ✅ | Keluarga yang menjawab di Moonwell |
+
+## 6. Tiga adegan contoh
+
+Dalam game semuanya bahasa Inggris, paling panjang 90 huruf sebaris, dan perasaan tidak pernah dijelaskan.
+
+**Lima belas ikat, hari 28**
+> *Bundles of wood, all the way to the back. The knots are his.*
+> *One name on every one of them. Not a name from this town.*
+> *Hazel.*
+> *You count them twice. Fifteen. The oldest has moss on it.*
+> *Jawaban:* "That is my mother's name." · *(say nothing)*
+
+**Halaman terakhir, musim gugur**
+> *"I am good at leaving wood at doors. I was never any good at knocking."*
+> *"I thought: when the house is finished, I will ask them. So I never finished it."*
+> *"Do not wait for the last plank. Put a chair out. W."*
+
+**Malam badai**
+> *A lantern on the ladder. One step. Two. She steps over the third without looking.*
+> **Hazel:** "You're holding it too high. Give me that."
+> *She takes the bucket. Her hands know what to do.*
+> **Tobi:** "Ma'am. It was me he went back for."
+> **Hazel:** "I know. Pass the next one."
+
+## 7. Aturan penulisannya
+
+1. **Satu adegan: satu keinginan, satu perbuatan, satu gambar yang diingat.** Kalau gambarnya dihapus dan ceritanya masih jalan, gambarnya belum tepat.
+2. **Tunjukkan lewat benda dan rumah,** bukan penjelasan. Yang terpenting diucapkan orang adalah hal sehari-hari.
+3. **Lucu dan sedih bergantian** di adegan yang sama.
+4. **Tiap kesedihan dijawab oleh sesuatu yang hangat** pada hari yang sama. Tidak ada tokoh jahat, dan semua orang punya alasan yang bisa dipahami.
+5. **Bertahap.** Paling banyak satu adegan cerita utama sehari; di antaranya ada hari-hari biasa. Semuanya terbuka karena yang sudah kamu lakukan, dan tidak ada yang terlewat.
+6. **Tidak ada cerita yang mensyaratkan susunan, bangunan mahal, atau gaya main tertentu.** Bangunanmu mengubah *bagaimana* adegannya terlihat, bukan *apakah* ia terjadi. Tanpa talang ada ember; tanpa kamar tamu ada kasur di ruangan mana pun.
+7. **Adegan bisa dilewati** dan dibaca ulang di Logbook.
+8. **Kematian Kakek** disebut sekali dengan tenang di minggu pertama, supaya tidak menjadi teka-teki yang salah. Tidak ada pemakaman, doa, atau hantu di layar tanpa keputusan Ardy. **Kalimat yang menyebutnya ditunjukkan ke Ardy dulu.**
+
+## 8. Perbandingan jujur dengan Stardew
+
+| Kaca | Stardew | Di sini | Nilai |
+|---|---|---|---|
+| **Cerita utama** | Surat kakek, lalu memilih Community Center atau Joja. Sederhana, dan memang sengaja tipis | Satu misteri, satu keluarga, satu yang dilepas | Bisa melebihi, **baru di atas kertas** |
+| **Cerita dan rumah menyatu** | Rumah membesar tanpa hubungan dengan cerita | Rumahmu adalah ceritanya, dan muncul di adegan akhir seperti susunanmu | Bisa melebihi, **baru di atas kertas** |
+| **Kisah warga** | Banyak adegan yang sudah jadi, dan diingat orang bertahun-tahun | Satu adegan hati untuk empat orang ✅; sisanya rencana | **Di bawah** |
+| **Bebas dari cerita** | Boleh diabaikan sepenuhnya | Harus sama. Risiko terbesar cerita yang kuat: terasa memaksa | Setara kalau aturan 5 dan 6 dijaga |
+
+**"Setingkat Pixar" adalah sasaran, bukan klaim.** Yang bisa dibuat di kertas adalah kerangkanya: keinginan, kebutuhan, tanaman dan petikan, gambar pertama dan terakhir. Yang membuat orang menangis adalah waktu, gerak, dan musik, dan itu hanya bisa dinilai saat dimainkan.
+
+**Yang paling mungkin gagal:** terlalu sedih untuk game cozy; anak paus tidak cukup sering ditemui untuk disayangi ([DESIGN.md](DESIGN.md) 8); pemain menebak semuanya di musim panas. Untuk yang ketiga: tidak apa-apa. Yang ditunggu bukan jawabannya, tetapi apakah Ibu datang.
+
+## 9. Kapan dibangun
+
+| Tahap | Bagian cerita |
+|---|---|
+| **C** | Babak 1: kematian Kakek disebut dengan tenang, kartu dari Ibu, kursi kedua, tangki Pell, rencana biru dengan dua lipatan, teluk Hush (C6). **Dinilai Ardy bersama musim semi pertama** |
+| **E, F** | Pensil merah Tobi mengikuti bangunanmu. Petunjuk Vale dan Percy |
+| **G** | Babak 2 |
+| **I** | Babak 3 |
+| **J** | Babak 4 dan 5 |
+
+**Yang baru dan ada biayanya:** satu orang, Hazel (badan, sekitar 80 kalimat, sesudah tamat adegannya sendiri), bagian dalam satu rumah kosong di Fernwick, rencana biru yang digambar dari susunan rumahmu, dan malam badai. Malam badai tetap adegan terbesar, tetapi sekarang sebesar satu festival: kerumunannya di dermaga dan sebagian besar alatnya sudah ada (babak 5). Mengoper ember dicoba dulu di awal tahap J.
+
+**Yang berubah di game yang sudah ada:** hampir tidak ada. Kalimat Marisol dan Edda tentang Kakek mendapat satu tambahan, dan tidak ada yang perlu dibongkar.

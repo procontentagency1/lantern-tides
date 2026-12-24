@@ -52,9 +52,9 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 | 8 | **Kincir** dengan satu tong dan tiga talang: mengurus tiga bak, sisanya masih disiram tangan | Ya |
 | 9 | Hujan pertama: mengisi tong yang baru dipasang. Rosa memanggilmu berteduh, dan **rumah teh** terbuka ([FOOD.md](FOOD.md) 4) | Tidak |
 | 10 | **Puffhen.** Ini juga rumah hewan tingkat 1; dulu tertulis dua kali dengan hari berbeda | Ya |
-| 11 | Lomba mancing | Tidak, memancing sudah dikenal |
+| 11 | Lomba mancing. **Tali kelp dan kerang** bisa digantung di bawah rakit | Tidak, memancing sudah dikenal, dan talinya cukup ditarik |
 | 12 | **Kapak tembaga** | Ya |
-| 13 | Angin pertama. Malam teh pertama | Tidak |
+| 13 | Angin pertama. Malam teh pertama, dan Rosa memberi **stoples selai** ([SYSTEMS.md](SYSTEMS.md) 7) | Tidak, cara pakainya sama dengan pengaduk hari 10 |
 | 14 | Flower Festival saja | Festival |
 | 15 | **Kapal lebih panjang, lalu berlayar ke Breakwater.** Satu momen | Ya |
 | 16 | Hari tenang. Beacon Guild menawarkan **kartu jalan**, boleh ditunda | Tidak |
@@ -81,7 +81,7 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 | 23 | Memilih impian ([VARIETY.md](VARIETY.md) 4) | Tidak |
 | 24 | **Kedai**, mulai dari meja lipat ([SYSTEMS.md](SYSTEMS.md) 7b) | Ya |
 | 26 | **Menyelam** di karang dangkal mulut pelabuhan ([SEA.md](SEA.md) 3) | Ya |
-| 28 | Moon Market. Surut terjauh: bengkel lama Kakek terlihat di bawah dermaga | Tidak |
+| 28 | Moon Market. Surut terjauh: bengkel lama Kakek terlihat di bawah dermaga, dan di dalamnya lima belas ikat kayu untuk satu nama ([STORY.md](STORY.md) 4) | Tidak |
 | 29 | **Fernwick.** Nell minta diantar pulang. Ada yang bilang Kakek meninggalkan keluarganya | Ya |
 | 30 | Museum Edda. Penyuka Stardew sudah paham gunanya | Tidak |
 | 31 | **Ruangan custom** ([BUILDINGS.md](BUILDINGS.md) 2) | Ya |
@@ -109,7 +109,7 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 | **Musim panas** | Hari demi harinya di atas: impian, kedai, menyelam, Fernwick, museum, ruangan custom, Turbo. Juga Crafting, penyu dan anak bebek | Dapur, kebun, rakit kedua |
 | **Musim gugur** | Kuburan kapal, barang rusak, cincin, Exploring, landak | Kedai 3, gua lantai 11 sampai 20, bangunan tingkat 3 |
 | **Musim dingin** | Teacup dan torpedo, The Deep, Tidefolk, kelinci | Rumah kaca, bengkel, orang |
-| **Tahun kedua** | Pegawai, cabang kedai, proyek kota | Bangunan tingkat 4 dan 5, keahlian tingkat tinggi |
+| **Tahun kedua** | Pegawai, cabang kedai dan impian rumah lain ([ECONOMY.md](ECONOMY.md) 5) | Bangunan tingkat 4 dan 5, keahlian tingkat tinggi |
 
 **Empat kesamaan, supaya yang banyak tetap mudah:** semua alat dan senjata naik di Bram · semua yang menempel di rumah naik di Tobi · makhluk sekeluarga bergerak mirip · hanya satu tujuan yang tampil di layar.
 

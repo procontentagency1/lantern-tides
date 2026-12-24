@@ -28,7 +28,7 @@ for (const [name, P] of Object.entries(PRICES)) {
       top = Object.entries(q.Y.at).filter(([k]) => /5$/.test(k)).map(([, d]) => d);
     q.y1 = sum(1, 84);
     q.first = Math.min(...top);
-    console.log(`  ${who.padEnd(7)} tahun 1 ${Math.round(q.y1 / 1000)} ribu | tahun 2 ${Math.round(sum(85, 168) / 1000)} ribu | tingkat 5 pertama hari ${q.first} | proyek kota ${q.town}/12, terakhir hari ${q.townAt.at(-1)} | menganggur ${q.idle.toFixed(1)} hari (hari ${q.idleDay}) | sisa h168 ${Math.round(q.end)}`);
+    console.log(`  ${who.padEnd(7)} tahun 1 ${Math.round(q.y1 / 1000)} ribu | tahun 2 ${Math.round(sum(85, 168) / 1000)} ribu | tingkat 5 pertama hari ${q.first} | proyek kota ${q.town}/5, terakhir hari ${q.townAt.at(-1)} | menganggur ${q.idle.toFixed(1)} hari (hari ${q.idleDay}) | sisa h168 ${Math.round(q.end)}`);
     if (name === 'usulan' && who === 'biasa') {
       check(q.first > 84, 'tingkat 5 tetap milik tahun kedua');
       check(q.idle <= 5, 'uang tidak menganggur lebih dari lima hari');

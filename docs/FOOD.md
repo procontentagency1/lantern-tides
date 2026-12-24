@@ -107,7 +107,7 @@ Resep yang belum dikenal tampak sebagai bayangan bentuknya di buku masak, dengan
 
 ### Malam teh, sekali seminggu
 
-Hari ke-6, 13, dan 20 tiap musim: rumah teh buka sampai malam, sekitar delapan warga datang, dan yang jarang bertemu duduk semeja. Ini padanan malam Jumat di Saloon. Mulai hari 13, dan tidak ada yang harus dilakukan di sana.
+Hari ke-6, 13, dan 20 tiap musim: rumah teh buka sampai malam, sekitar delapan warga datang, dan yang jarang bertemu duduk semeja. Ini padanan malam Jumat di Saloon. Mulai hari 13, dan tidak ada yang harus dilakukan di sana. Di malam pertama Rosa memberimu stoples selai ([SYSTEMS.md](SYSTEMS.md) 7).
 
 ### Hujan dan badai
 
