@@ -40,12 +40,14 @@ Dilihat dari samping, sekitar dua layar HP: beberapa pijakan, tangga, genangan, 
 
 **Satu aturan: air selalu mencari jalan ke bawah.** Dasar tiap lantai tergenang, dan satu batu menyumbat lubangnya. Pecahkan, airnya surut berputar, dan tangganya terlihat.
 
-**Tiga tanda, dan semuanya terlihat tanpa suara:**
-1. Batu di sekitarnya **lebih gelap karena basah**.
-2. **Lumutnya condong** ke arah lubang.
-3. **Tetesannya jatuh lebih cepat** di dekatnya, dan bunyinya makin nyaring.
+**Satu tanda utama, disetujui Ardy, 24 Desember 2026 ([CLARITY.md](CLARITY.md) 3.6):**
+1. **Tetesan air** jatuh dari langit-langit tepat ke batu yang benar. Ada genangan kecil yang berkilau di sekitarnya, dan bunyi *tik... tik...*. Harus jelas di layar HP.
+2. **Batu yang lebih gelap dan lumut yang condong tetap ada, sebagai bonus** untuk yang jeli, terutama di lantai gelap tempat tetesan tidak terlihat.
+3. **Tidak pernah buntu, seperti Stardew:** tiap batu yang pecah membuat air surut sedikit dan tetesan makin jelas. Sesudah sekitar lima batu, lubangnya terlihat sendiri.
+4. **Dikenalkan satu kalimat** di lantai pertama, dari Bram atau catatan Kakek: *"Water always knows the way down."*
+5. Kalau terlalu mudah saat dicoba, beberapa lantai mendapat dua tempat menetes, dan hanya satu yang benar.
 
-Tiga batu basah, satu yang benar. Batu biasa kadang jebol juga, jadi keberuntungan tetap ada.
+*Tabel di bawah dihitung dengan rencana tiga tanda yang lama. Dihitung ulang saat dibangun; dengan jaminan lima batu, asal pukul paling banyak sekitar lima batu.*
 
 | Cara main | Batu sampai jalan turun | Lima lantai |
 |---|---|---|

@@ -8,6 +8,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Rencana lama | Artinya dulu | Sekarang | Kenapa |
 |---|---|---|---|
+| **Tiga tanda jalan turun di gua yang sama pentingnya** ([CAVE.md](CAVE.md) 3) | Batu lebih gelap, lumut condong, dan tetesan lebih cepat | **Diganti:** satu tanda utama, tetesan air, dan jaminan tidak buntu | Terlalu halus untuk layar HP |
 | **Nama ganda untuk tempat yang sama:** palka, ruang kaca, akuarium, kamar bawah laut, ruang selam, kincir angin, kincir air | Dokumen dari waktu yang berbeda memberi nama yang berbeda | **Satu nama** tiap tempat ([RULES.md](RULES.md), nama resmi) | Pembaca mengira ada tujuh tempat, padahal tiga |
 | **Cabang keahlian di tingkat 5** ([SYSTEMS.md](SYSTEMS.md) 4, [VARIETY.md](VARIETY.md) 3) | Pilih satu dari dua keunggulan, misalnya Tiller atau Rancher | **Dihapus.** Kartu jalan di Beacon Guild menjadi profesinya | Isinya sama dengan kartu jalan |
 | **"Pasang hari ini" sebagai keberuntungan** ([SYSTEMS.md](SYSTEMS.md) 9) | Tiap pagi laut tenang, murah hati, atau ramai, dan itu diam-diam mengubah hasil hari | **Diganti** oleh air surut atau tinggi yang terlihat ([SEASONS.md](SEASONS.md) 3) | Tidak terlihat, dan kata *pasang* dipakai untuk dua hal |
@@ -32,6 +33,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Keputusan | Alasan |
 |---|---|
+| **Gua: satu tanda jalan turun yang jelas, yaitu tetesan air.** Batu gelap dan lumut menjadi bonus. Jalan turun muncul sendiri sesudah sekitar lima batu ([CAVE.md](CAVE.md) 3) | Ardy, 24 Desember 2026: "Setuju". Tiga tanda halus tidak terbaca di HP |
 | **Teacup digantung di bawah kapal, dimasuki lewat pintu bulat di lantai lambung.** Menggantikan usul "ditambat di bawah rakit" yang sempat disetujui | Ardy, 24 Desember 2026: "Di bawah kapal". Satu tangga untuk semua yang di bawah |
 | **Tiga tempat bawah air, satu nama masing-masing:** bawah rakit, lambung, ruang laut. Ruangan custom bawah air tetap boleh. Sikap kita: pembuat Stardew yang membuat versi berikutnya, intuitif dan tidak membanjiri ([RULES.md](RULES.md) A8) | Ardy, 24 Desember 2026: "Alhamdulillah saya setuju" |
 | **Semua aturan game di satu dokumen, [RULES.md](RULES.md).** Aturan kedalaman pindah dari DESIGN 1b ke sana | Ardy, 24 Desember 2026: dokumen rapi untuk aturan game, tidak tercecer |

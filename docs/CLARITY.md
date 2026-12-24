@@ -70,13 +70,9 @@ Masalahnya ternyata nama, bukan jumlah: lambung juga disebut palka, dan ruang la
 - **The Deep bukan bagian rumah**, tetapi tempat yang dituju seperti gua. Rumah kedua di bawah air masuk Kotak ide ([SYSTEMS.md](SYSTEMS.md)).
 - **Tempat Teacup ✔:** **digantung di bawah kapal, dan dimasuki lewat pintu bulat di lantai lambung** (Ardy, 24 Desember 2026, memilih rencana lama daripada usul "di bawah rakit"). Satu tangga untuk semua yang di bawah kapal ([DESIGN.md](DESIGN.md) 4, "Di atas dan di bawah air").
 
-### 3.6 Jalan turun di gua terlalu halus ❓
+### 3.6 Jalan turun di gua ✔ diputuskan
 
-Batu yang lebih gelap, lumut yang condong, dan tetesan yang lebih cepat ([CAVE.md](CAVE.md)). Di layar HP, ketiganya mungkin tidak terlihat.
-
-**Stardew:** tangga muncul saat batu dipecah. Kadang harus mencari, tetapi tangganya jelas.
-
-**Usul:** **satu tanda yang jelas**, yaitu batu yang meneteskan air. Lumut dan bunyi menjadi bonus untuk yang jeli. Kalau pemain lama tidak menemukannya, tetesannya makin terlihat sendiri.
+Dulu tiga tanda halus (batu lebih gelap, lumut condong, tetesan lebih cepat), yang mungkin tidak terlihat di layar HP. Stardew memakai tangga acak yang tidak pernah buntu: mudah dipahami, tetapi tanpa keahlian. **Disetujui Ardy, 24 Desember 2026:** satu tanda jelas berupa tetesan air ke batu yang benar, dua tanda lain menjadi bonus, dan jalan turun muncul sendiri sesudah sekitar lima batu ([CAVE.md](CAVE.md) 3).
 
 ### 3.7 Cuaca: banyak akibat ❓
 

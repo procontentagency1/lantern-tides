@@ -50,7 +50,8 @@ Rinciannya di [CLARITY.md](CLARITY.md).
 6. **Tidak ada yang tersembunyi.** Tidak ada keberuntungan tersembunyi, dan tiap perubahan harga terlihat (bagian F).
 7. **Dua gerakan untuk semuanya:** seret untuk menaruh, ketuk untuk memakai ([BUILDINGS.md](BUILDINGS.md) 9).
 8. **Tiap kartu barang menyebut asalnya, gunanya, dan tempat mendapatkannya.**
-9. **Hal yang rumit datang saat dibutuhkan.** Contohnya, tenaga kincir yang terbagi baru terasa di tingkat 3.
+9. **Tidak pernah buntu.** Tiap teka-teki punya jalan keluar yang muncul sendiri, seperti jalan turun gua sesudah sekitar lima batu ([CAVE.md](CAVE.md) 3).
+10. **Hal yang rumit datang saat dibutuhkan.** Contohnya, tenaga kincir yang terbagi baru terasa di tingkat 3.
 
 ### Nama resmi
 
