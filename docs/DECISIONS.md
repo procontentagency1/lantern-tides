@@ -6,6 +6,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| **Membangun sesukamu:** rakit adalah lantai kosong, bak dan kandang ditaruh satu per satu, rumah dan kapal bertambah luas ([BUILD.md](BUILD.md)) | Ardy, 24 Desember 2026: "Iya itu maksud saya". Rincian dan angkanya usulan |
 | **Ditolak:** aturan memberi dan menyukai untuk kapal dan rakit ([HOUSE.md](HOUSE.md)) | Ardy, 24 Desember 2026: bonus antartetangga terasa seperti template dan tidak fleksibel. Yang ia minta: **leluasa mengotak-atik kebun, kapal, dan rumah utama sendiri**, seperti keseruan utama Stardew |
 | *(usulan lama saya, ditolak di atas)* Satu aturan untuk kapal dan rakit | Ardy membolehkan sistem lama dirombak. Lima belas pasangan yang harus dihafal adalah daftar, bukan kedalaman |
 | **Aturan kedalaman:** sepuluh aturan untuk tiap ide baru ([DESIGN.md](DESIGN.md), 1b) | Ardy, 24 Desember 2026: mendalam, saling terkait, intuitif, mirip Stardew, seimbang, dan kaya. Yang membatasi kita adalah tempat di rakit sendiri |

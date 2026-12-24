@@ -1,6 +1,6 @@
 # Satu rumah: kapal, rakit, upgrade, dan cara menatanya
 
-24 Desember 2026, atas permintaan Ardy: lebih luas, dalam, dan seru daripada Stardew, tetap mudah dipahami, dan sistem lama boleh dirombak. **DITOLAK. Jangan dibangun.** Ardy, 24 Desember 2026: bonus antartetangga terasa seperti template dan tidak fleksibel. Yang ia minta: **leluasa mengotak-atik kebun, kapal, dan rumah utama sendiri**, seperti keseruan utama Stardew. Yang mungkin masih berguna: auditnya (bagian 2), satu layar menata (5), dan kartu upgrade (6).
+24 Desember 2026, atas permintaan Ardy: lebih luas, dalam, dan seru daripada Stardew, tetap mudah dipahami, dan sistem lama boleh dirombak. **DITOLAK. Jangan dibangun. Gantinya: [BUILD.md](BUILD.md).** Ardy, 24 Desember 2026: bonus antartetangga terasa seperti template dan tidak fleksibel. Yang ia minta: **leluasa mengotak-atik kebun, kapal, dan rumah utama sendiri**, seperti keseruan utama Stardew. Yang mungkin masih berguna: auditnya (bagian 2), satu layar menata (5), dan kartu upgrade (6).
 
 ✅ sudah ada · 🔨 rencana · ❓ menunggu Ardy. Aturan dasarnya: [DESIGN.md](DESIGN.md), 1b. Hitungannya: `node docs/calc/house.js`.
 

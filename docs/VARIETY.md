@@ -25,6 +25,8 @@ Bukan karena jumlah bendanya saja. Tiga hal bekerja bersama:
 
 ## 2. Enam cara hidup 🔨
 
+**Cara membangunnya berubah ([BUILD.md](BUILD.md)):** tidak ada kotak tempat. Pemain menaruh bak, kandang, meja, dan mesin satu per satu, dan cara hidupnya muncul dari situ. Hitungan di bawah hanya perbandingan kasar.
+
 Dua rakit di musim pertama punya **enam tempat**; hitungannya memakai lima yang sudah terisi di akhir musim. Tiap tempat diisi satu hal, boleh ditukar gratis kapan saja di Tobi. **Tidak ada yang dikunci; semuanya boleh dicampur.**
 
 | Cara hidup | Yang dibangun di rakit | Harinya terasa seperti | Bahan dan mesinnya | Orangnya |

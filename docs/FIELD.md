@@ -4,6 +4,8 @@
 
 ✅ sudah ada · 🔨 rencana · ❓ menunggu Ardy. Aturan dasarnya: [DESIGN.md](DESIGN.md), 1b. Harga dan ternak: [FARM.md](FARM.md). Cara hidup: [VARIETY.md](VARIETY.md). Hitungannya: `node docs/calc/field.js`.
 
+**Diganti oleh [BUILD.md](BUILD.md):** jenis tempat, pasangan, dan tiga tingkat di berkas ini tidak dibangun. Tanaman yang akur ditahan, karena sejenis dengan yang ditolak Ardy. Yang masih berlaku: audit, kompos, dan bermalam (menunggu jawaban).
+
 ## 1. Idenya dalam satu kalimat
 
 **Ladang Stardew luas dan diam. Ladang kita kecil, bertingkat, dan ikut berlayar.**

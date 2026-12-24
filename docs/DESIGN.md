@@ -20,10 +20,11 @@
 
 ## 1b. Aturan kedalaman
 
-Keputusan Ardy, 24 Desember 2026: gamenya mendalam, saling terkait, intuitif, mirip Stardew, seimbang, dan kaya. **Setiap ide baru harus lolos sepuluh aturan ini.** Yang gagal diperbaiki atau masuk kotak ide.
+Keputusan Ardy, 24 Desember 2026: gamenya mendalam, saling terkait, intuitif, mirip Stardew, seimbang, dan kaya. **Setiap ide baru harus lolos aturan ini.** Yang gagal diperbaiki atau masuk kotak ide.
 
 | | Aturan | Ujiannya |
 |---|---|---|
+| 0 | **Kebebasan dulu.** Lahan kosong, dan terserah pemain. Tidak ada susunan yang benar, tidak ada bonus tersembunyi ([BUILD.md](BUILD.md)) | Bisakah pemain menaruhnya di tempat lain tanpa rugi? |
 | 1 | **Tempat yang terbatas melahirkan pilihan.** Yang membatasi kita adalah rakit, ruangan, dan mesin, bukan larangan | Apa yang tidak jadi dibangun karena ini? |
 | 2 | **Tiap hal terhubung ke dua kegiatan lain atau lebih** | Sebutkan keduanya |
 | 3 | **Tidak ada satu jawaban terbaik.** Selisih cara hidup paling banyak 20%, campuran terbaik paling banyak 10% di atas cara murni | Hitung semua kombinasinya di `docs/calc/` |
@@ -229,7 +230,7 @@ Ditambah Grandpa Wren lewat tulisannya, kucing kapalnya, Pip, Penny si camar pos
 
 ## 7. Upgrade dan modifikasi
 
-**Arah baru dari Ardy (24 Desember 2026):** leluasa mengotak-atik kebun, kapal, dan rumah. Bonus antartetangga ditolak ([HOUSE.md](HOUSE.md)). Rancangan penggantinya sedang dibicarakan.
+**Arah baru dari Ardy (24 Desember 2026):** leluasa mengotak-atik kebun, kapal, dan rumah. Bonus antartetangga ditolak ([HOUSE.md](HOUSE.md)). Rancangannya: [BUILD.md](BUILD.md). Kalau berbeda dengan di bawah, berkas itu yang benar.
 
 **Rasanya harus seperti ini:** *"tinggal kurang dua kayu lagi"*, lalu *"besok pagi jadi"*, lalu *"wah, sekarang bisa begini!"*
 
