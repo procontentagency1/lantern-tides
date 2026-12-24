@@ -584,7 +584,7 @@ Permintaan Ardy, 23 Desember 2026: sistem ala Community Center masih lemah, dan 
 
 ### 2b2. Tulang punggung dan alat 🔨
 
-**Arahnya disetujui Ardy 24 Desember 2026. Isi lembar ini menunggu persetujuannya.** Dasarnya di [DESIGN.md](DESIGN.md), 2b dan 7.11.
+**Idenya disetujui Ardy 24 Desember 2026. Ditulis saja dulu: belum dibangun sampai Ardy bilang mulai.** Bagian b sampai d dihitung dan ditunjukkan dulu. Dasarnya di [DESIGN.md](DESIGN.md), 2b dan 7.11.
 
 **Tujuan:** pemain baru tahu alat apa yang ia punya, untuk apa, dan apa yang ia incar berikutnya, tanpa membaca bantuan.
 

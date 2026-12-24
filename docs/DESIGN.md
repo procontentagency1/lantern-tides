@@ -37,7 +37,7 @@
 
 ## 2b. Tulang punggung: satu lingkaran untuk semuanya
 
-Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew. Rinciannya usulan.
+Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew.
 
 > **Hasil tiap kegiatan membesarkan kapal, dan kapal yang lebih baik membawamu ke tempat yang memberi bahan baru.**
 
@@ -482,7 +482,7 @@ Pet tidak memberi bonus angka. Gunanya kasih sayang, hadiah kecil, dan trik.
 
 #### Alat: mudah dipahami, lalu mendalam 🔨
 
-Usulan 24 Desember 2026. **Menggantikan tabel enam alat dan lima tingkat di bawah untuk tahun pertama.** Lembar rilisnya di [PLAN.md](PLAN.md), "2b2".
+Disetujui Ardy, 24 Desember 2026. **Menggantikan tabel enam alat dan lima tingkat di bawah untuk tahun pertama.** Angkanya belum dihitung. Lembar rilisnya di [PLAN.md](PLAN.md), "2b2".
 
 **Yang salah sekarang** (diperiksa di kode): cara memakainya enak, karena bendanya diketuk dan ia mengambil alatnya sendiri. Tetapi alatnya tidak terlihat. Di tas hanya kapak yang disebut, dengan satu baris tulisan. Kait, joran, dan penyiram tidak ada di mana pun, juga penyiram lebar seharga 150 koin.
 
@@ -492,13 +492,16 @@ Usulan 24 Desember 2026. **Menggantikan tabel enam alat dan lima tingkat di bawa
 |---|---|---|---|---|
 | **Penyiram** | Menyiram | Satu bak | Tiga bak ✅ (Tobi, 150) | Satu baris penuh |
 | **Kait** | Menarik dari air | Barang yang mengapung | Lebih jauh, dan bungkusan yang setengah tenggelam | Peti dari dasar |
-| **Joran** | Memancing | Ikan di dekat permukaan | Ikan besar lebih sering ✅ (Pell, 420) | Air dalam |
+| **Pancing** | Memancing | Ikan di dekat permukaan | Ikan besar lebih sering ✅ (Pell, 420) | Air dalam |
 | **Kapak** | Menebang | Pohon | Batang tumbang: kayu keras | Pohon tua, jalan baru di hutan |
 | **Beliung** | Memecah batu | Batu kecil: tembaga | Batu besar: besi, dan jalan pintas | Dinding retak: ruang rahasia |
 
 - **Tiap tingkat membuka benda yang tadinya menolak.** Angka saja tidak cukup (7.2).
 - **Benda yang menolak menyebut jawabannya:** "Too hard for this axe. Copper would do it." Dari situlah keinginan menaikkan alat datang, bukan dari menu.
 - **Alat tidak pernah hilang atau rusak.** Selama ditingkatkan semalam, yang lama tetap bisa dipakai.
+- **Tetap otomatis:** bendanya diketuk, ia mengambil alatnya sendiri. Memegang alat lalu mencobanya ke apa saja boleh menyusul.
+- **Yang menolak sedikit saja:** dua atau tiga di tiap pulau, dan tidak pernah menghalangi jalan utama.
+- Dari enam alat lama, empat sudah ada di game. **Beliung baru:** rancangan lama punya gua dan bijih, tetapi lupa alatnya.
 - Cangkul dan sabit menunggu sampai ada pekerjaan yang membutuhkannya.
 - Tingkat 4 dan 5 menunggu tahun kedua.
 - **Tembaga** datang dari besi tua yang dilebur Tobi, pelan, lalu dari gua kecil, lebih cepat. Jadi alat bisa naik sebelum guanya ada. Tobi mengurus alat sampai Bram si pandai besi datang.

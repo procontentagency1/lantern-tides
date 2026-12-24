@@ -545,6 +545,10 @@ Ada di [PLAN.md](PLAN.md): babak, lembar rilis, dan cara kerja.
 
 ### Kotak ide
 
+- **Bersih-bersih bertahap, seperti kebun Stardew** (pertanyaan Ardy, 24 Desember 2026). **Belum diputuskan.** Sekarang hanya rakit Kakek: 24 gumpalan, dibersihkan dengan tangan, masing-masing jadi bahan. Habis sekitar hari 5, tidak pernah memakai alat, dan sesudah itu tidak ada lagi. Kebun Stardew lebih lama seru karena sebagian isinya butuh alat yang lebih baik. Usulan:
+  - *Rakit kedua juga bangkai,* bukan dibeli jadi: batang keras (kapak tembaga), batu karang (beliung), dan gumpalan ringan yang bisa langsung dibersihkan. Isinya memberi kayu keras dan tembaga. Harganya di [FARM.md](FARM.md) turun, karena sebagian dibayar dengan tenaga.
+  - *Sedikit yang baru tiap pagi:* dua atau tiga rumput laut atau teritip di lambung dan rakit. Dibersihkan dapat bahan, dibiarkan tidak apa-apa.
+  - *Kapalnya sendiri tidak pernah kotor atau rusak,* supaya rumah tetap indah dan tidak jadi kewajiban.
 - **Lampu di sepanjang luar** (Ardy, 23 Desember 2026): **dibangun**, lihat [PLAN.md](PLAN.md) (2a+l). Yang tersisa dari ide itu: lampu jalan di kota, bersama rencana membangun kota.
 - **Memasak sebagai permainan kecil** (Ardy, 23 Desember 2026). Belum diputuskan. Sekarang memasak hanya: pilih hidangan, "Cook", satu gerakan mengaduk, jadi. Usulan:
   - *Di dapurnya sendiri, tanpa layar baru,* 8 sampai 10 detik, tiga langkah dengan bahasa jari yang sama dengan memancing: **ketuk** untuk memasukkan atau memotong bahan · **tahan** untuk mengaduk, lepas saat hampir meluap · **ketuk** untuk mengangkat saat uapnya keemasan.
