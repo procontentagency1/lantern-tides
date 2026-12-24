@@ -140,7 +140,7 @@ Mainan terpisah, bukan bagian dari game: tiga lantai di atas, bagian bawah rakit
 1. **Tambah ruangan** di mana saja, asal ada yang menopang di bawahnya.
 2. **Ruangan kosong**, dalam tiga lebar. Isinya terserah: kamar kucing, gudang keju, ruang musik, kebun dalam. Seperti Shed di Stardew.
 3. **Besarkan** ruangan yang kamu suka.
-4. **Bagian luar, ditempel di mana saja:** balkon, tenda kain, jendela, pintu, kotak bunga, tangga, lentera, derek, rumah merpati, tempat duduk di atap. Atap yang datar menjadi teras, dan di sana juga boleh menanam.
+4. **Bagian luar, ditempel di mana saja:** balkon, tenda kain, jendela, pintu, kotak bunga, tangga, lentera, derek, rumah merpati, tempat duduk di atap. Atap yang datar menjadi teras, dan di sana juga boleh menanam. **Bentuk** atap, jendela, dan pintu tiap bangunan dipilih lewat slot tingkatnya ([CUSTOMIZE.md](CUSTOMIZE.md) 8b).
 5. **Alat besar menjadi benda.** Oven, bak mandi, meja peta: dibeli, lalu ditaruh sendiri. Tidak ada lagi pilihan "A atau B".
 
 Ruangan yang sekarang tetap ada; perpustakaan menjadi ruang peta, dan gudang menjadi ruangan custom. Dapur level 2 yang sudah dibangun tetap berlaku.

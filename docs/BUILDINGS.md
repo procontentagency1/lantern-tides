@@ -2,7 +2,7 @@
 
 24 Desember 2026. **Ardy menyetujui kesepuluh bangunannya** dan meminta semuanya dirinci, sama seru dan sama dalam. Rincian di bawah usulan, dan belum ada yang dibangun kecuali yang bertanda ✅. Alasan memilih sepuluh ini dan perbandingan dengan Stardew: [BUILD.md](BUILD.md), 6a. Angka: `node docs/calc/buildings.js`.
 
-**Semua bangunan punya lima tingkat.** Tiap tingkat menjawab: *apa yang bisa kulakukan besok, yang kemarin tidak bisa?*
+**Semua bangunan punya lima tingkat.** Tiap tingkat menjawab: *apa yang bisa kulakukan besok, yang kemarin tidak bisa?* **Tiap tingkat mulai dari 2 juga membuka satu slot untuk mengubah bagian luarnya:** warna, atap dan cerobong, jendela dan pintu, lalu hiasan khas ([CUSTOMIZE.md](CUSTOMIZE.md) 8b).
 
 ## 1. Seberapa besar rumahnya
 

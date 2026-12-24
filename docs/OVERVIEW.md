@@ -20,7 +20,7 @@
 
 1. **Selalu ada satu hal yang ditunggu besok pagi:** tanaman matang, ruangan baru dari Tobi, kapak dari Bram, keju di lambung yang makin matang.
 2. **Logbook Kakek:** tiap suar punya empat halaman, cukup selesaikan tiga, dan tiap halaman memulihkan sesuatu di kota ✅ ([DESIGN.md](DESIGN.md) 8).
-3. **Rumahmu tumbuh:** sepuluh bangunan, masing-masing lima tingkat, dan tiap tingkat membuka hal yang kemarin tidak bisa ([BUILDINGS.md](BUILDINGS.md)).
+3. **Rumahmu tumbuh:** sepuluh bangunan, masing-masing lima tingkat, dan tiap tingkat membuka hal yang kemarin tidak bisa ([BUILDINGS.md](BUILDINGS.md)). Luarnya mulai pudar tetapi indah, lalu tiap tingkat membuka satu bagian untuk kamu ubah: warna, atap, jendela, hiasan ([CUSTOMIZE.md](CUSTOMIZE.md) 8b).
 4. **Ceritanya:** kenapa Kakek menitipkan anak paus, dan satu pertanyaan kecil di tiap suar.
 5. **Anak paus yang kamu temui sekitar seminggu sekali,** makin lama makin besar, sampai tiba waktunya dilepas.
 6. **Kadang ada dua hal bagus di hari yang sama,** dan kamu harus memilih. Yang lain kembali lain hari.

@@ -103,10 +103,11 @@ Mengikuti kalender di [BACKBONE.md](BACKBONE.md) 2, hari demi hari.
 | C5 | Flower Festival (hari 14) dan Kite Day (hari 19). Lomba mancing pindah ke hari 11; di game sekarang masih hari 12 (`js/contest.js`) | [SEASONS.md](SEASONS.md) | Ardy menunggu festivalnya |
 | C6 | **Suar pertama dan anak paus** (hari 18), dengan momen kecil mingguannya | [DESIGN.md](DESIGN.md) 8 | Ardy mencarinya lagi keesokan harinya |
 | C7 | **Rumah teh Rosa** bisa dimasuki, malam teh, empat bahan liar, tujuh masakan | [FOOD.md](FOOD.md) | Ia duduk lebih dari satu menit tanpa disuruh |
+| C8 | **Contoh dapur, hanya di sandbox:** kelima tingkatnya dari luar, dari pudar tetapi indah sampai istimewa, dengan tiga pilihan di tiap slot. Belum masuk game biasa, supaya satu ruangan tidak pudar sendirian di antara yang lain | [CUSTOMIZE.md](CUSTOMIZE.md) 8b | Gambarnya bisa diurutkan tanpa label, dan Ardy tetap menyebut tingkat 1 indah |
 
 **⚑ Titik tinjau terbesar: akhir tahap C bersama D1 dan D2,** karena gua dibuka hari 17 dan musim semi tanpanya belum utuh. Ardy dan satu pemain baru memainkan musim semi pertama, 21 hari. **Kalau belum nagih, berhenti dan perbaiki di sini.** Tahap berikutnya memakai pola yang sama, jadi kesalahannya akan terulang ([LESSONS.md](LESSONS.md), K10 dan K11).
 
-**C0 dikerjakan paling dulu di tahap ini.**
+**C0 dikerjakan paling dulu di tahap ini.** **Butuh keputusan Ardy sebelum E4:** apakah contoh dapur di C8 sudah pas, dan harga bagian yang dibeli di Tobi.
 
 ### Tahap D. Gua Dalam · M
 
@@ -125,7 +126,7 @@ Gua dibuka hari 17. **Butuh keputusan Ardy:** nama makhluk.
 | E1 | Dapur 3 dan 4, Lambung 2, stoples berikutnya dan pemeras (yang pertama sudah di C4). **Anak tangga 2: olahan** | [BUILDINGS.md](BUILDINGS.md) 8.3, [ECONOMY.md](ECONOMY.md) 4 | Ia ragu sebelum menjual panennya |
 | E2 | Kedai 1 dan 2, ruang peta 2 | [BUILDINGS.md](BUILDINGS.md) 8.4 | Ia berlayar karena sebuah potongan peta |
 | E3 | Rakit kedua, benda kerja yang ditaruh bebas (jaring, meja makan, meja bengkel, gudang), kompos yang menaikkan bintang | [VARIETY.md](VARIETY.md) 11c–d | Dua penguji membangun rakit yang berbeda |
-| E4 | Menghias, bagian pertama: meja cat, warna, motif | [CUSTOMIZE.md](CUSTOMIZE.md) 11 | Ia mengecat ulang kamar tanpa disuruh |
+| E4 | Menghias, bagian pertama: meja cat, warna, motif. **Slot luar untuk bangunan lain**, sesudah contoh dapur dinilai Ardy | [CUSTOMIZE.md](CUSTOMIZE.md) 8b dan 11 | Ia mengecat ulang kamar tanpa disuruh |
 | E5 | **Museum**, 12 benda pertama. Keahlian Crafting | [VARIETY.md](VARIETY.md) 7 | Ia membuka laci Edda sebelum menjual temuannya |
 | E6 | **Hitung ulang** dengan `tests/play.js` dan `docs/calc/`: empat kartu jalan, uang menganggur, aturan seperempat per tanaman | [ECONOMY.md](ECONOMY.md) 3 | Semua batas lolos |
 

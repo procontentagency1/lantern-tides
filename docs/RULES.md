@@ -162,6 +162,8 @@ Rumah topiknya: [FOOD.md](FOOD.md).
 
 **Tujuh aturan menghias** ada di [CUSTOMIZE.md](CUSTOMIZE.md) 2. Yang terpenting: rupa dan kekuatan dipisah, dan tidak ada pilihan yang jelek.
 
+**Tiap tingkat bangunan membuka satu slot untuk bagian luarnya.** Slotnya langsung terisi bagian yang bagus, tiga pilihan pertama gratis, dan tingkat 1 pudar tetapi tetap indah ([CUSTOMIZE.md](CUSTOMIZE.md) 8b).
+
 ## I. Dunia, cerita, dan nilai
 
 1. **Aturan dunia dan aturan narasi** dari Halcyon tetap berlaku ([DESIGN.md](DESIGN.md), "Aturan dunia" dan "Aturan narasi").

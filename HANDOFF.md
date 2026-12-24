@@ -7,6 +7,7 @@
 ## Now
 
 - **25 December 2026, plan only: storage, the first jar, star prices** (agreed by Ardy). Fridge with the first kitchen and one button that stows what matches: C0 (`docs/SYSTEMS.md` 7a). The first jar on day 13, from Rosa: C4 (`docs/SYSTEMS.md` 7, counted by `docs/calc/jar.js`). Stars sell for +10, +20, +40 %.
+- **25 December 2026, plan only: every building level opens one slot for its outside** (Ardy’s idea, agreed): colour, roof and chimney, windows and door, ornament; level 1 is faded but still beautiful. `docs/CUSTOMIZE.md` 8b. The kitchen comes first, sandbox only (C8), and Ardy judges it before the other buildings (E4).
 - **25 December 2026: Ardy started stage A** (A0, A1, A2, A3; `docs/ROADMAP.md` 4, sheets in `docs/PLAN.md`). Stage 0 is skipped at his wish. Each release goes to `main` once its tests pass. **This replaces every "waits for mulai" below, for stage A only.** Next: A0, then A1.
 - **25 December 2026: the first summer has a calendar, days 22 to 42** (`docs/BACKBONE.md` 2, agreed with Ardy). Rule from Ardy: outline now, details when a stage is built.
 - **25 December 2026: the plan was audited again and repaired** (documents only, no game code; branch `claude/project-thread-9t5cya`, not merged). New: `docs/FOOD.md` (22 wild things, 52 dishes, Rosa's tea house), a **stage 0 with three small trials before anything large** (`docs/ROADMAP.md` 4), days with two good things (`docs/SEASONS.md` 3), the first beacon and the calf on day 18 (`docs/DESIGN.md` 8), one market rule and six town projects (`docs/ECONOMY.md`), a temptation on every cave floor (`docs/CAVE.md` 3). Agreed with Ardy one by one: rich content, but one thing at a time (`docs/BACKBONE.md` 2, the table by season): one business ladder, 3 weapons and a torpedo for the Teacup, 6 rings, 5 pets, skills without choices, fuel only for Turbo, tool inserts gone. **Never cut anything before explaining it to Ardy.** **Ardy has not read it yet**; above all The Long Dark, now 15 years ago instead of 40. What makes Stardew hard to put down, in Ardy's words and ours: `docs/LESSONS.md` 2. Next: Ardy says "mulai" for stage 0. This replaces "start with stage A" below.
@@ -148,6 +149,7 @@ Prompts Ardy can paste into any AI:
 |---|---|
 | ~~Puffhen with coop for 350~~ (decided: 350, `docs/ECONOMY.md` 3.2). Tobi sells two scrap a day at most? Small weeds on the raft each morning? (`docs/BACKBONE.md`, 13) | 2b2, from step b on |
 | The Long Dark 15 years ago instead of 40, so that Tobi is about 35? (`docs/PEOPLE.md` 8) | F2 |
+| What do outside parts cost at Tobi’s? Proposal once the kitchen sample is judged (`docs/CUSTOMIZE.md` 8b) | E4 |
 | Are the six ways to live right? (`docs/VARIETY.md`, 12) | 2b2, step d |
 | A small gift from where one spends the night? (`docs/FIELD.md`, 3) | Nothing now |
 | Is the toy `lab/flow.html` fun? What feels wrong? Then: the free garden in the sandbox (`docs/BUILDINGS.md`, 8) | 2b2 |

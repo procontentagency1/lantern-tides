@@ -342,7 +342,7 @@ Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada ya
 
 #### Tiga level tiap ruangan 🔨
 
-**Diganti** oleh lima tingkat tiap bangunan di [BUILDINGS.md](BUILDINGS.md). *Bigger, Better, New* di [BUILD.md](BUILD.md) 6b juga sudah diganti. Dapur level 2 yang sudah dibangun tetap.
+**Diganti** oleh lima tingkat tiap bangunan di [BUILDINGS.md](BUILDINGS.md). *Bigger, Better, New* di [BUILD.md](BUILD.md) 6b juga sudah diganti. Dapur level 2 yang sudah dibangun tetap. **Pilihan A atau B di level 3 ikut diganti:** semua keunggulannya boleh dimiliki lewat tingkatnya, dan yang dipilih pemain sekarang rupanya ([CUSTOMIZE.md](CUSTOMIZE.md) 8b). A atau B tinggal ada di Refit.
 
 Disetujui Ardy, 23 Desember 2026. Versi 2 pernah punya tiga tingkat yang hanya soal membayar Tobi, dan itu dihapus. Sekarang kembali dengan syarat aturan 7.2: tiap level mengubah cara bermain, dan bedanya terlihat.
 
@@ -366,7 +366,7 @@ Disetujui Ardy, 23 Desember 2026. Versi 2 pernah punya tiga tingkat yang hanya s
 - **Hiasan pemain tidak pernah berubah.** Naik level hanya menambah benda baru; wallpaper, lantai, dan letak perabot tetap. Kalau tempat benda baru terisi, perabot itu digeser, bukan dihapus.
 - **Makin luas dari dalam:** lebar 440 → 490 → 540 (gudang 300 → 335 → 370). Angkanya usulan, dinilai di HP bersama dapur level 2: di level 3 kamera mungkin harus mengikuti pemain.
 - **Yang bertambah punya wujud**, bukan lantai kosong: sudut oven, ceruk baca, teras kaca. Ruangannya memanjang ke sisi yang jauh dari pintu, jadi semua perabot tetap di tempatnya.
-- **Dari luar ukurannya tetap**, hanya bentuknya yang berubah: cerobong oven, tong hujan, lalu balkon, jendela menonjol, atau atap baru di level 3. Susunan kapal tidak terganggu.
+- **Dari luar ukurannya tetap**, hanya bentuknya yang berubah. Susunan kapal tidak terganggu. Yang berubah dipilih pemain lewat satu slot tiap tingkat ([CUSTOMIZE.md](CUSTOMIZE.md) 8b), menggantikan cerobong, tong, dan balkon yang ditentukan game.
 - **Cara melukis:** satu lukisan terlebar tiap ruangan, dan level di bawahnya menampilkan sebagian. Kalau tiap level lebih indah dilukis sendiri, lukis sendiri.
 - Ruangan tambahan (kamar tamu, beranda, palka) mendapat tabelnya sendiri saat dibangun.
 
