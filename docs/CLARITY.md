@@ -78,7 +78,7 @@ Dulu tiga tanda halus (batu lebih gelap, lumut condong, tetesan lebih cepat), ya
 
 Tiap cuaca punya sampai tujuh akibat yang ditulis sama pentingnya, ditambah lima tanda langit, radio, dan teropong. Stardew: tiap cuaca diingat karena satu hal, dan akibat kecilnya ditemukan sendiri. **Disetujui Ardy, 24 Desember 2026:** satu hadiah besar tiap cuaca yang diumumkan, sisanya ditemukan sendiri dengan satu petunjuk dari dunia, ramalan utama radio Dot, dan tanda langit menjadi bonus ([SEASONS.md](SEASONS.md) 3).
 
-### 3.8 Barang yang jatuh, mengapung, dan naik
+### 3.8 Barang yang jatuh, mengapung, dan naik ✔ diputuskan (tetap, empat tahap)
 
 Satu aturan dengan tiga arah, dan semuanya sudah dikenal dari dunia nyata. **Tetap.** Cukup dikenalkan bertahap:
 

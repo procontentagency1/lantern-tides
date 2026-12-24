@@ -86,6 +86,7 @@ Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew.
 - **Ikan tetap dari pancing.** Dari Teacup, kawanan ikan dipancing dengan gerakan yang sama seperti di geladak.
 - **Kenapa bukan laut bebas:** laut luas cepat terasa kosong dan butuh gambar yang sangat banyak, mudah tersesat, dan berat untuk HP. Stardew juga memakai tempat kecil yang padat: lantai tambang dan titik pancing.
 - **The Deep tetap terpisah:** petualangan di gua terendam, bukan titik selam.
+- **Apa yang didapat, dan keseimbangannya:** [SEA.md](SEA.md).
 
 **Gua Dalam itu apa?** Ini seperti tambang di Stardew: tempat turun lantai demi lantai untuk mencari bijih sambil menghadapi makhluk. Bijihnya dipakai untuk menaikkan alat, senjata, dan kapal.
 

@@ -33,6 +33,8 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Keputusan | Alasan |
 |---|---|
+| *(usulan saya)* **Isi laut dan keseimbangannya:** gua memberi logam dan permata, laut memberi ikan, kerang, mutiara, karang, dan kaca laut; menyelam sama nilainya per tenaga dengan memancing; dua barang baru, udang dan tiram ([SEA.md](SEA.md)) | Ardy, 24 Desember 2026: dirapikan dan seimbang. Dihitung: `docs/calc/dive.js` |
+| **Aturan jatuh, mengapung, dan naik tetap**, dikenalkan dalam empat tahap ([BUILD.md](BUILD.md) 3b) | Ardy, 24 Desember 2026: setuju |
 | **Laut bawah air memakai titik selam**, bukan laut bebas: kecil, padat, berubah tiap hari, kapal selalu di atas. Bentuk dari Halcyon, isi dan rupa milik kita. Ikan tetap dari pancing ([DESIGN.md](DESIGN.md) 4) | Ardy, 24 Desember 2026, setuju. Laut luas cepat kosong, mudah tersesat, berat untuk HP |
 | **Cuaca: satu hadiah besar tiap cuaca yang diumumkan, sisanya ditemukan sendiri;** ramalan utama radio Dot, tanda langit menjadi bonus ([SEASONS.md](SEASONS.md) 3) | Ardy, 24 Desember 2026: "Saya setuju juga yang usul cuaca tadi" |
 | **Gua: satu tanda jalan turun yang jelas, yaitu tetesan air.** Batu gelap dan lumut menjadi bonus. Jalan turun muncul sendiri sesudah sekitar lima batu ([CAVE.md](CAVE.md) 3) | Ardy, 24 Desember 2026: "Setuju". Tiga tanda halus tidak terbaca di HP |

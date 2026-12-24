@@ -64,7 +64,7 @@ Rinciannya di [CLARITY.md](CLARITY.md).
 | **Teacup** | Kapal selam kecil milik Kakek, diperbaiki Tobi. Digantung di bawah kapal, dimasuki lewat pintu bulat di lantai lambung | – |
 | **Gua Dalam** | Gua 20 lantai, berjalan kaki | Tambang |
 | **The Deep** | Penyelaman tanpa dasar dengan Teacup. Bukan bagian rumah | Lantai 21–30 |
-| **Titik selam** | Tempat menyelam kecil yang ditandai pelampung, dangkal atau dalam. Bukan laut bebas | Laut dangkal dekat pulau |
+| **Titik selam** | Tempat menyelam kecil yang ditandai pelampung, dangkal atau dalam. Bukan laut bebas ([SEA.md](SEA.md)) | Laut dangkal dekat pulau |
 | **Kartu jalan** | Profesi yang dipilih di Beacon Guild, ganti tiap musim | Kartu cara hidup |
 | **Pasang** | Air surut atau air tinggi | "Pasang hari ini" sebagai keberuntungan, sudah dihapus |
 
@@ -90,7 +90,9 @@ Rinciannya di [CLARITY.md](CLARITY.md).
 1. **Harga di game tidak diubah tanpa kata Ardy.**
 2. **Pengali kecil, dan tiap langkah punya tempat terbatas** ([BUILDINGS.md](BUILDINGS.md) 6b).
 3. **Tiap batas harga ditunjukkan seperti harga ikan sekarang:** seseorang mengatakannya sekali, terlihat di bendanya, dan ada tulisan kecil atau panah di samping harga ([CLARITY.md](CLARITY.md) 3.4).
-4. **Tidak ada bangkrut, utang berbunga, atau judi** ([SYSTEMS.md](SYSTEMS.md) 7).
+4. **Tiap tempat punya keluarga bahannya sendiri:** gua memberi batu, logam, dan permata; laut memberi ikan, kerang, mutiara, karang, dan kaca laut ([SEA.md](SEA.md) 1).
+5. **Koin per tenaga sama antara kegiatan yang memakai tenaga** (memancing, menyelam, gua), sehingga tidak ada satu jawaban terbaik.
+6. **Tidak ada bangkrut, utang berbunga, atau judi** ([SYSTEMS.md](SYSTEMS.md) 7).
 
 ## G. Musim, cuaca, dan kejutan
 

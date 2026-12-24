@@ -84,7 +84,7 @@ Ardy, 24 Desember 2026: *otomatisasi dan menata letak adalah kepuasan tersendiri
 
 **Peluangnya:** di Stardew, mesin bekerja diam-diam dan hasilnya sudah ada di pagi hari. **Di sini kamu menontonnya bekerja.** Karena game ini dilihat dari samping, benda bisa jatuh, dan itu tidak bisa dilakukan game yang dilihat dari atas.
 
-**Satu aturan untuk semuanya: yang dilepas akan turun.** Empat hal berikut sudah diketahui semua orang sejak kecil:
+**Satu aturan untuk semuanya: yang dilepas akan turun.** Tetap, dan dikenalkan dalam empat tahap (Ardy, 24 Desember 2026; [CLARITY.md](CLARITY.md) 3.8): air turun bersama Kincir (hari 8), rantai naik di Kincir tingkat 2, panen ikut jatuh ke talang sesudah itu, dan mengapung bersama ruang laut di musim panas. Empat hal berikut sudah diketahui semua orang sejak kecil:
 
 | Tempat | Yang terjadi |
 |---|---|

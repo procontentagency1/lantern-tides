@@ -90,8 +90,8 @@ function year(R, spend = 0.8, C = null) {
     total.stall += stall;
     total.cave += dive.coin;
     coin += inc * spend;
-    for (const k of ['w', 'l', 'g', 'k']) bag[k] += GET[k] * (0.5 + 0.5 * free) * (k === 'l' && d < 5 ? 0 : 1);
-    scrap += GET.s * (0.5 + 0.5 * free);
+    for (const k of ['w', 'l', 'g', 'k']) bag[k] += GET[k] * (0.5 + 0.5 * free) * (k === 'l' && d < 5 ? 0 : 1) + (R.extra && d >= R.extra.from ? R.extra[k] || 0 : 0) + (k === 'g' && R.extra && d >= R.extra.deep ? R.extra.gd || 0 : 0);
+    scrap += GET.s * (0.5 + 0.5 * free) + (R.extra && d >= R.extra.deep ? R.extra.s || 0 : 0);
     while (scrap >= 4) ((scrap -= 4), bag.c++);
     let short = false;
     for (let i = 0; i < todo.length; i++) {
