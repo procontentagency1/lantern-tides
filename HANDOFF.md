@@ -6,6 +6,7 @@
 
 ## Now
 
+- **25 December 2026, plan only: the main story is whole** (`docs/STORY.md`, agreed with Ardy in its direction): Wren built the houseboat for his own family and never dared to knock; the player finishes it. It mends four holes in the old story. Act 1 belongs to stage C. The line that mentions Wren’s death is shown to Ardy first.
 - **25 December 2026: a stronger model writes the sheets and checks every release before `main`** (`AGENTS.md`, "Who builds, who checks"). The sheet of stage B is written (`docs/PLAN.md`, "Tahap B"); stage B waits until Ardy has played stage A live and says "mulai", and stops once after B1.
 - **25 December 2026: Ardy trusts us with prices, names, The Deep, pictures, dialogue, and the depth of people.** Decide, write it down, report at the end of the stage. Marriage and faith still wait for Ardy (`AGENTS.md`, "Who builds, who checks"). This replaces "Ardy decides prices" below. Every stage goes live and then stops until Ardy has played it and says "mulai".
 - **25 December 2026, plan only: storage, the first jar, star prices** (agreed by Ardy). Fridge with the first kitchen and one button that stows what matches: C0 (`docs/SYSTEMS.md` 7a). The first jar on day 13, from Rosa: C4 (`docs/SYSTEMS.md` 7, counted by `docs/calc/jar.js`). Stars sell for +10, +20, +40 %.

@@ -36,7 +36,7 @@ Nilai 0–10 dibanding Stardew. Ini penilaian saya dari membaca rancangan dan ko
 
 ## 2. Cerita: tiga minggu pertama
 
-Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah adalah **satu pertanyaan kecil hampir tiap hari** sebelum anak paus muncul.
+Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. **Ceritanya yang utuh ada di [STORY.md](STORY.md).** Yang ditambah adalah **satu pertanyaan kecil hampir tiap hari** sebelum anak paus muncul.
 
 | Hari | Yang terjadi | Pertanyaan yang tertinggal |
 |---|---|---|

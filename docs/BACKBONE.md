@@ -81,7 +81,7 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 | 23 | Memilih impian ([VARIETY.md](VARIETY.md) 4) | Tidak |
 | 24 | **Kedai**, mulai dari meja lipat ([SYSTEMS.md](SYSTEMS.md) 7b) | Ya |
 | 26 | **Menyelam** di karang dangkal mulut pelabuhan ([SEA.md](SEA.md) 3) | Ya |
-| 28 | Moon Market. Surut terjauh: bengkel lama Kakek terlihat di bawah dermaga | Tidak |
+| 28 | Moon Market. Surut terjauh: bengkel lama Kakek terlihat di bawah dermaga, dan di dalamnya lima belas ikat kayu untuk satu nama ([STORY.md](STORY.md) 4) | Tidak |
 | 29 | **Fernwick.** Nell minta diantar pulang. Ada yang bilang Kakek meninggalkan keluarganya | Ya |
 | 30 | Museum Edda. Penyuka Stardew sudah paham gunanya | Tidak |
 | 31 | **Ruangan custom** ([BUILDINGS.md](BUILDINGS.md) 2) | Ya |

@@ -21,7 +21,7 @@
 1. **Selalu ada satu hal yang ditunggu besok pagi:** tanaman matang, ruangan baru dari Tobi, kapak dari Bram, keju di lambung yang makin matang.
 2. **Logbook Kakek:** tiap suar punya empat halaman, cukup selesaikan tiga, dan tiap halaman memulihkan sesuatu di kota ✅ ([DESIGN.md](DESIGN.md) 8).
 3. **Rumahmu tumbuh:** sepuluh bangunan, masing-masing lima tingkat, dan tiap tingkat membuka hal yang kemarin tidak bisa ([BUILDINGS.md](BUILDINGS.md)). Luarnya mulai pudar tetapi indah, lalu tiap tingkat membuka satu bagian untuk kamu ubah: warna, atap, jendela, hiasan ([CUSTOMIZE.md](CUSTOMIZE.md) 8b).
-4. **Ceritanya:** kenapa Kakek menitipkan anak paus, dan satu pertanyaan kecil di tiap suar.
+4. **Ceritanya** ([STORY.md](STORY.md)): Kakek membangun rumah kapal ini untuk keluarganya, tetapi tidak pernah berani mengetuk pintu mereka. Kamu menyelesaikannya, ruangan demi ruangan, sampai Ibu pulang dan semua orang duduk di meja yang sama.
 5. **Anak paus yang kamu temui sekitar seminggu sekali,** makin lama makin besar, sampai tiba waktunya dilepas.
 6. **Kadang ada dua hal bagus di hari yang sama,** dan kamu harus memilih. Yang lain kembali lain hari.
 7. **Hari ini tidak sama dengan kemarin:** cuaca, air surut dan tinggi, pulau yang hanya muncul saat kabut, dan festival.
@@ -35,7 +35,7 @@ Satu tahun 84 hari, empat musim, masing-masing 21 hari ([SEASONS.md](SEASONS.md)
 - **Musim gugur: Saltmarrow dan Teacup.** Kuburan kapal yang dijalani saat surut, dan kapal selam kecil Teacup untuk turun ke titik selam dalam, dengan torpedo cahayanya. Di bengkel kamu mulai membuat cincin.
 - **Musim dingin: Kelp Cathedral.** Anak paus menuntunmu menembus kabut ke desa Tidefolk di bawah laut.
 - **Tahun kedua:** pegawai, cabang kedai di kota lain, dan proyek kota satu demi satu ([SYSTEMS.md](SYSTEMS.md) 7b).
-- **Akhir cerita:** suar kelima, badai besar, dan melepas anak paus pulang ke keluarganya di Moonwell. Game berlanjut tanpa batas.
+- **Akhir cerita:** suar kelima dan badai besar. Seisi pelabuhan menolong anak paus dari atas rumahmu, dan Ibu datang. Anak paus dilepas pulang ke keluarganya, lalu kembali menyapa tiap musim. Game berlanjut tanpa batas.
 
 ## Rumahmu
 

@@ -73,6 +73,8 @@ Ardy meminta skornya dinaikkan dengan jujur, dan boleh membongkar rencana. **Dua
 | Orang | 8 | 8,5 | 7 | Dua belas orang ditulis |
 | Banyaknya isi | 7 | 8 | 6,5 | Dibangun, satu musim demi satu musim |
 
+**Cerita diturunkan menjadi 8 di atas kertas, 25 Desember 2026.** Angka 9 terlalu murah hati: saat dibaca ulang ada empat lubang logika. Lubangnya ditutup di [STORY.md](STORY.md); angkanya baru dinilai lagi sesudah babak 1 dimainkan.
+
 Sesudah tabel ini dibuat, isi yang sempat saya potong dikembalikan dan dijadwalkan ([BACKBONE.md](BACKBONE.md) 2). **Angkanya sengaja tidak dinaikkan,** karena belum ada bukti baru.
 
 **Dokumen tidak bisa menaikkan kolom "jujur sekarang" lagi.** Yang bisa hanya bermain (K10).

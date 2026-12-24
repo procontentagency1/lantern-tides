@@ -104,7 +104,7 @@ Mengikuti kalender di [BACKBONE.md](BACKBONE.md) 2, hari demi hari.
 | C3 | **Angin**, radio Dot, air surut dan tinggi, **hari dengan dua hal bagus** | [SEASONS.md](SEASONS.md) 3 dan 9.2 | Ia mengubah rencananya karena langit |
 | C4 | Rumah hewan tingkat 1 dengan Puffhen di hari 10, **stoples pertama** dari Rosa di hari 13, **Lambung** di hari 20 | [BUILDINGS.md](BUILDINGS.md) 4–5, [SYSTEMS.md](SYSTEMS.md) 7 | Ia ragu: jual sekarang atau tunggu? |
 | C5 | Flower Festival (hari 14) dan Kite Day (hari 19). Lomba mancing pindah ke hari 11; di game sekarang masih hari 12 (`js/contest.js`) | [SEASONS.md](SEASONS.md) | Ardy menunggu festivalnya |
-| C6 | **Suar pertama dan anak paus** (hari 18), dengan momen kecil mingguannya | [DESIGN.md](DESIGN.md) 8 | Ardy mencarinya lagi keesokan harinya |
+| C6 | **Suar pertama dan anak paus** (hari 18), dengan momen kecil mingguannya. **Babak 1 cerita:** kartu dari Ibu, kursi kedua, tangki Pell, rencana pensil biru. Dipecah menjadi rilis kecil saat lembarnya ditulis | [STORY.md](STORY.md), [DESIGN.md](DESIGN.md) 8 | Ardy mencarinya lagi keesokan harinya, dan penasaran dengan Ibu |
 | C7 | **Rumah teh Rosa** bisa dimasuki, malam teh, empat bahan liar, tujuh masakan | [FOOD.md](FOOD.md) | Ia duduk lebih dari satu menit tanpa disuruh |
 | C8 | **Contoh dapur, hanya di sandbox:** kelima tingkatnya dari luar, dari pudar tetapi indah sampai istimewa, dengan tiga pilihan di tiap slot. Belum masuk game biasa, supaya satu ruangan tidak pudar sendirian di antara yang lain | [CUSTOMIZE.md](CUSTOMIZE.md) 8b | Gambarnya bisa diurutkan tanpa label, dan Ardy tetap menyebut tingkat 1 indah |
 
@@ -187,7 +187,7 @@ Isi The Deep kita putuskan lalu laporkan.
 | J1 | Salju, rumah kaca musim dingin, festival musim dingin | [SEASONS.md](SEASONS.md) 9.5 | Musim dingin terasa hangat |
 | J2 | **Kelp Cathedral**: anak paus menuntun menembus kabut, Tidefolk, barter, lagu Wayfin, suar keempat | [REGIONS.md](REGIONS.md) 3 | Ia ingin mendengar lagunya lagi |
 | J3 | Moonglass Flats, pulau kabut kedua | [REGIONS.md](REGIONS.md) 4 | – |
-| J4 | **Suar kelima**, badai besar, pengakuan Vale, Moonwell, anak paus pulang. Permainan berlanjut | [DESIGN.md](DESIGN.md) 8, "Love lets go" | Ardy terharu, lalu tetap ingin bermain |
+| J4 | **Suar kelima**, malam badai di rumahmu, Ibu datang, pengakuan Vale, Moonwell, meja panjang. Percobaan kecil adegan badainya di awal tahap ini | [STORY.md](STORY.md) 4 | Ardy terharu, lalu tetap ingin bermain |
 
 ### Tahap K. Tahun kedua · M
 
@@ -216,6 +216,7 @@ Isi The Deep kita putuskan lalu laporkan.
 - **Yang tidak punya rilis sendiri:** kejutan (dua atau tiga tiap tahap), catatan rahasia (dengan wilayahnya), pet (lima, waktunya di [SYSTEMS.md](SYSTEMS.md) 8), Turbo (G1), cincin (I3), penumpang (dengan orangnya di F, G, I, J), Exploring (I3), Refit (Tembaga di E, Besi di I, Perak di K).
 - **Menulis kalimat:** tiap tahap yang membawa orang baru juga membawa kalimat mereka, mengikuti [PEOPLE.md](PEOPLE.md) 7.
 - **Menghias:** satu gelombang isi tiap tahap sesudah E ([CUSTOMIZE.md](CUSTOMIZE.md) 11).
+- **Cerita utama:** satu babak tiap wilayah, jadwalnya di [STORY.md](STORY.md) 9.
 - **Halaman suar:** halaman suar tiap wilayah ditulis bersama wilayahnya ([DESIGN.md](DESIGN.md) 8, Logbook).
 - **Ekonomi diperiksa ulang** tiap kali barang atau bangunan baru masuk.
 - **Paling banyak satu hal besar baru tiap dua hari bermain**, dan paling banyak empat orang baru seminggu ([RULES.md](RULES.md) B8, I8).

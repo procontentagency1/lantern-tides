@@ -545,7 +545,7 @@ Jumlahnya dicapai bertahap.
 
 - **Lumora**, planet laut dengan bulan pucat raksasa bernama **Ama**.
 - **Wayfin**, paus raksasa lembut yang dulu menuntun kapal. Jalur lentera adalah jalur mereka.
-- **The Long Dark**, badai 15 tahun lalu saat semua suar padam (dulu tertulis 40 tahun; diganti supaya Tobi, Salma, dan Marisol, yang sudah dewasa malam itu, tidak menjadi terlalu tua, *menunggu dibaca Ardy*). Sesudahnya kota-kota menjauh. Masa itu disebut **the Quiet**.
+- **The Long Dark**, badai 15 tahun lalu saat semua suar padam (dulu tertulis 40 tahun; diganti supaya Tobi, Salma, dan Marisol, yang sudah dewasa malam itu, tidak menjadi terlalu tua). Sesudahnya kota-kota menjauh. Masa itu disebut **the Quiet**.
 - **Tidefolk**, bangsa pemalu yang hidup di laut dan darat, penjaga lagu Wayfin. Mereka diperlihatkan pelan-pelan: bayangan, jejak kaki basah, seorang anak, baru desanya.
 - **Kota sepi, bukan kota mati.** Semua bisa dikunjungi sejak awal dan tetap cerah. Suar membuatnya ramai lagi.
 - **Tidak ada sihir atau hantu.** Semua keajaiban adalah makhluk atau alam. Surat Kakek ditulis semasa hidup.
@@ -574,7 +574,7 @@ Ditambah yang belum dibangun: **Saltmarrow** dengan menara badai **Spireback**, 
 | **Lantern Harbor** | Toko, warung malam, museum | Hutan Gullrest: menebang, jamur, sarang | Karang dangkal, untuk belajar menyelam | Bengkel lama Kakek di bawah dermaga |
 | **The Breakwater** | Suar, pandai besi | Tebing angin dan **Gua Dalam** | Celah penuh kepiting | Teluk Hush |
 | **Fernwick** | Penjahit, penggilingan, studio kaca | Teras teh dan hutan bambu, serangga malam | Padang lamun | Rumah kaca yang terlupakan |
-| **Saltmarrow** | Laboratorium, bengkel mesin | Kuburan kapal saat air surut | Bangkai kapal pertama Kakek | Ruang radio Spireback |
+| **Saltmarrow** | Laboratorium, bengkel mesin | Kuburan kapal saat air surut | Bangkai kapal lama Kakek | Ruang radio Spireback |
 | **Kelp Cathedral** | Desa Tidefolk | Lorong kelp yang disusuri dengan berjalan | Laut dalam bersama Teacup | Panggung lagu Wayfin |
 
 Totalnya **20 tempat utama**, ditambah Coral Mesas, Moonglass Flats, Shell Islet, dan Moonwell. Aturannya:
@@ -673,17 +673,19 @@ Ide Ardy, 23 Desember 2026: Stardew tidak membosankan karena tiap pemain punya s
 
 ### Cerita: "Love lets go"
 
+**Rumah cerita utama sejak 25 Desember 2026: [STORY.md](STORY.md).** Di sana ceritanya utuh: apa yang sebenarnya terjadi, hubungannya dengan rumahmu, dan akhirnya. Di bawah hanya ringkasannya.
+
 Kamu membesarkan anak paus yang dititipkan Kakek Wren, dan menyalakan suar yang menuntun keluarganya pulang.
 
 | Suar | Yang terjadi | Pertanyaan yang membuat penasaran |
 |---|---|---|
 | **1 · Breakwater** | Anak paus ditemukan di teluk Hush, dengan pesan Kakek: "Look after her for me." | Kenapa Kakek begitu peduli pada paus ini? |
-| **2 · Fernwick** | Orang Fernwick bilang Kakek meninggalkan keluarganya. Tobi mengaku masih marah. Trill, anak Tidefolk, ditolong | Benarkah Kakek pergi begitu saja? |
-| **3 · Saltmarrow** | Jurnal di kapal pertama Kakek: induk paus mati menyelamatkannya, dan ia berjanji mengantar anaknya pulang | Siapa yang masih ingat lagunya? |
-| **4 · Kelp Cathedral** | Anak paus menuntun kapal menembus kabut. Tidefolk memperlihatkan desanya, dan Hum mengajarkan lagu Wayfin | Kenapa semua suar padam malam itu? |
-| **5 · Serikat Suar, Lantern Harbor** | Badai besar. Anak paus terdampar, dan seisi pelabuhan menemaninya semalaman. Vale mengaku dialah penyebabnya, lalu dimaafkan | Bisakah kamu melepasnya? |
-| **Moonwell** | Mesin kapal mati dan Tobi menariknya, seperti dulu Kakek menarik Tobi. Keluarga paus datang | – |
-| **Sesudahnya** | Esok paginya anak paus menyapa di mulut pelabuhan. Game berlanjut tanpa batas | – |
+| **2 · Fernwick** | Orang Fernwick bilang Kakek meninggalkan keluarganya, dan **itu keluargamu**. Lima belas ikat kayu untuk ibumu, Hazel, tidak pernah dikirim | Kalau ia menyiapkan kamar untuk Ibu, kenapa ia tidak pernah datang? |
+| **3 · Saltmarrow** | Jurnal di kapal lama Kakek berhenti sebelum badai musim dingin lalu. Halaman terakhirnya disimpan Captain Brandt: induk paus melindungi kapalnya, dan rumah kapal ini dibangun untuk kalian | Maukah Ibu datang? |
+| **4 · Kelp Cathedral** | Anak paus menuntun kapal menembus kabut. Tidefolk memperlihatkan desanya, dan anak paus mengingat nada yang hilang. Arsip menunjukkan kenapa semua suar padam | Beranikah kamu menyalakan suar terakhir? |
+| **5 · Serikat Suar, Lantern Harbor** | Badai besar. Anak paus terdampar, seisi pelabuhan naik ke rumahmu, dan airnya mengalir lewat talangmu. Ibu datang. Vale mengaku, dimaafkan, dan menyalakan lampu terakhir | Bisakah kamu melepasnya? |
+| **Moonwell** | Mesin kapal mati dan Tobi menariknya, seperti dulu Kakek menarik Tobi. Semua lampu rumahmu menyala, dan keluarga paus menjawab | – |
+| **Sesudahnya** | Makan malam di meja panjang. Paginya anak paus menyapa di mulut pelabuhan, dan ia kembali tiap musim. Game berlanjut tanpa batas | – |
 
 **Yang saya tingkatkan:**
 1. **Suar terakhir terlihat sejak menit pertama**, tepat di atas rumahmu. Halcyon menaruhnya di tempat terjauh.

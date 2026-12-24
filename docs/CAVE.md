@@ -253,7 +253,7 @@ Ide Ardy, 24 Desember 2026: bagian kapal selam lebih mirip [Skull Cavern](https:
 
 ### Teacup punya satu tugas lain, dan itu tenang
 
-Di **laut dalam terbuka**, Teacup dipakai menjelajah tanpa makhluk dan tanpa lampu yang habis: bangkai kapal pertama Kakek, rahasia, dan jalan ke Kelp Cathedral ([DESIGN.md](DESIGN.md) 4 dan 8). Yang tegang hanya di The Deep, jadi yang ingin ceritanya saja tidak perlu ke sana.
+Di **laut dalam terbuka**, Teacup dipakai menjelajah tanpa makhluk dan tanpa lampu yang habis: bangkai kapal lama Kakek, rahasia, dan jalan ke Kelp Cathedral ([DESIGN.md](DESIGN.md) 4 dan 8). Yang tegang hanya di The Deep, jadi yang ingin ceritanya saja tidak perlu ke sana.
 
 ## 8. Hari pertama di gua
 

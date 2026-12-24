@@ -34,6 +34,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | The boat and the raft as one house: what places give and like, the Home screen, how upgrading works | `docs/HOUSE.md` (Indonesian, **rejected by Ardy**, only its audit still counts), numbers from `docs/calc/house.js` | Ardy decides something, or a part is built |
 | The contents of each system: missions, skills, recipes, crops, animals, pets, surprises, festivals | `docs/SYSTEMS.md` (Indonesian) | Ardy decides something, or a stage teaches us better |
 | Farm, animals, raft, and fish in balance: prices, days, places | `docs/FARM.md` (Indonesian), numbers from `docs/calc/farm.js` | A number of the farm or the fish changes |
+| **The main story:** what really happened, its five acts, how the house tells it, what is planted and when it pays off | `docs/STORY.md` (Indonesian) | Ardy decides something about the story, or an act is built |
 | Who the people are: character sheets, how friendship and talk work, how lines are written | `docs/PEOPLE.md` (Indonesian) | Ardy decides something about a person, or lines are added |
 | Paint, patterns, paintings, models, the look of the boat | `docs/CUSTOMIZE.md` (Indonesian) | Any of that is decided or built |
 | What Stardew taught us, our own design mistakes, how we stand beside it | `docs/LESSONS.md` (Indonesian) | Ardy rejects or corrects something, or we learn something about Stardew: the same day |

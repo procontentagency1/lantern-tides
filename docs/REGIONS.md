@@ -58,7 +58,7 @@
 | **Kota** | Nell (tanaman, benih langka), Linnet (penjahit, baju dan pewarna), Farro (penggilingan), Sora dan Ilo (studio kaca), Cleo (pelukis, cat kapal) |
 | **Alam** | Teras teh dan hutan bambu. Serangga malam yang ditangkap dengan jaring |
 | **Titik selam** | Padang lamun, dangkal: kuda laut dan penyu ditemui di sini |
-| **Rahasia** | Rumah kaca yang terlupakan. **Kuncinya:** jalan bambu menyala sesudah halaman suar *The Grove* |
+| **Rahasia** | Rumah kaca yang terlupakan, milik Hazel, ibu pemain ([STORY.md](STORY.md)). **Kuncinya:** jalan bambu menyala sesudah halaman suar *The Grove* |
 | **Yang berubah** | Teh dipetik tiap pagi, serangga hanya malam, bunga ganti tiap musim |
 | **Suar** | Kedua. Kepergian Kakek dipertanyakan |
 | **Yang khas** | **Studio kaca memakai kaca laut** untuk kaca berwarna dan lampu. Bahan yang paling ketat punya tujuan indah |
@@ -72,7 +72,7 @@
 | **Janjinya** | Barang rusak dan besi tua, ikan badai, dan suku cadang mesin |
 | **Kota** | Dr. Anwen Ka (peneliti laut, sonar), Juno (penyelam, permintaan pencarian), Gil (suku cadang untuk Kincir dan Teacup; Tobi tetap yang memasang), Captain Brandt (kisah kapal Kakek), Skerry (penjaga suar) |
 | **Alam** | **Kuburan kapal**, hanya bisa dijalani saat air surut. Barang rusak untuk diperbaiki |
-| **Titik selam** | Bangkai kapal pertama Kakek, **dalam, dengan Teacup** (sekitar hari 65, saat gugur berganti dingin) |
+| **Titik selam** | Bangkai kapal lama Kakek, dari pelayaran terakhirnya, **dalam, dengan Teacup** (sekitar hari 65, saat gugur berganti dingin) |
 | **Rahasia** | Ruang radio di menara Spireback. **Kuncinya:** halaman suar *The Storm Catch*, memancing saat hujan dan badai |
 | **Yang berubah** | Badai musim gugur paling terasa di sini. Air surut membuka kuburan kapal |
 | **Suar** | Ketiga. Jurnal Kakek terbuka |
