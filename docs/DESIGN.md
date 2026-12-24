@@ -18,6 +18,25 @@
 
 **Aturan benda, dari kamu: tidak ada yang cuma pajangan.** Setiap benda yang terlihat bisa dipakai atau memberi tanggapan, sekecil apa pun. Benda yang belum punya fungsi tidak ditaruh dulu.
 
+## 1b. Aturan kedalaman
+
+Keputusan Ardy, 24 Desember 2026: gamenya mendalam, saling terkait, intuitif, mirip Stardew, seimbang, dan kaya. **Setiap ide baru harus lolos sepuluh aturan ini.** Yang gagal diperbaiki atau masuk kotak ide.
+
+| | Aturan | Ujiannya |
+|---|---|---|
+| 1 | **Tempat yang terbatas melahirkan pilihan.** Yang membatasi kita adalah rakit, ruangan, dan mesin, bukan larangan | Apa yang tidak jadi dibangun karena ini? |
+| 2 | **Tiap hal terhubung ke dua kegiatan lain atau lebih** | Sebutkan keduanya |
+| 3 | **Tidak ada satu jawaban terbaik.** Selisih cara hidup paling banyak 20%, campuran terbaik paling banyak 10% di atas cara murni | Hitung semua kombinasinya di `docs/calc/` |
+| 4 | **Pilihan mengubah kegiatan besok**, bukan hanya angkanya | Apa yang dilakukan berbeda besok pagi? |
+| 5 | **Bisa ditebak dari dunia nyata.** Ayam memberi kompos, pohon memberi teduh | Bisakah dijelaskan dalam satu kalimat tanpa angka? |
+| 6 | **Terlihat, tidak pernah diam-diam.** Tiap bantuan punya gambarnya | Kelihatan tanpa membuka halaman? |
+| 7 | **Hanya bonus, tidak pernah hukuman.** Menukar gratis, kecuali janji pernikahan | Apa yang hilang kalau pemain salah? Harus: tidak ada |
+| 8 | **Satu hal baru tiap satu atau dua hari**, dikenalkan oleh orang atau benda | Hari berapa, dan oleh siapa? |
+| 9 | **Kaya dari hubungan, bukan dari jumlah.** Sepuluh benda yang saling terkait lebih baik daripada lima puluh yang tidak | Kalau ini dihapus, apa yang ikut rusak? |
+| 10 | **Pemain memilih tujuannya, permainan mengingatnya** | Apa yang tertinggal di rumahnya? |
+
+**Yang membatasi harus terasa seperti teka-teki, bukan seperti pelit.** Selalu ada tempat berikutnya yang sudah terlihat. Penerapan pertamanya: [FIELD.md](FIELD.md).
+
 ## 2. Kenapa Stardew nagih, dan versi kita
 
 | Yang membuat nagih | Di game kita | Sekarang |

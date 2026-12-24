@@ -41,6 +41,8 @@ Dua rakit di musim pertama punya **enam tempat**; hitungannya memakai lima yang 
 - **Meja makan bukan warung.** Tidak ada pegawai atau gaji. Tiap sore satu sampai tiga warga duduk, dan masakannya dibayar.
 - **Mender adalah milik kita sendiri.** Jam rusak dari bangkai perahu, diperbaiki dua hari, lalu dijual, dipajang, disumbangkan, atau **dikembalikan ke pemiliknya**. Stardew tidak punya cara hidup ini.
 
+**Isi, tingkat, dan pasangan tiap tempat ada di [FIELD.md](FIELD.md).**
+
 ### Sudah dihitung: tidak ada satu jawaban
 
 90.240 kombinasi tempat, mesin, dan cabang dicoba.
@@ -56,7 +58,7 @@ Dua rakit di musim pertama punya **enam tempat**; hitungannya memakai lima yang 
 1. **Pemeras** tidak lagi mengalikan harga tanpa batas. Tambahannya 60% dari harga, paling banyak **50 koin sebuah**. Tanpa batas, satu kembang kol 260 koin bertambah 234.
 2. **Stoples** menambah 26 koin, bukan 20.
 3. **Yang ketiga terlalu banyak dihargai separuh.** Ikan sudah begitu ✅; berlaku juga untuk masakan, barang perbaikan, dan dagangan.
-4. **Tetangga yang berbeda saling membantu:** tiap jenis tempat kedua dan seterusnya menaikkan hasil rumah 6%. Mencampur menguntungkan, mengulang tidak merugikan.
+4. **Tetangga yang berbeda saling membantu:** tiap jenis tempat kedua dan seterusnya menaikkan hasil rumah 6%. Ini penyederhanaan untuk hitungan; pasangan sebenarnya di [FIELD.md](FIELD.md), 3. Mencampur menguntungkan, mengulang tidak merugikan.
 
 **Kelemahannya:** ini pemain sempurna di atas kertas. Koinnya sekitar 1.500 sampai 1.800 sehari, jauh di atas pemain otomatis kita sekarang (306 sampai 640), jadi **hanya perbandingannya yang dipakai, bukan angkanya**. Memancing juga masih menjadi sampingan terbaik untuk hampir semua orang. Semuanya diuji lagi dengan `node tests/play.js` saat dibangun.
 

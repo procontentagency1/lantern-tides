@@ -86,6 +86,8 @@ Karena bedanya kecil, memilih benih kembali soal **alasan khususnya** ([SYSTEMS.
 
 ## 6. Rakit: pilihan, bukan daftar belanja
 
+**Dilanjutkan di [FIELD.md](FIELD.md)** (24 Desember 2026): tujuh jenis tempat, sepuluh pasangan, tiga tingkat, tanaman yang akur, dan bermalam. Kalau berbeda dengan di bawah, berkas itu yang benar. Harga di sini tetap berlaku.
+
 **Tiga bagian**, disambung seperti gerbong di belakang kapal: hari ke-5 (rakit Kakek, gratis), 24 (2.800), dan 55 (6.500). Rakit keempat hanya untuk akhir permainan, dan dirancang nanti setelah yang ini jadi.
 
 **Dikenalkan secepatnya**, karena mulai bertani dan beternak adalah bagian yang paling disukai Ardy di Stardew:

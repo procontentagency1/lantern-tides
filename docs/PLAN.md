@@ -592,8 +592,8 @@ Permintaan Ardy, 23 Desember 2026: sistem ala Community Center masih lemah, dan 
 |---|---|---|
 | **a. Terlihat** | Baris alat, kartu alat dan barang. Tidak ada harga yang berubah | Orang yang belum pernah main tahu guna kapaknya |
 | **b. Putaran 1** | Batang raksasa, bangkai perahu, tembaga, kapal lebih panjang, 12 benda museum. Di sandbox dulu | Ardy ingin kembali ke Shell Islet tanpa disuruh |
-| **c. Tumbuh** | Tiga keahlian, stoples dan pemeras, panen berbintang | Pemain ragu sejenak sebelum menjual panennya |
-| **d. Putaran 2** | Rakit kedua, geladak kerja, enam cara hidup | Dua penguji membangun rakit yang berbeda |
+| **c. Tumbuh** | Tiga keahlian, stoples dan pemeras, panen berbintang, **tanaman yang akur, kompos, tempat rakit bisa ditukar** ([FIELD.md](FIELD.md)) | Pemain ragu sejenak sebelum menjual panennya |
+| **d. Putaran 2** | Rakit kedua, geladak kerja, enam cara hidup, **pasangan, tingkat 2, bermalam, garis air** | Dua penguji membangun rakit yang berbeda |
 | **e. Impian** | Dua belas impian, masakan dan ikan baru, sisa museum | Pemain bisa menyebut impiannya |
 | **f. Orang** | Dua belas kisah, Flower Festival | Ada kalimat yang diingat |
 | **g. Cinta** | 2c, dua calon | Menunggu jawaban Ardy |

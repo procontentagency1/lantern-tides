@@ -17,6 +17,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | How the game should be: systems, people, story, numbers | `docs/DESIGN.md` (Indonesian, long: read only your section) | Ardy decides something |
 | The backbone: materials, tools, places, hints, what opens what, beside Stardew | `docs/BACKBONE.md` (Indonesian), numbers from `docs/calc/backbone.js` | Ardy decides something, or a loop is built |
 | A full first season, the six ways to live, the player's own goals, a second voyage | `docs/VARIETY.md` (Indonesian), numbers from `docs/calc/styles.js` | Ardy decides something, or a step is built |
+| The floating field: neighbours, levels, places on the raft, arranging and decorating it | `docs/FIELD.md` (Indonesian), numbers from `docs/calc/field.js` | Ardy decides something, or a part is built |
 | The contents of each system: missions, skills, recipes, crops, animals, pets, surprises, festivals | `docs/SYSTEMS.md` (Indonesian) | Ardy decides something, or a stage teaches us better |
 | Farm, animals, raft, and fish in balance: prices, days, places | `docs/FARM.md` (Indonesian), numbers from `docs/calc/farm.js` | A number of the farm or the fish changes |
 | Who the people are: character sheets, how friendship and talk work, how lines are written | `docs/PEOPLE.md` (Indonesian) | Ardy decides something about a person, or lines are added |
@@ -37,7 +38,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 
 ## The owner and the goal
 
-- The owner is **Ardy**. Chat in **Indonesian**, casual. When you explain progress or think ideas through with Ardy, write at length, like a very good game developer talking to a friend (his wish, 24 December 2026): the context, why it matters, an example from the game, plain words instead of terms, and never more at once than one can follow. Small answers stay small. **All text in the game and all code is English.** `PLAN.md`, `DESIGN.md`, `BACKBONE.md`, `VARIETY.md`, `SYSTEMS.md`, `PEOPLE.md`, `CUSTOMIZE.md`, and `DECISIONS.md` are Indonesian because Ardy reads and approves them.
+- The owner is **Ardy**. Chat in **Indonesian**, casual. When you explain progress or think ideas through with Ardy, write at length, like a very good game developer talking to a friend (his wish, 24 December 2026): the context, why it matters, an example from the game, plain words instead of terms, and never more at once than one can follow. Small answers stay small. **All text in the game and all code is English.** `PLAN.md`, `DESIGN.md`, `BACKBONE.md`, `VARIETY.md`, `FIELD.md`, `SYSTEMS.md`, `PEOPLE.md`, `CUSTOMIZE.md`, and `DECISIONS.md` are Indonesian because Ardy reads and approves them.
 - The goal, in Ardy's words: a game as fun and as hard to put down as Stardew Valley, but cozy. Test every idea with: does this make someone want to play one more day?
 - Ardy plays on an **Android phone in landscape**. Phone and PC count equally, and the phone is checked first.
 - **Every release adds its new moments and places to the sandbox** (`?sandbox`, `docs/CODE.md`), so Ardy can try them without playing up to them.
@@ -53,6 +54,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 - Friendship today; courting and marriage are planned at Ardy's wish (`docs/PEOPLE.md`): grown-ups only, warm and modest, never required. Grandpa Wren is the grandfather; his letters are real, and no ghosts appear.
 - No alcohol, pork, gambling, amulets, or worshipped creatures. **Ardy reviews every line that touches faith.**
 - Names, creatures, and art are original. Other games are references for feeling only.
+- **Depth, by Ardy's wish (24 December 2026; `docs/DESIGN.md`, 1b, ten rules with a test for each).** Every new idea passes them: little room makes choices; everything serves at least two other activities; no single best answer (ways to live at most 20 % apart, counted in `docs/calc/`); a choice changes what one does tomorrow; it can be guessed from real life; it can be seen; only bonuses, and swapping is free; one new thing every day or two; rich by connections, not by number; the player picks the goal and the game remembers it.
 - **The screen stays quiet:** four round signs, one that follows the place, energy, and coins; nothing else without a reason (`docs/UI.md`). One main goal on screen. A new system may not make the first day harder to understand.
 - The design continues from Ardy's earlier game, Halcyon Drift. Its decisions hold unless `DESIGN.md` says otherwise. That is a separate repository: do not change it from here.
 
