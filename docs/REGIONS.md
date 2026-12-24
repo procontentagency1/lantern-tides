@@ -1,6 +1,6 @@
 # Wilayah: tempat yang dituju
 
-**Rumah topik ini: semua wilayah dan tempat yang bisa didatangi.** Permintaan Ardy, 24 Desember 2026: *"matangkan wilayahnya."* Kalau berbeda dengan [DESIGN.md](DESIGN.md) 8 atau [BACKBONE.md](BACKBONE.md) 6, dokumen ini yang berlaku. Belum ada yang dibangun selain yang bertanda ✅. Semua usulan, menunggu Ardy.
+**Rumah topik ini: semua wilayah dan tempat yang bisa didatangi.** Permintaan Ardy, 24 Desember 2026: *"matangkan wilayahnya."* Kalau berbeda dengan [DESIGN.md](DESIGN.md) 8 atau [BACKBONE.md](BACKBONE.md) 6, dokumen ini yang berlaku. Belum ada yang dibangun selain yang bertanda ✅. **Disetujui Ardy, 24 Desember 2026.**
 
 ## 1. Petanya dalam satu menit
 

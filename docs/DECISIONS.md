@@ -34,7 +34,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Keputusan | Alasan |
 |---|---|
-| *(usulan saya)* **Wilayah dimatangkan di satu dokumen:** janji, orang, titik selam, rahasia dan kuncinya tiap wilayah; Coral Mesas dan Moonglass Flats menjadi pulau kabut; Coralcourt cukup "studio kaca" ([REGIONS.md](REGIONS.md)) | Ardy, 24 Desember 2026: matangkan wilayah. Info wilayah tadinya tercecer di empat dokumen |
+| **Wilayah dimatangkan di satu dokumen** (disetujui Ardy, 24 Desember 2026): janji, orang, titik selam, rahasia dan kuncinya tiap wilayah; Coral Mesas dan Moonglass Flats menjadi pulau kabut; Coralcourt cukup "studio kaca" ([REGIONS.md](REGIONS.md)) | Ardy, 24 Desember 2026: matangkan wilayah. Info wilayah tadinya tercecer di empat dokumen |
 | **Perlengkapan dijual oleh pekerjaan yang dikenal:** pancing Pell, tas Marisol, lampu Bram, sonar dari Anwen bersama ceritanya. Barang penting selalu dari toko tetap; Auntie Ondo hanya yang langka | Ardy, 24 Desember 2026: "Setuju" |
 | **Toko tetap seperti pola Stardew**, dengan kartu barang yang menyebut tempatnya dan satu kalimat tugas dari tiap orang ([RULES.md](RULES.md), siapa mengurus apa) | Ardy, 24 Desember 2026: "Setuju" |
 | **Isi laut dan keseimbangannya** (disetujui Ardy, 24 Desember 2026, sesudah dicocokkan dengan rencana lama): gua memberi logam dan permata, laut memberi ikan, kerang, mutiara, karang, dan kaca laut; menyelam sama nilainya per tenaga dengan memancing; satu barang baru, tiram; kepiting tetap dari rencana lama ([SEA.md](SEA.md)) | Ardy, 24 Desember 2026: dirapikan dan seimbang. Dihitung: `docs/calc/dive.js` |
