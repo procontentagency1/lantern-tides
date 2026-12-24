@@ -6,6 +6,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| *(usulan saya)* Paling banyak satu bangunan baru tiap sekitar lima hari; pandangan sebelum tidur; uji intuitif dengan orang yang belum pernah melihat game-nya ([BUILDINGS.md](BUILDINGS.md), 9) | Dibanding Stardew, rencana ini lebih dalam di rumahnya tetapi belum setara dalam mudahnya dipahami |
 | *(usulan saya)* Pengali harga kecil dan tiap langkah olahan bertempat terbatas; bak dua kayu; cuaca dibangun lebih awal ([BUILDINGS.md](BUILDINGS.md), 6b) | Dihitung setahun: kalau semua pengali ditumpuk, 248 ribu koin menganggur. Tiga bangunan menunggu cuaca |
 | **Disetujui Ardy:** sepuluh bangunan, masing-masing lima tingkat, dan ruangan custom di kapal, rakit, dan bawah air ([BUILDINGS.md](BUILDINGS.md)): gudang dilebur ke lambung, tiga ruang laut jadi satu, enam rumah hewan jadi satu, ditambah kincir dan kedai ([BUILD.md](BUILD.md), 6a) | Ardy meminta audit serius dan mengizinkan menambah, merombak, menghapus. Dihitung: ada yang baru paling lama tiap empat hari |
 | *(usulan saya)* Batas ukuran: 17 petak, tiga lantai di atas air, dua di bawah, tiga rakit; paling banyak 14 ruangan di kapal | Tempat yang terbatas membuat pilihan terasa, dan semuanya harus terbaca di HP |

@@ -592,7 +592,7 @@ Permintaan Ardy, 23 Desember 2026: sistem ala Community Center masih lemah, dan 
 |---|---|---|
 | **a. Terlihat** | Baris alat, kartu alat dan barang. Tidak ada harga yang berubah | Orang yang belum pernah main tahu guna kapaknya |
 | **b. Putaran 1** | Batang raksasa, bangkai perahu, tembaga, kapal lebih panjang, 12 benda museum. Di sandbox dulu | Ardy ingin kembali ke Shell Islet tanpa disuruh |
-| **Kebun bebas** | Di sandbox: (mainan percobaannya sudah ada: `lab/flow.html`) bak satuan, lantai atas dengan tangga, tong dan talang, kandang yang bisa digeser, tombol Build ([BUILD.md](BUILD.md), 13) | Ardy betah menggeser-geser tanpa disuruh |
+| **Kebun bebas** | Di sandbox: (mainan percobaannya sudah ada: `lab/flow.html`) bak satuan, lantai atas dengan tangga, tong dan talang, kandang yang bisa digeser, tombol Build, kincir 1 dan 2. Sesudahnya bangunan satu per satu ([BUILDINGS.md](BUILDINGS.md), 8) | Ardy betah menggeser-geser tanpa disuruh |
 | **c. Tumbuh** | Tiga keahlian, stoples dan pemeras, panen berbintang, kompos, rak dan mesin yang ditaruh bebas | Pemain ragu sejenak sebelum menjual panennya |
 | **d. Putaran 2** | Rakit kedua, kapal lebih panjang, ruangan kosong, enam cara hidup | Dua penguji membangun rakit yang berbeda |
 | **e. Impian** | Dua belas impian, masakan dan ikan baru, sisa museum | Pemain bisa menyebut impiannya |

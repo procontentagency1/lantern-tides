@@ -235,7 +235,7 @@ Harga kandang lama di FARM.md dan SYSTEMS.md diganti oleh tabel ini saat dibangu
 Dihitung dengan 55% pendapatan untuk bangunan, dan orang yang membeli **semuanya**:
 
 - 49 pembelian, seluruhnya 103.000 koin, termasuk empat ruangan custom.
-- **Ada yang baru paling lama tiap empat hari.**
+- **Ada yang baru paling lama tiap empat hari,** dan bangunan yang sama sekali baru sekitar tiap lima hari.
 - Yang terakhir hari 116, sedikit lewat dari setahun (112 hari). Itu disengaja: setahun cukup untuk memuncakkan sebagian besar, dan orang yang menekuni tiga bangunan memuncakkannya jauh lebih awal.
 
 ## 6b. Akibatnya untuk barang, bahan, dan ekonomi
@@ -330,9 +330,65 @@ Tenaga pemain, malam menunggu saat dua bangunan dipesan sekaligus, dan persediaa
 
 ## 8. Urutan membangun
 
-1. Kebun bebas dengan **kincir** 1 dan 2, di sandbox. Inilah yang sudah dicoba di `lab/flow.html`.
-2. **Ruangan custom** di rakit, dengan lubang talang.
-3. **Dapur** 3 dan 4, lalu **lambung** 1 dan 2.
-4. **Kedai** 1 dan 2, **ruang peta** 2.
-5. **Ruang laut** 1 dan 2.
-6. Sisanya, mengikuti yang paling sering dimainkan Ardy.
+Menggantikan urutan di [BUILD.md](BUILD.md), 13.
+
+| | Isinya | Lanjut kalau |
+|---|---|---|
+| 0 ✅ | Mainan `lab/flow.html` | Ardy: "lumayan seru" |
+| 1 | Kebun bebas, lantai atas, tombol Build, **kincir** 1 dan 2, di sandbox | Ia merombaknya sekali lagi tanpa disuruh, dan **satu orang lain paham tanpa dijelaskan** (9) |
+| 2 | **Ruangan custom** di rakit, dengan lubang talang | Ia memberinya nama |
+| 3 | **Dapur** 3 dan 4, **lambung** 1 dan 2 | Ia ragu sejenak: jual sekarang atau tunggu? |
+| 4 | **Kedai** 1 dan 2, **ruang peta** 2 | Ia berlayar karena sebuah potongan peta |
+| 5 | **Cuaca** sederhana: cerah, hujan, berangin | Tiga bangunan menunggunya (6b) |
+| 6 | **Ruang laut** 1 dan 2 | Ia turun hanya untuk melihat |
+| 7 | Tingkat 3 semua bangunan, lalu 4 dan 5 mengikuti yang paling sering dimainkan | – |
+
+## 9. Nagih, intuitif, dan dalam: dibandingkan jujur dengan Stardew
+
+Permintaan Ardy, 24 Desember 2026. **Penilaian ini pendapat perancangnya.** Bukti yang ada baru satu orang yang memainkan mainan percobaan.
+
+| | Game kita sekarang | Rencana ini, kalau berhasil | Sebabnya |
+|---|---|---|---|
+| **Nagih** | Di bawah Stardew | Mendekati | Selalu ada yang hampir terbeli, dan setiap malam ada yang ditunggu. Yang kurang: kejutan dan petualangan |
+| **Intuitif** | Mendekati | **Belum setara** | Aturannya mudah ditebak, tetapi jenis hal yang harus dipahami lebih banyak |
+| **Dalam: rumah dan kebun** | Di bawah | **Bisa melebihi** | Semua bangunan tumbuh, saling memberi, dan bisa dirangkai |
+| **Dalam: seluruh game** | Jauh di bawah | Di bawah | Tambang, pertarungan, jumlah orang, ikan, hewan, dan barang |
+
+### Kenapa belum seintuitif Stardew
+
+1. **Stardew hanya punya satu dataran.** Kita punya atas, bawah, dan dalam air, dengan aturan jatuh dan mengapung.
+2. **Ladang sudah dikenal semua orang.** Rumah perahu dengan kincir dan talang belum.
+3. **Terlalu banyak hal baru sekaligus.** Jadwal pertama menaruh kincir, oven, rumah hewan, dan kedai di minggu kedua.
+4. **Tiga pintu untuk mendapatkan sesuatu:** toko, bengkel, dan Tobi. Pemain bisa bingung harus ke mana.
+
+**Yang sudah lebih mudah daripada Stardew:** alat terpilih sendiri ✅, memindah barang gratis dan bisa diurungkan, dan jalannya air serta barang terlihat, jadi kesalahan ketahuan dengan melihat.
+
+### Perbaikannya
+
+| | Perbaikan |
+|---|---|
+| 1 | **Satu bangunan baru tiap sekitar lima hari:** kincir (8), rumah hewan (14), lambung (19), kedai (22), ruangan custom (27), ruang laut (46). Kedai dan custom sengaja diundur |
+| 2 | **Satu kalimat untuk tiga pintu.** Toko menjual benih dan barang jadi. Bengkel membuat yang kamu **taruh**. Tobi mengerjakan yang **menempel** pada rumah |
+| 3 | **Dua gerakan untuk semuanya:** seret untuk menaruh, ketuk untuk memakai. Sama di kebun, di ruangan, dan di bawah air |
+| 4 | **Satu bentuk kartu** untuk semua upgrade: gambarnya nanti, butuh apa, cari di mana |
+| 5 | **Aturan yang lebih rumit disembunyikan sampai dibutuhkan:** tenaga kincir yang terbagi baru terasa di tingkat 3, warna lampu di ruang laut 2, selera pelabuhan di kedai 3 |
+| 6 | **Satu benda, satu pelajaran.** Kincir pertama datang bersama satu tong dan tiga talang, cukup untuk tiga bak. Tidak ada halaman petunjuk |
+
+### Supaya lebih nagih
+
+| | Yang ditambah |
+|---|---|
+| 1 | **Pandangan sebelum tidur:** saat ia berbaring, kamera menyusuri rumah selama tiga detik dan berhenti di yang siap besok: bak yang kuncup, rak yang hampir matang, terpal Tobi. Bisa dilewati. Aturan lama kita, tiga hal menunggu setiap malam ([DESIGN.md](DESIGN.md) 2), jadi **terlihat** |
+| 2 | **Kejutan dari bangunannya:** telur dengan warna aneh, bunga silang yang tidak diduga, tamu tak dikenal di jendela ruang laut. Sekitar sekali tiap tiga hari, tidak pernah dijanjikan |
+| 3 | **Yang berikutnya selalu terlihat:** tepat satu bayangan samar di tiap bangunan |
+
+**Yang tidak bisa ditambal oleh bangunan:** rasa bertualang. Di Stardew itu tambang. Di kita itu laut dan pulau, dan sekarang masih terlalu sedikit isinya. Itu pekerjaan berikutnya sesudah rumahnya ([BACKBONE.md](BACKBONE.md) 6).
+
+### Cara membuktikan intuitif
+
+Berikan HP kepada seseorang yang belum pernah melihat game ini, tanpa penjelasan. Tiga tugas, dan catat di mana ia berhenti:
+1. Buat satu bak tersiram sendiri.
+2. Buat hasil panennya sampai ke peti.
+3. Pindahkan semuanya sedikit ke kanan.
+
+**Lulus** kalau ketiganya selesai dalam lima menit tanpa bertanya. Mainan `lab/flow.html` sudah bisa dipakai untuk dua yang pertama.

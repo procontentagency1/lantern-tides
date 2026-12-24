@@ -364,7 +364,7 @@ Usul Ardy, dan **ini kemungkinan pembeda kita yang paling kuat**: rumah yang seb
 
 **1. Bawah rakit (minggu pertama).** Masih berupa tempat bekerja, dilihat dari samping: tali kelp dan kerang, kincir air, jaring, rantai naik. Nanti taman karang, dan lampu yang mengundang ikan malam.
 
-**2. Lambung (sekitar hari 16, bersama kapal yang lebih panjang).** Turun tangga dari geladak. Sejuk dan gelap: panci, peti, rak keju, jamur, dan ruang mesin yang poros kincirnya terlihat berputar. Barang dari rakit masuk lewat lubang bulat di dindingnya.
+**2. Lambung (sekitar hari 19).** Turun tangga dari geladak. Sejuk dan gelap: panci, peti, rak keju, jamur, dan ruang mesin yang poros kincirnya terlihat berputar. Barang dari rakit masuk lewat lubang bulat di dindingnya.
 
 **3. Ruang kaca (musim panas), yang paling diinginkan.** Lantai paling bawah, dengan jendela besar ke laut:
 
@@ -385,9 +385,10 @@ Usul Ardy, dan **ini kemungkinan pembeda kita yang paling kuat**: rumah yang seb
 | Sekitar hari (usulan) | Yang bertambah |
 |---|---|
 | 5 | Rakit pertama ✅ |
-| 16 | Kapal lebih panjang: tempat untuk ruangan baru, dan lambung terbuka |
+| 14 | Kapal lebih panjang: tempat untuk ruangan baru |
+| 19 | Lambung dipompa kering |
 | 28 | Rakit kedua |
-| Musim panas | Kapal lebih panjang lagi, ruang kaca, mesin yang lebih kuat |
+| Musim panas | Kapal lebih panjang lagi, ruang laut, mesin yang lebih kuat |
 | 55 | Rakit ketiga, yang terakhir |
 
 **Dan tiap upgrade membuka sesuatu di laut:**
@@ -479,14 +480,6 @@ Dihitung dengan orang yang serakah, yang membelanjakan semua uangnya untuk bak (
 
 ## 13. Urutan membangun
 
-| | Isinya | Lanjut kalau |
-|---|---|---|
-| **0. Mainan `lab/flow.html`** (sudah jadi) | Talang, tong, kincir, rantai, panci, bawah rakit, lambung | Ardy menyelesaikannya, lalu merombaknya sekali lagi |
-| **1. Kebun bebas, di sandbox** | Bak satuan, papan lantai atas, tangga, tong, talang bambu, kandang yang bisa digeser, tombol Build | Ardy merombak kebunnya sekali lagi tanpa disuruh |
-| **2. Lanjutannya** | Teralis, pagar, mesin dan peti, pipa tembaga, tamu yang datang | Ia ingin menunjukkannya kepada orang lain |
-| **3. Dapur sampai tuntas** | Dua panci, pengasap, stoples, kotak dingin, meja panjang (6b) | Ardy ingin barang berikutnya tanpa disuruh |
-| **3b. Rumah** | Ruangan kosong satu ukuran, balkon, teras atap, lalu hobi berikutnya satu per satu | – |
-| **4. Kapal** | Kapal panjang diperoleh, lambung, rakit kedua | – |
-| **5. Belakangan** | Menarik dinding, ruang kaca, rakit ketiga | – |
+Ada di [BUILDINGS.md](BUILDINGS.md), 8.
 
 **Simpanan lama aman.** Ladang delapan bak menjadi delapan bak satuan di tempat yang sama, kandang tetap di tempatnya, dan kapal yang sudah dipanjangkan tetap panjang.
