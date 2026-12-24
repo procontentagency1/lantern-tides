@@ -130,7 +130,7 @@ test(
         () => false,
       )
     ) {
-      await E(() => {
+      const deck = await E(() => {
         FISH.shadows.length = 0;
         FISH.shadows.push({
           k: 'glassfin',
@@ -143,8 +143,12 @@ test(
           a: 1,
           st: '',
         });
+        const o = FISH.option(); // in the same breath: a frame later the shadow may have turned away
+        if (!o) return false;
+        o.f();
+        return FISH.st === 'cast';
       });
-      is('from the deck too, by a button for the keyboard', await E(() => { const o = FISH.option(); if (!o) return false; o.f(); return FISH.st === 'cast'; })); // prettier-ignore
+      is('from the deck too, by a button for the keyboard', deck);
     } else is('from the deck too', false);
     await E(() => FISH.stop(''));
     is('the catch is saved', await E(() => JSON.parse(localStorage['rumah-perahu-1']).life !== undefined));

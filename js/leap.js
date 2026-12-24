@@ -36,6 +36,7 @@ const LEAP = (() => {
     return gift;
   }
   function wind(dt) {
+    S(); // a new day begins here, wherever he is
     if (!gift) {
       if (DAY.state.n < 2 || !outside() || Math.abs(ship.v) > 20 || S().by >= A_DAY) return;
       if ((next -= dt) <= 0) {

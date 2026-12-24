@@ -83,6 +83,7 @@ test(
     for (let i = 0; i < 9; i++) {
       await until(() => SWING.mine()?.v > 0.1 && Math.abs(SWING.mine().a) < 0.15);
       await E(() => SWING.push());
+      await wait(250); // out of the middle again, or all nine pushes fall into one picture
     }
     const high = await E(() => SWING.mine().best);
     ok(high > 0.6 && high < 1, `pushes in time send it high, and never over (${high.toFixed(2)})`);
