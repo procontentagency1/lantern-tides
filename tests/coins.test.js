@@ -66,13 +66,10 @@ test(
     ok(sent[2] === 2 && !sent[3] && sent[4] === 1, 'and what it asked for has left the bag');
 
     /* the boat, come home by herself, lays her plank down right before the flower cart: a touch on the cart is still the cart, and the plank still the way home */
-    await E(async () => {
-      closeModal();
-      VOYAGE.go(PORTS[3]);
-      for (let i = 0; i < 300 && VOYAGE.to; i++) await new Promise(f => setTimeout(f, 200));
-      VOYAGE.go(PORTS[2]);
-      for (let i = 0; i < 300 && VOYAGE.to; i++) await new Promise(f => setTimeout(f, 200));
-    });
+    for (const i of [3, 2]) {
+      await E(i => (closeModal(), VOYAGE.go(PORTS[i])), i);
+      ok(await until(i => !VOYAGE.to && VOYAGE.here(PORTS[i]), i, 150000), 'the boat arrives');
+    }
     await until(() => ASHORE.plank(), null, 5000);
     const land = await E(() => {
       Object.assign(DAY.state, { n: 7, coins: 200, inv: {} });
