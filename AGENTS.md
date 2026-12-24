@@ -18,6 +18,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | The backbone: materials, tools, places, hints, what opens what, beside Stardew | `docs/BACKBONE.md` (Indonesian), numbers from `docs/calc/backbone.js` | Ardy decides something, or a loop is built |
 | A full first season, the six ways to live, the player's own goals, a second voyage | `docs/VARIETY.md` (Indonesian), numbers from `docs/calc/styles.js` | Ardy decides something, or a step is built |
 | The floating field: neighbours, levels, places on the raft, arranging and decorating it | `docs/FIELD.md` (Indonesian), numbers from `docs/calc/field.js` | Ardy decides something, or a part is built |
+| The boat and the raft as one house: what places give and like, the Home screen, how upgrading works | `docs/HOUSE.md` (Indonesian, proposed), numbers from `docs/calc/house.js` | Ardy decides something, or a part is built |
 | The contents of each system: missions, skills, recipes, crops, animals, pets, surprises, festivals | `docs/SYSTEMS.md` (Indonesian) | Ardy decides something, or a stage teaches us better |
 | Farm, animals, raft, and fish in balance: prices, days, places | `docs/FARM.md` (Indonesian), numbers from `docs/calc/farm.js` | A number of the farm or the fish changes |
 | Who the people are: character sheets, how friendship and talk work, how lines are written | `docs/PEOPLE.md` (Indonesian) | Ardy decides something about a person, or lines are added |
@@ -38,7 +39,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 
 ## The owner and the goal
 
-- The owner is **Ardy**. Chat in **Indonesian**, casual. When you explain progress or think ideas through with Ardy, write at length, like a very good game developer talking to a friend (his wish, 24 December 2026): the context, why it matters, an example from the game, plain words instead of terms, and never more at once than one can follow. Small answers stay small. **All text in the game and all code is English.** `PLAN.md`, `DESIGN.md`, `BACKBONE.md`, `VARIETY.md`, `FIELD.md`, `SYSTEMS.md`, `PEOPLE.md`, `CUSTOMIZE.md`, and `DECISIONS.md` are Indonesian because Ardy reads and approves them.
+- The owner is **Ardy**. Chat in **Indonesian**, casual. When you explain progress or think ideas through with Ardy, write at length, like a very good game developer talking to a friend (his wish, 24 December 2026): the context, why it matters, an example from the game, plain words instead of terms, and never more at once than one can follow. Small answers stay small. **All text in the game and all code is English.** `PLAN.md`, `DESIGN.md`, `BACKBONE.md`, `VARIETY.md`, `FIELD.md`, `HOUSE.md`, `SYSTEMS.md`, `PEOPLE.md`, `CUSTOMIZE.md`, and `DECISIONS.md` are Indonesian because Ardy reads and approves them.
 - The goal, in Ardy's words: a game as fun and as hard to put down as Stardew Valley, but cozy. Test every idea with: does this make someone want to play one more day?
 - Ardy plays on an **Android phone in landscape**. Phone and PC count equally, and the phone is checked first.
 - **Every release adds its new moments and places to the sandbox** (`?sandbox`, `docs/CODE.md`), so Ardy can try them without playing up to them.

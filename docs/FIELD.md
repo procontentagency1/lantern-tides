@@ -96,6 +96,8 @@ Sudah dirancang di [FARM.md](FARM.md), 4: **bintang, cepat, atau basah dua hari*
 
 ### Keputusan 4: tempat dan tetangganya 🔨
 
+**Diusulkan diganti** oleh [HOUSE.md](HOUSE.md): sepuluh pasangan ini terlalu banyak untuk dihafal.
+
 Tujuh hal bisa mengisi satu tempat di geladak rakit. Sepuluh pasangan saling membantu. **Paling banyak satu bantuan tiap tempat**, jadi tidak perlu menghitung.
 
 | Pasangan | Yang terjadi, dan terlihat |
