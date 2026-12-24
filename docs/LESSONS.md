@@ -177,7 +177,10 @@ Enam pertanyaan. Sepuluh aturan lengkapnya di [DESIGN.md](DESIGN.md) 1b.
 
 Ardy, 25 Desember 2026: *evaluasi dibandingkan secara eksplisit dengan Stardew, dan dibuat menjadi next level Stardew dalam aspek apa pun, termasuk mudah dipahami dan intuitif.*
 
-Berlaku untuk **tiap rilis**, sesudah tes dan gambarnya diperiksa. Yang dibandingkan adalah **bagian yang disentuh rilis itu**, bukan seluruh game. Lembar rilis mengisi tabelnya lebih dulu; pemeriksa menilai hasil jadinya, bukan rencananya.
+Berlaku untuk **tiap rilis**, sesudah tes dan gambarnya diperiksa. Yang dibandingkan adalah **bagian yang disentuh rilis itu**, bukan seluruh game. Cermin ini dipakai **dua kali**:
+
+1. **Saat menulis lembar tahap** (Ardy, 25 Desember 2026: *"dimasukkan juga sebagai pedoman tiap bikin lembar rencana tiap tahap"*). Sebelum merancang isinya: baca wiki Stardew tentang bagian itu, tulis apa yang membuatnya enak dan apa yang dikeluhkan pemain, lalu isi lima kolom: rilis, di Stardew, di sini, yang harus melebihi, yang bisa jatuh di bawah. **Kalau kolom "melebihi" tidak bisa diisi dengan jujur, rancangannya diubah dulu**, bukan kalimatnya. Contohnya: "Cermin Stardew untuk tahap B" di [PLAN.md](PLAN.md).
+2. **Saat memeriksa hasilnya.** Pemeriksa menilai hasil jadinya, bukan rencananya.
 
 **Tujuh kaca:**
 

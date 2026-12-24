@@ -27,7 +27,7 @@ Versi 1 selesai kalau semua ini benar, dimainkan di HP Ardy:
 Sama untuk semua tahap. Ini memperjelas [PLAN.md](PLAN.md), "Cara kerja".
 
 1. **Baca dulu:** [AGENTS.md](../AGENTS.md), [RULES.md](RULES.md), [LESSONS.md](LESSONS.md) 4, dan dokumen rumah sistemnya.
-2. **Tulis lembar rilis di [PLAN.md](PLAN.md)**: isi, yang tidak termasuk, kalimat game, tes, dan "lulus kalau". **Ditulis model yang lebih kuat sebelum tahapnya dimulai** ([AGENTS.md](../AGENTS.md), "Who builds, who checks"). Rilis-rilisnya tidak ditanyakan satu per satu.
+2. **Tulis lembar rilis di [PLAN.md](PLAN.md)**: isi, yang tidak termasuk, kalimat game, tes, **cermin Stardew** ([LESSONS.md](LESSONS.md) 4b), dan "lulus kalau". **Ditulis model yang lebih kuat sebelum tahapnya dimulai** ([AGENTS.md](../AGENTS.md), "Who builds, who checks"). Rilis-rilisnya tidak ditanyakan satu per satu.
 3. **Sandbox dulu** (`?sandbox`) untuk yang baru dan besar.
 4. **Paling banyak satu hal besar baru per rilis.** Rilis kecil lebih baik daripada rilis besar.
 5. **Tes:** `node tests/run.js changed`, lalu `node tests/run.js` sebelum naik. Tes baru untuk yang baru. Simpanan lama dibuka di tiap rilis.
