@@ -6,6 +6,7 @@
 
 ## Now
 
+- **25 December 2026: A5 joins stage A, an easier way ashore** (`docs/PLAN.md`, "A5"): a larger gangplank that no longer fights with the helm for the finger. The fourth sample is the reference for A4: fewer flowers at the left, prettier boxes.
 - **25 December 2026: A4 joins stage A, a boat one can read** (`docs/PLAN.md`, "A4"): a mailbox with a flag, a selling box one can see, fewer vines, a paler town while aboard. Ardy judged the sample picture: larger boxes, flowers stay but cover nothing. It is built after A3 and goes live on its own. Also agreed: all beacon pages visible from the start (C6c) and the first music (C9).
 - **25 December 2026, plan only: five town projects, one after each beacon**, instead of twelve in the second year; six dreams for the house take their place as a goal for coins (`docs/ECONOMY.md` 5, `docs/calc/year2.js`). The storm night moves to the quay and is played, not watched (`docs/STORY.md` 4). What is expansive waits for a DLC or update (`docs/ROADMAP.md` 8).
 - **25 December 2026, plan only: the main story is whole** (`docs/STORY.md`, agreed with Ardy in its direction): Wren built the houseboat for his own family and never dared to knock; the player finishes it. It mends four holes in the old story. Act 1 belongs to stage C. The line that mentions Wren’s death is shown to Ardy first.

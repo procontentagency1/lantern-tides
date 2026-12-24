@@ -777,7 +777,7 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 
 ### A4. Kapal yang terbaca 🔨
 
-*(disetujui Ardy, 25 Desember 2026: "game kita kapalnya aga terlalu rame sampe kadang kebungungan sendiri". Contoh pertama dinilai Ardy, lalu diperbaiki menurut kata-katanya: "Pastikan tetap indah ... lebih keliatan dan besar untuk kotak jualan dan kotak inboxnya. Bunga2nya juga tetap ada gapapa yang penting ga berlebihan dan engga sampe menutupi bagian yang penting". Sesudah contoh kedua: "Itu udah bagus yang kamu buat". **Contoh ketiga, sesudah audit di bawah, adalah acuannya.**)* Naik sendiri sesudah A1 sampai A3, dan diperiksa sendiri.
+*(disetujui Ardy, 25 Desember 2026: "game kita kapalnya aga terlalu rame sampe kadang kebungungan sendiri". Contoh pertama dinilai Ardy, lalu diperbaiki menurut kata-katanya: "Pastikan tetap indah ... lebih keliatan dan besar untuk kotak jualan dan kotak inboxnya. Bunga2nya juga tetap ada gapapa yang penting ga berlebihan dan engga sampe menutupi bagian yang penting". Sesudah contoh kedua: "Itu udah bagus yang kamu buat". Lalu: "bunganya aga dikurangi aja bro kalau bagian kiri ternyata nutupin", dan kedua kotak "diperindah dan tetap stands out". **Contoh keempat adalah acuannya:** tanaman di sudut kiri tinggal satu rumpun di atap dan sulur pendek di atas; kotak jual berupa peti pasar kuning dengan tutup bergaris, bunga lukisan, koin utuh, dan panen kebun yang terlihat; kotak surat berupa rumah kecil merah beratap genteng rumah, dengan amplop di depan dan bendera di sisi buritan, supaya tidak tertutup tiang.)* Naik sendiri sesudah A1 sampai A3, dan diperiksa sendiri.
 
 **Yang salah sekarang, dilihat di layar 863 x 360:** kotak jual cokelat berdiri di balik pagar cokelat, di depan tangga kota yang cokelat, dan namanya baru muncul saat didekati. Kotak surat di kapal tidak ada; surat datang sebagai halaman yang terbuka sendiri. Rambatan bunga, pot, dan kota di belakang sama kuatnya dengan benda yang bisa dipakai.
 
@@ -816,6 +816,7 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 | K5 | Joran belum diambil | Joran tetap bisa diambil, dan kedua kotak tetap bisa dibuka |
 | K6 | Simpanan lama dengan barang di kotak jual | Isinya masih ada |
 | K7 | Turun lalu naik | Warna kota berganti halus; dengan gerak dikurangi, langsung |
+| K9 | Bendera kotak surat naik, siang dan malam, HP kecil | Bendera terlihat utuh, tidak tertutup tiang serambi atau orang |
 | K8 | Seluruh kapal terlihat, HP kecil: ketuk tengah tiap kotak, lalu 15 piksel ke luar | Selalu kotak yang dimaksud |
 
 **Lulus kalau:** gambar di HP, HP kecil, dan PC, siang dan malam, memperlihatkan kedua kotak tanpa diperbesar; kapal tetap indah menurut Ardy; dan orang yang belum pernah melihat game ini menunjuk keduanya dalam lima detik.
@@ -1229,6 +1230,34 @@ Setelah 2a++, sebelum 2b. Pemain hampir tidak melihat bedanya.
 | **Tes** | Sekarang sekitar 23 menit, dan sebagian gagal hanya karena mesin penuh. Jadi menunggu keadaan, bukan waktu, dan lebih cepat. Tidak ada tes yang dihapus |
 | **Dokumen** | Lembar rilis yang selesai dipindah ke arsip, PLAN hanya berisi yang aktif |
 | **Hemat baterai** | Pilihan di Settings, misalnya 30 gambar per detik. Hanya pemain yang memilih, tidak pernah turun sendiri |
+
+### A5. Turun ke darat yang gampang 🔨
+
+*(Ardy, 25 Desember 2026: "tangga offshore ... terlalu mepet dan kurang besar jadi kadang dipencet aga susah". Ini memperbaiki yang tidak enak dimainkan, jadi masuk tahap A. Rilis sendiri, diperiksa sendiri.)*
+
+**Yang salah sekarang, diukur di kode dan di layar 863 x 360:** gambar titian hanya sekitar 26 piksel lebar, daerah sentuhnya 42 (di HP kecil 35). Kemudi menempel di sebelahnya, dan titian menang di setengah kanan roda kemudi: jari yang ingin memegang kemudi malah turun ke darat.
+
+| Bagian | Menjadi |
+|---|---|
+| **Titian** | Hampir dua kali lebih panjang (100, dari 60), tiang putih bergaris merah dengan bola kuning, papan lebih terang. Gambar sekitar 48 piksel |
+| **Daerah sentuh** | Paling sedikit 48 piksel lebar dan 44 tinggi, juga di HP kecil. Melebar ke arah kota dan ke bawah, bukan ke arah kemudi |
+| **Kemudi** | Seluruh gambar rodanya milik kemudi. Daerah titian mulai sesudah roda. Kemudi sendiri juga paling sedikit 44 piksel, melebar ke arah geladak |
+| **Tidak berubah** | Mengetuk kota dari geladak tetap tidak menurunkan, hanya menggoyang titian dan memberi tahu. Tombol kapal untuk pulang tetap |
+
+**Dibanding Stardew:** di sana cukup berjalan ke tepi layar untuk pindah tempat, tidak ada yang perlu dibidik. Kita harus sama mudahnya dengan satu ketukan. Yang lebih dari Stardew: dari mana pun di kapal, satu ketukan pada titian membuat tokohnya berjalan sendiri sampai ke darat.
+
+**Kasus tes, HP dan HP kecil, kapal lengkap terlihat:**
+
+| Kode | Yang dilakukan | Yang harus terjadi |
+|---|---|---|
+| T1 | Ketuk tengah titian, ujungnya, dan 10 piksel di bawahnya | Turun ke darat |
+| T2 | Ketuk tengah roda kemudi, lalu tepi kanannya | Memegang kemudi, tidak pernah turun |
+| T3 | Titian keluar dari ujung rakit | Sama seperti T1 |
+| T4 | Semua pelabuhan, juga dermaga pendek | Titian mendarat di atas dermaga, tokoh berdiri di darat |
+| T5 | Berjalan dengan tombol sampai ujung titian | Turun, seperti sekarang |
+| T6 | Simpanan lama dibuka saat kapal merapat | Tidak ada yang bergeser atau tersangkut |
+
+Bahan contohnya ada di patch yang sama dengan A4. Di contoh, titian baru sudah dicoba dengan satu ketukan dan bekerja; pembagian dengan kemudi **belum** dibuat.
 
 ## Turun ke darat: layar sendiri
 
