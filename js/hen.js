@@ -5,7 +5,7 @@
 'use strict';
 const HEN = (() => {
   const PRICE = 100,
-    NEED = { coins: 500, wood: 6 },
+    NEED = { coins: 250, wood: 6 },
     FROM = 8, // the day Tobi offers the coop
     MOST = 5,
     HEART = 4, // so many petted days for one heart

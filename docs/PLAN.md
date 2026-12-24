@@ -795,6 +795,17 @@ Isinya dari [BACKBONE.md](BACKBONE.md) 4, 8, dan 12a.
 - **Tidak boleh berubah:** harga, jam buka, dan simpanan pemain. Yang sudah pernah bertemu tidak mendengar sapaan pertama lagi; ia tetap bisa membaca kartu barang.
 - **Dibanding Stardew:** di Stardew urusan tiap orang baru ketahuan setelah masuk tokonya. Di sini diucapkan sejak bertemu.
 
+### A3. Pasar kenyang untuk hasil kebun ✅ dibangun
+
+Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
+
+- **Dilihat:** di kartu jual Marisol dan peti kirim, di bawah harga: "full price for N more today, then half". Sesudah habis: "enough of these today, so half price until tomorrow". Sama seperti ikan.
+- **Angka:** 12 per jenis hasil kebun sehari; ikan tetap 5 (8 sesudah halaman laut). Telur, custard, masakan, dan barang hanyut tidak dibatasi.
+- **Juga:** kandang Puffhen 250 koin dan 6 kayu; Cook satu porsi tambahan sehari; Grower mendapat malam berkilau kedua tiap tujuh hari.
+- **Tidak boleh berubah:** harga jual, benih, ikan, dan simpanan lama.
+- **Tes:** `tests/garden.test.js`, `tests/hen.test.js`, dan `node tests/play.js 28` sebelum dan sesudah.
+- **Dibanding Stardew:** di Stardew harga tidak pernah turun, jadi satu tanaman terbaik ditanam terus. Di sini mencampur selalu lebih untung, dan batasnya tertulis di label harga sehingga tidak perlu ditebak.
+
 ### A4. Kapal yang terbaca 🔨
 
 *(disetujui Ardy, 25 Desember 2026: "game kita kapalnya aga terlalu rame sampe kadang kebungungan sendiri". Contoh pertama dinilai Ardy, lalu diperbaiki menurut kata-katanya: "Pastikan tetap indah ... lebih keliatan dan besar untuk kotak jualan dan kotak inboxnya. Bunga2nya juga tetap ada gapapa yang penting ga berlebihan dan engga sampe menutupi bagian yang penting". Sesudah contoh kedua: "Itu udah bagus yang kamu buat". Lalu: "bunganya aga dikurangi aja bro kalau bagian kiri ternyata nutupin", dan kedua kotak "diperindah dan tetap stands out". **Contoh keempat adalah acuannya:** tanaman di sudut kiri tinggal satu rumpun di atap dan sulur pendek di atas; kotak jual berupa peti pasar kuning dengan tutup bergaris, bunga lukisan, koin utuh, dan panen kebun yang terlihat; kotak surat berupa rumah kecil merah beratap genteng rumah, dengan amplop di depan dan bendera di sisi buritan, supaya tidak tertutup tiang.)* Naik sendiri sesudah A1 sampai A3, dan diperiksa sendiri.

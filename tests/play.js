@@ -208,7 +208,7 @@ async function live({ days, style, seed, slips }) {
     if ($('modal').hidden) return; // a talk came first
     for (let i = 0; i < 40; i++) {
       press('tab sell');
-      const k = [...$('mBody').querySelectorAll('[data-a^="pick "]')].map(b => b.dataset.a.slice(5)).find(k => !keep(k) && !(style.cook > 0.5 && who !== 'salma' && DAY.ITEMS[k].dish && S().page) && !(knows('fresh') && DAY.ITEMS[k].fish && i < 20 && (S().day.sold?.[k] || 0) >= DAY.FRESH)); // prettier-ignore
+      const k = [...$('mBody').querySelectorAll('[data-a^="pick "]')].map(b => b.dataset.a.slice(5)).find(k => !keep(k) && !(style.cook > 0.5 && who !== 'salma' && DAY.ITEMS[k].dish && S().page) && !(knows('fresh') && i < 20 && (S().day.sold?.[k] || 0) >= (DAY.ITEMS[k].fish ? DAY.FRESH : k in TABLES.CROPS ? TABLES.PLENTY : 1e9))); // prettier-ignore
       if (!k) break;
       if (human && DAY.ITEMS[k].fish && (S().day.sold?.[k] || 0) >= DAY.FRESH) learn('fresh'); // the price has just halved before his eyes
       press('pick ' + k);
@@ -572,7 +572,7 @@ async function live({ days, style, seed, slips }) {
       DAY.crate();
       const before = has('coins');
       for (let i = 0; i < 16; i++) {
-        const k = [...$('mBody').querySelectorAll('[data-a^="pick "]')].map(b => b.dataset.a.slice(5)).find(k => has(k) && !keep(k) && !(S().page && DAY.ITEMS[k].dish) && !(DAY.ITEMS[k].fish && (S().crate[k] || 0) + (S().day.sold?.[k] || 0) >= DAY.FRESH)); // prettier-ignore
+        const k = [...$('mBody').querySelectorAll('[data-a^="pick "]')].map(b => b.dataset.a.slice(5)).find(k => has(k) && !keep(k) && !(S().page && DAY.ITEMS[k].dish) && !((S().crate[k] || 0) + (S().day.sold?.[k] || 0) >= (DAY.ITEMS[k].fish ? DAY.FRESH : k in TABLES.CROPS ? TABLES.PLENTY : 1e9))); // prettier-ignore
         if (!k) break;
         press('pick ' + k);
         if (reserve(k) || !press('putall ' + k)) while (!keep(k) && press('put ' + k)) press('pick ' + k);

@@ -4,6 +4,9 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **The market likes its greens fresh too.** Twelve of one thing from the garden a day go at the full price, the rest at half; the price label says how many are left today. Mixing what you grow now pays.
+- **A Puffhen house costs 250 and six wood** (was 500), so with Mira’s hundred the hen comes within the first two weeks.
+- **Cook and Grower moved to the middle.** A Cook fills one more bowl for the first dish of a day (was two). A Grower’s beds shine twice a week, not only under the full moon.
 - **Everybody says what they do.** The first time you meet the shopkeeper, the shipwright, the cook, the keeper of the light, and others, one sentence of their greeting tells what you can get from them.
 - **A row of tools, and cards that answer.** The can, the hook, and later the rod and the axe stand above the belt and on the bag page. A touch tells what each does and what comes next, and “Show me” points at the nearest thing it is for. The sign by the hero shows the tool it takes.
 - **Every thing says where it is found and what it is good for.** A place on a card opens the sea map there, with “Sail here”. Only what is still to be built or filled is listed, and only gifts you have seen somebody like.

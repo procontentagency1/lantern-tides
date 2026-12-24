@@ -344,3 +344,8 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 - **Kalimatnya disambung ke sapaan pertama,** bukan jendela baru, supaya tidak menambah satu ketukan.
 - **Tidak ada tas yang dipindah,** karena belum ada tas yang dijual. Aturannya berlaku saat tas itu dibuat.
+
+## A3: pasar dan harga (25 Desember 2026)
+
+- **Batas 12 berlaku untuk tanaman kebun saja** (lobak sampai pearlberry), bukan telur, custard, masakan, atau barang hanyut. Yang membuat satu jawaban terbaik hanya tanaman.
+- **"Panen berkilau Grower dua kali lebih sering" dibuat sebagai malam kedua** tiap tujuh hari. Game sudah melipatgandakan peluang berkilau untuk Grower, jadi melipatgandakan peluang lagi hampir tidak terasa (diputuskan Claude).

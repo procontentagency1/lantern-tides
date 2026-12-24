@@ -54,6 +54,30 @@ test(
       };
     });
     ok(w.first === 5 * w.p && w.eight === 5 * w.p + 3 * w.half && w.after === w.half && w.wood, 'five of a kind at the full price, the rest at half: ' + JSON.stringify(w)); // prettier-ignore
+    const g = await E(() => {
+      const p = DAY.ITEMS.pea.sell,
+        half = Math.round(p / 2);
+      const twelve = DAY.worthOf('pea', 12),
+        fifteen = DAY.worthOf('pea', 15);
+      DAY.state.day.sold = { pea: 12 };
+      const after = DAY.worthOf('pea', 1),
+        other = DAY.worthOf('potato', 1) === DAY.ITEMS.potato.sell;
+      DAY.state.day.sold = {};
+      return { p, half, twelve, fifteen, after, other };
+    });
+    ok(g.twelve === 12 * g.p && g.fifteen === 12 * g.p + 3 * g.half && g.after === g.half && g.other, 'twelve of a garden thing a day at the full price, the rest at half, each kind for itself: ' + JSON.stringify(g)); // prettier-ignore
+    await E(() => {
+      player.room = null;
+      DAY.state.inv = { pea: 14 };
+      DAY.state.coins = 0;
+      DAY.people.trade('marisol');
+    });
+    await wait(300);
+    ok(/full price for 12 more today/.test(await t.panel()), 'the price label says how many still go at the full price');
+    await shot('pea-market');
+    await act('sellall pea');
+    ok((await E(() => DAY.state.coins)) === 12 * g.p + 2 * g.half, 'and pays just that for the peas');
+    await E(() => closeModal());
     await E(() => {
       player.room = null;
       DAY.state.inv = { glassfin: 7, s_pea: 1 };

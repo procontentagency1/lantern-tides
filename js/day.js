@@ -15,6 +15,7 @@ const DAY = (() => {
     COMMON,
     FRESH,
     FRESHER,
+    PLENTY,
     DISHES,
     REPAIR,
     COST,
@@ -70,15 +71,16 @@ const DAY = (() => {
     state.inv[k] -= n;
     if (state.inv[k] <= 0) delete state.inv[k];
   };
-  /* what n of a thing bring together, at a price for one; and how many of this fish still go at the full price today */
-  const fresh5 = k => Math.max(0, fullPrice() - (state.day.sold?.[k] || 0)),
+  /* the market takes so much of one kind a day at the full price, fish and garden alike; the rest goes at half */
+  const limit = k => (ITEMS[k].fish ? fullPrice() : k in CROPS ? PLENTY : 0),
+    fresh5 = k => Math.max(0, limit(k) - (state.day.sold?.[k] || 0)),
     worthOf = (k, n, one = ITEMS[k].sell) => {
-      if (!ITEMS[k].fish) return one * n;
+      if (!limit(k)) return one * n;
       const full = Math.min(n, fresh5(k));
       return one * full + Math.round(one / 2) * (n - full);
     },
     freshness = k =>
-      !ITEMS[k].fish
+      !limit(k)
         ? ''
         : fresh5(k)
           ? ` · full price for ${fresh5(k)} more today, then half`
@@ -636,7 +638,7 @@ const DAY = (() => {
         if (v === 'sell' || v === 'sellall') {
           const n = v === 'sell' ? 1 : has(k),
             c = worthOf(k, n, price(k));
-          if (ITEMS[k].fish) (state.day.sold ??= {})[k] = (state.day.sold[k] || 0) + n;
+          if (limit(k)) (state.day.sold ??= {})[k] = (state.day.sold[k] || 0) + n;
           take(k, n);
           state.coins += c;
           host.sound('coin');
@@ -710,7 +712,7 @@ const DAY = (() => {
           if (!all(DISHES[k])) return;
           for (const [i, n] of Object.entries(DISHES[k])) take(i, n);
           /* a Cook fills one bowl more, twice a day */
-          const more = host.beacon.on('cook') && (state.day.bowls || 0) < 2 && host.bag.room(k, 2) ? 1 : 0;
+          const more = host.beacon.on('cook') && (state.day.bowls || 0) < 1 && host.bag.room(k, 2) ? 1 : 0;
           if (more) state.day.bowls = (state.day.bowls || 0) + 1;
           gain(k, 1 + more, host.player.x, host.player.y - 120, 1);
           host.puff(host.player.x + 8, host.player.y - 86, 10);
@@ -925,8 +927,8 @@ const DAY = (() => {
     if (host.bird.soon()) L.push(host.bird.soon());
     if (host.contest.soon()) L.push(host.contest.soon());
     if (trios().length) L.push([GIANT.of, 'Three cauliflowers lean on each other. Leave them, and who knows']);
-    if (state.n % 7 === 0 && everyBed().some(b => ripe(b) || (b?.w && b.d === CROPS[b.c] - 1)))
-      L.push(['dew', 'Full moon tonight. What is ripe may shine in the morning']);
+    if (moonNight() && everyBed().some(b => ripe(b) || (b?.w && b.d === CROPS[b.c] - 1)))
+      L.push(['dew', `${state.n % 7 ? 'A bright moon' : 'Full moon'} tonight. What is ripe may shine in the morning`]);
     for (const b of everyBed())
       if (b && !ripe(b)) {
         if (b.q) {
@@ -979,13 +981,15 @@ const DAY = (() => {
     }
     return L;
   }
+  /* the moon that makes beds shine: the full one, every seventh night; a Grower knows a second one (js/beacon.js) */
+  const moonNight = () => state.n % 7 === 0 || (host.beacon.on('grower') && state.n % 7 === 3);
   function moonlight() {
     const L = everyBed().filter(b => ripe(b) && b.g == null);
     if (!L.length) return [];
     for (const b of L) if (Math.random() < MOONLIT * (host.beacon.on('grower') ? 2 : 1)) b.m = 1;
     for (let i = host.beacon.on('grower') ? 2 : 1; L.filter(b => b.m).length < Math.min(i, L.length); )
       L[(Math.random() * L.length) | 0].m = 1; // there is always one, for a Grower two
-    return [['dew', 'The moon was full, and something in the beds still shines']];
+    return [['dew', `The moon was ${state.n % 7 ? 'bright' : 'full'}, and something in the beds still shines`]];
   }
   function evening() {
     const g = Object.entries(state.day.got),
@@ -1020,7 +1024,7 @@ const DAY = (() => {
         }
       }
     if (state.kitchen === 1) state.kitchen = 2;
-    if (state.n % 7 === 0) odd.push(...moonlight());
+    if (moonNight()) odd.push(...moonlight());
     state.n++;
     host.nightfall();
     state.got = [];
@@ -1425,6 +1429,7 @@ const DAY = (() => {
     YIELD,
     AGAIN,
     FRESH,
+    PLENTY,
     worthOf,
     CRATE,
     STALL,
