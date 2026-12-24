@@ -390,7 +390,7 @@ Permintaan Ardy, 24 Desember 2026. **Yang dibandingkan seluruh rencana terbaru k
 
 | | Perbaikan |
 |---|---|
-| 1 | **Satu bangunan baru tiap sekitar lima hari:** kincir (8), rumah hewan dengan Puffhen (10), lambung (20), kedai (24), ruangan custom (27), ruang laut (46). Hari-hari musim semi mengikuti kalender di [BACKBONE.md](BACKBONE.md) 2 |
+| 1 | **Satu bangunan baru tiap sekitar lima hari:** kincir (8), rumah hewan dengan Puffhen (10), lambung (20), kedai (24), ruangan custom (31), ruang laut (46). Hari-hari musim semi mengikuti kalender di [BACKBONE.md](BACKBONE.md) 2 |
 | 2 | **Satu kalimat untuk tiga pintu.** Toko menjual benih dan barang jadi. Bengkel membuat yang kamu **taruh**. Tobi mengerjakan yang **menempel** pada rumah |
 | 3 | **Dua gerakan untuk semuanya:** seret untuk menaruh, ketuk untuk memakai. Sama di kebun, di ruangan, dan di bawah air |
 | 4 | **Satu bentuk kartu** untuk semua upgrade: gambarnya nanti, butuh apa, cari di mana |

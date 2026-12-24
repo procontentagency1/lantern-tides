@@ -63,13 +63,39 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 | 19 | Kite Day saja | Festival |
 | 20 | **Lambung** | Ya |
 | 21 | Moon Market, lalu malamnya musim berganti | Tidak |
-| Musim panas hari 1 (22) | Dunia berganti warna. Tidak ada pelajaran baru | – |
-| Musim panas hari 3 (24) | **Kedai** | Ya |
 
 - **Hari 18 mengikuti pemain.** Kalau tiga halaman sudah penuh lebih awal, Pell terlihat menyiapkan sumbunya sampai malam itu, jadi pemain tahu ada yang datang. Kalau belum penuh, suarnya menyala di malam sesudah halaman ketiga selesai.
 - **Kabut pertama** pindah ke musim panas ([SEASONS.md](SEASONS.md) 3).
 - **Hal besar di hari 8 sampai 21: enam**, dulu sekitar sepuluh, dengan empat hari berisi dua hal sekaligus.
 - Kenapa: Stardew di musim semi pertama hanya menyodorkan pancing (hari 2), tambang (hari 5), dan dua festival; sisanya pemain yang memilih ([CLARITY.md](CLARITY.md) 3.1).
+- Hari-harinya masih tebakan sampai dimainkan.
+
+### Musim panas pertama, hari 22 sampai 42
+
+**Disetujui Ardy, 25 Desember 2026.** Musim semi belajar rumah; musim panas punya satu pertanyaan: *seberapa jauh aku berani pergi?* Ini garis besarnya. Harga, kalimat, resep, dan jenis ikan dibuat saat tahap G dikerjakan ([ROADMAP.md](ROADMAP.md) 2).
+
+| Hari | Yang baru | Besar? |
+|---|---|---|
+| 22 | Dunia berganti warna, benih baru, anak paus menirukan peluit kapalmu | Tidak |
+| 23 | Memilih impian ([VARIETY.md](VARIETY.md) 4) | Tidak |
+| 24 | **Kedai**, mulai dari meja lipat ([SYSTEMS.md](SYSTEMS.md) 7b) | Ya |
+| 26 | **Menyelam** di karang dangkal mulut pelabuhan ([SEA.md](SEA.md) 3) | Ya |
+| 28 | Moon Market. Surut terjauh: bengkel lama Kakek terlihat di bawah dermaga | Tidak |
+| 29 | **Fernwick.** Nell minta diantar pulang. Ada yang bilang Kakek meninggalkan keluarganya | Ya |
+| 30 | Museum Edda. Penyuka Stardew sudah paham gunanya | Tidak |
+| 31 | **Ruangan custom** ([BUILDINGS.md](BUILDINGS.md) 2) | Ya |
+| 32 | Lomba mancing | Tidak |
+| 33 | Kabut pertama, dan pulau yang hanya muncul hari itu | Tidak |
+| 35 | Painted Boats saja | Festival |
+| 36 | Badai pertama. Berkumpul di rumah teh; besoknya pantai penuh barang hanyut | Tidak |
+| 38 | **Turbo**, bersama Refit Tembaga | Ya |
+| 40 | Lanternfish Night saja | Festival |
+| 41 | Suar Fernwick menyala, dan pertanyaan tentang Kakek mulai terjawab | Tidak, ini cerita |
+| 42 | Moon Market, lalu malamnya musim gugur | Tidak |
+
+- **Hari yang tidak disebut sengaja kosong,** untuk kebun, kedai, dan rencana pemain sendiri.
+- **Lima hal besar.** Minggu kedua paling padat; kalau terasa ramai saat dimainkan, ruangan custom yang pertama digeser.
+- **Turbo dan suar mengikuti pemain,** jadi tidak ada yang terlewat. Fernwick boleh dikunjungi lebih awal; hari 29 adalah kapan game mengajaknya.
 - Hari-harinya masih tebakan sampai dimainkan.
 
 ### Sesudah musim semi: kapan tiap hal muncul
@@ -79,7 +105,7 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 | Kapan | Yang baru | Yang sudah dikenal, naik |
 |---|---|---|
 | **Musim semi** | Kebun, rumah, memancing, orang, gua | – |
-| **Musim panas** | Impian (hari 23), kedai (24), menyelam, Turbo, museum, Crafting, penyu dan anak bebek | Dapur, kebun, rakit kedua |
+| **Musim panas** | Hari demi harinya di atas: impian, kedai, menyelam, Fernwick, museum, ruangan custom, Turbo. Juga Crafting, penyu dan anak bebek | Dapur, kebun, rakit kedua |
 | **Musim gugur** | Kuburan kapal, barang rusak, cincin, Exploring, landak | Kedai 3, gua lantai 11 sampai 20, bangunan tingkat 3 |
 | **Musim dingin** | Teacup dan torpedo, The Deep, Tidefolk, kelinci | Rumah kaca, bengkel, orang |
 | **Tahun kedua** | Pegawai, cabang kedai, proyek kota | Bangunan tingkat 4 dan 5, keahlian tingkat tinggi |

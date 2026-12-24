@@ -87,4 +87,4 @@ Diperiksa 24 Desember 2026 atas pertanyaan Ardy: apakah ini membatalkan rencana 
 ## 5. Yang belum pasti
 
 - Angkanya dari hitungan, bukan permainan. Seru atau tidaknya menyelam baru terbukti di HP.
-- Hari pertama menyelam ditentukan saat kalender musim panas ditulis.
+- Hari pertama menyelam: **hari 26** ([BACKBONE.md](BACKBONE.md) 2).

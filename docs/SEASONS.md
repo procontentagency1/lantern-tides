@@ -72,7 +72,7 @@ Tiap musim punya kartu cuaca yang **jumlahnya pasti dan urutannya dikocok**. Tid
 
 - Festival selalu cerah, dan Kite Day selalu berangin.
 - Percobaan pertama memakai dadu gagal: ada yang delapan hari cerah berturut-turut, dan angin hanya dua kali semusim.
-- **Musim semi pertama:** hari 1–8 cerah, supaya hari pertama tetap mudah. Hujan pertama **hari 9**, angin pertama **hari 13**. Kabut dan badai menunggu musim panas. Hari-hari ini mengikuti kalender musim semi pertama ([BACKBONE.md](BACKBONE.md) 2).
+- **Musim semi pertama:** hari 1–8 cerah, supaya hari pertama tetap mudah. Hujan pertama **hari 9**, angin pertama **hari 13**. Kabut menunggu hari 33 dan badai hari 36, di musim panas. Hari-hari ini mengikuti kalender musim semi pertama ([BACKBONE.md](BACKBONE.md) 2).
 
 ### Hari dengan dua hal bagus
 

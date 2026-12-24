@@ -37,6 +37,8 @@ Sama untuk semua tahap. Ini memperjelas [PLAN.md](PLAN.md), "Cara kerja".
 9. **Harga dan keseimbangan di game tidak diubah tanpa kata Ardy.** Angka baru diusulkan bersama hitungannya.
 10. **Kalimat warga:** sepuluh contoh per orang dinilai Ardy dulu, lalu sisanya ditulis dan diperiksa skrip. Kalimat yang menyentuh agama selalu dinilai Ardy.
 
+11. **Garis besar dulu, detail saat dikerjakan** (Ardy, 25 Desember 2026). Harga, kalimat, resep, dan isi kecil ditulis AI tepat saat tahapnya dimulai, bukan sekarang.
+
 ## 3. Titik awal: yang sudah ada di game
 
 Game di `main` sama dengan cabang kerja untuk kodenya. Ringkasnya ada di [OVERVIEW.md](OVERVIEW.md) (tanda ✅), rinciannya di [PLAN.md](PLAN.md), "Status".
@@ -137,7 +139,7 @@ Gua dibuka hari 17. **Butuh keputusan Ardy:** nama makhluk.
 
 | Rilis | Isinya | Dokumen | Lulus kalau |
 |---|---|---|---|
-| G0 | **Kalender musim panas ditulis dulu**, seperti kalender musim semi, dan disetujui Ardy | [BACKBONE.md](BACKBONE.md) 2 | – |
+| G0 | ✅ **Kalender musim panas** sudah ditulis dan disetujui Ardy, 25 Desember 2026. Diperiksa lagi sesudah titik tinjau musim semi | [BACKBONE.md](BACKBONE.md) 2 | – |
 | G1 | Pergantian musim, delapan tanaman, kabut, badai, empat bahan liar dan sepuluh masakan, festival musim panas | [SEASONS.md](SEASONS.md) 9.4 | Pagi pertamanya terasa seperti hadiah |
 | G2 | **Titik selam dangkal**: karang di mulut pelabuhan, lalu celah kepiting di Breakwater. Tiram dan mutiara | [SEA.md](SEA.md) 3 | Ia menyelam lagi besoknya |
 | G3 | **Fernwick**: enam orang, studio kaca, teras teh, padang lamun, suar kedua | [REGIONS.md](REGIONS.md) 3 | Ia ingin kembali ke Fernwick |
@@ -227,7 +229,7 @@ Dikerjakan sesudah tahap F, kapan saja sebelum tahap K. **Tidak dimulai sebelum 
 | ~~Harga sea pea, Cook dibanding Grower, harga Puffhen~~ | ✔ Diputuskan 24 Desember 2026 ([ECONOMY.md](ECONOMY.md) 3.2, 3.4, 3.6) |
 | Nama makhluk gua | D2 |
 | Umur The Long Dark, 15 tahun lalu ([DESIGN.md](DESIGN.md) 8) | F2 |
-| Kalender musim panas, gugur, dingin (AI menulis, Ardy menyetujui) | G0, I0, J0 |
+| Kalender gugur dan dingin (AI menulis, Ardy menyetujui). Musim panas selesai | I0, J0 |
 | Empat pertanyaan romansa | H1 |
 | Isi The Deep | I4 |
 | Tobi dua besi tua sehari, hadiah dari tempat tidur, harga ranjang | Saat bagiannya dirancang |

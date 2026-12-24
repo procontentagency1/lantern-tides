@@ -62,6 +62,6 @@ Seperti Stardew, tiap orang adalah pekerjaan yang sudah kamu kenal ([RULES.md](R
 
 ## Yang masih terbuka
 
-- Isi The Deep dan kalender musim panas.
+- Isi The Deep, dan kalender musim gugur serta dingin.
 - Romansa dan hidup sesudah menikah ([VARIETY.md](VARIETY.md)).
 - Semua wilayah selain empat yang sudah ada **belum digambar**.
