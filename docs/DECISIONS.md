@@ -6,6 +6,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| Rancang untuk pemain yang tidak membaca apa pun; paling banyak satu hal baru untuk dipelajari dalam sehari bermain ([LESSONS.md](LESSONS.md) K18) | Ardy, 24 Desember 2026: AI yang cerdas menganggap pemain secepat dirinya memahami game |
 | **Badai tidak pernah merusak apa pun**, dan **tanaman yang tidak sempat matang saat musim berganti menjadi kompos, benihnya kembali** ([SEASONS.md](SEASONS.md) 10) | Ardy, 24 Desember 2026: "Setuju dua-duanya". Yang hilang hanya waktu |
 | *(usulan saya)* Musim dan cuaca: enam cuaca tanpa yang buruk, jumlahnya pasti tiap musim, badai tidak merusak, tanaman yang tidak sempat matang mengembalikan benihnya ([SEASONS.md](SEASONS.md)) | Ardy, 24 Desember 2026: rencanakan musim dan cuaca di dokumen |
 | *(koreksi saya)* Hitungan bangunan dan gua memakai 112 hari; tahun kita 84. Tingkat 5 menjadi tujuan tahun kedua, harga tetap | Dihitung ulang dengan musim dingin: `docs/calc/seasons.js` |

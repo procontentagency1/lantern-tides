@@ -103,16 +103,18 @@ Yang bertentangan dengan nilai game ini, seperti alkohol dan judi, tidak pernah 
 | K15 | Hitungan gua pertama: arang habis, tiga bangunan tidak pernah selesai, dan batu menumpuk seribu | Tiap bahan dibayangkan sendiri, padahal semuanya lewat satu tungku | Untuk tiap bahan baru, hitung yang paling cepat habis **dan** yang paling menumpuk |
 | K16 | Hitungan bangunan dan gua memakai tahun 112 hari milik Stardew, padahal tahun kita 84 hari, dan musim dinginnya lupa | Angka Stardew terbawa saat membandingkan | Angka dasar game (84 hari, 21 hari semusim, 12 menit sehari) diambil dari dokumen kita sebelum menghitung |
 | K17 | Hadiah hujan hampir hanya "tidak perlu menyiram", padahal kincir sudah menyiram | Sistem baru menghapus guna sistem lain tanpa ketahuan | Tanyakan: apakah hadiah ini masih berarti sesudah rumahnya otomatis? |
+| K18 | Rencana makin pintar, tetapi makin sulit dipahami: tiga tanda air di gua, enam cuaca dengan tiga akibat, sebelas bahan, lima puluh tingkat bangunan | Perancangnya membaca semua dokumen dalam sekejap, lalu mengira pemain juga begitu. Pengamatan Ardy, 24 Desember 2026 | Rancang untuk orang yang **tidak membaca apa pun**: lihat pertanyaan 6 di bawah |
 
 ## 4. Sebelum mengusulkan ide baru
 
-Lima pertanyaan. Sepuluh aturan lengkapnya di [DESIGN.md](DESIGN.md) 1b.
+Enam pertanyaan. Sepuluh aturan lengkapnya di [DESIGN.md](DESIGN.md) 1b.
 
 1. **Apa yang dilakukan Stardew di sini, dan kenapa itu bekerja?** Kalau belum tahu, baca wikinya dulu.
 2. **Apakah seluruh rencana kita mirip, melebihi, atau di bawah?** Cari dulu di semua dokumen. Kalau di bawah, apa alasannya diterima?
 3. **Pernahkah kita salah di sini?** Lihat bab 3.
 4. **Apa yang ikut berubah?** Bahan, barang, uang, waktu pagi, dan jadwal hal baru.
 5. **Bagaimana kita tahu ini berhasil?** Sebutkan yang akan terlihat saat dimainkan.
+6. **Bisakah orang yang tidak membaca apa pun memahaminya dalam satu menit, hanya dengan melihat dan mencoba?** Kalau perlu penjelasan, sederhanakan dulu. Paling banyak **satu hal baru yang harus dipelajari dalam sehari bermain**, dan yang rumit baru muncul saat pemain sudah membutuhkannya.
 
 ## 5. Cara menambah
 

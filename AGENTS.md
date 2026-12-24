@@ -49,7 +49,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 - Ardy plays on an **Android phone in landscape**. Phone and PC count equally, and the phone is checked first.
 - **Every release adds its new moments and places to the sandbox** (`?sandbox`, `docs/CODE.md`), so Ardy can try them without playing up to them.
 - **No release without its sheet.** Write it in `docs/PLAN.md` (goal, contents, what is left out, texts, tests), Ardy agrees, then build only that. New ideas go to "Kotak ide" in `docs/SYSTEMS.md`. Exceptions: bugs, and what makes the game unpleasant to play.
-- **At least like Stardew, and beyond it where we can** (Ardy, 24 December 2026). Before proposing anything, answer the five questions in `docs/LESSONS.md`, 4. Never repeat a mistake listed there.
+- **At least like Stardew, and beyond it where we can** (Ardy, 24 December 2026). Before proposing anything, answer the six questions in `docs/LESSONS.md`, 4. Design for a player who reads nothing: never assume they understand as fast as you do (Ardy, 24 December 2026). Never repeat a mistake listed there.
 - "Rencanain dulu" means plan only: change nothing until Ardy agrees.
 - Say plainly what was tested and what was not. A browser that imitates a phone is not a phone.
 - Movement and pictures are judged by eye. Look at real frames beside the hero before you call them good.
