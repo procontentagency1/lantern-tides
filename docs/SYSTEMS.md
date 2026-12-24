@@ -47,10 +47,10 @@ Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah ada
 | **5** | Warung Salma. Rumor: ada yang bernyanyi di bawah tebing Breakwater | Siapa yang bernyanyi? |
 | **6** | Setengah peta lagi di kolam pasang surut Shell Islet, dan di sebelahnya **Pip**, dengan lentera yang padam. Petanya menunjuk Breakwater | Apa yang disembunyikan Kakek? |
 | **7** | Pasar bulan purnama. Malamnya lentera Pip berkedip, dan **dari laut ada cahaya yang membalas** | Pip mengenalnya? |
-| **8–10** | Berkenalan dengan Pell | |
-| **9** | Puffhen pertama, dibeli dari Mira dengan harga kenalan | |
+| **8–15** | Berkenalan dengan Pell | |
+| **10** | Puffhen pertama, dibeli dari Mira dengan harga kenalan | |
 | **14** | Flower Festival | |
-| **15–20** | Tiga halaman selesai, suar menyala, dan anak paus muncul membawa pesan Kakek | Kenapa Kakek menitipkannya padaku? |
+| **18** | Tiga halaman selesai, suar menyala, dan anak paus muncul membawa pesan Kakek. Harinya mengikuti pemain ([BACKBONE.md](BACKBONE.md) 2) | Kenapa Kakek menitipkannya padaku? |
 
 **Aturan:** pertanyaan dijawab dalam tujuh hari, lalu diganti pertanyaan lain. Tidak ada tanggal yang menghukum. Kalau pemain lambat, urutannya tetap dan harinya bergeser.
 
@@ -66,7 +66,7 @@ Permintaan Ardy, 23 Desember 2026: misi utama dan acara di awal mengenalkan meka
 | **4** | Ambil kapak di Gullrest | Menebang, tas | Menebang, mencari jamur | Tinggal beberapa kayu lagi |
 | **5** | Panen pertama, rakit jadi, tanam delapan bak | Rakit dan ladang | Warung Salma malamnya | Ada yang bernyanyi di bawah tebing |
 | **6** | Cari setengah peta di Shell Islet, bertemu Pip | Menjelajah, memungut | Menyiram ladang. Hari yang lebih tenang | Petanya menunjuk Breakwater |
-| **7** | Jual hasil di pasar bulan purnama | Peti kirim, harga, menabung | Memilih impian pertama | Cahaya dari laut membalas Pip |
+| **7** | Jual hasil di pasar bulan purnama | Peti kirim, harga, menabung | Berkeliling pasar | Cahaya dari laut membalas Pip |
 
 **Hari ke-5 sengaja jadi puncak kecil.** Yang wajib satu per hari; yang ditambah hanya kesibukan bebas. Berlayar boleh sejak hari pertama, tetapi tidak diwajibkan.
 
@@ -78,11 +78,11 @@ Permintaan Ardy, 23 Desember 2026: misi utama dan acara di awal mengenalkan meka
 |---|---|---|
 | **Hari ini** ★ | Tangkap ikan pertama | 5–10 menit |
 | **Minggu ini** | Berkenalan dengan semua warga, perbaiki rakit | Hari 5–7 |
-| **Musim ini** | Nyalakan suar Breakwater, yang gelap di kejauhan | Hari 15–20 |
+| **Musim ini** | Nyalakan suar Breakwater, yang gelap di kejauhan | Sekitar hari 18 |
 
 **Misi sampingan dilipat** (permintaan Ardy): layar utama hanya ★, dan ketukan membuka atau menyembunyikan sisanya ([UI.md](UI.md)). Misinya datang dari orang, surat, atau barang Kakek, bukan dari menu.
 
-Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), Flower Festival (14), suar pertama (15–20).
+Sesudahnya harinya mengikuti satu kalender di [BACKBONE.md](BACKBONE.md) 2.
 
 **Aturannya:**
 1. **Satu hal baru tiap misi**, dan langsung dilakukan, bukan dibaca. Paling banyak satu kalimat tiap langkah.
@@ -111,6 +111,23 @@ Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), 
 3. Papan permintaan hanya meminta barang yang **sudah pernah kamu dapat**, dan bayarnya sekitar 1,5 kali harga jual ditambah kedekatan.
 4. Permintaan yang lewat hilang tanpa hukuman dan tanpa kalimat kecewa.
 5. Paling banyak tiga hal di "Today", dan satu ★ *(tetap)*.
+6. **Satu pintu untuk semua tujuan** ([RULES.md](RULES.md) E4): hanya ★ yang pernah mengumumkan sesuatu. Yang lain menunggu di Logbook tanpa tanda.
+
+### Kapan tiap jenis tujuan muncul
+
+Stardew juga punya banyak tujuan, tetapi datangnya bergiliran. Supaya tidak semuanya mengetuk di minggu pertama:
+
+| Tujuan | Mulai | Muncul di | Sebelum itu |
+|---|---|---|---|
+| **Pelajaran Kakek** | Hari 1 | ★ | – |
+| **Halaman suar** | Hari 1 ✅ | ★, kalau pemain memilihnya | – |
+| **Papan permintaan** | Sekitar hari 4 | Papan di dermaga saja | Papannya kosong |
+| **Kisah orang** | Minggu kedua, satu berjalan sekaligus | Orangnya sendiri | Mereka hanya mengobrol |
+| **Kartu jalan** | Hari 16 | Beacon Guild | Pintunya terkunci, dengan jam buka |
+| **Pesanan besar** | Musim panas | Papan di dermaga | Tidak ditulis di mana pun |
+| **Impian** | **Hari 23**, musim panas hari kedua | Halaman pertama Logbook | Halamannya kosong. Yang membukanya sendiri boleh mengisi lebih awal |
+
+**Ujinya:** kapan pun ditanya, pemain bisa menjawab "sekarang aku sedang mengerjakan apa?" dengan satu kalimat.
 
 ### Dua belas kisah orang untuk musim pertama
 
@@ -131,7 +148,7 @@ Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), 
 
 ## 4. Keahlian: lima, masing-masing sepuluh tingkat
 
-**Yang dibangun dulu: tiga keahlian, lima tingkat** ([VARIETY.md](VARIETY.md), 3). Sisanya di bawah menunggu.
+**Yang berlaku: lima keahlian, lima tingkat, dan itu sudah lengkap.** Tiga dulu di musim semi ([VARIETY.md](VARIETY.md), 3), lalu Crafting di musim panas dan Exploring di musim gugur. **Tingkat 6 sampai 10 dan empat jalan akhir dihapus**, 25 Desember 2026 ([DECISIONS.md](DECISIONS.md)): sepuluh bangunan sudah memberi lima puluh anak tangga, dan pemain tidak butuh tangga panjang kedua di menu. Yang bagus dari tingkat 6 sampai 10 boleh naik ke tingkat 1 sampai 5 saat dibangun.
 
 **Masalah yang ditemukan:** di pembagian lama (Fishing, Farming, Sailing, Diving, Crafting), menebang, mengait, dan memungut tidak menaikkan apa pun, sedangkan Sailing naik hanya karena memegang tuas. **Keputusan:** dua di antaranya diperluas dan diberi nama baru.
 
@@ -142,7 +159,7 @@ Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), 
 |---|---|---|---|---|---|
 | 1 | Pengompos | Umpan | Kail kait lebih jauh | Lampu genggam | Peti besar |
 | 2 | Pengaduk (custard) | Perangkap kepiting | Jalan setapak, pagar | Peledak kecil | Bekal: biskuit pelaut |
-| 3 | Rak pengering | Pengasap | **Turbo** | Penanda lubang turun | Peralatan pet |
+| 3 | Rak pengering | Pengasap | Melihat barang hanyut dari jauh | Penanda lubang turun | Peralatan pet |
 | 4 | Stoples selai, panci sabun | Pelampung tenang | Pohon bisa ditanam | Cincin pertama | Masak dua porsi |
 | **5** | ~~Tiller atau Rancher~~ Satu barang besar | ~~Angler atau Trapper~~ Satu barang besar | ~~Woodwright atau Beachcomber~~ Satu barang besar | ~~Delver atau Diver~~ Satu barang besar | ~~Chef atau Tinkerer~~ Satu barang besar |
 | 6 | Penyiram satu baris, pemeras | Pemoles mutiara | Peta menandai kawanan ikan | Kantong bijih | Resep perabot kedua |
@@ -151,7 +168,7 @@ Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), 
 | 9 | Penyiram otomatis penuh | Petunjuk ikan legenda | Suar kilat pulang | Tahan arus dalam | Barang buatan bertanda namamu |
 | **10** | Empat jalan akhir *(tetap)* | Empat jalan akhir | Empat jalan akhir | Empat jalan akhir | Empat jalan akhir |
 
-**Cabang tingkat 5: dihapus** (Ardy, 24 Desember 2026). Kartu jalan di Beacon Guild menggantikannya ([VARIETY.md](VARIETY.md) 3). Tabel di bawah tinggal sejarah. **Empat jalan akhir di tingkat 10** juga pilihan keunggulan, jadi menunggu keputusan dengan alasan yang sama ([CLARITY.md](CLARITY.md) 3.3).
+**Cabang tingkat 5: dihapus** (Ardy, 24 Desember 2026). Kartu jalan di Beacon Guild menggantikannya ([VARIETY.md](VARIETY.md) 3). Tabel di bawah tinggal sejarah. **Empat jalan akhir di tingkat 10** ikut dihapus, 25 Desember 2026.
 
 **Cabang tingkat 5, isinya dulu:**
 
@@ -187,7 +204,7 @@ Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), 
 | Gua | 9 | Peledak, amunisi suar, penanda jalan |
 | Perjalanan | 3 | Suar kilat, layar cadangan, termos |
 | Luar ruangan | 12 | Jalan setapak, pagar, jembatan, papan nama |
-| Cincin | 10 | Kaca laut, tembaga, mutiara. Enam lagi hanya ditemukan |
+| ~~Cincin~~ | ~~10~~ | Dihapus, 25 Desember 2026 |
 | Bekal | 5 | Biskuit, buah kering |
 | Mesin | 7 | Enam olahan dan tungku |
 
@@ -207,7 +224,7 @@ Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), 
 | Moonbean | 9, lalu tiap 3 | 24 | Menyuburkan bak untuk tanaman berikutnya |
 | Sea pea | 6, lalu tiap 3 | 22 | Merambat, jadi bisa ditanam di belakang tanaman lain |
 | Coral cauliflower | 11 | 260 | Bisa menjadi raksasa |
-| Mist tulip | 5 | 48 | Bunga: menaikkan bintang buah di sebelahnya. Wangi sabun |
+| Mist tulip | 5 | 48 | Bunga: hadiah, hiasan kedai, dan wangi sabun |
 | Pearlberry *langka* | 7, lalu tiap 4 | 55 | Hanya dari Flower Festival. Hadiah untuk siapa saja |
 
 | Musim panas | Hari | Jual | Alasannya |
@@ -242,7 +259,7 @@ Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), 
 
 | Hewan | Cara mendapatkannya | Harga | Hasil | Jadi apa |
 |---|---|---|---|---|
-| **Puffhen** | Mira, setelah rakit diperbaiki, sekitar hari 9 | Kandang 500, yang pertama 100, berikutnya 250 | Telur, kadang bulu | Custard, kue. Bulu jadi bantal |
+| **Puffhen** | Mira, setelah rakit diperbaiki, hari 10 | Kandang 250 dan 6 kayu, yang pertama 100, berikutnya 250 | Telur, kadang bulu | Custard, kue. Bulu jadi bantal |
 | **Kambing** | Mira, sekitar hari 28 | Rumah 1.500, seekor 600 | Susu | Yoghurt, mentega, keju yang matang di palka |
 | **Siput laut** | Datang sendiri saat hujan kalau ada rumahnya, mulai hari 18 | Rumah 800 | Lendir | Sabun dan losion, wanginya dari bungamu |
 | **Kelinci** | Mira, sekitar hari 48 | Rumah 1.600, seekor 600 | Wol | Benang, lalu kain berwarna dari tanamanmu |
@@ -285,13 +302,15 @@ Menggantikan tiga belas mesin. Disetujui Ardy, dengan syarat seimbang.
 
 ### Penyederhanaan lain, disetujui Ardy
 
-- **Jenis bonus di tahun pertama enam**, dikenalkan satu per satu: bintang, kompos, Refit, level ruangan, ruangan bersebelahan, keahlian. **Sisipan alat** menunggu tahun kedua. **Cincin** hanya berguna di gua.
+- **Jenis bonus di tahun pertama lima**, dikenalkan satu per satu: bintang, kompos, Refit, tingkat bangunan, keahlian. *(Ruangan bersebelahan dihapus, [RULES.md](RULES.md) D7.)* **Sisipan alat** menunggu tahun kedua. **Cincin** dihapus.
 - **Bintang tiga tingkat:** biasa, perak, emas. Semua tingkat memakai satu slot tas. Yang dipakai dan dijual lebih dulu selalu yang terendah, kecuali pemain memilih sendiri.
 - **Tiga kartu upgrade:** yang murah, yang berguna, dan yang diimpikan. Sisanya di "See all".
 - **Tiap barang di tas menjawab satu hal:** "Good for: cooking, gift for Mira, sell 32."
 - **Kartu upgrade** menunjukkan gambar sebelum dan sesudah, bukan persen.
 
 ## 7b. Warung terapung, kru, dan membangun kota
+
+> **Dipotong, 25 Desember 2026** ([DECISIONS.md](DECISIONS.md)): warung terapung melebur ke **kedai** ([BUILDINGS.md](BUILDINGS.md) 4), dan **kru bergaji beserta hari gajian dihapus**. Yang membantu di kedai adalah **sahabat**, tanpa gaji ([PEOPLE.md](PEOPLE.md) 8, P5). Yang masih berlaku di bagian ini hanya "Membangun kota", dan daftarnya pindah ke [ECONOMY.md](ECONOMY.md) 5. Sisanya sejarah.
 
 Ide Ardy, disetujui 23 Desember 2026. Babak 3 ke atas. **Syaratnya: tetap seru dan tidak membuat kewalahan.** Angkanya belum dihitung.
 
@@ -390,6 +409,8 @@ Ditemukan sekitar **hari ke-6 di kolam Shell Islet**, lenteranya padam. Beri kel
 **Simpanan lama:** yang sudah punya Pip tetap memilikinya, dan kucingnya datang sebagai tambahan. **Ditulis di lembar 2a+c:** makanan kucing di hari pertama, dan memindahkan kejutan "Pip di panci" ke setelah hari ke-6.
 
 ### Pet tambahan: sepuluh, dan setiap cara mendapatkannya berbeda
+
+> **Versi 1 memuat empat saja**, satu tiap musim, supaya tiap pet punya ruang di cerita. Enam lainnya sesudah versi 1. *(25 Desember 2026)*
 
 | Pet | Cara mendapatkannya | Kebiasaan khasnya |
 |---|---|---|
@@ -587,4 +608,4 @@ Ada di [PLAN.md](PLAN.md): babak, lembar rilis, dan cara kerja.
 
 Ketujuh usulan disetujui: urutan per waktu bermain · Pip paling awal · Voyaging dan Exploring · lomba mancing sekali semusim · Kite Day, Lanternfish Night, dan Story Night · Tinker · siput, berang-berang, dan manatee datang lewat kejadian. Alasannya di [DECISIONS.md](DECISIONS.md).
 
-**Belum diputuskan,** dan tidak menghambat babak 1: cabang keahlian tingkat 10, isi suar 2–5, dan pembagian penghasilan.
+**Belum diputuskan,** dan tidak menghambat babak 1: isi suar 2–5, dan pembagian penghasilan.

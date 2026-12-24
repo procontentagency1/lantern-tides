@@ -245,13 +245,26 @@ Di urutan lama, hati baru datang di 2b. Usulannya dimajukan sedikit demi sedikit
 |---|---|---|---|
 | **P1** | **Tiap orang punya watak lengkap** sebelum satu kalimat ditulis | Bagian 4 | Orang yang kosong |
 | **P2** | **Hati ke-10 mengubah dunia**, bukan hanya kalimatnya | Tobi berlayar lagi, dan ikut kapalmu. Salma membuka warung musim dingin. Pell memberi kunci menara | Sesudah hati 10 tidak ada apa-apa |
-| **P3** | **Berteman lewat kegiatan bersama.** Sekali seminggu kamu bisa mengajak seseorang melakukan kegiatannya: memancing dengan Pell, ke gua dengan Bram, menyelam dengan Juno. **Nilainya sama dengan hadiah yang disukai (+45) dan memakai salah satu dari dua jatah hadiah seminggu**, jadi kecepatan berteman tidak berubah | Juno menunjukkan titik selam rahasianya | Berteman terasa seperti tugas |
+| **P3** | **Berteman lewat kegiatan bersama.** Sekali seminggu kamu bisa mengajak seseorang melakukan kegiatannya: memancing dengan Pell, ke gua dengan Bram, menyelam dengan Juno. **Nilainya sama dengan hadiah yang sangat disukai (+80) dan memakai salah satu dari dua jatah hadiah seminggu**, jadi kecepatan berteman tidak berubah | Juno menunjukkan titik selam rahasianya | Berteman terasa seperti tugas |
 | **P4** | **Kota yang berubah sendiri.** Satu kabar kota tiap musim yang mengubah hubungan dua orang, dan terlihat di dunia | Musim panas Sora dan Ilo berdamai, dan jendela studio berganti warna. Musim gugur Edda dan Brandt menemukan buku pinjaman Kakek | Kota yang beku |
 | **P5** | **Sahabat membantu.** Tiap sahabat di hati ke-10 memberi satu bantuan tiap musim, sesuai tugasnya | Tobi menyelesaikan satu pekerjaan dalam setengah malam | Hati penuh tanpa arti |
 | **P6** | **Kartu orang menjawab semuanya**: di mana ia sekarang, kesukaan yang sudah diketahui, ulang tahun, dan **keinginannya musim ini** | "Nell wants to see the tea terraces bloom" | Menebak lewat wiki |
 | **P7** | **Datang bertahap: paling banyak empat orang baru seminggu.** Pelabuhan di minggu pertama, Breakwater di hari 15, lalu satu wilayah tiap musim ([REGIONS.md](REGIONS.md)) | Musim panas: enam orang Fernwick, dalam dua minggu | Tiga puluh orang sekaligus |
 
 **Penumpang menyatukan semuanya.** Orang yang ikut kapalmu ([DESIGN.md](DESIGN.md) 5) adalah cara paling dekat untuk mengenal mereka: mereka mengobrol di geladak, membantu satu kegiatan, dan bermain dengan petmu. Penumpang yang diusulkan: Tobi, Nell, Anwen, Juno, Trill, dan Vale.
+
+### Dua belas orang dulu, sampai dalam
+
+*(keputusan saya, atas izin Ardy, 25 Desember 2026)* 27 orang ditulis sekaligus akan terasa sama. **Dua belas orang yang ditemui setiap minggu ditulis sampai dalam lebih dulu**, yang lain lebih ringan dan menyusul bersama wilayahnya.
+
+| Gelombang | Siapa | Isinya |
+|---|---|---|
+| **Pertama, dua belas** | Marisol, Tobi, Salma, Mira, Kiki, Bas, Edda, Vale · Pell, Bram, Dot, Halvard | Semua kalimat bersyarat, adegan hati, satu kegiatan bersama, dan pendapat tentang tiga orang lain |
+| **Kedua** | Lima belas orang wilayah lain, saat wilayahnya dibangun | Sekitar sepertiganya dulu, lalu ditambah |
+| **Tetangga** | Rosa, Percy, Otto, Ivy | Tanpa hati. Rosa mendapat kalimat tambahan karena rumah teh ([FOOD.md](FOOD.md) 4) |
+
+- **Kegiatan bersama +80** karena dengan +45 hadiah kesukaan selalu lebih untung daripada menemani orangnya. Sekarang keduanya sama, jadi yang dipilih adalah yang disukai. Batas dua kali seminggu tidak berubah, jadi berteman tidak menjadi lebih cepat.
+- **Umur Tobi sekitar 35.** Ia dewasa muda, sekitar 20, di malam semua suar padam, 15 tahun lalu ([DESIGN.md](DESIGN.md) 8). Dulu tertulis 40 tahun lalu, yang membuatnya sekitar 60 dan tidak cocok sebagai calon pasangan. *Menunggu dibaca Ardy.*
 
 ### Keseimbangan
 

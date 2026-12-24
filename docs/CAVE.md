@@ -69,6 +69,25 @@ Dilihat dari samping, sekitar dua layar HP: beberapa pijakan, tangga, genangan, 
 | **Gelap** | Hanya lampumu dan Pip. Tandanya harus didengar atau diraba |
 | **Bekas Kakek** | Tulisan, alat, atau pintu tua. Hanya sekali, dan tidak pernah acak |
 
+### Tiap lantai punya satu godaan
+
+*(keputusan saya, atas izin Ardy, 25 Desember 2026)* Kalau jalan turun langsung terbaca, pemain bisa hanya turun tanpa memandang apa-apa. **Karena itu tiap lantai punya satu hal bagus yang terlihat, dan letaknya menjauh dari jalan turun.** Bukan jebakan: yang dibayar hanya waktu dan tenaga.
+
+| Lantai | Contoh godaannya |
+|---|---|
+| **Biasa** | Urat tembaga besar di ujung seberang, sekitar 12 tenaga |
+| **Bertingkat** | Peti di atas: buka sumbatnya, mengapung, lalu tunggu airnya surut |
+| **Sarang** | Makhluk yang membawa sesuatu berkilau di cangkangnya |
+| **Tenang** | Glow cap di balik kolam, dan bangku untuk makan bekal |
+| **Gelap** | Kilau jauh yang hanya terlihat kalau lampu diredupkan |
+| **Bekas Kakek** | Tulisan yang terpotong; sambungannya di lorong samping |
+
+1. **Selalu terlihat dari tempat kamu tiba,** jadi pemain memilih dengan sadar.
+2. **Selalu boleh dilewati,** dan yang sejenis kembali di turun berikutnya. Hanya tulisan Kakek yang tetap menunggu di tempatnya.
+3. **Hadiahnya bahan yang memang sedang dicari,** bukan angka: rumahmu yang membuatnya menggoda.
+
+**Ujinya, sudah sejak satu lantai pertama:** pemain berhenti sejenak dan melihat bar tenaganya sebelum memutuskan.
+
 Lantainya disusun ulang tiap kali turun, dari potongan yang digambar tangan. Bijihnya selalu ada lagi.
 
 ## 4. Bahan dan temuan

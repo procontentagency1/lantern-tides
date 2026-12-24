@@ -14,8 +14,8 @@ Versi 1 selesai kalau semua ini benar, dimainkan di HP Ardy:
 2. **Lima wilayah dan lima suar**, cerita anak paus sampai Moonwell, lalu permainan berlanjut tanpa batas ([REGIONS.md](REGIONS.md), [DESIGN.md](DESIGN.md) 8).
 3. **Sepuluh bangunan, tingkat 1 sampai 5**, ruangan custom, Kincir dan talang ([BUILDINGS.md](BUILDINGS.md), [BUILD.md](BUILD.md)).
 4. **Gua Dalam 20 lantai dan The Deep** ([CAVE.md](CAVE.md)), **titik selam dangkal dan dalam dengan Teacup** ([SEA.md](SEA.md)).
-5. **27 orang** dengan watak, jadwal, hati, adegan, dan kalimat bersyarat; dua calon pasangan sampai menikah ([PEOPLE.md](PEOPLE.md)).
-6. **Ekonomi dua tahun** yang lolos hitungan: tangga cuan, proyek kota, uang menganggur paling lama sekitar lima hari ([ECONOMY.md](ECONOMY.md)).
+5. **27 orang** dengan watak, jadwal, dan hati; **dua belas di antaranya ditulis sampai dalam**, yang lain lebih ringan; dua calon pasangan sampai menikah ([PEOPLE.md](PEOPLE.md)).
+6. **Ekonomi dua tahun** yang lolos hitungan: tangga cuan, enam proyek kota, uang menganggur paling lama sekitar lima hari ([ECONOMY.md](ECONOMY.md)).
 7. **Menghias**: cat, motif, lukisan, gaya kapal ([CUSTOMIZE.md](CUSTOMIZE.md)).
 8. **Pemain baru paham tanpa membaca apa pun** ([CLARITY.md](CLARITY.md) 5, [RULES.md](RULES.md) C).
 9. **Simpanan lama tetap terbuka**, dan game lancar di HP.
@@ -50,6 +50,18 @@ Game di `main` sama dengan cabang kerja untuk kodenya. Ringkasnya ada di [OVERVI
 
 Ukuran: **S** satu rilis kecil, **M** dua sampai tiga rilis, **L** empat rilis atau lebih.
 
+### Tahap 0. Tiga percobaan kecil · S
+
+*(keputusan saya, atas izin Ardy, 25 Desember 2026)* **Sebelum membangun dua belas tahap, buktikan dulu tiga hal yang menopang semuanya.** Semuanya di sandbox, boleh jelek gambarnya, dan boleh dibuang.
+
+| | Dicoba | Pertanyaannya | Kalau tidak |
+|---|---|---|---|
+| **0a** | **Kebun bebas dengan satu Kincir** (isi B1) | Apakah kamu merombaknya lagi tanpa disuruh? | Tahap B dirancang ulang |
+| **0b** | **Satu lantai gua** dengan satu godaan (isi D1) | Apakah kamu turun lagi? | Gua dikecilkan menjadi tempat mengambil bahan saja |
+| **0c** | **Tiga malam berturut-turut** dengan sesuatu yang hampir selesai: tanaman, pekerjaan Tobi, dan satu upgrade yang kurang sedikit | Di malam ketiga, apakah kamu menekan "satu hari lagi"? | Ini yang terpenting. Berhenti dan perbaiki sebelum apa pun |
+
+Yang lulus dipakai lagi di tahapnya, jadi bukan kerja dua kali. Urutannya: 0a, 0c, 0b.
+
 ### Tahap A. Terlihat dan jelas · M
 
 Semua yang sudah ada menjadi mudah dipahami, sebelum ada yang baru.
@@ -77,19 +89,21 @@ Mengikuti kalender di [BACKBONE.md](BACKBONE.md) 2, hari demi hari.
 
 | Rilis | Isinya | Dokumen | Lulus kalau |
 |---|---|---|---|
-| C1 | **Putaran 1:** batang raksasa, bangkai perahu, tembaga, kapak tembaga (hari 12), kapal lebih panjang (hari 15), museum 12 benda | [BACKBONE.md](BACKBONE.md) 3, [VARIETY.md](VARIETY.md) 11b | Ardy kembali ke Shell Islet tanpa disuruh |
+| C1 | **Putaran 1:** batang raksasa, bangkai perahu, tembaga, kapak tembaga (hari 12), kapal lebih panjang (hari 15). Museum pindah ke E5 | [BACKBONE.md](BACKBONE.md) 3 | Ardy kembali ke Shell Islet tanpa disuruh |
 | C2 | **Hujan** (hari 9): kebun tersiram, tong penuh, ikan hujan, payung warga | [SEASONS.md](SEASONS.md) 9.1 | Ardy tetap di geladak hanya untuk mendengarnya |
-| C3 | **Angin dan kabut**, radio Dot, air surut dan tinggi | [SEASONS.md](SEASONS.md) 9.2 | Ia mengubah rencananya karena langit |
+| C3 | **Angin**, radio Dot, air surut dan tinggi, **hari dengan dua hal bagus** | [SEASONS.md](SEASONS.md) 3 dan 9.2 | Ia mengubah rencananya karena langit |
 | C4 | Rumah hewan tingkat 1 dengan Puffhen di hari 10, **Lambung** di hari 20 | [BUILDINGS.md](BUILDINGS.md) 4–5 | Ia ragu: jual sekarang atau tunggu? |
-| C5 | Flower Festival (hari 14) dan Kite Day (hari 19) | [SEASONS.md](SEASONS.md) | Ardy menunggu festivalnya |
+| C5 | Flower Festival (hari 14) dan Kite Day (hari 19). Lomba mancing pindah ke hari 11; di game sekarang masih hari 12 (`js/contest.js`) | [SEASONS.md](SEASONS.md) | Ardy menunggu festivalnya |
+| C6 | **Suar pertama dan anak paus** (hari 18), dengan momen kecil mingguannya | [DESIGN.md](DESIGN.md) 8 | Ardy mencarinya lagi keesokan harinya |
+| C7 | **Rumah teh Rosa** bisa dimasuki, malam teh, empat bahan liar, tujuh masakan | [FOOD.md](FOOD.md) | Ia duduk lebih dari satu menit tanpa disuruh |
 
-**⚑ Titik tinjau terbesar: akhir tahap C.** Ardy dan satu pemain baru memainkan musim semi pertama, 21 hari. **Kalau belum nagih, berhenti dan perbaiki di sini.** Tahap berikutnya memakai pola yang sama, jadi kesalahannya akan terulang ([LESSONS.md](LESSONS.md), K10 dan K11).
+**⚑ Titik tinjau terbesar: akhir tahap C bersama D1 dan D2,** karena gua dibuka hari 17 dan musim semi tanpanya belum utuh. Ardy dan satu pemain baru memainkan musim semi pertama, 21 hari. **Kalau belum nagih, berhenti dan perbaiki di sini.** Tahap berikutnya memakai pola yang sama, jadi kesalahannya akan terulang ([LESSONS.md](LESSONS.md), K10 dan K11).
 
 ### Tahap D. Gua Dalam · M
 
 | Rilis | Isinya | Dokumen | Lulus kalau |
 |---|---|---|---|
-| D1 | Satu lantai di sandbox: 14 batu, satu tanda air menetes, air yang surut | [CAVE.md](CAVE.md) 10.1 | Ia turun lagi tanpa disuruh |
+| D1 | Satu lantai dari percobaan 0b, dirapikan: 14 batu, satu tanda air menetes, air yang surut, satu godaan | [CAVE.md](CAVE.md) 10.1 | Ia turun lagi tanpa disuruh |
 | D2 | Lima lantai: tembaga, batu, arang, tungku, lift, dua makhluk, harpun. Bram dan lampu | [CAVE.md](CAVE.md) 10.2 | "Satu lantai lagi" |
 | D3 | Sepuluh lantai: Old Barnacle, permata, Knockstone | [CAVE.md](CAVE.md) 10.3 | Sebuah bangunan membuatnya ingin turun |
 
@@ -101,11 +115,12 @@ Gua dibuka hari 17. **Butuh keputusan Ardy:** nama makhluk.
 |---|---|---|---|
 | E1 | Dapur 3 dan 4, Lambung 2, stoples dan pemeras. **Anak tangga 2: olahan** | [BUILDINGS.md](BUILDINGS.md) 8.3, [ECONOMY.md](ECONOMY.md) 4 | Ia ragu sebelum menjual panennya |
 | E2 | Kedai 1 dan 2, ruang peta 2 | [BUILDINGS.md](BUILDINGS.md) 8.4 | Ia berlayar karena sebuah potongan peta |
-| E3 | Rakit kedua, geladak kerja, panen berbintang, kompos | [VARIETY.md](VARIETY.md) 11c–d | Dua penguji membangun rakit yang berbeda |
+| E3 | Rakit kedua, benda kerja yang ditaruh bebas (jaring, meja makan, meja bengkel, gudang), panen berbintang, kompos | [VARIETY.md](VARIETY.md) 11c–d | Dua penguji membangun rakit yang berbeda |
 | E4 | Menghias, bagian pertama: meja cat, warna, motif | [CUSTOMIZE.md](CUSTOMIZE.md) 11 | Ia mengecat ulang kamar tanpa disuruh |
-| E5 | **Hitung ulang** dengan `tests/play.js` dan `docs/calc/`: empat kartu jalan, uang menganggur, aturan seperempat per tanaman | [ECONOMY.md](ECONOMY.md) 3 | Semua batas lolos |
+| E5 | **Museum**, 12 benda pertama. Keahlian Crafting | [VARIETY.md](VARIETY.md) 7 | Ia membuka laci Edda sebelum menjual temuannya |
+| E6 | **Hitung ulang** dengan `tests/play.js` dan `docs/calc/`: empat kartu jalan, uang menganggur, aturan seperempat per tanaman | [ECONOMY.md](ECONOMY.md) 3 | Semua batas lolos |
 
-**Butuh keputusan Ardy:** tingkat 10 keahlian (empat jalan akhir), dan setiap perubahan harga dari E5.
+**Butuh keputusan Ardy:** setiap perubahan harga dari E6.
 
 ### Tahap F. Orang pelabuhan dan Breakwater lebih dalam · L
 
@@ -114,17 +129,17 @@ Gua dibuka hari 17. **Butuh keputusan Ardy:** nama makhluk.
 | F1 | Kartu orang dengan keinginan musim ini, kegiatan bersama sekali seminggu | [PEOPLE.md](PEOPLE.md) 8, P3 dan P6 | Ia mengajak seseorang memancing tanpa disuruh |
 | F2 | Kalimat bersyarat gelombang pertama untuk delapan orang pelabuhan dan empat orang Breakwater: sepuluh contoh dinilai Ardy dulu | [PEOPLE.md](PEOPLE.md) 3 dan 8 | Nama ditutup, tetap ketahuan siapa yang bicara |
 | F3 | Adegan hati ke-4 dan ke-6, kabar yang menyebar, ulang tahun | [PEOPLE.md](PEOPLE.md) 2 | Ada kalimat yang diingat sesudah game ditutup |
-| F4 | Dua belas impian, kisah orang pertama | [VARIETY.md](VARIETY.md) 11e–f | Pemain bisa menyebut impiannya |
+| F4 | Dua belas impian (ditawarkan mulai hari 23), kisah orang pertama | [VARIETY.md](VARIETY.md) 11e–f | Pemain bisa menyebut impiannya |
 
 ### Tahap G. Musim panas: Fernwick dan menyelam · L
 
 | Rilis | Isinya | Dokumen | Lulus kalau |
 |---|---|---|---|
 | G0 | **Kalender musim panas ditulis dulu**, seperti kalender musim semi, dan disetujui Ardy | [BACKBONE.md](BACKBONE.md) 2 | – |
-| G1 | Pergantian musim, delapan tanaman, badai, festival musim panas | [SEASONS.md](SEASONS.md) 9.4 | Pagi pertamanya terasa seperti hadiah |
+| G1 | Pergantian musim, delapan tanaman, kabut, badai, empat bahan liar dan sepuluh masakan, festival musim panas | [SEASONS.md](SEASONS.md) 9.4 | Pagi pertamanya terasa seperti hadiah |
 | G2 | **Titik selam dangkal**: karang di mulut pelabuhan, lalu celah kepiting di Breakwater. Tiram dan mutiara | [SEA.md](SEA.md) 3 | Ia menyelam lagi besoknya |
 | G3 | **Fernwick**: enam orang, studio kaca, teras teh, padang lamun, suar kedua | [REGIONS.md](REGIONS.md) 3 | Ia ingin kembali ke Fernwick |
-| G4 | Ruang laut 1 dan 2, pulau kabut Coral Mesas | [BUILDINGS.md](BUILDINGS.md) 5, [REGIONS.md](REGIONS.md) 4 | Ia turun hanya untuk melihat |
+| G4 | Ruang laut 1 dan 2 (sekitar hari 46, awal gugur), pulau kabut Coral Mesas | [BUILDINGS.md](BUILDINGS.md) 5, [REGIONS.md](REGIONS.md) 4 | Ia turun hanya untuk melihat |
 | G5 | Menghias, bagian kedua: lukisan | [CUSTOMIZE.md](CUSTOMIZE.md) 11 | Ia mencari dinding lagi |
 
 ### Tahap H. Cinta · M
@@ -143,7 +158,7 @@ Dikerjakan sesudah tahap F, kapan saja sebelum tahap K. **Tidak dimulai sebelum 
 |---|---|---|---|
 | I0 | Kalender musim gugur | [BACKBONE.md](BACKBONE.md) 2 | – |
 | I1 | **Saltmarrow**: lima orang, kuburan kapal saat surut, barang rusak dan Mender | [REGIONS.md](REGIONS.md) 3 | Ia menunggu air surut |
-| I2 | **Teacup** dan titik selam dalam | [SEA.md](SEA.md) 3 | Ia turun lebih dalam lagi |
+| I2 | **Teacup** dan titik selam dalam (sekitar hari 65 bagi pemain biasa) | [SEA.md](SEA.md) 3 | Ia turun lebih dalam lagi |
 | I3 | Gua lantai 11–20, The Singing Stone, besi | [CAVE.md](CAVE.md) 10.4 | – |
 | I4 | **The Deep** dengan Teacup, perak | [CAVE.md](CAVE.md) 10.5 | "Sekali lagi, tadi hampir sampai" |
 | I5 | Bangunan tingkat 3 untuk semuanya, suar ketiga, anak tangga 3: barang langka | [BUILDINGS.md](BUILDINGS.md) 8.8 | – |
@@ -164,9 +179,9 @@ Dikerjakan sesudah tahap F, kapan saja sebelum tahap K. **Tidak dimulai sebelum 
 
 | Rilis | Isinya | Dokumen | Lulus kalau |
 |---|---|---|---|
-| K1 | **Dua belas proyek kota**, tiap proyek milik satu orang dan mengubah kotanya | [ECONOMY.md](ECONOMY.md) 3.1 dan 5 | Ia menabung untuk proyek kesukaannya |
+| K1 | **Enam proyek kota, masing-masing dua tahap**, dan tiap tahap mengubah harimu | [ECONOMY.md](ECONOMY.md) 3.1 dan 5 | Ia menabung untuk proyek kesukaannya |
 | K2 | Katalog musim, barang langka Moon Market dan Auntie Ondo, jamuan | [ECONOMY.md](ECONOMY.md) 4 | Uang tidak menganggur lebih dari lima hari |
-| K3 | Bangunan tingkat 4 dan 5, anak tangga 4: pesanan besar, cabang warung, kru | [BUILDINGS.md](BUILDINGS.md), [SYSTEMS.md](SYSTEMS.md) 7b | – |
+| K3 | Bangunan tingkat 4 dan 5, anak tangga 4: pesanan besar, kedai kedua yang dijaga sahabat | [BUILDINGS.md](BUILDINGS.md), [ECONOMY.md](ECONOMY.md) 4 | – |
 | K4 | Kota yang berubah sendiri: satu kabar kota tiap musim, bantuan sahabat | [PEOPLE.md](PEOPLE.md) 8, P4 dan P5 | – |
 | K5 | Kalimat tahun kedua untuk semua orang | [PEOPLE.md](PEOPLE.md) 8 | – |
 
@@ -182,6 +197,9 @@ Dikerjakan sesudah tahap F, kapan saja sebelum tahap K. **Tidak dimulai sebelum 
 
 ## 5. Sepanjang jalan, di tiap tahap
 
+- **Satu pemain baru di akhir tiap tahap,** mulai dari A: tiga tugas, lima menit, tanpa dibantu ([CLARITY.md](CLARITY.md) 5). Tidak menunggu tahap L.
+- **Bahan liar dan masakan:** empat bahan dan sekitar delapan masakan tiap musim ([FOOD.md](FOOD.md) 5).
+- **Yang tidak punya rilis sendiri:** kejutan (dua atau tiga tiap tahap), catatan rahasia (dengan wilayahnya), pet (satu tiap musim), penumpang (dengan orangnya di F, G, I, J), Exploring (I3), Refit (Tembaga di E, Besi di I, Perak di K).
 - **Menulis kalimat:** tiap tahap yang membawa orang baru juga membawa kalimat mereka, mengikuti [PEOPLE.md](PEOPLE.md) 7.
 - **Menghias:** satu gelombang isi tiap tahap sesudah E ([CUSTOMIZE.md](CUSTOMIZE.md) 11).
 - **Halaman suar:** halaman suar tiap wilayah ditulis bersama wilayahnya ([DESIGN.md](DESIGN.md) 8, Logbook).
@@ -192,8 +210,9 @@ Dikerjakan sesudah tahap F, kapan saja sebelum tahap K. **Tidak dimulai sebelum 
 
 | Sesudah | Pertanyaannya | Kalau "tidak" |
 |---|---|---|
+| **0** | **Apakah tiga percobaan kecil itu membuatmu ingin mengulang?** | Rancangannya diubah sebelum ada yang dibangun besar |
 | B1 | Apakah menata kebun seru? | Perbaiki B sebelum C |
-| **C** | **Apakah musim semi pertama nagih?** | **Berhenti. Perbaiki sampai iya** |
+| **C, D1, D2** | **Apakah musim semi pertama nagih?** | **Berhenti. Perbaiki sampai iya** |
 | D1 | Apakah satu lantai gua seru? | Makhluk dan hadiah tidak akan memperbaikinya |
 | F2 | Apakah kalimatnya terasa hidup? | Tulis ulang wataknya dulu |
 | G2 | Apakah menyelam seru? | Titik dalam dan Teacup ditinjau ulang |
@@ -205,7 +224,7 @@ Dikerjakan sesudah tahap F, kapan saja sebelum tahap K. **Tidak dimulai sebelum 
 |---|---|
 | ~~Harga sea pea, Cook dibanding Grower, harga Puffhen~~ | ✔ Diputuskan 24 Desember 2026 ([ECONOMY.md](ECONOMY.md) 3.2, 3.4, 3.6) |
 | Nama makhluk gua | D2 |
-| Tingkat 10 keahlian | E5 |
+| Umur The Long Dark, 15 tahun lalu ([DESIGN.md](DESIGN.md) 8) | F2 |
 | Kalender musim panas, gugur, dingin (AI menulis, Ardy menyetujui) | G0, I0, J0 |
 | Empat pertanyaan romansa | H1 |
 | Isi The Deep | I4 |
@@ -228,7 +247,7 @@ Daftar di bawah tetap berlaku **sebagai isi langkah**, tetapi urutan besarnya me
 
 | Risiko | Penjagaannya |
 |---|---|
-| **Terlalu lama merencanakan** | Mulai dari tahap A sesudah Ardy berkata "mulai". Titik tinjau besar di akhir C |
+| **Terlalu lama merencanakan** | Mulai dari tahap 0 sesudah Ardy berkata "mulai". Titik tinjau besar di akhir C dan D2 |
 | **Gambar sangat banyak**: tiga wilayah baru, Teacup, gua | Satu wilayah tiap tahap; sistem aset di [PLAN.md](PLAN.md) |
 | **Tulisan sangat banyak**: ribuan kalimat | Bergelombang, contoh dinilai dulu, diperiksa skrip |
 | **HP melambat** | Diukur tiap rilis; penghitung kecepatan sudah ada |

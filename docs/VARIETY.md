@@ -15,7 +15,7 @@ Bukan karena jumlah bendanya saja. Tiga hal bekerja bersama:
 | Stardew | Jumlahnya | Kita |
 |---|---|---|
 | Peta ladang, dipilih di awal | 8 | Empat kapal warisan, mulai pelayaran kedua 🔨 |
-| Keahlian, masing-masing dua cabang lalu empat | 5 | Tiga dulu, dua cabang di tingkat 5 🔨 |
+| Keahlian, masing-masing dua cabang lalu empat | 5 | Tiga dulu, lima tingkat, tanpa cabang; kartu jalan menjadi profesinya 🔨 |
 | Calon pasangan | 12 | Dua dulu, lalu enam ❓ |
 | Memperbaiki kota | Community Center atau Joja | Tiga dari empat halaman suar ✅ |
 | Bundle yang diacak | Pilihan di awal | Isi halaman suar dari kumpulan yang lebih besar 🔨 |
@@ -38,7 +38,7 @@ Dua rakit di musim pertama punya **enam tempat**; hitungannya memakai lima yang 
 | **Mender** | **Meja bengkel terbuka** | Mencari barang rusak, memperbaiki, memberinya cerita | Besi tua, kaca, tembaga | Tobi dan Edda |
 | **Trader** ✅ kartunya | **Gudang dan bendera dagang** | Membaca siapa butuh apa, lalu berlayar | Barang dari semua tempat | Otto |
 
-- **Yang baru dan penting: geladak kerja.** Di rancangan lama hanya petani dan peternak yang punya sesuatu untuk dibangun. Nelayan, juru masak, dan pedagang tertinggal, dan rumah mereka tampak sama.
+- **Yang baru dan penting: geladak kerja,** sekarang berupa benda yang ditaruh bebas: jaring, meja makan, meja bengkel, gudang. Di rancangan lama hanya petani dan peternak yang punya sesuatu untuk dibangun. Nelayan, juru masak, dan pedagang tertinggal, dan rumah mereka tampak sama.
 - **Kartu di Beacon Guild** ✅ berisi empat pilihan; Keeper dan Mender ditambahkan. Kartu diganti tiap musim.
 - **Meja makan bukan warung.** Tidak ada pegawai atau gaji. Tiap sore satu sampai tiga warga duduk, dan masakannya dibayar.
 - **Mender adalah milik kita sendiri.** Jam rusak dari bangkai perahu, diperbaiki dua hari, lalu dijual, dipajang, disumbangkan, atau **dikembalikan ke pemiliknya**. Stardew tidak punya cara hidup ini.
@@ -51,16 +51,16 @@ Dua rakit di musim pertama punya **enam tempat**; hitungannya memakai lima yang 
 
 | | Rancangan lama | Usulan ini |
 |---|---|---|
-| Selisih cara hidup terbaik dan terburuk | **81%** | **18%** |
-| Susunan terbaik | Semua ladang kembang kol, masuk pemeras | Campuran: tiga ladang cepat, satu kembang kol, satu kandang |
-| Kombinasi yang mencapai 80% dari yang terbaik | **1%** | **28%** |
-| Keuntungan campuran terbaik di atas cara murni terbaik | 6% | 6% |
+| Selisih cara hidup terbaik dan terburuk | **81%** | **12%** |
+| Susunan terbaik | Semua ladang kembang kol, masuk pemeras | Lima ladang cepat, sebagian masuk stoples. Hanya 7% di atas cara murni terbaik |
+| Kombinasi yang mencapai 80% dari yang terbaik | **1%** | **32%** |
+| Keuntungan campuran terbaik di atas cara murni terbaik | 6% | 7% |
 
 **Yang diubah supaya begitu:**
 1. **Pemeras** tidak lagi mengalikan harga tanpa batas. Tambahannya 60% dari harga, paling banyak **50 koin sebuah**. Tanpa batas, satu kembang kol 260 koin bertambah 234.
 2. **Stoples** menambah 26 koin, bukan 20.
 3. **Yang ketiga terlalu banyak dihargai separuh.** Ikan sudah begitu ✅; berlaku juga untuk masakan, barang perbaikan, dan dagangan.
-4. **Tetangga yang berbeda saling membantu:** tiap jenis tempat kedua dan seterusnya menaikkan hasil rumah 6%. Ini penyederhanaan untuk hitungan; pasangan sebenarnya di [FIELD.md](FIELD.md), 3. Mencampur menguntungkan, mengulang tidak merugikan.
+*Dulu ada nomor 4, bonus 6% untuk tetangga yang berbeda. Ditolak Ardy, dan dihitung ulang tanpanya, 25 Desember 2026: hasilnya malah lebih seimbang (12%, dulu 18%).*
 
 **Kelemahannya:** ini pemain sempurna di atas kertas. Koinnya sekitar 1.500 sampai 1.800 sehari, jauh di atas pemain otomatis kita sekarang (306 sampai 640), jadi **hanya perbandingannya yang dipakai, bukan angkanya**. Memancing juga masih menjadi sampingan terbaik untuk hampir semua orang. Semuanya diuji lagi dengan `node tests/play.js` saat dibangun.
 
@@ -68,12 +68,12 @@ Dua rakit di musim pertama punya **enam tempat**; hitungannya memakai lima yang 
 
 | Pilihan | Berapa | Kapan | Bisa diganti? | Yang berubah |
 |---|---|---|---|---|
-| **Isi enam tempat rakit** | Enam jenis | Mulai hari 5 | Kapan saja, gratis | Kerja harian dan rupa rumah |
-| **Kartu** | Enam | Sekitar hari 14 | Tiap musim | Satu keunggulan |
-| **Ruangan yang ditambah dan level 3-nya** | Satu dari dua | Setelah kapal panjang | Gratis di Tobi | Yang bisa dibuat tiap hari |
+| **Isi rakit** | Bebas | Mulai hari 5 | Kapan saja, gratis | Kerja harian dan rupa rumah |
+| **Kartu** | Enam | Sekitar hari 16 | Tiap musim | Satu keunggulan |
+| **Bangunan yang dinaikkan dulu** | Sepuluh | Setelah kapal panjang | Urutannya bebas | Yang bisa dibuat tiap hari |
 | **Siapa yang didekati** | Sekitar sepuluh | Sejak hari 1 | Bebas | Resep, cerita, bantuan |
 | **Pasangan** | Dua, lalu enam | Musim panas | Tidak | Hidup di rumah |
-| **Impian** | Dua belas | Sejak hari 7 | Kapan saja | Yang kamu kejar |
+| **Impian** | Dua belas | Ditawarkan hari 23; boleh diisi sendiri lebih awal | Kapan saja | Yang kamu kejar |
 
 **Aturan pilihan yang bagus:** tidak ada jawaban salah · bedanya terasa di kegiatan besok, bukan hanya di angka · terlihat di rumah · bisa dicoba tanpa mengulang dari awal. Hanya pasangan yang menetap, karena janji memang begitu.
 
@@ -93,11 +93,11 @@ Dua rakit di musim pertama punya **enam tempat**; hitungannya memakai lima yang 
 | 4 | Pemeras | Pelampung tenang | Pohon bisa ditanam di mana saja |
 | **5** | Satu barang besar, isinya menyusul | Satu barang besar | Satu barang besar |
 
-Tingkat 6 sampai 10, Exploring, dan Crafting menunggu. Isi lamanya di [SYSTEMS.md](SYSTEMS.md), 4.
+Crafting menyusul di musim panas dan Exploring di musim gugur. **Lima tingkat sudah lengkap;** tingkat 6 sampai 10 dihapus. Isi lamanya di [SYSTEMS.md](SYSTEMS.md), 4.
 
 ## 4. Impian: tujuan yang dipilih sendiri 🔨
 
-Di Stardew pemain membuat tujuannya sendiri, dan permainannya tidak pernah tahu. **Punya kita ikut mendukung:** pemain menulis satu impian di halaman pertama logbook, dan dunia mengingatnya. Warga bertanya kabarnya, dan yang tercapai meninggalkan sesuatu di rumah.
+Di Stardew pemain membuat tujuannya sendiri, dan permainannya tidak pernah tahu. **Punya kita ikut mendukung:** pemain menulis satu impian di halaman pertama logbook, ditawarkan mulai **hari 23**, sesudah ia mengenal hidupnya sendiri selama satu musim ([SYSTEMS.md](SYSTEMS.md) 3), dan dunia mengingatnya. Warga bertanya kabarnya, dan yang tercapai meninggalkan sesuatu di rumah.
 
 | Impian | Untuk yang suka | Tiga langkahnya | Yang tertinggal |
 |---|---|---|---|
@@ -158,15 +158,35 @@ Sekarang hanya ada satu simpanan. Itu menghalangi orang mencoba hidup yang lain.
 |---|---|---|---|
 | Tanaman | 12 di musim semi pertama | 8 | **8**. Pilihannya ditambah, bukan sayurnya |
 | Ikan | 72 di daftar koleksinya | 9 | 12 |
-| Masakan | 81 | 14 | 24 |
+| Masakan | 81 | 14 | 21, lalu 52 setahun ([FOOD.md](FOOD.md)) |
+| Bahan liar | Beberapa tiap musim | 5 | 9, lalu 22 setahun ([FOOD.md](FOOD.md)) |
 | Benda museum | 95 | 0 | 30 |
 | Tingkat keahlian | 5 × 10 | 0 | 3 × 5 |
 | Mesin, dengan oven | 10 alat olahan | 2 | 6: oven, pengaduk, stoples, pemeras, pengasap, pengering |
 | Kejutan | – | 6 | 18 |
 | Kisah warga | – | 4 adegan | 12 kisah |
 | Festival | 12, tiga di musim semi | 0; ada pasar bulan dan lomba mancing | Flower Festival |
-| Impian | – | 0 | 12 |
+| Impian | – | 0 | 0; dua belas mulai musim panas |
 | Cara hidup yang lengkap | – | 4 kartu | 6, dengan geladaknya |
+
+### Yang sudah ada, dibuat saling menyapa
+
+*(keputusan saya, atas izin Ardy, 25 Desember 2026)* Isi terasa banyak kalau dua hal yang sudah dikenal bertemu dan menghasilkan sesuatu yang tidak diduga. **Aturannya: tabel ini tidak pernah menambah barang baru.**
+
+| Bertemu | Yang terjadi |
+|---|---|
+| Hujan dan ikan | Ikan naik ke permukaan; bayangannya besar, dan yang malam berani keluar siang |
+| Hujan dan Puffhen | Ia menyembunyikan telurnya di tempat kering, jadi mencarinya lebih mudah |
+| Angin dan Kincir | Berputar dua kali: talang meluap sedikit, dan bak di bawahnya ikut basah |
+| Angin dan jemuran | Pengering selesai lebih cepat, kadang selembar terbang ke dermaga dan ada yang mengantarkannya |
+| Surut dan kucing Kakek | Ia turun ke karang sendiri dan pulang membawa kerang |
+| Kabut dan Pip | Lenteranya menyala lebih terang ke arah pulau yang tersembunyi |
+| Bulan purnama dan kebun | Tanaman *moonlit* matang malam itu, dan bisa langsung dijual di pasar |
+| Bunga dan kedai | Yang datang membeli berbeda: bunga memanggil Marisol |
+| Masakan dan jendela dapur | Baunya mengundang satu warga yang kebetulan lewat |
+| Anak paus dan peluit | Ia menjawab, dan ikan di sekitarnya berkumpul |
+
+**Dibangun satu dua sekaligus,** bersama rilis yang memiliki salah satu bagiannya. Yang ditemukan pemain tercatat di Logbook, tanpa hitungan persen.
 
 ### Museum Edda
 - Sekitar 30 benda: barang dari bangkai perahu, isi botol, benda di tunggul pohon, di perut ikan, dan di bawah papan rakit. **Tiap kegiatan bisa menemukan sesuatu**, jadi tiap ayunan punya harapan kecil.
@@ -218,7 +238,7 @@ Nilai 0 sampai 10, pendapat kami, bukan pengukuran. Baru terbukti kalau dimainka
 - **Paling banyak dua cara hidup diperkenalkan dalam seminggu**, masing-masing oleh orangnya.
 - **Tiap isi baru punya guna di dua kegiatan.** Yang tidak, masuk kotak ide.
 - **Selisih keenam cara paling banyak 20%.** `docs/calc/styles.js` dan `tests/play.js` memeriksanya tiap kali harga berubah. Dua pemain otomatis baru ditambahkan: Keeper dan Mender.
-- **Ditunda:** warung, kru, kapal selam, senjata, cincin, tingkat 6 sampai 10, musim lain.
+- **Ditunda di musim semi:** keahlian Crafting dan Exploring, pet tambahan.
 
 ## 11. Urutan membangun
 

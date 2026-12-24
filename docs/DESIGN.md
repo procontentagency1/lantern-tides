@@ -93,7 +93,7 @@ Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew.
 - **Lantai 1–20 kering, dijelajahi jalan kaki.** Lari, lompat, dan tangga kita sudah jadi.
 - **Bagian terendam dimasuki dengan Teacup** dan menjadi The Deep, tanpa dasar ([CAVE.md](CAVE.md) 7b; dulu lantai 21–30). Jadi pertarungan kapal selam Halcyon tetap ada, dan guanya terasa baru lagi di tengah permainan.
 - Tiap 5 lantai ada titik lanjut, tiap 10 lantai ada bos.
-- **Lima senjata Halcyon:** Harpun, Peniup gelembung, Gema sonar, Suar, dan Torpedo. Bisa digenggam di gua kering dan dipasang di Teacup, jadi tidak ada dua set senjata.
+- **Yang berlaku: dua, harpun dan gema sonar** ([CAVE.md](CAVE.md)). Rencana lama, lima senjata Halcyon *(dihapus 25 Desember 2026)*: Harpun, Peniup gelembung, Gema sonar, Suar, dan Torpedo. Bisa digenggam di gua kering dan dipasang di Teacup, jadi tidak ada dua set senjata.
 - Makhluknya berubah karena gelap. Saat kalah, mereka pecah menjadi cahaya. Ikan biasa tidak pernah ditembak.
 - Tenaga habis berarti kamu bangun di kapal **dengan semua barang tetap ada**.
 
@@ -104,7 +104,7 @@ Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew.
 
 - **24 tanaman** dari Halcyon: 8 per musim semi, panas, dan gugur. Ada yang sekali panen, ada yang berbuah terus.
 - **Delapan tanaman per ladang rakit**, dua baris, disiram sekali jalan. Bersama rumah kaca totalnya 38 tanaman.
-- **Teka-teki tanam bersebelahan, tiga aturan saja:** bunga di samping buah menaikkan bintang, tiga tanaman besar sejenis bisa menjadi raksasa, dan kacang menyuburkan bak untuk tanaman berikutnya.
+- **Dua kejutan tanam** ✅: tiga tanaman besar sejenis bisa tumbuh menjadi raksasa, dan kacang menyuburkan baknya untuk tanaman berikutnya. Bunga di samping buah **dihapus**, karena termasuk bonus bertetangga ([RULES.md](RULES.md) D7).
 - **Tiap tanaman punya satu alasan khusus:** tepung untuk roti, pewarna kain, pakan kambing, atau hadiah kesukaan.
 - Kualitas bintang, kompos, dan penyiram otomatis.
 - Musim dingin untuk rumah kaca, gua, dan ikan musim dingin.
@@ -139,6 +139,8 @@ Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew.
 - Ikan berbeda menurut musim, cuaca, jam, dan tempat. Tiap musim punya satu ikan legenda.
 
 ### Berlayar dan bensin
+
+> **Bensin dan Turbo dihapus, 25 Desember 2026** ([DECISIONS.md](DECISIONS.md)), atas izin Ardy untuk membongkar rencana. Berlayar selalu gratis; hari berangin membuat kapal dua kali lebih cepat. Butir tentang bensin di bawah tinggal sejarah.
 
 - **Rute sekitar 40–60 detik** dengan 2–3 hal yang boleh disinggahi: kayu hanyut, kawanan ikan, pulau kecil, penyu. ✅ Jarak dan barang hanyut sudah ada.
 - Rute yang suarnya menyala punya arus cepat, jadi perjalanan rutin tetap singkat.
@@ -381,6 +383,8 @@ Disetujui Ardy, 23 Desember 2026. Versi 2 pernah punya tiga tingkat yang hanya s
 - Sekarang ada **55 benda dengan 23 fungsi**, dan 18 di antaranya bisa dibuat sendiri.
 - Berikutnya 🔨: menaruh barang di rakit, dermaga rumah, dan kemah di pulau. Cat, wallpaper, dan lantai ada di 7.7.
 
+> **Tidak berlaku lagi:** bonus bertetangga ditolak Ardy ([RULES.md](RULES.md) D7). Tabel di bawah tinggal sejarah.
+
 **Bertetangga itu berguna.** Bersebelahan atau atas-bawah dihitung, dan tangga di antaranya tidak memutus. Hanya bonus, tidak pernah hukuman.
 
 | Pasangan | Bonus |
@@ -395,7 +399,7 @@ Saya mencoba ini dengan aturan tumpu kita. Dengan 7 ruangan di lambung 14 petak,
 
 ### 7.6 Memodifikasi barang
 
-- **Sisipan alat, ditunda sampai tahun kedua:** mulai tingkat Tembaga, tiap alat punya **satu** tempat sisipan. Ini memperluas aturan joran Halcyon ke semua alat. Menukarnya gratis di meja bengkel.
+- ~~**Sisipan alat**~~ *(dihapus 25 Desember 2026, bersama cincin; [DECISIONS.md](DECISIONS.md))*: mulai tingkat Tembaga, tiap alat punya **satu** tempat sisipan. Ini memperluas aturan joran Halcyon ke semua alat. Menukarnya gratis di meja bengkel.
 
 | Alat | Pilihan sisipan |
 |---|---|
@@ -407,7 +411,7 @@ Saya mencoba ini dengan aturan tumpu kita. Dengan 7 ruangan di lambung 14 petak,
 
 - **Barang olahan membawa jejak kebunmu** (keputusan Halcyon): sabun memakai wangi bungamu, kain memakai warna tanamanmu, dan namanya ikut berubah.
 - **Bintang kualitas** tiga tingkat: biasa, perak, emas. Bahan bagus menghasilkan olahan bagus.
-- **Dua cincin** yang bisa dipakai bersamaan.
+- ~~**Dua cincin**~~ *(dihapus)* yang bisa dipakai bersamaan.
 - **Setiap barang punya minimal tiga kegunaan**, jadi tidak ada sampah.
 
 ### 7.7 Mengubah dan menghias 🔨
@@ -452,27 +456,27 @@ Ini hitungan kasar: bahan dianggap cukup dan barang kerajinan kecil belum dihitu
 |---|---|
 | Hari 1–3 | Memperbaiki rumah kaca dan dapur, membersihkan rakit Kakek |
 | Hari 3–7 | Ladang pertama, meja bengkel dan peti |
-| Minggu 2 | Puffhen dan pengaduk, memanjangkan lambung, cat kapal |
-| Minggu 3 | Ladang kedua, siput, alat Tembaga, suar pertama |
+| Minggu 2 | Kincir, Puffhen, kapak tembaga, cat kapal |
+| Minggu 3 | Kapal lebih panjang, Breakwater, gua, suar pertama ([BACKBONE.md](BACKBONE.md) 2) |
 | Minggu 4–6 | Refit pertama |
-| Sesudahnya | Mesin olahan, sonar, cincin. Sisipan di tahun kedua |
+| Sesudahnya | Mesin olahan, sonar |
 
 ### 7.10 Sistem RPG: karaktermu ikut tumbuh
 
 Bagian ini terlewat di versi 1 sampai 4. Semuanya dari Halcyon.
 
-**Lima keahlian, tingkat 1–10.** Naik karena dilakukan, bukan karena membagi poin.
+**Lima keahlian, tingkat 1–5** *(dulu 10)*. Naik karena dilakukan, bukan karena membagi poin.
 
 | Keahlian | Naik dari | Contoh yang terbuka |
 |---|---|---|
 | Fishing | Memancing | Umpan, perangkap, ikan kecil langsung tertangkap |
 | Farming | Kebun dan ternak | Kompos, penyiram otomatis, mesin olahan |
-| Voyaging | Berlayar, mengait, menebang, memungut | Turbo |
+| Voyaging | Berlayar, mengait, menebang, memungut | Melihat barang hanyut dari jauh |
 | Exploring | Gua, menyelam, Teacup | Menyelam lebih dalam, senjata, cincin |
 | Crafting | Memasak dan membuat barang | Resep dan perabot |
 
-- **Di tingkat 5 dan 10 kamu memilih satu dari dua jalan.** Misalnya Farming: harga panen lebih tinggi, atau hasil ternak lebih mahal. Bisa diubah nanti di tempat Pell.
-- **Perlengkapan:** satu senjata utama, dua cincin, pancing, lampu, tas, dan sonar.
+- ~~**Di tingkat 5 dan 10 kamu memilih satu dari dua jalan.**~~ Tanpa cabang; kartu jalan profesinya ([VARIETY.md](VARIETY.md) 3). Dulu misalnya Farming: harga panen lebih tinggi, atau hasil ternak lebih mahal. Bisa diubah nanti di tempat Pell.
+- **Perlengkapan:** harpun, pancing, lampu, tas, dan sonar.
 - **Masakan memberi bonus** sebelum berlayar atau masuk gua, jadi dapur ikut menentukan strategi.
 - **Teman laut dan pet** naik tingkat dan punya satu keahlian khusus.
 - **Karaktermu:** rambut, warna, dan pakaian bisa diganti. Pakaian baru dari Linnet dan Ondo.
@@ -482,8 +486,8 @@ Bagian ini terlewat di versi 1 sampai 4. Semuanya dari Halcyon.
 
 | Wilayah | Sumber | Kapan dipikirkan |
 |---|---|---|
-| Sebelum pergi | Senjata, masakan, cincin. Teman laut kalau memakai Teacup | Tiap berangkat |
-| Rumah | Yang bersebelahan saling membantu | Saat menyusun |
+| Sebelum pergi | Masakan ([FOOD.md](FOOD.md) 3). Teman laut kalau memakai Teacup | Tiap berangkat |
+| Rumah | Bangunan dan tingkatnya, talang dan rantai yang kamu pasang | Saat menyusun |
 | Jangka panjang | Kartu jalan dan Refit | Beberapa kali setahun |
 
 Pet tidak memberi bonus angka. Gunanya kasih sayang, hadiah kecil, dan trik.
@@ -524,14 +528,14 @@ Pindah ke [BACKBONE.md](BACKBONE.md), bab 4: penyiram, kait, pancing, kapak, dan
 |---|---|
 | Tanaman | 24, ditambah 4 pohon buah dan tanaman air |
 | Ikan | 50, termasuk 5 legenda |
-| Masakan | 50 |
+| Masakan | 52 ([FOOD.md](FOOD.md)) |
 | Kerajinan | 80 |
 | Perabot | 150 |
-| Makhluk gua, senjata, cincin | 24, 15, 16 |
+| Makhluk gua | 12, dengan dua alat: harpun dan gema sonar |
 | Alat | 6 alat, 5 tingkat |
 | Mesin olahan | 6 ([SYSTEMS.md](SYSTEMS.md) bagian 7) |
 
-Jumlahnya dicapai bertahap. Senjata berjumlah 15 karena lima jenisnya punya beberapa bentuk.
+Jumlahnya dicapai bertahap. 
 
 ## 8. Dunia dan cerita
 
@@ -539,7 +543,7 @@ Jumlahnya dicapai bertahap. Senjata berjumlah 15 karena lima jenisnya punya bebe
 
 - **Lumora**, planet laut dengan bulan pucat raksasa bernama **Ama**.
 - **Wayfin**, paus raksasa lembut yang dulu menuntun kapal. Jalur lentera adalah jalur mereka.
-- **The Long Dark**, badai 40 tahun lalu saat semua suar padam. Sesudahnya kota-kota menjauh. Masa itu disebut **the Quiet**.
+- **The Long Dark**, badai 15 tahun lalu saat semua suar padam (dulu tertulis 40 tahun; diganti supaya Tobi, Salma, dan Marisol, yang sudah dewasa malam itu, tidak menjadi terlalu tua, *menunggu dibaca Ardy*). Sesudahnya kota-kota menjauh. Masa itu disebut **the Quiet**.
 - **Tidefolk**, bangsa pemalu yang hidup di laut dan darat, penjaga lagu Wayfin. Mereka diperlihatkan pelan-pelan: bayangan, jejak kaki basah, seorang anak, baru desanya.
 - **Kota sepi, bukan kota mati.** Semua bisa dikunjungi sejak awal dan tetap cerah. Suar membuatnya ramai lagi.
 - **Tidak ada sihir atau hantu.** Semua keajaiban adalah makhluk atau alam. Surat Kakek ditulis semasa hidup.
@@ -612,7 +616,7 @@ Empat kota terlihat sejak awal. Hanya Kelp Cathedral yang tersembunyi.
 | **2 · Fernwick** | **The Loom** | Bulu ternak dan pewarna. Penjahit buka |
 | | **The Grove** | Kayu keras dan serangga malam. Jalan bambu menyala |
 | | **The Deep Caves** | Tembaga dan permata. Studio kaca buka |
-| | **The Table** | Masakan. Rumah teh buka |
+| | **The Table** | Masakan. Teras teh Fernwick buka ([FOOD.md](FOOD.md) 4) |
 | **3 · Saltmarrow** | **The Wreck** | Menyelam |
 | | **The Storm Catch** | Memancing saat hujan dan badai |
 | | **The Forge** | Gua dan peleburan |
@@ -654,13 +658,13 @@ Ide Ardy, 23 Desember 2026: Stardew tidak membosankan karena tiap pemain punya s
 | **Teman hewan** | Kucing, Pip, nuri | Rahasia yang ditemukan duluan |
 | **Halaman yang dilewati** | Tiga dari empat | Bagian kota mana yang pulih lebih dulu |
 
-**Empat keahlian.** Dipilih di Beacon Guild sekitar hari 14, boleh diganti tiap musim, dan semuanya bisa menyelesaikan permainan:
+**Empat keahlian.** Dipilih di Beacon Guild sekitar hari 16, boleh diganti tiap musim, dan semuanya bisa menyelesaikan permainan:
 
 | Keahlian | Rasanya | Bonusnya |
 |---|---|---|
 | **Grower** | Menata ladang, menunggu panen besar | Panen berkilau lebih sering |
 | **Angler** | Mengejar jam dan tempat | Ikan besar lebih sering datang |
-| **Cook** | Bahan murah jadi masakan mahal | Satu porsi tambahan dari dua masakan pertama tiap hari |
+| **Cook** | Bahan murah jadi masakan mahal | Satu porsi tambahan dari masakan pertama tiap hari ([ECONOMY.md](ECONOMY.md) 3.6) |
 | **Trader** | Membeli di satu kota, menjual di kota lain | Satu pesanan jarak jauh setiap hari |
 
 **Supaya banyak tapi tetap terawat:** bonus mengubah *cara bermain*, bukan sekadar persen uang. Penghasilan sehari keempatnya dihitung dulu di tabel ekonomi, dan selisihnya paling banyak seperlima. Tiap dua keahlian yang pernah dipakai membuka satu barang gabungan, misalnya Angler dan Cook membuka sup ikan asap. Jadi ada alasan mencoba yang lain tanpa mengulang dari awal.
@@ -684,6 +688,28 @@ Kamu membesarkan anak paus yang dititipkan Kakek Wren, dan menyalakan suar yang 
 2. **Bayangan paus lewat di pelayaran pertama**, jadi rasa penasarannya mulai hari itu juga.
 3. **Penumpang melatih tema "melepas".** Setiap kali teman turun di rumahnya, pemain belajar bahwa yang disayangi akan datang lagi.
 4. **Tiap suar menyisakan satu pertanyaan**, seperti di tabel.
+
+### Anak paus sedikit demi sedikit
+
+*(keputusan saya, atas izin Ardy, 25 Desember 2026; isinya usulan)* Dulu anak paus muncul saat suar menyala, lalu hampir hilang sampai suar berikutnya, berminggu-minggu kemudian. Orang menyayangi yang ditemui sering. Jadi ia punya **satu momen kecil sekitar sekali seminggu**, dan sebelum itu terasa kehadirannya.
+
+| Sekitar | Yang terjadi |
+|---|---|
+| **Hari 1** | Bayangan besar lewat di bawah kapal |
+| **Hari 5** | Kabar tentang nyanyian di bawah tebing |
+| **Hari 7** | Cahaya dari laut membalas lentera Pip |
+| **Hari 18** | Suar pertama menyala. Ia ada di teluk Hush, kecil dan malu. Kamu memberinya nama |
+| **Hari 20** | Ia mengintip dari balik lambung yang baru dipompa kering |
+| **Musim panas, minggu 1** | Ia menirukan peluit kapalmu, salah satu nada |
+| **Minggu 2** | Ia membawa sesuatu di mulutnya: topi seseorang |
+| **Minggu 3** | Ia tidur di bayangan rakitmu. Orang pelabuhan mulai datang untuk melihat |
+| **Musim gugur** | Badannya sudah sepanjang rakit. Ia berenang di samping kapal saat badai lewat |
+| **Musim dingin** | Ia menuntun kapal menembus kabut, lalu menjawab lagu Hum dengan nada yang benar |
+| **Moonwell** | Kamu melepasnya |
+
+- **Ukurannya terlihat tumbuh** di samping kapal, jadi waktu yang lewat terasa tanpa kalimat apa pun.
+- **Bukan pekerjaan.** Ia tidak diberi makan tiap hari, tidak menghasilkan barang, dan tidak pernah sedih karena tidak dikunjungi.
+- **Pesannya hidup di tindakan,** sesuai "Love lets go": yang ditemui tiap minggu itulah yang nanti dilepas.
 
 ### Aturan narasi (dari Halcyon, tetap)
 

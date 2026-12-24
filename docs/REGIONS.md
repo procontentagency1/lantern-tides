@@ -30,7 +30,7 @@
 | | |
 |---|---|
 | **Janjinya** | Orang, uang, dan perbaikan |
-| **Kota** | Marisol (toko, tas), Tobi (rumah dan kapal), Mira (hewan), Salma (warung malam), Edda (perpustakaan dan museum), Kiki dan Bas, Director Vale (Serikat Suar) |
+| **Kota** | Marisol (toko, tas), Tobi (rumah dan kapal), Mira (hewan), Salma (warung malam), Rosa (rumah teh, [FOOD.md](FOOD.md) 4), Edda (perpustakaan dan museum), Kiki dan Bas, Director Vale (Serikat Suar) |
 | **Alam** | Taman dan pantai kecil ✅. Hutan ada di Gullrest, di sebelahnya |
 | **Titik selam** | Karang dangkal di mulut pelabuhan, **tempat belajar menyelam** di awal musim panas |
 | **Rahasia** | Bengkel lama Kakek di bawah dermaga. **Kuncinya:** hanya terlihat saat surut terjauh, malam bulan purnama |
@@ -48,7 +48,7 @@
 | **Titik selam** | Celah penuh kepiting, dangkal, mulai musim panas |
 | **Rahasia** | Teluk Hush, tempat anak paus ditemukan. **Kuncinya:** suar pertama menyala |
 | **Yang berubah** | Ikan besar malam hari dan saat bulan purnama. Saat badai, Halvard mengajak memancing |
-| **Suar** | Pertama. Anak paus ditemukan |
+| **Suar** | Pertama, paling cepat malam hari 18. Anak paus ditemukan |
 
 ### Fernwick, musim panas
 
@@ -72,7 +72,7 @@
 | **Janjinya** | Barang rusak dan besi tua, ikan badai, dan suku cadang mesin |
 | **Kota** | Dr. Anwen Ka (peneliti laut, sonar), Juno (penyelam, permintaan pencarian), Gil (suku cadang untuk Kincir dan Teacup; Tobi tetap yang memasang), Captain Brandt (kisah kapal Kakek), Skerry (penjaga suar) |
 | **Alam** | **Kuburan kapal**, hanya bisa dijalani saat air surut. Barang rusak untuk diperbaiki |
-| **Titik selam** | Bangkai kapal pertama Kakek, **dalam, dengan Teacup** (sekitar hari 65, awal musim gugur) |
+| **Titik selam** | Bangkai kapal pertama Kakek, **dalam, dengan Teacup** (sekitar hari 65, saat gugur berganti dingin) |
 | **Rahasia** | Ruang radio di menara Spireback. **Kuncinya:** halaman suar *The Storm Catch*, memancing saat hujan dan badai |
 | **Yang berubah** | Badai musim gugur paling terasa di sini. Air surut membuka kuburan kapal |
 | **Suar** | Ketiga. Jurnal Kakek terbuka |
@@ -111,6 +111,7 @@
 | Besi tua, kaca laut | Shell Islet | Titik selam, kuburan kapal Saltmarrow |
 | Batu, bijih, permata | Gua Dalam, Breakwater | Bram menjual bijih, paling banyak dua sehari |
 | Bahan masak langka, teh, pewarna | Fernwick | – |
+| Bahan liar musim ini | Tersebar, tiap bahan di tempatnya sendiri ([FOOD.md](FOOD.md) 2) | – |
 | Barang rusak | Kuburan kapal Saltmarrow | Titik selam dalam |
 | Barang Tidefolk | Barter di Kelp Cathedral | – |
 

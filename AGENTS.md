@@ -25,6 +25,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | Old plans that no longer count (rejected, replaced, withdrawn): never propose them again without a new reason | `docs/DECISIONS.md`, first section | A plan is replaced |
 | **Ardy's one-page view of the whole game**, told as one day and one year, no new rules or numbers | `docs/OVERVIEW.md` (Indonesian) | **Every big decision** |
 | Economy: comparison with Stardew and Halcyon, where each number lives, and the economy audit | `docs/ECONOMY.md` (Indonesian) | A price, income or material rule changes |
+| Wild things to gather, dishes, the tea house and other places to rest | `docs/FOOD.md` (Indonesian), numbers from `docs/calc/food.js` | Ardy decides something, or a part is built |
 | Regions and places: what each promises, its people, dive site, secret and key, and why one returns | `docs/REGIONS.md` (Indonesian) | Ardy decides something, or a place is painted |
 | The sea: everything it gives, dive sites, and its balance against fishing and the cave | `docs/SEA.md` (Indonesian), numbers from `docs/calc/dive.js` | Ardy decides something, or a part is built |
 | Ease of understanding: rules, what was tidied, the audit of what still confuses | `docs/CLARITY.md` (Indonesian) | Ardy decides something, or a test with a newcomer |

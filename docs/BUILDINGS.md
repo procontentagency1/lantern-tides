@@ -178,8 +178,8 @@ Tempatnya di bawah rakit.
 
 | | Yang terasa merepotkan | Yang terbuka |
 |---|---|---|
-| **1** | Menyiram satu-satu | Memompa air ke tong |
-| **2** | Hasil bawah rakit diangkat dengan tangan | Rantai naik |
+| **1** | Menyiram satu-satu | Memompa air ke satu tong: **tiga bak tersiram sendiri**, sisanya masih dengan tangan |
+| **2** | Kebun lebih besar daripada airnya, dan hasil bawah rakit diangkat dengan tangan | Tong dan talang boleh ditambah sampai seluruh kebun tersiram. Rantai naik |
 | **3** | Tepung selalu beli | Batu giling: tepung dan minyak |
 | **4** | Pelan saat berlabuh | Layar angin: tetap kuat walau kapal diam |
 | **5** | Semua mesin berjalan bersamaan | **Jam besar:** kamu mengatur apa yang bergerak kapan. Malam hari ia menyalakan semua lampu rumahmu, satu per satu |

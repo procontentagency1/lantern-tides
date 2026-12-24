@@ -17,6 +17,8 @@
 6. **Tidak ada yang melayang.** Tiap bagian bertumpu, tergantung, atau terpasang pada sesuatu ([ART.md](ART.md)).
 7. **Indah dulu, baru beragam. Mutu sebelum kecepatan.**
 8. **Sikap kita:** seolah kita pembuat Stardew sendiri yang membuat versi berikutnya. Kelemahannya diperbaiki, kekuatannya dibawa lebih jauh, tetap intuitif, dan tidak pernah membanjiri pemain (Ardy, 24 Desember 2026).
+9. **Sekitar sekali seminggu ada hari dengan dua hal bagus, dan hanya satu yang sempat.** Keduanya kembali lain hari ([SEASONS.md](SEASONS.md) 3, "Hari dengan dua hal bagus").
+10. **Selalu ada yang hampir selesai di tempat milikmu sendiri.** Itulah mesin Stardew ([LESSONS.md](LESSONS.md) 2).
 
 ## B. Kedalaman
 
@@ -33,8 +35,6 @@
 | 8 | **Satu hal besar tiap dua hari, paling banyak**, dikenalkan oleh orang atau benda. Hari festival hanya festival ([BACKBONE.md](BACKBONE.md) 2) | Hari berapa, dan oleh siapa? Sudah masuk kalender? |
 | 9 | **Kaya dari hubungan, bukan dari jumlah.** Sepuluh benda yang saling terkait lebih baik daripada lima puluh yang tidak | Kalau ini dihapus, apa yang ikut rusak? |
 | 10 | **Pemain memilih tujuannya, permainan mengingatnya** | Apa yang tertinggal di rumahnya? |
-
-**Yang membatasi harus terasa seperti teka-teki, bukan seperti pelit.** Selalu ada tempat berikutnya yang sudah terlihat.
 
 **Yang membatasi harus terasa seperti teka-teki, bukan seperti pelit.** Selalu ada tempat berikutnya yang sudah terlihat.
 
@@ -83,6 +83,7 @@ Seperti Stardew: tiap toko adalah pekerjaan yang sudah dikenal (Ardy, 24 Desembe
 | **Dr. Anwen Ka** | Sonar, satu barang istimewa bersama ceritanya di Saltmarrow | – |
 | **Auntie Ondo**, pedagang keliling | Hanya yang langka: baju, benih langka, barang aneh. Tidak pernah yang wajib | Traveling Cart |
 | **Meja bengkelmu** | Barang kecil yang kamu buat dan taruh sendiri | Meja kerajinan |
+| **Rosa**, rumah teh ✅ | Teh, hidangan hari ini, tempat duduk ([FOOD.md](FOOD.md)) | Saloon, tanpa alkohol |
 
 - **Tiap kartu barang menyebut ke mana harus pergi.**
 - **Tiap orang menjelaskan tugasnya dalam satu kalimat** saat pertama bertemu.
@@ -108,7 +109,8 @@ Seperti Stardew: tiap toko adalah pekerjaan yang sudah dikenal (Ardy, 24 Desembe
 
 1. **Keahlian naik sendiri karena dilakukan,** dan membuka barang baru ([VARIETY.md](VARIETY.md) 3).
 2. **Kartu jalan adalah profesi kita,** satu keunggulan, dan bisa diganti tiap musim. Tidak ada cabang keahlian.
-3. **Impian dipilih sendiri,** dan hadiahnya bukan uang ([VARIETY.md](VARIETY.md) 4).
+3. **Impian dipilih sendiri,** dan hadiahnya bukan uang ([VARIETY.md](VARIETY.md) 4). Ditawarkan mulai hari 23, di musim panas.
+4. **Semua tujuan lewat satu pintu, ★.** Satu ★ di layar, paling banyak tiga baris di Today, dan yang lain menunggu di Logbook tanpa tanda ([SYSTEMS.md](SYSTEMS.md) 3).
 
 ## F. Uang dan harga
 
@@ -119,7 +121,8 @@ Rumah topiknya: [ECONOMY.md](ECONOMY.md).
 3. **Tiap batas harga ditunjukkan seperti harga ikan sekarang:** seseorang mengatakannya sekali, terlihat di bendanya, dan ada tulisan kecil atau panah di samping harga ([CLARITY.md](CLARITY.md) 3.4).
 4. **Tiap tempat punya keluarga bahannya sendiri:** gua memberi batu, logam, dan permata; laut memberi ikan, kerang, mutiara, karang, dan kaca laut ([SEA.md](SEA.md) 1).
 5. **Koin per tenaga sama antara kegiatan yang memakai tenaga** (memancing, menyelam, gua), sehingga tidak ada satu jawaban terbaik.
-6. **Tidak ada bangkrut, utang berbunga, atau judi** ([SYSTEMS.md](SYSTEMS.md) 7).
+6. **Pasar kenyang, satu aturan untuk semua barang:** ikan 5 sejenis sehari ✅, hasil kebun 12 sejenis, olahan dan barang langka 5 sejenis dibayar penuh. Sesudah itu setengah ([ECONOMY.md](ECONOMY.md) 4).
+7. **Tidak ada bangkrut, utang berbunga, atau judi** ([SYSTEMS.md](SYSTEMS.md) 7).
 
 ## G. Musim, cuaca, dan kejutan
 
@@ -128,7 +131,17 @@ Rumah topiknya: [ECONOMY.md](ECONOMY.md).
 3. **Tanaman yang tidak sempat matang menjadi kompos, dan benihnya kembali.**
 4. **Satu hadiah besar tiap cuaca, sisanya ditemukan sendiri.** Ramalan utama hanya radio Dot ([SEASONS.md](SEASONS.md) 3).
 5. **Cuaca setumpuk kartu:** jumlahnya pasti tiap musim, urutannya dikocok. Festival selalu cerah.
-6. **Aturan kejutan:** paling banyak dua sehari, tidak pernah lebih dari dua hari sepi, dan tiap kejutan bisa disentuh ([SYSTEMS.md](SYSTEMS.md) 9).
+6. **Hujan dan badai punya tempat berteduh:** rumah teh Rosa ([FOOD.md](FOOD.md) 4).
+7. **Aturan kejutan:** paling banyak dua sehari, tidak pernah lebih dari dua hari sepi, dan tiap kejutan bisa disentuh ([SYSTEMS.md](SYSTEMS.md) 9).
+
+## G2. Bahan liar, masakan, dan bersantai
+
+Rumah topiknya: [FOOD.md](FOOD.md).
+
+1. **Tiap bahan liar dipakai sedikitnya dua masakan dan punya satu guna lain.** Diperiksa `docs/calc/food.js`.
+2. **Enam keluarga masakan, satu guna tiap keluarga, satu bantuan pada satu waktu.**
+3. **Rumah teh Rosa adalah tempat bersantai kota.** Tidak menjual barang penting, tanpa alkohol, tanpa taruhan.
+4. **Tiap wilayah punya satu tempat untuk duduk.**
 
 ## H. Menghias
 
@@ -144,4 +157,4 @@ Rumah topiknya: [ECONOMY.md](ECONOMY.md).
 6. **Kalimat warga paling panjang 90 huruf,** dan tidak pernah disalin dari game lain.
 7. **Tiap orang punya watak lengkap sebelum kalimatnya ditulis, dan hati ke-10 mengubah sesuatu di dunia** ([PEOPLE.md](PEOPLE.md) 8).
 8. **Paling banyak empat orang baru seminggu.**
-9. **Kecepatan berteman sama dengan Stardew.** Kegiatan bersama memakai jatah hadiah, tidak menambahnya.
+9. **Kecepatan berteman sama dengan Stardew.** Kegiatan bersama bernilai sama dengan hadiah kesukaan (+80) dan memakai jatah hadiah, tidak menambahnya ([PEOPLE.md](PEOPLE.md) 8).

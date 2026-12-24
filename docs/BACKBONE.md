@@ -49,21 +49,24 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 | Hari | Yang baru | Besar? |
 |---|---|---|
 | 1–7 | Kebun, dapur, rakit Kakek, kapak (hari 4), bangkai perahu (bagian 3 dan 10) | Ya, dikenalkan pelan-pelan oleh cerita |
-| 8 | **Kincir** | Ya |
-| 9 | Hujan pertama: mengisi tong yang baru dipasang | Tidak |
+| 8 | **Kincir** dengan satu tong dan tiga talang: mengurus tiga bak, sisanya masih disiram tangan | Ya |
+| 9 | Hujan pertama: mengisi tong yang baru dipasang. Rosa memanggilmu berteduh, dan **rumah teh** terbuka ([FOOD.md](FOOD.md) 4) | Tidak |
 | 10 | **Puffhen.** Ini juga rumah hewan tingkat 1; dulu tertulis dua kali dengan hari berbeda | Ya |
 | 11 | Lomba mancing | Tidak, memancing sudah dikenal |
 | 12 | **Kapak tembaga** | Ya |
-| 13 | Angin pertama | Tidak |
+| 13 | Angin pertama. Malam teh pertama | Tidak |
 | 14 | Flower Festival saja | Festival |
 | 15 | **Kapal lebih panjang, lalu berlayar ke Breakwater.** Satu momen | Ya |
+| 16 | Hari tenang. Beacon Guild menawarkan **kartu jalan**, boleh ditunda | Tidak |
 | 17 | **Gua** | Ya |
+| 18 | **Suar pertama menyala di malam hari, dan anak paus muncul di teluk Hush** ([DESIGN.md](DESIGN.md) 8). Paling cepat hari ini, dan menunggu kalau tiga halamannya belum penuh | Tidak, ini cerita |
 | 19 | Kite Day saja | Festival |
 | 20 | **Lambung** | Ya |
 | 21 | Moon Market, lalu malamnya musim berganti | Tidak |
 | Musim panas hari 1 (22) | Dunia berganti warna. Tidak ada pelajaran baru | – |
 | Musim panas hari 3 (24) | **Kedai** | Ya |
 
+- **Hari 18 mengikuti pemain.** Kalau tiga halaman sudah penuh lebih awal, Pell terlihat menyiapkan sumbunya sampai malam itu, jadi pemain tahu ada yang datang. Kalau belum penuh, suarnya menyala di malam sesudah halaman ketiga selesai.
 - **Kabut pertama** pindah ke musim panas ([SEASONS.md](SEASONS.md) 3).
 - **Hal besar di hari 8 sampai 21: enam**, dulu sekitar sepuluh, dengan empat hari berisi dua hal sekaligus.
 - Kenapa: Stardew di musim semi pertama hanya menyodorkan pancing (hari 2), tambang (hari 5), dan dua festival; sisanya pemain yang memilih ([CLARITY.md](CLARITY.md) 3.1).

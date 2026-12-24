@@ -370,7 +370,7 @@ Usul Ardy, dan **ini kemungkinan pembeda kita yang paling kuat**: rumah yang seb
 
 **2. Lambung (sekitar hari 20).** Turun tangga dari geladak. Sejuk dan gelap: panci, peti, rak keju, jamur, dan ruang mesin yang poros kincirnya terlihat berputar. Barang dari rakit masuk lewat lubang bulat di dindingnya.
 
-**3. Ruang laut (musim panas), yang paling diinginkan.** Dulu di sini disebut ruang kaca; namanya satu sekarang ([BUILDINGS.md](BUILDINGS.md) 5). Lantai paling bawah, dengan jendela besar ke laut:
+**3. Ruang laut (akhir musim panas sampai awal gugur, sekitar hari 46), yang paling diinginkan.** Dulu di sini disebut ruang kaca; namanya satu sekarang ([BUILDINGS.md](BUILDINGS.md) 5). Lantai paling bawah, dengan jendela besar ke laut:
 
 - **Pemandangannya bergantung pada tempat kamu berlabuh.** Lantern Harbor: kaki dermaga dan ikan kecil. Shell Islet: karang. Laut lepas pada malam hari: yang besar lewat pelan-pelan. Jadi berlayar mengubah ruang tamumu.
 - **Kolam di lantai:** lubang yang airnya naik setinggi lantai. Memancing dari dalam rumah saat hujan, dan kadang ada yang muncul untuk menyapa.
@@ -389,10 +389,10 @@ Usul Ardy, dan **ini kemungkinan pembeda kita yang paling kuat**: rumah yang seb
 | Sekitar hari (usulan) | Yang bertambah |
 |---|---|
 | 5 | Rakit pertama ✅ |
-| 14 | Kapal lebih panjang: tempat untuk ruangan baru |
-| 19 | Lambung dipompa kering |
+| 15 | Kapal lebih panjang: tempat untuk ruangan baru |
+| 20 | Lambung dipompa kering |
 | 28 | Rakit kedua |
-| Musim panas | Kapal lebih panjang lagi, ruang laut, mesin yang lebih kuat |
+| Musim panas | Kapal lebih panjang lagi, mesin yang lebih kuat. Ruang laut menyusul sekitar hari 46 |
 | 55 | Rakit ketiga, yang terakhir |
 
 **Dan tiap upgrade membuka sesuatu di laut:**
@@ -400,7 +400,7 @@ Usul Ardy, dan **ini kemungkinan pembeda kita yang paling kuat**: rumah yang seb
 | Upgrade | Yang kemarin tidak bisa |
 |---|---|
 | **Mesin** | Mencapai wilayah berikutnya |
-| **Layar** | Berlayar tanpa bensin saat angin baik |
+| **Layar** | Kapal melaju dua kali lebih cepat saat angin baik |
 | **Kait dan derek** | Mengangkat bangkai dan batang besar ke geladak |
 | **Lampu sorot** | Berlayar malam, dan melihat ikan malam |
 | **Tangga renang dan perahu kecil** | Masuk ke tempat dangkal |

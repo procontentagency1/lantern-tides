@@ -1,6 +1,6 @@
 # Kebun, ternak, dan rakit
 
-> **Diusulkan berubah** ([BACKBONE.md](BACKBONE.md), 24 Desember 2026, belum diputuskan): Puffhen dan kandangnya 350 koin, rakit kedua 1.200 koin ditambah tembaga dan kayu, Refit Tembaga dibagi jadi mesin 1.500 dan merombak kapal 2.400.
+> **Sudah berubah:** Puffhen dan kandangnya 350 koin (250 dan 100), diputuskan di [ECONOMY.md](ECONOMY.md) 3.2; angka 600 di bawah angka lama. **Masih usulan** ([BACKBONE.md](BACKBONE.md)): rakit kedua 1.200 koin ditambah tembaga dan kayu, Refit Tembaga dibagi jadi mesin 1.500 dan merombak kapal 2.400.
 
 23 Desember 2026, atas permintaan Ardy: lebih logis, lebih seimbang, dan tetap seru, karena bagian inilah yang paling membuat Stardew nagih. **Rancangan. Yang sudah ada di game hanya enam bak dan tiga tanaman.** Kalau angkanya berbeda dengan berkas lain, berkas ini yang berlaku. Hitungannya: `node docs/calc/farm.js`.
 
@@ -31,7 +31,7 @@ Tidak ada yang selalu paling untung. Masing-masing unggul di satu hal:
 - **Pasar suka yang segar:** lima ekor pertama dari tiap jenis dalam sehari berharga penuh, sisanya setengah. Berlaku di warung dan di peti kirim. Marisol mengatakannya sebelum pemain menjual, jadi tidak pernah mengejutkan.
 - **Joran lama Kakek jarang memikat tiga ikan besar** (0,3 kali). Joran Pell, 400 koin, mengembalikan peluang penuhnya. Ini memberi alasan kuat membeli joran. Kalau percobaan di bawah air lulus ([PLAN.md](PLAN.md), 2a+f), peluang ini diganti kedalaman: joran Pell mencapai lapisan gelap.
 - Hasilnya: 230–380 koin sehari penuh dengan joran lama, sampai sekitar 740 dengan joran Pell di laut malam.
-- Sayur tidak terkena aturan pasar, karena benihnya sudah dibayar. Buku ikan dan koin pemain lama tidak berubah.
+- Sayur tidak terkena aturan pasar *(diganti: 12 sejenis sehari dibayar penuh, [ECONOMY.md](ECONOMY.md) 4)*, karena benihnya sudah dibayar. Buku ikan dan koin pemain lama tidak berubah.
 
 ## 4. Kebun
 
@@ -66,7 +66,7 @@ Karena bedanya kecil, memilih benih kembali soal **alasan khususnya** ([SYSTEMS.
 
 | Hari | Hewan | Rumah + seekor | Hasil bersih seekor sehari | Tentangnya |
 |---|---|---|---|---|
-| **9** | **Puffhen** | Kandang 500, ayam pertama 100 (harga kenalan dari Mira). Berikutnya 250 | 78, custard | Menyembunyikan telurnya, tiap pagi di tempat lain |
+| **10** | **Puffhen** | Kandang 250 dan 6 kayu, ayam pertama 100 (harga kenalan dari Mira). Berikutnya 250 | 78, custard | Menyembunyikan telurnya, tiap pagi di tempat lain |
 | **18** | **Siput laut** | 800, siputnya datang saat hujan | 51, sabun | Wangi sabun mengikuti bunga yang kamu tanam |
 | **28** | **Kambing** | 1.500 + 600 | 90, keju | Memanjat, diperah mengikuti irama |
 | **38** | **Berang-berang** | Kolam 1.800, setelah ditolong dari jaring | 85, kerang dan kadang mutiara | Bermain lempar-tangkap |
@@ -134,7 +134,7 @@ Tiap bagian punya tiga tempat di geladak, satu di garis air, satu di bawah air.
 Ladang cepat kembali tetapi **tidur di musim dingin**. Ternak mahal tetapi menghasilkan sepanjang tahun. Pohon untuk yang malas mengurus. Itulah pilihannya.
 
 - **Ladang bertambah pelan:** hari 5, 16 (900), 42 (1.400), 58 (1.800). Penyiram ladang menyusul di hari 34 dan 52, supaya pekerjaan pagi tidak ikut membengkak.
-- **Bertetangga saling membantu**, paling banyak satu bonus tiap tempat dan selalu terlihat: ladang di sebelah siput (bunga jadi wangi), pohon di sebelah kandang (teduh, hati naik lebih cepat), rumput laut di bawah kambing (pakan terisi sendiri).
+- ~~**Bertetangga saling membantu**~~ *(ditolak Ardy, [RULES.md](RULES.md) D7)*, paling banyak satu bonus tiap tempat dan selalu terlihat: ladang di sebelah siput (bunga jadi wangi), pohon di sebelah kandang (teduh, hati naik lebih cepat), rumput laut di bawah kambing (pakan terisi sendiri).
 - **Di HP:** cubit untuk melihat kapal dan semua rakit sekaligus; batas zoom out dilonggarkan. Saat jauh, yang siap dipanen diberi tanda. Mengetuk satu ladang membuatnya berlari ke sana dan kameranya mendekat.
 - **Alat selalu datang sebelum pekerjaannya membengkak.** Itulah yang membuat ladang luas di Stardew tetap menyenangkan.
 - Menukar dan memindahkan selalu gratis. Hewannya ikut pindah.
@@ -187,7 +187,7 @@ Aturan Ardy, 23 Desember 2026. Berlaku untuk semua sumber uang, termasuk warung 
 | **Kecil** | Benih, umpan, perabot, topi | Kurang dari sehari |
 | **Sedang** | Alat, level ruangan, kandang, mesin | 1–3 hari |
 | **Besar** | Rakit, lambung, Refit | 3–6 hari |
-| **Impian** | Proyek kota, cabang warung, rakit keempat | 7 hari atau lebih, boleh dicicil |
+| **Impian** | Proyek kota, kedai kedua, rakit keempat | 7 hari atau lebih, boleh dicicil |
 
 1. **Selalu ada satu dari tiap ukuran yang terlihat dan belum terbeli.** Kalau yang terakhir terbeli, yang berikutnya sudah terbuka.
 2. **Tidak semuanya terbeli di tahun pertama.** Digabung dengan level ruangan (harganya masih usulan): 58 barang, sekitar 132 ribu, sedangkan pendapatan sekitar 122 ribu. Simulasinya (`docs/calc/economy.js`): santai membeli 44 dari 58, campuran 52, rajin 56, tidak pernah lebih dari 3 hari tanpa pembelian, dan uang menganggur paling banyak 5 hari kerja. Bahan, perabot satu per satu, dan proyek kota belum dihitung.
@@ -209,7 +209,7 @@ Permintaan Ardy: walau banyak yang bisa dibeli, selalu ada yang besar untuk dita
 | Hari 55 | **Rakit ketiga** | 6.500 | Manatee, kebun air |
 | Hari 57 | **Refit Besi** | 7.000 | Rupa dan mesin kapal naik lagi |
 | Hari 76 | **Refit Perak** | 11.000 | Kapal paling indah tahun ini |
-| Tahun kedua | **Proyek kota**, cabang warung, rakit keempat | Belum dihitung | Kotanya berubah |
+| Tahun kedua | **Proyek kota**, kedai kedua, rakit keempat | Belum dihitung | Kotanya berubah |
 
 **Stoples tabungan** di kamar tidur: pilih satu impian, lalu masukkan koin kapan saja. Stoplesnya terlihat makin penuh, dan gambar impiannya ditempel di situ. Koinnya boleh diambil lagi.
 

@@ -31,7 +31,7 @@ function value(b, R) {
   const room = (press * 5) / 3,
     bigIn = Math.min(big, room);
   coin += bigIn * Math.min(R.cap, 260 * R.press) + Math.min(greens - inJar, room - bigIn) * Math.min(R.cap, 55 * R.press);
-  /* tetangga yang berbeda saling membantu: tiap jenis kedua dan seterusnya menaikkan hasil rumah */
+  /* bonus bertetangga, ditolak Ardy (docs/HOUSE.md): mix 0. Angkanya tinggal untuk membandingkan */
   const kinds = [b.quick, b.slow, b.hens, b.deck].filter(Boolean).length;
   coin *= 1 + Math.max(0, kinds - 1) * (R.mix || 0);
   t += b.deck * 14;
@@ -114,7 +114,7 @@ function show(name, R) {
   console.log(`  kombinasi terbaik di atas cara terbaik: ${Math.round((top.coin / Math.max(...L) - 1) * 100)}% | kombinasi yang mencapai 80% dari yang terbaik: ${Math.round((all.filter(v => v > top.coin * 0.8).length / all.length) * 100)}%`);
 }
 show('Rancangan lama: pemeras mengalikan tanpa batas, tanpa geladak kerja', { jar: 20, press: 0.9, cap: 1e9, smoke: 18, dish: 33, mend: 40, deal: 28, deck: 0 });
-const NEW = { jar: 26, press: 0.6, cap: 50, smoke: 18, dish: 47, mend: 100, deal: 72, deck: 125, mix: 0.06 };
+const NEW = { jar: 26, press: 0.6, cap: 50, smoke: 18, dish: 47, mend: 100, deal: 72, deck: 125, mix: 0 };
 show('Usulan: untung pemeras dibatasi, geladak kerja, tetangga yang berbeda saling membantu', NEW);
 show('Usulan, ikan seperlima lebih murah: apakah cara lain tetap hidup?', { ...NEW, smoke: 14, fish: 0.8 });
 if (process.argv[2]) show('Coba', { ...NEW, ...JSON.parse(process.argv[2]) });

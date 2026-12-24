@@ -36,9 +36,9 @@ Setiap pagi kamu membuka pintu, melihat langit, dan berpikir: *"Oh, hari ini ena
 |---|---|
 | Clear | Laut jernih, hari terbaik untuk menyelam |
 | Rain | Kebun tersiram dan tong penuh |
-| Windy | Berlayar ke mana pun tanpa bensin |
+| Windy | Kapal melaju dua kali lebih cepat ke mana pun |
 | Foggy | Pulau kecil yang hanya muncul hari itu |
-| Storm | Berkumpul di warung Salma, dan besok pantai penuh barang hanyut |
+| Storm | Berkumpul di rumah teh bersama panci Salma ([FOOD.md](FOOD.md) 4), dan besok pantai penuh barang hanyut |
 | Snow | Jejak kaki yang bisa diikuti |
 
 - **Yang lain di tabel di bawah tetap ada, tetapi tidak diumumkan.** Pemain menemukannya sendiri, lalu tercatat di Logbook dan di kartu barang (*Found at: the harbor, on rainy days*).
@@ -49,9 +49,9 @@ Setiap pagi kamu membuka pintu, melihat langit, dan berpikir: *"Oh, hari ini ena
 |---|---|---|---|
 | **Clear** | Laut jernih: dasar yang jauh terlihat, tempat selam terbaik. Malamnya bintang | Kedai ramai, pengering lebih cepat | Berangkat |
 | **Rain** | Ikan hujan, siput laut, jamur di geladak besok paginya | Kebun tersiram, tong penuh | Bunyi atap, teh, teman yang mampir berteduh |
-| **Windy** | **Berlayar tanpa bensin ke mana pun.** Benih misteri beterbangan | Kincir berputar dua kali | Kencang dan lapang |
+| **Windy** | **Kapal melaju dua kali lebih cepat ke mana pun.** Benih misteri beterbangan | Kincir berputar dua kali | Kencang dan lapang |
 | **Foggy** | Ikan kabut dan botol berpesan. Pulau kecil yang hanya tampak saat kabut | Suar yang sudah kamu nyalakan menunjukkan jalan | Sunyi, dan sedikit misteri |
-| **Storm** | Berkumpul di warung Salma, cerita yang hanya keluar malam badai. Halvard mengajak memancing di teluk | Besok paginya pantai penuh kayu, sea glass, dan barang karam | Aman di dalam saat di luar ribut |
+| **Storm** | Berkumpul di rumah teh, Salma membawa pancinya ke dalam, cerita yang hanya keluar malam badai. Halvard mengajak memancing di teluk | Besok paginya pantai penuh kayu, sea glass, dan barang karam | Aman di dalam saat di luar ribut |
 | **Snow** | Jejak kaki yang bisa diikuti: siapa lewat, dan ke mana | Warga di rumah, jadi mudah ditemui | Pelan dan hangat |
 
 **Badai tidak pernah merusak apa pun.** Sorenya kamu mengunci pintu dan mengikat rakit, sekali ketuk. Kalau lupa, Tobi sudah mengikatnya.
@@ -73,6 +73,25 @@ Tiap musim punya kartu cuaca yang **jumlahnya pasti dan urutannya dikocok**. Tid
 - Festival selalu cerah, dan Kite Day selalu berangin.
 - Percobaan pertama memakai dadu gagal: ada yang delapan hari cerah berturut-turut, dan angin hanya dua kali semusim.
 - **Musim semi pertama:** hari 1–8 cerah, supaya hari pertama tetap mudah. Hujan pertama **hari 9**, angin pertama **hari 13**. Kabut dan badai menunggu musim panas. Hari-hari ini mengikuti kalender musim semi pertama ([BACKBONE.md](BACKBONE.md) 2).
+
+### Hari dengan dua hal bagus
+
+*(keputusan saya, atas izin Ardy, 25 Desember 2026)* Di Stardew hari yang paling diingat adalah hari yang tidak muat: hujan, jadi enak ke tambang, tetapi hari ini juga ada ikan yang hanya datang saat hujan. **Sekitar sekali seminggu, mulai minggu ketiga, game sengaja mempertemukan dua hal bagus.**
+
+| Bertemu | Yang harus dipilih |
+|---|---|
+| Hujan dan surut | Ikan hujan di dermaga, atau bangkai perahu yang sedang terbuka |
+| Angin dan panen besar | Berlayar cepat ke tempat jauh, atau membawa panen selagi harganya penuh |
+| Kabut dan ajakan Pell | Pulau yang hanya ada hari ini, atau memancing bersama |
+| Cerah dan bijih yang hampir cukup | Menyelam di laut jernih, atau satu lantai gua lagi |
+| Malam teh dan ikan malam | Duduk bersama semua orang, atau ikan yang hanya naik malam ini |
+
+1. **Tidak ada yang baru dibuat.** Keduanya sudah ada di rencana; yang diatur hanya harinya, dari kartu cuaca, pasang, dan undangan.
+2. **Diberitahu malam sebelumnya** oleh radio Dot atau surat, supaya memilihnya sudah seru sebelum tidur.
+3. **Keduanya kembali,** paling lama sekitar dua minggu. Yang tidak dipilih tidak pernah kecewa atau menegur.
+4. **Tidak pernah di hari festival,** dan tidak di hari dengan hal besar baru.
+
+**Ujinya:** pemain berkata "aduh, besok ke mana ya?" sambil tersenyum.
 
 ### Membaca besok
 
@@ -184,7 +203,7 @@ Hitungan sepuluh bangunan dan gua kemarin memakai **112 hari, panjang tahun Star
 | | Isinya | Lanjut kalau |
 |---|---|---|
 | **1. Hujan, di sandbox** | Tampak, bunyi, kebun tersiram, tong penuh, ikan hujan, payung warga | Ardy ingin tetap di geladak hanya untuk mendengarnya |
-| **2. Angin dan kabut** | Berlayar gratis, benih, botol, pulau kabut, tanda sore, radio Dot | Ia mengubah rencananya karena langit |
+| **2. Angin dan kabut** | Berlayar dua kali lebih cepat, benih, botol, pulau kabut, tanda sore, radio Dot | Ia mengubah rencananya karena langit |
 | **3. Satu pemandangan, empat warna** | Percobaan gambar Lantern Harbor saja | Musim dinginnya indah, dan biayanya masuk akal |
 | **4. Musim panas** | Pergantian musim, delapan tanaman, badai, Fernwick | Pagi pertamanya terasa seperti hadiah |
 | **5. Gugur dan dingin** | Bersama wilayahnya masing-masing | – |

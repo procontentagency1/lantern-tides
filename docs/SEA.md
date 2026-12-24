@@ -43,7 +43,7 @@
 | **Oyster** (baru) | 13% | 30 | **Kadang berisi mutiara** (1 dari 8). Bibit tiram untuk tali bawah rakit |
 | Sea glass ✅ | 5% | 30 | Rumah kaca, ruang laut, lampu |
 
-**Dalam**, dengan Teacup, sekitar hari 65:
+**Dalam**, dengan Teacup, sekitar hari 65 (hari kedua musim dingin; yang rajin mendapatnya di musim gugur):
 
 | Temuan | Seberapa sering | Harga | Gunanya selain dijual |
 |---|---|---|---|

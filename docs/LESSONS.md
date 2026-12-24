@@ -59,7 +59,37 @@ Diminta Ardy sesudah sepuluh temuan [CLARITY.md](CLARITY.md) selesai. Masih pend
 
 Game yang bisa dimainkan sekarang masih jauh di bawah semua kolom ini. Skor naik hanya kalau dimainkan, bukan kalau direncanakan lagi (K10, K11).
 
+### Skor sesudah audit dan perombakan, 25 Desember 2026
+
+Ardy meminta skornya dinaikkan dengan jujur, dan boleh membongkar rencana. **Dua angka, supaya tidak tertukar:** *di atas kertas* menilai rancangannya; *jujur sekarang* dikurangi 1,5 karena belum ada yang memainkannya. Penilainya perancangnya sendiri, jadi condong murah hati.
+
+| Aspek | Di atas kertas, sebelum | Di atas kertas, sesudah | Jujur sekarang | Yang bisa menaikkannya lagi |
+|---|---|---|---|---|
+| Cerita | 8 | 9 | 7,5 | Ditulis, lalu dibaca Ardy |
+| Nagih | 8,5 | 9 | 7,5 | Percobaan 0c ([ROADMAP.md](ROADMAP.md)) |
+| Tidak membuat kewalahan | 7 | 8,5 | 7 | Pemain baru di akhir tahap A |
+| Ekonomi | 7 | 8 | 6,5 | `tests/play.js` di rilis A3 dan E6 |
+| Gua | 8,5 | 9 | 7,5 | Percobaan 0b |
+| Orang | 8 | 8,5 | 7 | Dua belas orang ditulis |
+| Banyaknya isi | 7 | 8 | 6,5 | Dibangun, satu musim demi satu musim |
+
+**Dokumen tidak bisa menaikkan kolom "jujur sekarang" lagi.** Yang bisa hanya bermain (K10).
+
 ## 2. Yang kita pelajari dari Stardew
+
+### Apa yang sebenarnya membuat nagih
+
+Pertanyaan Ardy, 25 Desember 2026. Pendapat Ardy: variasi kegiatan, ditambah **upgrade rumah, kebun, dan bisnis, dan kustomisasinya, di lahan milik sendiri**. Kesimpulan bersama, pendapat perancang, diurutkan:
+
+1. **Selalu ada yang hampir selesai**, dan selesainya di hari yang berbeda. Tidak pernah ada saat yang pas untuk berhenti. Ini mesinnya.
+2. **Lahan, rumah, dan bisnis yang tumbuh karena pilihanmu** (pendapat Ardy). Ini tempat semua hasilnya terkumpul dan terlihat.
+3. **Semua kegiatan saling memberi.** Variasi yang tidak tersambung hanya kumpulan permainan kecil.
+4. **Sehari terlalu pendek,** jadi yang belum sempat menjadi alasan besok.
+5. **Orang dan kejutan** yang membuatnya hangat.
+
+**Akibatnya untuk kita:** kebun bebas, bangunan, dan kedai adalah pusatnya. Kalau harus memilih, sistem lain yang dipotong, bukan ini.
+
+### Satu per satu
 
 Faktanya dari wikinya (tautan di bawah). Kolom "kenapa bekerja" adalah tafsiran kita.
 
@@ -124,11 +154,11 @@ Yang bertentangan dengan nilai game ini, seperti alkohol dan judi, tidak pernah 
 | K17 | Hadiah hujan hampir hanya "tidak perlu menyiram", padahal kincir sudah menyiram | Sistem baru menghapus guna sistem lain tanpa ketahuan | Tanyakan: apakah hadiah ini masih berarti sesudah rumahnya otomatis? |
 | K18 | Rencana makin pintar, tetapi makin sulit dipahami: tiga tanda air di gua, enam cuaca dengan tiga akibat, sebelas bahan, lima puluh tingkat bangunan | Perancangnya membaca semua dokumen dalam sekejap, lalu mengira pemain juga begitu. Pengamatan Ardy, 24 Desember 2026 | Rancang untuk orang yang **tidak membaca apa pun**: lihat pertanyaan 6 di bawah |
 | K19 | Untuk menyederhanakan, saya mengusulkan membuang batu bara, menyatukan permata, dan menyisakan satu jatuhan makhluk. Padahal Stardew punya semuanya, dan pemain tidak bingung | Mengira mudah dipahami berarti sedikit isinya | Stardew mudah karena **cara mengenalkannya**: nama yang sudah dikenal, satu per satu, dan tiap barang jelas asal dan gunanya. Yang dipangkas hanya yang **tidak ada padanannya** di Stardew dan membingungkan |
+| K20 | Rencana menumpuk sistem yang tugasnya sama: warung, kedai, cabang, dan kru; cincin dan sisipan; sepuluh tingkat keahlian di samping lima puluh tingkat bangunan | Tiap ide bagus sendiri-sendiri, dan tidak ada yang berani dibuang karena sudah ditulis | Tiap sistem baru menyebut sistem mana yang ia gantikan. Yang sudah ditulis bukan alasan untuk mempertahankannya (Ardy, 25 Desember 2026) |
 
-## 4. Sebelum mengusulkan
+## 4. Sebelum mengusulkan ide baru
 
 Usulan juga harus lolos semua aturan di [RULES.md](RULES.md).
- ide baru
 
 Enam pertanyaan. Sepuluh aturan lengkapnya di [DESIGN.md](DESIGN.md) 1b.
 
