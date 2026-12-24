@@ -93,11 +93,13 @@ Tobi, Bram, Marisol, bengkel, dan Otto. **Stardew juga punya lima toko**: Pierre
 
 **Disetujui Ardy, 24 Desember 2026:** tetap. Tiap kartu barang menyebut tempatnya, tiap orang menjelaskan tugasnya dalam satu kalimat saat pertama bertemu, dan satu pekerjaan sekaligus di Tobi dan di Bram ([RULES.md](RULES.md), siapa mengurus apa).
 
-### 3.10 Dokumen untuk Ardy ❓
+### 3.10 Dokumen untuk Ardy ✔ ditulis
 
 Ada 25 dokumen dan lebih dari 7.000 baris. Dokumen yang sudah ditolak, seperti [HOUSE.md](HOUSE.md) dan sebagian [FIELD.md](FIELD.md), masih ada dan masih ditautkan.
 
 **Usul:** satu **halaman ringkas untuk Ardy**: seluruh game sebagai satu hari bermain, dengan bahasa biasa, tanpa tabel. Dokumen lain tetap untuk pembuatnya.
+
+**Ditulis 24 Desember 2026: [OVERVIEW.md](OVERVIEW.md).** Bagian yang paling susah diceritakan dengan sederhana: sepuluh bangunan bertingkat lima dan Kincir dengan talangnya. Keduanya diperiksa lagi saat dimainkan.
 
 ## 4. Yang sudah intuitif, jangan diubah
 

@@ -1,0 +1,57 @@
+# Lantern Tides dalam satu halaman
+
+**Untuk Ardy.** Seluruh game diceritakan dengan bahasa biasa, sekitar tiga menit dibaca. Halaman ini **tidak memuat aturan atau angka baru**: isinya cerita, dan tiap bagian menunjuk dokumen aslinya. Kalau berbeda, dokumen aslinya yang benar. Diperbarui setiap ada keputusan besar.
+
+✅ = sudah ada di game sekarang. Yang lain masih rencana yang sudah disetujui.
+
+## Satu hari
+
+**Pagi.** Kamu bangun di kamar kapal rumahmu ✅. Kucing Kakek menunggu di geladak ✅. Di luar, rakit kebun yang kamu tata sendiri ✅. Kincir sudah memutar air turun ke tanaman lewat talang yang kamu pasang, jadi pagimu bebas ([BUILD.md](BUILD.md) 3b). Kamu memetik tomat yang matang, dan kemarin malam Tobi sudah selesai memasang ruangan baru: kamu tinggal menarik terpalnya.
+
+**Siang.** Radio Dot bilang besok hujan, jadi hari ini kamu berlayar ([SEASONS.md](SEASONS.md)). Di jalan kamu mengait kayu hanyut ✅. Kamu pergi ke tempat yang kamu butuhkan: **Gullrest untuk kayu, Shell Islet untuk besi tua dan kaca, Breakwater untuk ikan besar dan gua** ([REGIONS.md](REGIONS.md)). Mungkin kamu memancing ✅, menyelam di titik yang ditandai pelampung, atau turun ke Gua Dalam mencari bijih ([SEA.md](SEA.md), [CAVE.md](CAVE.md)).
+
+**Sore.** Kamu menjual ke Marisol ✅. Ikan segar dibayar penuh lima ekor per jenis, lalu setengah, dan labelnya menunjukkan itu ✅. Kamu mengobrol dengan warga ✅, memberi hadiah ke teman yang kamu dekati, dan menitipkan pekerjaan ke Tobi atau Bram.
+
+**Malam.** Kamu memasak di dapur ✅, makan di warung Salma ✅, atau memancing ikan malam ✅. Di kamar kamu memilih apa yang dikerjakan besok, lalu tidur. Tiap tujuh malam ada Moon Market ✅.
+
+## Kenapa kamu main besok
+
+1. **Selalu ada satu hal yang ditunggu besok pagi:** tanaman matang, ruangan baru dari Tobi, kapak dari Bram, keju di lambung yang makin matang.
+2. **Logbook Kakek:** tiap suar punya empat halaman, cukup selesaikan tiga, dan tiap halaman memulihkan sesuatu di kota ✅ ([DESIGN.md](DESIGN.md) 8).
+3. **Rumahmu tumbuh:** sepuluh bangunan, masing-masing lima tingkat, dan tiap tingkat membuka hal yang kemarin tidak bisa ([BUILDINGS.md](BUILDINGS.md)).
+4. **Ceritanya:** anak paus yang dititipkan Kakek, dan pertanyaan kecil di tiap suar.
+5. **Hari ini tidak sama dengan kemarin:** cuaca, air surut dan tinggi, pulau yang hanya muncul saat kabut, dan festival.
+
+## Satu tahun
+
+Satu tahun 84 hari, empat musim, masing-masing 21 hari ([SEASONS.md](SEASONS.md)).
+
+- **Musim semi: belajar rumah.** Satu hal baru tiap dua hari, tidak lebih: Kincir (hari 8), hujan pertama, ayam Puffhen, lomba memancing, kapak tembaga, Flower Festival (hari 14), kapal lebih panjang lalu Breakwater (hari 15), gua (hari 17), Kite Day, dan Lambung (hari 20) ([BACKBONE.md](BACKBONE.md) 2). Di hari 14 kamu juga memilih kartu jalan: Grower, Angler, Cook, atau Trader ✅.
+- **Musim panas: Fernwick dan menyelam.** Wilayah teh, pewarna, dan studio kaca. Kamu belajar menyelam di karang dangkal dekat rumah.
+- **Musim gugur: Saltmarrow dan Teacup.** Kuburan kapal yang dijalani saat surut, dan kapal selam kecil Teacup untuk turun ke titik selam dalam.
+- **Musim dingin: Kelp Cathedral.** Anak paus menuntunmu menembus kabut ke desa Tidefolk di bawah laut.
+- **Sesudah tahun pertama:** suar kelima, badai besar, dan melepas anak paus pulang ke keluarganya di Moonwell. Game berlanjut tanpa batas.
+
+## Rumahmu
+
+- **Kapal dan rakit** bertambah panjang dan lebar ([BUILDINGS.md](BUILDINGS.md) 1).
+- **Sepuluh bangunan:** dapur, bengkel, rumah kaca, ruang peta, kamar tidur, rumah hewan, kedai, Kincir, Lambung, dan ruang laut.
+- **Ruangan custom:** ruangan kosong yang isinya terserah kamu, di kapal, di rakit, atau di bawah air.
+- **Semuanya bisa dihias:** warna, lampu, perabot ([CUSTOMIZE.md](CUSTOMIZE.md)).
+
+## Siapa mengurus apa
+
+Seperti Stardew, tiap orang adalah pekerjaan yang sudah kamu kenal ([RULES.md](RULES.md)): **Marisol** toko dan tas, **Tobi** semua yang menempel di rumah, **Bram** alat, lampu, dan bijih, **Mira** hewan, **Pell** pancing. **Auntie Ondo** lewat sesekali dengan barang langka.
+
+## Yang tidak pernah terjadi
+
+- Tidak ada yang mati, rusak karena badai, atau hilang karena lupa. Tanaman yang belum matang jadi kompos, dan benihnya kembali.
+- Tidak ada keberuntungan tersembunyi. Semua yang memengaruhi hari ini terlihat.
+- Tidak ada yang wajib. Cara hidup yang tidak kamu suka boleh dilewati.
+- Aturan lengkapnya ada di [RULES.md](RULES.md).
+
+## Yang masih terbuka
+
+- Tingkat 10 keahlian, isi The Deep, dan kalender musim panas.
+- Romansa dan hidup sesudah menikah ([VARIETY.md](VARIETY.md)).
+- Semua wilayah selain empat yang sudah ada **belum digambar**.

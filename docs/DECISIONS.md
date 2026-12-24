@@ -34,6 +34,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Keputusan | Alasan |
 |---|---|
+| **Satu halaman ringkas untuk Ardy** ([OVERVIEW.md](OVERVIEW.md)): seluruh game sebagai satu hari dan satu tahun, tanpa aturan baru, diperbarui tiap keputusan besar | Ardy, 24 Desember 2026: "Setuju" |
 | **Wilayah dimatangkan di satu dokumen** (disetujui Ardy, 24 Desember 2026): janji, orang, titik selam, rahasia dan kuncinya tiap wilayah; Coral Mesas dan Moonglass Flats menjadi pulau kabut; Coralcourt cukup "studio kaca" ([REGIONS.md](REGIONS.md)) | Ardy, 24 Desember 2026: matangkan wilayah. Info wilayah tadinya tercecer di empat dokumen |
 | **Perlengkapan dijual oleh pekerjaan yang dikenal:** pancing Pell, tas Marisol, lampu Bram, sonar dari Anwen bersama ceritanya. Barang penting selalu dari toko tetap; Auntie Ondo hanya yang langka | Ardy, 24 Desember 2026: "Setuju" |
 | **Toko tetap seperti pola Stardew**, dengan kartu barang yang menyebut tempatnya dan satu kalimat tugas dari tiap orang ([RULES.md](RULES.md), siapa mengurus apa) | Ardy, 24 Desember 2026: "Setuju" |

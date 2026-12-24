@@ -1,5 +1,7 @@
 # Handoff: Lantern Tides
 
+**Untuk Ardy: seluruh game dalam satu halaman ada di [docs/OVERVIEW.md](docs/OVERVIEW.md).**
+
 **Last updated: 24 December 2026.** Update the date, "Now", "Next", and the lists below at the end of every session.
 
 ## Now

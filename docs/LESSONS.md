@@ -38,6 +38,25 @@ Permintaan Ardy, 24 Desember 2026: *"Setiap pembelajaran dari Stardew kamu catat
 | Saling terkait | 8 | 6 | 9 |
 | Banyaknya isi | 10 | 4 | 4 |
 
+### Skor ulang sesudah audit kejelasan, 24 Desember 2026
+
+Diminta Ardy sesudah sepuluh temuan [CLARITY.md](CLARITY.md) selesai. Masih pendapat perancang dan masih di atas kertas. "Game sekarang" adalah yang bisa dimainkan di situs hari ini.
+
+| Aspek | Stardew | Rencana sebelum audit | **Rencana sekarang** | Game sekarang | Kenapa berubah |
+|---|---|---|---|---|---|
+| Nagih | 9 | 8 | **8** | 5 | Tetap: belum terbukti tanpa dimainkan |
+| **Mudah dipahami** | 9 | 7 | **8** | 7 | Satu nama satu arti, satu hal baru tiap dua hari, toko seperti pekerjaan yang dikenal, satu tanda gua, cuaca yang bisa dibaca |
+| Tidak membuat kewalahan | 8 | 6 | **8** | 8 | Aturan rumit disembunyikan sampai dibutuhkan; hari festival hanya festival |
+| Puasnya upgrade | 8 | 9 | **9** | 4 | Tetap |
+| Petualangan, tambang, dan laut | 10 | 8 | **8** | 3 | Titik selam dan Teacup jelas; gua belum seluas tambang Stardew |
+| Ekonomi seimbang | 7 | 7 | **8** | 6 | Laut dan wilayah dihitung: koin per tenaga sama, wilayah baru memberi jenis barang, bukan koin |
+| Musim dan cuaca | 8 | 8 | **9** | 2 | Tiap cuaca punya satu hadiah, air surut terlihat, kabut memunculkan pulau |
+| Tempat dan wilayah | 9 | 6 | **8** | 5 | Tiap wilayah punya janji, rahasia, dan kunci; dua nama kosong menjadi pulau kabut |
+| Orang dan hubungan | 9 | 6 | **6** | 5 | Belum disentuh audit ini |
+| Banyaknya isi | 10 | 4 | **4** | 3 | Rencana bertambah rapi, bukan bertambah isi yang jadi |
+
+**Paling lemah:** orang dan hubungan, dan banyaknya isi yang sudah jadi. **Bahaya terbesar sekarang bukan rencananya, tetapi terlalu lama merencanakan** (K10, K11): skor "game sekarang" hanya naik kalau dibangun.
+
 Game yang bisa dimainkan sekarang masih jauh di bawah semua kolom ini. Skor naik hanya kalau dimainkan, bukan kalau direncanakan lagi (K10, K11).
 
 ## 2. Yang kita pelajari dari Stardew
