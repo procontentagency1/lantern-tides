@@ -94,7 +94,7 @@ Lambung, ruang laut, bawah rakit, ruangan custom di bawah air, dok kapal selam, 
 - **Ruang laut**, berjendela besar. Dok kapal selam ada di sini.
 - **Bawah rakit**, terbuka ke laut, dengan tali kelp.
 
-Ruangan custom di bawah air tetap boleh, karena itu kotak kosong milik pemain. **The Deep bukan bagian rumah**: ia tempat yang dituju, seperti gua.
+Ruangan custom di bawah air tetap boleh, karena itu kotak kosong milik pemain. **The Deep bukan bagian rumah**: ia tempat yang dituju, seperti gua (disetujui Ardy, 24 Desember 2026). Rumah kedua di bawah air masuk Kotak ide ([SYSTEMS.md](SYSTEMS.md)).
 
 ### 3.6 Jalan turun di gua terlalu halus ❓
 
