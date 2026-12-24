@@ -43,6 +43,7 @@ const jobs = fs
       : DEVICES[f.split('.')[0].replace(/-\d.*/, '')] || ALL
     ).map(d => [f, d]),
   );
+const slow = []; // how long each took
 const again = []; // what failed while the machine was full: once more, alone
 let failed = 0,
   unsteady = 0,
@@ -61,17 +62,23 @@ const next = () => {
         `in ${Math.round((Date.now() - start) / 1000)} s`,
         unsteady ? `(${unsteady} only at the second try: look at them when there is time)` : '',
       );
+      slow.sort((a, b) => b[0] - a[0]);
+      if (slow.length > 12)
+        console.log('Longest:', slow.slice(0, 8).map(q => `${q[1]} ${Math.round(q[0] / 1000)} s`).join(', ')); // prettier-ignore
+      if (process.env.TIMES) fs.writeFileSync(process.env.TIMES, slow.map(q => q.join(' ')).join('\n'));
       process.exit(failed ? 1 : 0);
     } else return;
   }
   const [f, d] = jobs.shift();
   let out = '';
+  const began = Date.now();
   running++;
   const p = spawn('node', [path.join(__dirname, f), d], { timeout: 180000 });
   p.stdout.on('data', b => (out += b));
   p.stderr.on('data', b => (out += b));
   p.on('close', code => {
     running--;
+    slow.push([Date.now() - began, `${f.replace('.test.js', '')} ${d}`]);
     if (code && !alone) again.push([f, d]);
     else if (code) failed++;
     else if (alone) unsteady++;

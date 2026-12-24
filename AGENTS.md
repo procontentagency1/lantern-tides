@@ -35,7 +35,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 
 ## The owner and the goal
 
-- The owner is **Ardy**. Chat in **Indonesian**, casual and short. **All text in the game and all code is English.** `PLAN.md`, `DESIGN.md`, `SYSTEMS.md`, `PEOPLE.md`, `CUSTOMIZE.md`, and `DECISIONS.md` are Indonesian because Ardy reads and approves them.
+- The owner is **Ardy**. Chat in **Indonesian**, casual. When you explain progress or think ideas through with Ardy, write at length, like a very good game developer talking to a friend (his wish, 24 December 2026): the context, why it matters, an example from the game, plain words instead of terms, and never more at once than one can follow. Small answers stay small. **All text in the game and all code is English.** `PLAN.md`, `DESIGN.md`, `SYSTEMS.md`, `PEOPLE.md`, `CUSTOMIZE.md`, and `DECISIONS.md` are Indonesian because Ardy reads and approves them.
 - The goal, in Ardy's words: a game as fun and as hard to put down as Stardew Valley, but cozy. Test every idea with: does this make someone want to play one more day?
 - Ardy plays on an **Android phone in landscape**. Phone and PC count equally, and the phone is checked first.
 - **Every release adds its new moments and places to the sandbox** (`?sandbox`, `docs/CODE.md`), so Ardy can try them without playing up to them.

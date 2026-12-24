@@ -4,6 +4,7 @@ const { chromium, devices } = require('playwright');
 const http = require('http'),
   fs = require('fs'),
   path = require('path');
+const CLOCK = require('./clock.js').install;
 const ROOT = path.join(__dirname, '..'),
   OUT = path.join(__dirname, 'out');
 const TYPES = {
@@ -59,6 +60,7 @@ async function test(
     device: only,
     query = '',
     gl = !!process.env.GL,
+    steady = false, // true: the clock on the wall, for a test that looks at time itself
     every = PAINTERS.includes(name) || gl ? 1 : 4,
   } = {},
 ) {
@@ -73,6 +75,7 @@ async function test(
     if (!good || process.env.V) console.log(good ? '  ok  ' : '  FAIL', what);
     return good;
   };
+  const pages = [];
   const open = async (dev, saved) => {
     const o = { ...DEVICES[dev] };
     delete o.defaultBrowserType;
@@ -83,7 +86,28 @@ async function test(
         if (!localStorage.getItem('rumah-perahu-1')) localStorage.setItem('rumah-perahu-1', s);
       }, JSON.stringify(saved));
     await context.addInitScript(n => (window.paintEvery = n), every);
+    const fast = !process.env.REAL && !PAINTERS.includes(name) && !gl && !steady;
+    if (fast) await context.addInitScript(CLOCK);
     const page = await context.newPage();
+    if ((page.fast = fast)) {
+      pages.push(page);
+      /* on a busy computer a finger can take longer to arrive than nine seconds of a hurrying world */
+      const feel = (o, name, k) => {
+        const does = o[name].bind(o);
+        o[name] = async (...a) => {
+          const n = await page.evaluate(k => CLOCK.heard[k], k);
+          await does(...a);
+          await page.evaluate(([k, n]) => window.CLOCK?.felt(k, n), [k, n]).catch(() => {}); // or the page is on its way to another
+        };
+      };
+      feel(page.touchscreen, 'tap', 'pointerup');
+      feel(page.mouse, 'down', 'pointerdown');
+      for (const n of ['up', 'click']) feel(page.mouse, n, 'pointerup');
+      feel(page.keyboard, 'down', 'keydown');
+      for (const n of ['up', 'press']) feel(page.keyboard, n, 'keyup');
+      /* time passes for every game that is open, as it does on the wall */
+      page.waitForTimeout = ms => Promise.all(pages.filter(p => !p.isClosed()).map(p => p.evaluate(ms => CLOCK.run(ms), ms).catch(e => { if (!p.isClosed()) throw e; }))); // prettier-ignore
+    }
     const told = new Set(); // an error in every frame is still one error
     page.on(
       'pageerror',
@@ -144,6 +168,17 @@ function hands(page, device, ok, shot) {
     );
   /* the camera has stopped: three looks in a row see the same picture */
   const settle = async () => {
+    if (page.fast)
+      return eval_(() => {
+        let last = 0,
+          still = 0;
+        return CLOCK.steps(80, 50, () => {
+          const c = game.camera.x - game.ship.x + game.camera.y * 3 + game.camera.z * 999;
+          still = Math.abs(c - last) < 0.4 ? still + 1 : 0;
+          last = c;
+          return still < 3;
+        });
+      });
     for (let i = 0, last = 0, still = 0; i < 50 && still < 3; i++) {
       await wait(80);
       const c = await eval_(() => game.camera.x - game.ship.x + game.camera.y * 3 + game.camera.z * 999);
@@ -152,6 +187,10 @@ function hands(page, device, ok, shot) {
     }
   };
   const idle = async (n = 90) => {
+    if (page.fast) {
+      await eval_(n => CLOCK.steps(110, n, () => !!game.trip || game.player.back || (HERO.acting && HERO.doing !== 'sit')), n); // prettier-ignore
+      return wait(150);
+    }
     for (let i = 0; i < n; i++) {
       await wait(110);
       if (!(await eval_(() => !!game.trip || game.player.back || (HERO.acting && HERO.doing !== 'sit')))) break;
@@ -200,7 +239,9 @@ function hands(page, device, ok, shot) {
   const click = async s => {
     const l = page.locator(s).first();
     await l.scrollIntoViewIfNeeded();
+    const n = page.fast && (await eval_(() => CLOCK.heard.pointerup));
     touch ? await l.tap({ timeout: 4000 }) : await l.click({ timeout: 4000 });
+    if (page.fast) await eval_(n => window.CLOCK?.felt('pointerup', n), n).catch(() => {});
   };
   /* something in the menu; something on a page: choose its picture, then press what the card offers ('sell radish') */
   const menu = async s => {
@@ -251,14 +292,17 @@ function hands(page, device, ok, shot) {
   };
   /* into a house in town, by its door: he goes on to the counter by himself, and whoever sells there comes too */
   const goIn = async house => {
-    const x = await eval_(h => {
-      Object.assign(game.player, { x: TOWN.doors[h].x + 60, vx: 0, st: 'walk' });
-      for (const q of PEOPLE.lives)
-        if (PEOPLE.outside(q) && Math.abs(q.x - TOWN.doors[h].x) < 90) PEOPLE.keep(q, h, 99);
-      return TOWN.doors[h].x;
-    }, house);
-    await tap(x, 540, true);
-    await until(h => game.INDOORS.now()?.n === h && !fade, house, 20000);
+    /* somebody may walk by just then, and a tap greets them: a player touches the door again */
+    for (let i = 0, inn = false; i < 3 && !inn; i++) {
+      const x = await eval_(h => {
+        Object.assign(game.player, { x: TOWN.doors[h].x + 60, vx: 0, st: 'walk' });
+        for (const q of PEOPLE.lives)
+          if (PEOPLE.outside(q) && Math.abs(q.x - TOWN.doors[h].x) < 90) PEOPLE.keep(q, h, 99);
+        return TOWN.doors[h].x;
+      }, house);
+      await tap(x, 540, true);
+      inn = await until(h => game.INDOORS.now()?.n === h && !fade, house, 8000);
+    }
     await idle();
     await wait(2200);
     await settle();
@@ -273,10 +317,12 @@ function hands(page, device, ok, shot) {
     await wait(80);
   };
   const until = (f, a, timeout = 6000) =>
-    page.waitForFunction(f, a, { timeout }).then(
-      () => true,
-      () => false,
-    );
+    page.fast
+      ? page.evaluate(`CLOCK.until(${f}, ${JSON.stringify(a)}, ${timeout})`)
+      : page.waitForFunction(f, a, { timeout }).then(
+          () => true,
+          () => false,
+        );
   return {
     ashore,
     aboard,

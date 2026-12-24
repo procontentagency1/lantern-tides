@@ -164,5 +164,5 @@ test(
     const L = await poured('shelves and tree', true);
     ok(new Set(L.map(q => Math.round(q.x / 8))).size >= 2, 'more than one pot');
   },
-  { save: SAVE, device: 'phone' },
+  { every: 1, save: SAVE, device: 'phone' },
 );
