@@ -1,10 +1,11 @@
 # Handoff: Lantern Tides
 
-**Last updated: 23 December 2026.** Update the date, "Now", "Next", and the lists below at the end of every session.
+**Last updated: 24 December 2026.** Update the date, "Now", "Next", and the lists below at the end of every session.
 
 ## Now
 
-- **2a+b, 2a+p2, 2a2, 2a3, 2a++, and the first part of 2b1 are built** (23 December 2026): reasons to jump, Ondo and the sea parrot, the Breakwater and Pell, the longest fish, the oven, the beacon pages with four paths. One suite for all of them. In the sandbox each has its scene. What each still lacks stands under its heading in `docs/PLAN.md`. Judged by: do two people who play to day 15 tell of different weeks?
+- **The night plan is done and live** since 24 December 2026. What follows is 2c, courting and marriage: it waits for Ardy's answers (Open questions). Tests take about half an hour; what fails is tried again alone at the end
+- **2a+b, 2a+p2, 2a2, 2a3, 2a++, and the first part of 2b1 are live** (built 23 December 2026): reasons to jump, Ondo and the sea parrot, the Breakwater and Pell, the longest fish, the oven, the beacon pages with four paths. One suite for all of them. In the sandbox each has its scene. What each still lacks stands under its heading in `docs/PLAN.md`. Judged by: do two people who play to day 15 tell of different weeks?
 - **2a+e, sailing for its own sake, is built** (23 December 2026): `js/sail.js`; `docs/CODE.md`, "Sailing for its own sake". In the sandbox: "A row of wind", "A long swell", "Pictures from the boat". Judged by: does Ardy sail a detour only because it feels good?
 - **2a+p1, errands of the cat and Pip, is built** (23 December 2026): `js/errand.js`; `docs/CODE.md`, "Errands of small friends". In the sandbox: "She fits, you do not", "Scratched for lantern light". With it: length of a day in Settings (Ardy's idea). Next: p2, the sea parrot, after 2a+e.
 - **2a+o, the first pages, is live** (23 December 2026): name, boy or girl, hair, clothes, the boat's name and flag, the cat or Pip as first friend, pegs to change clothes. `js/first.js`, `js/looks.js`; `docs/CODE.md`, "The first pages and his looks". In the sandbox: "The first page", "Under the old pot", "The cat at the pool". Judged by: does a new player reach the deck within a minute, smiling?
@@ -31,13 +32,6 @@
 - **On GitHub since 22 December 2026**, under its new name. The working title was Rumah Perahu; saves still use the key `rumah-perahu-1`, on purpose.
 - **Arms and hands are redone** (22 December 2026, after Ardy found holding and folding unnatural): a true elbow in the sleeve, a hand that closes, things held by one hand. `docs/ART.md`, "Movement". Tested, live since 22 December 2026. The rest of the gestures followed in 1b1b.
 - **1b1b is live** since 22 December 2026: "Sail here" on the sea map (`js/voyage.js`; `docs/CODE.md`, "Sailing"), the buoy and the shining anchor (repainted after Ardy found the flag ugly; that part is not live yet), and the last gestures. Not judged on the phone yet.
-
-## If the work stopped halfway
-
-1. **2a+p1, 2a+e, 2a+q, and 2a+d are live** (23 December, evening UTC). Steps 8 to 10 are written on the branch `claude/companion`, not all tested.
-2. Then the night plan below, from step 8: 8, 9, and 10 are written, step 11 is not begun.
-
-Delete this part when it is no longer true.
 
 ## The queue
 

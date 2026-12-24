@@ -119,7 +119,7 @@ test(
     await E(() => closeModal());
 
     /* from the deck, with the keyboard */
-    await E(() => playScene('quay'));
+    await E(() => (FISH.stop(''), playScene('quay')));
     await E(() => {
       DAY.state.fish = { rod: 1, float: 0, book: {} };
       Object.assign(player, { on: 'ship', room: null, st: 'walk', x: 300, y: DECK, vx: 0 });
