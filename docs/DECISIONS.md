@@ -6,6 +6,8 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| **Rencana isi dan variasi:** satu musim penuh, enam cara hidup, impian pilihan sendiri, permainan kedua ([VARIETY.md](VARIETY.md)) | Ardy, 24 Desember 2026: Stardew tidak membosankan karena tiap pemain punya skenario dan tujuannya sendiri. Rincian di dalamnya usulan saya, belum dibangun |
+| *(usulan saya)* Tiap cara hidup punya geladaknya sendiri di rakit, dan untung pemeras dibatasi | Dihitung: tanpa itu selisih cara hidup 81% dan jawaban terbaiknya selalu ladang kembang kol |
 | **Rencana bahan, alat, tempat, dan petunjuk jadi satu dokumen:** [BACKBONE.md](BACKBONE.md) | Ardy, 24 Desember 2026: tuliskan lengkap dan holistik, bandingkan langsung dengan Stardew. Hanya rencana; belum dibangun |
 | *(usulan saya, di rencana itu)* Kayu ketiga dibatalkan, beliung disembunyikan sampai guanya ada, penyiram tidak perlu membuka tempat | Tiga kayu membingungkan; alat tanpa guna adalah janji kosong; menghemat waktu sudah cukup |
 | Tahap yang sedang dikerjakan (rencana malam di `HANDOFF.md`) boleh langsung naik ke `main` satu per satu, setelah semua tes lolos | Izin penuh Ardy, supaya segera live. Biaya dan kalimat yang menyentuh keyakinan tetap menunggu dia |

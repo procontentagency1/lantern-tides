@@ -2,7 +2,7 @@
 
 Satu rencana utuh, 24 Desember 2026, ditulis atas permintaan Ardy dan dibandingkan langsung dengan Stardew. **Belum ada yang dibangun, dan harga di game belum berubah.** Tidak ada yang dibangun sebelum Ardy bilang mulai.
 
-Tandanya: ✅ sudah ada di game · 🔨 rencana · ❓ menunggu keputusan Ardy. Lembar rilisnya di [PLAN.md](PLAN.md), "2b2". Hitungannya: `node docs/calc/backbone.js`.
+Tandanya: ✅ sudah ada di game · 🔨 rencana · ❓ menunggu keputusan Ardy. Lembar rilisnya di [PLAN.md](PLAN.md), "2b2". Hitungannya: `node docs/calc/backbone.js`. Isi musim pertama, enam cara hidup, dan impian pemain ada di [VARIETY.md](VARIETY.md).
 
 ## 1. Intinya dalam satu menit
 
@@ -33,7 +33,7 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 | **Sehari** | Siram, lalu pilih: tambang, mancing, atau kota | Siram dan cari telur, lalu pilih: berlayar, mancing, atau kota | Sekitar 12 menit. Selalu ada dua pilihan bagus, waktunya cukup untuk satu setengah |
 | **Beberapa hari** | Panen, bangunan jadi, alat selesai | Panen, Tobi selesai semalam, rakit makin bersih | Tiap malam ada satu hal yang ditunggu |
 | **Seminggu** | Naik satu tingkat alat | Satu putaran: alat naik, tempat terbuka, rumah berubah | Paling lama enam hari tanpa hal baru |
-| **Semusim** | Tanaman ganti, festival | Tiga putaran, dan kapal berganti rupa | Tujuan besar terlihat sejak lama |
+| **Semusim** (21 hari pada kita) | Tanaman ganti, festival | Musim semi: kapak dan kait. Musim panas: kapal dirombak | Tujuan besar terlihat sejak lama |
 
 ## 3. Tiga putaran pertama 🔨
 
@@ -62,7 +62,7 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 
 Harga lama rakit kedua 2.800 koin. Turun karena sebagian dibayar dengan tenaga pemain sendiri.
 
-### Putaran 3: kapal, sekitar hari 19 sampai 48
+### Putaran 3: kapal, musim panas, sekitar hari 19 sampai 48
 
 | Langkah | Yang terjadi |
 |---|---|
@@ -274,6 +274,8 @@ Semua angka ini penilaian, bukan pengukuran. Kolom ketiga baru terbukti setelah 
 **Yang tetap lebih kuat di Stardew:** banyaknya isi, kedalaman tambang, dan pilihan keahlian. Tidak perlu dikejar sekarang. Dua minggu pertama yang bagus lebih berharga daripada seratus barang baru.
 
 ## 12. Urutan membangun
+
+**Urutan gabungan dengan museum, keahlian, dan cara hidup ada di [VARIETY.md](VARIETY.md), 11.** Di bawah ini hanya bagian tulang punggungnya.
 
 | Langkah | Isinya | Lanjut kalau |
 |---|---|---|

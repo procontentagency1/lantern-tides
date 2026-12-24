@@ -608,6 +608,8 @@ Kalau belum memilih, ★ menunjuk langkah yang bisa dikerjakan sekarang. Sumber 
 
 ### Jalur sendiri
 
+**Diperluas 24 Desember 2026: enam cara hidup, geladak kerja, dua belas impian, dan permainan kedua ada di [VARIETY.md](VARIETY.md).** Kalau berbeda dengan di bawah, berkas itu yang benar.
+
 Ide Ardy, 23 Desember 2026: Stardew tidak membosankan karena tiap pemain punya skenarionya sendiri, dan hasilnya banyak tapi tetap terawat. **Bagian pertamanya dibangun 23 Desember 2026**: tiga halaman, empat keahlian (2b1 di [PLAN.md](PLAN.md)). Barang gabungan belum.
 
 **Lima pilihan yang membuat satu permainan berbeda dari yang lain:**

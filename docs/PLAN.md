@@ -588,15 +588,19 @@ Permintaan Ardy, 23 Desember 2026: sistem ala Community Center masih lemah, dan 
 
 **Tujuan:** pemain tahu apa yang ia incar, ke mana mencarinya, dan melihat rumahnya berubah karenanya, tanpa membaca bantuan.
 
-| Bagian | Isinya | Yang dinilai |
+| Langkah | Isinya | Yang dinilai |
 |---|---|---|
 | **a. Terlihat** | Baris alat, kartu alat dan barang. Tidak ada harga yang berubah | Orang yang belum pernah main tahu guna kapaknya |
-| **b. Putaran 1: kapak** | Batang raksasa, bangkai perahu di Shell Islet, tembaga, kapal lebih panjang. Di sandbox dulu | Ardy ingin kembali ke Gullrest tanpa disuruh |
-| **c. Putaran 2: kait** | Teluk, rakit kedua, bersih-bersih | Uang tidak menumpuk lebih dari lima hari kerja |
-| **d. Gua kecil** | Sekitar 10 lantai, beliung. Lembarnya sendiri | "Satu lantai lagi" |
-| **e. Putaran 3: kapal** | Mesin, merombak kapal, arus. Hanya kalau wilayah keduanya sudah ada | Ada alasan menembus arusnya |
+| **b. Putaran 1** | Batang raksasa, bangkai perahu, tembaga, kapal lebih panjang, 12 benda museum. Di sandbox dulu | Ardy ingin kembali ke Shell Islet tanpa disuruh |
+| **c. Tumbuh** | Tiga keahlian, stoples dan pemeras, panen berbintang | Pemain ragu sejenak sebelum menjual panennya |
+| **d. Putaran 2** | Rakit kedua, geladak kerja, enam cara hidup | Dua penguji membangun rakit yang berbeda |
+| **e. Impian** | Dua belas impian, masakan dan ikan baru, sisa museum | Pemain bisa menyebut impiannya |
+| **f. Orang** | Dua belas kisah, Flower Festival | Ada kalimat yang diingat |
+| **g. Cinta** | 2c, dua calon | Menunggu jawaban Ardy |
+| **h. Hidup kedua** | Tiga tempat simpan, kapal warisan, isi teracak | Ada yang memulai lagi atas kemauannya |
+| **i. Musim panas** | Pergantian musim, putaran 3, wilayah kedua. Gua kecil punya lembarnya sendiri | – |
 
-Tes, urutan, yang tidak termasuk, dan keputusan yang ditunggu: [BACKBONE.md](BACKBONE.md), bab 12 dan 13. **Teks untuk tiap bagian ditulis di sini sebelum dibangun.**
+Alasan dan isinya: [BACKBONE.md](BACKBONE.md) dan [VARIETY.md](VARIETY.md). **Lembar rinci dan teks tiap langkah ditulis di sini sebelum dibangun.**
 
 ### 2c. Pacar sampai menikah
 

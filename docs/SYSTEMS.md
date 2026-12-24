@@ -131,6 +131,8 @@ Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), 
 
 ## 4. Keahlian: lima, masing-masing sepuluh tingkat
 
+**Yang dibangun dulu: tiga keahlian, lima tingkat** ([VARIETY.md](VARIETY.md), 3). Sisanya di bawah menunggu.
+
 **Masalah yang ditemukan:** di pembagian lama (Fishing, Farming, Sailing, Diving, Crafting), menebang, mengait, dan memungut tidak menaikkan apa pun, sedangkan Sailing naik hanya karena memegang tuas. **Keputusan:** dua di antaranya diperluas dan diberi nama baru.
 
 - **Voyaging** (dulu Sailing): berlayar ke tempat baru, mengait, menebang, memungut.
@@ -257,6 +259,8 @@ Semua harga dihitung bersama di `docs/calc/farm.js`, dan belum diuji dengan berm
 **Batas waktu:** pekerjaan rutin paling banyak 35% dari sehari. Hitungan terbaru: 29% di hari tersibuk ([FARM.md](FARM.md)). Karena itu **alat harus datang sebelum ladang kedua**.
 
 ### Mesin olahan: enam, dan masing-masing paling baik untuk sesuatu
+
+**Angka stoples dan pemeras diganti** di [VARIETY.md](VARIETY.md), 2: pemeras yang mengalikan tanpa batas membuat semua orang menanam kembang kol.
 
 Menggantikan tiga belas mesin. Disetujui Ardy, dengan syarat seimbang.
 
