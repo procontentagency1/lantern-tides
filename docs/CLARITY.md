@@ -20,6 +20,8 @@ Rumah topik ini: **apakah orang yang tidak membaca apa pun bisa memahami game ki
 | Ruangan custom punya lima tambahan | Semuanya gerakan dunia nyata | Tetap, dibuka satu per satu |
 | Usulan membuang batu bara, menyatukan permata, satu jatuhan makhluk | Bertentangan dengan Stardew | **Ditarik** |
 
+Daftar lengkap rencana lama yang tidak berlaku: [DECISIONS.md](DECISIONS.md), bagian pertama.
+
 ## 3. Audit: yang masih membingungkan
 
 Diurutkan dari yang paling terasa oleh pemain baru.

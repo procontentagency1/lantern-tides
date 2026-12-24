@@ -2,6 +2,28 @@
 
 Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di atas. Keputusan yang diganti **tidak dihapus**, tapi ditandai. Rincian isinya ada di [DESIGN.md](DESIGN.md).
 
+## Rencana lama yang sudah tidak berlaku
+
+Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewat. **Jangan dibangun, dan jangan diusulkan lagi tanpa alasan baru.** Tulisannya tetap ada di dokumen asalnya sebagai sejarah, dan ditandai di sana.
+
+| Rencana lama | Artinya dulu | Sekarang | Kenapa |
+|---|---|---|---|
+| **Bonus bertetangga** ([HOUSE.md](HOUSE.md), [DESIGN.md](DESIGN.md) 7.4) | Ruangan atau bagian rakit yang bersebelahan saling memberi bonus, misalnya dapur di sebelah gudang | **Ditolak.** Yang menyambungkan adalah talang dan rantai yang dipasang sendiri ([BUILD.md](BUILD.md) 3b) | Ardy: terasa seperti template, selalu ada satu susunan terbaik |
+| **Jenis tempat dan pasangan di ladang** ([FIELD.md](FIELD.md)) | Rakit dibagi kotak-kotak berjenis, tanaman tertentu akur dengan tetangganya | **Diganti** oleh rakit sebagai lantai kosong ([BUILD.md](BUILD.md) 3) | Sejenis dengan bonus bertetangga |
+| **Enam tempat cara hidup di rakit** ([VARIETY.md](VARIETY.md) 2) | Dua rakit punya enam kotak, tiap kotak diisi satu cara hidup | **Diganti** oleh lantai kosong; cara hidup muncul dari apa yang kamu taruh | Terlalu template |
+| **Tiga level tiap ruangan** ([DESIGN.md](DESIGN.md) 7.5) | Ruangan naik tiga level lewat Tobi | **Diganti** oleh lima tingkat tiap bangunan ([BUILDINGS.md](BUILDINGS.md)) | Kurang dalam |
+| **Daftar ruangan lama** ([DESIGN.md](DESIGN.md) 7.5) | Tiga belas ruangan, termasuk perpustakaan, gudang, dan akuarium | **Diganti** oleh sepuluh bangunan dan ruangan custom | Lima ruangan tidak punya kegiatan sendiri |
+| **Bigger, Better, New** ([BUILD.md](BUILD.md) 6b) | Upgrade dibagi tiga macam: tempat lebih luas, barang lebih bagus, barang baru | **Diganti** oleh lima tingkat tiap bangunan | Tidak ada urutan yang jelas; pemain tidak tahu apa berikutnya |
+| **"Tidak ada jenis ruangan"** ([BUILD.md](BUILD.md) 6) | Semua ruangan kosong, isinya terserah pemain | **Diganti:** bangunan jadi dengan keahliannya, ditambah ruangan custom yang kosong | Ardy: yang membuat Stardew seru adalah bangunan dengan fungsi khusus |
+| **Penyiram bulat gaya Stardew** | Menyiram kotak di sekelilingnya | **Diganti** oleh tong, talang, dan Kincir | Dari samping tidak ada yang bisa diatur |
+| **Ikut membangun sendiri** | Memalu dan mengangkat saat Tobi bekerja | **Ditunda** ke Kotak ide ([SYSTEMS.md](SYSTEMS.md)) | Ardy: berbeda dari tujuan kita |
+| **Kayu ketiga** | Tiga macam kayu | **Dibatalkan**, tinggal dua | Membingungkan |
+| **"Tidak ada batu"** (dari Halcyon) | Game tanpa batu | **Diganti:** batu menjadi bahan dari gua ([CAVE.md](CAVE.md)) | Ardy, 24 Desember 2026 |
+| **Membuang batu bara, menyatukan permata, satu jatuhan makhluk** | Usulan saya untuk menyederhanakan | **Ditarik** sebelum dipakai | Bertentangan dengan Stardew ([LESSONS.md](LESSONS.md) K19) |
+| **Hitungan tahun 112 hari** | Hitungan bangunan dan gua | **Dibetulkan** ke 84 hari ([SEASONS.md](SEASONS.md) 6) | Itu panjang tahun Stardew ([LESSONS.md](LESSONS.md) K16) |
+
+**Yang sering dikira lama, padahal tetap berlaku:** Refit dengan pilihan A atau B, ruangan custom dengan lima tambahannya, Kincir dengan tenaga yang dibagi, dan lima toko.
+
 ## 23 Desember 2026
 
 | Keputusan | Alasan |
