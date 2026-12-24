@@ -6,6 +6,8 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| *(usulan saya)* Rakit mendapat lantai atas, dan air mengalir dari tong lewat talang; penyiram bulat gaya Stardew tidak dipakai ([BUILD.md](BUILD.md), 1b dan 3) | Dari samping, bak hanya berjajar satu baris, jadi tidak ada yang bisa diutak-atik. Dicoba di gambar game asli: tetap terbaca |
+| *(usulan saya)* Bak tambahan 80 koin dan makin mahal, bukan 60 tetap | Dihitung: dengan 60, rakit penuh di hari 14 dan 18 ribu koin menganggur di hari 42 |
 | *(usulan saya)* Tiap ruangan adalah satu hobi dengan impiannya; upgrade hanya tiga macam: Bigger, Better, New ([BUILD.md](BUILD.md), 6b) | Ardy bertanya apakah tiap ruangan cukup dalam. Belum: bebas ditaruh, tetapi tidak ada yang dikejar di dalamnya |
 | **Membangun sesukamu:** rakit adalah lantai kosong, bak dan kandang ditaruh satu per satu, rumah dan kapal bertambah luas ([BUILD.md](BUILD.md)) | Ardy, 24 Desember 2026: "Iya itu maksud saya". Rincian dan angkanya usulan |
 | **Ditolak:** aturan memberi dan menyukai untuk kapal dan rakit ([HOUSE.md](HOUSE.md)) | Ardy, 24 Desember 2026: bonus antartetangga terasa seperti template dan tidak fleksibel. Yang ia minta: **leluasa mengotak-atik kebun, kapal, dan rumah utama sendiri**, seperti keseruan utama Stardew |

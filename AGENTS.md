@@ -18,7 +18,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | The backbone: materials, tools, places, hints, what opens what, beside Stardew | `docs/BACKBONE.md` (Indonesian), numbers from `docs/calc/backbone.js` | Ardy decides something, or a loop is built |
 | A full first season, the six ways to live, the player's own goals, a second voyage | `docs/VARIETY.md` (Indonesian), numbers from `docs/calc/styles.js` | Ardy decides something, or a step is built |
 | The floating field: neighbours, levels, places on the raft, arranging and decorating it | `docs/FIELD.md` (Indonesian), numbers from `docs/calc/field.js` | Ardy decides something, or a part is built |
-| Building freely: garden, animals, machines, home, boat, the Build screen | `docs/BUILD.md` (Indonesian) | Ardy decides something, or a part is built |
+| Building freely: garden, animals, machines, home, boat, the Build screen | `docs/BUILD.md` (Indonesian), numbers from `docs/calc/build.js` | Ardy decides something, or a part is built |
 | The boat and the raft as one house: what places give and like, the Home screen, how upgrading works | `docs/HOUSE.md` (Indonesian, **rejected by Ardy**, only its audit still counts), numbers from `docs/calc/house.js` | Ardy decides something, or a part is built |
 | The contents of each system: missions, skills, recipes, crops, animals, pets, surprises, festivals | `docs/SYSTEMS.md` (Indonesian) | Ardy decides something, or a stage teaches us better |
 | Farm, animals, raft, and fish in balance: prices, days, places | `docs/FARM.md` (Indonesian), numbers from `docs/calc/farm.js` | A number of the farm or the fish changes |
