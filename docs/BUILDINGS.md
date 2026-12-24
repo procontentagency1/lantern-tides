@@ -268,7 +268,9 @@ Dengan semua bangunan, urusan rumah memakan **41%** hari. Batas kita 35%. Sesuda
 - Kincir tidak hanya menyiram. **Panen yang matang ikut jatuh ke talang**, seperti di mainan percobaan.
 - Hewan tingkat 4 ke atas makan sendiri. Yang tersisa hanya elusan.
 
-### Bahan: lima, dan tidak ditambah
+### Bahan: lima di atas tanah
+
+**Diperbarui oleh [CAVE.md](CAVE.md):** mulai tingkat 3 bangunan juga meminta batu, arang, besi, perak, dan permata dari gua, sehingga yang di bawah ini berkurang. Hitungan terbarunya di sana.
 
 | Bahan | Dipakai setahun | Keadaannya |
 |---|---|---|
@@ -341,7 +343,7 @@ Menggantikan urutan di [BUILD.md](BUILD.md), 13.
 | 4 | **Kedai** 1 dan 2, **ruang peta** 2 | Ia berlayar karena sebuah potongan peta |
 | 5 | **Cuaca** sederhana: cerah, hujan, berangin | Tiga bangunan menunggunya (6b) |
 | 6 | **Ruang laut** 1 dan 2 | Ia turun hanya untuk melihat |
-| 7 | **Gua Dalam**, 10 lantai pertama, dengan lembarnya sendiri dan dua lubang di bab 9 sudah ditutup. Boleh maju kalau rumahnya sudah enak | "Satu lantai lagi" |
+| 7 | **Gua Dalam**, 10 lantai pertama, menurut [CAVE.md](CAVE.md) 10. Boleh maju kalau rumahnya sudah enak | "Satu lantai lagi" |
 | 8 | Tingkat 3 semua bangunan, lalu 4 dan 5 bersama bahan dari gua | – |
 
 ## 9. Nagih, intuitif, dan dalam: dibandingkan jujur dengan Stardew
@@ -350,7 +352,7 @@ Permintaan Ardy, 24 Desember 2026. **Yang dibandingkan seluruh rencana terbaru k
 
 | | Rencana kita dibanding Stardew | Sebabnya |
 |---|---|---|
-| **Nagih** | **Bisa setara** | Selalu ada yang hampir terbeli, setiap malam ada yang ditunggu, dan guanya bisa memberi "satu lantai lagi" kalau lubang pertama di bawah ditutup |
+| **Nagih** | **Bisa setara** | Selalu ada yang hampir terbeli, setiap malam ada yang ditunggu, dan guanya bisa memberi "satu lantai lagi" ([CAVE.md](CAVE.md)) |
 | **Intuitif** | **Belum setara** | Aturannya mudah ditebak, tetapi jenis hal yang harus dipahami lebih banyak |
 | **Dalam: rumah dan kebun** | **Bisa melebihi** | Semua bangunan tumbuh, saling memberi, dan bisa dirangkai |
 | **Dalam: petualangan** | **Bisa setara dalam rasa.** Lebih beragam, tetapi lebih pendek | Gua kering, gua terendam, menyelam, dan lima wilayah; guanya seperempat kedalaman mereka |
@@ -365,11 +367,10 @@ Permintaan Ardy, 24 Desember 2026. **Yang dibandingkan seluruh rencana terbaru k
 | Hadiah besar | Lantai hadiah tiap 10 | Bos tiap 10 |
 | Kalau kalah | Kehilangan koin, dan bisa kehilangan barang | Bangun di kapal, **semua barang tetap ada** |
 | Selain gua | Tambang kedua di gurun | Menyelam bebas, bangkai kapal, dan lima wilayah dengan 20 tempat |
-| Turunnya | **Tangganya tersembunyi:** pecahkan batu atau kalahkan makhluk sampai muncul | **Belum dirancang** |
+| Turunnya | **Tangganya tersembunyi:** pecahkan batu atau kalahkan makhluk sampai muncul | **Air tahu jalannya:** batu basah, lumut, dan tetesan menunjukkan sumbatnya |
+| Bahan | Tembaga, besi, emas, arang, batu, permata | Tembaga, besi, perak, arang, batu, permata |
 
-**Dua lubang di rencana kita:**
-1. **Belum ada yang membuat orang berkata "satu lantai lagi".** Di Stardew itu tangga yang tersembunyi: batu berikutnya mungkin jawabannya. *Usulan: di gua kita yang dicari jalan airnya. Dengarkan tetesannya, buka batu yang benar, airnya surut, dan tangganya terlihat.*
-2. **Guanya belum tersambung ke sepuluh bangunan.** Bahan bangunan ditulis tanpa bijih dan permata, jadi rumah tidak pernah menyuruhmu turun, dan gua tidak punya alasan. *Usulan: tingkat 4 dan 5 meminta sesuatu yang hanya ada di gua, dan bekal dari dapur serta alat dari bengkel membuatmu turun lebih dalam.*
+**Dua lubang yang ditemukan di sini sudah ditutup di rencana guanya, [CAVE.md](CAVE.md):** jalan turun dicari dengan membaca air, dan bangunan tingkat 3 sampai 5 meminta bahan gua.
 
 ### Kenapa belum seintuitif Stardew
 

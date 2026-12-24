@@ -6,6 +6,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| *(usulan saya)* Isi Gua Dalam: jalan turun dibaca dari air, tembaga, besi, dan perak menurut kedalaman, batu dan arang sebagai bahan baru, terbuka sekitar hari 17 ([CAVE.md](CAVE.md)) | Ardy, 24 Desember 2026: matangkan guanya, dan kuatkan bahannya seperti Stardew. Batu mengganti keputusan Halcyon "tanpa batu" |
 | **Belum membangun apa pun.** Rencana dan pelajarannya dicatat dulu; membangun menunggu kata "mulai" | Ardy, 24 Desember 2026: "Jangan dibangun dulu cukup catat semua dokumentasi" |
 | Perbandingan dengan Stardew memakai seluruh rencana terbaru, termasuk Gua Dalam | Ardy, 24 Desember 2026, membetulkan saya |
 | **Pelajaran dari Stardew dan kesalahan kita dicatat di satu tempat,** dibaca sebelum mengusulkan ide ([LESSONS.md](LESSONS.md)). Ukurannya: paling sedikit mirip Stardew, dan melebihinya kalau bisa | Ardy, 24 Desember 2026: supaya keputusan diingat dan kesalahan tidak diulangi |

@@ -39,29 +39,32 @@ const parse = s => Object.fromEntries(s.split(' ').filter(Boolean).map(x => [x[0
 const GET = { w: 7, l: 3.4, s: 5.5, g: 1.7, k: 4 }; // sehari rata-rata, sudah dengan hari tanpa mencari; s besi tua, empat menjadi satu tembaga
 
 /* R: press pengali pemeras, age pengali rak, stall tambahan kedai, share bagian panen yang boleh lewat semuanya */
-function year(R, spend = 0.8) {
+/* C: gua dari cave.js: { mat, other, day(d, bag, at), } atau kosong */
+function year(R, spend = 0.8, C = null) {
   const lv = { Kitchen: 1, Workshop: 1, Greenhouse: 1, MapRoom: 1, Bedroom: 1 },
-    bag = { w: 0, l: 0, c: 0, g: 0, k: 0 },
-    used = { w: 0, l: 0, c: 0, g: 0, k: 0 },
-    wait = { w: 0, l: 0, c: 0, g: 0, k: 0 },
+    bag = { w: 0, l: 0, c: 0, g: 0, k: 0, t: 0, o: 0, i: 0, v: 0, m: 0 },
+    used = { w: 0, l: 0, c: 0, g: 0, k: 0, t: 0, o: 0, i: 0, v: 0, m: 0 },
+    wait = { w: 0, l: 0, c: 0, g: 0, k: 0, t: 0, o: 0, i: 0, v: 0, m: 0 },
     at = {},
     log = {};
   let coin = 150,
     scrap = 0,
     beds = 8,
     idle = 0,
-    bedCoins = 0;
-  const todo = [...Object.entries(B).flatMap(([n, l]) => l.map(([d, p], i) => ({ n, l: i + 1, d, p, m: parse(MAT[n][i] || '') }))), ...OTHER.map(([n, d, p, m]) => ({ n, l: 1, d, p, m: parse(m) }))]
+    bedCoins = 0,
+    paid = 0;
+  const todo = [...Object.entries(B).flatMap(([n, l]) => l.map(([d, p], i) => ({ n, l: i + 1, d, p, m: parse((C ? C.mat : MAT)[n][i] || '') }))), ...[...OTHER, ...(C ? C.other : [])].map(([n, d, p, m]) => ({ n, l: 1, d, p, m: parse(m) }))]
     .filter(q => q.p)
     .sort((a, b) => a.d - b.d);
-  const total = { crop: 0, water: 0, animal: 0, make: 0, stall: 0 };
+  const total = { crop: 0, water: 0, animal: 0, make: 0, stall: 0, cave: 0 };
   for (let d = 1; d <= DAYS; d++) {
     const L = n => lv[n] || 0;
     /* waktu mengurus rumah */
     const auto = Math.min(beds, [0, 8, 14, 20, 40, 60][L('Wheel')]),
       care = auto * R.pick + (beds - auto) * 2.75 + 6 * 2 + Math.min(L('AnimalHouse'), 4) * R.touch + L('SeaRoom') * 9 + (L('Hold') ? 18 : 0) + Math.min(4, L('Workshop')) * 7 + (L('Kitchen') < 4 ? 28 : 18);
     const shop = L('Stall') ? (L('Stall') >= 4 ? 25 : 60) : 0, // kedai dibuka sehari dalam dua, atau dijaga teman
-      free = Math.max(0, 1 - (care + shop) / DAY);
+      dive = C ? C.day(d, bag, at, coin) : { t: 0, coin: 0, pay: 0 },
+      free = Math.max(0, 1 - (care + shop) / DAY - dive.t);
     /* hasil mentah */
     const good = Math.min(beds, 20) + 0.5 * Math.max(0, beds - 20), // pasar kenyang
       green = [0, 100, 110, 170, 200, 250][L('Greenhouse')],
@@ -78,12 +81,13 @@ function year(R, spend = 0.8) {
       make = pressed + aged + cook,
       sold = raw + water + make,
       stall = L('Stall') ? Math.min(sold, R.free ? 1e9 : [0, 260, 420, 700, 900, 1200][L('Stall')]) * R.stall : 0;
-    const inc = (sold + stall) * Math.min(1, 0.4 + 0.035 * d); // minggu pertama semuanya masih belajar
+    const inc = dive.coin + (sold + stall) * Math.min(1, 0.4 + 0.035 * d); // minggu pertama semuanya masih belajar
     total.crop += crop;
     total.water += water;
     total.animal += animal;
     total.make += make;
     total.stall += stall;
+    total.cave += dive.coin;
     coin += inc * spend;
     for (const k of ['w', 'l', 'g', 'k']) bag[k] += GET[k] * (0.5 + 0.5 * free) * (k === 'l' && d < 5 ? 0 : 1);
     scrap += GET.s * (0.5 + 0.5 * free);
@@ -98,6 +102,7 @@ function year(R, spend = 0.8) {
         short = true;
         break; // menabung untuk yang ini
       }
+      if (lack.length && C && C.shop) for (const k of lack) if (C.shop[k] && coin > q.p + C.shop[k] * 2) ((bag[k] += 2), (coin -= C.shop[k] * 2), (paid += C.shop[k] * 2)); // Bram, dua sehari
       if (lack.length) {
         for (const k of lack) wait[k]++;
         continue;
@@ -115,8 +120,10 @@ function year(R, spend = 0.8) {
     idle = Math.max(idle, coin / inc);
     if ([7, 14, 21, 42, 63, 84, 112].includes(d)) log[d] = [Math.round(inc), Math.round(((care + shop) / DAY) * 100), Math.round(coin), beds];
   }
-  return { log, at, left: todo, used, bag, wait, idle, total, bedCoins };
+  return { log, at, left: todo, used, bag, wait, idle, total, bedCoins, paid };
 }
+module.exports = { year, MAT };
+if (require.main === module) {
 const tell = (name, R, spend) => {
   const Y = year(R, spend);
   console.log('\n' + name);
@@ -132,3 +139,4 @@ tell('B. Tiap langkah punya tempat terbatas', { press: 1.6, age: 1.4, stall: 0.1
 const LAST = { press: 1.6, age: 1.4, stall: 0.15, share: 0.6, pick: 0.35, touch: 12, plank: 2 };
 tell('C. Usulan akhir: panen ikut jatuh ke talang, sentuhan hewan lebih singkat, bak dua kayu', LAST);
 tell('D. Usulan akhir, orang yang santai (separuh uang untuk hiasan dan hadiah)', { ...LAST, share: 0.4 }, 0.5);
+}

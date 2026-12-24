@@ -112,6 +112,8 @@ Dua hadiah, bukan satu penantian panjang seharga 4.500. **Putaran ini baru diban
 
 ## 5. Bahan
 
+Bahan dari gua (batu, arang, tembaga, besi, perak, permata): [CAVE.md](CAVE.md), 4.
+
 Pemakaian setahun oleh sepuluh bangunan, dan guna baru untuk barang yang menganggur: [BUILDINGS.md](BUILDINGS.md), 6b.
 
 Di Stardew bahan pokoknya sedikit: kayu, batu, serat, tanah liat, batu bara, dan logam. Semuanya dipakai berulang kali, jadi pemain hafal tanpa belajar. Kita mengikuti cara itu: **sedikit bahan, banyak guna.**
@@ -284,7 +286,7 @@ Semua angka ini penilaian, bukan pengukuran. Kolom ketiga baru terbukti setelah 
 | **a. Terlihat** | Baris alat, kartu alat dan barang, "Found at", "Good for", "Show me". Tanpa mengubah harga | Orang yang belum pernah main tahu guna kapaknya tanpa ditolong |
 | **b. Putaran 1** | Batang raksasa, bangkai perahu, tembaga, kapak tembaga, cerita Tobi dan Otto, kapal lebih panjang. Di sandbox dulu | Ardy ingin kembali ke Gullrest tanpa disuruh |
 | **c. Putaran 2** | Teluk, kait tembaga, rakit kedua, bersih-bersih | Uang tidak menumpuk lebih dari lima hari kerja |
-| **d. Gua kecil** | Sekitar 10 lantai, beliung, lebih banyak tembaga. Lembarnya sendiri | "Satu lantai lagi" |
+| **d. Gua kecil** | [CAVE.md](CAVE.md), 10 | "Satu lantai lagi" |
 | **e. Putaran 3** | Mesin, merombak kapal, arus, wilayah kedua | Ada wilayah di seberangnya |
 
 **Berhenti dan perbaiki kalau langkah b tidak seru.** Dua putaran lain memakai pola yang sama, jadi kesalahannya akan terulang.

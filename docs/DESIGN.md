@@ -85,6 +85,8 @@ Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew.
 | **Gua Dalam** | Di bawah tebing Breakwater | Jalan kaki, lompat, tangga, senjata | Bijih logam, peti, permata | **Ya** |
 | **Kapal selam Teacup** | Laut dalam, dan bagian gua yang terendam | Mengemudi ke segala arah | Bangkai kapal, ikan laut dalam lewat pancing, rahasia | Hanya di gua terendam |
 
+**Rancangan lengkapnya: [CAVE.md](CAVE.md).** Kalau berbeda, yang di sana yang berlaku.
+
 **Gua Dalam itu apa?** Ini seperti tambang di Stardew: tempat turun lantai demi lantai untuk mencari bijih sambil menghadapi makhluk. Bijihnya dipakai untuk menaikkan alat, senjata, dan kapal.
 
 - **Lantai 1–20 kering, dijelajahi jalan kaki.** Lari, lompat, dan tangga kita sudah jadi.

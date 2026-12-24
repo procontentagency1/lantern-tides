@@ -14,7 +14,7 @@ Permintaan Ardy, 24 Desember 2026: *"Setiap pembelajaran dari Stardew kamu catat
 | **Rumah yang ikut bepergian** | **Melebihi** | Melebihi | Jangan pernah menyuruh pemain meninggalkan rumahnya untuk maju |
 | **Tahu harus ke mana** | **Melebihi** | Bisa melebihi | Kartu dan petunjuk di dalam game ([BACKBONE.md](BACKBONE.md) 8) |
 | **Nagih** | Setara | Bisa setara | Pandangan sebelum tidur ([BUILDINGS.md](BUILDINGS.md) 9) |
-| **Petualangan** | Setara dalam rasa | Bisa setara: Gua Dalam 30 lantai, menyelam, Teacup, lima wilayah ([DESIGN.md](DESIGN.md) 4 dan 8) | Cara menemukan jalan turun, dan sambungan gua ke bangunan ([BUILDINGS.md](BUILDINGS.md) 9) |
+| **Petualangan** | Setara dalam rasa | Bisa setara: Gua Dalam 30 lantai, menyelam, Teacup, lima wilayah ([DESIGN.md](DESIGN.md) 4 dan 8) | Apakah memukul dan menghindar enak di HP. Hanya bisa dicoba ([CAVE.md](CAVE.md)) |
 | **Orang dan hubungan** | Setara dalam rasa, bukan jumlah | Bisa setara ([PEOPLE.md](PEOPLE.md)) | 2c menunggu "setuju" |
 | **Mudah dipahami** | Setara | **Belum setara** | Diuji pada orang yang belum pernah melihat game-nya |
 | **Banyaknya isi** | Tidak dikejar | Di bawah | Kaya dari hubungan antarbarang |
@@ -30,15 +30,17 @@ Faktanya dari wikinya (tautan di bawah). Kolom "kenapa bekerja" adalah tafsiran 
 | S3 | Kolam ikan: **ikannya yang meminta** barang | Ada yang membutuhkanmu, jadi kamu mencari | Ikan di ruang laut meminta | [BUILDINGS.md](BUILDINGS.md) |
 | S4 | Keju biasa 230, menjadi 460 kalau dimatangkan sampai mutu tertinggi | Menunggu menjadi pilihan: jual sekarang atau nanti | Rak lambung, tetapi tempatnya terbatas | [BUILDINGS.md](BUILDINGS.md) |
 | S5 | Satu panen bisa dijual, dimasak, diolah, dihadiahkan, atau disimpan | Satu benda, banyak nasib | Tiap barang punya sedikitnya dua guna selain dijual | [VARIETY.md](VARIETY.md) |
-| S6 | Bahan pokok sedikit, dipakai terus | Hafal tanpa belajar | Lima bahan, tidak ditambah | [BACKBONE.md](BACKBONE.md) |
+| S6 | Bahan pokok sedikit, dipakai terus | Hafal tanpa belajar | Lima bahan di atas tanah; gua punya keluarganya sendiri, dibuka lapis demi lapis | [BACKBONE.md](BACKBONE.md) |
 | S7 | Batang besar menutup hutan sampai kapaknya baja | Benda yang menolak lebih kuat daripada daftar misi | Batang raksasa di Gullrest, dan benda yang menolak menyebut jawabannya | [BACKBONE.md](BACKBONE.md) |
 | S8 | Penyiram otomatis membebaskan pagi | Hadiah terbaik adalah waktu | Kincir, tong, dan talang | [BUILD.md](BUILD.md) |
 | S9 | Waktu dan tenaga tidak cukup untuk semuanya | Memilih melahirkan "gayaku" | Tempat, waktu, dan mesin yang terbatas | [DESIGN.md](DESIGN.md) 1b |
 | S10 | Tiap pemain mengejar tujuannya sendiri (kata Ardy) | Tidak ada yang selesai bersamaan | Impian yang dipilih sendiri | [VARIETY.md](VARIETY.md) |
 | S11 | Orang yang makin dekat, sampai menikah (kata Ardy) | Alasan bersemangat yang bukan uang | Direncanakan, menunggu "setuju" untuk 2c | [PEOPLE.md](PEOPLE.md) |
 | S12 | Lahan awalnya berantakan | Tangan selalu punya kerjaan, dan kemajuannya terlihat | Rakit kedua dibersihkan sedikit demi sedikit | [BACKBONE.md](BACKBONE.md) 7 |
-| S13 | Tangga di tambang tersembunyi: pecahkan batu atau kalahkan makhluk sampai muncul | Batu berikutnya mungkin jawabannya, jadi sulit berhenti | **Belum ada padanannya.** Usulan: mencari jalan airnya | [BUILDINGS.md](BUILDINGS.md) 9 |
-| S14 | Makin dalam, makin banyak bijih; titik lanjut tiap 5 lantai | Berani turun, dan boleh pulang kapan saja | Sama, tiap 5 lantai | [DESIGN.md](DESIGN.md) 4 |
+| S13 | Tangga di tambang tersembunyi: pecahkan batu atau kalahkan makhluk sampai muncul | Batu berikutnya mungkin jawabannya, jadi sulit berhenti | Air tahu jalannya: tandanya bisa dibaca, bukan hanya ditebak | [CAVE.md](CAVE.md) 3 |
+| S14 | Makin dalam, makin banyak bijih; titik lanjut tiap 5 lantai | Berani turun, dan boleh pulang kapan saja | Tembaga, besi, perak, tiap 10 lantai | [CAVE.md](CAVE.md) |
+| S15 | Bijih butuh arang dan waktu untuk dilebur; tungkunya datang pagi sesudah bijih pertama | Pulang dari petualangan membawa pekerjaan untuk rumah | Sama, dan driftwood bisa menjadi arang | [CAVE.md](CAVE.md) 4 |
+| S16 | Pandai besi menjual bijih dengan harga tinggi | Yang tidak suka tambang tidak pernah buntu | Bram, paling banyak dua sehari | [CAVE.md](CAVE.md) 9 |
 
 ### Yang sengaja tidak ditiru
 
@@ -72,6 +74,7 @@ Yang bertentangan dengan nilai game ini, seperti alkohol dan judi, tidak pernah 
 | K12 | Penjelasan ke Ardy terlalu padat, atau menyebut "salah arah" tanpa bilang apanya | Lupa bahwa ia tidak menyimpan isi dokumen di kepala | Ingatkan dulu bendanya apa, lalu contoh dari game, baru pendapat |
 | K13 | Membandingkan dengan Stardew memakai **game yang sekarang**, dan menyebut petualangan "celah terbesar" padahal Gua Dalam sudah direncanakan. Ardy harus mengingatkan | Hanya membaca dokumen yang sedang dikerjakan | Yang dibandingkan **seluruh rencana terbaru**. Sebelum menulis "kita belum punya", cari dulu di semua dokumen |
 | K14 | Sepuluh bangunan dirancang tanpa satu pun bahan dari gua | Rencana baru tidak disambungkan ke rencana lama | Tiap rencana baru menyebut dari mana ia mengambil dan ke mana ia memberi, termasuk ke yang belum dibangun |
+| K15 | Hitungan gua pertama: arang habis, tiga bangunan tidak pernah selesai, dan batu menumpuk seribu | Tiap bahan dibayangkan sendiri, padahal semuanya lewat satu tungku | Untuk tiap bahan baru, hitung yang paling cepat habis **dan** yang paling menumpuk |
 
 ## 4. Sebelum mengusulkan ide baru
 
