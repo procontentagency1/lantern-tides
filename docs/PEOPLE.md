@@ -274,3 +274,18 @@ Di urutan lama, hati baru datang di 2b. Usulannya dimajukan sedikit demi sedikit
 - **Target per tokoh inti:** sekitar 300 kalimat bersyarat (Stardew sekitar 100 sampai 200), tujuh adegan hati, kalimat tahun kedua dan ketiga, dan kalimat tentang bangunan, wilayah, dan kejadian di rumahmu.
 - **Tidak membosankan karena bersyarat:** cuaca, musim, jam, hati, kabar kota, dan apa yang baru kamu lakukan. Kalimat yang sama tidak keluar dalam tujuh hari.
 - **Cara kerjanya:** sepuluh contoh per orang dinilai Ardy, lalu sisanya ditulis dengan suara yang sama, lalu diperiksa skrip (panjang, kata terlarang, nama tertutup tetap ketahuan siapa).
+
+### Bentuk adegan hati
+
+**Seperti Stardew: di dalam dunia game, bukan film animasi.** Sudah ada di game ✅ untuk adegan hati ke-2 (`HEARTS` di `js/story.js`): orangnya berhenti dan menghadapmu, kalimat muncul satu per satu, ada narasi pendek, dan kadang dua pilihan jawaban.
+
+| Ditambah nanti | Contoh | Biaya |
+|---|---|---|
+| **Gerakan sederhana** dari badan yang sudah ada | Berjalan ke tepi dermaga, duduk, menoleh ke laut | Kecil |
+| **Satu gerakan khusus per adegan, paling banyak** | Tobi mengamplas papan, Mira berjongkok | Satu gambar gerak baru |
+| **Cahaya dan waktu** | Adegan malam di bawah lampu toko | Kecil |
+| **Lambang kecil di atas kepala** | Tanda seru, hati, titik-titik | Kecil |
+| **Satu lukisan diam** hanya untuk momen terbesar | Hati ke-10, pernikahan, pelepasan anak paus | Satu lukisan |
+
+- **Panjangnya sekitar satu menit**, enam sampai sepuluh langkah. Bisa dilewati, dan isinya tercatat di kartu orang.
+- **Selalu terlihat siapa yang ingin bicara:** "Tobi would like to talk, at the slipway" ✅.

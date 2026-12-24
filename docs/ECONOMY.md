@@ -106,3 +106,13 @@ Pendapatan naik bertahap. **Tiap anak tangga punya tiga atau empat jalan yang sa
 2. **Tiap anak tangga baru paling banyak dua kali anak tangga sebelumnya.**
 3. **Tidak ada satu barang yang lebih dari seperempat pendapatan semusim** (3.4).
 4. **Uang dan barang pemain tidak pernah dikurangi diam-diam**, dan harga tidak naik karena pemain kaya ([FARM.md](FARM.md) 8).
+
+### Supaya tetap mudah dipahami
+
+Permintaan Ardy, 24 Desember 2026: *"wajib selalu pastikan intuitif dan mudah dipahami."* Pemain tidak pernah melihat kata "anak tangga" atau tabel apa pun.
+
+1. **Tiap anak tangga dikenalkan satu orang, dengan satu kalimat**, saat bangunan atau barangnya datang. Contoh Marisol saat lambung jadi: *"Cheese gets better if you wait. So does Tobi."*
+2. **Pasar kenyang terlihat seperti ikan sekarang** ✅: tulisan kecil di harga, "full price for 3 more today", dan satu kalimat dari pembelinya sekali saja.
+3. **Kartu barang menyebut gunanya**, bukan angkanya: "sells well in Fernwick", "Nell wants this".
+4. **Barang baru paling banyak dua sekaligus**, datang bersama bangunannya ([BUILDINGS.md](BUILDINGS.md) 6b).
+5. **Ujinya:** pemain baru bisa menjawab "apa yang paling laku hari ini?" hanya dengan melihat label harga.
