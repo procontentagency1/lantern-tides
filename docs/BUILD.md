@@ -143,7 +143,7 @@ Mainan terpisah, bukan bagian dari game: tiga lantai di atas, bagian bawah rakit
 4. **Bagian luar, ditempel di mana saja:** balkon, tenda kain, jendela, pintu, kotak bunga, tangga, lentera, derek, rumah merpati, tempat duduk di atap. Atap yang datar menjadi teras, dan di sana juga boleh menanam.
 5. **Alat besar menjadi benda.** Oven, bak mandi, meja peta: dibeli, lalu ditaruh sendiri. Tidak ada lagi pilihan "A atau B".
 
-Dapur, kamar, rumah kaca, perpustakaan, bengkel, dan gudang yang sekarang tetap ada. Dapur level 2 yang sudah dibangun tetap berlaku.
+Ruangan yang sekarang tetap ada; perpustakaan menjadi ruang peta, dan gudang menjadi ruangan custom. Dapur level 2 yang sudah dibangun tetap berlaku.
 
 ### Mengubah ruangan: seperti rumah boneka 🔨
 
@@ -157,7 +157,7 @@ Dapur, kamar, rumah kaca, perpustakaan, bengkel, dan gudang yang sekarang tetap 
 | Menambah lantai setengah | Seret papan ke dalam ruangan yang tinggi: tempat tidur di atas, meja di bawah |
 | Pintu, jendela, tangga | Seret dari laci. **Bagian luar rumah ikut berubah** |
 
-**Tiap bangunan punya fungsi khusus yang hanya ada padanya, dan fungsi itu yang terus di-upgrade.** Ardy, 24 Desember 2026: *itu yang membuat Stardew seru; dekorasi yang bisa disentuh hanya pelengkap.* Ini menggantikan usulan saya sebelumnya, "tidak ada jenis ruangan". Bentuk dan letaknya tetap bebas, dan bangunan yang disatukan **menyimpan kedua fungsinya**, tanpa bonus tersembunyi. Tingkat tiap bangunan ada di 6a.
+**Tiap bangunan punya fungsi khusus yang hanya ada padanya, dan fungsi itu yang terus di-upgrade.** Ardy, 24 Desember 2026: *itu yang membuat Stardew seru; dekorasi yang bisa disentuh hanya pelengkap.* Ini menggantikan usulan saya sebelumnya, "tidak ada jenis ruangan". Bentuk dan letaknya tetap bebas, dan bangunan yang disatukan **menyimpan kedua fungsinya**, tanpa bonus tersembunyi. Tingkat tiap bangunan ada di [BUILDINGS.md](BUILDINGS.md).
 
 **Ruangan custom tetap ada di samping bangunan yang sudah jadi.** Ardy, 24 Desember 2026: kotak kosong itu juga seru, asal bangunan dengan fungsinya sendiri tetap tersedia; batasan boleh, yang penting tetap seru dan menarik.
 
@@ -181,7 +181,7 @@ Tempatnya sendiri ada lima macam:
 
 ## 6a. Semua bangunan: diaudit ulang, 24 Desember 2026 🔨
 
-Ardy: *audit lebih serius, bandingkan dengan Stardew, dan buat lebih baik. Menambah, merombak, atau menghapus jenis bangunan tidak masalah.* **Semua di bab ini usulan, menunggu setujunya.**
+Ardy: *audit lebih serius, bandingkan dengan Stardew, dan buat lebih baik. Menambah, merombak, atau menghapus jenis bangunan tidak masalah.* **Disetujui Ardy hari itu juga.**
 
 ### Apa yang sebenarnya dilakukan Stardew
 
@@ -217,22 +217,9 @@ Dari halaman wikinya ([Carpenter's Shop](https://stardewvalleywiki.com/Carpenter
 
 ### Sepuluh bangunan
 
-✅ sudah ada di game. Tingkat 1 biasanya sudah kamu punya atau murah.
+**Disetujui Ardy, 24 Desember 2026.** Semua tingkat, harga, batas ukuran, dan ruangan custom ada di **[BUILDINGS.md](BUILDINGS.md)**.
 
-| Bangunan | Hanya ia yang bisa | 1 | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|---|---|
-| **Dapur** *(geladak)* | Memasak | Satu panci ✅ | Oven: roti dan pai ✅ | Dua panci, dan bahan diambil langsung dari semua peti | Satu resep jalan sendiri tiap pagi, diisi talang | Makan malam untuk satu pelabuhan |
-| **Bengkel** *(geladak)* | Membuat alat dan mesin | Perabot kayu ✅, talang bambu | Pipa tembaga, stoples, pengaduk | Alat tenun, pemeras, pengering | Mesin pintar: penyaring, jungkat-jungkit, pemetik | **Perahu kecil** buatan sendiri |
-| **Rumah kaca** *(paling atas)* | Menanam di musim apa pun | Enam bak ✅ | Pembuat benih, tanaman langka | Menyilangkan bunga | **Bunga baru bernama pilihanmu**, ditanam di kota | – |
-| **Ruang peta** *(geladak)* | Membuka tempat baru di laut | Peta dan buku ✅ | Menyatukan peta sobek: pulau kecil tersembunyi | Teropong: cuaca besok, dan apa yang lewat malam ini | Peta laut utuh: jalan pintas dan perairan rahasia | – |
-| **Kamar tidur** *(di mana saja)* | Menentukan tenaga besok | Ranjang ✅ | Bak mandi: sekali sehari, segar lagi | Kamar untuk berdua (2c) | – | – |
-| **Rumah hewan** *(rakit)* | Memelihara hewan darat | Puffhen ✅ | Lantai dua: kambing | Taman lumut: siput laut datang sendiri | Loteng: kelinci, dan anak Puffhen berwarna baru | – |
-| **Kincir** *(bawah rakit)* | Menggerakkan mesin | Memompa air | Menarik rantai naik | Batu giling: tepung dan minyak | Layar angin: semua mesin bekerja dua kali semalam | – |
-| **Lambung** *(perut kapal)* | Mematangkan dan mengirim | Dipompa kering; semua peti di kapal tersambung | Rak sejuk: keju, selai, dan acar makin mahal tiap minggu | Pintu muat: pesanan pelabuhan berangkat sendiri | Ruang es: ikan tetap segar sampai kota lain | – |
-| **Kedai** *(rakit atau geladak)* | Menjual langsung kepada orang | Meja lipat, tiga barang | Atap dan rak; orang memesan untuk besok | Tiap pelabuhan punya selera sendiri | **Pasar malam di geladakmu** | – |
-| **Ruang laut** *(paling bawah)* | Memelihara penghuni laut | Kolam kaca: satu jenis ikan tangkapanmu | Lampu malam: makhluk baru, telur ikan | Pintu selam: kebun karang, mutiara, berang-berang | Jendela besar: manatee dan yang lewat dari laut dalam | – |
-
-Ditambah dua yang tidak punya tingkat, karena tumbuhnya mengikuti kamu: **kebun** (bak, lantai atas, talang) dan **ruangan custom**.
+Di kapal: dapur, bengkel, rumah kaca, ruang peta, kamar tidur. Di rakit: rumah hewan, kedai. Di dalam air: kincir, lambung, ruang laut. Ditambah kebun dan ruangan custom.
 
 ### Yang dipinjam dari bagian terbaik Stardew, lalu dilanjutkan
 
@@ -245,29 +232,6 @@ Ditambah dua yang tidak punya tingkat, karena tumbuhnya mengikuti kamu: **kebun*
 Kincir memberi air ke kebun. Kebun memberi makan dapur dan rumah hewan. Susu matang di lambung. Semuanya bertemu di kedai. Kedai mendengar kabar dan mendapat potongan peta dari pembeli, peta membuka tempat baru, dan tempat baru memberi bahan untuk bengkel. **Bengkel membuat kincir yang lebih baik, dan putarannya mulai lagi.**
 
 Dihitung (`node docs/calc/buildings.js`): bengkel dibutuhkan enam yang lain, kebun lima. **Hanya kamar tidur yang tidak dibutuhkan siapa pun**, dan itu disengaja: ia tempat istirahat.
-
-### Kapan semuanya terjadi
-
-Harga usulan pertama ternyata kemahalan: ruang laut baru terbeli di hari 63, dan daftarnya baru habis lewat dari setahun. Sesudah diturunkan, dengan 55% pendapatan untuk bangunan:
-
-- 36 tingkat dibeli, seluruhnya 77.850 koin; yang terakhir hari 97 dari 112 hari setahun.
-- **Ada yang baru tiap dua sampai lima hari.** Tidak pernah lebih lama dari itu.
-- Minggu ke-2: kincir, oven, rumah hewan, kedai. Minggu ke-4: lambung. Minggu ke-7: ruang laut.
-
-| | Harga tingkat 1 sampai terakhir (usulan, koin) |
-|---|---|
-| Dapur | –, 450, 1.100, 2.500, 5.500 |
-| Bengkel | –, 500, 1.300, 3.000, 5.000 |
-| Rumah kaca | –, 800, 2.200, 4.500 |
-| Ruang peta | –, 550, 1.500, 3.500 |
-| Kamar tidur | –, 900, 3.000 |
-| Rumah hewan | 500, 1.100, 1.200, 1.600 |
-| Kincir | 300, 700, 1.400, 3.500 |
-| Lambung | 900, 1.200, 2.500, 4.000 |
-| Kedai | 350, 1.100, 2.700, 4.500 |
-| Ruang laut | 2.400, 2.900, 3.700, 5.000 |
-
-**Batas hitungan ini:** pendapatannya diambil dari sasaran di [FARM.md](FARM.md), bahan dan malam menunggu belum dihitung, dan pemain sungguhan memilih, bukan membeli semuanya.
 
 ### Dibanding Stardew, jujur
 
@@ -314,7 +278,7 @@ Ini menggantikan tiga level dan pilihan A atau B. Semuanya boleh dimiliki. Yang 
 
 ### Pekerjaan tangan tiap hobi
 
-**Daftar bangunan dan tingkatnya ada di 6a** dan menggantikan tabel sepuluh tempat yang dulu ada di sini.
+**Daftar bangunan dan tingkatnya ada di [BUILDINGS.md](BUILDINGS.md)** dan menggantikan tabel sepuluh tempat yang dulu ada di sini.
 
 **Pekerjaan tangannya**, masing-masing lima sampai lima belas detik, supaya tidak ada hobi yang hanya berupa daftar:
 

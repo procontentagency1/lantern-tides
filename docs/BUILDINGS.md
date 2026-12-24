@@ -1,0 +1,255 @@
+# Sepuluh bangunan dan ruangan custom
+
+24 Desember 2026. **Ardy menyetujui kesepuluh bangunannya** dan meminta semuanya dirinci, sama seru dan sama dalam. Rincian di bawah usulan, dan belum ada yang dibangun kecuali yang bertanda ✅. Alasan memilih sepuluh ini dan perbandingan dengan Stardew: [BUILD.md](BUILD.md), 6a. Angka: `node docs/calc/buildings.js`.
+
+**Semua bangunan punya lima tingkat.** Tiap tingkat menjawab: *apa yang bisa kulakukan besok, yang kemarin tidak bisa?*
+
+## 1. Seberapa besar rumahnya
+
+| Tempat | Sekarang | Paling besar (usulan) |
+|---|---|---|
+| **Panjang kapal** | 11 petak ✅, bisa sampai 17 dan masih gratis ✅ | 17 petak, diperoleh dua kali |
+| **Tinggi di atas air** | Tiga lantai ✅ | Tetap tiga |
+| **Di bawah air** | Belum bisa dimasuki | Dua lantai: lambung, lalu ruang laut |
+| **Rakit** | Satu ✅ | Tiga |
+| **Tinggi rakit** | Satu lantai ✅ | Lantai atas, dan bagian bawahnya di dalam air |
+
+Satu ruangan biasa selebar 5 petak, dan tiap lantai butuh 1 petak untuk tangga. Jadi muatnya:
+
+| Panjang kapal | Ruangan di atas air | Ditambah di bawah air |
+|---|---|---|
+| 11 petak (awal) | 6 | – |
+| 14 petak | 6, dan 3 yang kecil | 3 |
+| 17 petak | 9 | 5 |
+
+**Paling banyak 14 ruangan di dalam kapal.** Tujuh dipakai bangunan yang punya keahlian (dapur, bengkel, rumah kaca, ruang peta, kamar tidur, lambung, ruang laut). **Tujuh sisanya milik kamu.** Rumah hewan, kedai, dan kincir ada di rakit.
+
+**Kenapa dibatasi:**
+- **Tempat yang sempit membuat pilihan terasa.** Ini aturan pertama kita ([DESIGN.md](DESIGN.md), 1b).
+- **Tiga lantai** supaya kapal tetap terlihat seperti kapal, dan pelabuhan di belakangnya tidak tertutup.
+- **Layar HP.** Kapal terpanjang dengan tiga rakit sekitar dua kali lebar layar. Lebih dari itu, berjalan pulang ke dapur terasa jauh.
+- Lantai kedua di bawah air berbeda dari rancangan lama yang hanya satu. Sebabnya: lambung gelap dan sejuk, sedangkan ruang laut terang dan berjendela.
+
+**Belum diuji:** apakah lima lantai enak dilihat di HP. Kameranya mengikuti orangnya, dan tombol Build menampilkan semuanya.
+
+## 2. Ruangan custom
+
+Permintaan Ardy: kotak kosong yang isinya terserah pemain, di samping bangunan jadi.
+
+**Boleh ditaruh di tiga tempat,** dan tempatnya memberi rasa yang berbeda:
+
+| | Di kapal: **kabin** | Di rakit: **gubuk** | Di bawah air: **bilik** |
+|---|---|---|---|
+| Rasanya | Hangat | Terang, dekat kebun | Sejuk, atau berjendela laut |
+| Paling enak untuk | Tempat tinggal, ruang tamu, kamar kucing | Pabrik kecil yang disambung talang | Rak keju, kamar tidur di samping ikan |
+
+**Ditingkatkan sesukamu, tanpa urutan:**
+
+| Tambahan | Yang jadi bisa |
+|---|---|
+| **Dilebarkan** | Kecil (3 petak), biasa (5), besar (8) |
+| **Disatukan** | Buka dinding ke ruangan sebelah, atau lantai ke ruangan di atasnya |
+| **Lantai setengah** | Dua lapis di satu ruangan: mesin di bawah, ranjang di atas |
+| **Dinding kaca** | Terang seperti rumah kaca kecil, atau memandang laut |
+| **Lubang talang** | Barang masuk dari luar dan keluar lagi. **Ruangannya menjadi bagian dari rangkaian** |
+
+**Isinya bebas:** mesin, peti, bak, perabot, ranjang tamu, hewan peliharaan. **Batasnya satu:** keahlian khusus tetap milik bangunannya, jadi memasak tetap di dapur.
+
+- Diberi nama dan papan sendiri.
+- Susunannya bisa disimpan dan dipasang lagi.
+- **Contoh yang bisa lahir:** pabrik selai tiga lapis; kamar musik penuh lonceng; asrama untuk teman yang menginap; ruang pamer ikan; ruangan kosong dengan satu kursi menghadap laut.
+- Yang pertama 500 koin, berikutnya makin mahal (900, 1.300, 1.700).
+- Gudang di simpanan lama otomatis menjadi ruangan custom kecil, dengan semua isinya.
+
+## 3. Di kapal
+
+### Dapur: memasak
+
+**Tiap hari:** panen dan ikan masuk, makanan keluar. Makanan memberi tenaga, hati, dan koin.
+
+| | Yang terasa merepotkan | Yang terbuka |
+|---|---|---|
+| **1** ✅ | – | Satu panci: sup dan salad |
+| **2** ✅ | Tepung menganggur | Oven: roti dan pai |
+| **3** | Bolak-balik ke peti, menunggu satu panci | Dua panci, dan bahan diambil dari semua peti |
+| **4** | Orang terus meminta sup yang sama | Satu resep jalan sendiri tiap pagi, diisi talang |
+| **5** | Masakanmu dikenal, tetapi hanya dimakan sendiri-sendiri | **Makan malam pelabuhan:** kamu memilih menunya, warga datang ke geladak |
+
+**Yang membuatnya dalam:** resep didapat dari orang. Tiap warga punya satu resep keluarga, dan memberikannya saat sudah dekat. Kamu juga boleh **mencampur tanpa resep**; yang cocok menjadi hidangan baru di bukumu.
+**Tangan atau mesin:** masakan tangan lebih enak dan lebih disukai sebagai hadiah. Panci otomatis menang jumlah.
+
+### Bengkel: membuat alat dan mesin
+
+**Tiap hari:** barang lama dari laut dibongkar, dan kamu melihat isinya.
+
+| | Yang terasa merepotkan | Yang terbuka |
+|---|---|---|
+| **1** ✅ | – | Perabot kayu ✅, talang bambu |
+| **2** | Talang bambu tidak bisa bercabang | Pipa tembaga, stoples, pengaduk |
+| **3** | Wol dan panen mahal dijual mentah | Alat tenun, pemeras, pengering |
+| **4** | Rangkaianmu mencampur semua barang | Mesin pintar: penyaring, jungkat-jungkit, pemetik |
+| **5** | Ada tempat dangkal yang tidak bisa dimasuki kapal | **Perahu kecil** yang kamu susun sendiri: badan, layar, warna |
+
+**Yang membuatnya dalam:** tiap barang lama bisa dibongkar jadi bahan, **diperbaiki** jadi barang utuh, atau disimpan untuk ruang peta. Tiga jawaban, dan semuanya benar.
+
+### Rumah kaca: menanam di musim apa pun
+
+**Tiap hari:** enam bak ✅ yang tidak peduli musim, di lantai paling atas.
+
+| | Yang terasa merepotkan | Yang terbuka |
+|---|---|---|
+| **1** ✅ | – | Enam bak, musim apa pun |
+| **2** | Selalu membeli benih | Pembuat benih: satu panen menjadi benihnya |
+| **3** | Benih dari pulau jauh mati di sini | Sudut hangat dan sudut sejuk: tanaman langka bisa hidup |
+| **4** | Bungamu sama dengan bunga semua orang | Menyilangkan dua bunga: warna dan bentuk anaknya ditebak dari induknya |
+| **5** | Bungamu hanya kamu yang melihat | **Bunga baru dengan nama pilihanmu**, ditanam di alun-alun, dan warga menyebut namanya |
+
+**Yang membuatnya dalam:** kebun di rakit menang jumlah, rumah kaca menang **kelangkaan**. Sekitar tiga puluh bunga bisa lahir dari enam bunga awal, dan sebagian hanya diketahui kalau dicoba.
+
+### Ruang peta: membuka tempat baru
+
+Dulu perpustakaan. Buku-bukunya ✅ tetap ada.
+
+**Tiap hari:** satu potongan, satu petunjuk, satu alasan untuk berlayar.
+
+| | Yang terasa merepotkan | Yang terbuka |
+|---|---|---|
+| **1** ✅ | – | Peta laut dan buku |
+| **2** | Botol berisi peta sobek menumpuk | Menyatukan potongan: pulau kecil tersembunyi |
+| **3** | Tidak tahu besok sebaiknya ke mana | Teropong: cuaca besok, dan apa yang lewat malam ini |
+| **4** | Tiap perjalanan hanya satu tujuan | **Rute buatanmu:** beberapa tujuan sekali jalan, mengikuti arus |
+| **5** | Masih ada bagian peta yang putih | Peta utuh: perairan rahasia, dan jalan pintas antarkota |
+
+**Yang membuatnya dalam:** petunjuk tidak pernah menyebut tempatnya. Ia menggambar bentuk batu atau arah bayangan, dan kamu yang mengenalinya. Potongannya datang dari pembeli di kedai, botol, dan bongkaran bengkel.
+
+### Kamar tidur: menentukan besok
+
+**Tiap hari:** hari ditutup di sini, dan besok dimulai dari sini.
+
+| | Yang terasa merepotkan | Yang terbuka |
+|---|---|---|
+| **1** ✅ | – | Ranjang, laci, baju |
+| **2** | Tenaga habis sebelum sore | Bak mandi: sekali sehari, segar lagi |
+| **3** | Hujan, batu licin, dan air dingin memperlambatmu | **Baju kerja:** jas hujan, sepatu karang, baju selam. Pilih malam ini untuk besok |
+| **4** | Teman selalu pulang sebelum malam | Kamar untuk berdua: teman menginap, dan nanti pasangan (2c) |
+| **5** | Terlalu banyak pekerjaan kecil di pagi hari | **Pagi bersama:** sarapan semeja, lalu tiap penghuni memilih satu pekerjaan untuk membantumu |
+
+**Yang membuatnya dalam:** satu-satunya bangunan yang mengubah **kamu**, bukan barangmu. Tiap malam ada satu pertanyaan kecil: besok mau jadi hari apa?
+
+## 4. Di rakit
+
+### Rumah hewan: memelihara hewan darat
+
+**Tiap hari:** satu sentuhan untuk tiap hewan ✅, sekitar sepuluh detik, dan telur yang disembunyikan ✅.
+
+| | Yang terasa merepotkan | Yang terbuka |
+|---|---|---|
+| **1** ✅ | – | Puffhen, telur, custard |
+| **2** | Resep meminta susu | Lantai dua: kambing, dengan tanjakan kayu di luar |
+| **3** | Siput laut lewat saat hujan, tetapi tidak pernah tinggal | Taman lumut: siput datang sendiri. Sabun |
+| **4** | Kainmu selalu beli | Loteng: kelinci. Wol, lalu kain |
+| **5** | Semua Puffhen berwarna sama | **Ruang anak:** warna baru, yang kamu beri nama. Boleh dititipkan ke keluarga di kota, dan kamu melihatnya di sana |
+
+**Yang membuatnya dalam:** tiap hewan punya sifat dan **permintaan**. Kambing penakut minta tempat yang tidak menghadap laut. Sesudah dipenuhi, ia memberi sesuatu yang belum pernah ia berikan.
+**Bentuknya:** tumbuh ke atas, jadi terlihat dari jauh.
+
+### Kedai: menjual langsung kepada orang
+
+**Sesekali, kalau kamu mau:** buka saat berlabuh, paling lama dua menit. Peti kirim ✅ tetap ada untuk yang tidak suka berjualan.
+
+| | Yang terasa merepotkan | Yang terbuka |
+|---|---|---|
+| **1** | Harga di peti selalu sama | Meja lipat: tiga barang, harga lebih baik, dan kamu melihat siapa yang membeli |
+| **2** | Orang bertanya barang yang tidak kamu bawa | Atap dan rak enam barang. **Pesanan untuk besok** |
+| **3** | Barang yang laku di satu kota tidak laku di kota lain | Selera tiap pelabuhan terbaca. Berlayar membawa barang yang tepat |
+| **4** | Kalau berjualan, kamu tidak bisa memancing | Teman menjaga kedai selagi kamu pergi |
+| **5** | Pasar bulan purnama hanya sekali seminggu | **Pasar malam di geladakmu:** pedagang lain menyewa tempat, dan kamu yang menata lapaknya |
+
+**Yang membuatnya dalam:** barang yang kamu pajang di depan mengundang orang yang berbeda. Bunga memanggil Marisol, ikan asap memanggil nelayan. Pembeli membawa kabar dan potongan peta.
+**Batasnya:** pembeli tidak pernah marah, dan barang yang tidak laku kembali ke peti.
+
+## 5. Di dalam air
+
+### Kincir: menggerakkan mesin
+
+Tempatnya di bawah rakit.
+
+**Tiap hari:** ia berputar sendiri. Kamu yang memutuskan tenaganya untuk apa.
+
+| | Yang terasa merepotkan | Yang terbuka |
+|---|---|---|
+| **1** | Menyiram satu-satu | Memompa air ke tong |
+| **2** | Hasil bawah rakit diangkat dengan tangan | Rantai naik |
+| **3** | Tepung selalu beli | Batu giling: tepung dan minyak |
+| **4** | Pelan saat berlabuh | Layar angin: tetap kuat walau kapal diam |
+| **5** | Semua mesin berjalan bersamaan | **Jam besar:** kamu mengatur apa yang bergerak kapan. Malam hari ia menyalakan semua lampu rumahmu, satu per satu |
+
+**Yang membuatnya dalam:** tenaganya terbatas. Pompa, rantai, dan batu giling berbagi putaran yang sama, dan kamu melihatnya melambat. Tidak pernah berhenti, hanya lebih pelan.
+
+### Lambung: mematangkan dan mengirim
+
+**Tiap hari:** turun, melihat raknya, mengirim satu peti.
+
+| | Yang terasa merepotkan | Yang terbuka |
+|---|---|---|
+| **1** | Peti tersebar, lupa apa ada di mana | Dipompa kering, dan semua peti di kapal tersambung |
+| **2** | Selai dan keju dijual murah | Rak sejuk: makin lama makin mahal, warnanya berubah tiap minggu |
+| **3** | Mengantar pesanan memakan waktu | Pintu muat: pesanan berangkat sendiri dengan perahu pos |
+| **4** | Ikan harus dijual hari itu juga | Ruang es: tetap segar sampai kota lain |
+| **5** | Barangmu terkenal, tetapi tanpa nama | **Rumah dagang:** cap buatanmu di tiap peti, dan pelanggan tetap di tiap pelabuhan. Kamu melihat barangmu dipakai di sana |
+
+**Yang membuatnya dalam:** jual sekarang, atau tunggu sampai matang? Raknya terbatas, jadi keju yang ditunggu menghalangi selai berikutnya.
+
+### Ruang laut: memelihara penghuni laut
+
+**Tiap hari:** memberi makan, melihat siapa yang datang, memungut yang mereka tinggalkan.
+
+| | Yang terasa merepotkan | Yang terbuka |
+|---|---|---|
+| **1** | Ikan cantik selalu berakhir di panci | Kolam kaca: satu jenis ikan tangkapanmu tinggal dan beranak |
+| **2** | Laut gelap di malam hari | Lampu dengan warna pilihanmu: tiap warna memanggil makhluk yang berbeda. Telur ikan |
+| **3** | Kebun karang hanya terlihat dari balik kaca | Pintu selam: menanam karang sendiri, dan memungut mutiara |
+| **4** | Berang-berang yang kamu tolong tidak punya tempat | Celah untuk berenang masuk: berang-berang tinggal, dan membawa hadiah pagi |
+| **5** | Yang besar tidak pernah mendekat | **Jendela besar:** manatee, dan yang lewat dari laut dalam. Tiap pelabuhan berbeda |
+
+**Yang membuatnya dalam:** ikannya yang meminta, seperti kolam Stardew. Mulai dari tiga ekor. Saat penuh, mereka meminta karang, lampu, atau teman, lalu kolamnya muat lebih banyak.
+**Tetap cozy:** kacanya tidak pecah dan tidak bocor. Ikan yang dipelihara tidak pernah hilang.
+
+## 6. Harga dan waktu (usulan)
+
+| Koin | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Dapur | ✅ | 450 | 1.100 | 2.400 | 4.800 |
+| Bengkel | ✅ | 500 | 1.200 | 2.600 | 4.600 |
+| Rumah kaca | ✅ | 700 | 1.400 | 2.800 | 4.600 |
+| Ruang peta | ✅ | 500 | 1.200 | 2.500 | 4.400 |
+| Kamar tidur | ✅ | 700 | 1.400 | 2.600 | 4.000 |
+| Rumah hewan | 500 | 1.000 | 1.200 | 1.700 | 3.400 |
+| Kincir | 300 | 600 | 1.300 | 2.600 | 4.200 |
+| Lambung | 800 | 1.000 | 1.900 | 2.900 | 4.600 |
+| Kedai | 350 | 900 | 1.800 | 3.000 | 4.600 |
+| Ruang laut | 1.800 | 2.100 | 2.900 | 3.700 | 5.000 |
+
+Dihitung dengan 55% pendapatan untuk bangunan, dan orang yang membeli **semuanya**:
+
+- 49 pembelian, seluruhnya 103.000 koin, termasuk empat ruangan custom.
+- **Ada yang baru paling lama tiap empat hari.**
+- Yang terakhir hari 116, sedikit lewat dari setahun (112 hari). Itu disengaja: setahun cukup untuk memuncakkan sebagian besar, dan orang yang menekuni tiga bangunan memuncakkannya jauh lebih awal.
+
+**Belum dihitung:** kayu, tembaga, dan kaca yang dibutuhkan; malam menunggu; tambahan pendapatan dari bangunannya sendiri. Harga lama di FARM.md dan SYSTEMS.md untuk kandang diganti oleh tabel ini saat dibangun. Oven yang sudah ada tetap dengan harganya sekarang.
+
+## 7. Yang bisa salah
+
+1. **Terlalu banyak sekaligus.** Bangunan baru dikenalkan satu per satu, oleh orangnya. Yang belum waktunya tidak terlihat.
+2. **Urusan pagi menumpuk.** Kebun, hewan, ikan, dan rak bersama-sama paling lama sepertiga hari. Otomatisasi datang sebelum terasa berat.
+3. **Kedai menjadi kerja jaga toko.** Kalau Ardy mulai melewatinya, kedai dikecilkan.
+4. **Pekerjaannya besar:** sekitar 40 tingkat baru dengan gambar. Dibangun satu bangunan sampai tingkat 3, dinilai, baru yang berikutnya.
+
+## 8. Urutan membangun
+
+1. Kebun bebas dengan **kincir** 1 dan 2, di sandbox. Inilah yang sudah dicoba di `lab/flow.html`.
+2. **Ruangan custom** di rakit, dengan lubang talang.
+3. **Dapur** 3 dan 4, lalu **lambung** 1 dan 2.
+4. **Kedai** 1 dan 2, **ruang peta** 2.
+5. **Ruang laut** 1 dan 2.
+6. Sisanya, mengikuti yang paling sering dimainkan Ardy.

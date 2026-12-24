@@ -310,7 +310,7 @@ Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada ya
 
 ### 7.5 Memodifikasi ruangan
 
-**Daftar ruangan di bawah diusulkan diganti** oleh sepuluh bangunan di [BUILD.md](BUILD.md), 6a (24 Desember 2026, menunggu setujunya Ardy).
+**Daftar ruangan di bawah diganti** oleh sepuluh bangunan di [BUILDINGS.md](BUILDINGS.md) (disetujui Ardy, 24 Desember 2026).
 
 **Aturan kedalaman:** tiap ruangan harus punya tiga hal, yaitu kegiatan yang kamu lakukan sendiri, susunan yang memengaruhi hasilnya, dan sesuatu yang berubah tiap hari. Saat diperiksa, lima ruangan gagal: kamar tamu, perpustakaan, gudang, akuarium, dan kamar bawah laut. Tabel ini sudah memuat perbaikannya.
 

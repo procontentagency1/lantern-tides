@@ -195,7 +195,7 @@ Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), 
 
 ## 6. Kebun
 
-**Angka dan jadwal terbaru ada di [FARM.md](FARM.md).** Rumah hewan yang terpisah-pisah diusulkan menjadi satu bangunan yang tumbuh ke atas: [BUILD.md](BUILD.md), 6a. 24 tanaman *(tetap)*, hari tumbuh dari Halcyon. **Ini alasan khusus tiap tanaman**, supaya memilih benih bukan soal harga saja.
+**Angka dan jadwal terbaru ada di [FARM.md](FARM.md).** Rumah hewan yang terpisah-pisah menjadi satu bangunan yang tumbuh ke atas: [BUILDINGS.md](BUILDINGS.md), 4. 24 tanaman *(tetap)*, hari tumbuh dari Halcyon. **Ini alasan khusus tiap tanaman**, supaya memilih benih bukan soal harga saja.
 
 | Musim semi | Hari | Jual | Alasannya |
 |---|---|---|---|

@@ -1,27 +1,28 @@
 'use strict';
-// Sepuluh bangunan dan tingkatnya: terbeli kapan, ada yang baru tiap berapa hari, siapa membutuhkan siapa. Untuk docs/BUILD.md, 6. Jalankan: node docs/calc/buildings.js
+// Sepuluh bangunan, tingkatnya, dan ruangan custom: terbeli kapan, ada yang baru tiap berapa hari, siapa membutuhkan siapa. Untuk docs/BUILDINGS.md. Jalankan: node docs/calc/buildings.js
 // Harga usulan. Pendapatan dari FARM.md bagian 7, disambung datar sesudah hari 63.
 const INCOME = [[1, 60], [7, 235], [21, 595], [42, 1416], [63, 2179], [112, 2400]]; // prettier-ignore
 const SHARE = 0.55; // sisanya kapal, alat, bak, bibit, hadiah
 // nama: [[hari paling awal, harga], ...]; harga 0 = sudah ada atau dari cerita
 const B = {
-  Kitchen: [[3, 0], [9, 450], [24, 1100], [44, 2500], [80, 5500]],
-  Workshop: [[1, 0], [11, 500], [27, 1300], [50, 3000], [84, 5000]],
-  Greenhouse: [[1, 0], [18, 800], [40, 2200], [76, 4500]],
-  Library: [[1, 0], [15, 550], [36, 1500], [70, 3500]],
-  Bedroom: [[1, 0], [22, 900], [60, 3000]],
-  AnimalHouse: [[9, 500], [28, 1100], [33, 1200], [48, 1600]],
-  Wheel: [[8, 300], [20, 700], [32, 1400], [64, 3500]],
-  Hold: [[16, 900], [26, 1200], [46, 2500], [72, 4000]],
-  Stall: [[13, 350], [30, 1100], [52, 2700], [78, 4500]],
-  SeaRoom: [[38, 2400], [54, 2900], [68, 3700], [90, 5000]],
+  Kitchen: [[3, 0], [9, 450], [24, 1100], [44, 2400], [80, 4800]],
+  Workshop: [[1, 0], [11, 500], [27, 1200], [50, 2600], [84, 4600]],
+  Greenhouse: [[1, 0], [18, 700], [34, 1400], [54, 2800], [82, 4600]],
+  MapRoom: [[1, 0], [15, 500], [31, 1200], [52, 2500], [79, 4400]],
+  Bedroom: [[1, 0], [22, 700], [37, 1400], [58, 2600], [86, 4000]],
+  AnimalHouse: [[9, 500], [28, 1000], [35, 1200], [48, 1700], [74, 3400]],
+  Wheel: [[8, 300], [20, 600], [32, 1300], [57, 2600], [77, 4200]],
+  Hold: [[16, 800], [26, 1000], [42, 1900], [61, 2900], [83, 4600]],
+  Stall: [[13, 350], [30, 900], [45, 1800], [63, 3000], [81, 4600]],
+  SeaRoom: [[36, 1800], [47, 2100], [60, 2900], [73, 3700], [90, 5000]],
+  Custom: [[14, 500], [33, 900], [56, 1300], [71, 1700]],
 }; // prettier-ignore
 // siapa mengambil dari siapa (yang di kiri membutuhkan yang di kanan)
 const NEEDS = {
   Kitchen: ['Garden', 'AnimalHouse', 'Wheel', 'Hold'],
-  Workshop: ['Library', 'Garden'],
-  Greenhouse: ['Workshop', 'Library'],
-  Library: ['Stall', 'SeaRoom'],
+  Workshop: ['MapRoom', 'Garden'],
+  Greenhouse: ['Workshop', 'MapRoom'],
+  MapRoom: ['Stall', 'SeaRoom'],
   Bedroom: ['Workshop'],
   AnimalHouse: ['Garden', 'Wheel'],
   Wheel: ['Workshop'],
@@ -69,4 +70,11 @@ for (let w = 0; w < 18; w++) {
 }
 const used = {};
 for (const l of Object.values(NEEDS)) for (const n of l) used[n] = (used[n] || 0) + 1;
+/* muat berapa: ruangan biasa 5 petak, tangga 1, ruangan kecil 3 */
+for (const ext of [0, 1, 2]) {
+  const n = 11 + 3 * ext - 1,
+    big = Math.floor(n / 5),
+    small = Math.floor((n - big * 5) / 3);
+  console.log(`lambung ${n + 1} petak: tiap lantai ${big} ruangan biasa${small ? ` dan ${small} kecil` : ''}; tiga lantai ${big * 3}${small ? ` dan ${small * 3}` : ''}`);
+}
 console.log('dibutuhkan oleh berapa yang lain:', Object.keys(NEEDS).map(n => `${n} ${used[n] || 0}`).join(', ')); // prettier-ignore
