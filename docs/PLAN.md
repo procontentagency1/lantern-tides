@@ -582,6 +582,24 @@ Permintaan Ardy, 23 Desember 2026: sistem ala Community Center masih lemah, dan 
 
 **Lulus kalau** dua orang yang bermain sampai hari 15 menceritakan minggu yang berbeda. Dites: tiap halaman bisa selesai dengan tiap keahlian, simpanan lama tetap menghitung The Galley, dan tidak ada barang yang mustahil di musimnya.
 
+### 2b2. Tulang punggung dan alat 🔨
+
+**Arahnya disetujui Ardy 24 Desember 2026. Isi lembar ini menunggu persetujuannya.** Dasarnya di [DESIGN.md](DESIGN.md), 2b dan 7.11.
+
+**Tujuan:** pemain baru tahu alat apa yang ia punya, untuk apa, dan apa yang ia incar berikutnya, tanpa membaca bantuan.
+
+| Bagian | Isinya | Yang dinilai |
+|---|---|---|
+| **a. Alat dan barang terlihat** | Baris alat di atas sabuk, bayangan dengan petunjuk, gambar alat di tanda aksi, kartu alat dengan "Show me", "Found at" dan "Good for" di kartu barang. Tidak ada harga yang berubah | Orang yang belum pernah main menunjuk kapaknya dan tahu gunanya, tanpa ditolong |
+| **b. Tingkat 2** | Tembaga dari besi tua di Tobi, kapak dan kait tingkat 2, benda yang menolak lalu terbuka, kayu keras. Penyiram lebar dan joran Pell masuk ke sistem yang sama. Guna baru untuk bahan yang masih buntu | Pemain kembali ke tempat lama karena ingat ada yang belum terbuka |
+| **c. Tujuan besar** | Lambung pertama, lalu rakit kedua, dengan kayu keras dan tembaga | Uang tidak menumpuk lebih dari lima hari kerja |
+| **d. Gua kecil** | Sekitar 10 lantai di bawah Breakwater, beliung, tembaga dan besi. Lembarnya sendiri | "Satu lantai lagi" |
+
+- **Tidak termasuk:** senjata, cincin, tingkat 4 dan 5, cangkul, sabit, Bram.
+- **Simpanan lama:** `can: 2` dan joran Pell menjadi tingkat 2, tanpa kehilangan apa pun.
+- **Tes:** setiap alat terlihat dan bisa dijelaskan; "Show me" selalu menunjuk benda yang benar; tiap bahan punya tiga guna; simpanan lama terbuka; `node tests/play.js` sebelum dan sesudah.
+- **Belum dihitung:** harga, jumlah tembaga, dan harinya. Dihitung sebelum bagian b dibangun.
+
 ### 2c. Pacar sampai menikah
 
 Permintaan Ardy, 23 Desember 2026, dikerjakan setelah antrean sekarang. Rancangan: [PEOPLE.md](PEOPLE.md), "Pacar sampai menikah". Dibagi tiga: **2c1** adegan hati ke-4 sampai ke-8 untuk dua calon, **2c2** pacar dan jalan berdua, **2c3** lamaran, hari pernikahan, dan hidup serumah. Lembarnya ditulis setelah Ardy menjawab empat pertanyaan di sana.

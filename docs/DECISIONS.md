@@ -191,6 +191,9 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | Yang macet di rakit bisa ditarik lepas dengan tiga tarikan, bukan ditolak | Ardy mengeklik dan tidak terjadi apa-apa. Tiap sentuhan harus dijawab. Menunggu air pasang tetap lebih hemat tenaga |
 | Beberapa sentuhan di rakit dikerjakan berurutan | Sentuhan kedua dulu membatalkan yang pertama, padahal orang yang bersih-bersih mengeklik cepat |
 | Menyuruh teman ikut atau pulang juga lewat halaman Pets | Tanda setelah mengelus mudah terlewat. Halaman itu selalu ada |
+| Satu tulang punggung: hasil tiap kegiatan membesarkan kapal, dan kapal membawa ke bahan baru (24 Desember 2026) | Ardy setuju arahnya setelah dibandingkan dengan Stardew. Sistemnya sudah banyak, sambungannya lemah |
+| Alat: sedikit, mudah dipahami, lalu mendalam | Kata Ardy: cara memakainya sudah bagus, tetapi pemain hampir tidak bisa mengetahui, memahami, dan menggunakannya. Rinciannya masih usulan |
+| Warung, kru, kapal selam, cincin, dan sebagian besar senjata ditahan | Belum menguatkan tulang punggungnya |
 | Jam tes boleh berlari mendahului jam dinding (24 Desember 2026) | Permintaan Ardy: lebih cepat tanpa mengurangi mutu. Tiap gambar tetap dijalani, hanya tidak ditunggu. Yang menilai lukisan tetap memakai jam asli |
 | Tes dipilih dari peta fungsi, bukan dari nama berkas | `day.js` disentuh hampir semua tes, tapi satu fungsinya hanya oleh beberapa. Kalau ragu, semuanya dijalankan |
 | Pemilih tes diuji dengan 14 kerusakan sengaja | 10 ketahuan tes yang terpilih, 2 meminta semua tes, 2 memang belum punya tes dan sekarang punya (`tests/coins.test.js`) |
