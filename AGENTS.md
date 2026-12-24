@@ -20,6 +20,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | The floating field: neighbours, levels, places on the raft, arranging and decorating it | `docs/FIELD.md` (Indonesian), numbers from `docs/calc/field.js` | Ardy decides something, or a part is built |
 | Building freely: garden, animals, machines, home, boat, the Build screen | `docs/BUILD.md` (Indonesian), numbers from `docs/calc/build.js` and `docs/calc/flow.js` | Ardy decides something, or a part is built |
 | The ten buildings, their five levels, rooms of one's own, how large home can grow | `docs/BUILDINGS.md` (Indonesian), numbers from `docs/calc/buildings.js` and `docs/calc/economy.js` | Ardy decides something, or a level is built |
+| Ease of understanding: rules, what was tidied, the audit of what still confuses | `docs/CLARITY.md` (Indonesian) | Ardy decides something, or a test with a newcomer |
 | Seasons and weather: what each opens, the deck of weather, winter, the turn of a season | `docs/SEASONS.md` (Indonesian), numbers from `docs/calc/seasons.js` | Ardy decides something, or a part is built |
 | The Deep Cave: floors, the way down, ore and finds, creatures, what the house asks of it | `docs/CAVE.md` (Indonesian), numbers from `docs/calc/cave.js` | Ardy decides something, or a part is built |
 | The boat and the raft as one house: what places give and like, the Home screen, how upgrading works | `docs/HOUSE.md` (Indonesian, **rejected by Ardy**, only its audit still counts), numbers from `docs/calc/house.js` | Ardy decides something, or a part is built |

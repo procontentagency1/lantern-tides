@@ -6,6 +6,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| **Kincir tetap, hanya satu**, dengan tenaga yang dibagi; pembagiannya terlihat dan baru terasa di tingkat 3. **Semua cara upgrade tetap:** bangunan lima tingkat, ruangan custom (dibuka satu per satu), dan Refit dengan pilihan A atau B. Bigger, Better, New ditandai sudah diganti. Yang dirapikan hanya dokumennya ([CLARITY.md](CLARITY.md)) | Ardy, 24 Desember 2026: "jelasin dulu setiap fungsi dan cara kerjanya sebelum main hapus"; "Setuju, rapikan dokumennya" |
 | Rancang untuk pemain yang tidak membaca apa pun; paling banyak satu hal baru untuk dipelajari dalam sehari bermain ([LESSONS.md](LESSONS.md) K18) | Ardy, 24 Desember 2026: AI yang cerdas menganggap pemain secepat dirinya memahami game |
 | **Badai tidak pernah merusak apa pun**, dan **tanaman yang tidak sempat matang saat musim berganti menjadi kompos, benihnya kembali** ([SEASONS.md](SEASONS.md) 10) | Ardy, 24 Desember 2026: "Setuju dua-duanya". Yang hilang hanya waktu |
 | *(usulan saya)* Musim dan cuaca: enam cuaca tanpa yang buruk, jumlahnya pasti tiap musim, badai tidak merusak, tanaman yang tidak sempat matang mengembalikan benihnya ([SEASONS.md](SEASONS.md)) | Ardy, 24 Desember 2026: rencanakan musim dan cuaca di dokumen |
@@ -29,7 +30,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 | *(usulan saya)* Dinding bisa ditarik dan dibuka, dua ruangan bisa disatukan (bagian "tidak ada jenis ruangan" dibatalkan, lihat di atas) | Bebas, tetap mudah ditebak; sekarang ruangan hanya bisa dipindah |
 | *(usulan saya)* Rakit mendapat lantai atas, dan air mengalir dari tong lewat talang; penyiram bulat gaya Stardew tidak dipakai ([BUILD.md](BUILD.md), 1b dan 3) | Dari samping, bak hanya berjajar satu baris, jadi tidak ada yang bisa diutak-atik. Dicoba di gambar game asli: tetap terbaca |
 | *(usulan saya)* Bak tambahan 80 koin dan makin mahal, bukan 60 tetap | Dihitung: dengan 60, rakit penuh di hari 14 dan 18 ribu koin menganggur di hari 42 |
-| *(usulan saya)* Tiap ruangan adalah satu hobi dengan impiannya; upgrade hanya tiga macam: Bigger, Better, New ([BUILD.md](BUILD.md), 6b) | Ardy bertanya apakah tiap ruangan cukup dalam. Belum: bebas ditaruh, tetapi tidak ada yang dikejar di dalamnya |
+| *(diganti oleh lima tingkat di BUILDINGS.md)* Tiap ruangan adalah satu hobi dengan impiannya; upgrade hanya tiga macam: Bigger, Better, New ([BUILD.md](BUILD.md), 6b) | Ardy bertanya apakah tiap ruangan cukup dalam. Belum: bebas ditaruh, tetapi tidak ada yang dikejar di dalamnya |
 | **Membangun sesukamu:** rakit adalah lantai kosong, bak dan kandang ditaruh satu per satu, rumah dan kapal bertambah luas ([BUILD.md](BUILD.md)) | Ardy, 24 Desember 2026: "Iya itu maksud saya". Rincian dan angkanya usulan |
 | **Ditolak:** aturan memberi dan menyukai untuk kapal dan rakit ([HOUSE.md](HOUSE.md)) | Ardy, 24 Desember 2026: bonus antartetangga terasa seperti template dan tidak fleksibel. Yang ia minta: **leluasa mengotak-atik kebun, kapal, dan rumah utama sendiri**, seperti keseruan utama Stardew |
 | *(usulan lama saya, ditolak di atas)* Satu aturan untuk kapal dan rakit | Ardy membolehkan sistem lama dirombak. Lima belas pasangan yang harus dihafal adalah daftar, bukan kedalaman |

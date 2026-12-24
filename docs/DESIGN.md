@@ -277,7 +277,7 @@ Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada ya
 ### 7.4 Memodifikasi kapal
 
 - **Refit** adalah momen terbesar: satu untuk tiap logam. Mesin, lambung, dan tampilan kapal naik bersamaan dalam satu pagi.
-- **Tambahan saya: tiap Refit memberi satu pilihan dari dua keunggulan**, jadi kapal tiap pemain berbeda. Bisa diganti gratis di Tobi.
+- **Tiap Refit memberi satu pilihan dari dua keunggulan** (tetap, Ardy 24 Desember 2026: mirip pilihan profesi di keahlian Stardew), jadi kapal tiap pemain berbeda. Bisa diganti gratis di Tobi.
 
 | Refit | Pilihan A | Pilihan B |
 |---|---|---|
@@ -286,7 +286,7 @@ Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada ya
 | Perak | Peta menunjukkan kawanan ikan langka | Bijih terlihat dari pintu masuk lantai gua |
 | Emas | Panen terbaik lebih sering | Teman lebih sering berkunjung |
 
-- **Bersebelahan saling membantu.** Satu aturan ini berlaku untuk ruangan, rakit, dan tanaman.
+- ~~Bersebelahan saling membantu.~~ **Ditolak** Ardy, 24 Desember 2026 ([HOUSE.md](HOUSE.md)): bonus antartetangga terasa seperti template.
 - **Lambung dan rakit** menambah petak. Petak bebas, seret, dan tukar milik kita dipertahankan. Harus ada penopang, dan memindahkan selalu gratis.
 - **Paling besar: tiga lantai di atas air dan satu lantai di bawah air.**
 
@@ -308,7 +308,7 @@ Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada ya
 - Rakit lebih rendah dari geladak, jadi rumah perahu tetap jadi pusat perhatian.
 - Saat kamu berjalan di dermaga, rakit di depannya jadi tembus pandang supaya toko dan orang tidak tertutup.
 - Isi geladak: ladang, pohon buah, kandang, rak pengering. Garis air: tambak garam, perangkap, atau tanaman apung. Bawah air: tiram, rumput laut, kolam ikan, berang-berang, atau manatee.
-- Bagian yang cocok saling membantu, misalnya rumput laut mengisi pakan kambing. Selalu bonus, tidak pernah hukuman.
+- ~~Bagian yang cocok saling membantu.~~ **Ditolak**, sama dengan di atas. Yang menyambungkan sekarang adalah talang dan rantai yang kamu pasang sendiri ([BUILD.md](BUILD.md) 3b).
 - **Gaya kapal** (cat, bagian, dan bentuk) ada di 7.7.
 
 ### 7.5 Memodifikasi ruangan
@@ -339,7 +339,7 @@ Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada ya
 
 #### Tiga level tiap ruangan 🔨
 
-**Diusulkan diganti** oleh [BUILD.md](BUILD.md), 6b: *Bigger, Better, New*, dan tiap ruangan satu hobi. Dapur level 2 yang sudah dibangun tetap.
+**Diganti** oleh lima tingkat tiap bangunan di [BUILDINGS.md](BUILDINGS.md). *Bigger, Better, New* di [BUILD.md](BUILD.md) 6b juga sudah diganti. Dapur level 2 yang sudah dibangun tetap.
 
 Disetujui Ardy, 23 Desember 2026. Versi 2 pernah punya tiga tingkat yang hanya soal membayar Tobi, dan itu dihapus. Sekarang kembali dengan syarat aturan 7.2: tiap level mengubah cara bermain, dan bedanya terlihat.
 

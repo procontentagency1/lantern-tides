@@ -65,10 +65,10 @@ Dengan lantai atas, satu rakit muat sekitar 50 bak, bukan 28. **Lebih penting la
 - Taruh **tong air** di tempat tinggi. Awalnya diisi sendiri dengan ember, sekali untuk beberapa hari. Hujan juga mengisinya, setelah cuaca ada di game (sekarang belum; tongnya sendiri sudah ✅).
 - Sambung **talang** dari tong ke arah bak. Air berjalan di talang dan menetes ke bak di bawahnya, setiap pagi.
 - Talang harus lebih rendah dari tongnya. **Itu satu-satunya aturan, dan semua orang sudah tahu.**
-- Satu tong cukup untuk sejumlah bak. Kebun lebih besar butuh tong lebih besar, atau **kincir angin** yang memompa sendiri. Kapal yang berlayar kena angin, jadi kincirnya berputar.
+- Satu tong cukup untuk sejumlah bak. Kebun lebih besar butuh tong lebih besar, atau bangunan **Kincir** di bawah rakit ([BUILDINGS.md](BUILDINGS.md) 5) yang memompa sendiri. Kincirnya hanya satu; dokumen lama kadang menyebutnya kincir angin atau kincir air.
 - Air yang terlihat mengalir adalah hadiahnya. Pemain akan berdiri menontonnya.
 
-| Makin bagus | Talang bambu | Pipa tembaga | Kincir angin |
+| Makin bagus | Talang bambu | Pipa tembaga | Kincir |
 |---|---|---|---|
 | Yang berubah | Empat bak sekali sambung | Bisa bercabang dan naik ke lantai atas | Tong tidak pernah kosong |
 
@@ -97,7 +97,7 @@ Satu talang membawa air **dan** panen. Sayur matang yang di bawahnya ada talang 
 
 **Tidak pernah macet.** Yang tidak diterima satu panci lewat begitu saja ke bawah. Yang jatuh ke lantai tinggal diambil. Kesalahan menghasilkan pemandangan lucu, bukan kerugian.
 
-**Berlayar menguatkan rumah:** kincir air di bawah rakit berputar dua kali lebih cepat saat kapal jalan. Pergi berpetualang tidak menghentikan kebun, malah mempercepatnya.
+**Berlayar menguatkan rumah:** kincir di bawah rakit berputar dua kali lebih cepat saat kapal jalan. Pergi berpetualang tidak menghentikan kebun, malah mempercepatnya.
 
 **Lonceng angin** berbunyi saat dilewati, dan nadanya mengikuti tinggi tempatnya. Rumahmu bisa memainkan lagu.
 
@@ -165,7 +165,7 @@ Ruangan yang sekarang tetap ada; perpustakaan menjadi ruang peta, dan gudang men
 - **Ruangan custom:** datang kosong. Boleh diisi mesin, peti, bak, perabot, atau hewan kecil, dan boleh diberi nama sendiri. Yang naik adalah ruangannya: lebih lebar, dinding kaca, lantai setengah.
 - *(usulan saya)* **Batasnya:** keahlian khusus tetap milik bangunannya. Mesin dari bengkel boleh bekerja di ruangan custom, tetapi memasak hidangan tetap di dapur.
 
-Tempatnya sendiri ada lima macam:
+Tempatnya sendiri ada lima macam. **Ini catatan untuk perancang, bukan cara upgrade dan bukan aturan yang dihafal pemain:** sifatnya sudah jelas dari bentuknya.
 
 | Tempat | Sifatnya, yang sudah jelas dari bentuknya |
 |---|---|
@@ -265,6 +265,8 @@ Kesimpulan kami dari halaman wikinya dan dari pengalaman bermain secara umum, bu
 **Yang lemah di Stardew, dan jadi peluang kita:** rumahnya hanya diperbesar tiga kali. Kecuali dapur, ruangannya terutama untuk dihias. Kegiatan utamanya ada di luar.
 
 ### Tiga macam upgrade, dan hanya tiga
+
+> **Diganti** oleh lima tingkat tiap bangunan di [BUILDINGS.md](BUILDINGS.md) (Ardy, 24 Desember 2026). Tabel ini tinggal sebagai sejarah. Yang tetap berlaku hanya **ujiannya**, di bawah tabel.
 
 | | Artinya | Contoh | Caranya |
 |---|---|---|---|

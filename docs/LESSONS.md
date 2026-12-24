@@ -115,7 +115,7 @@ Enam pertanyaan. Sepuluh aturan lengkapnya di [DESIGN.md](DESIGN.md) 1b.
 3. **Pernahkah kita salah di sini?** Lihat bab 3.
 4. **Apa yang ikut berubah?** Bahan, barang, uang, waktu pagi, dan jadwal hal baru.
 5. **Bagaimana kita tahu ini berhasil?** Sebutkan yang akan terlihat saat dimainkan.
-6. **Bisakah orang yang tidak membaca apa pun memahaminya dalam satu menit, hanya dengan melihat dan mencoba?** Kalau perlu penjelasan, sederhanakan dulu. Paling banyak **satu hal baru yang harus dipelajari dalam sehari bermain**, dan yang rumit baru muncul saat pemain sudah membutuhkannya.
+6. ([CLARITY.md](CLARITY.md)) **Bisakah orang yang tidak membaca apa pun memahaminya dalam satu menit, hanya dengan melihat dan mencoba?** Kalau perlu penjelasan, sederhanakan dulu. Paling banyak **satu hal baru yang harus dipelajari dalam sehari bermain**, dan yang rumit baru muncul saat pemain sudah membutuhkannya.
 
 ## 5. Cara menambah
 

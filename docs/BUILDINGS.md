@@ -43,7 +43,7 @@ Permintaan Ardy: kotak kosong yang isinya terserah pemain, di samping bangunan j
 | Rasanya | Hangat | Terang, dekat kebun | Sejuk, atau berjendela laut |
 | Paling enak untuk | Tempat tinggal, ruang tamu, kamar kucing | Pabrik kecil yang disambung talang | Rak keju, kamar tidur di samping ikan |
 
-**Ditingkatkan sesukamu, tanpa urutan:**
+**Ditingkatkan sesukamu.** Semuanya gerakan yang dikenal dari dunia nyata, jadi tetap ada, tetapi **dibuka satu per satu** (Ardy, 24 Desember 2026): melebarkan dulu, lalu menyatukan, lantai setengah, dinding kaca, dan terakhir lubang talang, saat talang sudah dikenal.
 
 | Tambahan | Yang jadi bisa |
 |---|---|
@@ -184,7 +184,11 @@ Tempatnya di bawah rakit.
 | **4** | Pelan saat berlabuh | Layar angin: tetap kuat walau kapal diam |
 | **5** | Semua mesin berjalan bersamaan | **Jam besar:** kamu mengatur apa yang bergerak kapan. Malam hari ia menyalakan semua lampu rumahmu, satu per satu |
 
-**Yang membuatnya dalam:** tenaganya terbatas. Pompa, rantai, dan batu giling berbagi putaran yang sama, dan kamu melihatnya melambat. Tidak pernah berhenti, hanya lebih pelan.
+**Yang membuatnya dalam:** tenaganya terbatas. Pompa, rantai, dan batu giling berbagi putaran yang sama. Tidak pernah berhenti, hanya lebih pelan.
+
+- **Pembagiannya harus terlihat:** dari poros ada tali ke tiap mesin, dan tali yang berbagi berputar lebih pelan. Tanpa itu pemain hanya melihat semuanya melambat dan tidak tahu kenapa.
+- **Tingkat 1 dan 2 tenaganya selalu cukup.** Teka-teki membagi baru datang di tingkat 3, saat memang ada tiga mesin.
+- **Kincirnya hanya satu.** Nama kincir angin dan kincir air di dokumen lama berarti bangunan ini (Ardy, 24 Desember 2026).
 
 ### Lambung: mematangkan dan mengirim
 
