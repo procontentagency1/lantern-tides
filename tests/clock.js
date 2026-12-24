@@ -60,14 +60,6 @@ function install() {
         report(e);
       }
   }
-  /* nobody waits: as fast as the wall clock */
-  (function live() {
-    real.raf(live);
-    const t = real.now(),
-      gone = Math.min(t - last, 40); // a computer that is busy elsewhere is no reason for the world to leap: a tap would become a long press
-    last = t;
-    if (!hurry) step(gone);
-  })();
   /* run ahead until done() or for so many milliseconds of the game. The browser gets its turn every few milliseconds, so that pictures arrive */
   async function run(ms, done, show = true) {
     const end = now + ms,
@@ -113,9 +105,11 @@ function install() {
   }
   window.CLOCK = {
     heard,
+    touch: false, // between down and up of a tap the world holds its breath
     /* the test pressed something: wait until the page has felt it */
     async felt(k, n) {
       for (let i = 0; i < 120 && heard[k] <= n; i++) await new Promise(real.raf);
+      this.touch = false;
     },
     run,
     arrived,
@@ -141,5 +135,13 @@ function install() {
       return false;
     },
   };
+  /* nobody waits: as fast as the wall clock */
+  (function live() {
+    real.raf(live);
+    const t = real.now(),
+      gone = CLOCK.touch ? 1 : Math.min(t - last, 40); // a computer that is busy elsewhere is no reason for the world to leap, or for a tap to become a long press
+    last = t;
+    if (!hurry) step(gone);
+  })();
 }
 module.exports = { install };

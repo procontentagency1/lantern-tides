@@ -97,7 +97,7 @@ async function test(
       const feel = (o, name, k) => {
         const does = o[name].bind(o);
         o[name] = async (...a) => {
-          const n = await page.evaluate(k => CLOCK.heard[k], k);
+          const n = await page.evaluate(([k, t]) => ((CLOCK.touch = t), CLOCK.heard[k]), [k, name === 'tap' || name === 'click']); // prettier-ignore
           await does(...a);
           await page.evaluate(([k, n]) => window.CLOCK?.felt(k, n), [k, n]).catch(() => {}); // or the page is on its way to another
         };
@@ -271,7 +271,9 @@ function hands(page, device, ok, shot) {
           if (!e) why = 'is not there';
           else if (e.disabled) why = 'cannot be pressed';
           else {
-            e.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            /* under the foot of a page, or its head: scrolled on until it lies in the middle */
+            const block = why.startsWith('is covered') ? 'center' : 'nearest';
+            e.scrollIntoView({ block, inline: 'nearest' });
             const a = at();
             await CLOCK.arrived();
             const b = e.isConnected ? at() : [0, 0, 0, 0],
