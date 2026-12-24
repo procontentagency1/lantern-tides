@@ -215,10 +215,30 @@ node tests/speed.js ../old     not a test: what a frame costs, beside another ve
 - **`tests/map.json` is written by every whole run that passes** with `js/` committed: which test comes through which function. Commit it with the change. Tables of numbers have no function that tells who reads them: `TABLES` in `tests/pick.js` says it by hand, so a new table needs a row there.
 - Settle before you tap: the camera moves after most actions (`t.settle()`, `t.idle()`). The very first tap of a voyage only brings the camera in.
 
+## Who builds, who checks
+
+Ardy, 25 December 2026: quality matters more than speed, and this runs by itself, without asking him each time. **Hard decisions are made by the strongest model at hand (now Opus); a lighter one (now Sonnet) builds what they say.**
+
+1. **A sheet before every stage.** The stronger model writes it in `docs/PLAN.md` before the stage starts: what the player sees and touches, in order; the words on the screen; what must not change; cases for the tests; what counts as good. A builder who has to guess about taste, or finds the sheet wrong, asks the checker, not Ardy, and writes the answer into the sheet.
+2. **A check before `main`.** A small stage (A) is checked once, at its end, as a whole; a large one (B, C, and what is as large) after every release, because its parts stand on each other (Ardy, 25 December 2026). The builder pushes the release to its own branch and gives the checker: branch and commit, test results as they are, pictures (phone, small phone, PC; day and night; before and after), what differs from the sheet, what was not checked. The checker runs or reads the tests, **looks at the pictures**, reads the change beside the sheet, and answers "passed" or a list of what to repair. **Without "passed", nothing goes to `main`.** Passed: the builder pushes at once, without waiting for Ardy. While waiting, the builder may prepare the next release.
+3. **Whoever built it does not check it.**
+4. **One feature, one release.** Two large things in one sheet are two releases.
+5. **One example first** for pictures of a new kind: Ardy judges it, then the others follow it.
+6. **Built by the stronger model as well:** movement of the body, the flow of water and goods, how a blow feels in the cave, and saves. Their cases in the sheet become tests before the code.
+7. **At the end of a stage Ardy plays it on the phone,** about ten minutes. Give him three things to try, and one question.
+
+**What we decide without asking** (Ardy, 25 December 2026: "langsung saya percayain sama kamu", and the same for dialogue and characters): prices, names of creatures, what The Deep holds, the style of pictures, which model builds what, lines and the depth of people, small repairs. Write each in `docs/DECISIONS.md` with its reason and tell Ardy at the end of the stage; he may change any of it. Within a stage nothing is asked; it runs until it is live.
+
+**Where we still stop:**
+- **after every stage:** it goes live, Ardy plays it, and the next one starts only when Ardy says "mulai" (Ardy, 25 December 2026: "tiap tahap selesai dipush dulu saya biar coba dulu bro di live gamenya")
+- marriage, and every line or thing that touches faith: always ask
+- once inside stage B, after B1 (the free garden), for Ardy to try it on the phone; and the whole first spring is judged after stage C with D1 and D2. We can check that the game is right, not that it is fun
+- when Ardy says stop. And nothing agreed with Ardy is cut without explaining it first
+
 ## Git and publishing
 
 - `main` is what players get: GitHub Pages publishes it after each push (`.github/workflows/pages.yml`), only what `site/build.js` copies (the game and `lab/`), with a service worker that keeps it on the device. Finished, tested work only.
-- **Ardy, 25 December 2026: every finished release of the stage he started goes to `main` at once,** after the tests its size asks for (`docs/ROADMAP.md`, 2). Work that belongs to no started stage: push only when Ardy says so. (He has, on 23 December 2026, for the stages of the night plan in `HANDOFF.md`, each after the tests its size asks for, see Tests; a stage means the whole suite.) Short English subject lines, one subject per commit, `CHANGELOG.md` in the same commit.
+- **Ardy, 25 December 2026: every finished release of the stage he started goes to `main` at once,** after the tests its size asks for and the check above (`docs/ROADMAP.md`, 2). Work that belongs to no started stage: push only when Ardy says so. (He has, on 23 December 2026, for the stages of the night plan in `HANDOFF.md`, each after the tests its size asks for, see Tests; a stage means the whole suite.) Short English subject lines, one subject per commit, `CHANGELOG.md` in the same commit.
 - Never commit saves, personal details, keys, or `tests/out/`.
 - GitHub is the home of the game. The repository is public. The Claude artifact was only a preview.
 

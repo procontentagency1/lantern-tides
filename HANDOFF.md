@@ -6,6 +6,8 @@
 
 ## Now
 
+- **25 December 2026: a stronger model writes the sheets and checks every release before `main`** (`AGENTS.md`, "Who builds, who checks"). The sheet of stage B is written (`docs/PLAN.md`, "Tahap B"); stage B waits until Ardy has played stage A live and says "mulai", and stops once after B1.
+- **25 December 2026: Ardy trusts us with prices, names, The Deep, pictures, dialogue, and the depth of people.** Decide, write it down, report at the end of the stage. Marriage and faith still wait for Ardy (`AGENTS.md`, "Who builds, who checks"). This replaces "Ardy decides prices" below. Every stage goes live and then stops until Ardy has played it and says "mulai".
 - **25 December 2026, plan only: storage, the first jar, star prices** (agreed by Ardy). Fridge with the first kitchen and one button that stows what matches: C0 (`docs/SYSTEMS.md` 7a). The first jar on day 13, from Rosa: C4 (`docs/SYSTEMS.md` 7, counted by `docs/calc/jar.js`). Stars sell for +10, +20, +40 %.
 - **25 December 2026, plan only: every building level opens one slot for its outside** (Ardy’s idea, agreed): colour, roof and chimney, windows and door, ornament; level 1 is faded but still beautiful. `docs/CUSTOMIZE.md` 8b. The kitchen comes first, sandbox only (C8), and Ardy judges it before the other buildings (E4).
 - **25 December 2026: Ardy started stage A** (A0, A1, A2, A3; `docs/ROADMAP.md` 4, sheets in `docs/PLAN.md`). Stage 0 is skipped at his wish. Each release goes to `main` once its tests pass. **This replaces every "waits for mulai" below, for stage A only.** Next: A0, then A1.
@@ -136,7 +138,7 @@ Prompts Ardy can paste into any AI:
 
 - Writes casual Indonesian, often from the phone, often with a screenshot. Several short messages can belong to one thought.
 - Looks closely. Has caught a neck, a shoulder, a nodding head, and leaves that grew from nothing. Look for such things first: does every part join something? Does it move like a body?
-- **Nothing of the new plans is built until Ardy says "mulai"** (again on 24 December 2026: only document).
+- **Every stage goes live, then waits until Ardy has played it and says "mulai"** (25 December 2026). Within a stage: no questions, except the one stop after B1.
 - **When Ardy compares with Stardew, they mean the whole newest plan**, not the game as it is. Read `docs/LESSONS.md` before proposing or comparing.
 - Prefers one honest number or picture over a promise. Wants to know what was not checked.
 - Asks for ideas "dulu" when nothing should be changed yet.
@@ -148,8 +150,6 @@ Prompts Ardy can paste into any AI:
 | Question | Blocks |
 |---|---|
 | ~~Puffhen with coop for 350~~ (decided: 350, `docs/ECONOMY.md` 3.2). Tobi sells two scrap a day at most? Small weeds on the raft each morning? (`docs/BACKBONE.md`, 13) | 2b2, from step b on |
-| The Long Dark 15 years ago instead of 40, so that Tobi is about 35? (`docs/PEOPLE.md` 8) | F2 |
-| What do outside parts cost at Tobi’s? Proposal once the kitchen sample is judged (`docs/CUSTOMIZE.md` 8b) | E4 |
 | Are the six ways to live right? (`docs/VARIETY.md`, 12) | 2b2, step d |
 | A small gift from where one spends the night? (`docs/FIELD.md`, 3) | Nothing now |
 | Is the toy `lab/flow.html` fun? What feels wrong? Then: the free garden in the sandbox (`docs/BUILDINGS.md`, 8) | 2b2 |

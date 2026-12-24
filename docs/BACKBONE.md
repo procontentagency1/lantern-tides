@@ -52,7 +52,7 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 | 8 | **Kincir** dengan satu tong dan tiga talang: mengurus tiga bak, sisanya masih disiram tangan | Ya |
 | 9 | Hujan pertama: mengisi tong yang baru dipasang. Rosa memanggilmu berteduh, dan **rumah teh** terbuka ([FOOD.md](FOOD.md) 4) | Tidak |
 | 10 | **Puffhen.** Ini juga rumah hewan tingkat 1; dulu tertulis dua kali dengan hari berbeda | Ya |
-| 11 | Lomba mancing | Tidak, memancing sudah dikenal |
+| 11 | Lomba mancing. **Tali kelp dan kerang** bisa digantung di bawah rakit | Tidak, memancing sudah dikenal, dan talinya cukup ditarik |
 | 12 | **Kapak tembaga** | Ya |
 | 13 | Angin pertama. Malam teh pertama, dan Rosa memberi **stoples selai** ([SYSTEMS.md](SYSTEMS.md) 7) | Tidak, cara pakainya sama dengan pengaduk hari 10 |
 | 14 | Flower Festival saja | Festival |

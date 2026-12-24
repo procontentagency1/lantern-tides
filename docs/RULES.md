@@ -129,7 +129,7 @@ Seperti Stardew: tiap toko adalah pekerjaan yang sudah dikenal (Ardy, 24 Desembe
 
 Rumah topiknya: [ECONOMY.md](ECONOMY.md).
 
-1. **Harga di game tidak diubah tanpa kata Ardy.**
+1. **Tiap perubahan harga punya hitungan, dicatat, dan dilaporkan ke Ardy** (sejak 25 Desember 2026 kita yang memutuskan).
 2. **Pengali kecil, dan tiap langkah punya tempat terbatas** ([BUILDINGS.md](BUILDINGS.md) 6b).
 3. **Tiap batas harga ditunjukkan seperti harga ikan sekarang:** seseorang mengatakannya sekali, terlihat di bendanya, dan ada tulisan kecil atau panah di samping harga ([CLARITY.md](CLARITY.md) 3.4).
 4. **Tiap tempat punya keluarga bahannya sendiri:** gua memberi batu, logam, dan permata; laut memberi ikan, kerang, mutiara, karang, dan kaca laut ([SEA.md](SEA.md) 1).

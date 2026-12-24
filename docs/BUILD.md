@@ -366,7 +366,7 @@ Tidak ada langkah yang disuruh. Tiap langkah lahir dari yang sebelumnya.
 
 Usul Ardy, dan **ini kemungkinan pembeda kita yang paling kuat**: rumah yang sebagian ada di dalam laut. Tiga tempat, dari yang paling awal didapat:
 
-**1. Bawah rakit (minggu pertama).** Masih berupa tempat bekerja, dilihat dari samping: tali kelp dan kerang, kincir air, jaring, rantai naik. Nanti taman karang, dan lampu yang mengundang ikan malam.
+**1. Bawah rakit (sekitar hari 11).** Kelp, kerang, dan rantai di tahap B; tiram, jaring, taman karang, dan lampu di tahap G ([ROADMAP.md](ROADMAP.md) 4, [PLAN.md](PLAN.md) B2c). Masih berupa tempat bekerja, dilihat dari samping: tali kelp dan kerang, kincir air, jaring, rantai naik. Nanti taman karang, dan lampu yang mengundang ikan malam.
 
 **2. Lambung (sekitar hari 20).** Turun tangga dari geladak. Sejuk dan gelap: panci, peti, rak keju, jamur, dan ruang mesin yang poros kincirnya terlihat berputar. Barang dari rakit masuk lewat lubang bulat di dindingnya.
 

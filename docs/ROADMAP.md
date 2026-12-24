@@ -4,7 +4,7 @@
 
 Ditulis untuk AI yang membangun, dan bisa dibaca Ardy. Isi tiap sistem ada di dokumen rumahnya; di sini hanya **urutan, ukuran, dan kapan boleh lanjut**. Urutan lama di dokumen lain (bagian 9) sekarang menjadi langkah rinci di dalam tahap di bawah.
 
-**Tahap A dimulai 25 Desember 2026.** Tahap berikutnya dibangun sesudah Ardy berkata "mulai" untuk tahap itu.
+**Tahap A dimulai 25 Desember 2026.** **Tiap tahap naik ke game live, lalu berhenti sampai Ardy mencobanya dan bilang "mulai" untuk tahap berikutnya** (Ardy, 25 Desember 2026). Di dalam satu tahap semuanya dikerjakan penuh tanpa bertanya; hanya tahap B berhenti sekali di tengah, sesudah B1.
 
 ## 1. Apa itu versi 1
 
@@ -27,15 +27,15 @@ Versi 1 selesai kalau semua ini benar, dimainkan di HP Ardy:
 Sama untuk semua tahap. Ini memperjelas [PLAN.md](PLAN.md), "Cara kerja".
 
 1. **Baca dulu:** [AGENTS.md](../AGENTS.md), [RULES.md](RULES.md), [LESSONS.md](LESSONS.md) 4, dan dokumen rumah sistemnya.
-2. **Tulis lembar rilis di [PLAN.md](PLAN.md)**: isi, yang tidak termasuk, kalimat game, tes, dan "lulus kalau". Ceritakan ke Ardy dengan bahasa biasa. **Ardy setuju, baru dibangun.**
+2. **Tulis lembar rilis di [PLAN.md](PLAN.md)**: isi, yang tidak termasuk, kalimat game, tes, dan "lulus kalau". **Ditulis model yang lebih kuat sebelum tahapnya dimulai** ([AGENTS.md](../AGENTS.md), "Who builds, who checks"). Rilis-rilisnya tidak ditanyakan satu per satu.
 3. **Sandbox dulu** (`?sandbox`) untuk yang baru dan besar.
 4. **Paling banyak satu hal besar baru per rilis.** Rilis kecil lebih baik daripada rilis besar.
 5. **Tes:** `node tests/run.js changed`, lalu `node tests/run.js` sebelum naik. Tes baru untuk yang baru. Simpanan lama dibuka di tiap rilis.
 6. **Dokumen ikut diperbarui** di rilis yang sama: rumah sistemnya, [OVERVIEW.md](OVERVIEW.md) kalau besar, dan status di bagian 4 di bawah.
-7. **Tiap rilis yang lulus tes langsung naik ke `main`** (Ardy, 25 Desember 2026: "semua wajib langsung dipush ke main"). Dibangun di cabang, dites sesuai ukurannya ([AGENTS.md](../AGENTS.md), "Tests"), lalu dinaikkan. Harga baru dan kalimat yang menyentuh agama tetap menunggu Ardy.
+7. **Tiap rilis yang lulus tes langsung naik ke `main`** (Ardy, 25 Desember 2026: "semua wajib langsung dipush ke main"). Dibangun di cabang, dites sesuai ukurannya ([AGENTS.md](../AGENTS.md), "Tests"), **diperiksa model yang lebih kuat** (tahap kecil seperti A sekali di akhir, tahap besar tiap rilis), lalu dinaikkan. Pernikahan dan hal yang menyentuh agama tetap menunggu Ardy.
 8. **Selesai artinya Ardy sudah memainkannya di HP** dan menjawab "lulus kalau".
-9. **Harga dan keseimbangan di game tidak diubah tanpa kata Ardy.** Angka baru diusulkan bersama hitungannya.
-10. **Kalimat warga:** sepuluh contoh per orang dinilai Ardy dulu, lalu sisanya ditulis dan diperiksa skrip. Kalimat yang menyentuh agama selalu dinilai Ardy.
+9. **Harga dan keseimbangan diputuskan model yang lebih kuat, dengan hitungannya,** dicatat di [DECISIONS.md](DECISIONS.md), dan dilaporkan ke Ardy di akhir tahap. Ardy boleh mengubahnya kapan saja.
+10. **Kalimat warga dan pendalaman tokoh** dipercayakan ke kita: ditulis model yang lebih kuat, diperiksa skrip, dan sepuluh contoh per orang ditunjukkan ke Ardy tanpa menunggu. Kalimat yang menyentuh agama selalu dinilai Ardy.
 
 11. **Garis besar dulu, detail saat dikerjakan** (Ardy, 25 Desember 2026). Harga, kalimat, resep, dan isi kecil ditulis AI tepat saat tahapnya dimulai, bukan sekarang.
 
@@ -82,11 +82,14 @@ Semua yang sudah ada menjadi mudah dipahami, sebelum ada yang baru.
 
 ### Tahap B. Rumah yang ditata sendiri · L
 
+**Lembar kerjanya sudah ditulis:** [PLAN.md](PLAN.md), "Tahap B". Di sana dipecah menjadi delapan rilis kecil. **⚑ Berhenti sekali sesudah B1:** Ardy mencoba kebun bebas di HP.
+
 | Rilis | Isinya | Dokumen | Lulus kalau |
 |---|---|---|---|
 | B1 | Kebun bebas, lantai atas, tombol Build, di sandbox. Mainannya sudah ada: `lab/flow.html` | [BUILDINGS.md](BUILDINGS.md) 8, langkah 1 | Ardy merombaknya lagi tanpa disuruh |
 | B2 | **Kincir** 1 dan 2, tong, talang, panen jatuh ke talang. Empat tahap jatuh, mengapung, naik | [BUILD.md](BUILD.md) 3b | Satu orang lain paham tanpa dijelaskan |
 | B3 | Ruangan custom di rakit, dengan lubang talang | [BUILDINGS.md](BUILDINGS.md) 2 | Ia memberinya nama |
+| B2c | **Bawah rakit:** tali kelp dan tali kerang, dan rantai naik yang mengangkatnya | [BUILD.md](BUILD.md) 6d | Ia membuka bawah rakit lagi besoknya |
 | B4 | Naik ke game sungguhan, simpanan lama pindah dengan aman | [BUILDINGS.md](BUILDINGS.md) 6b | Tidak ada simpanan yang rusak |
 
 ### Tahap C. Musim semi yang utuh · L
@@ -107,7 +110,7 @@ Mengikuti kalender di [BACKBONE.md](BACKBONE.md) 2, hari demi hari.
 
 **⚑ Titik tinjau terbesar: akhir tahap C bersama D1 dan D2,** karena gua dibuka hari 17 dan musim semi tanpanya belum utuh. Ardy dan satu pemain baru memainkan musim semi pertama, 21 hari. **Kalau belum nagih, berhenti dan perbaiki di sini.** Tahap berikutnya memakai pola yang sama, jadi kesalahannya akan terulang ([LESSONS.md](LESSONS.md), K10 dan K11).
 
-**C0 dikerjakan paling dulu di tahap ini.** **Butuh keputusan Ardy sebelum E4:** apakah contoh dapur di C8 sudah pas, dan harga bagian yang dibeli di Tobi.
+**C0 dikerjakan paling dulu di tahap ini.** **Ditunjukkan ke Ardy sebelum E4:** contoh dapur di C8. Harga bagian yang dibeli di Tobi kita putuskan lalu laporkan.
 
 ### Tahap D. Gua Dalam · M
 
@@ -117,7 +120,7 @@ Mengikuti kalender di [BACKBONE.md](BACKBONE.md) 2, hari demi hari.
 | D2 | Lima lantai: tembaga, batu, arang, tungku, lift, dua makhluk, harpun. Bram dan lampu | [CAVE.md](CAVE.md) 10.2 | "Satu lantai lagi" |
 | D3 | Sepuluh lantai: Old Barnacle, permata, Knockstone | [CAVE.md](CAVE.md) 10.3 | Sebuah bangunan membuatnya ingin turun |
 
-Gua dibuka hari 17. **Butuh keputusan Ardy:** nama makhluk.
+Gua dibuka hari 17. Nama makhluk kita putuskan lalu laporkan.
 
 ### Tahap E. Rumah tumbuh dan uang naik tangga · L
 
@@ -130,7 +133,7 @@ Gua dibuka hari 17. **Butuh keputusan Ardy:** nama makhluk.
 | E5 | **Museum**, 12 benda pertama. Keahlian Crafting | [VARIETY.md](VARIETY.md) 7 | Ia membuka laci Edda sebelum menjual temuannya |
 | E6 | **Hitung ulang** dengan `tests/play.js` dan `docs/calc/`: empat kartu jalan, uang menganggur, aturan seperempat per tanaman | [ECONOMY.md](ECONOMY.md) 3 | Semua batas lolos |
 
-**Butuh keputusan Ardy:** setiap perubahan harga dari E6.
+Perubahan harga dari E6 kita putuskan dengan hitungannya, lalu laporkan.
 
 ### Tahap F. Orang pelabuhan dan Breakwater lebih dalam · L
 
@@ -148,6 +151,7 @@ Gua dibuka hari 17. **Butuh keputusan Ardy:** nama makhluk.
 | G0 | ✅ **Kalender musim panas** sudah ditulis dan disetujui Ardy, 25 Desember 2026. Diperiksa lagi sesudah titik tinjau musim semi | [BACKBONE.md](BACKBONE.md) 2 | – |
 | G1 | Pergantian musim, delapan tanaman, kabut, badai, empat bahan liar dan sepuluh masakan, festival musim panas | [SEASONS.md](SEASONS.md) 9.4 | Pagi pertamanya terasa seperti hadiah |
 | G2 | **Titik selam dangkal**: karang di mulut pelabuhan, lalu celah kepiting di Breakwater. Tiram dan mutiara | [SEA.md](SEA.md) 3 | Ia menyelam lagi besoknya |
+| G2b | **Bawah rakit, bagian kedua:** tiram di tali (bibitnya dari menyelam), jaring, taman karang, dan lampu yang mengundang ikan malam. Dipecah menjadi rilis kecil saat lembarnya ditulis | [BUILD.md](BUILD.md) 6d, [SEA.md](SEA.md) | Ia menurunkan lampu hanya untuk melihat siapa yang datang |
 | G3 | **Fernwick**: enam orang, studio kaca, teras teh, padang lamun, suar kedua | [REGIONS.md](REGIONS.md) 3 | Ia ingin kembali ke Fernwick |
 | G4 | Ruang laut 1 dan 2 (sekitar hari 46, awal gugur), pulau kabut Coral Mesas | [BUILDINGS.md](BUILDINGS.md) 5, [REGIONS.md](REGIONS.md) 4 | Ia turun hanya untuk melihat |
 | G5 | Menghias, bagian kedua: lukisan | [CUSTOMIZE.md](CUSTOMIZE.md) 11 | Ia mencari dinding lagi |
@@ -173,7 +177,7 @@ Dikerjakan sesudah tahap F, kapan saja sebelum tahap K. **Tidak dimulai sebelum 
 | I4 | **The Deep** dengan Teacup, perak, **torpedo** | [CAVE.md](CAVE.md) 10.5 | "Sekali lagi, tadi hampir sampai" |
 | I5 | Bangunan tingkat 3 untuk semuanya, suar ketiga, anak tangga 3: barang langka | [BUILDINGS.md](BUILDINGS.md) 8.8 | – |
 
-**Butuh keputusan Ardy:** isi The Deep.
+Isi The Deep kita putuskan lalu laporkan.
 
 ### Tahap J. Musim dingin dan akhir cerita · L
 
@@ -221,7 +225,7 @@ Dikerjakan sesudah tahap F, kapan saja sebelum tahap K. **Tidak dimulai sebelum 
 | Sesudah | Pertanyaannya | Kalau "tidak" |
 |---|---|---|
 | **0** | **Apakah tiga percobaan kecil itu membuatmu ingin mengulang?** | Rancangannya diubah sebelum ada yang dibangun besar |
-| B1 | Apakah menata kebun seru? | Perbaiki B sebelum C |
+| **B1** | **Apakah menata kebun seru?** Ardy mencobanya di HP | Rasa menggesernya diperbaiki sebelum B2 |
 | **C, D1, D2** | **Apakah musim semi pertama nagih?** | **Berhenti. Perbaiki sampai iya** |
 | D1 | Apakah satu lantai gua seru? | Makhluk dan hadiah tidak akan memperbaikinya |
 | F2 | Apakah kalimatnya terasa hidup? | Tulis ulang wataknya dulu |
@@ -233,13 +237,10 @@ Dikerjakan sesudah tahap F, kapan saja sebelum tahap K. **Tidak dimulai sebelum 
 | Keputusan | Dibutuhkan sebelum |
 |---|---|
 | ~~Harga sea pea, Cook dibanding Grower, harga Puffhen~~ | ✔ Diputuskan 24 Desember 2026 ([ECONOMY.md](ECONOMY.md) 3.2, 3.4, 3.6) |
-| Nama makhluk gua | D2 |
-| Umur The Long Dark, 15 tahun lalu ([DESIGN.md](DESIGN.md) 8) | F2 |
-| Kalender gugur dan dingin (AI menulis, Ardy menyetujui). Musim panas selesai | I0, J0 |
 | Empat pertanyaan romansa | H1 |
-| Isi The Deep | I4 |
-| Tobi dua besi tua sehari, hadiah dari tempat tidur, harga ranjang | Saat bagiannya dirancang |
 | Setiap kalimat tentang agama | Setiap kali |
+
+**Yang lain dipercayakan ke kita** (25 Desember 2026): nama makhluk, isi The Deep, kalender gugur dan dingin, harga, umur The Long Dark, dialog, dan pendalaman tokoh. Diputuskan saat bagiannya dirancang, dicatat, lalu dilaporkan.
 
 ## 8. Di luar versi 1
 
