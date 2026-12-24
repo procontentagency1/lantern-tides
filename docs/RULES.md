@@ -7,6 +7,17 @@
 - Rencana yang sudah tidak berlaku ada di [DECISIONS.md](DECISIONS.md), bagian pertama.
 - Sebelum mengusulkan apa pun, jawab enam pertanyaan di [LESSONS.md](LESSONS.md) 4.
 
+## A0. Untuk siapa
+
+**Orang yang pernah dan suka bermain Stardew** (Ardy, 25 Desember 2026).
+
+1. **Yang sama dengan Stardew tidak diajarkan panjang.** Menyiram, memanen, menjual, memberi hadiah, dan tidur cukup satu kalimat, dan bekerja seperti yang mereka duga.
+2. **Yang berbeda ditunjukkan, dan sejak awal.** Dalam sepuluh menit pertama pemain sudah melihat yang tidak ada di Stardew: **rumahnya ikut berlayar**, dan yang ditatanya ada di atas air.
+3. **Mereka datang membawa kebiasaan.** Kalau kebiasaan itu salah di sini, misalnya menanam satu jenis terus, dunianya memberi tahu dengan lembut, bukan menghukum.
+4. **Mereka membandingkan.** Yang menjadi keluhan pemain Stardew, seperti uang tanpa guna, kesukaan orang yang harus dicari di wiki, dan sahabat yang tidak berubah lagi, harus jelas lebih baik.
+5. **Mereka tetap tidak membaca petunjuk.** Bagian C tetap berlaku: suka Stardew tidak berarti tahu air surut, talang, atau halaman suar.
+6. **Tidak pernah meniru** nama, kalimat, atau gambarnya. Yang dibawa rasanya.
+
 ## A. Tujuan dan rasa
 
 1. **Seseru dan senagih Stardew, tetapi cozy.** Ujian tiap ide: apakah ini membuat pemain ingin main satu hari lagi? ([DESIGN.md](DESIGN.md) 1)

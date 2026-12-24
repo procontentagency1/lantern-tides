@@ -60,7 +60,7 @@ Ukuran: **S** satu rilis kecil, **M** dua sampai tiga rilis, **L** empat rilis a
 | **0b** | **Satu lantai gua** dengan satu godaan (isi D1) | Apakah kamu turun lagi? | Gua dikecilkan menjadi tempat mengambil bahan saja |
 | **0c** | **Tiga malam berturut-turut** dengan sesuatu yang hampir selesai: tanaman, pekerjaan Tobi, dan satu upgrade yang kurang sedikit | Di malam ketiga, apakah kamu menekan "satu hari lagi"? | Ini yang terpenting. Berhenti dan perbaiki sebelum apa pun |
 
-Yang lulus dipakai lagi di tahapnya, jadi bukan kerja dua kali. Urutannya: 0a, 0c, 0b.
+Yang lulus dipakai lagi di tahapnya, jadi bukan kerja dua kali. Urutannya: 0a, 0c, 0b. Alat kerja A0 di bawah boleh dikerjakan bersamaan. **0c dicoba juga oleh satu penyuka Stardew selain Ardy.**
 
 ### Tahap A. Terlihat dan jelas · M
 
@@ -68,11 +68,13 @@ Semua yang sudah ada menjadi mudah dipahami, sebelum ada yang baru.
 
 | Rilis | Isinya | Dokumen | Lulus kalau |
 |---|---|---|---|
-| A1 | Baris alat, kartu barang dengan "Found at", "Good for", "Show me" | [BACKBONE.md](BACKBONE.md) 12a | Orang yang belum pernah main tahu guna kapaknya |
+| A1 | Baris alat, kartu barang dengan "Found at", "Good for", "Show me" | [BACKBONE.md](BACKBONE.md) 12a | Penyuka Stardew yang baru membuka game ini tahu apa yang bisa dibuka kapaknya |
 | A2 | Satu kalimat tugas dari tiap orang, tas pindah ke Marisol, kartu barang menyebut tempat membeli | [RULES.md](RULES.md), siapa mengurus apa | Pemain tahu ke mana membeli apa tanpa bertanya |
 | A3 | Pasar kenyang terlihat untuk semua hasil kebun, seperti ikan | [ECONOMY.md](ECONOMY.md) 4 | "Apa yang paling laku hari ini?" terjawab dari label harga |
 
 **Sudah diputuskan untuk A3** ([ECONOMY.md](ECONOMY.md) 3.2, 3.4, 3.6): Puffhen dan kandang 350, harga sea pea tetap dengan pasar kenyang untuk hasil kebun, Cook dan Grower digeser ke tengah. Diperiksa dengan `node tests/play.js` sebelum naik.
+
+**A0, alat kerja, sebelum A1:** bangku animasi dengan pemeriksa badan, dan **pemain manusiawi** untuk simulasi: orang yang pernah main Stardew tetapi baru membuka game ini. Lembarnya di [PLAN.md](PLAN.md), "A0". Isinya disetujui Ardy, 24 Desember 2026; belum dibangun, dan tidak mengubah apa pun di game. Pemain manusiawi harus selesai sebelum A3, bangku animasi sebelum B.
 
 ### Tahap B. Rumah yang ditata sendiri · L
 
@@ -190,14 +192,14 @@ Dikerjakan sesudah tahap F, kapan saja sebelum tahap K. **Tidak dimulai sebelum 
 | Rilis | Isinya |
 |---|---|
 | L1 | **Satu tahun penuh dimainkan otomatis** dengan `tests/play.js`, dua tahun dengan `docs/calc/`, dan angkanya dicocokkan |
-| L2 | **Uji pemain baru**: satu orang yang belum pernah main memainkan minggu pertama tanpa dibantu ([CLARITY.md](CLARITY.md) 5) |
+| L2 | **Uji pemain baru**: satu penyuka Stardew yang belum pernah melihat game ini memainkan minggu pertama tanpa dibantu ([CLARITY.md](CLARITY.md) 5) |
 | L3 | Kelancaran di HP, ukuran unduhan, simpanan lama dari semua versi |
 | L4 | Gambar, suara, dan musik dipoles; daftar nama pembuat |
 | L5 | Semua dokumen dirapikan untuk versi 1; [OVERVIEW.md](OVERVIEW.md) tanpa tanda "rencana" |
 
 ## 5. Sepanjang jalan, di tiap tahap
 
-- **Satu pemain baru di akhir tiap tahap,** mulai dari A: tiga tugas, lima menit, tanpa dibantu ([CLARITY.md](CLARITY.md) 5). Tidak menunggu tahap L.
+- **Satu pemain baru di akhir tiap tahap,** mulai dari A, **yang suka Stardew dan belum pernah melihat game ini** ([RULES.md](RULES.md) A0): tiga tugas, lima menit, tanpa dibantu ([CLARITY.md](CLARITY.md) 5). Tidak menunggu tahap L.
 - **Bahan liar dan masakan:** empat bahan dan sekitar delapan masakan tiap musim ([FOOD.md](FOOD.md) 5).
 - **Yang tidak punya rilis sendiri:** kejutan (dua atau tiga tiap tahap), catatan rahasia (dengan wilayahnya), pet (satu tiap musim), penumpang (dengan orangnya di F, G, I, J), Exploring (I3), Refit (Tembaga di E, Besi di I, Perak di K).
 - **Menulis kalimat:** tiap tahap yang membawa orang baru juga membawa kalimat mereka, mengikuti [PEOPLE.md](PEOPLE.md) 7.
