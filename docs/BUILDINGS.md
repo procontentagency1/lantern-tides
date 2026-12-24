@@ -187,6 +187,8 @@ Tempatnya di bawah rakit.
 **Yang membuatnya dalam:** tenaganya terbatas. Pompa, rantai, dan batu giling berbagi putaran yang sama. Tidak pernah berhenti, hanya lebih pelan.
 
 - **Pembagiannya harus terlihat:** dari poros ada tali ke tiap mesin, dan tali yang berbagi berputar lebih pelan. Tanpa itu pemain hanya melihat semuanya melambat dan tidak tahu kenapa.
+- **Tanpa angka** (disetujui Ardy, 25 Desember 2026): kincirnya sendiri berputar lebih berat dan pelan begitu mesin ketiga menyala, dan ringan lagi begitu satu dilepas. Pemain melihat sebab dan akibatnya dalam satu detik, karena perubahannya langsung, bukan besok. Saat mesin baru diseret di Build, putarannya sudah ikut melambat sebagai bayangan.
+- **Garis bayangan** menunjukkan ke mana air dan panen akan pergi selama sesuatu diseret, sebelum dilepas ([PLAN.md](PLAN.md), B2a).
 - **Tingkat 1 dan 2 tenaganya selalu cukup.** Teka-teki membagi baru datang di tingkat 3, saat memang ada tiga mesin.
 - **Kincirnya hanya satu.** Nama kincir angin dan kincir air di dokumen lama berarti bangunan ini (Ardy, 24 Desember 2026).
 

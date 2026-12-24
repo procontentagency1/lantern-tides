@@ -1002,6 +1002,22 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 5. Air tidak pernah naik.
 6. Kalau dua tong bertemu di satu jalur, tiap talang ikut tong yang lebih dekat; sama jauh, ikut yang kiri.
 
+**Garis bayangan** *(disetujui Ardy, 25 Desember 2026)*. Selama bak, talang, tong, peti, papan, atau rantai diseret, terlihat **ke mana semuanya akan pergi kalau dilepas di sini**, sebelum dilepas:
+- **Air:** garis biru tipis putus-putus dari tong sampai tempat terakhir, dan bak yang akan basah bertepi biru. **Panen** (sejak B2b): garis kuning dari bak yang akan ikut jatuh sampai peti atau tumpukannya. **Rantai** (sejak B2c): garis yang sama, dari talinya naik ke talang.
+- Yang digambar hanya jalur yang **berubah atau tersentuh** oleh benda yang diseret, bukan seluruh rakit. Jadi layar tetap tenang.
+- **Menjawab "kenapa yang bawah tidak ikut jatuh?":** bak di lantai 0 yang diseret tidak pernah punya garis kuning; bak yang sama di atas talang langsung punya. Tidak perlu kalimat. Kalau bak matang di lantai 0 diketuk di Build, kartunya menulis `Only what grows upstairs can fall.`
+- Dua garis dibedakan juga oleh bentuknya, bukan warnanya saja: air putus-putus, panen titik-titik bulat.
+- **Fungsinya sama persis dengan yang menghitung fajar dan tuas**, dipanggil dengan susunan percobaan. Jangan menulis hitungan kedua: bayangan yang berbeda dari kenyataan lebih buruk daripada tidak ada. Dihitung ulang hanya saat kolom tujuannya berubah.
+- Hilang begitu dilepas atau Build ditutup.
+
+| | Yang diseret | Garisnya |
+|---|---|---|
+| G1 | Talang ke kolom yang menyambung (W1 tanpa 12, lalu diseret ke 12) | Biru sampai 12, bak 12 bertepi biru |
+| G2 | Talang ke kolom yang tidak menyambung (W3) | Tidak ada garis, talangnya tampak kering |
+| G3 | Tiap susunan W, dengan benda terakhir sedang diseret | Bak bertepi biru sama dengan kolom Basah |
+| G4 | Tiap susunan H1 sampai H7 dan C2 sampai C7, dengan cara yang sama | Ujung garis kuning sama dengan tempat hasilnya |
+| G5 | Diseret keluar rakit atau ke tempat terisi | Garis kembali ke keadaan sebelum diangkat |
+
 **Tabel kasus. Tulis sebagai tes sebelum kodenya.** Papan atas menutup kolom 4 sampai 19 kecuali disebut lain; `T1(8)` artinya tong di lantai 1, kolom 8 dan 9.
 
 | | Tong | Talang | Bak | Basah |
@@ -1017,7 +1033,7 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 | W9 | T0(8) | jalur 0: 10, 11 | lantai 0: 10, 11 | keduanya |
 | W10 | T1(8) | tidak ada | lantai 1: 10 | tidak ada |
 
-**Gambar:** kincir kayu dan tembaga sebagian di bawah air, tong dua kolom dengan garis tinggi air, talang bambu dengan ujung kiri, tengah, kanan, dan tiang kecil. Airnya terang dan tipis, paling banyak 24 titik sekaligus; dengan reduced motion (`calm`) cukup kilau diam. Kincir berputar dua kali lebih cepat saat kapal jalan. **Hanya rupa:** hasil airnya sama.
+**Gambar:** kincir kayu dan tembaga sebagian di bawah air, tong dua kolom dengan garis tinggi air, talang bambu dengan ujung kiri, tengah, kanan, dan tiang kecil. Airnya terang dan tipis, paling banyak 24 titik sekaligus; dengan reduced motion (`calm`) cukup kilau diam. Kincir berputar dua kali lebih cepat saat kapal jalan. **Hanya rupa:** hasil airnya sama. **Kecepatan putarnya nanti juga menunjukkan tenaga yang dibagi** ([BUILDINGS.md](BUILDINGS.md), "Kincir"), jadi simpan sebagai satu angka yang bisa diatur. Di tahap B tenaganya selalu cukup dan kincir tidak pernah melambat karena mesin.
 
 **Suara:** deguk tong sekali, tetes yang nadanya sedikit berbeda tiap bak. Pelan, dan hanya kalau rakit terlihat.
 
@@ -1249,7 +1265,7 @@ Cara menilainya di [LESSONS.md](LESSONS.md) 4b. **Semuanya masih di atas kertas*
 | **B1a** | Tanaman yang sudah ditanam tidak bisa dipindah; mencangkulnya berarti kehilangan. Salah taruh dibongkar satu-satu | Bak digeser bersama tanamannya, dan ada Undo | **Bebas:** salah menanam tidak pernah merugikan | **Enak dipakai:** petak Stardew tepat dan pasti. Seretan jari kita harus sama pastinya |
 | **B1b** | Ladangnya rata; ruang bertambah ke samping | Kebun bertingkat dengan tangga | **Indah dan bebas:** ruang bertambah ke atas | **Enak dipakai:** satu lantai lebih sederhana. Satu ketukan harus tetap cukup |
 | **B2a** | Penyiram membasahi 4, 8, atau 24 petak di sekitarnya, diam-diam tiap pagi. Pemain menghafal susunan terbaik | Air terlihat berjalan dari tong ke bak | **Puas dan dalam:** jalurnya dirangkai sendiri dan ditonton | **Mudah dipahami:** penyiram cukup ditaruh. Talang harus sama jelasnya, karena itu Tobi memasang yang pertama |
-| **B2b** | Gubuk Junimo memanen sendiri di sekitarnya, tetapi baru sangat jauh di permainan | Panen matang menunggu di tangkainya; satu tarikan tuas menjatuhkan semuanya ke talang | **Puas:** pemain yang memulainya, dan selalu melihatnya | **Mudah dipahami:** hanya bak atas yang bertalang yang jatuh. Kalau orang bertanya kenapa, petunjuknya kurang |
+| **B2b** | Gubuk Junimo memanen sendiri di sekitarnya, tetapi baru sangat jauh di permainan | Panen matang menunggu di tangkainya; satu tarikan tuas menjatuhkan semuanya ke talang | **Puas:** pemain yang memulainya, dan selalu melihatnya | **Mudah dipahami:** hanya bak atas yang bertalang yang jatuh. Garis bayangan menunjukkannya sebelum dilepas; kalau orang masih bertanya kenapa, petunjuknya kurang |
 | **B2c** | Perangkap kepiting diambil satu-satu, dan umumnya perlu umpan tiap kali | Tali terisi sendiri, rantai mengangkat yang bersebelahan | **Indah dan hidup:** kebun kedua di bawah kakimu | **Mudah dipahami:** tiga jalur sekaligus. Tab Below tidak boleh muncul sebelum pemain memakai talang |
 | **B3** | Gudang yang bisa dihias bebas, tetapi berdiri sendiri | Gubuk dengan nama pilihanmu, dan panen masuk lewat lubangnya | **Bebas:** ruangannya tersambung dengan kebun | **Banyak perabot:** Stardew jauh lebih banyak. Diterima, menyusul di tahap E |
 | **B4** | Bangunan baru dipesan lewat menu tukang kayu di rumahnya | Kartu di laci, bayangannya ditaruh dulu, lalu dibayar | **Enak dipakai:** lihat dulu, bayar kemudian, bisa dibatalkan | **Ingin besok:** di Stardew orang menunggu bangunannya jadi. Di sini bak langsung ada, tetapi Kincir dan gubuk tetap menunggu pagi |

@@ -17,7 +17,7 @@ Semua aturan game, termasuk tiga ini, terkumpul di [RULES.md](RULES.md).
 | Yang tampak membingungkan | Ternyata | Yang dilakukan |
 |---|---|---|
 | Tiga kincir | Satu bangunan, tiga nama di dokumen yang berbeda umur | Satu nama: **Kincir** ([BUILDINGS.md](BUILDINGS.md) 5) |
-| Tenaga kincir dibagi | Teka-teki yang bagus, asal terlihat | Ada tali dari poros ke tiap mesin. Baru terasa di tingkat 3 |
+| Tenaga kincir dibagi | Teka-teki yang bagus, asal terlihat | Ada tali dari poros ke tiap mesin, dan kincirnya terlihat melambat, tanpa angka. Baru terasa di tingkat 3 |
 | Lima cara upgrade ruangan | Dua sudah diganti tetapi masih tertulis | Tetap: bangunan lima tingkat, ruangan custom, Refit A atau B. Ditandai sudah diganti: Bigger/Better/New, tiga level lama, dan bonus bertetangga. Lima jenis tempat hanya catatan perancang |
 | Ruangan custom punya lima tambahan | Semuanya gerakan dunia nyata | Tetap, dibuka satu per satu |
 | Usulan membuang batu bara, menyatukan permata, satu jatuhan makhluk | Bertentangan dengan Stardew | **Ditarik** |
