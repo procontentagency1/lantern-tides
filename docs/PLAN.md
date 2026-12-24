@@ -777,7 +777,7 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 
 ### A4. Kapal yang terbaca 🔨
 
-*(disetujui Ardy, 25 Desember 2026: "game kita kapalnya aga terlalu rame sampe kadang kebungungan sendiri". Contoh pertama dinilai Ardy, lalu diperbaiki menurut kata-katanya: "Pastikan tetap indah ... lebih keliatan dan besar untuk kotak jualan dan kotak inboxnya. Bunga2nya juga tetap ada gapapa yang penting ga berlebihan dan engga sampe menutupi bagian yang penting". **Contoh kedua adalah acuannya.**)* Naik sendiri sesudah A1 sampai A3, dan diperiksa sendiri.
+*(disetujui Ardy, 25 Desember 2026: "game kita kapalnya aga terlalu rame sampe kadang kebungungan sendiri". Contoh pertama dinilai Ardy, lalu diperbaiki menurut kata-katanya: "Pastikan tetap indah ... lebih keliatan dan besar untuk kotak jualan dan kotak inboxnya. Bunga2nya juga tetap ada gapapa yang penting ga berlebihan dan engga sampe menutupi bagian yang penting". Sesudah contoh kedua: "Itu udah bagus yang kamu buat". **Contoh ketiga, sesudah audit di bawah, adalah acuannya.**)* Naik sendiri sesudah A1 sampai A3, dan diperiksa sendiri.
 
 **Yang salah sekarang, dilihat di layar 863 x 360:** kotak jual cokelat berdiri di balik pagar cokelat, di depan tangga kota yang cokelat, dan namanya baru muncul saat didekati. Kotak surat di kapal tidak ada; surat datang sebagai halaman yang terbuka sendiri. Rambatan bunga, pot, dan kota di belakang sama kuatnya dengan benda yang bisa dipakai.
 
@@ -790,9 +790,20 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 4. Mengetuknya membuka halaman "Shipping crate" yang sama seperti sekarang ✅.
 5. Turun ke darat: kota kembali berwarna penuh dalam sekitar setengah detik. Naik lagi: memucat lagi.
 
-**Aturan gambar:** warna paling kuat hanya untuk yang bisa dipakai. **Kedua kotak setinggi dada tokohnya atau lebih** (kotak jual sekitar 73 x 71, kotak surat 40 x 92 termasuk tiang dan bendera, dalam ukuran dunia). **Bunga tetap ada** di atap dan sepanjang genteng, dalam rumpun merah dan kuning. Rambatan tidak menutupi pintu, jendela, lampu, atau kotak. Kota memucat sekitar seperlima ke biru langit; **orangnya tidak**, karena mereka bisa disapa. Lampu buritan menerangi kedua kotak di malam hari.
+**Aturan gambar:** warna paling kuat hanya untuk yang bisa dipakai. **Kedua kotak setinggi dada tokohnya atau lebih** (kotak jual sekitar 68 x 71, kotak surat 40 x 92 termasuk tiang dan bendera, dalam ukuran dunia). **Bunga tetap ada** di atap dan sepanjang genteng, dalam rumpun merah dan kuning. Rambatan tidak menutupi pintu, jendela, lampu, atau kotak. Kota memucat sekitar seperlima ke biru langit; **orangnya tidak**, karena mereka bisa disapa. Lampu buritan menerangi kedua kotak di malam hari.
 
 **Tidak boleh berubah:** harga, isi kotak jual, simpanan lama, jam Penny, dan surat pertama Kakek di kemudi (itu pembuka cerita). Surat yang menunggu saat simpanan lama dibuka masuk ke kotak surat. Tidak ada surat yang bisa terlewat, dan ★ menunjuk kotak surat kalau suratnya memulai cerita.
+
+**Audit contohnya, 25 Desember 2026:** dilihat dengan kebun rakit, di HP kecil, di PC, siang, sore, malam, dan dengan ruang peta di sudut buritan.
+
+| Temuan | Yang harus dilakukan |
+|---|---|
+| **Di HP, saat seluruh kapal terlihat, kedua kotak hanya sekitar 27 piksel terpisah.** Jari mudah salah | Daerah sentuh tiap kotak paling sedikit 44 piksel dan melebar ke luar: kotak surat ke kiri, kotak jual ke kanan. Batasnya tepat di tengah. Tes K8 |
+| Kotak jual menyentuh pintu ruang peta kalau ruang itu di sudut buritan | Sudah dirampingkan di contoh ketiga. Periksa **semua** ruangan di sudut itu: rumah kaca, gudang, dan bengkel belum dilihat |
+| Batang pohon dan tajuknya memucat berbeda, karena dilukis di lembar yang berbeda | Pohon, kios Salma, dan kota memucat bersama. Tajuk pohon di contoh belum |
+| Tobi berdiri tepat di belakang kotak surat, dan bajunya juga merah | Tempat berdirinya digeser supaya tidak tertutup |
+| Lambang koin kita jangkar, jadi kotak jual bisa disangka barang kapal | Lambangnya sama persis dengan koin di layar. Ditanyakan ke orang baru; kalau salah paham, pakai tumpukan koin |
+| Tokoh di depan kotak menutupinya | Tidak apa-apa: tandanya sudah muncul di atasnya |
 
 **Yang perlu diperiksa pembangun:** joran Kakek bersandar di kotak lama (`ROD` di `js/fish.js`), dua tempat sembunyi telur Puffhen ada di dekatnya (`js/hen.js`), jalan ke rakit lewat buritan, dan cermin di air. Kota yang pucat diukur dengan `node tests/card.js`: tidak dilukis ulang di tiap gambar.
 
@@ -805,6 +816,7 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 | K5 | Joran belum diambil | Joran tetap bisa diambil, dan kedua kotak tetap bisa dibuka |
 | K6 | Simpanan lama dengan barang di kotak jual | Isinya masih ada |
 | K7 | Turun lalu naik | Warna kota berganti halus; dengan gerak dikurangi, langsung |
+| K8 | Seluruh kapal terlihat, HP kecil: ketuk tengah tiap kotak, lalu 15 piksel ke luar | Selalu kotak yang dimaksud |
 
 **Lulus kalau:** gambar di HP, HP kecil, dan PC, siang dan malam, memperlihatkan kedua kotak tanpa diperbesar; kapal tetap indah menurut Ardy; dan orang yang belum pernah melihat game ini menunjuk keduanya dalam lima detik.
 
