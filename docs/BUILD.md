@@ -157,7 +157,7 @@ Dapur, kamar, rumah kaca, perpustakaan, bengkel, dan gudang yang sekarang tetap 
 | Menambah lantai setengah | Seret papan ke dalam ruangan yang tinggi: tempat tidur di atas, meja di bawah |
 | Pintu, jendela, tangga | Seret dari laci. **Bagian luar rumah ikut berubah** |
 
-**Tiap bangunan punya fungsi khusus yang hanya ada padanya, dan fungsi itu yang terus di-upgrade.** Ardy, 24 Desember 2026: *itu yang membuat Stardew seru; dekorasi yang bisa disentuh hanya pelengkap.* Ini menggantikan usulan saya sebelumnya, "tidak ada jenis ruangan". Bentuk dan letaknya tetap bebas, dan bangunan yang disatukan **menyimpan kedua fungsinya**, tanpa bonus tersembunyi. Tangga upgrade tiap bangunan belum dirinci; daftar di 6b adalah bahannya.
+**Tiap bangunan punya fungsi khusus yang hanya ada padanya, dan fungsi itu yang terus di-upgrade.** Ardy, 24 Desember 2026: *itu yang membuat Stardew seru; dekorasi yang bisa disentuh hanya pelengkap.* Ini menggantikan usulan saya sebelumnya, "tidak ada jenis ruangan". Bentuk dan letaknya tetap bebas, dan bangunan yang disatukan **menyimpan kedua fungsinya**, tanpa bonus tersembunyi. Tingkat tiap bangunan ada di 6a.
 
 **Ruangan custom tetap ada di samping bangunan yang sudah jadi.** Ardy, 24 Desember 2026: kotak kosong itu juga seru, asal bangunan dengan fungsinya sendiri tetap tersedia; batasan boleh, yang penting tetap seru dan menarik.
 
@@ -178,6 +178,112 @@ Tempatnya sendiri ada lima macam:
 - Perabot boleh ditaruh di mana saja: ranjang di rumah kaca, meja di dapur. Fungsi khususnya tetap milik bangunannya.
 - **Benda menutupi kekurangan tempat.** Mau membuat keju di atas? Beli kotak dingin. Mau tanaman di lambung? Pasang lampu. Jadi tempat memberi kemudahan, tidak pernah melarang.
 - Ruangan yang sudah ada tetap seperti sekarang, dengan semua isinya.
+
+## 6a. Semua bangunan: diaudit ulang, 24 Desember 2026 🔨
+
+Ardy: *audit lebih serius, bandingkan dengan Stardew, dan buat lebih baik. Menambah, merombak, atau menghapus jenis bangunan tidak masalah.* **Semua di bab ini usulan, menunggu setujunya.**
+
+### Apa yang sebenarnya dilakukan Stardew
+
+Dari halaman wikinya ([Carpenter's Shop](https://stardewvalleywiki.com/Carpenter%27s_Shop), [Coop](https://stardewvalleywiki.com/Coop), [Barn](https://stardewvalleywiki.com/Barn), [Fish Pond](https://stardewvalleywiki.com/Fish_Pond), [Farmhouse](https://stardewvalleywiki.com/Farmhouse), [Artisan Goods](https://stardewvalleywiki.com/Artisan_Goods)):
+
+- **Kandangnya bagus karena tiap tingkat membawa hewan baru.** Coop: ayam, lalu bebek, lalu kelinci. Barn: sapi, lalu kambing, lalu domba dan babi. Tempatnya 4, 8, lalu 12.
+- **Kolam ikannya bagus karena ikannya yang meminta.** Mulai dari tiga ekor. Saat penuh, mereka meminta barang tertentu, dan sesudah diberi, kolamnya muat lebih banyak, sampai sepuluh.
+- **Ruang bawah tanahnya bagus karena menunggu ada artinya.** Keju biasa 230 menjadi 460 kalau dimatangkan sampai mutu tertinggi.
+- **Yang lemah:** halaman tokonya tidak menyebut tingkat upgrade untuk Well, Silo, Mill, dan Stable. Dibangun sekali, lalu selesai.
+
+**Kesimpulannya, dan ini peluang kita:** hanya sebagian bangunan Stardew yang tumbuh. **Punya kita tumbuh semua.**
+
+### Lima syarat sebuah bangunan
+
+1. **Hanya ia yang bisa** melakukan satu hal.
+2. Ada alasan mendatanginya hampir setiap hari.
+3. Hasilnya dipakai bangunan lain, atau ia memakai hasil mereka.
+4. **Tiap tingkat membuka kegiatan baru**, bukan angka.
+5. Tingkatnya terlihat dari luar.
+
+### Yang dihapus, digabung, dan ditambah
+
+| | Nasibnya | Sebabnya |
+|---|---|---|
+| Gudang di atas | **Dilebur ke lambung** | Gudang hanyalah tempat peti, dan peti bisa ditaruh di mana saja. Yang sudah ada di simpanan lama menjadi ruangan custom |
+| Akuarium, kamar bawah laut, ruang selam | **Digabung jadi satu: ruang laut** | Tiga ruangan untuk satu keinginan. Sendiri-sendiri semuanya tipis |
+| Ruang pengawetan | **Menjadi keahlian lambung** | Mematangkan butuh tempat sejuk |
+| Kamar tamu, beranda pancing, pojok hewan | **Bukan bangunan lagi** | Cukup kasur tamu, jaring, atau tempat tidur kucing, di ruangan mana pun |
+| Enam rumah hewan terpisah | **Satu rumah hewan yang tumbuh ke atas** | Rakitnya kecil, dan melihatnya makin tinggi lebih memuaskan |
+| Perpustakaan | **Dirombak:** dari tempat membaca menjadi tempat memecahkan peta | Membaca saja tidak memanggil orang kembali |
+| **Kincir** | **Baru** | Jantung otomatisasi. Tanpanya, talang dan rantai tidak punya sumber gerak |
+| **Kedai** | **Baru**, versi kecil dari warung terapung ([SYSTEMS.md](SYSTEMS.md) 7b) yang tadinya ditahan | Kapal kita berpindah kota. Menjual ke orang di tiap pelabuhan hanya masuk akal di game ini |
+
+### Sepuluh bangunan
+
+✅ sudah ada di game. Tingkat 1 biasanya sudah kamu punya atau murah.
+
+| Bangunan | Hanya ia yang bisa | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| **Dapur** *(geladak)* | Memasak | Satu panci ✅ | Oven: roti dan pai ✅ | Dua panci, dan bahan diambil langsung dari semua peti | Satu resep jalan sendiri tiap pagi, diisi talang | Makan malam untuk satu pelabuhan |
+| **Bengkel** *(geladak)* | Membuat alat dan mesin | Perabot kayu ✅, talang bambu | Pipa tembaga, stoples, pengaduk | Alat tenun, pemeras, pengering | Mesin pintar: penyaring, jungkat-jungkit, pemetik | **Perahu kecil** buatan sendiri |
+| **Rumah kaca** *(paling atas)* | Menanam di musim apa pun | Enam bak ✅ | Pembuat benih, tanaman langka | Menyilangkan bunga | **Bunga baru bernama pilihanmu**, ditanam di kota | – |
+| **Ruang peta** *(geladak)* | Membuka tempat baru di laut | Peta dan buku ✅ | Menyatukan peta sobek: pulau kecil tersembunyi | Teropong: cuaca besok, dan apa yang lewat malam ini | Peta laut utuh: jalan pintas dan perairan rahasia | – |
+| **Kamar tidur** *(di mana saja)* | Menentukan tenaga besok | Ranjang ✅ | Bak mandi: sekali sehari, segar lagi | Kamar untuk berdua (2c) | – | – |
+| **Rumah hewan** *(rakit)* | Memelihara hewan darat | Puffhen ✅ | Lantai dua: kambing | Taman lumut: siput laut datang sendiri | Loteng: kelinci, dan anak Puffhen berwarna baru | – |
+| **Kincir** *(bawah rakit)* | Menggerakkan mesin | Memompa air | Menarik rantai naik | Batu giling: tepung dan minyak | Layar angin: semua mesin bekerja dua kali semalam | – |
+| **Lambung** *(perut kapal)* | Mematangkan dan mengirim | Dipompa kering; semua peti di kapal tersambung | Rak sejuk: keju, selai, dan acar makin mahal tiap minggu | Pintu muat: pesanan pelabuhan berangkat sendiri | Ruang es: ikan tetap segar sampai kota lain | – |
+| **Kedai** *(rakit atau geladak)* | Menjual langsung kepada orang | Meja lipat, tiga barang | Atap dan rak; orang memesan untuk besok | Tiap pelabuhan punya selera sendiri | **Pasar malam di geladakmu** | – |
+| **Ruang laut** *(paling bawah)* | Memelihara penghuni laut | Kolam kaca: satu jenis ikan tangkapanmu | Lampu malam: makhluk baru, telur ikan | Pintu selam: kebun karang, mutiara, berang-berang | Jendela besar: manatee dan yang lewat dari laut dalam | – |
+
+Ditambah dua yang tidak punya tingkat, karena tumbuhnya mengikuti kamu: **kebun** (bak, lantai atas, talang) dan **ruangan custom**.
+
+### Yang dipinjam dari bagian terbaik Stardew, lalu dilanjutkan
+
+- **Penghuni yang meminta.** Bukan hanya ikan. Kambing meminta tempat berteduh, siput meminta lumut, ikan meminta karang. Sesudah diberi, muncul sesuatu yang baru. Jadi yang mengajakmu upgrade adalah penghuninya, bukan daftar harga.
+- **Menunggu yang berarti.** Di lambung, raknya terlihat berubah warna tiap minggu.
+- **Tumbuh ke atas dan ke bawah.** Dari kejauhan, kapal hari ke-80 tidak mungkin dikira kapal hari ke-8.
+
+### Siapa membutuhkan siapa
+
+Kincir memberi air ke kebun. Kebun memberi makan dapur dan rumah hewan. Susu matang di lambung. Semuanya bertemu di kedai. Kedai mendengar kabar dan mendapat potongan peta dari pembeli, peta membuka tempat baru, dan tempat baru memberi bahan untuk bengkel. **Bengkel membuat kincir yang lebih baik, dan putarannya mulai lagi.**
+
+Dihitung (`node docs/calc/buildings.js`): bengkel dibutuhkan enam yang lain, kebun lima. **Hanya kamar tidur yang tidak dibutuhkan siapa pun**, dan itu disengaja: ia tempat istirahat.
+
+### Kapan semuanya terjadi
+
+Harga usulan pertama ternyata kemahalan: ruang laut baru terbeli di hari 63, dan daftarnya baru habis lewat dari setahun. Sesudah diturunkan, dengan 55% pendapatan untuk bangunan:
+
+- 36 tingkat dibeli, seluruhnya 77.850 koin; yang terakhir hari 97 dari 112 hari setahun.
+- **Ada yang baru tiap dua sampai lima hari.** Tidak pernah lebih lama dari itu.
+- Minggu ke-2: kincir, oven, rumah hewan, kedai. Minggu ke-4: lambung. Minggu ke-7: ruang laut.
+
+| | Harga tingkat 1 sampai terakhir (usulan, koin) |
+|---|---|
+| Dapur | –, 450, 1.100, 2.500, 5.500 |
+| Bengkel | –, 500, 1.300, 3.000, 5.000 |
+| Rumah kaca | –, 800, 2.200, 4.500 |
+| Ruang peta | –, 550, 1.500, 3.500 |
+| Kamar tidur | –, 900, 3.000 |
+| Rumah hewan | 500, 1.100, 1.200, 1.600 |
+| Kincir | 300, 700, 1.400, 3.500 |
+| Lambung | 900, 1.200, 2.500, 4.000 |
+| Kedai | 350, 1.100, 2.700, 4.500 |
+| Ruang laut | 2.400, 2.900, 3.700, 5.000 |
+
+**Batas hitungan ini:** pendapatannya diambil dari sasaran di [FARM.md](FARM.md), bahan dan malam menunggu belum dihitung, dan pemain sungguhan memilih, bukan membeli semuanya.
+
+### Dibanding Stardew, jujur
+
+| | Stardew | Kita nanti |
+|---|---|---|
+| Bangunan yang tumbuh | Sebagian: kandang, gudang, rumah, kolam | Semuanya |
+| Jenis hewan | **Jauh lebih banyak** | Enam, masing-masing dengan cara datang sendiri |
+| Mesin olahan | **Lebih banyak** | Enam, tetapi bisa dirangkai dan terlihat bekerja |
+| Bangunan saling membutuhkan | Sebagian | Satu putaran penuh |
+| Bangunan ikut berlayar | Tidak | Ya. Kota lain, pembeli lain, laut lain di jendela |
+
+**Yang paling meragukan:**
+1. **Kedai** sebelumnya ditahan karena belum menguatkan tulang punggung. Sekarang ia menjadi tempat semua hasil bertemu, tetapi bisa berubah menjadi pekerjaan jaga toko. Batasnya: sekali buka paling lama dua menit, dan boleh dilewati.
+2. **Sepuluh bangunan adalah pekerjaan besar.** Dikerjakan satu per satu, dan tiap bangunan sudah enak walau baru sampai tingkat 2.
+3. **Dapur otomatis bisa membuat memasak terasa percuma.** Masakan tangan dibuat lebih enak dan lebih disukai sebagai hadiah.
+4. **Layar.** Empat lantai ditambah bawah laut tidak muat sekaligus di HP. Kamera harus mengikuti orangnya.
 
 ## 6b. Kedalaman: tiap ruangan adalah satu hobi 🔨
 
@@ -206,20 +312,9 @@ Ini menggantikan tiga level dan pilihan A atau B. Semuanya boleh dimiliki. Yang 
 
 **Ujian tiap upgrade:** *apa yang bisa kulakukan besok, yang kemarin tidak bisa?* Kalau tidak ada jawabannya, upgrade itu tidak dibuat.
 
-### Sepuluh tempat, sepuluh hobi
+### Pekerjaan tangan tiap hobi
 
-| Tempat | Yang dilakukan tangan | Lebih bagus | Barang baru | Impian besarnya |
-|---|---|---|---|---|
-| **Dapur** | Memasak dan membumbui | Satu panci, dua, lalu empat | Oven ✅, pengasap, stoples, kotak dingin, meja panjang | Makan malam untuk seluruh pelabuhan |
-| **Kamar tidur** | Tidur, berdandan, mengenang | Ranjang yang memberi tenaga lebih | Bak mandi, lemari, kotak musik, balkon | Kamar untuk berdua |
-| **Rumah kaca** | Merawat yang langka, di musim apa pun | Bak yang lebih dalam | Pembuat benih, penghangat, meja silang | **Bunga jenis baru, dengan nama pilihanmu** |
-| **Perpustakaan** | Membaca, memecahkan catatan Kakek | Peta yang makin lengkap | Lemari koleksi, meja surat, teropong bintang | Peta laut yang utuh, buatanmu sendiri |
-| **Bengkel** | Membuat dan memperbaiki | Meja kerja yang membuka barang lebih sulit | Meja barang lama, tungku tembaga, alat tenun, meja cat | **Perahu kecil buatan sendiri**, untuk masuk ke tempat dangkal |
-| **Gudang** | Menata dan mengirim | Peti yang lebih besar | Peti terhubung, ruang dingin, rak keju, buku pesanan | Rumah dagang dengan pelanggan tetap |
-| **Kebun rakit** | Menanam dan memanen | Talang bambu, pipa tembaga, kincir | Lantai atas, teralis, kompos, sarang lebah, pohon | Panen raksasa untuk festival |
-| **Kandang** | Merawat dan mencari telur | Kandang lebih luas | Hewan baru, mainan, tempat teduh | Tiap hewan mengenalmu |
-| **Sudut mancing** | Memancing dan memasang perangkap | Perangkap yang lebih banyak | Pengasap, kolam simpan, lampu malam | Ikan tua yang belum pernah tertangkap |
-| **Kemudi dan geladak** | Berlayar dan mengait | Mesin lebih kuat, kait lebih jauh | Derek, tangga renang, lampu sorot | Semua suar menyala |
+**Daftar bangunan dan tingkatnya ada di 6a** dan menggantikan tabel sepuluh tempat yang dulu ada di sini.
 
 **Pekerjaan tangannya**, masing-masing lima sampai lima belas detik, supaya tidak ada hobi yang hanya berupa daftar:
 
@@ -227,9 +322,9 @@ Ini menggantikan tiga level dan pilihan A atau B. Semuanya boleh dimiliki. Yang 
 |---|---|---|
 | Dapur | Memasukkan bahan, mengaduk, lalu membumbui saat warnanya pas | Resep dengan dua panci sekaligus |
 | Rumah kaca | Membawa serbuk dari satu bunga ke bunga lain, lalu menunggu warnanya | Menebak induk warna berikutnya |
-| Perpustakaan | Mencocokkan potongan peta yang sobek | Potongan yang makin kecil |
+| Ruang peta | Mencocokkan potongan peta yang sobek | Potongan yang makin kecil |
 | Bengkel | Membersihkan barang lama dan memasang bagiannya | Barang dengan lebih banyak bagian |
-| Gudang | Menyusun barang supaya muat di peti kiriman | Peti dengan bentuk aneh |
+| Lambung | Menyusun barang supaya muat di peti kiriman | Peti dengan bentuk aneh |
 | Kamar tidur | Memilih baju, dan memajang kenangan di dinding | Tidak ada. Ini tempat istirahat |
 | Kebun | Memanen sebaris sambil berjalan ✅ dan merangkai air | Rangkaian yang lebih panjang |
 | Kandang | Mencari telur ✅, mengelus ✅, memerah mengikuti irama | Hewan yang makin usil |
@@ -248,11 +343,10 @@ Telur dari kandang, sayur dari kebun, dan ikan dari sudut mancing bertemu di dap
 ### Contoh: perjalanan satu dapur
 
 1. Hari ketiga dapurnya jadi. Satu panci, satu masakan sekali jalan.
-2. Kamu punya lima ikan dan mulai sebal menunggu. Kompor dua panci terlihat di toko.
-3. Salma mampir dan bilang ikanmu enak kalau diasap. Beberapa hari lagi kamu punya pengasap.
-4. Asapnya penuh, bahannya tidak muat. Dapurnya diperbesar.
-5. Ada tempat kosong, jadi masuklah meja panjang. Suatu sore tiga orang datang makan.
-6. Kamu mulai membayangkan seluruh pelabuhan duduk di sana.
+2. Tepung pertama dari pasar, dan kamu membayangkan pai. Kamu memasang oven.
+3. Kebunmu makin besar, dan bolak-balik ke peti mulai menyebalkan. Tingkat 3 mengambil bahannya sendiri.
+4. Pembeli di kedai selalu bertanya soal sup lobakmu. Tingkat 4 memasaknya tiap pagi.
+5. Suatu malam seluruh pelabuhan duduk di geladakmu.
 
 Tidak ada langkah yang disuruh. Tiap langkah lahir dari yang sebelumnya.
 
