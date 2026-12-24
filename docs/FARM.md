@@ -1,5 +1,7 @@
 # Kebun, ternak, dan rakit
 
+> **Diusulkan berubah** ([BACKBONE.md](BACKBONE.md), 24 Desember 2026, belum diputuskan): Puffhen dan kandangnya 350 koin, rakit kedua 1.200 koin ditambah tembaga dan kayu, Refit Tembaga dibagi jadi mesin 1.500 dan merombak kapal 2.400.
+
 23 Desember 2026, atas permintaan Ardy: lebih logis, lebih seimbang, dan tetap seru, karena bagian inilah yang paling membuat Stardew nagih. **Rancangan. Yang sudah ada di game hanya enam bak dan tiga tanaman.** Kalau angkanya berbeda dengan berkas lain, berkas ini yang berlaku. Hitungannya: `node docs/calc/farm.js`.
 
 ## 1. Yang tidak beres sekarang

@@ -41,18 +41,7 @@ Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew.
 
 > **Hasil tiap kegiatan membesarkan kapal, dan kapal yang lebih baik membawamu ke tempat yang memberi bahan baru.**
 
-**Bahan → alat dan kapal → tempat atau benda yang tadinya tertutup → bahan baru.** Lalu berputar lagi, sedikit lebih besar.
-
-| Kegiatan | Mengambil | Memberi ke kegiatan lain |
-|---|---|---|
-| **Kebun dan ternak** | Benih, waktu pagi | Koin, dan bahan masak |
-| **Dapur** | Panen, ikan, jamur | Tenaga, jadi sehari cukup untuk lebih banyak hal |
-| **Memancing** | Joran, tenaga | Koin, bahan masak, pesanan |
-| **Berlayar dan mengait** | Kapal | Kayu hanyut, besi tua, dan jalan ke semua tempat |
-| **Menebang** | Kapak | Kayu untuk rakit, lambung, dan kandang |
-| **Gua kecil** | Beliung, masakan | Tembaga untuk alat |
-| **Warga** | Hadiah, waktu | Resep, potongan harga, cerita |
-| **Halaman suar** | Sedikit dari semuanya | Kota yang pulih, dan manfaat yang tinggal selamanya |
+**Bahan → alat dan kapal → tempat atau benda yang tadinya tertutup → bahan baru.** Lalu berputar lagi, sedikit lebih besar. **Seluruh rancangannya (bahan, alat, tempat, petunjuk, harga, dan perbandingan dengan Stardew) ada di [BACKBONE.md](BACKBONE.md).**
 
 **Saringan untuk ide baru:** apa yang ia ambil dari kegiatan lain, dan apa yang ia berikan? Kalau salah satunya kosong, idenya ditunda. **Ditahan karena itu:** warung, kru, kapal selam, cincin, dan sebagian besar senjata.
 
@@ -480,40 +469,9 @@ Pet tidak memberi bonus angka. Gunanya kasih sayang, hadiah kecil, dan trik.
 - Satu tombol merapikan, dan satu tombol "simpan yang sudah ada di peti".
 - Barang yang dipilih **terlihat di tangan karakter**.
 
-#### Alat: mudah dipahami, lalu mendalam 🔨
+#### Alat 🔨
 
-Disetujui Ardy, 24 Desember 2026. **Menggantikan tabel enam alat dan lima tingkat di bawah untuk tahun pertama.** Angkanya belum dihitung. Lembar rilisnya di [PLAN.md](PLAN.md), "2b2".
-
-**Yang salah sekarang** (diperiksa di kode): cara memakainya enak, karena bendanya diketuk dan ia mengambil alatnya sendiri. Tetapi alatnya tidak terlihat. Di tas hanya kapak yang disebut, dengan satu baris tulisan. Kait, joran, dan penyiram tidak ada di mana pun, juga penyiram lebar seharga 150 koin.
-
-**Satu alat, satu kata kerja.** Kedalamannya dari tingkat, tempat, dan bahan, tidak pernah dari tombol tambahan.
-
-| Alat | Kata kerjanya | Alat lama Kakek | Tingkat 2 | Tingkat 3 |
-|---|---|---|---|---|
-| **Penyiram** | Menyiram | Satu bak | Tiga bak ✅ (Tobi, 150) | Satu baris penuh |
-| **Kait** | Menarik dari air | Barang yang mengapung | Lebih jauh, dan bungkusan yang setengah tenggelam | Peti dari dasar |
-| **Pancing** | Memancing | Ikan di dekat permukaan | Ikan besar lebih sering ✅ (Pell, 420) | Air dalam |
-| **Kapak** | Menebang | Pohon | Batang tumbang: kayu keras | Pohon tua, jalan baru di hutan |
-| **Beliung** | Memecah batu | Batu kecil: tembaga | Batu besar: besi, dan jalan pintas | Dinding retak: ruang rahasia |
-
-- **Tiap tingkat membuka benda yang tadinya menolak.** Angka saja tidak cukup (7.2).
-- **Benda yang menolak menyebut jawabannya:** "Too hard for this axe. Copper would do it." Dari situlah keinginan menaikkan alat datang, bukan dari menu.
-- **Alat tidak pernah hilang atau rusak.** Selama ditingkatkan semalam, yang lama tetap bisa dipakai.
-- **Tetap otomatis:** bendanya diketuk, ia mengambil alatnya sendiri. Memegang alat lalu mencobanya ke apa saja boleh menyusul.
-- **Yang menolak sedikit saja:** dua atau tiga di tiap pulau, dan tidak pernah menghalangi jalan utama.
-- Dari enam alat lama, empat sudah ada di game. **Beliung baru:** rancangan lama punya gua dan bijih, tetapi lupa alatnya.
-- Cangkul dan sabit menunggu sampai ada pekerjaan yang membutuhkannya.
-- Tingkat 4 dan 5 menunggu tahun kedua.
-- **Tembaga** datang dari besi tua yang dilebur Tobi, pelan, lalu dari gua kecil, lebih cepat. Jadi alat bisa naik sebelum guanya ada. Tobi mengurus alat sampai Bram si pandai besi datang.
-
-**Lima tempat pemain bertemu alatnya:**
-1. **Saat mendapatkannya:** ia mengangkatnya, dengan nama dan satu kalimat guna.
-2. **Di atas sabuk:** satu ketukan pada tas menampilkan alat dan barang sekaligus. Yang belum dimiliki tampil sebagai bayangan dengan petunjuk tempatnya.
-3. **Di tanda aksi:** gambar alat di samping kata kerjanya.
-4. **Pada bendanya:** yang bisa dikerjakan bergerak sedikit saat ia mendekat.
-5. **Di kartunya:** gunanya sekarang, dan apa yang terbuka di tingkat berikutnya. Tombol **"Show me"** menandai benda terdekat yang bisa dikerjakan.
-
-**Kartu barang menjawab dua hal:** "Found at" dan "Good for", dibaca dari tabel resep dan tempat, jadi tidak pernah ketinggalan. Yang belum pernah ditemukan pemain ditulis "?". **Tiap bahan mentah punya minimal tiga guna dari dua kegiatan berbeda**, di luar dijual; tes menolak yang kurang.
+Pindah ke [BACKBONE.md](BACKBONE.md), bab 4: penyiram, kait, pancing, kapak, dan nanti beliung. Itu **menggantikan** tabel di bawah untuk tahun pertama.
 
 **Rancangan lama, enam alat** 🔨, semuanya benda yang terlihat saat dipakai:
 

@@ -584,21 +584,19 @@ Permintaan Ardy, 23 Desember 2026: sistem ala Community Center masih lemah, dan 
 
 ### 2b2. Tulang punggung dan alat 🔨
 
-**Idenya disetujui Ardy 24 Desember 2026. Ditulis saja dulu: belum dibangun sampai Ardy bilang mulai.** Bagian b sampai d dihitung dan ditunjukkan dulu. Dasarnya di [DESIGN.md](DESIGN.md), 2b dan 7.11.
+**Rancangan utuh ditulis 24 Desember 2026: [BACKBONE.md](BACKBONE.md). Belum dibangun sampai Ardy bilang mulai.**
 
-**Tujuan:** pemain baru tahu alat apa yang ia punya, untuk apa, dan apa yang ia incar berikutnya, tanpa membaca bantuan.
+**Tujuan:** pemain tahu apa yang ia incar, ke mana mencarinya, dan melihat rumahnya berubah karenanya, tanpa membaca bantuan.
 
 | Bagian | Isinya | Yang dinilai |
 |---|---|---|
-| **a. Alat dan barang terlihat** | Baris alat di atas sabuk, bayangan dengan petunjuk, gambar alat di tanda aksi, kartu alat dengan "Show me", "Found at" dan "Good for" di kartu barang. Tidak ada harga yang berubah | Orang yang belum pernah main menunjuk kapaknya dan tahu gunanya, tanpa ditolong |
-| **b. Tingkat 2** | Tembaga dari besi tua di Tobi, kapak dan kait tingkat 2, benda yang menolak lalu terbuka, kayu keras. Penyiram lebar dan joran Pell masuk ke sistem yang sama. Guna baru untuk bahan yang masih buntu | Pemain kembali ke tempat lama karena ingat ada yang belum terbuka |
-| **c. Tujuan besar** | Lambung pertama, lalu rakit kedua, dengan kayu keras dan tembaga | Uang tidak menumpuk lebih dari lima hari kerja |
-| **d. Gua kecil** | Sekitar 10 lantai di bawah Breakwater, beliung, tembaga dan besi. Lembarnya sendiri | "Satu lantai lagi" |
+| **a. Terlihat** | Baris alat, kartu alat dan barang. Tidak ada harga yang berubah | Orang yang belum pernah main tahu guna kapaknya |
+| **b. Putaran 1: kapak** | Batang raksasa, bangkai perahu di Shell Islet, tembaga, kapal lebih panjang. Di sandbox dulu | Ardy ingin kembali ke Gullrest tanpa disuruh |
+| **c. Putaran 2: kait** | Teluk, rakit kedua, bersih-bersih | Uang tidak menumpuk lebih dari lima hari kerja |
+| **d. Gua kecil** | Sekitar 10 lantai, beliung. Lembarnya sendiri | "Satu lantai lagi" |
+| **e. Putaran 3: kapal** | Mesin, merombak kapal, arus. Hanya kalau wilayah keduanya sudah ada | Ada alasan menembus arusnya |
 
-- **Tidak termasuk:** senjata, cincin, tingkat 4 dan 5, cangkul, sabit, Bram.
-- **Simpanan lama:** `can: 2` dan joran Pell menjadi tingkat 2, tanpa kehilangan apa pun.
-- **Tes:** setiap alat terlihat dan bisa dijelaskan; "Show me" selalu menunjuk benda yang benar; tiap bahan punya tiga guna; simpanan lama terbuka; `node tests/play.js` sebelum dan sesudah.
-- **Belum dihitung:** harga, jumlah tembaga, dan harinya. Dihitung sebelum bagian b dibangun.
+Tes, urutan, yang tidak termasuk, dan keputusan yang ditunggu: [BACKBONE.md](BACKBONE.md), bab 12 dan 13. **Teks untuk tiap bagian ditulis di sini sebelum dibangun.**
 
 ### 2c. Pacar sampai menikah
 

@@ -6,6 +6,8 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| **Rencana bahan, alat, tempat, dan petunjuk jadi satu dokumen:** [BACKBONE.md](BACKBONE.md) | Ardy, 24 Desember 2026: tuliskan lengkap dan holistik, bandingkan langsung dengan Stardew. Hanya rencana; belum dibangun |
+| *(usulan saya, di rencana itu)* Kayu ketiga dibatalkan, beliung disembunyikan sampai guanya ada, penyiram tidak perlu membuka tempat | Tiga kayu membingungkan; alat tanpa guna adalah janji kosong; menghemat waktu sudah cukup |
 | Tahap yang sedang dikerjakan (rencana malam di `HANDOFF.md`) boleh langsung naik ke `main` satu per satu, setelah semua tes lolos | Izin penuh Ardy, supaya segera live. Biaya dan kalimat yang menyentuh keyakinan tetap menunggu dia |
 | Satu gambar yang gagal dilewati, tidak pernah menghentikan seluruh layar; Settings punya "Check and repair" untuk file game | Layar gelap saat ikan menggigit di laptop teman Ardy; ia minta aset bisa diperiksa dan diunduh ulang |
 | Bentuk hewan, benda, dan item tidak boleh serba bulat; aturannya di [ART.md](ART.md) | Ardy: karakter kita punya lekuk dan sudut, jadi yang di sekelilingnya harus sebahasa |

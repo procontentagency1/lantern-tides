@@ -4,7 +4,7 @@
 
 ## Now
 
-- **The backbone and the tools (2b2): ideas agreed, written down only; build nothing until Ardy says start** (24 December 2026). Clearing in stages waits in "Kotak ide" (`docs/SYSTEMS.md`). Compared with Stardew, the systems are many and their links weak, and tools work well but are nearly invisible. `docs/DESIGN.md` 2b and 7.11, `docs/PLAN.md` 2b2. Nothing of it is built. The bench for movements is agreed too, and waits for his start.
+- **The backbone (2b2) is planned in full, nothing of it is built** (24 December 2026): `docs/BACKBONE.md` holds materials, tools, places, hints, prices, and the comparison with Stardew; `node docs/calc/backbone.js` checks that no kind of player gets stuck. Build nothing until Ardy says start; then step a (tools and cards that can be seen). The bench for movements is agreed too, and waits for his start.
 - **A faster way of working** (live since 24 December 2026): tests that run ahead of the clock (everything in about ten minutes), `node tests/run.js changed`, and `node tests/play.js`, which plays four weeks in five styles. `AGENTS.md`, "Tests"; `docs/PLAN.md`, "Cara kerja yang lebih cepat". With it two repairs for players: flour can be bought, and the flower cart answers beside the plank. Next: the bench for movements, with a checker for the body.
 - **Coins pile up after day fourteen**, because the next large things are not built (`docs/FARM.md`, 7). No price was changed: Ardy decides.
 - **The night plan is done and live** since 24 December 2026. What follows is 2c, courting and marriage: it waits for Ardy's answers (Open questions). What fails in a test run is tried again alone at the end
@@ -134,6 +134,7 @@ Prompts Ardy can paste into any AI:
 
 | Question | Blocks |
 |---|---|
+| Puffhen with coop for 350 instead of 600? Tobi sells two scrap a day at most? Small weeds on the raft each morning? (`docs/BACKBONE.md`, 13) | 2b2, from step b on |
 | Which sounds are good, which must change? | Nothing, but nobody else can answer it |
 | Marriage: who, whether every candidate suits both a man and a woman, what the ceremony looks like, children? (`docs/PEOPLE.md`) | 2c |
 | Before selling: who owns the reference pictures, does the repository stay public, does the free web version stay? | Steam and iOS |
