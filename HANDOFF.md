@@ -4,7 +4,9 @@
 
 ## Now
 
-- **The night plan is done and live** since 24 December 2026. What follows is 2c, courting and marriage: it waits for Ardy's answers (Open questions). Tests take about half an hour; what fails is tried again alone at the end
+- **A faster way of working** (24 December 2026, on the branch, **not on `main` yet**): tests that run ahead of the clock (everything in about ten minutes), `node tests/run.js changed`, and `node tests/play.js`, which plays four weeks in five styles. `AGENTS.md`, "Tests"; `docs/PLAN.md`, "Cara kerja yang lebih cepat". With it two repairs for players: flour can be bought, and the flower cart answers beside the plank. Next: the bench for movements, with a checker for the body.
+- **Coins pile up after day fourteen**, because the next large things are not built (`docs/FARM.md`, 7). No price was changed: Ardy decides.
+- **The night plan is done and live** since 24 December 2026. What follows is 2c, courting and marriage: it waits for Ardy's answers (Open questions). What fails in a test run is tried again alone at the end
 - **2a+b, 2a+p2, 2a2, 2a3, 2a++, and the first part of 2b1 are live** (built 23 December 2026): reasons to jump, Ondo and the sea parrot, the Breakwater and Pell, the longest fish, the oven, the beacon pages with four paths. One suite for all of them. In the sandbox each has its scene. What each still lacks stands under its heading in `docs/PLAN.md`. Judged by: do two people who play to day 15 tell of different weeks?
 - **2a+e, sailing for its own sake, is built** (23 December 2026): `js/sail.js`; `docs/CODE.md`, "Sailing for its own sake". In the sandbox: "A row of wind", "A long swell", "Pictures from the boat". Judged by: does Ardy sail a detour only because it feels good?
 - **2a+p1, errands of the cat and Pip, is built** (23 December 2026): `js/errand.js`; `docs/CODE.md`, "Errands of small friends". In the sandbox: "She fits, you do not", "Scratched for lantern light". With it: length of a day in Settings (Ardy's idea). Next: p2, the sea parrot, after 2a+e.
