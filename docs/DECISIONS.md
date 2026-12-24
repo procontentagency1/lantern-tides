@@ -332,3 +332,10 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 | Karakter jadi kerangka bersendi, bukan lembar gambar | Gerakan halus, dan bisa dipakai semua tokoh |
 | Kepala tidak mengangguk tiap langkah. Badan sedikit condong saat berjalan | Mengangguk terlalu sering terasa tidak alami |
 | Canvas dan JavaScript biasa, tanpa mesin game | Ringan, langsung jalan di HP dan GitHub Pages |
+
+## A1: alat dan kartu barang (25 Desember 2026, diputuskan Claude)
+
+- **Alat punya baris sendiri, tidak memakan kotak tas.** Alatnya selalu dibawa, jadi menaruhnya di kotak hanya mengurangi tempat.
+- **Kartu barang membaca tabel game, bukan daftar tulisan tangan,** supaya tidak bisa salah menyebut tempat saat harga atau resep berubah.
+- **"Good for" hanya menyebut yang masih perlu** (bangunan belum jadi, halaman suar belum penuh) dan hadiah yang sudah pernah terlihat disukai, supaya tidak membocorkan kejutan.
+- **Ditunda:** gerak kecil pada benda yang bisa dikerjakan, dan halaman barang yang belum ditemukan.

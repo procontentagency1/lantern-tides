@@ -17,7 +17,7 @@ test(
     /* ---------- the belt ---------- */
     await click('#bBag');
     ok(await S(() => BAG.shown()), 'a touch on the bag brings the belt out');
-    ok((await t.page.locator('#belt button').count()) === 6, 'with what is in the bag');
+    ok((await t.page.locator('#belt button[data-k]').count()) === 6, 'with what is in the bag');
     await wait(300);
     await shot('belt');
     await click('#belt [data-k="clam"]');

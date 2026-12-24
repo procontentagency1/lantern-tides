@@ -4,6 +4,8 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **A row of tools, and cards that answer.** The can, the hook, and later the rod and the axe stand above the belt and on the bag page. A touch tells what each does and what comes next, and “Show me” points at the nearest thing it is for. The sign by the hero shows the tool it takes.
+- **Every thing says where it is found and what it is good for.** A place on a card opens the sea map there, with “Sail here”. Only what is still to be built or filled is listed, and only gifts you have seen somebody like.
 - **Flour can be bought.** Marisol's page stopped as soon as flour was chosen, because it asked when the flour would ripen; so the oven ran out after its first four bags. Found by `tests/play.js`.
 - **The flower cart on market evenings** answers with its own sign and to the E key, also when the boat's plank comes down right in front of it. Before, both offered "Back aboard".
 - **The cat walks and runs like a cat.** Four legs with knees, elbows, and paws; a quiet walk, a trot, and a gallop in which her back bends and stretches. A paw on the ground stays where it is. Before she sits down she stands for a moment.

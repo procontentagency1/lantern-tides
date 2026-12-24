@@ -60,7 +60,7 @@ const TABLES = (() => {
     bake: { n: 'Cauliflower bake', sell: 370, eat: 60, dish: 1 },
   };
   const ICONS =
-    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod pea tulip s_pea s_tulip peasoup moonbean cauliflower berry s_moonbean s_cauliflower s_berry egg custard dew omelette bake s_mystery goldleaf float flour loaf nutbun tart gratin'.split(
+    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod pea tulip s_pea s_tulip peasoup moonbean cauliflower berry s_moonbean s_cauliflower s_berry egg custard dew omelette bake s_mystery goldleaf float flour loaf nutbun tart gratin can hook'.split(
       ' ',
     );
   const CROPS = { radish: 4, lettuce: 5, potato: 6, pea: 6, tulip: 5, moonbean: 9, cauliflower: 11, berry: 7 }, // watered nights until ripe

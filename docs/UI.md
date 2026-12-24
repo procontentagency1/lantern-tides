@@ -64,6 +64,14 @@ One touch on the bag brings out the belt, eight squares at the lower edge. Choos
 
 **People** is a page of the logbook: faces, ten hearts, where somebody is now, and the tastes he has found out by giving or by listening.
 
+## Tools and cards of things
+
+- **Tools are not things in squares.** They stand in a row of their own, above the belt and at the top of the bag page: can, hook, rod once he has it, axe once it is pulled out.
+- **A tool’s card:** what it does, what a better one does if there is one, “Back to the bag”, and “Show me”. Show me puts a yellow arrow over the nearest thing (a thirsty bed, drift, a standing tree) for seven seconds; at the edge of the screen it points the way. Where nothing is near, words or the sea map.
+- **The sign by the hero** carries the picture of the tool beside its words (water, hook, cast, fell).
+- **A thing’s card:** name, one short line, buttons, then “Found at” and “Good for”. A place is a button that opens the sea map on it.
+- **Nothing on a card is typed twice.** `js/guide.js` reads the tables the game plays by; what no table knows (the churn, the park’s flowers) is one list there.
+
 ## The speed meter
 
 Small numbers at the lower left, on until the player turns them off in Settings (`meter`). Ardy asked for them, 22 December 2026. Example: `60 fps · wait 18 · work 3/6 · glass`.

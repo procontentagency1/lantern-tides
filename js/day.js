@@ -365,8 +365,8 @@ const DAY = (() => {
         `<button data-a="pick ${q.k}" class="slot${q.k === k ? ' on' : ''}${q.dim ? ' dim' : ''}${q.belt ? ' belt' : ''}${q.held ? ' held' : ''}" aria-label="${q.name || ITEMS[q.k].n}">${q.art || icon(q.k, 36)}${q.n > 1 ? `<small>${q.n}</small>` : ''}${q.dot ? '<em></em>' : ''}</button>`,
     ).join('')}${'<span class="slot"></span>'.repeat(Math.max(0, least - L.length))}</div>${k ? card(k) : ''}</div>`;
   }
-  const about = (k, line, buttons = '', more = '', name, art) =>
-    `<div class="about">${art || icon(k, 46)}<div><h3>${name || ITEMS[k].n}</h3><small>${line}</small></div>${more ? `<div class="needs">${more}</div>` : ''}${buttons ? `<div class="do">${buttons}</div>` : ''}</div>`;
+  const about = (k, line, buttons = '', more = '', name, art, tail = '') =>
+    `<div class="about">${art || icon(k, 46)}<div><h3>${name || ITEMS[k].n}</h3><small>${line}</small></div>${more ? `<div class="needs">${more}</div>` : ''}${buttons ? `<div class="do">${buttons}</div>` : ''}${tail}</div>`;
   const tabs = (name, L) => {
     const on = tab(name, L);
     return `<div class="tabs">${L.map(([k, s]) => `<button data-a="tab ${k}"${k === on ? ' class="on"' : ''}>${s}</button>`).join('')}</div>`;
@@ -390,23 +390,27 @@ const DAY = (() => {
         const h = B.held(),
           front = B.belt(),
           L = B.squares();
-        return `<h2>Bag ${energyBar()}${coins(state.coins)}</h2>${shelf(
+        return `<h2>Bag ${energyBar()}${coins(state.coins)}</h2><div class="toolrow">${toolRow(34)}</div>${shelf(
           'bag',
           L.map(q => ({ ...q, held: q.k === h, belt: front.includes(q.k) })),
           k =>
             about(
               k,
-              facts(k),
+              facts(k).split(' · ')[0],
               btn('hold ' + k, k === h ? 'Put back' : 'Hold', false, !ITEMS[k].eat || state.energy >= ENERGY) +
                 (ITEMS[k].eat && state.energy < ENERGY ? btn('eat ' + k, 'Eat', false, true) : '') +
                 (front[0] === k ? '' : btn('front ' + k, 'To the front')),
+              '',
+              undefined,
+              undefined,
+              GUIDE.card(k),
             ),
           B.SQUARES,
-        )}${L.length >= B.SQUARES ? '<p>Every square is taken. What you leave lying waits for you.</p>' : ''}${
-          state.axe ? `<p class="tool">${icon('axe', 30)}Wren’s axe. He takes it out by himself, at a tree.</p>` : ''
-        }`;
+        )}${L.length >= B.SQUARES ? '<p>Every square is taken. What you leave lying waits for you.</p>' : ''}`;
       },
       (v, k) => {
+        if (v === 'tool') return (toolCard(k), true);
+        if (v === 'map') return (openPlace(+k), true);
         if (v === 'eat') swallow(k);
         if (v === 'front') B.first(k);
         if (v !== 'hold') return;
@@ -418,6 +422,29 @@ const DAY = (() => {
       },
     );
   }
+  /* the tools are not carried in squares: they stand in a row of their own, and each has a card (js/guide.js) */
+  const toolRow = z =>
+    GUIDE.tools()
+      .map(
+        k =>
+          `<button class="toolbtn" data-a="tool ${k}" data-tool="${k}" title="${GUIDE.TOOLS[k].n}" aria-label="${GUIDE.TOOLS[k].n}">${icon(k, z)}</button>`,
+      )
+      .join('');
+  function toolCard(k) {
+    const T = GUIDE.TOOLS[k],
+      next = T.next();
+    open(
+      `<h2>${T.n}</h2><div class="tool">${icon(k, 64)}<p>${T.line()}${next ? `<small>${next}</small>` : ''}</p></div><div class="do">${btn('back', 'Back to the bag')}${btn('show', 'Show me', false, true)}</div>`,
+      a => {
+        if (a === 'back') return bag();
+        const to = GUIDE.showMe(k);
+        if (typeof to === 'number') return openPlace(to);
+        host.closeModal();
+        if (to) host.toast(to, 4);
+      },
+    );
+  }
+  const openPlace = port => host.map(port);
   function swallow(k) {
     take(k);
     state.energy = Math.min(ENERGY, state.energy + ITEMS[k].eat);
@@ -1260,6 +1287,17 @@ const DAY = (() => {
     y > host.DECK - 170 && Math.abs(x - STALL.x) < 80
       ? STALL.x
       : NODES.find(o => nodeUp(o) && Math.abs(o.x - x) < 26 && y > host.DECK - 60)?.x;
+  /* the nearest thirsty bed, on the raft or in the greenhouse, and the nearest thing adrift: for "Show me" (js/guide.js) */
+  function thirsty() {
+    const here = heroX();
+    const dry = F => F.beds.map((b, i) => b && !b.w && !ripe(b) && { x: F.x(i) + host.ship.x, y: F.y }).filter(Boolean);
+    const L = state.raft?.field && host.raft.whole() ? dry(host.raft.plot()) : [];
+    const room = host.ship.rooms.find(r => DECOR.isRoom(r.t) && DECOR.list(r).some(o => o.i === 'trough'));
+    if (room) L.push(...dry(house(room)));
+    return L.sort((a, b) => Math.abs(a.x - here) - Math.abs(b.x - here))[0];
+  }
+  const nearDrift = () =>
+    drift.filter(o => !o.st && Math.abs(o.x - heroX()) < 900).sort((a, b) => Math.abs(a.x - heroX()) - Math.abs(b.x - heroX()))[0];
   const doing = F => ({
     s: { pull: 'Harvest', water: 'Water the plants', sow: 'Plant seeds', '': 'All watered' }[first(F.beds)],
     f: () => work(F),
@@ -1314,6 +1352,10 @@ const DAY = (() => {
     work,
     reap,
     doing,
+    thirsty,
+    toolRow,
+    toolCard,
+    nearDrift,
     ripe,
     hook,
     near,

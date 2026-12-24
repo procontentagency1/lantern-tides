@@ -19,4 +19,4 @@ test('bench', async t => {
     const k = Object.keys(found).find(k => what.test(k));
     ok(k, `a ${how} fault put in on purpose is found: ${Object.keys(found)}`);
   }
-});
+}, { device: 'phone' });

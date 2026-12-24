@@ -117,6 +117,7 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `looks.js`, `first.js` | `LOOKS`: skin, hair, and clothes of the hero, dyed. `OPENING`: the first pages, the pegs, the names, the flag |
 | `errand.js` | `ERRAND`: where the cat and Pip can be sent, what they find, the paws, the page “Finds” |
 | `sail.js` | `SAIL`: wind, swell, whistle, the album of pictures, the seat at the bow, soft landings: one sign at the helm |
+| `guide.js` | `GUIDE`: the tools and their cards, “Found at” and “Good for” of every thing, “Show me” |
 | `sandbox.js` | The sandbox: jump to any moment or place, with a save of its own |
 | `sky.js`, `sea.js`, `wild.js` | `AIR`: colours of the hour, sun, moon, clouds, stars, mist. `TIDE`: ripples, mirrors, glitter, wake, reeds. `WILD`: gulls, fish, dolphins, and who else passes |
 | `settings.js` | Sharpness and effects, chosen by the player and kept on the device; the speed meter |

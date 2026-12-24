@@ -1169,6 +1169,53 @@ body.helming #belt {
     opacity: 0;
   }
 }
+/* the tools, in a row of their own above the things (js/guide.js) */
+.toolrow {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.toolbtn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--wood);
+  border-radius: 10px;
+  background: #f8e4b6;
+  cursor: pointer;
+}
+/* where a thing is found and what it is good for, on its card */
+.know {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 6px;
+  margin: 6px 0 0 !important;
+  font-size: 12.5px !important;
+  line-height: 1.3;
+  grid-column: 1 / -1;
+}
+.know b {
+  flex: 0 0 100%;
+  color: var(--wood);
+}
+.know span {
+  flex: 0 0 100%;
+}
+.know .chip {
+  font: inherit;
+  font-weight: 700;
+  min-height: 34px;
+  padding: 3px 10px;
+  border-radius: 9px;
+  border: 2px solid var(--wood);
+  background: #f8e4b6;
+  color: var(--ink);
+  cursor: pointer;
+}
 /* what he holds shows on the bag */
 #bBag > span {
   position: absolute;
@@ -1248,6 +1295,9 @@ body.helming #belt {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+.tool small {
+  display: block;
 }
 /* somebody's card: face, hearts, what he likes */
 .slot canvas {
