@@ -157,7 +157,9 @@ Dapur, kamar, rumah kaca, perpustakaan, bengkel, dan gudang yang sekarang tetap 
 | Menambah lantai setengah | Seret papan ke dalam ruangan yang tinggi: tempat tidur di atas, meja di bawah |
 | Pintu, jendela, tangga | Seret dari laci. **Bagian luar rumah ikut berubah** |
 
-**Tidak ada lagi jenis ruangan.** Yang ada hanya lima macam **tempat**, dan apa yang kamu taruh di dalamnya:
+**Tiap bangunan punya fungsi khusus yang hanya ada padanya, dan fungsi itu yang terus di-upgrade.** Ardy, 24 Desember 2026: *itu yang membuat Stardew seru; dekorasi yang bisa disentuh hanya pelengkap.* Ini menggantikan usulan saya sebelumnya, "tidak ada jenis ruangan". Bentuk dan letaknya tetap bebas, dan bangunan yang disatukan **menyimpan kedua fungsinya**, tanpa bonus tersembunyi. Tangga upgrade tiap bangunan belum dirinci; daftar di 6b adalah bahannya.
+
+Tempatnya sendiri ada lima macam:
 
 | Tempat | Sifatnya, yang sudah jelas dari bentuknya |
 |---|---|
@@ -167,7 +169,7 @@ Dapur, kamar, rumah kaca, perpustakaan, bengkel, dan gudang yang sekarang tetap 
 | **Lambung** | Sejuk dan gelap: keju, jamur, simpanan |
 | **Laut** | Jendela atau kolam ke bawah air (6d) |
 
-- Kompor di dalam kamar tidur boleh. Ranjang di rumah kaca boleh. Namanya mengikuti isinya: ada kompor dan meja, di papannya tertulis *Kitchen*, dan kamu boleh menggantinya.
+- Perabot boleh ditaruh di mana saja: ranjang di rumah kaca, meja di dapur. Fungsi khususnya tetap milik bangunannya.
 - **Benda menutupi kekurangan tempat.** Mau membuat keju di atas? Beli kotak dingin. Mau tanaman di lambung? Pasang lampu. Jadi tempat memberi kemudahan, tidak pernah melarang.
 - Ruangan yang sudah ada tetap seperti sekarang, dengan semua isinya.
 
