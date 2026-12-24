@@ -6,6 +6,9 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| Otomatisasi dan menata letak menjadi bagian inti; ruang bawah rakit dan bawah kapal dipakai ([BUILD.md](BUILD.md), 3b dan 6d) | Ardy, 24 Desember 2026: kepuasan tersendiri di Stardew |
+| *(usulan saya)* Satu aturan untuk air dan barang: yang dilepas akan turun; di laut mengapung. Dicoba dulu di `lab/flow.html` | Bisa ditebak tanpa penjelasan, dan hanya bisa di game yang dilihat dari samping |
+| *(usulan saya)* Tidak ada jenis ruangan, hanya lima macam tempat dan isinya; dinding bisa ditarik dan dibuka | Bebas, tetap mudah ditebak; sekarang ruangan hanya bisa dipindah |
 | *(usulan saya)* Rakit mendapat lantai atas, dan air mengalir dari tong lewat talang; penyiram bulat gaya Stardew tidak dipakai ([BUILD.md](BUILD.md), 1b dan 3) | Dari samping, bak hanya berjajar satu baris, jadi tidak ada yang bisa diutak-atik. Dicoba di gambar game asli: tetap terbaca |
 | *(usulan saya)* Bak tambahan 80 koin dan makin mahal, bukan 60 tetap | Dihitung: dengan 60, rakit penuh di hari 14 dan 18 ribu koin menganggur di hari 42 |
 | *(usulan saya)* Tiap ruangan adalah satu hobi dengan impiannya; upgrade hanya tiga macam: Bigger, Better, New ([BUILD.md](BUILD.md), 6b) | Ardy bertanya apakah tiap ruangan cukup dalam. Belum: bebas ditaruh, tetapi tidak ada yang dikejar di dalamnya |

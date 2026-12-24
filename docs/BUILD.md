@@ -78,6 +78,50 @@ Ini menggantikan penyiram bulat gaya Stardew. Di Stardew kamu menghitung petak; 
 
 Dari sinilah rasa ingin meng-upgrade datang sendiri: kebun membesar, pagi terasa penuh, lalu kamu ingin talang pertamamu.
 
+## 3b. Semuanya mengalir ke bawah: otomatisasi 🔨
+
+Ardy, 24 Desember 2026: *otomatisasi dan menata letak adalah kepuasan tersendiri di Stardew; kita buat lebih seru dan tetap intuitif. Jangan lupa ruangan bawah kapal dan bawah rakit.*
+
+**Peluangnya:** di Stardew, mesin bekerja diam-diam dan hasilnya sudah ada di pagi hari. **Di sini kamu menontonnya bekerja.** Karena game ini dilihat dari samping, benda bisa jatuh, dan itu tidak bisa dilakukan game yang dilihat dari atas.
+
+**Satu aturan untuk semuanya: yang dilepas akan turun.** Empat hal berikut sudah diketahui semua orang sejak kecil:
+
+| Tempat | Yang terjadi |
+|---|---|
+| Di atas rakit | Air dan barang **jatuh**, lalu menggelinding di talang |
+| Di dalam laut | Barang **mengapung** ke atas |
+| Di rantai | Barang **naik** |
+| Di perut kapal | Kering, jadi jatuh lagi, masuk ke panci dan peti |
+
+Satu talang membawa air **dan** panen. Sayur matang yang di bawahnya ada talang akan jatuh sendiri ke sana.
+
+**Tidak pernah macet.** Yang tidak diterima satu panci lewat begitu saja ke bawah. Yang jatuh ke lantai tinggal diambil. Kesalahan menghasilkan pemandangan lucu, bukan kerugian.
+
+**Berlayar menguatkan rumah:** kincir air di bawah rakit berputar dua kali lebih cepat saat kapal jalan. Pergi berpetualang tidak menghentikan kebun, malah mempercepatnya.
+
+**Lonceng angin** berbunyi saat dilewati, dan nadanya mengikuti tinggi tempatnya. Rumahmu bisa memainkan lagu.
+
+### Sudah bisa dicoba: `lab/flow.html`
+
+Mainan terpisah, bukan bagian dari game: tiga lantai di atas, bagian bawah rakit, dan perut kapal. Otaknya (`lab/flow.js`) sengaja dipisah dari layarnya, supaya bisa dipindah ke game. Diukur empat menit per tahap dengan contoh rangkaian yang disediakan (`node docs/calc/flow.js`):
+
+| Yang dirangkai | Koin semenit di mainan |
+|---|---|
+| Lobak ke peti | 768 |
+| Ditambah kelp dari bawah rakit | 888 |
+| Lobak dan kelp bertemu jadi sup | 1.988 |
+| Ditambah kentang dan kerang jadi chowder | 3.288 |
+| Sup dan chowder jadi satu hidangan pesta | 4.312 |
+
+**Menyambungkan lebih berharga daripada memperbanyak.** Itu yang membuat orang ingin merombak lagi.
+
+**Kecepatannya untuk mencoba, bukan untuk game.** Di game, tanaman tetap tumbuh per malam, jadi rangkaian bekerja sekali setiap pagi, sekitar satu menit yang enak ditonton. Harganya dihitung ulang sebelum masuk game.
+
+**Kritik terhadap ide ini:**
+- Kalau semua otomatis, tidak ada lagi yang dikerjakan tangan. Karena itu **memasak sendiri dan memetik sendiri menghasilkan mutu yang lebih baik**, dan rangkaian menang di jumlah.
+- Penggemar cozy bisa takut melihat pabrik. Karena itu bahannya kayu, tembaga, dan tali; tidak ada layar angka, dan **tidak ada tujuan yang mewajibkannya**.
+- Kisi kotaknya terlihat seperti papan percobaan. Di game ia harus menjadi rangka kayu yang cantik.
+
 ## 4. Hewan
 
 - Kandang ditaruh di mana saja. **Hewan berjalan bebas sampai ke pagar.** Kamu yang menentukan halamannya besar atau kecil.
@@ -100,6 +144,32 @@ Dari sinilah rasa ingin meng-upgrade datang sendiri: kebun membesar, pagi terasa
 5. **Alat besar menjadi benda.** Oven, bak mandi, meja peta: dibeli, lalu ditaruh sendiri. Tidak ada lagi pilihan "A atau B".
 
 Dapur, kamar, rumah kaca, perpustakaan, bengkel, dan gudang yang sekarang tetap ada. Dapur level 2 yang sudah dibangun tetap berlaku.
+
+### Mengubah ruangan: seperti rumah boneka 🔨
+
+**Audit:** sekarang ruangan hanya bisa **dipindah**. Lebarnya tetap, dindingnya tetap, dan jenisnya sudah ditentukan. Itu lemari, bukan rumah.
+
+| Yang ingin dilakukan | Caranya |
+|---|---|
+| Melebarkan | Tarik dindingnya |
+| Menyatukan dua ruangan | Ketuk dinding di antaranya, lalu Remove. Dapur dan ruang makan menjadi satu |
+| Memisah lagi | Taruh dinding |
+| Menambah lantai setengah | Seret papan ke dalam ruangan yang tinggi: tempat tidur di atas, meja di bawah |
+| Pintu, jendela, tangga | Seret dari laci. **Bagian luar rumah ikut berubah** |
+
+**Tidak ada lagi jenis ruangan.** Yang ada hanya lima macam **tempat**, dan apa yang kamu taruh di dalamnya:
+
+| Tempat | Sifatnya, yang sudah jelas dari bentuknya |
+|---|---|
+| **Kayu** | Hangat dan biasa. Cocok untuk apa saja |
+| **Kaca** | Terang. Tanaman tumbuh di musim apa pun |
+| **Terbuka** | Teras dan atap: hujan, angin, bintang |
+| **Lambung** | Sejuk dan gelap: keju, jamur, simpanan |
+| **Laut** | Jendela atau kolam ke bawah air (6d) |
+
+- Kompor di dalam kamar tidur boleh. Ranjang di rumah kaca boleh. Namanya mengikuti isinya: ada kompor dan meja, di papannya tertulis *Kitchen*, dan kamu boleh menggantinya.
+- **Benda menutupi kekurangan tempat.** Mau membuat keju di atas? Beli kotak dingin. Mau tanaman di lambung? Pasang lampu. Jadi tempat memberi kemudahan, tidak pernah melarang.
+- Ruangan yang sudah ada tetap seperti sekarang, dengan semua isinya.
 
 ## 6b. Kedalaman: tiap ruangan adalah satu hobi 🔨
 
@@ -190,6 +260,30 @@ Tidak ada langkah yang disuruh. Tiap langkah lahir dari yang sebelumnya.
 
 **Harganya mahal:** sekitar lima puluh barang baru, masing-masing dengan gambar dan kegunaan. Karena itu dibangun per hobi, sampai tuntas, bukan sepuluh sekaligus. **Kebun rakit dulu, lalu dapur.** Dua hobi yang dalam lebih baik daripada sepuluh yang dangkal.
 
+### Rasa puas saat upgrade 🔨
+
+**Audit:** sekarang pilih, bayar, tidur, jadi. Hanya paginya yang terasa, saat terpalnya ditarik ✅. Stardew juga begitu: bayar, tunggu, selesai. **Bagian yang paling ditunggu justru dilewati.** Upgrade besar kita punya lima saat:
+
+1. **Ingin.** Bayangannya sudah terlihat di tempatnya.
+2. **Mengumpulkan.** Kayu yang kamu bawa **menumpuk sungguhan** di geladak. Tiap kali lewat, tumpukannya lebih tinggi.
+3. **Membangun.** Tobi datang, dan kamu ikut memasang: tiga pukulan palu, satu jendela yang diangkat berdua.
+4. **Membuka.** Paginya kamu menarik terpalnya sendiri ✅.
+5. **Memakai.** Orang pertama datang dan memakainya. Foto sebelum dan sesudah masuk ke album ✅.
+
+- **Yang kecil tidak perlu semua itu.** Satu talang cukup berbunyi *tok* dan airnya langsung mengalir.
+- **Kapal yang dipanjangkan adalah hari besar:** kapal ditarik ke darat, seluruh pelabuhan memegang tali, lalu diluncurkan lagi.
+- **Barang lama tidak hilang.** Kompor lama boleh pindah ke lambung atau diberikan kepada teman.
+
+### Rasa puas saat menata 🔨
+
+| Yang membuatnya enak | Di rencana kita |
+|---|---|
+| Pas dengan sendirinya, ada bunyinya | Kisi, bunyi kayu |
+| **Langsung terlihat hasilnya** | Tombol **Try a day**: lihat satu hari berjalan dalam sepuluh detik, tanpa menghabiskan apa pun |
+| Boleh salah | Undo, memindah gratis |
+| Selalu ada alasan merombak | Tiap barang baru membuka sambungan baru (3b) |
+| Bisa pamer | Foto seluruh rumah, dan simpan beberapa susunan untuk ditukar |
+
 ## 6c. Rumah yang ditanggapi orang 🔨
 
 - Sesekali sore ada tamu naik. **Ia memakai apa yang kamu bangun:** duduk di bangkumu, memandang kincir, mengelus ayam di lantai atas.
@@ -198,6 +292,26 @@ Tidak ada langkah yang disuruh. Tiap langkah lahir dari yang sebelumnya.
 - **Tidak ada nilai atau peringkat.** Hanya orang yang melihat, karena membangun lebih menyenangkan kalau ada yang melihatnya.
 - Bagian ini murah: orang, jadwal, dan bangku yang bisa diduduki sudah ada ✅.
 
+## 6d. Di bawah air 🔨
+
+Usul Ardy, dan **ini kemungkinan pembeda kita yang paling kuat**: rumah yang sebagian ada di dalam laut. Tiga tempat, dari yang paling awal didapat:
+
+**1. Bawah rakit (minggu pertama).** Masih berupa tempat bekerja, dilihat dari samping: tali kelp dan kerang, kincir air, jaring, rantai naik. Nanti taman karang, dan lampu yang mengundang ikan malam.
+
+**2. Lambung (sekitar hari 16, bersama kapal yang lebih panjang).** Turun tangga dari geladak. Sejuk dan gelap: panci, peti, rak keju, jamur, dan ruang mesin yang poros kincirnya terlihat berputar. Barang dari rakit masuk lewat lubang bulat di dindingnya.
+
+**3. Ruang kaca (musim panas), yang paling diinginkan.** Lantai paling bawah, dengan jendela besar ke laut:
+
+- **Pemandangannya bergantung pada tempat kamu berlabuh.** Lantern Harbor: kaki dermaga dan ikan kecil. Shell Islet: karang. Laut lepas pada malam hari: yang besar lewat pelan-pelan. Jadi berlayar mengubah ruang tamumu.
+- **Kolam di lantai:** lubang yang airnya naik setinggi lantai. Memancing dari dalam rumah saat hujan, dan kadang ada yang muncul untuk menyapa.
+- **Taman di balik kaca:** karang, bunga laut, dan lampu yang kamu susun sendiri. Ikan yang datang mengikuti apa yang kamu tanam.
+- **Lampu dan ketukan:** nyalakan lampu, ikan malam mendekat. Ketuk kacanya pelan, dan yang penasaran datang.
+- Boleh menjadi apa saja: kamar tidur, tempat makan, perpustakaan.
+
+**Aturannya tetap cozy:** kacanya tidak pecah, tidak pernah bocor, tidak ada yang menyeramkan.
+
+**Harganya:** sekarang bagian bawah kapal hanya dilukis dari luar, dan kameranya belum pernah turun ke sana. Percobaan mancing bawah laut (2a+f) ✅ sudah punya lantai laut, tanaman, dan ikan yang bisa dipakai lagi.
+
 ## 7. Kapal
 
 **Upgrade kapal berarti lahan bermain bertambah**, bukan angka yang naik.
@@ -205,9 +319,9 @@ Tidak ada langkah yang disuruh. Tiap langkah lahir dari yang sebelumnya.
 | Sekitar hari (usulan) | Yang bertambah |
 |---|---|
 | 5 | Rakit pertama ✅ |
-| 16 | Kapal lebih panjang: tempat untuk ruangan baru |
+| 16 | Kapal lebih panjang: tempat untuk ruangan baru, dan lambung terbuka |
 | 28 | Rakit kedua |
-| Musim panas | Kapal lebih panjang lagi, lantai bawah air, mesin yang lebih kuat |
+| Musim panas | Kapal lebih panjang lagi, ruang kaca, mesin yang lebih kuat |
 | 55 | Rakit ketiga, yang terakhir |
 
 **Dan tiap upgrade membuka sesuatu di laut:**
@@ -279,6 +393,9 @@ Dihitung dengan orang yang serakah, yang membelanjakan semua uangnya untuk bak (
 | Menaruh sesukamu | Sangat luas, dilihat dari atas | Lebih sempit, dengan lantai atas dan bawah |
 | Menyiram sendiri | Penyiram, menghitung petak | Air dari tong tinggi, talang yang dirangkai |
 | Pergi berpetualang | Ladang ditinggal | Ladang ikut |
+| Otomatis | Mesin bekerja diam-diam | Air dan barang terlihat mengalir, dan bisa berbunyi |
+| Bawah air | Dikunjungi lewat memancing | Ditinggali |
+| Upgrade | Bayar, lalu tunggu | Ikut membangun, lalu membuka sendiri |
 | Memindah | Bak dan mesin harus dibongkar; bangunan lewat toko | Seret, gratis, tanaman ikut |
 | Rumah | Membesar beberapa kali, isinya bebas | Ruangan ditambah dan disusun sendiri |
 | Terlihat dari luar | Ladangnya | Seluruh rumah berubah bentuk, dan ikut berlayar |
@@ -289,6 +406,8 @@ Dihitung dengan orang yang serakah, yang membelanjakan semua uangnya untuk bak (
 
 - **Sesak atau tidak:** satu gambar percobaan terlihat baik, tetapi belum dicoba bergerak, di malam hari, atau di depan kota.
 - **Lantai atas butuh cara berjalan baru di rakit.** Lantai dan tangga di kapal sudah dikenal game ✅, di rakit belum.
+- **Menarik dan membuka dinding** jauh lebih berat daripada memindah ruangan: dinding, atap, jendela, dan jalannya orang harus ikut berubah. Dicoba dulu dengan satu dinding antara dua ruangan.
+- **Mainan di `lab/flow.html` bukan bukti untuk game.** Di sana tidak ada orang yang berjalan, tidak ada malam, dan semua barang gratis.
 - **Ruangan tiga lebar** adalah bagian lukisan yang paling berat, jadi dikerjakan belakangan.
 - Apakah menggeser bak dengan jari di HP memang enak.
 
@@ -296,11 +415,12 @@ Dihitung dengan orang yang serakah, yang membelanjakan semua uangnya untuk bak (
 
 | | Isinya | Lanjut kalau |
 |---|---|---|
+| **0. Mainan `lab/flow.html`** (sudah jadi) | Talang, tong, kincir, rantai, panci, bawah rakit, lambung | Ardy menyelesaikannya, lalu merombaknya sekali lagi |
 | **1. Kebun bebas, di sandbox** | Bak satuan, papan lantai atas, tangga, tong, talang bambu, kandang yang bisa digeser, tombol Build | Ardy merombak kebunnya sekali lagi tanpa disuruh |
 | **2. Lanjutannya** | Teralis, pagar, mesin dan peti, pipa tembaga, tamu yang datang | Ia ingin menunjukkannya kepada orang lain |
 | **3. Dapur sampai tuntas** | Dua panci, pengasap, stoples, kotak dingin, meja panjang (6b) | Ardy ingin barang berikutnya tanpa disuruh |
 | **3b. Rumah** | Ruangan kosong satu ukuran, balkon, teras atap, lalu hobi berikutnya satu per satu | – |
-| **4. Kapal** | Kapal panjang diperoleh, rakit kedua | – |
-| **5. Belakangan** | Tiga lebar ruangan, lantai bawah air, rakit ketiga | – |
+| **4. Kapal** | Kapal panjang diperoleh, lambung, rakit kedua | – |
+| **5. Belakangan** | Menarik dinding, ruang kaca, rakit ketiga | – |
 
 **Simpanan lama aman.** Ladang delapan bak menjadi delapan bak satuan di tempat yang sama, kandang tetap di tempatnya, dan kapal yang sudah dipanjangkan tetap panjang.

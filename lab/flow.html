@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Lantern Tides: the works</title>
+    <meta
+      name="claude:search"
+      content="A small building game on a houseboat raft seen from the side. Place beds, gutters, pumps, a chain lift, and cooking pots; water and vegetables run down by themselves into the hold of the boat. A cozy automation toy, like a marble run crossed with a farm."
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #17414d;
+        color: #3a2415;
+        font:
+          600 15px/1.25 Georgia,
+          'Times New Roman',
+          serif;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+      }
+      #sea {
+        position: fixed;
+        inset: 0 0 66px;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        border: 2px solid #5b3517;
+        border-radius: 10px;
+        background: #f7e6bf;
+      }
+      button:focus-visible {
+        outline: 3px solid #ffd257;
+      }
+      #goal {
+        position: absolute;
+        right: 8px;
+        top: 8px;
+        width: min(270px, 32vw);
+        padding: 8px 10px;
+        border: 2px solid #5b3517;
+        border-radius: 12px;
+        background: #fbeed0;
+        box-shadow: 0 3px 0 #5b351755;
+      }
+      #goal p {
+        margin: 0 0 6px;
+      }
+      #goal button {
+        min-height: 34px;
+        padding: 3px 10px;
+        font-size: 14px;
+      }
+      #purse {
+        margin-bottom: 4px;
+        color: #9a4a12;
+        font-size: 14px;
+      }
+      #note {
+        position: absolute;
+        left: 50%;
+        bottom: 10px;
+        transform: translateX(-50%);
+        max-width: 90vw;
+        padding: 6px 14px;
+        border-radius: 16px;
+        background: #3a2415e6;
+        color: #fff3d2;
+        opacity: 0;
+        transition: opacity 0.25s;
+        pointer-events: none;
+        text-align: center;
+      }
+      #bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 66px;
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        padding: 0 6px;
+        background: #7a4522;
+        border-top: 3px solid #4a2814;
+      }
+      #tray {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        gap: 5px;
+        overflow-x: auto;
+        touch-action: pan-x;
+        scrollbar-width: none;
+      }
+      #tray button {
+        flex: none;
+        width: 60px;
+        height: 56px;
+        padding: 0;
+        font-size: 12px;
+        line-height: 1;
+        position: relative;
+      }
+      #tray canvas {
+        width: 36px;
+        height: 36px;
+        margin: 1px auto 0;
+        pointer-events: none;
+      }
+      #tray .new::after {
+        content: '';
+        position: absolute;
+        right: 3px;
+        top: 3px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #e2502f;
+      }
+      button[aria-pressed='true'] {
+        background: #ffd257;
+        box-shadow: 0 0 0 2px #ffd257;
+      }
+      .side {
+        flex: none;
+        min-width: 50px;
+        height: 50px;
+        padding: 0 9px;
+        font-size: 13px;
+      }
+      #more {
+        position: absolute;
+        right: 8px;
+        bottom: 8px;
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        padding: 8px;
+        border: 2px solid #5b3517;
+        border-radius: 12px;
+        background: #fbeed0;
+      }
+      #more.open {
+        display: flex;
+      }
+      #more button {
+        min-height: 40px;
+        padding: 0 14px;
+      }
+      @media (max-height: 400px) {
+        #goal {
+          padding: 5px 8px;
+          font-size: 13px;
+        }
+        #goal button {
+          min-height: 30px;
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="sea">
+      <canvas id="c"></canvas>
+      <div id="goal">
+        <div id="purse"></div>
+        <p id="ask"></p>
+        <button id="show">Show me</button>
+      </div>
+      <div id="note" role="status"></div>
+      <div id="more">
+        <button id="all">Give me every piece</button>
+        <button id="whole">Build the whole works</button>
+        <button id="mute">Sound: on</button>
+        <button id="clear">Clear the raft</button>
+      </div>
+    </div>
+    <div id="bar">
+      <div id="tray"></div>
+      <button class="side" id="undo">Undo</button>
+      <button class="side" id="sail" aria-pressed="false">Sail</button>
+      <button class="side" id="menu">More</button>
+    </div>
+    <script src="flow.js"></script>
+    <script src="flow-page.js"></script>
+  </body>
+</html>
