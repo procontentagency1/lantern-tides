@@ -14,27 +14,41 @@ const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', maxB
 /* ---------- writing it down, inside a test (tests/helpers.js) ---------- */
 const reach = {
   L: [],
+  R: {},
   async begin(page) {
     const c = await page.context().newCDPSession(page);
     await c.send('Profiler.enable');
     await c.send('Profiler.startPreciseCoverage', { callCount: false, detailed: false });
     this.L.push(c);
+    /* a page that is opened again forgets where it was: what it reached is written down before */
+    for (const n of ['reload', 'goto', 'waitForNavigation', 'close']) {
+      const does = page[n].bind(page);
+      page[n] = (...a) => {
+        const first = this.look(c),
+          then = does(...a); // asked for in this order, and answered in it
+        return first.then(() => then);
+      };
+    }
   },
-  async write(who) {
-    const R = {};
-    for (const c of this.L) {
-      const r = await c.send('Profiler.takePreciseCoverage').catch(() => ({ result: [] })); // a page that was closed
-      for (const s of r.result) {
-        const f = s.url.match(/\/(js\/[\w-]+\.js)$/)?.[1];
-        if (!f) continue;
-        for (const q of s.functions)
-          if (q.ranges[0].count)
-            (R[f] ??= {})[`${q.ranges[0].startOffset}-${q.ranges[0].endOffset}-${q.functionName}`] = 1;
-        for (const q of s.functions)
-          if (!q.ranges[0].count)
-            (R[f] ??= {})[`${q.ranges[0].startOffset}-${q.ranges[0].endOffset}-${q.functionName}`] ??= 0;
+  async look(c) {
+    const R = this.R,
+      r = await c.send('Profiler.takePreciseCoverage').catch(() => ({ result: [] })); // a page that is gone
+    for (const s of r.result) {
+      const f = s.url.match(/\/(js\/[\w-]+\.js)$/)?.[1];
+      if (!f) continue;
+      const F = (R[f] ??= {});
+      for (const {
+        functionName,
+        ranges: [q],
+      } of s.functions) {
+        const k = `${q.startOffset}-${q.endOffset}-${functionName}`;
+        F[k] = F[k] || (q.count ? 1 : 0);
       }
     }
+  },
+  async write(who) {
+    for (const c of this.L) await this.look(c);
+    const R = this.R;
     fs.mkdirSync(LEAVES, { recursive: true });
     fs.writeFileSync(path.join(LEAVES, who + '.json'), JSON.stringify(R));
   },
