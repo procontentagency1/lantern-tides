@@ -8,7 +8,7 @@ const SHALLOW = [
   ['Kelp', 0.3, 5, 'k'],
   ['Clam', 0.25, 20],
   ['Coral cutting', 0.15, 15],
-  ['Shrimp', 0.12, 25],
+  ['Crab', 0.12, 25],
   ['Oyster', 0.13, 30],
   ['Sea glass', 0.05, 30, 'g'],
 ];

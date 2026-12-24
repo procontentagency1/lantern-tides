@@ -23,7 +23,7 @@
 | **Mengait barang hanyut** ✅ | Kayu hanyut, kelp, besi tua, kaca laut | Kayu hanyut | Barang baru tiap malam |
 | **Pantai dan bangkai, Shell Islet** ✅ | Kaca laut, besi tua, kerang | Kolam batu saat air surut | Air surut ([SEASONS.md](SEASONS.md) 3) |
 | **Bawah rakit** | Kelp, kerang, tiram yang ditanam di tali | Panen laut tiap hari tanpa menyelam | Jumlah tali |
-| **Titik selam dangkal** | Lihat bagian 3 | Udang, potongan karang, tiram liar | Sekitar 10 ambilan per titik per hari |
+| **Titik selam dangkal** | Lihat bagian 3 | Potongan karang, tiram liar | Sekitar 10 ambilan per titik per hari |
 | **Titik selam dalam**, dengan Teacup | Lihat bagian 3, dan ikan laut dalam lewat pancing | Barang rusak untuk diperbaiki, ikan laut dalam | Sekitar 8 ambilan per titik per hari |
 | **Ruang laut** | Telur ikan, mutiara dari kebun karang | Ikan yang beranak | Tingkat bangunannya ([BUILDINGS.md](BUILDINGS.md) 5) |
 | **The Deep** | Perak, dan temuan langka ([CAVE.md](CAVE.md) 7b) | Perak | Lampu Teacup |
@@ -39,7 +39,7 @@
 | Kelp ✅ | 30% | 5 | Pakan, kompos, tali |
 | Clam ✅ | 25% | 20 | Chowder ✅, hadiah |
 | Coral cutting | 15% | 15 | Kebun karang di ruang laut, taman bawah rakit |
-| **Shrimp** (baru) | 12% | 25 | Masakan, umpan memancing |
+| Crab | 12% | 25 | Masakan, hadiah. Juga dari perangkap kepiting ([SYSTEMS.md](SYSTEMS.md) 4) |
 | **Oyster** (baru) | 13% | 30 | **Kadang berisi mutiara** (1 dari 8). Bibit tiram untuk tali bawah rakit |
 | Sea glass ✅ | 5% | 30 | Rumah kaca, ruang laut, lampu |
 
@@ -55,7 +55,15 @@
 
 **Juga, tidak dihitung sebagai barang:** satu cerita kecil di tiap titik (botol, catatan Kakek, bangkai dengan nama) dan makhluk yang hanya dilihat lalu dicatat di Logbook.
 
-- **Barang baru hanya dua: udang dan tiram.** Mutiara, karang, dan barang rusak sudah direncanakan di dokumen lain. Semuanya nama yang dikenal.
+- **Barang baru hanya satu: tiram.** Kepiting, mutiara, karang, dan barang rusak sudah direncanakan di dokumen lain. Semuanya nama yang dikenal.
+- **Kuda laut, penyu, dan gurita bukan barang.** Mereka teman laut yang ikut Teacup ([DESIGN.md](DESIGN.md) 4), jadi di titik selam mereka ditemui, bukan ditangkap.
+
+### Dicocokkan dengan rencana sebelumnya
+
+Diperiksa 24 Desember 2026 atas pertanyaan Ardy: apakah ini membatalkan rencana lama? **Tidak; ia mengisi yang dulu masih kosong.** Yang tetap: ikan hanya dari pancing, Teacup dengan senjata dan teman laut, The Deep, kebun bawah rakit, kebun karang dan berang-berang yang membawa mutiara, dan bangkai yang tidak boleh menjadi keran besi ([BACKBONE.md](BACKBONE.md) 8). Tiga perbedaan kecil, sudah diselaraskan:
+1. Rencana lama: menyelam memberi mutiara langsung. Sekarang mutiara ditemukan **di dalam tiram**, seperti di dunia nyata.
+2. Usul pertama saya mengganti kepiting dengan udang. **Ditarik:** kepiting sudah ada di rencana (perangkap kepiting, celah penuh kepiting di Breakwater).
+3. Kuda laut di daftar menyelam lama sekarang menjadi teman laut, bukan barang.
 - **Tiap barang punya sedikitnya dua guna selain dijual** ([BUILDINGS.md](BUILDINGS.md) 6b).
 
 ## 4. Supaya seimbang

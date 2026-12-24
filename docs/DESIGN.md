@@ -67,7 +67,7 @@ Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew.
 | Kegiatan | Di mana | Caranya | Yang didapat | Ada makhluk berbahaya? |
 |---|---|---|---|---|
 | **Memancing** | Dari geladak, di mana saja di laut | Lempar kail, tarik-ulur | **Semua ikan.** Ikan tidak pernah didapat dengan menyelam | Tidak |
-| **Menyelam** | Titik selam dangkal, ditandai pelampung | Berenang bebas ke segala arah, tanpa meter oksigen | Kerang, mutiara, rumput laut, kepiting | Tidak |
+| **Menyelam** | Titik selam dangkal, ditandai pelampung | Berenang bebas ke segala arah, tanpa meter oksigen | Kerang, tiram (kadang berisi mutiara), rumput laut, kepiting, karang ([SEA.md](SEA.md)) | Tidak |
 | **Gua Dalam** | Di bawah tebing Breakwater | Jalan kaki, lompat, tangga, senjata | Bijih logam, peti, permata | **Ya** |
 | **Kapal selam Teacup** | Titik selam dalam, dan The Deep di gua terendam | Mengemudi ke segala arah | Bangkai kapal, ikan laut dalam lewat pancing, rahasia | Hanya di gua terendam |
 
@@ -79,7 +79,7 @@ Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew.
 
 - **Tiap wilayah punya satu atau dua titik selam**, ditandai pelampung khusus (tabel wilayah di bagian 8). Tiap titik kira-kira dua sampai tiga layar HP, dibatasi dinding karang supaya tidak tersesat.
 - **Kapal berlabuh tepat di atasnya.** Naik ke permukaan selalu kembali ke kapal.
-- **Titik dangkal:** berenang sendiri. Kepiting, kerang, mutiara, kuda laut, dan rumput laut.
+- **Titik dangkal:** berenang sendiri. Kepiting, kerang, tiram dengan mutiara di dalamnya, karang, dan rumput laut. Kuda laut ditemui sebagai teman laut, bukan ditangkap.
 - **Titik dalam:** dengan Teacup. Kawanan ikan laut dalam, bangkai kapal, dan makhluk legenda.
 - **Ada sesuatu tiap 15 sampai 20 detik:** bangkai kapal, gua kecil dengan kantong udara, taman karang, kawanan ikan, dan sedikit cerita.
 - **Berubah tiap hari:** air surut membuat karang lebih dekat, cuaca cerah membuat air jernih, dan tiap musim penghuninya berganti ([SEASONS.md](SEASONS.md)).
