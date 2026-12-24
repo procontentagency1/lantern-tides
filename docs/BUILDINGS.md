@@ -71,7 +71,7 @@ Permintaan Ardy: kotak kosong yang isinya terserah pemain, di samping bangunan j
 |---|---|---|
 | **1** ✅ | – | Satu panci: sup dan salad |
 | **2** ✅ | Tepung menganggur | Oven: roti dan pai |
-| **3** | Bolak-balik ke peti, menunggu satu panci | Dua panci, dan bahan diambil dari semua peti |
+| **3** | Bolak-balik ke peti, menunggu satu panci | Dua panci, dan bahan diambil dari semua peti. Sebelumnya hanya dari tas dan kulkas ([SYSTEMS.md](SYSTEMS.md) 7a) |
 | **4** | Orang terus meminta sup yang sama | Satu resep jalan sendiri tiap pagi, diisi talang |
 | **5** | Masakanmu dikenal, tetapi hanya dimakan sendiri-sendiri | **Makan malam pelabuhan:** kamu memilih menunya, warga datang ke geladak |
 
@@ -85,7 +85,7 @@ Permintaan Ardy: kotak kosong yang isinya terserah pemain, di samping bangunan j
 | | Yang terasa merepotkan | Yang terbuka |
 |---|---|---|
 | **1** ✅ | – | Perabot kayu ✅, talang bambu |
-| **2** | Talang bambu tidak bisa bercabang | Pipa tembaga, stoples, pengaduk |
+| **2** | Talang bambu tidak bisa bercabang | Pipa tembaga, stoples berikutnya dan isinya lima ([SYSTEMS.md](SYSTEMS.md) 7) |
 | **3** | Wol dan panen mahal dijual mentah | Alat tenun, pemeras, pengering |
 | **4** | Rangkaianmu mencampur semua barang | Mesin pintar: penyaring, jungkat-jungkit, pemetik |
 | **5** | Ada tempat dangkal yang tidak bisa dimasuki kapal | **Perahu kecil** yang kamu susun sendiri: badan, layar, warna |

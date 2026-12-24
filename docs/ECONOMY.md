@@ -186,16 +186,31 @@ Permintaan Ardy, 24 Desember 2026: *"wajib selalu pastikan intuitif dan mudah di
 
 `node docs/calc/stars.js`, 25 Desember 2026. Aturannya di [SYSTEMS.md](SYSTEMS.md) 5b. **Seberapa sering tiap bintang muncul masih tebakan;** yang diuji hanya harganya.
 
-**Harga usulan: perak +10%, emas +20%, ungu +40%.** *Menunggu kata Ardy, karena ini harga baru (dulu tertulis +25% dan +50%).*
+**Harga yang berlaku: perak +10%, emas +20%, ungu +40%** *(disetujui Ardy, 25 Desember 2026: "Bismillah setuju semua"; dulu tertulis +25% dan +50%).*
 
 | Pemain biasa | Tahun pertama | Tingkat 5 pertama | Uang menganggur paling lama, tahun kedua | Pemain rajin: sisa di hari 168 |
 |---|---|---|---|---|
 | Tanpa bintang | 107 ribu | hari 88 | 3,8 hari | 7 ribu |
 | Harga Stardew (+25%, +50%, +100%) | 127 ribu | hari 80 | 9,6 hari | **118 ribu** |
-| Harga usulan, semua dijual | 115 ribu | hari 84 | 7,8 hari | 52 ribu |
-| **Harga usulan, sebagian dipakai** | 112 ribu | hari 86 | **3,8 hari** | 6 ribu |
+| Harga kita, semua dijual | 115 ribu | hari 84 | 7,8 hari | 52 ribu |
+| **Harga kita, sebagian dipakai** | 112 ribu | hari 86 | **3,8 hari** | 6 ribu |
 
 - **Harga Stardew terlalu tinggi untuk kita.** Pemain rajin menumpuk sekitar 118 ribu koin tanpa tujuan di akhir tahun kedua, masalah yang baru saja kita tutup.
 - **Harga kecil saja belum cukup.** Yang menutupnya: mulai musim dingin sekitar tiga dari sepuluh barang emas dan ungu **dipakai**, bukan dijual, untuk hadiah, festival, bangunan, dan proyek kota.
 - **Pemain rajin** paling lama 11,7 hari, tidak lebih buruk daripada tanpa bintang (13,2). Yang sangat teliti mengejar bintang mendapat 13% lebih banyak daripada yang tidak peduli, di bawah batas 20%.
 - **Belum dihitung:** harga bak dan bangunan tidak diubah, dan enam cara hidup belum dibandingkan dengan bintang. Diulang dengan `tests/play.js` di rilis C0 dan E6.
+
+### 6b. Dihitung: stoples pertama di hari 13
+
+`node docs/calc/jar.js`. Tiga buah semalam, tambahan 26 koin sebuah ([SYSTEMS.md](SYSTEMS.md) 7). Tanpa biaya beli. Seberapa sering ia diisi adalah tebakan.
+
+| Pemain | Musim semi | Musim panas | Setahun | Uang menganggur paling lama, tahun pertama |
+|---|---|---|---|---|
+| Santai, sepertiga malam | +1,8% | +4,8% | +4,3% | 1,7 menjadi 1,3 hari |
+| **Biasa**, enam dari sepuluh malam | **+3,3%** | +5,9% | +3,9% | tetap 2,1 hari |
+| Rajin, tiap malam | +5,5% | +7,7% | +4,7% | 3,3 menjadi 4,1 hari |
+
+- **Aman untuk uang:** bangunan tingkat 3 pertama tidak datang lebih cepat, dan semua di bawah batas lima hari.
+- **Kenapa isi tiga, bukan lima:** dengan lima, pemain rajin mendapat 16% lebih banyak di minggu ketiga dan uangnya menganggur 5,5 hari.
+- **Ini batas atas.** Tambahannya ditumpuk di atas olahan bengkel yang sudah dihitung, jadi yang sebenarnya lebih kecil.
+- **Belum dihitung:** biaya kesempatan, yaitu panen yang tadinya untuk memasak atau hadiah, dan gabungannya dengan bintang.

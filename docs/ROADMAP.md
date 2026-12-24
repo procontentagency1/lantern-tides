@@ -95,11 +95,11 @@ Mengikuti kalender di [BACKBONE.md](BACKBONE.md) 2, hari demi hari.
 
 | Rilis | Isinya | Dokumen | Lulus kalau |
 |---|---|---|---|
-| C0 | **Bintang mutu:** perak dan emas untuk panen, ikan, bahan liar, telur, dan custard. Tas, toko, kartu barang, hadiah, dan simpanan lama ikut | [SYSTEMS.md](SYSTEMS.md) 5b, [ECONOMY.md](ECONOMY.md) 6 | Ia ragu: dijual, dimasak, atau disimpan? |
+| C0 | **Bintang mutu:** perak dan emas untuk panen, ikan, bahan liar, telur, dan custard. Tas, toko, kartu barang, hadiah, dan simpanan lama ikut. **Kulkas** di dapur pertama, dan tombol **Simpan yang sejenis** | [SYSTEMS.md](SYSTEMS.md) 5b dan 7a, [ECONOMY.md](ECONOMY.md) 6 | Ia ragu: dijual, dimasak, atau disimpan? |
 | C1 | **Putaran 1:** batang raksasa, bangkai perahu, tembaga, kapak tembaga (hari 12), kapal lebih panjang (hari 15). Museum pindah ke E5 | [BACKBONE.md](BACKBONE.md) 3 | Ardy kembali ke Shell Islet tanpa disuruh |
 | C2 | **Hujan** (hari 9): kebun tersiram, tong penuh, ikan hujan, payung warga | [SEASONS.md](SEASONS.md) 9.1 | Ardy tetap di geladak hanya untuk mendengarnya |
 | C3 | **Angin**, radio Dot, air surut dan tinggi, **hari dengan dua hal bagus** | [SEASONS.md](SEASONS.md) 3 dan 9.2 | Ia mengubah rencananya karena langit |
-| C4 | Rumah hewan tingkat 1 dengan Puffhen di hari 10, **Lambung** di hari 20 | [BUILDINGS.md](BUILDINGS.md) 4–5 | Ia ragu: jual sekarang atau tunggu? |
+| C4 | Rumah hewan tingkat 1 dengan Puffhen di hari 10, **stoples pertama** dari Rosa di hari 13, **Lambung** di hari 20 | [BUILDINGS.md](BUILDINGS.md) 4–5, [SYSTEMS.md](SYSTEMS.md) 7 | Ia ragu: jual sekarang atau tunggu? |
 | C5 | Flower Festival (hari 14) dan Kite Day (hari 19). Lomba mancing pindah ke hari 11; di game sekarang masih hari 12 (`js/contest.js`) | [SEASONS.md](SEASONS.md) | Ardy menunggu festivalnya |
 | C6 | **Suar pertama dan anak paus** (hari 18), dengan momen kecil mingguannya | [DESIGN.md](DESIGN.md) 8 | Ardy mencarinya lagi keesokan harinya |
 | C7 | **Rumah teh Rosa** bisa dimasuki, malam teh, empat bahan liar, tujuh masakan | [FOOD.md](FOOD.md) | Ia duduk lebih dari satu menit tanpa disuruh |
@@ -122,7 +122,7 @@ Gua dibuka hari 17. **Butuh keputusan Ardy:** nama makhluk.
 
 | Rilis | Isinya | Dokumen | Lulus kalau |
 |---|---|---|---|
-| E1 | Dapur 3 dan 4, Lambung 2, stoples dan pemeras. **Anak tangga 2: olahan** | [BUILDINGS.md](BUILDINGS.md) 8.3, [ECONOMY.md](ECONOMY.md) 4 | Ia ragu sebelum menjual panennya |
+| E1 | Dapur 3 dan 4, Lambung 2, stoples berikutnya dan pemeras (yang pertama sudah di C4). **Anak tangga 2: olahan** | [BUILDINGS.md](BUILDINGS.md) 8.3, [ECONOMY.md](ECONOMY.md) 4 | Ia ragu sebelum menjual panennya |
 | E2 | Kedai 1 dan 2, ruang peta 2 | [BUILDINGS.md](BUILDINGS.md) 8.4 | Ia berlayar karena sebuah potongan peta |
 | E3 | Rakit kedua, benda kerja yang ditaruh bebas (jaring, meja makan, meja bengkel, gudang), kompos yang menaikkan bintang | [VARIETY.md](VARIETY.md) 11c–d | Dua penguji membangun rakit yang berbeda |
 | E4 | Menghias, bagian pertama: meja cat, warna, motif | [CUSTOMIZE.md](CUSTOMIZE.md) 11 | Ia mengecat ulang kamar tanpa disuruh |

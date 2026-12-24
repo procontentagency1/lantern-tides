@@ -327,7 +327,7 @@ Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada ya
 | **Rumah kaca** | Menanam, menyiram, memanen | Tong air menggratiskan siraman, letak bak, pembuat benih | Tumbuhnya tanaman | ✅ dasar |
 | **Bengkel** | Membuat perabot dan mesin | Tiga mesin olahan pilihan | Isi mesin yang selesai | ✅ kerajinan |
 | **Perpustakaan** | Membaca, membuka peta, merangkai catatan Kakek | Koleksi yang dipajang di rak membuka cerita baru | Satu buku petunjuk per hari | ✅ baca dan peta, 🔨 koleksi |
-| **Gudang** | Menata peti | **Isi semua peti terbaca di dapur dan bengkel**, jadi bahan tidak perlu dibawa | Kiriman masuk | ✅ peti, 🔨 terhubung |
+| **Gudang** | Menata peti | **Isi semua peti terbaca di dapur dan bengkel**, jadi bahan tidak perlu dibawa | Kiriman masuk | ✅ peti, 🔨 terhubung dan kulkas ([SYSTEMS.md](SYSTEMS.md) 7a) |
 | **Kamar tamu** | Mengobrol, bermain papan bersama tamu | Perabot kesukaan tamu membuatnya lebih betah dan membantu lebih banyak | Cerita dan permintaan tamu | 🔨 |
 | **Beranda pancing** | Mancing dari kursi, memasang jaring | Pengasap ikan | Isi jaring | 🔨 |
 | **Pojok hewan** | Main dan melatih trik | Mainan menentukan trik | Tingkah pet | 🔨 |

@@ -58,7 +58,7 @@ Dua rakit di musim pertama punya **enam tempat**; hitungannya memakai lima yang 
 
 **Yang diubah supaya begitu:**
 1. **Pemeras** tidak lagi mengalikan harga tanpa batas. Tambahannya 60% dari harga, paling banyak **50 koin sebuah**. Tanpa batas, satu kembang kol 260 koin bertambah 234.
-2. **Stoples** menambah 26 koin, bukan 20.
+2. **Stoples** menambah 26 koin, bukan 20. Yang pertama datang hari 13 dan berisi tiga ([SYSTEMS.md](SYSTEMS.md) 7).
 3. **Yang ketiga terlalu banyak dihargai separuh.** Ikan sudah begitu ✅; berlaku juga untuk masakan, barang perbaikan, dan dagangan.
 *Dulu ada nomor 4, bonus 6% untuk tetangga yang berbeda. Ditolak Ardy, dan dihitung ulang tanpanya, 25 Desember 2026: hasilnya malah lebih seimbang (12%, dulu 18%).*
 
@@ -237,7 +237,7 @@ Nilai 0 sampai 10, pendapat kami, bukan pengukuran. Baru terbukti kalau dimainka
 |---|---|---|
 | **a. Terlihat** | Alat dan kartu barang ([BACKBONE.md](BACKBONE.md), 12) | Pemain baru tahu guna kapaknya |
 | **b. Putaran 1** | Batang raksasa, bangkai perahu, tembaga, **museum dengan 12 benda pertama** | Ardy ingin kembali ke Shell Islet tanpa disuruh |
-| **c. Tumbuh** | Tiga keahlian, stoples dan pemeras, panen berbintang | Pemain ragu sejenak sebelum menjual panennya |
+| **c. Tumbuh** | Tiga keahlian, stoples berikutnya dan pemeras, panen berbintang | Pemain ragu sejenak sebelum menjual panennya |
 | **d. Putaran 2** | Rakit kedua, **geladak kerja, enam cara hidup** | Dua penguji membangun rakit yang berbeda |
 | **e. Impian** | Dua belas impian, masakan dan ikan baru, sisa museum | Pemain bisa menyebut impiannya |
 | **f. Orang** | Dua belas kisah, Flower Festival | Ada kalimat yang diingat sesudah permainan ditutup |

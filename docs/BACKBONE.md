@@ -54,7 +54,7 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 | 10 | **Puffhen.** Ini juga rumah hewan tingkat 1; dulu tertulis dua kali dengan hari berbeda | Ya |
 | 11 | Lomba mancing | Tidak, memancing sudah dikenal |
 | 12 | **Kapak tembaga** | Ya |
-| 13 | Angin pertama. Malam teh pertama | Tidak |
+| 13 | Angin pertama. Malam teh pertama, dan Rosa memberi **stoples selai** ([SYSTEMS.md](SYSTEMS.md) 7) | Tidak, cara pakainya sama dengan pengaduk hari 10 |
 | 14 | Flower Festival saja | Festival |
 | 15 | **Kapal lebih panjang, lalu berlayar ke Breakwater.** Satu momen | Ya |
 | 16 | Hari tenang. Beacon Guild menawarkan **kartu jalan**, boleh ditunda | Tidak |

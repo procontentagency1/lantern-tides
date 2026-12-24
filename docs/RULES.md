@@ -136,7 +136,8 @@ Rumah topiknya: [ECONOMY.md](ECONOMY.md).
 5. **Koin per tenaga sama antara kegiatan yang memakai tenaga** (memancing, menyelam, gua), sehingga tidak ada satu jawaban terbaik.
 6. **Pasar kenyang, satu aturan untuk semua barang:** ikan 5 sejenis sehari ✅, hasil kebun 12 sejenis, olahan dan barang langka 5 sejenis dibayar penuh. Sesudah itu setengah ([ECONOMY.md](ECONOMY.md) 4).
 7. **Bintang mutu empat tingkat,** dan ikut dari bahan ke olahan ([SYSTEMS.md](SYSTEMS.md) 5b). Naiknya harga kecil; yang emas dan ungu lebih berguna daripada mahal ([ECONOMY.md](ECONOMY.md) 6).
-8. **Tidak ada bangkrut, utang berbunga, atau judi** ([SYSTEMS.md](SYSTEMS.md) 7).
+8. **Makanan tidak pernah busuk.** Memasak memakai isi tas dan kulkas sejak dapur pertama ([SYSTEMS.md](SYSTEMS.md) 7a).
+9. **Tidak ada bangkrut, utang berbunga, atau judi** ([SYSTEMS.md](SYSTEMS.md) 7).
 
 ## G. Musim, cuaca, dan kejutan
 
