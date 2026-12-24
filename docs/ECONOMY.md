@@ -69,3 +69,40 @@ Hitungan uang memakai waktu, tetapi tenaga 100 sehari belum dihitung per kegiata
 Di game sekarang Cook sekitar setengah kali lebih banyak dari Grower, lewat batas seperlima ([FARM.md](FARM.md) 7). Rencana bangunan belum memeriksa keempat kartu jalan.
 
 **Usul:** keempat kartu dihitung ulang dengan rencana sekarang sebelum harga game diubah.
+
+## 4. Arah dari Ardy: cari uang makin seru, tetapi uang tidak menumpuk
+
+**Permintaan Ardy, 24 Desember 2026:** *"tetap seru bisnis dan cari uang makin mudah, tapi uang tidak menumpuk terlalu cepat karena ada banyak yang bisa dibeli ... barang yang cuan tidak apa-apa, asal tidak cuma satu, ada level atau tier."* Usulan saya, menunggu Ardy. Angkanya dihitung sesudah arahnya disetujui.
+
+### Tangga cuan: empat anak tangga
+
+Pendapatan naik bertahap. **Tiap anak tangga punya tiga atau empat jalan yang sama bagus**, bukan satu jawaban terbaik.
+
+| Anak tangga | Kapan | Jalan cuannya | Kira-kira pendapatan sehari |
+|---|---|---|---|
+| **1. Tangan sendiri** | Musim semi | Ikan segar, lobak dan kacang, barang hanyut | Ratusan |
+| **2. Olahan** | Musim panas | Keju dan selai di lambung, ikan asap, roti Farro, kedai | Sekitar dua kali lipat |
+| **3. Langka** | Musim gugur | Mutiara, tanaman langka dari Nell, kaca berwarna, ikan badai, barang rusak yang diperbaiki | Dua kali lagi |
+| **4. Pesanan besar** | Tahun kedua | Pesanan kota lain lewat Trader, barter Tidefolk, cabang warung, tanaman bintang | Naik pelan, tidak meledak |
+
+**Kenapa tidak ada satu jawaban terbaik:** **pasar kenyang per jenis**, seperti ikan sekarang ✅. Lima ekor per jenis dibayar penuh, lalu setengah. Kalau berlaku untuk semua barang, menjual satu barang terbaik saja malah rugi, dan **cara paling cuan adalah mencampur tiga atau empat barang bagus**. Stardew tidak punya ini, makanya buah kuno menang sendirian.
+
+### Banyak tujuan uang, di tiap ukuran
+
+| Ukuran | Tujuan uang | Kapan |
+|---|---|---|
+| **Kecil** | Benih, umpan, perabot, cat, baju, hiasan musiman | Selalu. **Katalog berganti tiap musim** |
+| **Sedang** | Alat Bram, tingkat bangunan, hewan, mesin | Tahun pertama |
+| **Besar** | Bangunan baru, Refit, ruangan custom | Tahun pertama |
+| **Impian** | Proyek kota (3.1), cabang warung, kapal kecil kedua | Tahun kedua |
+| **Tanpa akhir** | Koleksi barang langka di Moon Market dan Auntie Ondo, **jumlahnya terbatas tiap kunjungan**; hiasan kota; jamuan makan untuk warga | Selalu |
+
+- **Jamuan:** kamu membiayai makan malam di dermaga untuk warga. Semua yang datang senang, sekali seminggu paling banyak, dan **tidak menambah kecepatan berteman** ([RULES.md](RULES.md) I9). Uang menjadi kenangan, bukan angka.
+- **Barang terbatas tiap kunjungan** membuat uang terpakai pelan-pelan dan selalu ada yang ditunggu, tanpa undian atau judi.
+
+### Supaya tidak parah
+
+1. **Uang menganggur paling banyak sekitar lima hari pendapatan**, diperiksa dengan hitungan sampai akhir tahun kedua.
+2. **Tiap anak tangga baru paling banyak dua kali anak tangga sebelumnya.**
+3. **Tidak ada satu barang yang lebih dari seperempat pendapatan semusim** (3.4).
+4. **Uang dan barang pemain tidak pernah dikurangi diam-diam**, dan harga tidak naik karena pemain kaya ([FARM.md](FARM.md) 8).

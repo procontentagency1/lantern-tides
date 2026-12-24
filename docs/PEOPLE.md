@@ -265,3 +265,12 @@ Di urutan lama, hati baru datang di 2b. Usulannya dimajukan sedikit demi sedikit
 2. Pasangan untuk pemain laki-laki dan perempuan.
 3. Bentuk upacara pernikahan.
 4. Apakah ada anak.
+
+### Tulisan yang lebih dalam dari Stardew
+
+**Permintaan Ardy, 24 Desember 2026:** tiap orang mirip Stardew, kalau bisa jauh lebih dalam dan tidak membosankan, karena kita bisa menulis banyak dengan AI. Usulan, menunggu Ardy:
+
+- **Ditulis AI saat membuat game, bukan saat dimainkan.** Kalimat yang dibuat langsung saat bermain butuh server dan biaya tiap obrolan, tidak jalan tanpa internet, dan **tidak bisa diperiksa Ardy dulu**, padahal aturan iman dan 90 huruf wajib ([RULES.md](RULES.md) I).
+- **Target per tokoh inti:** sekitar 300 kalimat bersyarat (Stardew sekitar 100 sampai 200), tujuh adegan hati, kalimat tahun kedua dan ketiga, dan kalimat tentang bangunan, wilayah, dan kejadian di rumahmu.
+- **Tidak membosankan karena bersyarat:** cuaca, musim, jam, hati, kabar kota, dan apa yang baru kamu lakukan. Kalimat yang sama tidak keluar dalam tujuh hari.
+- **Cara kerjanya:** sepuluh contoh per orang dinilai Ardy, lalu sisanya ditulis dengan suara yang sama, lalu diperiksa skrip (panjang, kata terlarang, nama tertutup tetap ketahuan siapa).
