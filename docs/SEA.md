@@ -1,6 +1,6 @@
 # Laut: apa saja yang didapat, dan keseimbangannya
 
-**Rumah topik ini: semua yang didapat dari laut, termasuk menyelam.** Permintaan Ardy, 24 Desember 2026: *"rapikan dan dibuat balanced aspek resource bawah laut biar dapat apa aja. Jangan sampai gamenya jadi tidak balance lagi."* Belum ada yang dibangun, dan semua angka usulan. Hitungannya: `node docs/calc/dive.js`.
+**Rumah topik ini: semua yang didapat dari laut, termasuk menyelam.** Permintaan Ardy, 24 Desember 2026: *"rapikan dan dibuat balanced aspek resource bawah laut biar dapat apa aja. Jangan sampai gamenya jadi tidak balance lagi."* **Disetujui Ardy, 24 Desember 2026.** Belum ada yang dibangun; angkanya dinilai lagi saat dimainkan. Hitungannya: `node docs/calc/dive.js`.
 
 ## 1. Pembagian besar
 
