@@ -777,7 +777,7 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 
 ### A4. Kapal yang terbaca 🔨
 
-*(disetujui Ardy, 25 Desember 2026: "game kita kapalnya aga terlalu rame sampe kadang kebungungan sendiri". Gambar contohnya menunggu penilaian Ardy; **jangan dibangun sebelum disetujui.**)* Naik sendiri sesudah A1 sampai A3, dan diperiksa sendiri.
+*(disetujui Ardy, 25 Desember 2026: "game kita kapalnya aga terlalu rame sampe kadang kebungungan sendiri". Contoh pertama dinilai Ardy, lalu diperbaiki menurut kata-katanya: "Pastikan tetap indah ... lebih keliatan dan besar untuk kotak jualan dan kotak inboxnya. Bunga2nya juga tetap ada gapapa yang penting ga berlebihan dan engga sampe menutupi bagian yang penting". **Contoh kedua adalah acuannya.**)* Naik sendiri sesudah A1 sampai A3, dan diperiksa sendiri.
 
 **Yang salah sekarang, dilihat di layar 863 x 360:** kotak jual cokelat berdiri di balik pagar cokelat, di depan tangga kota yang cokelat, dan namanya baru muncul saat didekati. Kotak surat di kapal tidak ada; surat datang sebagai halaman yang terbuka sendiri. Rambatan bunga, pot, dan kota di belakang sama kuatnya dengan benda yang bisa dipakai.
 
@@ -790,7 +790,7 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 4. Mengetuknya membuka halaman "Shipping crate" yang sama seperti sekarang ✅.
 5. Turun ke darat: kota kembali berwarna penuh dalam sekitar setengah detik. Naik lagi: memucat lagi.
 
-**Aturan gambar:** warna paling kuat hanya untuk yang bisa dipakai. Rambatan tidak menutupi pintu, jendela, lampu, atau kotak. Kota memucat sekitar seperlima ke biru langit; **orangnya tidak**, karena mereka bisa disapa. Lampu buritan menerangi kedua kotak di malam hari.
+**Aturan gambar:** warna paling kuat hanya untuk yang bisa dipakai. **Kedua kotak setinggi dada tokohnya atau lebih** (kotak jual sekitar 73 x 71, kotak surat 40 x 92 termasuk tiang dan bendera, dalam ukuran dunia). **Bunga tetap ada** di atap dan sepanjang genteng, dalam rumpun merah dan kuning. Rambatan tidak menutupi pintu, jendela, lampu, atau kotak. Kota memucat sekitar seperlima ke biru langit; **orangnya tidak**, karena mereka bisa disapa. Lampu buritan menerangi kedua kotak di malam hari.
 
 **Tidak boleh berubah:** harga, isi kotak jual, simpanan lama, jam Penny, dan surat pertama Kakek di kemudi (itu pembuka cerita). Surat yang menunggu saat simpanan lama dibuka masuk ke kotak surat. Tidak ada surat yang bisa terlewat, dan ★ menunjuk kotak surat kalau suratnya memulai cerita.
 
