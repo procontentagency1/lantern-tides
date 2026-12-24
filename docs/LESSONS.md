@@ -73,7 +73,11 @@ Ardy meminta skornya dinaikkan dengan jujur, dan boleh membongkar rencana. **Dua
 | Orang | 8 | 8,5 | 7 | Dua belas orang ditulis |
 | Banyaknya isi | 7 | 8 | 6,5 | Dibangun, satu musim demi satu musim |
 
+Sesudah tabel ini dibuat, isi yang sempat saya potong dikembalikan dan dijadwalkan ([BACKBONE.md](BACKBONE.md) 2). **Angkanya sengaja tidak dinaikkan,** karena belum ada bukti baru.
+
 **Dokumen tidak bisa menaikkan kolom "jujur sekarang" lagi.** Yang bisa hanya bermain (K10).
+
+**Fokus kita, kata Ardy, 25 Desember 2026:** menaikkan skor akhir secara objektif dan jujur sampai menjadi next level Stardew yang sangat matang. Rencana boleh dirombak atau dibuang tanpa sayang, asal dijelaskan dulu.
 
 ## 2. Yang kita pelajari dari Stardew
 
@@ -87,7 +91,7 @@ Pertanyaan Ardy, 25 Desember 2026. Pendapat Ardy: variasi kegiatan, ditambah **u
 4. **Sehari terlalu pendek,** jadi yang belum sempat menjadi alasan besok.
 5. **Orang dan kejutan** yang membuatnya hangat.
 
-**Akibatnya untuk kita:** kebun bebas, bangunan, dan kedai adalah pusatnya. Kalau harus memilih, sistem lain yang dipotong, bukan ini.
+**Akibatnya untuk kita:** kebun bebas, bangunan, dan kedai adalah pusatnya. Sistem lain melayani pusat ini.
 
 ### Satu per satu
 
@@ -154,7 +158,7 @@ Yang bertentangan dengan nilai game ini, seperti alkohol dan judi, tidak pernah 
 | K17 | Hadiah hujan hampir hanya "tidak perlu menyiram", padahal kincir sudah menyiram | Sistem baru menghapus guna sistem lain tanpa ketahuan | Tanyakan: apakah hadiah ini masih berarti sesudah rumahnya otomatis? |
 | K18 | Rencana makin pintar, tetapi makin sulit dipahami: tiga tanda air di gua, enam cuaca dengan tiga akibat, sebelas bahan, lima puluh tingkat bangunan | Perancangnya membaca semua dokumen dalam sekejap, lalu mengira pemain juga begitu. Pengamatan Ardy, 24 Desember 2026 | Rancang untuk orang yang **tidak membaca apa pun**: lihat pertanyaan 6 di bawah |
 | K19 | Untuk menyederhanakan, saya mengusulkan membuang batu bara, menyatukan permata, dan menyisakan satu jatuhan makhluk. Padahal Stardew punya semuanya, dan pemain tidak bingung | Mengira mudah dipahami berarti sedikit isinya | Stardew mudah karena **cara mengenalkannya**: nama yang sudah dikenal, satu per satu, dan tiap barang jelas asal dan gunanya. Yang dipangkas hanya yang **tidak ada padanannya** di Stardew dan membingungkan |
-| K20 | Rencana menumpuk sistem yang tugasnya sama: warung, kedai, cabang, dan kru; cincin dan sisipan; sepuluh tingkat keahlian di samping lima puluh tingkat bangunan | Tiap ide bagus sendiri-sendiri, dan tidak ada yang berani dibuang karena sudah ditulis | Tiap sistem baru menyebut sistem mana yang ia gantikan. Yang sudah ditulis bukan alasan untuk mempertahankannya (Ardy, 25 Desember 2026) |
+| K20 | Skor "tidak kewalahan" rendah, lalu saya langsung memangkas banyak sistem sebelum menjelaskannya. Ardy menghentikannya | Mengira kewalahan datang dari banyaknya isi, dan mengira "boleh membongkar" berarti "potong saja" | Kewalahan datang dari yang **bersamaan**. Atur waktunya, satukan caranya, gabungkan yang tugasnya sama. Yang mau dibuang dijelaskan dulu: apa, kenapa, dan apa ruginya |
 
 ## 4. Sebelum mengusulkan ide baru
 

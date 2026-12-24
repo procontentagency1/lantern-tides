@@ -49,7 +49,7 @@ Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew.
 
 **Bahan → alat dan kapal → tempat atau benda yang tadinya tertutup → bahan baru.** Lalu berputar lagi, sedikit lebih besar. **Seluruh rancangannya (bahan, alat, tempat, petunjuk, harga, dan perbandingan dengan Stardew) ada di [BACKBONE.md](BACKBONE.md).**
 
-**Saringan untuk ide baru:** apa yang ia ambil dari kegiatan lain, dan apa yang ia berikan? Kalau salah satunya kosong, idenya ditunda. **Ditahan karena itu:** warung, kru, kapal selam, cincin, dan sebagian besar senjata.
+**Saringan untuk ide baru:** apa yang ia ambil dari kegiatan lain, dan apa yang ia berikan? Kalau salah satunya kosong, idenya ditunda. Yang dulu ditahan karena ini (kedai, pegawai, kapal selam, cincin) sekarang punya waktunya sendiri: [BACKBONE.md](BACKBONE.md) 2.
 
 ## 3. Satu hari main (12 menit)
 
@@ -93,7 +93,7 @@ Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew.
 - **Lantai 1–20 kering, dijelajahi jalan kaki.** Lari, lompat, dan tangga kita sudah jadi.
 - **Bagian terendam dimasuki dengan Teacup** dan menjadi The Deep, tanpa dasar ([CAVE.md](CAVE.md) 7b; dulu lantai 21–30). Jadi pertarungan kapal selam Halcyon tetap ada, dan guanya terasa baru lagi di tengah permainan.
 - Tiap 5 lantai ada titik lanjut, tiap 10 lantai ada bos.
-- **Yang berlaku: dua, harpun dan gema sonar** ([CAVE.md](CAVE.md)). Rencana lama, lima senjata Halcyon *(dihapus 25 Desember 2026)*: Harpun, Peniup gelembung, Gema sonar, Suar, dan Torpedo. Bisa digenggam di gua kering dan dipasang di Teacup, jadi tidak ada dua set senjata.
+- **Tiga senjata, dan satu torpedo khusus Teacup** *(disetujui Ardy, 25 Desember 2026)*: harpun, gema sonar, peniup gelembung. Dipegang di gua dan dipasang di Teacup, jadi tidak ada dua set senjata. Rinciannya di [CAVE.md](CAVE.md) 6.
 - Makhluknya berubah karena gelap. Saat kalah, mereka pecah menjadi cahaya. Ikan biasa tidak pernah ditembak.
 - Tenaga habis berarti kamu bangun di kapal **dengan semua barang tetap ada**.
 
@@ -138,17 +138,15 @@ Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew.
 - Mini-game tarik-ulur yang ramah untuk ikan biasa dan menantang untuk ikan langka.
 - Ikan berbeda menurut musim, cuaca, jam, dan tempat. Tiap musim punya satu ikan legenda.
 
-### Berlayar dan bensin
+### Berlayar dan Turbo
 
-> **Bensin dan Turbo dihapus, 25 Desember 2026** ([DECISIONS.md](DECISIONS.md)), atas izin Ardy untuk membongkar rencana. Berlayar selalu gratis; hari berangin membuat kapal dua kali lebih cepat. Butir tentang bensin di bawah tinggal sejarah.
+**Berlayar biasa selalu gratis** *(disetujui Ardy, 25 Desember 2026)*. Tidak ada tangki yang harus diisi supaya bisa pulang.
 
+- **Turbo** muncul di musim panas, bersama mesin baru. Hanya Turbo yang memakai bensin: tahan tuasnya, dan kapal melesat.
+- **Bensin dibuat sendiri** dari kelp dengan pemeras minyak, atau dibeli. Habis berarti berlayar seperti biasa.
+- Hari berangin membuat kapal dua kali lebih cepat tanpa bensin.
 - **Rute sekitar 40–60 detik** dengan 2–3 hal yang boleh disinggahi: kayu hanyut, kawanan ikan, pulau kecil, penyu. ✅ Jarak dan barang hanyut sudah ada.
 - Rute yang suarnya menyala punya arus cepat, jadi perjalanan rutin tetap singkat.
-- **Bensin tetap ada, tapi hampir tidak pernah mengganggu.** Satu tangki cukup untuk satu perjalanan pergi-pulang ke pelabuhan mana pun.
-- **Gratis** di jalur yang suarnya sudah menyala, dan saat angin mengisi layar.
-- Merapat di pelabuhan langsung menawarkan isi penuh dengan satu ketukan. Minggu pertama gratis.
-- Kehabisan bensin berarti berlayar pelan, atau ditarik pulang Pell tanpa biaya.
-- **Yang membuatnya seru:** Turbo memakai bensin untuk melesat, dan kelak kamu bisa **membuat bensin sendiri** dari kelp dengan pemeras minyak.
 - **Kerusakan lambung dihapus.** Teritip di lambung tetap ada sebagai hadiah kerang, tanpa akibat kalau dibiarkan.
 
 ### Musim, cuaca, dan festival
@@ -205,7 +203,7 @@ Contoh Nell, ahli tanaman yang terpisah dari kebun tehnya:
 
 **Posisinya saya ubah.** Di versi 1 penumpang jadi inti game. Sekarang intinya kegiatan harian ala Stardew, dan penumpang jadi pelengkap ceritanya.
 
-**Yang sudah akrab bisa menetap sebagai kru** dan membantu warung terapung: [SYSTEMS.md](SYSTEMS.md) bagian 7b.
+**Yang sudah akrab bisa menetap sebagai pegawai** dan membantu kedaimu: [SYSTEMS.md](SYSTEMS.md) bagian 7b.
 
 ## 6. Tokoh: 27 orang
 
@@ -273,7 +271,7 @@ Penyiram otomatis didapat terpisah. Saat itu menyiram bukan lagi kewajiban, dan 
 | **Tobi** | Semua yang menempel di kapal dan rakit: ruangan, lambung, kandang, Refit |
 | **Pandai besi** | Alat dan senjata, lima tingkat: Biasa, Tembaga, Besi, Perak, Emas |
 | **Toko** | Pancing dari Pell, tas dari Marisol, lampu dari Bram, dan sonar dari Anwen bersama ceritanya. Auntie Ondo hanya menjual yang langka (Ardy, 24 Desember 2026; [RULES.md](RULES.md), siapa mengurus apa) |
-| **Meja bengkelmu** | Barang kecil: peti, mesin, umpan, perabot, sisipan |
+| **Meja bengkelmu** | Barang kecil: peti, mesin, umpan, perabot, cincin |
 
 Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada yang ditunggu tanpa menumpuk.
 
@@ -284,10 +282,12 @@ Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada ya
 
 | Refit | Pilihan A | Pilihan B |
 |---|---|---|
-| Tembaga | Kompor memasak dua hidangan | Jaring buritan terisi tiap pagi |
-| Besi | Mesin olahan selesai semalam lebih cepat | Kapal lebih gesit saat badai |
-| Perak | Peta menunjukkan kawanan ikan langka | Bijih terlihat dari pintu masuk lantai gua |
-| Emas | Panen terbaik lebih sering | Teman lebih sering berkunjung |
+| Tembaga | Turbo lebih lama | Jaring buritan terisi tiap pagi |
+| Besi | Lebih gesit saat badai | Lampu haluan: berlayar malam secepat siang |
+| Perak | Peta menunjukkan kawanan ikan langka | Lampu Teacup lebih tahan |
+| Emas | Menembus arus kuat ke mana pun | Tempat untuk dua penumpang |
+
+- **Pilihannya hanya soal kemampuan kapal** *(disetujui Ardy, 25 Desember 2026)*, supaya tidak terasa seperti profesi kedua. Isinya usulan; yang dulu tentang masakan, mesin, dan panen dipindah ke bangunannya.
 
 - ~~Bersebelahan saling membantu.~~ **Ditolak** Ardy, 24 Desember 2026 ([HOUSE.md](HOUSE.md)): bonus antartetangga terasa seperti template.
 - **Lambung dan rakit** menambah petak. Petak bebas, seret, dan tukar milik kita dipertahankan. Harus ada penopang, dan memindahkan selalu gratis.
@@ -399,19 +399,20 @@ Saya mencoba ini dengan aturan tumpu kita. Dengan 7 ruangan di lambung 14 petak,
 
 ### 7.6 Memodifikasi barang
 
-- ~~**Sisipan alat**~~ *(dihapus 25 Desember 2026, bersama cincin; [DECISIONS.md](DECISIONS.md))*: mulai tingkat Tembaga, tiap alat punya **satu** tempat sisipan. Ini memperluas aturan joran Halcyon ke semua alat. Menukarnya gratis di meja bengkel.
+- **Alat naik lewat satu jalan saja: Bram.** Sisipan alat dibuang *(disetujui Ardy, 25 Desember 2026)*, karena ia tangga kedua untuk benda yang sama.
+- **Enam cincin, dipakai satu saja** *(disetujui Ardy, 25 Desember 2026)*. Tiap cincin punya satu efek yang terlihat dan bisa ditukar kapan saja. Isinya usulan:
 
-| Alat | Pilihan sisipan |
+| Cincin | Efeknya |
 |---|---|
-| Penyiram | Embun: tetap basah dua hari · Pupuk: kualitas panen naik |
-| Kait | Magnet: lebih banyak logam · Jangkar: tarikan lebih jauh |
-| Sabit | Ayunan lebar · Peluang mendapat benih |
-| Kapak | Peluang permata · Memecah dua batu berdampingan |
-| Senjata | Dorongan kuat · Memulihkan sedikit tenaga |
+| Amber | Lampumu lebih terang |
+| Sea glass | Barang hanyut berkilau dari jauh |
+| Pearl | Menyelam lebih lama |
+| Copper | Gema sonar lebih lebar |
+| Moonstone | Ikan malam tidak kabur dari bayanganmu |
+| Feather | Lompat lebih tinggi |
 
 - **Barang olahan membawa jejak kebunmu** (keputusan Halcyon): sabun memakai wangi bungamu, kain memakai warna tanamanmu, dan namanya ikut berubah.
 - **Bintang kualitas** tiga tingkat: biasa, perak, emas. Bahan bagus menghasilkan olahan bagus.
-- ~~**Dua cincin**~~ *(dihapus)* yang bisa dipakai bersamaan.
 - **Setiap barang punya minimal tiga kegunaan**, jadi tidak ada sampah.
 
 ### 7.7 Mengubah dan menghias 🔨
@@ -450,7 +451,7 @@ Ini hitungan kasar: bahan dianggap cukup dan barang kerajinan kecil belum dihitu
 3. **Satu jenis upgrade baru pada satu waktu.** Yang belum waktunya tidak ditampilkan.
 4. **Tiap kartu menjawab empat hal saja:** jadi apa, butuh apa, berapa malam, dan apa yang berubah.
 5. **"Buy what's missing"** membeli kekurangan bahan biasa dengan satu ketukan.
-6. **Tidak ada pilihan yang salah.** Susunan, sisipan, keunggulan Refit, dan warna bisa diganti gratis.
+6. **Tidak ada pilihan yang salah.** Susunan, cincin, keunggulan Refit, dan warna bisa diganti gratis.
 
 | Waktu | Yang diperkenalkan |
 |---|---|
@@ -459,13 +460,13 @@ Ini hitungan kasar: bahan dianggap cukup dan barang kerajinan kecil belum dihitu
 | Minggu 2 | Kincir, Puffhen, kapak tembaga, cat kapal |
 | Minggu 3 | Kapal lebih panjang, Breakwater, gua, suar pertama ([BACKBONE.md](BACKBONE.md) 2) |
 | Minggu 4–6 | Refit pertama |
-| Sesudahnya | Mesin olahan, sonar |
+| Sesudahnya | Mesin olahan, cincin |
 
 ### 7.10 Sistem RPG: karaktermu ikut tumbuh
 
 Bagian ini terlewat di versi 1 sampai 4. Semuanya dari Halcyon.
 
-**Lima keahlian, tingkat 1–5** *(dulu 10)*. Naik karena dilakukan, bukan karena membagi poin.
+**Lima keahlian, tingkat 1–10.** Naik karena dilakukan, bukan karena membagi poin.
 
 | Keahlian | Naik dari | Contoh yang terbuka |
 |---|---|---|
@@ -475,8 +476,8 @@ Bagian ini terlewat di versi 1 sampai 4. Semuanya dari Halcyon.
 | Exploring | Gua, menyelam, Teacup | Menyelam lebih dalam, senjata, cincin |
 | Crafting | Memasak dan membuat barang | Resep dan perabot |
 
-- ~~**Di tingkat 5 dan 10 kamu memilih satu dari dua jalan.**~~ Tanpa cabang; kartu jalan profesinya ([VARIETY.md](VARIETY.md) 3). Dulu misalnya Farming: harga panen lebih tinggi, atau hasil ternak lebih mahal. Bisa diubah nanti di tempat Pell.
-- **Perlengkapan:** harpun, pancing, lampu, tas, dan sonar.
+- **Tanpa pilihan di tingkat mana pun.** Profesimu hanya kartu jalan ([VARIETY.md](VARIETY.md) 3).
+- **Perlengkapan:** satu senjata, satu cincin, pancing, lampu, dan tas.
 - **Masakan memberi bonus** sebelum berlayar atau masuk gua, jadi dapur ikut menentukan strategi.
 - **Teman laut dan pet** naik tingkat dan punya satu keahlian khusus.
 - **Karaktermu:** rambut, warna, dan pakaian bisa diganti. Pakaian baru dari Linnet dan Ondo.
@@ -486,7 +487,7 @@ Bagian ini terlewat di versi 1 sampai 4. Semuanya dari Halcyon.
 
 | Wilayah | Sumber | Kapan dipikirkan |
 |---|---|---|
-| Sebelum pergi | Masakan ([FOOD.md](FOOD.md) 3). Teman laut kalau memakai Teacup | Tiap berangkat |
+| Sebelum pergi | Senjata, cincin, masakan ([FOOD.md](FOOD.md) 3). Teman laut kalau memakai Teacup | Tiap berangkat |
 | Rumah | Bangunan dan tingkatnya, talang dan rantai yang kamu pasang | Saat menyusun |
 | Jangka panjang | Kartu jalan dan Refit | Beberapa kali setahun |
 
@@ -531,7 +532,8 @@ Pindah ke [BACKBONE.md](BACKBONE.md), bab 4: penyiram, kait, pancing, kapak, dan
 | Masakan | 52 ([FOOD.md](FOOD.md)) |
 | Kerajinan | 80 |
 | Perabot | 150 |
-| Makhluk gua | 12, dengan dua alat: harpun dan gema sonar |
+| Makhluk gua | 24: delapan keluarga, masing-masing tiga rupa |
+| Senjata, cincin | 3 dan torpedo Teacup, 6 |
 | Alat | 6 alat, 5 tingkat |
 | Mesin olahan | 6 ([SYSTEMS.md](SYSTEMS.md) bagian 7) |
 
@@ -755,7 +757,7 @@ Babak, rilis, dan syarat lulusnya ada di [PLAN.md](PLAN.md). Angka babak di bagi
 | Setiap Refit sama untuk semua pemain | Kapal semua orang berakhir sama | Satu pilihan dari dua |
 | Selesai saat fajar, diberi tahu lewat ringkasan | Momen terbaiknya hanya jadi tulisan | Pemain menarik terpalnya sendiri |
 | Letak ruangan hanya soal selera | Rakitnya sudah punya bonus antar-lapisan, kapalnya belum | Lima pasangan bonus |
-| Meter bensin dan lambung | Dua versi perbaikan dalam sehari melonggarkannya (0.6.3.2 dan 0.6.3.3) | **Sudah kamu putuskan:** kerusakan lambung dihapus, bensin tetap ada dan dibuat ringan (bagian 4) |
+| Meter bensin dan lambung | Dua versi perbaikan dalam sehari melonggarkannya (0.6.3.2 dan 0.6.3.3) | **Sudah kamu putuskan:** kerusakan lambung dihapus, berlayar gratis, bensin hanya untuk Turbo (bagian 4) |
 | 13 tokoh belum punya nama | Belum bisa ditulis | Usulan nama di bagian 6 |
 | Tujuh kota terpisah | Banyak lukisan baru | Digabung jadi lima wilayah, nama lain jadi kawasan atau tempat kecil (bagian 8) |
 | Bingkai ruangan tetap | Petak bebas kita sudah jalan dan lebih luwes | Petak kita, dengan aturan keindahan mereka |
@@ -772,12 +774,12 @@ Babak, rilis, dan syarat lulusnya ada di [PLAN.md](PLAN.md). Angka babak di bagi
 - **Gambar musim.** Pemandangan kita lukisan, bukan kode. Mengubah warna daun kemungkinan bisa lewat skrip, sedangkan salju perlu gambar tambahan. Keduanya belum saya coba.
 - **Gua butuh pertarungan yang enak di layar sentuh.** Karena itu dibuat 10 lantai dulu, lalu kamu coba.
 - **Keseimbangan uang.** Hitungan di 7.8 masih kasar. Simulasi lengkap dibuat sebelum babak 2 selesai.
-- **Pilihan bisa menumpuk.** Karena itu bonus dibagi tiga wilayah (7.10) dan sisipan alat menunggu musim kedua.
+- **Pilihan bisa menumpuk.** Karena itu bonus dibagi tiga wilayah (7.10).
 - **Yang seru belum terbukti.** Isi yang sekarang baru lolos tes teknis. Hanya kamu yang bisa bilang apakah nagih.
 
 ## 12. Keputusan
 
-**Sudah diputuskan:** isi Halcyon dipakai dan Lantern Tides jadi penerusnya · penumpang tetap ada · kerusakan lambung dihapus · bensin ringan · teks game berbahasa Inggris · gua lantai 1–20 jalan kaki, lalu The Deep dengan Teacup · 13 nama tokoh dan nama tempat Halcyon · semua usulan audit versi 5 · tidak ada benda yang cuma pajangan · lima suar.
+**Sudah diputuskan:** isi Halcyon dipakai dan Lantern Tides jadi penerusnya · penumpang tetap ada · kerusakan lambung dihapus · bensin hanya untuk Turbo · teks game berbahasa Inggris · gua lantai 1–20 jalan kaki, lalu The Deep dengan Teacup · 13 nama tokoh dan nama tempat Halcyon · semua usulan audit versi 5 · tidak ada benda yang cuma pajangan · lima suar.
 
 **Arah gaya:** [contoh kamar](img/style-bedroom.webp) sudah dinilai jauh lebih bagus. Semua ruangan mengikutinya di rilis 1. Catatan lengkap dengan alasannya di [DECISIONS.md](DECISIONS.md).
 

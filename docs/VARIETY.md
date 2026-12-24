@@ -15,7 +15,7 @@ Bukan karena jumlah bendanya saja. Tiga hal bekerja bersama:
 | Stardew | Jumlahnya | Kita |
 |---|---|---|
 | Peta ladang, dipilih di awal | 8 | Empat kapal warisan, mulai pelayaran kedua 🔨 |
-| Keahlian, masing-masing dua cabang lalu empat | 5 | Tiga dulu, lima tingkat, tanpa cabang; kartu jalan menjadi profesinya 🔨 |
+| Keahlian, masing-masing dua cabang lalu empat | 5 | Lima, sepuluh tingkat, tanpa cabang; kartu jalan satu-satunya profesi 🔨 |
 | Calon pasangan | 12 | Dua dulu, lalu enam ❓ |
 | Memperbaiki kota | Community Center atau Joja | Tiga dari empat halaman suar ✅ |
 | Bundle yang diacak | Pilihan di awal | Isi halaman suar dari kumpulan yang lebih besar 🔨 |
@@ -83,17 +83,8 @@ Dua rakit di musim pertama punya **enam tempat**; hitungannya memakai lima yang 
 
 - **Satu halaman Logbook, "You":** kartu jalan di atas, keahlian di bawah, seperti halaman keahlian Stardew.
 - **Impian tetap di halamannya sendiri.** Saat memilih kartu, Guild menyarankan satu impian yang cocok, misalnya Cook dengan *A Table for Nine*.
-- **Tingkat 5 membuka satu barang besar,** bukan pilihan. Isinya menyusul.
 
-| Tingkat | Farming | Fishing | Voyaging |
-|---|---|---|---|
-| 1 | Kompos | Umpan | Kait lebih jauh |
-| 2 | Stoples | Perangkap | Jalan setapak, pagar |
-| 3 | Rak pengering | Pengasap | Melihat barang hanyut dari jauh |
-| 4 | Pemeras | Pelampung tenang | Pohon bisa ditanam di mana saja |
-| **5** | Satu barang besar, isinya menyusul | Satu barang besar | Satu barang besar |
-
-Crafting menyusul di musim panas dan Exploring di musim gugur. **Lima tingkat sudah lengkap;** tingkat 6 sampai 10 dihapus. Isi lamanya di [SYSTEMS.md](SYSTEMS.md), 4.
+**Isi tiap tingkat hanya ditulis di satu tempat: [SYSTEMS.md](SYSTEMS.md) 4.** Sepuluh tingkat, tanpa pilihan. Farming, Fishing, dan Voyaging mulai musim semi, Crafting musim panas, Exploring musim gugur.
 
 ## 4. Impian: tujuan yang dipilih sendiri 🔨
 

@@ -187,7 +187,7 @@ Aturan Ardy, 23 Desember 2026. Berlaku untuk semua sumber uang, termasuk warung 
 | **Kecil** | Benih, umpan, perabot, topi | Kurang dari sehari |
 | **Sedang** | Alat, level ruangan, kandang, mesin | 1–3 hari |
 | **Besar** | Rakit, lambung, Refit | 3–6 hari |
-| **Impian** | Proyek kota, kedai kedua, rakit keempat | 7 hari atau lebih, boleh dicicil |
+| **Impian** | Proyek kota, cabang kedai, rakit keempat | 7 hari atau lebih, boleh dicicil |
 
 1. **Selalu ada satu dari tiap ukuran yang terlihat dan belum terbeli.** Kalau yang terakhir terbeli, yang berikutnya sudah terbuka.
 2. **Tidak semuanya terbeli di tahun pertama.** Digabung dengan level ruangan (harganya masih usulan): 58 barang, sekitar 132 ribu, sedangkan pendapatan sekitar 122 ribu. Simulasinya (`docs/calc/economy.js`): santai membeli 44 dari 58, campuran 52, rajin 56, tidak pernah lebih dari 3 hari tanpa pembelian, dan uang menganggur paling banyak 5 hari kerja. Bahan, perabot satu per satu, dan proyek kota belum dihitung.
@@ -209,7 +209,7 @@ Permintaan Ardy: walau banyak yang bisa dibeli, selalu ada yang besar untuk dita
 | Hari 55 | **Rakit ketiga** | 6.500 | Manatee, kebun air |
 | Hari 57 | **Refit Besi** | 7.000 | Rupa dan mesin kapal naik lagi |
 | Hari 76 | **Refit Perak** | 11.000 | Kapal paling indah tahun ini |
-| Tahun kedua | **Proyek kota**, kedai kedua, rakit keempat | Belum dihitung | Kotanya berubah |
+| Tahun kedua | **Proyek kota**, cabang kedai, rakit keempat | Belum dihitung | Kotanya berubah |
 
 **Stoples tabungan** di kamar tidur: pilih satu impian, lalu masukkan koin kapan saja. Stoplesnya terlihat makin penuh, dan gambar impiannya ditempel di situ. Koinnya boleh diambil lagi.
 

@@ -162,7 +162,7 @@ Dulu perpustakaan. Buku-bukunya ✅ tetap ada.
 | **1** | Harga di peti selalu sama | Meja lipat: tiga barang, harga lebih baik, dan kamu melihat siapa yang membeli |
 | **2** | Orang bertanya barang yang tidak kamu bawa | Atap dan rak enam barang. **Pesanan untuk besok** |
 | **3** | Barang yang laku di satu kota tidak laku di kota lain | Selera tiap pelabuhan terbaca: **satu papan di tiap dermaga** menulis satu barang yang dicari. Berlayar membawa barang yang tepat |
-| **4** | Kalau berjualan, kamu tidak bisa memancing | Teman menjaga kedai selagi kamu pergi |
+| **4** | Kalau berjualan, kamu tidak bisa memancing | **Pegawai** menjaga kedai selagi kamu pergi ([SYSTEMS.md](SYSTEMS.md) 7b) |
 | **5** | Pasar bulan purnama hanya sekali seminggu | **Pasar malam di geladakmu:** pedagang lain menyewa tempat, dan kamu yang menata lapaknya |
 
 **Yang membuatnya dalam:** barang yang kamu pajang di depan mengundang orang yang berbeda. Bunga memanggil Marisol, ikan asap memanggil nelayan. Pembeli membawa kabar dan potongan peta.

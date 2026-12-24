@@ -72,6 +72,20 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 - Kenapa: Stardew di musim semi pertama hanya menyodorkan pancing (hari 2), tambang (hari 5), dan dua festival; sisanya pemain yang memilih ([CLARITY.md](CLARITY.md) 3.1).
 - Hari-harinya masih tebakan sampai dimainkan.
 
+### Sesudah musim semi: kapan tiap hal muncul
+
+*(disetujui Ardy, 25 Desember 2026)* **Yang membuat kewalahan adalah banyak hal yang datang bersamaan, bukan banyaknya isi.** Jadi isinya tetap kaya, dan waktunya yang diatur. Satu hal pada satu waktu.
+
+| Kapan | Yang baru | Yang sudah dikenal, naik |
+|---|---|---|
+| **Musim semi** | Kebun, rumah, memancing, orang, gua | – |
+| **Musim panas** | Impian (hari 23), kedai (24), menyelam, Turbo, museum, Crafting, penyu dan anak bebek | Dapur, kebun, rakit kedua |
+| **Musim gugur** | Kuburan kapal, barang rusak, cincin, Exploring, landak | Kedai 3, gua lantai 11 sampai 20, bangunan tingkat 3 |
+| **Musim dingin** | Teacup dan torpedo, The Deep, Tidefolk, kelinci | Rumah kaca, bengkel, orang |
+| **Tahun kedua** | Pegawai, cabang kedai, proyek kota | Bangunan tingkat 4 dan 5, keahlian tingkat tinggi |
+
+**Empat kesamaan, supaya yang banyak tetap mudah:** semua alat dan senjata naik di Bram · semua yang menempel di rumah naik di Tobi · makhluk sekeluarga bergerak mirip · hanya satu tujuan yang tampil di layar.
+
 ## 3. Tiga putaran pertama 🔨
 
 ### Putaran 1: kapak, sekitar hari 4 sampai 16
@@ -332,7 +346,7 @@ Semua angka ini penilaian, bukan pengukuran. Kolom ketiga baru terbukti setelah 
 
 **Tes:** tiap alat terlihat dan bisa dijelaskan · "Show me" menunjuk benda yang benar · tiap bahan pokok punya tiga guna · kartu tidak pernah menyebut tempat yang salah · yang menolak selalu menyebut jawabannya · simpanan lama terbuka, penyiram lebar dan pancing Pell menjadi tingkat 2 · `node tests/play.js` sebelum dan sesudah.
 
-**Tidak termasuk:** senjata, cincin, alat tingkat 4 dan 5, cangkul, sabit, kayu ketiga, warung, kru, kapal selam.
+**Tidak termasuk:** senjata, cincin, alat tingkat 4 dan 5, cangkul, sabit, kayu ketiga, kedai, pegawai, kapal selam. Waktunya ada di bagian 2.
 
 ## 13. Menunggu keputusan Ardy ❓
 

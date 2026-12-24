@@ -168,10 +168,25 @@ Harinya untuk pemain biasa. **Emas** hanya ada di The Deep, jauh di bawah.
 
 - **Di HP:** ketuk makhluknya, tokohmu maju dan memukul. Usap untuk melompat menghindar. Tidak ada tombol tambahan.
 - **Tiap serangan didahului isyarat** yang terlihat sekitar setengah detik.
-- **Dua senjata dulu:** harpun dan gema sonar.
 - **Bertarung selalu pilihan.** Jalan turun tidak pernah menunggu makhluknya habis.
 - **Bos lantai 10: Old Barnacle**, kepiting raksasa yang duduk di atas sumbat terbesar. Tiga kali airnya dipasang-surutkan, dan ia terbalik. Hadiahnya lift sampai lantai 10 dan catatan Kakek.
 - **Tenaga habis:** kamu bangun di kapal dengan semua barang.
+
+### Tiga senjata, dan rasanya beda semua
+
+*(disetujui Ardy, 25 Desember 2026)* Dulu lima belas. Ketiganya mengeluarkan cahaya yang memecahkan kelam. **Tidak ada peluru, dan tidak ada yang mati.**
+
+| Senjata | Untuk | Didapat |
+|---|---|---|
+| **Harpun** | Satu makhluk di depanmu. Ditarik kembali dengan tali | Pertama, dari Bram |
+| **Gema sonar** | Banyak makhluk kecil sekaligus, gelombangnya melingkar | Lantai 5 sampai 10 |
+| **Peniup gelembung** | Membungkus makhluk sebentar, jadi kamu bisa lewat tanpa bertarung | Lantai 11 ke bawah |
+
+**Naik di Bram** dengan tembaga, besi, lalu perak. Senjatanya tetap sama, makin kuat, dan rupanya berubah. Sonar Dr. Anwen adalah alat untuk **mencari** di laut, bukan senjata ini.
+
+### Delapan keluarga makhluk, tiga rupa masing-masing
+
+*(disetujui Ardy, 25 Desember 2026)* Dua puluh empat makhluk, tetapi yang dipelajari hanya delapan gerakan. Yang sekeluarga bergerak mirip; rupa di lantai bawah menambah satu kejutan kecil. Empat keluarga di atas ada di lantai 1 sampai 10. Dua keluarga baru di lantai 11 sampai 20, dan dua di The Deep. Namanya menunggu Ardy.
 
 ## 7. Tiga suasana
 
@@ -202,6 +217,24 @@ Ide Ardy, 24 Desember 2026: bagian kapal selam lebih mirip [Skull Cavern](https:
 **Yang tidak ditiru:** kehilangan uang dan barang. Saat lampunya padam, tali kapalmu menarik Teacup pulang, dan **semua yang didapat tetap milikmu**. Yang dipertaruhkan hanya waktu dan rekormu.
 
 **Satu lapis:** ruang bawah air yang dijelajahi ke segala arah. Airnya tetap menunjukkan jalan: **gelembung dan rumput laut tertarik ke arah lubang**. Senjatanya membidik sendiri, seperti di Halcyon.
+
+### Torpedo cahaya, khusus Teacup
+
+*(disetujui Ardy, 25 Desember 2026)* Ketiga senjata gua dipasang di Teacup. **Torpedo hanya ada di sini**, dan ia dibuat untuk satu hal: ledakan yang memuaskan. Dipilih daripada roket, karena jeda menunggunya yang membuat ledakannya terasa.
+
+| Saat | Yang terjadi |
+|---|---|
+| **Lepas** | Bunyi *tunk* berat, Teacup terdorong mundur sedikit |
+| **Melaju** | Berputar, meninggalkan jejak gelembung, dengungnya makin tinggi |
+| **Hening sekejap** | Suara laut hilang, gambar berhenti sepersekian detik |
+| **Boom** | Cahaya emas mengembang, dentuman dalam, layar dan HP bergetar. Kelp, batu kecil, dan Teacup ikut terdorong |
+| **Sesudahnya** | Batu besar runtuh, bijihnya beterbangan, kelam pecah menjadi ratusan titik cahaya, dan hewan aslinya berenang keluar |
+
+- **Batu yang retak meledak beruntun** ke batu di sebelahnya. Jadi menunggu saat yang pas lebih puas daripada asal tembak.
+- **Tiga torpedo tiap menyelam** (tebakan awal), ditambah lewat Bram. Yang tidak terpakai tetap ada.
+- **Bidikannya otomatis.** Kamu mengemudi dan memilih kapan menembak.
+- Getaran bisa dimatikan di Settings. Gambarnya harus ringan di HP: cahaya dan titik dari satu lembar yang disiapkan lebih dulu.
+- **Dinilai sendiri di sandbox:** apakah kamu menembakkan yang kedua hanya untuk melihatnya lagi?
 
 ### Yang didapat
 
@@ -263,8 +296,8 @@ Jatuhnya di antara kapal yang lebih panjang (15) dan lambung (20), jadi tetap sa
 | **1. Satu lantai, di sandbox** | 14 batu, tiga tanda, air yang surut. Tanpa makhluk, tanpa cerita | Ia turun lagi tanpa disuruh |
 | **2. Lima lantai** | Tembaga, batu, arang, tungku, lift, dua makhluk, harpun | "Satu lantai lagi" |
 | **3. Sepuluh lantai** | Enam macam lantai, empat makhluk, Old Barnacle, permata, Knockstone, Bram | Sebuah bangunan membuatnya ingin turun |
-| **4. The Singing Stone** | Lantai 11–20, besi | – |
-| **5. The Deep** | Teacup, lampu, arus turun, perak. Lima lapis dulu di sandbox | "Sekali lagi, tadi hampir sampai sepuluh" |
+| **4. The Singing Stone** | Lantai 11–20, besi, dua keluarga makhluk baru, peniup gelembung | – |
+| **5. The Deep** | Teacup, lampu, arus turun, perak, **torpedo**. Lima lapis dulu di sandbox | "Sekali lagi, tadi hampir sampai sepuluh" |
 
 **Kalau langkah 1 tidak seru, berhenti di situ.** Makhluk dan hadiah tidak akan memperbaikinya.
 

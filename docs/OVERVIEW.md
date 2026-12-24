@@ -31,10 +31,11 @@
 Satu tahun 84 hari, empat musim, masing-masing 21 hari ([SEASONS.md](SEASONS.md)).
 
 - **Musim semi: belajar rumah.** Satu hal baru tiap dua hari, tidak lebih: Kincir (hari 8), hujan pertama, ayam Puffhen, lomba memancing, kapak tembaga, Flower Festival (hari 14), kapal lebih panjang lalu Breakwater (hari 15), gua (hari 17), suar pertama dan anak paus (hari 18), Kite Day, dan Lambung (hari 20) ([BACKBONE.md](BACKBONE.md) 2). Sekitar hari 16 kamu juga memilih kartu jalan: Grower, Angler, Cook, atau Trader ✅.
-- **Musim panas: Fernwick, menyelam, dan impian yang kamu pilih sendiri.** Wilayah teh, pewarna, dan studio kaca. Kamu belajar menyelam di karang dangkal dekat rumah.
-- **Musim gugur: Saltmarrow dan Teacup.** Kuburan kapal yang dijalani saat surut, dan kapal selam kecil Teacup untuk turun ke titik selam dalam.
+- **Musim panas: Fernwick, menyelam, dan impian yang kamu pilih sendiri.** Wilayah teh, pewarna, dan studio kaca. Kamu belajar menyelam di karang dangkal dekat rumah, membuka kedai kecilmu, dan kapalmu mendapat Turbo.
+- **Musim gugur: Saltmarrow dan Teacup.** Kuburan kapal yang dijalani saat surut, dan kapal selam kecil Teacup untuk turun ke titik selam dalam, dengan torpedo cahayanya. Di bengkel kamu mulai membuat cincin.
 - **Musim dingin: Kelp Cathedral.** Anak paus menuntunmu menembus kabut ke desa Tidefolk di bawah laut.
-- **Sesudah tahun pertama:** suar kelima, badai besar, dan melepas anak paus pulang ke keluarganya di Moonwell. Game berlanjut tanpa batas.
+- **Tahun kedua:** pegawai, cabang kedai di kota lain, dan proyek kota satu demi satu ([SYSTEMS.md](SYSTEMS.md) 7b).
+- **Akhir cerita:** suar kelima, badai besar, dan melepas anak paus pulang ke keluarganya di Moonwell. Game berlanjut tanpa batas.
 
 ## Rumahmu
 
@@ -51,6 +52,7 @@ Seperti Stardew, tiap orang adalah pekerjaan yang sudah kamu kenal ([RULES.md](R
 
 - Tidak ada yang mati, rusak karena badai, atau hilang karena lupa. Tanaman yang belum matang jadi kompos, dan benihnya kembali.
 - Tidak ada keberuntungan tersembunyi. Semua yang memengaruhi hari ini terlihat.
+- Kapal tidak pernah kehabisan bensin. Berlayar gratis, bensin hanya untuk Turbo.
 - Tidak ada yang wajib. Cara hidup yang tidak kamu suka boleh dilewati.
 - Aturan lengkapnya ada di [RULES.md](RULES.md).
 

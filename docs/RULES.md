@@ -49,6 +49,8 @@
 
 **Yang membatasi harus terasa seperti teka-teki, bukan seperti pelit.** Selalu ada tempat berikutnya yang sudah terlihat.
 
+**Kalau terlalu banyak, atur dulu waktunya, lalu satukan cara mainnya. Memotong adalah pilihan terakhir, dan selalu dijelaskan ke Ardy dulu** (25 Desember 2026). Yang tugasnya sama digabung; yang rasanya beda dipertahankan.
+
 ## C. Mudah dipahami
 
 Rinciannya di [CLARITY.md](CLARITY.md).
@@ -119,9 +121,9 @@ Seperti Stardew: tiap toko adalah pekerjaan yang sudah dikenal (Ardy, 24 Desembe
 ## E. Keahlian dan tujuan
 
 1. **Keahlian naik sendiri karena dilakukan,** dan membuka barang baru ([VARIETY.md](VARIETY.md) 3).
-2. **Kartu jalan adalah profesi kita,** satu keunggulan, dan bisa diganti tiap musim. Tidak ada cabang keahlian.
+2. **Kartu jalan satu-satunya profesi,** satu keunggulan, dan bisa diganti tiap musim. Keahlian sepuluh tingkat tanpa pilihan; Refit hanya soal kemampuan kapal.
 3. **Impian dipilih sendiri,** dan hadiahnya bukan uang ([VARIETY.md](VARIETY.md) 4). Ditawarkan mulai hari 23, di musim panas.
-4. **Semua tujuan lewat satu pintu, ★.** Satu ★ di layar, paling banyak tiga baris di Today, dan yang lain menunggu di Logbook tanpa tanda ([SYSTEMS.md](SYSTEMS.md) 3).
+4. **Semua tujuan lewat satu pintu, ★.** Hanya satu tujuan pilihanmu yang tampil di layar. Baris Today, paling banyak tiga, dan yang lain menunggu di Logbook tanpa tanda ([SYSTEMS.md](SYSTEMS.md) 3).
 
 ## F. Uang dan harga
 

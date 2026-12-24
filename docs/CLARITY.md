@@ -46,7 +46,7 @@ Keahlian, cabang di tingkat 5, kartu jalan ✅, dan impian. Cabang dan kartu isi
 - Keahlian dan kartu tampil di satu halaman Logbook, "You".
 - **Impian tetap terpisah;** Guild menyarankan satu yang cocok dengan kartu.
 
-Rinciannya di [VARIETY.md](VARIETY.md) 3. **Selesai 25 Desember 2026:** tingkat 6 sampai 10 dan empat jalan akhirnya dihapus ([DECISIONS.md](DECISIONS.md)).
+Rinciannya di [VARIETY.md](VARIETY.md) 3. **Selesai 25 Desember 2026:** keahlian tetap sepuluh tingkat, tanpa pilihan. Kartu jalan satu-satunya profesi.
 
 ### 3.4 Harga yang berubah ✔ diputuskan
 

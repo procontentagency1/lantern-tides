@@ -34,7 +34,7 @@ Dibahas satu per satu bersama Ardy. ❓ = belum diputuskan.
 **Yang terjadi:** semua bangunan selesai sekitar hari 113. Di akhir tahun kedua pemain biasa memegang **sekitar 115 ribu koin tanpa tujuan** (`node docs/calc/seasons.js`). Ini kelemahan Stardew yang sama.
 
 **Usul:** **proyek kota** dirancang rinci dan dihitung, sebagai tujuan besar tahun kedua:
-- **Enam proyek, masing-masing dua tahap**, jadi tetap dua belas pembayaran dan sekitar 120 ribu semuanya, satu tahap terbuka tiap minggu di tahun kedua. Daftarnya di bagian 5.
+- **Dua belas proyek, sekitar 120 ribu semuanya, satu ditawarkan pada satu waktu.** Daftarnya di bagian 5.
 - **Tiap proyek milik satu orang dan mengubah kotanya**, misalnya penggilingan Farro berputar lagi dan tepung masuk toko. Jadi uang juga menghidupkan orang ([PEOPLE.md](PEOPLE.md) 8, P4).
 - Sesudahnya: koleksi, hiasan, dan gaya kapal, yang terus bertambah lewat data.
 
@@ -101,7 +101,7 @@ Pendapatan naik bertahap. **Tiap anak tangga punya tiga atau empat jalan yang sa
 | **1. Tangan sendiri** | Musim semi | Ikan segar, lobak dan kacang, barang hanyut | Ratusan |
 | **2. Olahan** | Musim panas | Keju dan selai di lambung, ikan asap, roti Farro, kedai | Sekitar dua kali lipat |
 | **3. Langka** | Musim gugur | Mutiara, tanaman langka dari Nell, kaca berwarna, ikan badai, barang rusak yang diperbaiki | Dua kali lagi |
-| **4. Pesanan besar** | Tahun kedua | Pesanan kota lain lewat Trader, barter Tidefolk, kedai kedua, tanaman bintang | Naik pelan, tidak meledak |
+| **4. Pesanan besar** | Tahun kedua | Pesanan kota lain lewat Trader, barter Tidefolk, cabang kedai, tanaman bintang | Naik pelan, tidak meledak |
 
 **Kenapa tidak ada satu jawaban terbaik:** **pasar kenyang per jenis**, seperti ikan sekarang ✅. **Satu aturan untuk semua dokumen:**
 
@@ -120,7 +120,7 @@ Menjual satu barang terbaik saja malah rugi, dan **cara paling cuan adalah menca
 | **Kecil** | Benih, umpan, perabot, cat, baju, hiasan musiman | Selalu. **Katalog berganti tiap musim** |
 | **Sedang** | Alat Bram, tingkat bangunan, hewan, mesin | Tahun pertama |
 | **Besar** | Bangunan baru, Refit, ruangan custom | Tahun pertama |
-| **Impian** | Proyek kota (3.1), kedai kedua di pelabuhan lain yang dijaga sahabat, kapal kecil kedua | Tahun kedua |
+| **Impian** | Proyek kota (3.1), cabang kedai, kapal kecil kedua | Tahun kedua |
 | **Tanpa akhir** | Koleksi barang langka di Moon Market dan Auntie Ondo, **jumlahnya terbatas tiap kunjungan**; hiasan kota; jamuan makan untuk warga | Selalu |
 
 - **Jamuan:** kamu membiayai makan malam di dermaga untuk warga. Semua yang datang senang, sekali seminggu paling banyak, dan **tidak menambah kecepatan berteman** ([RULES.md](RULES.md) I9). Uang menjadi kenangan, bukan angka.
@@ -145,9 +145,9 @@ Permintaan Ardy, 24 Desember 2026: *"wajib selalu pastikan intuitif dan mudah di
 
 ## 5. Dihitung: tahun kedua dengan tujuan uang baru
 
-`node docs/calc/year2.js`. Dua belas tahap proyek kota seharga 120 ribu, satu terbuka tiap minggu mulai hari 85 dan boleh dicicil; katalog musim, barang langka Moon Market, Auntie Ondo, dan jamuan; dua impian lain (kedai kedua 15 ribu, kapal kecil kedua 25 ribu); pendapatan tahun kedua naik pelan karena anak tangga 4.
+`node docs/calc/year2.js`. Dua belas proyek kota seharga 120 ribu, satu terbuka tiap minggu mulai hari 85 dan boleh dicicil; katalog musim, barang langka Moon Market, Auntie Ondo, dan jamuan; dua impian lain (cabang kedai 15 ribu, kapal kecil kedua 25 ribu); pendapatan tahun kedua naik pelan karena anak tangga 4.
 
-| Pemain | Tahap proyek selesai | Uang menganggur paling lama di tahun kedua | Sisa di hari 168 | Dulu, tanpa tujuan baru |
+| Pemain | Proyek kota selesai | Uang menganggur paling lama di tahun kedua | Sisa di hari 168 | Dulu, tanpa tujuan baru |
 |---|---|---|---|---|
 | **Biasa** | 11 dari 12, hari 116 sampai 163 | **3,8 hari pendapatan** | 7 ribu | 116 ribu |
 | **Santai** | 1, hari 167: masih menyelesaikan bangunan | 3,5 hari | 6 ribu | 5 ribu |
@@ -155,23 +155,28 @@ Permintaan Ardy, 24 Desember 2026: *"wajib selalu pastikan intuitif dan mudah di
 
 - **Masalah utamanya tertutup:** uang tidak lagi menumpuk ratusan ribu, dan pemain biasa tidak pernah memegang uang tanpa tujuan lebih dari empat hari.
 - **Pemain rajin** menabung sekitar tiga belas hari untuk impian yang terlihat di stoples tabungan ([FARM.md](FARM.md) 8). Itu sengaja: impian boleh dicicil.
-- **Pemain santai** masih punya sebelas tahap untuk tahun ketiga.
-- **Tahun ketiga belum dihitung.** Sesudah enam proyek selesai, pemain rajin perlu tujuan baru: lingkaran proyek kedua di wilayah lain, dan koleksi.
+- **Pemain santai** masih punya sebelas proyek untuk tahun ketiga.
+- **Tahun ketiga belum dihitung.** Sesudah dua belas proyek, pemain rajin perlu tujuan baru: lingkaran proyek kedua di wilayah lain, dan koleksi.
 - **Belum bisa dihitung:** aturan seperempat per tanaman (3.4), karena hitungannya belum memisahkan tanaman. Diperiksa sesudah `docs/calc/economy.js` diberi daftar tanaman.
 
-### Enam proyek kota yang mengubah harimu
+### Dua belas proyek kota yang mengubah harimu
 
-*(keputusan saya, atas izin Ardy, 25 Desember 2026; isinya usulan)* Dulu dua belas proyek. Dua belas perubahan yang benar-benar terasa terlalu banyak untuk dibuat, dan sebagian akan menjadi hiasan mahal. **Ujian tiap tahap: apa yang kulakukan berbeda besok pagi?**
+*(disetujui Ardy, 25 Desember 2026)* **Selalu hanya satu yang ditawarkan**, dan kartunya menjawab satu hal: *besok apa yang berubah untukku?* Isinya usulan.
 
-| Proyek | Tahap 1 | Tahap 2 |
+| | Proyek | Besok, yang berubah untukmu |
 |---|---|---|
-| **Penggilingan Farro**, Fernwick | Roti hangat menunggu di dermaga tiap pagi | Panenmu boleh digiling di sana, dalam jumlah besar |
-| **Tiang radio Dot**, Breakwater | Ramalan tiga hari ke depan | Memesan benih dan bahan lewat radio, sampai besok pagi |
-| **Halaman Mira**, Lantern Harbor | Hewanmu diurus saat kamu berlayar semalam | Anak hewan bertamu, dan boleh dipilih yang tinggal |
-| **Ruang baca Edda**, Lantern Harbor | Satu buku pinjaman seminggu, dengan satu petunjuk rahasia | Malam bercerita: warga menambah catatan di petamu |
-| **Derek Gil**, Saltmarrow | Kuburan kapal bisa dicapai saat air tinggi juga | Satu barang besar terangkat tiap minggu, dan kamu yang memilih |
-| **Panggung dermaga**, Kiki dan Bas | Malam musik di luar, di malam teh saat cerah ([FOOD.md](FOOD.md) 4) | Festival kecil yang acaranya kamu pilih tiap musim |
+| 1 | **Oven Farro** | Roti hangat menunggu di dermaga tiap pagi |
+| 2 | **Tiang radio Dot** | Ramalan tiga hari ke depan |
+| 3 | **Halaman Mira** | Hewanmu diurus saat kamu berlayar semalam |
+| 4 | **Ruang baca Edda** | Satu buku pinjaman seminggu, dengan satu petunjuk rahasia |
+| 5 | **Panggung dermaga** Kiki dan Bas | Malam musik di luar, di malam teh saat cerah ([FOOD.md](FOOD.md) 4) |
+| 6 | **Batu giling Farro** | Panenmu boleh digiling dalam jumlah besar |
+| 7 | **Meja pesan Dot** | Memesan benih dan bahan lewat radio, sampai besok pagi |
+| 8 | **Derek Gil** | Kuburan kapal bisa dicapai saat air tinggi juga |
+| 9 | **Kandang tamu Mira** | Anak hewan bertamu, dan boleh dipilih yang tinggal |
+| 10 | **Malam bercerita Edda** | Warga menambah catatan di petamu |
+| 11 | **Derek besar Gil** | Satu barang besar terangkat tiap minggu, kamu yang memilih |
+| 12 | **Festival kecil dermaga** | Acaranya kamu pilih tiap musim |
 
-- Pembayarannya tetap dua belas, jadi hitungan di atas tidak berubah.
 - **Tidak ada yang memberi koin langsung.** Yang diberi waktu, tempat, dan kabar.
-- Isinya diperiksa dulu di rilis K1: dua tahap pertama dicoba sebelum sepuluh lainnya dibuat.
+- Dua proyek pertama dicoba dulu di rilis K1 sebelum sepuluh lainnya dibuat.

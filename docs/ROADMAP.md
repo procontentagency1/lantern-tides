@@ -15,7 +15,7 @@ Versi 1 selesai kalau semua ini benar, dimainkan di HP Ardy:
 3. **Sepuluh bangunan, tingkat 1 sampai 5**, ruangan custom, Kincir dan talang ([BUILDINGS.md](BUILDINGS.md), [BUILD.md](BUILD.md)).
 4. **Gua Dalam 20 lantai dan The Deep** ([CAVE.md](CAVE.md)), **titik selam dangkal dan dalam dengan Teacup** ([SEA.md](SEA.md)).
 5. **27 orang** dengan watak, jadwal, dan hati; **dua belas di antaranya ditulis sampai dalam**, yang lain lebih ringan; dua calon pasangan sampai menikah ([PEOPLE.md](PEOPLE.md)).
-6. **Ekonomi dua tahun** yang lolos hitungan: tangga cuan, enam proyek kota, uang menganggur paling lama sekitar lima hari ([ECONOMY.md](ECONOMY.md)).
+6. **Ekonomi dua tahun** yang lolos hitungan: tangga cuan, dua belas proyek kota, uang menganggur paling lama sekitar lima hari ([ECONOMY.md](ECONOMY.md)).
 7. **Menghias**: cat, motif, lukisan, gaya kapal ([CUSTOMIZE.md](CUSTOMIZE.md)).
 8. **Pemain baru paham tanpa membaca apa pun** ([CLARITY.md](CLARITY.md) 5, [RULES.md](RULES.md) C).
 9. **Simpanan lama tetap terbuka**, dan game lancar di HP.
@@ -162,7 +162,7 @@ Dikerjakan sesudah tahap F, kapan saja sebelum tahap K. **Tidak dimulai sebelum 
 | I1 | **Saltmarrow**: lima orang, kuburan kapal saat surut, barang rusak dan Mender | [REGIONS.md](REGIONS.md) 3 | Ia menunggu air surut |
 | I2 | **Teacup** dan titik selam dalam (sekitar hari 65 bagi pemain biasa) | [SEA.md](SEA.md) 3 | Ia turun lebih dalam lagi |
 | I3 | Gua lantai 11–20, The Singing Stone, besi | [CAVE.md](CAVE.md) 10.4 | – |
-| I4 | **The Deep** dengan Teacup, perak | [CAVE.md](CAVE.md) 10.5 | "Sekali lagi, tadi hampir sampai" |
+| I4 | **The Deep** dengan Teacup, perak, **torpedo** | [CAVE.md](CAVE.md) 10.5 | "Sekali lagi, tadi hampir sampai" |
 | I5 | Bangunan tingkat 3 untuk semuanya, suar ketiga, anak tangga 3: barang langka | [BUILDINGS.md](BUILDINGS.md) 8.8 | – |
 
 **Butuh keputusan Ardy:** isi The Deep.
@@ -181,9 +181,9 @@ Dikerjakan sesudah tahap F, kapan saja sebelum tahap K. **Tidak dimulai sebelum 
 
 | Rilis | Isinya | Dokumen | Lulus kalau |
 |---|---|---|---|
-| K1 | **Enam proyek kota, masing-masing dua tahap**, dan tiap tahap mengubah harimu | [ECONOMY.md](ECONOMY.md) 3.1 dan 5 | Ia menabung untuk proyek kesukaannya |
+| K1 | **Dua belas proyek kota**, satu ditawarkan pada satu waktu, dan masing-masing mengubah harimu | [ECONOMY.md](ECONOMY.md) 3.1 dan 5 | Ia menabung untuk proyek kesukaannya |
 | K2 | Katalog musim, barang langka Moon Market dan Auntie Ondo, jamuan | [ECONOMY.md](ECONOMY.md) 4 | Uang tidak menganggur lebih dari lima hari |
-| K3 | Bangunan tingkat 4 dan 5, anak tangga 4: pesanan besar, kedai kedua yang dijaga sahabat | [BUILDINGS.md](BUILDINGS.md), [ECONOMY.md](ECONOMY.md) 4 | – |
+| K3 | Bangunan tingkat 4 dan 5, anak tangga 4: pesanan besar, pegawai dan cabang kedai ([SYSTEMS.md](SYSTEMS.md) 7b) | [BUILDINGS.md](BUILDINGS.md), [ECONOMY.md](ECONOMY.md) 4 | – |
 | K4 | Kota yang berubah sendiri: satu kabar kota tiap musim, bantuan sahabat | [PEOPLE.md](PEOPLE.md) 8, P4 dan P5 | – |
 | K5 | Kalimat tahun kedua untuk semua orang | [PEOPLE.md](PEOPLE.md) 8 | – |
 
@@ -201,7 +201,7 @@ Dikerjakan sesudah tahap F, kapan saja sebelum tahap K. **Tidak dimulai sebelum 
 
 - **Satu pemain baru di akhir tiap tahap,** mulai dari A, **yang suka Stardew dan belum pernah melihat game ini** ([RULES.md](RULES.md) A0): tiga tugas, lima menit, tanpa dibantu ([CLARITY.md](CLARITY.md) 5). Tidak menunggu tahap L.
 - **Bahan liar dan masakan:** empat bahan dan sekitar delapan masakan tiap musim ([FOOD.md](FOOD.md) 5).
-- **Yang tidak punya rilis sendiri:** kejutan (dua atau tiga tiap tahap), catatan rahasia (dengan wilayahnya), pet (satu tiap musim), penumpang (dengan orangnya di F, G, I, J), Exploring (I3), Refit (Tembaga di E, Besi di I, Perak di K).
+- **Yang tidak punya rilis sendiri:** kejutan (dua atau tiga tiap tahap), catatan rahasia (dengan wilayahnya), pet (lima, waktunya di [SYSTEMS.md](SYSTEMS.md) 8), Turbo (G1), cincin (I3), penumpang (dengan orangnya di F, G, I, J), Exploring (I3), Refit (Tembaga di E, Besi di I, Perak di K).
 - **Menulis kalimat:** tiap tahap yang membawa orang baru juga membawa kalimat mereka, mengikuti [PEOPLE.md](PEOPLE.md) 7.
 - **Menghias:** satu gelombang isi tiap tahap sesudah E ([CUSTOMIZE.md](CUSTOMIZE.md) 11).
 - **Halaman suar:** halaman suar tiap wilayah ditulis bersama wilayahnya ([DESIGN.md](DESIGN.md) 8, Logbook).

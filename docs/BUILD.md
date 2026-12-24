@@ -215,7 +215,7 @@ Juga di [RULES.md](RULES.md) D.
 | Enam rumah hewan terpisah | **Satu rumah hewan yang tumbuh ke atas** | Rakitnya kecil, dan melihatnya makin tinggi lebih memuaskan |
 | Perpustakaan | **Dirombak:** dari tempat membaca menjadi tempat memecahkan peta | Membaca saja tidak memanggil orang kembali |
 | **Kincir** | **Baru** | Jantung otomatisasi. Tanpanya, talang dan rantai tidak punya sumber gerak |
-| **Kedai** | **Baru**, versi kecil dari warung terapung ([SYSTEMS.md](SYSTEMS.md) 7b) yang tadinya ditahan | Kapal kita berpindah kota. Menjual ke orang di tiap pelabuhan hanya masuk akal di game ini |
+| **Kedai** | **Baru**, anak tangga pertama bisnismu ([SYSTEMS.md](SYSTEMS.md) 7b) | Kapal kita berpindah kota. Menjual ke orang di tiap pelabuhan hanya masuk akal di game ini |
 
 ### Sepuluh bangunan
 
