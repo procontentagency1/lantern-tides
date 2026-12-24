@@ -34,10 +34,7 @@ Dibahas satu per satu bersama Ardy. ❓ = belum diputuskan.
 
 **Yang terjadi:** semua bangunan selesai sekitar hari 113. Di akhir tahun kedua pemain biasa memegang **sekitar 115 ribu koin tanpa tujuan** (`node docs/calc/seasons.js`). Ini kelemahan Stardew yang sama.
 
-**Usul:** **proyek kota** dirancang rinci dan dihitung, sebagai tujuan besar tahun kedua:
-- **Dua belas proyek, sekitar 120 ribu semuanya, satu ditawarkan pada satu waktu.** Daftarnya di bagian 5.
-- **Tiap proyek milik satu orang dan mengubah kotanya**, misalnya penggilingan Farro berputar lagi dan tepung masuk toko. Jadi uang juga menghidupkan orang ([PEOPLE.md](PEOPLE.md) 8, P4).
-- Sesudahnya: koleksi, hiasan, dan gaya kapal, yang terus bertambah lewat data.
+**Sekarang** *(diganti dengan persetujuan Ardy, 25 Desember 2026; dulu dua belas proyek kota seharga 120 ribu)*: **uang tahun kedua untuk rumahmu sendiri**, lewat enam impian rumah yang dicicil. **Kota berubah karena suar**, lewat lima proyek kecil yang kebanyakan dibayar bahan dan hasil sendiri. Daftar dan hitungannya di bagian 5.
 
 ### 3.2 Ekonomi tercecer di tujuh dokumen ✔ diputuskan
 
@@ -121,7 +118,7 @@ Menjual satu barang terbaik saja malah rugi, dan **cara paling cuan adalah menca
 | **Kecil** | Benih, umpan, perabot, cat, baju, hiasan musiman | Selalu. **Katalog berganti tiap musim** |
 | **Sedang** | Alat Bram, tingkat bangunan, hewan, mesin | Tahun pertama |
 | **Besar** | Bangunan baru, Refit, ruangan custom | Tahun pertama |
-| **Impian** | Proyek kota (3.1), cabang kedai, kapal kecil kedua | Tahun kedua |
+| **Impian** | Enam impian rumah (5) | Tahun kedua |
 | **Tanpa akhir** | Koleksi barang langka di Moon Market dan Auntie Ondo, **jumlahnya terbatas tiap kunjungan**; hiasan kota; jamuan makan untuk warga | Selalu |
 
 - **Jamuan:** kamu membiayai makan malam di dermaga untuk warga. Semua yang datang senang, sekali seminggu paling banyak, dan **tidak menambah kecepatan berteman** ([RULES.md](RULES.md) I9). Uang menjadi kenangan, bukan angka.
@@ -144,43 +141,52 @@ Permintaan Ardy, 24 Desember 2026: *"wajib selalu pastikan intuitif dan mudah di
 4. **Barang baru paling banyak dua sekaligus**, datang bersama bangunannya ([BUILDINGS.md](BUILDINGS.md) 6b).
 5. **Ujinya:** pemain baru bisa menjawab "apa yang paling laku hari ini?" hanya dengan melihat label harga.
 
-## 5. Dihitung: tahun kedua dengan tujuan uang baru
+## 5. Lima proyek kota dan enam impian rumah, dihitung
 
-`node docs/calc/year2.js`. Dua belas proyek kota seharga 120 ribu, satu terbuka tiap minggu mulai hari 85 dan boleh dicicil; katalog musim, barang langka Moon Market, Auntie Ondo, dan jamuan; dua impian lain (cabang kedai 15 ribu, kapal kecil kedua 25 ribu); pendapatan tahun kedua naik pelan karena anak tangga 4.
+### Lima proyek kota, satu sesudah tiap suar
 
-| Pemain | Proyek kota selesai | Uang menganggur paling lama di tahun kedua | Sisa di hari 168 | Dulu, tanpa tujuan baru |
-|---|---|---|---|---|
-| **Biasa** | 11 dari 12, hari 116 sampai 163 | **3,8 hari pendapatan** | 7 ribu | 116 ribu |
-| **Santai** | 1, hari 167: masih menyelesaikan bangunan | 3,5 hari | 6 ribu | 5 ribu |
-| **Rajin** | 11, hari 104 sampai 161, yang ke-12 hampir lunas, dan dua impian lain | 13,2 hari, **sambil menabung untuk kapal kecil** | 7 ribu | 157 ribu |
+*(disetujui Ardy, 25 Desember 2026: "ini rencana lebih baik bro"; idenya menyambungkannya ke suar berasal dari Ardy.)* **Suar menyala, kapal berani datang lagi, dan satu warga berani memimpikan sesuatu.** Kartunya menjawab satu hal: *besok apa yang berubah untukku?* Isi dan harganya usulan.
 
-- **Masalah utamanya tertutup:** uang tidak lagi menumpuk ratusan ribu, dan pemain biasa tidak pernah memegang uang tanpa tujuan lebih dari empat hari.
-- **Pemain rajin** menabung sekitar tiga belas hari untuk impian yang terlihat di stoples tabungan ([FARM.md](FARM.md) 8). Itu sengaja: impian boleh dicicil.
-- **Pemain santai** masih punya sebelas proyek untuk tahun ketiga.
-- **Tahun ketiga belum dihitung.** Sesudah dua belas proyek, pemain rajin perlu tujuan baru: lingkaran proyek kedua di wilayah lain, dan koleksi.
-- **Belum bisa dihitung:** aturan seperempat per tanaman (3.4), karena hitungannya belum memisahkan tanaman. Diperiksa sesudah `docs/calc/economy.js` diberi daftar tanaman.
+| Suar | Proyek | Besok, yang berubah untukmu | Koin |
+|---|---|---|---|
+| **1** · hari 18 | **Panggung dermaga** Kiki dan Bas | Malam musik di luar saat cerah ([FOOD.md](FOOD.md) 4) | 0, hanya bahan |
+| **2** · Fernwick | **Oven Farro**, di samping penggilingannya yang berputar lagi | Roti hangat dikirim ke dermagamu tiap pagi | 400 |
+| **3** · Saltmarrow | **Derek besar Gil** | Satu barang besar terangkat dari laut tiap minggu, kamu yang memilih | 800 |
+| **4** · Kelp Cathedral | **Tiang radio Dot** | Ramalan tiga hari ke depan | 1.500 |
+| **5** · akhir cerita | **Festival kecil dermaga** | Acaranya kamu pilih tiap musim | 4.000 |
 
-### Dua belas proyek kota yang mengubah harimu
-
-*(disetujui Ardy, 25 Desember 2026)* **Selalu hanya satu yang ditawarkan**, dan kartunya menjawab satu hal: *besok apa yang berubah untukku?* Isinya usulan.
-
-| | Proyek | Besok, yang berubah untukmu |
-|---|---|---|
-| 1 | **Oven Farro** | Roti hangat menunggu di dermaga tiap pagi |
-| 2 | **Tiang radio Dot** | Ramalan tiga hari ke depan |
-| 3 | **Halaman Mira** | Hewanmu diurus saat kamu berlayar semalam |
-| 4 | **Ruang baca Edda** | Satu buku pinjaman seminggu, dengan satu petunjuk rahasia |
-| 5 | **Panggung dermaga** Kiki dan Bas | Malam musik di luar, di malam teh saat cerah ([FOOD.md](FOOD.md) 4) |
-| 6 | **Batu giling Farro** | Panenmu boleh digiling dalam jumlah besar |
-| 7 | **Meja pesan Dot** | Memesan benih dan bahan lewat radio, sampai besok pagi |
-| 8 | **Derek Gil** | Kuburan kapal bisa dicapai saat air tinggi juga |
-| 9 | **Kandang tamu Mira** | Anak hewan bertamu, dan boleh dipilih yang tinggal |
-| 10 | **Malam bercerita Edda** | Warga menambah catatan di petamu |
-| 11 | **Derek besar Gil** | Satu barang besar terangkat tiap minggu, kamu yang memilih |
-| 12 | **Festival kecil dermaga** | Acaranya kamu pilih tiap musim |
-
+- **Bahan dan bantuan dulu, koin sedikit.** Dicicil, tanpa batas hari, satu pada satu waktu.
+- **Urutannya mengikuti wilayah:** Farro tinggal di Fernwick, jadi ovennya baru di suar kedua.
 - **Tidak ada yang memberi koin langsung.** Yang diberi waktu, tempat, dan kabar.
-- Dua proyek pertama dicoba dulu di rilis K1 sebelum sepuluh lainnya dibuat.
+- **Cerita tidak menunggu proyek.** Suar berikutnya boleh menyala walau proyeknya belum selesai.
+- Tujuh proyek lama disimpan untuk sesudah versi 1 ([ROADMAP.md](ROADMAP.md) 8).
+
+### Enam impian rumah, tahun kedua
+
+*(keputusan saya, sesudah Ardy menyerahkan hitungannya, 25 Desember 2026; harganya usulan)* Pemain memilih satu, menabung di stoples yang terlihat, dan boleh menggantinya kapan saja.
+
+| Impian | Koin |
+|---|---|
+| Cabang kedai | 15.000 |
+| Refit Perak | 18.000 |
+| Ruangan custom besar, lalu yang kedua | 20.000 dan 25.000 |
+| Rakit keempat | 22.000 |
+| Kapal kecil kedua | 25.000 |
+
+### Hitungannya
+
+`node docs/calc/year2.js`, bersama katalog musim, barang langka Moon Market, Auntie Ondo, dan jamuan. Pendapatan tahun kedua naik pelan karena anak tangga 4.
+
+| Pemain | Proyek kota selesai | Impian rumah | Uang menganggur paling lama, tahun kedua | Sisa di hari 168 |
+|---|---|---|---|---|
+| **Biasa** | 5, hari 19 sampai 108 | 5 dari 6 | **3,8 hari pendapatan** | 7 ribu |
+| **Santai** | **5, hari 19 sampai 135** (dulu 1 dari 12) | 0, masih menyelesaikan bangunan | 3,0 hari | 6 ribu |
+| **Rajin** | 5, hari 19 sampai 106 | 6 dari 6, selesai hari 154 | **15,6 hari, di atas batas lima hari** | 34 ribu |
+
+- **Pemain santai sekarang ikut melihat kotanya berubah,** dan itu tujuan perubahan ini.
+- **Pemain rajin kehabisan tujuan dua minggu sebelum akhir tahun kedua.** Belum ditutup. Diperiksa lagi di tahap K, dan isi sesudah versi 1 adalah jawabannya.
+- **Hitungannya memakai pembelian bangunan yang sudah jadi,** lalu mengurangi proyek kota. Uangnya sempat kurang sampai sekitar 1.600 koin, artinya sebagian bangunan tertunda beberapa hari. Tanggal suar juga tebakan.
+- **Belum dihitung:** bahan untuk proyek kota dan impian, dan aturan seperempat per tanaman (3.4).
 
 ## 6. Dihitung: bintang mutu
 
@@ -190,14 +196,14 @@ Permintaan Ardy, 24 Desember 2026: *"wajib selalu pastikan intuitif dan mudah di
 
 | Pemain biasa | Tahun pertama | Tingkat 5 pertama | Uang menganggur paling lama, tahun kedua | Pemain rajin: sisa di hari 168 |
 |---|---|---|---|---|
-| Tanpa bintang | 107 ribu | hari 88 | 3,8 hari | 7 ribu |
-| Harga Stardew (+25%, +50%, +100%) | 127 ribu | hari 80 | 9,6 hari | **118 ribu** |
-| Harga kita, semua dijual | 115 ribu | hari 84 | 7,8 hari | 52 ribu |
-| **Harga kita, sebagian dipakai** | 112 ribu | hari 86 | **3,8 hari** | 6 ribu |
+| Tanpa bintang | 107 ribu | hari 88 | 3,8 hari | 34 ribu |
+| Harga Stardew (+25%, +50%, +100%) | 127 ribu | hari 80 | 17,9 hari | **147 ribu** |
+| Harga kita, semua dijual | 115 ribu | hari 84 | 6,7 hari | 81 ribu |
+| **Harga kita, sebagian dipakai** | 112 ribu | hari 86 | **3,8 hari** | 33 ribu |
 
-- **Harga Stardew terlalu tinggi untuk kita.** Pemain rajin menumpuk sekitar 118 ribu koin tanpa tujuan di akhir tahun kedua, masalah yang baru saja kita tutup.
+- **Harga Stardew terlalu tinggi untuk kita.** Pemain rajin menumpuk sekitar 147 ribu koin tanpa tujuan di akhir tahun kedua.
 - **Harga kecil saja belum cukup.** Yang menutupnya: mulai musim dingin sekitar tiga dari sepuluh barang emas dan ungu **dipakai**, bukan dijual, untuk hadiah, festival, bangunan, dan proyek kota.
-- **Pemain rajin** paling lama 11,7 hari, tidak lebih buruk daripada tanpa bintang (13,2). Yang sangat teliti mengejar bintang mendapat 13% lebih banyak daripada yang tidak peduli, di bawah batas 20%.
+- **Pemain rajin** paling lama 15,8 hari, hampir sama dengan tanpa bintang (15,6). Bintang tidak memperburuknya, dan tujuannya memang masih kurang (bagian 5). Yang sangat teliti mengejar bintang mendapat 13% lebih banyak daripada yang tidak peduli, di bawah batas 20%.
 - **Belum dihitung:** harga bak dan bangunan tidak diubah, dan enam cara hidup belum dibandingkan dengan bintang. Diulang dengan `tests/play.js` di rilis C0 dan E6.
 
 ### 6b. Dihitung: stoples pertama di hari 13

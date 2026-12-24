@@ -109,7 +109,7 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 | **Musim panas** | Hari demi harinya di atas: impian, kedai, menyelam, Fernwick, museum, ruangan custom, Turbo. Juga Crafting, penyu dan anak bebek | Dapur, kebun, rakit kedua |
 | **Musim gugur** | Kuburan kapal, barang rusak, cincin, Exploring, landak | Kedai 3, gua lantai 11 sampai 20, bangunan tingkat 3 |
 | **Musim dingin** | Teacup dan torpedo, The Deep, Tidefolk, kelinci | Rumah kaca, bengkel, orang |
-| **Tahun kedua** | Pegawai, cabang kedai, proyek kota | Bangunan tingkat 4 dan 5, keahlian tingkat tinggi |
+| **Tahun kedua** | Pegawai, cabang kedai dan impian rumah lain ([ECONOMY.md](ECONOMY.md) 5) | Bangunan tingkat 4 dan 5, keahlian tingkat tinggi |
 
 **Empat kesamaan, supaya yang banyak tetap mudah:** semua alat dan senjata naik di Bram · semua yang menempel di rumah naik di Tobi · makhluk sekeluarga bergerak mirip · hanya satu tujuan yang tampil di layar.
 

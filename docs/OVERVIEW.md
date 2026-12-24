@@ -34,8 +34,9 @@ Satu tahun 84 hari, empat musim, masing-masing 21 hari ([SEASONS.md](SEASONS.md)
 - **Musim panas: Fernwick, menyelam, dan impian yang kamu pilih sendiri.** Wilayah teh, pewarna, dan studio kaca. Kamu belajar menyelam di karang dangkal dekat rumah, membuka kedai kecilmu, dan kapalmu mendapat Turbo.
 - **Musim gugur: Saltmarrow dan Teacup.** Kuburan kapal yang dijalani saat surut, dan kapal selam kecil Teacup untuk turun ke titik selam dalam, dengan torpedo cahayanya. Di bengkel kamu mulai membuat cincin.
 - **Musim dingin: Kelp Cathedral.** Anak paus menuntunmu menembus kabut ke desa Tidefolk di bawah laut.
-- **Tahun kedua:** pegawai, cabang kedai di kota lain, dan proyek kota satu demi satu ([SYSTEMS.md](SYSTEMS.md) 7b).
-- **Akhir cerita:** suar kelima dan badai besar. Seisi pelabuhan menolong anak paus dari atas rumahmu, dan Ibu datang. Anak paus dilepas pulang ke keluarganya, lalu kembali menyapa tiap musim. Game berlanjut tanpa batas.
+- **Tiap suar yang menyala mengubah kota.** Satu warga berani punya mimpi, dan kamu membantunya: panggung musik, oven roti, derek laut, tiang radio, lalu festival ([ECONOMY.md](ECONOMY.md) 5).
+- **Tahun kedua:** pegawai, dan impian besar untuk rumahmu sendiri, misalnya cabang kedai, rakit keempat, atau kapal kecil kedua.
+- **Akhir cerita:** suar kelima dan badai besar. Seisi pelabuhan berbaris di dermaga mengoper ember untuk anak paus, rumahmu menyala di sebelahnya, dan Ibu datang. Anak paus dilepas pulang ke keluarganya, lalu kembali menyapa tiap musim. Game berlanjut tanpa batas.
 
 ## Rumahmu
 

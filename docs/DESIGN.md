@@ -683,7 +683,7 @@ Kamu membesarkan anak paus yang dititipkan Kakek Wren, dan menyalakan suar yang 
 | **2 · Fernwick** | Orang Fernwick bilang Kakek meninggalkan keluarganya, dan **itu keluargamu**. Lima belas ikat kayu untuk ibumu, Hazel, tidak pernah dikirim | Kalau ia menyiapkan kamar untuk Ibu, kenapa ia tidak pernah datang? |
 | **3 · Saltmarrow** | Jurnal di kapal lama Kakek berhenti sebelum badai musim dingin lalu. Halaman terakhirnya disimpan Captain Brandt: induk paus melindungi kapalnya, dan rumah kapal ini dibangun untuk kalian | Maukah Ibu datang? |
 | **4 · Kelp Cathedral** | Anak paus menuntun kapal menembus kabut. Tidefolk memperlihatkan desanya, dan anak paus mengingat nada yang hilang. Arsip menunjukkan kenapa semua suar padam | Beranikah kamu menyalakan suar terakhir? |
-| **5 · Serikat Suar, Lantern Harbor** | Badai besar. Anak paus terdampar, seisi pelabuhan naik ke rumahmu, dan airnya mengalir lewat talangmu. Ibu datang. Vale mengaku, dimaafkan, dan menyalakan lampu terakhir | Bisakah kamu melepasnya? |
+| **5 · Serikat Suar, Lantern Harbor** | Badai besar. Anak paus terdampar, seisi pelabuhan mengoper ember di dermaga bersamamu, dan rumahmu menyala di sebelahnya ([STORY.md](STORY.md) 4). Ibu datang. Vale mengaku, dimaafkan, dan menyalakan lampu terakhir | Bisakah kamu melepasnya? |
 | **Moonwell** | Mesin kapal mati dan Tobi menariknya, seperti dulu Kakek menarik Tobi. Semua lampu rumahmu menyala, dan keluarga paus menjawab | – |
 | **Sesudahnya** | Makan malam di meja panjang. Paginya anak paus menyapa di mulut pelabuhan, dan ia kembali tiap musim. Game berlanjut tanpa batas | – |
 

@@ -6,6 +6,7 @@
 
 ## Now
 
+- **25 December 2026, plan only: five town projects, one after each beacon**, instead of twelve in the second year; six dreams for the house take their place as a goal for coins (`docs/ECONOMY.md` 5, `docs/calc/year2.js`). The storm night moves to the quay and is played, not watched (`docs/STORY.md` 4). What is expansive waits for a DLC or update (`docs/ROADMAP.md` 8).
 - **25 December 2026, plan only: the main story is whole** (`docs/STORY.md`, agreed with Ardy in its direction): Wren built the houseboat for his own family and never dared to knock; the player finishes it. It mends four holes in the old story. Act 1 belongs to stage C. The line that mentions Wren’s death is shown to Ardy first.
 - **25 December 2026: a stronger model writes the sheets and checks every release before `main`** (`AGENTS.md`, "Who builds, who checks"). The sheet of stage B is written (`docs/PLAN.md`, "Tahap B"); stage B waits until Ardy has played stage A live and says "mulai", and stops once after B1.
 - **25 December 2026: Ardy trusts us with prices, names, The Deep, pictures, dialogue, and the depth of people.** Decide, write it down, report at the end of the stage. Marriage and faith still wait for Ardy (`AGENTS.md`, "Who builds, who checks"). This replaces "Ardy decides prices" below. Every stage goes live and then stops until Ardy has played it and says "mulai".

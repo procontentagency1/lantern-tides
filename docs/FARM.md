@@ -187,11 +187,11 @@ Aturan Ardy, 23 Desember 2026. Berlaku untuk semua sumber uang, termasuk warung 
 | **Kecil** | Benih, umpan, perabot, topi | Kurang dari sehari |
 | **Sedang** | Alat, level ruangan, kandang, mesin | 1–3 hari |
 | **Besar** | Rakit, lambung, Refit | 3–6 hari |
-| **Impian** | Proyek kota, cabang kedai, rakit keempat | 7 hari atau lebih, boleh dicicil |
+| **Impian** | Enam impian rumah ([ECONOMY.md](ECONOMY.md) 5) | 7 hari atau lebih, boleh dicicil |
 
 1. **Selalu ada satu dari tiap ukuran yang terlihat dan belum terbeli.** Kalau yang terakhir terbeli, yang berikutnya sudah terbuka.
 2. **Tidak semuanya terbeli di tahun pertama.** Digabung dengan level ruangan (harganya masih usulan): 58 barang, sekitar 132 ribu, sedangkan pendapatan sekitar 122 ribu. Simulasinya (`docs/calc/economy.js`): santai membeli 44 dari 58, campuran 52, rajin 56, tidak pernah lebih dari 3 hari tanpa pembelian, dan uang menganggur paling banyak 5 hari kerja. Bahan, perabot satu per satu, dan proyek kota belum dihitung.
-3. **Setelah tahun pertama** tujuannya proyek kota, gaya kapal, dan koleksi, yang terus ditambah lewat data.
+3. **Setelah tahun pertama** tujuannya impian rumah ([ECONOMY.md](ECONOMY.md) 5), gaya kapal, dan koleksi, yang terus ditambah lewat data.
 4. **Tidak ada jalan pintas:** satu kegiatan tidak boleh menghasilkan lebih dari sekitar satu setengah kali kegiatan lain dengan waktu yang sama, dan tidak ada lingkaran beli lalu jual yang untung.
 5. **Bahan ikut menahan.** Yang sedang dan besar juga butuh kayu, logam, atau hasil olahan, jadi koin saja tidak cukup.
 6. **Kalau ternyata terlalu mudah,** tambah barang yang diinginkan dulu, lalu harga barang yang belum terbuka. Uang dan barang milik pemain tidak pernah dikurangi, dan harga tidak naik diam-diam karena pemain kaya.
@@ -209,7 +209,7 @@ Permintaan Ardy: walau banyak yang bisa dibeli, selalu ada yang besar untuk dita
 | Hari 55 | **Rakit ketiga** | 6.500 | Manatee, kebun air |
 | Hari 57 | **Refit Besi** | 7.000 | Rupa dan mesin kapal naik lagi |
 | Hari 76 | **Refit Perak** | 11.000 | Kapal paling indah tahun ini |
-| Tahun kedua | **Proyek kota**, cabang kedai, rakit keempat | Belum dihitung | Kotanya berubah |
+| Tahun kedua | **Impian rumah** ([ECONOMY.md](ECONOMY.md) 5) | Dihitung di sana | Rumahnya membesar |
 
 **Stoples tabungan** di kamar tidur: pilih satu impian, lalu masukkan koin kapan saja. Stoplesnya terlihat makin penuh, dan gambar impiannya ditempel di situ. Koinnya boleh diambil lagi.
 

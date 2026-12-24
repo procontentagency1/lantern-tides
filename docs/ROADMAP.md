@@ -15,7 +15,7 @@ Versi 1 selesai kalau semua ini benar, dimainkan di HP Ardy:
 3. **Sepuluh bangunan, tingkat 1 sampai 5**, ruangan custom, Kincir dan talang ([BUILDINGS.md](BUILDINGS.md), [BUILD.md](BUILD.md)).
 4. **Gua Dalam 20 lantai dan The Deep** ([CAVE.md](CAVE.md)), **titik selam dangkal dan dalam dengan Teacup** ([SEA.md](SEA.md)).
 5. **27 orang** dengan watak, jadwal, dan hati; **dua belas di antaranya ditulis sampai dalam**, yang lain lebih ringan; dua calon pasangan sampai menikah ([PEOPLE.md](PEOPLE.md)).
-6. **Ekonomi dua tahun** yang lolos hitungan: tangga cuan, dua belas proyek kota, uang menganggur paling lama sekitar lima hari ([ECONOMY.md](ECONOMY.md)).
+6. **Ekonomi dua tahun** yang lolos hitungan: tangga cuan, lima proyek kota sesudah suar, enam impian rumah, uang menganggur paling lama sekitar lima hari bagi pemain biasa ([ECONOMY.md](ECONOMY.md)).
 7. **Menghias**: cat, motif, lukisan, gaya kapal ([CUSTOMIZE.md](CUSTOMIZE.md)).
 8. **Pemain baru paham tanpa membaca apa pun** ([CLARITY.md](CLARITY.md) 5, [RULES.md](RULES.md) C).
 9. **Simpanan lama tetap terbuka**, dan game lancar di HP.
@@ -105,6 +105,7 @@ Mengikuti kalender di [BACKBONE.md](BACKBONE.md) 2, hari demi hari.
 | C4 | Rumah hewan tingkat 1 dengan Puffhen di hari 10, **stoples pertama** dari Rosa di hari 13, **Lambung** di hari 20 | [BUILDINGS.md](BUILDINGS.md) 4–5, [SYSTEMS.md](SYSTEMS.md) 7 | Ia ragu: jual sekarang atau tunggu? |
 | C5 | Flower Festival (hari 14) dan Kite Day (hari 19). Lomba mancing pindah ke hari 11; di game sekarang masih hari 12 (`js/contest.js`) | [SEASONS.md](SEASONS.md) | Ardy menunggu festivalnya |
 | C6 | **Suar pertama dan anak paus** (hari 18), dengan momen kecil mingguannya. **Babak 1 cerita:** kartu dari Ibu, kursi kedua, tangki Pell, rencana pensil biru. Dipecah menjadi rilis kecil saat lembarnya ditulis | [STORY.md](STORY.md), [DESIGN.md](DESIGN.md) 8 | Ardy mencarinya lagi keesokan harinya, dan penasaran dengan Ibu |
+| C6b | **Panggung dermaga**, proyek kota pertama: warga memintanya sesudah suar menyala, dibayar bahan, dan besoknya ada malam musik | [ECONOMY.md](ECONOMY.md) 5 | Ardy berkata kotanya berubah, tanpa diberi tahu |
 | C7 | **Rumah teh Rosa** bisa dimasuki, malam teh, empat bahan liar, tujuh masakan | [FOOD.md](FOOD.md) | Ia duduk lebih dari satu menit tanpa disuruh |
 | C8 | **Contoh dapur, hanya di sandbox:** kelima tingkatnya dari luar, dari pudar tetapi indah sampai istimewa, dengan tiga pilihan di tiap slot. Belum masuk game biasa, supaya satu ruangan tidak pudar sendirian di antara yang lain | [CUSTOMIZE.md](CUSTOMIZE.md) 8b | Gambarnya bisa diurutkan tanpa label, dan Ardy tetap menyebut tingkat 1 indah |
 
@@ -152,7 +153,7 @@ Perubahan harga dari E6 kita putuskan dengan hitungannya, lalu laporkan.
 | G1 | Pergantian musim, delapan tanaman, kabut, badai, empat bahan liar dan sepuluh masakan, festival musim panas | [SEASONS.md](SEASONS.md) 9.4 | Pagi pertamanya terasa seperti hadiah |
 | G2 | **Titik selam dangkal**: karang di mulut pelabuhan, lalu celah kepiting di Breakwater. Tiram dan mutiara | [SEA.md](SEA.md) 3 | Ia menyelam lagi besoknya |
 | G2b | **Bawah rakit, bagian kedua:** tiram di tali (bibitnya dari menyelam), jaring, taman karang, dan lampu yang mengundang ikan malam. Dipecah menjadi rilis kecil saat lembarnya ditulis | [BUILD.md](BUILD.md) 6d, [SEA.md](SEA.md) | Ia menurunkan lampu hanya untuk melihat siapa yang datang |
-| G3 | **Fernwick**: enam orang, studio kaca, teras teh, padang lamun, suar kedua | [REGIONS.md](REGIONS.md) 3 | Ia ingin kembali ke Fernwick |
+| G3 | **Fernwick**: enam orang, studio kaca, teras teh, padang lamun, suar kedua, lalu **oven Farro** ([ECONOMY.md](ECONOMY.md) 5) | [REGIONS.md](REGIONS.md) 3 | Ia ingin kembali ke Fernwick |
 | G4 | Ruang laut 1 dan 2 (sekitar hari 46, awal gugur), pulau kabut Coral Mesas | [BUILDINGS.md](BUILDINGS.md) 5, [REGIONS.md](REGIONS.md) 4 | Ia turun hanya untuk melihat |
 | G5 | Menghias, bagian kedua: lukisan | [CUSTOMIZE.md](CUSTOMIZE.md) 11 | Ia mencari dinding lagi |
 
@@ -175,7 +176,7 @@ Dikerjakan sesudah tahap F, kapan saja sebelum tahap K. **Tidak dimulai sebelum 
 | I2 | **Teacup** dan titik selam dalam (sekitar hari 65 bagi pemain biasa) | [SEA.md](SEA.md) 3 | Ia turun lebih dalam lagi |
 | I3 | Gua lantai 11–20, The Singing Stone, besi | [CAVE.md](CAVE.md) 10.4 | – |
 | I4 | **The Deep** dengan Teacup, perak, **torpedo** | [CAVE.md](CAVE.md) 10.5 | "Sekali lagi, tadi hampir sampai" |
-| I5 | Bangunan tingkat 3 untuk semuanya, suar ketiga, anak tangga 3: barang langka | [BUILDINGS.md](BUILDINGS.md) 8.8 | – |
+| I5 | Bangunan tingkat 3 untuk semuanya, suar ketiga, lalu **derek besar Gil**, anak tangga 3: barang langka | [BUILDINGS.md](BUILDINGS.md) 8.8 | – |
 
 Isi The Deep kita putuskan lalu laporkan.
 
@@ -185,15 +186,15 @@ Isi The Deep kita putuskan lalu laporkan.
 |---|---|---|---|
 | J0 | Kalender musim dingin | [BACKBONE.md](BACKBONE.md) 2 | – |
 | J1 | Salju, rumah kaca musim dingin, festival musim dingin | [SEASONS.md](SEASONS.md) 9.5 | Musim dingin terasa hangat |
-| J2 | **Kelp Cathedral**: anak paus menuntun menembus kabut, Tidefolk, barter, lagu Wayfin, suar keempat | [REGIONS.md](REGIONS.md) 3 | Ia ingin mendengar lagunya lagi |
+| J2 | **Kelp Cathedral**: anak paus menuntun menembus kabut, Tidefolk, barter, lagu Wayfin, suar keempat, lalu **tiang radio Dot** | [REGIONS.md](REGIONS.md) 3 | Ia ingin mendengar lagunya lagi |
 | J3 | Moonglass Flats, pulau kabut kedua | [REGIONS.md](REGIONS.md) 4 | – |
-| J4 | **Suar kelima**, malam badai di rumahmu, Ibu datang, pengakuan Vale, Moonwell, meja panjang. Percobaan kecil adegan badainya di awal tahap ini | [STORY.md](STORY.md) 4 | Ardy terharu, lalu tetap ingin bermain |
+| J4 | **Suar kelima**, malam badai **di dermaga**, Ibu datang, pengakuan Vale, Moonwell, meja panjang, lalu **festival kecil dermaga**. Tujuh adegan pendek yang terpisah; mengoper ember dicoba dulu di awal tahap ini | [STORY.md](STORY.md) 4 | Ardy terharu, lalu tetap ingin bermain |
 
 ### Tahap K. Tahun kedua · M
 
 | Rilis | Isinya | Dokumen | Lulus kalau |
 |---|---|---|---|
-| K1 | **Dua belas proyek kota**, satu ditawarkan pada satu waktu, dan masing-masing mengubah harimu | [ECONOMY.md](ECONOMY.md) 3.1 dan 5 | Ia menabung untuk proyek kesukaannya |
+| K1 | **Enam impian rumah**, dicicil, pemain memilih urutannya | [ECONOMY.md](ECONOMY.md) 5 | Ia menabung untuk impian kesukaannya |
 | K2 | **Bintang ungu**, katalog musim, barang langka Moon Market dan Auntie Ondo, jamuan | [ECONOMY.md](ECONOMY.md) 4 | Uang tidak menganggur lebih dari lima hari |
 | K3 | Bangunan tingkat 4 dan 5, anak tangga 4: pesanan besar, pegawai dan cabang kedai ([SYSTEMS.md](SYSTEMS.md) 7b) | [BUILDINGS.md](BUILDINGS.md), [ECONOMY.md](ECONOMY.md) 4 | – |
 | K4 | Kota yang berubah sendiri: satu kabar kota tiap musim, bantuan sahabat | [PEOPLE.md](PEOPLE.md) 8, P4 dan P5 | – |
@@ -247,7 +248,10 @@ Isi The Deep kita putuskan lalu laporkan.
 
 - **Main bersama.**
 - **Menjual di Steam dan iOS** ([PLAN.md](PLAN.md), "Menjual di Steam dan iOS"): sesudah versi 1.
-- **Tahun ketiga** yang dirancang penuh: lingkaran proyek kedua dan koleksi ([ECONOMY.md](ECONOMY.md) 5).
+- **Tahun ketiga** yang dirancang penuh, dan koleksi ([ECONOMY.md](ECONOMY.md) 5).
+- **Isi yang ekspansif, sebagai DLC atau pembaruan** (ide Ardy, 25 Desember 2026: "yang ekspansif kita rencanakan untuk DLC"). **Syaratnya: versi 1 terasa lengkap tanpa itu, dan akhir ceritanya tidak pernah dipindah ke sini.** Dijual atau gratis diputuskan Ardy nanti. Isinya sekarang:
+  - tujuh proyek kota: halaman Mira, ruang baca Edda, batu giling Farro, meja pesan Dot, derek Gil saat air tinggi, kandang tamu Mira, malam bercerita Edda
+  - badai versi besar, dengan warga bekerja di dalam susunan rumahmu
 - **Rumah kedua di bawah air**, The Deep sebagai rumah ([SYSTEMS.md](SYSTEMS.md), Kotak ide).
 - **Hidup kedua**: tiga tempat simpan dan kapal warisan ([VARIETY.md](VARIETY.md) 11h).
 

@@ -394,7 +394,7 @@ Menggantikan tiga belas mesin. Disetujui Ardy, dengan syarat seimbang.
 
 ### Membangun kota
 
-Dua belas proyek, satu ditawarkan pada satu waktu, dibayar sedikit demi sedikit tanpa batas hari. Daftarnya di [ECONOMY.md](ECONOMY.md) 5.
+Lima proyek, satu sesudah tiap suar, dibayar kebanyakan dengan bahan, sedikit demi sedikit tanpa batas hari. Daftarnya di [ECONOMY.md](ECONOMY.md) 5.
 
 ## 8. Kucing Kakek, Pip, dan pet
 

@@ -11,7 +11,7 @@ Berkas ini **rumah cerita utama**. Kalau dokumen lain berbeda soal cerita, berka
 - **Temanya:** *rumah itu tempat yang pintunya terbuka dari dua sisi.* "Love lets go" tetap, dan sekarang punya pasangan: *and leaves a light on.*
 - **Yang kamu inginkan:** menyelesaikan logbook Kakek dan menyalakan suar.
 - **Yang sebenarnya kamu butuhkan:** keluargamu utuh lagi, dan berani melepas.
-- **Gambar pertama:** satu kursi, satu cangkir ✅ di gubuk Kakek. **Gambar terakhir:** meja panjang di geladakmu, dan kursinya tidak cukup.
+- **Gambar pertama:** satu kursi, satu cangkir ✅ di gubuk Kakek. **Gambar terakhir:** meja panjang yang tumpah dari rumahmu ke dermaga, dan kursinya tidak cukup.
 
 **Kenapa rumah dan cerita menjadi satu hal.** Di banyak game, membangun rumah dan mengikuti cerita adalah dua kegiatan. Di sini **rumah kapal itu sendiri permintaan maaf Kakek yang belum selesai.** Tiap kali kamu membangun, kamu melanjutkan kalimatnya.
 
@@ -98,13 +98,30 @@ Satu babak satu suar. Tiap babak menjawab satu pertanyaan dan membuka yang berik
 - **Pertanyaan:** *Beranikah kamu menyalakannya?*
 
 ### Babak 5. Rumah yang penuh · musim semi tahun kedua
-1. **Badai seperti dulu.** Anak paus terdampar di air dangkal pelabuhan, dan kulitnya tidak boleh kering sampai pasang pagi.
-2. **Seisi pelabuhan naik ke rumahmu.** Dapur memasak, kamar menampung anak-anak, dan **air mengalir**: Kincir, tong, dan talang yang kamu rangkai untuk lobak sekarang membasahi seekor paus. Yang tidak punya talang membentuk barisan ember. Tobi naik ke geladak tanpa berpikir.
-3. **Tengah malam, perahu pos.** Seseorang turun membawa lentera. Ia menaiki tangga dan **melangkahi anak tangga ketiga tanpa melihat.** Ibu mengambil ember dari tanganmu. *"You're holding it too high."* Tidak ada pidato.
+
+*(diubah 25 Desember 2026: Ardy meminta pendekatan lain kalau adegannya terlalu sulit. Versi lama, dengan semua orang bekerja di dalam susunan rumahmu, ada di [ROADMAP.md](ROADMAP.md) 8.)* **Kerumunannya di dermaga, bukan di dalam rumahmu.** Dermaga rata, tempatnya tetap, dan sudah bisa memuat warga ✅ (pasar malam). Rumahmu tertambat di sebelahnya dan terlihat seperti yang kamu susun.
+
+1. **Badai seperti dulu.** Anak paus terdampar di air dangkal tepat di samping dermaga, dan kulitnya tidak boleh kering sampai pasang pagi.
+2. **Barisan ember.** Warga berdiri berjajar di dermaga dan mengoper ember. **Kamu yang memegangnya:** isi, bawa, siram, dengan ketukan yang sama seperti menyiram kebun. Tidak bisa gagal. Rumahmu ikut menolong di belakang: jendelanya menyala, cerobong dapurnya berasap, dan kalau kamu punya Kincir, **airnya mengalir lewat satu talang ke paus**. Tobi melangkah naik ke rumahmu untuk mengambil selimut, tanpa berpikir.
+3. **Tengah malam, perahu pos.** Seseorang turun membawa lentera. Tangga dermaga itu buatan Kakek juga, dan ia **melangkahi anak tangga ketiga tanpa melihat.** Ibu mengambil ember dari tanganmu. *"You're holding it too high."* Tidak ada pidato.
 4. **Vale mengaku**, basah kuyup, di barisan ember. Yang lama diam adalah Pell. Lalu ia memberi Vale embernya. Paginya **Vale yang diminta menyalakan lampu terakhir.**
 5. **Moonwell.** Mesinmu mati, dan Tobi menarikmu dengan tali, seperti dulu Kakek menariknya. Laut gelap. Lalu **semua jendela dan lampu rumahmu menyala**, satu per satu, dalam susunan yang kamu buat sendiri. Dari jauh, sesuatu menjawab.
 6. **Kamu melepasnya.** Satu tombol, dan game menunggu selama yang kamu mau. Ibu berdiri di sebelahmu. *"He never learned this part."*
-7. **Meja panjang.** Malamnya semua orang makan di geladakmu. Kursinya tidak cukup, jadi ada yang duduk di peti, dan ada yang duduk di anak tangga ketiga.
+7. **Meja panjang.** Rumahmu tidak cukup untuk semua orang, jadi mejanya tumpah ke dermaga. Tiap orang membawa kursinya sendiri dari rumah, dan ada yang duduk di anak tangga ketiga.
+
+**Dibuat sebagai adegan pendek yang terpisah,** masing-masing bisa diuji sendiri: 1 dan 2 dimainkan, 3 dan 4 paling banyak tiga orang bicara, 5 hanya cahaya, 6 hanya tiga sosok, 7 pesta di dermaga.
+
+| Yang dibutuhkan | Sudah ada? |
+|---|---|
+| Warga berkumpul di dermaga | ✅ pasar malam |
+| Kartu bicara dan pilihan jawaban | ✅ `STORY.play` |
+| Mengisi dan menyiram | ✅ gerakan menyiram |
+| Rumah dengan jendela sesuai susunan | ✅ |
+| Hujan, angin, badai | Dibuat di C dan G untuk cuaca biasa |
+| Anak paus | Dibuat di C6, tumbuh sesudahnya |
+| **Mengoper ember**, Hazel, tangga dermaga, lagu | **Baru** |
+
+**Yang hilang:** orang tidak terlihat sibuk di dalam ruanganmu. **Yang didapat:** pemain mengerjakan adegannya sendiri, bukan menontonnya, dan adegannya tidak bisa rusak karena susunan rumah yang aneh.
 
 ### Sesudahnya
 - **Paginya** ia muncul di mulut pelabuhan, menirukan peluitmu, dengan nada yang benar. **Ia datang tiap pergantian musim**, dan tahun berikutnya tidak sendirian. Dilepas tidak sama dengan hilang.
@@ -124,7 +141,7 @@ Pemain harus bisa berkata "oh, ternyata itu dari dulu". **Tidak ada kejutan tanp
 | Vale mengingatkan semua orang soal hal kecil yang aman | Ia pernah mengabaikan satu hal kecil |
 | Sembilan ikat kayu ✅ | Lima belas ikat untuk satu nama |
 | Tobi tidak mau naik kapal ✅ | Naik tanpa sadar karena ada yang perlu ditolong |
-| Air di talang untuk lobak | Air untuk paus |
+| Air di talang dan menyiram kebun tiap pagi | Air untuk paus |
 | Satu kursi ✅ | Meja panjang |
 | Bayangan besar hari 1 ✅ | Keluarga yang menjawab di Moonwell |
 
@@ -185,6 +202,6 @@ Dalam game semuanya bahasa Inggris, paling panjang 90 huruf sebaris, dan perasaa
 | **I** | Babak 3 |
 | **J** | Babak 4 dan 5 |
 
-**Yang baru dan ada biayanya:** satu orang, Hazel (badan, sekitar 80 kalimat, sesudah tamat adegannya sendiri), bagian dalam satu rumah kosong di Fernwick, rencana biru yang digambar dari susunan rumahmu, dan adegan malam badai dengan banyak orang sekaligus. Adegan itu yang termahal di seluruh game, jadi dibuat percobaan kecilnya dulu di awal tahap J.
+**Yang baru dan ada biayanya:** satu orang, Hazel (badan, sekitar 80 kalimat, sesudah tamat adegannya sendiri), bagian dalam satu rumah kosong di Fernwick, rencana biru yang digambar dari susunan rumahmu, dan malam badai. Malam badai tetap adegan terbesar, tetapi sekarang sebesar satu festival: kerumunannya di dermaga dan sebagian besar alatnya sudah ada (babak 5). Mengoper ember dicoba dulu di awal tahap J.
 
 **Yang berubah di game yang sudah ada:** hampir tidak ada. Kalimat Marisol dan Edda tentang Kakek mendapat satu tambahan, dan tidak ada yang perlu dibongkar.
