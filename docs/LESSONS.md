@@ -104,6 +104,7 @@ Yang bertentangan dengan nilai game ini, seperti alkohol dan judi, tidak pernah 
 | K16 | Hitungan bangunan dan gua memakai tahun 112 hari milik Stardew, padahal tahun kita 84 hari, dan musim dinginnya lupa | Angka Stardew terbawa saat membandingkan | Angka dasar game (84 hari, 21 hari semusim, 12 menit sehari) diambil dari dokumen kita sebelum menghitung |
 | K17 | Hadiah hujan hampir hanya "tidak perlu menyiram", padahal kincir sudah menyiram | Sistem baru menghapus guna sistem lain tanpa ketahuan | Tanyakan: apakah hadiah ini masih berarti sesudah rumahnya otomatis? |
 | K18 | Rencana makin pintar, tetapi makin sulit dipahami: tiga tanda air di gua, enam cuaca dengan tiga akibat, sebelas bahan, lima puluh tingkat bangunan | Perancangnya membaca semua dokumen dalam sekejap, lalu mengira pemain juga begitu. Pengamatan Ardy, 24 Desember 2026 | Rancang untuk orang yang **tidak membaca apa pun**: lihat pertanyaan 6 di bawah |
+| K19 | Untuk menyederhanakan, saya mengusulkan membuang batu bara, menyatukan permata, dan menyisakan satu jatuhan makhluk. Padahal Stardew punya semuanya, dan pemain tidak bingung | Mengira mudah dipahami berarti sedikit isinya | Stardew mudah karena **cara mengenalkannya**: nama yang sudah dikenal, satu per satu, dan tiap barang jelas asal dan gunanya. Yang dipangkas hanya yang **tidak ada padanannya** di Stardew dan membingungkan |
 
 ## 4. Sebelum mengusulkan ide baru
 
