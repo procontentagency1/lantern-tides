@@ -149,6 +149,7 @@ Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew.
 - **Kerusakan lambung dihapus.** Teritip di lambung tetap ada sebagai hadiah kerang, tanpa akibat kalau dibiarkan.
 
 ### Musim, cuaca, dan festival
+**Rancangan lengkapnya: [SEASONS.md](SEASONS.md).**
 - **Empat musim, masing-masing 21 hari.** Satu tahun sekitar 17 jam main.
 - Hujan menyiram kebun, badai membawa kayu, kabut membawa botol.
 - **Delapan festival setahun**, dua per musim. Empat sudah ditentukan: Flower Festival (hari 14 musim semi), lomba perahu hias (musim panas), pameran panen dan ikan (musim gugur), dan Lantern Festival di akhir tahun. Nama dan permainannya di SYSTEMS.md, bagian 9.

@@ -42,6 +42,9 @@ Faktanya dari wikinya (tautan di bawah). Kolom "kenapa bekerja" adalah tafsiran 
 | S17 | Skull Cavern: tanpa lift, selalu mulai dari atas, makin dalam makin banyak iridium, dan lubang yang menjatuhkan beberapa lantai | Sesudah tambang habis, ada tantangan yang tidak pernah habis | The Deep dengan Teacup, ide Ardy. Tanpa kehilangan barang | [CAVE.md](CAVE.md) 7b |
 | S15 | Bijih butuh arang dan waktu untuk dilebur; tungkunya datang pagi sesudah bijih pertama | Pulang dari petualangan membawa pekerjaan untuk rumah | Sama, dan driftwood bisa menjadi arang | [CAVE.md](CAVE.md) 4 |
 | S16 | Pandai besi menjual bijih dengan harga tinggi | Yang tidak suka tambang tidak pernah buntu | Bram, paling banyak dua sehari | [CAVE.md](CAVE.md) 9 |
+| S18 | Hujan membebaskan pagi, dan ikannya berbeda | Cuaca mengubah rencana, bukan hanya pemandangan | Tiap cuaca membuka satu hal yang hanya ada hari itu | [SEASONS.md](SEASONS.md) |
+| S19 | Cuaca hari-hari pertama ditentukan, hujan di hari ke-3 | Yang baru datang pada saat yang tepat | Hujan hari 9, angin 12, kabut 16 | [SEASONS.md](SEASONS.md) |
+| S20 | Musim dingin hampir tanpa kebun | Memaksa mencoba kegiatan lain | Rumah kaca, gua, simpanan musim gugur, dan orang | [SEASONS.md](SEASONS.md) |
 
 ### Yang sengaja tidak ditiru
 
@@ -49,6 +52,7 @@ Faktanya dari wikinya (tautan di bawah). Kolom "kenapa bekerja" adalah tafsiran 
 |---|---|---|
 | Alat ditahan bengkel dua hari | Alat lama tetap dipakai | Tidak ada hari tanpa alat |
 | Pingsan di tambang menghilangkan koin, dan bisa menghilangkan barang | Bangun di kapal dengan semua barang | Santai, tidak ada hukuman |
+| Badai merusak tanaman; pergantian musim mematikannya | Badai membawa hadiah; yang belum matang jadi kompos dan benihnya kembali | Yang hilang hanya waktu |
 | Pemain memilih alat dari tas | Alat yang tepat diambil sendiri | Layar HP |
 | Penyiram berbentuk bulat | Air mengalir turun | Dari samping, bak hanya satu baris |
 | Beberapa bangunan dibangun sekali lalu selesai | Semua bangunan tumbuh | Di sinilah kita bisa melebihi |
@@ -76,6 +80,8 @@ Yang bertentangan dengan nilai game ini, seperti alkohol dan judi, tidak pernah 
 | K13 | Membandingkan dengan Stardew memakai **game yang sekarang**, dan menyebut petualangan "celah terbesar" padahal Gua Dalam sudah direncanakan. Ardy harus mengingatkan | Hanya membaca dokumen yang sedang dikerjakan | Yang dibandingkan **seluruh rencana terbaru**. Sebelum menulis "kita belum punya", cari dulu di semua dokumen |
 | K14 | Sepuluh bangunan dirancang tanpa satu pun bahan dari gua | Rencana baru tidak disambungkan ke rencana lama | Tiap rencana baru menyebut dari mana ia mengambil dan ke mana ia memberi, termasuk ke yang belum dibangun |
 | K15 | Hitungan gua pertama: arang habis, tiga bangunan tidak pernah selesai, dan batu menumpuk seribu | Tiap bahan dibayangkan sendiri, padahal semuanya lewat satu tungku | Untuk tiap bahan baru, hitung yang paling cepat habis **dan** yang paling menumpuk |
+| K16 | Hitungan bangunan dan gua memakai tahun 112 hari milik Stardew, padahal tahun kita 84 hari, dan musim dinginnya lupa | Angka Stardew terbawa saat membandingkan | Angka dasar game (84 hari, 21 hari semusim, 12 menit sehari) diambil dari dokumen kita sebelum menghitung |
+| K17 | Hadiah hujan hampir hanya "tidak perlu menyiram", padahal kincir sudah menyiram | Sistem baru menghapus guna sistem lain tanpa ketahuan | Tanyakan: apakah hadiah ini masih berarti sesudah rumahnya otomatis? |
 
 ## 4. Sebelum mengusulkan ide baru
 

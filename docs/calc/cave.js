@@ -24,6 +24,7 @@ function floor(sharp, greed, band) {
     foes = r() < 0.75 ? 1 + Math.floor(r() * (2 + band)) : 0;
   return { n, vein, foes, t: WALK + (n + vein * 1.5) * HIT.t + foes * 5, e: (n + vein * 1.5) * HIT.e + foes * 1 };
 }
+const one = () => {
 console.log('Satu lantai (rata-rata 20.000 kali)');
 for (const [name, sharp, greed] of [
   ['membaca tanda', 0.85, 1],
@@ -37,6 +38,7 @@ for (const [name, sharp, greed] of [
   console.log(`  ${name.padEnd(17)} batu sampai jalan ${avg('n').toFixed(1)} (nasib buruk ${n[18000]}) | ${avg('t').toFixed(0)} detik | tenaga ${avg('e').toFixed(0)} | lima lantai: ${((avg('t') * 5) / 7.2).toFixed(0)}% hari, tenaga ${(avg('e') * 5).toFixed(0)}`);
 }
 
+};
 /* bahan bangunan sesudah gua: t batu, o arang, c tembaga, i besi, v perak, m permata */
 const mat = { ...MAT };
 const set = (n, l3, l4, l5) => (mat[n] = [MAT[n][0], MAT[n][1], l3, l4, l5]);
@@ -146,7 +148,11 @@ function tell(name, go, spend = 0.8, share = 0.6) {
   console.log('  alat: ' + Object.entries(Y.at).filter(([k]) => /Beliung|Teacup|besi/.test(k)).map(([k, d]) => `${k.slice(0, -1)} hari ${d}`).join(', ')); // prettier-ignore
   console.log(`  belum terbeli ${Y.left.length}: ${Y.left.map(x => x.n + x.l).join(', ')}`);
 }
+module.exports = { cave };
+if (require.main === module) {
+  one();
 tell('Penambang, turun dua hari sekali', 0.5);
 tell('Biasa, dua kali seminggu', 0.29);
 tell('Santai, sekali seminggu', 0.15, 0.5, 0.4);
 tell('Tidak suka gua, beli dari Bram', 0);
+}

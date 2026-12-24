@@ -236,17 +236,17 @@ Dihitung dengan 55% pendapatan untuk bangunan, dan orang yang membeli **semuanya
 
 - 49 pembelian, seluruhnya 103.000 koin, termasuk empat ruangan custom.
 - **Ada yang baru paling lama tiap empat hari,** dan bangunan yang sama sekali baru sekitar tiap lima hari.
-- Yang terakhir hari 116, sedikit lewat dari setahun (112 hari). Itu disengaja: setahun cukup untuk memuncakkan sebagian besar, dan orang yang menekuni tiga bangunan memuncakkannya jauh lebih awal.
+- Yang terakhir hari 116. **Tahun kita 84 hari**, jadi itu awal tahun kedua (dulu salah ditulis 112). Dihitung ulang dengan musim dingin: 34 tingkat di tahun pertama, dan semua tingkat 5 di tahun kedua ([SEASONS.md](SEASONS.md) 6).
 
 ## 6b. Akibatnya untuk barang, bahan, dan ekonomi
 
-Permintaan Ardy, 24 Desember 2026. Dihitung setahun penuh, uang, bahan, dan waktu pagi sekaligus: `node docs/calc/economy.js`. Semua angkanya perkiraan sebelum dimainkan.
+Permintaan Ardy, 24 Desember 2026. Dihitung 112 hari, setahun lebih empat minggu dan tanpa musim dingin; uang, bahan, dan waktu pagi sekaligus: `node docs/calc/economy.js`. Dengan musim: [SEASONS.md](SEASONS.md) 6. Semua angkanya perkiraan sebelum dimainkan.
 
 ### Uang: satu bahaya besar, sudah ditutup
 
 Harga satu lobak bisa dinaikkan berkali-kali: diperas, lalu dimatangkan di lambung, lalu dijual di kedai. **Kalau semuanya mengalikan tanpa batas, uangnya meledak:**
 
-| | Koin sehari, hari 63 | Hari 112 | Uang menganggur di akhir tahun |
+| | Koin sehari, hari 63 | Hari 112 | Uang menganggur di hari 112 |
 |---|---|---|---|
 | Semua ditumpuk, tanpa batas | 5.854 | 7.498 | **248 ribu** |
 | **Usulan akhir** | 1.824 | 2.535 | 19 ribu |
@@ -260,7 +260,7 @@ Harga satu lobak bisa dinaikkan berkali-kali: diperas, lalu dimatangkan di lambu
 
 Dengan itu olahan menjadi 19% pendapatan, kebun 40%, laut 17%, hewan 18%, kedai 6%.
 
-**Sisa masalahnya:** sesudah sekitar hari 84 semua yang besar sudah terbeli, dan koin mulai menumpuk lagi. Itu wajar di akhir tahun pertama, dan jawabannya membangun kota ([SYSTEMS.md](SYSTEMS.md) 7b), yang belum dirancang rinci.
+**Sisa masalahnya:** sesudah sekitar hari 84 semua yang besar sudah terbeli, dan koin mulai menumpuk lagi. Jawabannya membangun kota ([SYSTEMS.md](SYSTEMS.md) 7b), yang belum dirancang rinci.
 
 ### Waktu pagi: tadinya terlalu penuh
 
@@ -272,7 +272,7 @@ Dengan semua bangunan, urusan rumah memakan **41%** hari. Batas kita 35%. Sesuda
 
 **Diperbarui oleh [CAVE.md](CAVE.md):** mulai tingkat 3 bangunan juga meminta batu, arang, besi, perak, dan permata dari gua, sehingga yang di bawah ini berkurang. Hitungan terbarunya di sana.
 
-| Bahan | Dipakai setahun | Keadaannya |
+| Bahan | Dipakai dalam 112 hari | Keadaannya |
 |---|---|---|
 | **Driftwood** | sekitar 290 | Longgar. Tetapi bak yang butuh 4 kayu merebutnya dari bangunan selama berminggu-minggu, jadi **bak cukup 2 kayu** |
 | **Good log** | 260 | Pas |
@@ -312,7 +312,7 @@ Tiga belas barang baru, sekitar seperempat dari yang ada sekarang. Mereka datang
 
 | Tingkat | Menunggu |
 |---|---|
-| Ruang peta 3 (cuaca besok), kamar tidur 3 (baju hujan), rumah hewan 3 (siput saat hujan) | **Cuaca**, yang belum ada sama sekali |
+| Ruang peta 3 (cuaca besok), kamar tidur 3 (baju hujan), rumah hewan 3 (siput saat hujan) | **Cuaca**, dirancang di [SEASONS.md](SEASONS.md) |
 | Kamar tidur 4 | Teman menginap, dan 2c |
 | Kedai 3, lambung 5, ruang peta 5 | Pelabuhan kedua yang utuh |
 | Rumah kaca 5 | Tempat menanam di alun-alun |
@@ -341,7 +341,7 @@ Menggantikan urutan di [BUILD.md](BUILD.md), 13.
 | 2 | **Ruangan custom** di rakit, dengan lubang talang | Ia memberinya nama |
 | 3 | **Dapur** 3 dan 4, **lambung** 1 dan 2 | Ia ragu sejenak: jual sekarang atau tunggu? |
 | 4 | **Kedai** 1 dan 2, **ruang peta** 2 | Ia berlayar karena sebuah potongan peta |
-| 5 | **Cuaca** sederhana: cerah, hujan, berangin | Tiga bangunan menunggunya (6b) |
+| 5 | **Cuaca** ([SEASONS.md](SEASONS.md) 9): hujan, lalu angin dan kabut | Tiga bangunan menunggunya (6b) |
 | 6 | **Ruang laut** 1 dan 2 | Ia turun hanya untuk melihat |
 | 7 | **Gua Dalam**, 10 lantai pertama, menurut [CAVE.md](CAVE.md) 10. Boleh maju kalau rumahnya sudah enak | "Satu lantai lagi" |
 | 8 | Tingkat 3 semua bangunan, lalu 4 dan 5 bersama bahan dari gua | – |

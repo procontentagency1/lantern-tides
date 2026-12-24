@@ -3,7 +3,7 @@
 // Semua angka hasil bangunan usulan. Yang diuji: apakah uang meledak, bahan mana yang seret, dan apakah pagi menjadi terlalu penuh.
 const fs = require('fs'),
   path = require('path');
-const DAYS = 112,
+const DAYS = 112, // tahun kita 84 hari; 112 berarti sampai awal tahun kedua. seasons.js memakai R.days
   DAY = 720;
 /* harga koin tiap tingkat, sama dengan buildings.js */
 const src = fs.readFileSync(path.join(__dirname, 'buildings.js'), 'utf8');
@@ -57,19 +57,20 @@ function year(R, spend = 0.8, C = null) {
     .filter(q => q.p)
     .sort((a, b) => a.d - b.d);
   const total = { crop: 0, water: 0, animal: 0, make: 0, stall: 0, cave: 0 };
-  for (let d = 1; d <= DAYS; d++) {
+  for (let d = 1; d <= (R.days || DAYS); d++) {
     const L = n => lv[n] || 0;
     /* waktu mengurus rumah */
     const auto = Math.min(beds, [0, 8, 14, 20, 40, 60][L('Wheel')]),
       care = auto * R.pick + (beds - auto) * 2.75 + 6 * 2 + Math.min(L('AnimalHouse'), 4) * R.touch + L('SeaRoom') * 9 + (L('Hold') ? 18 : 0) + Math.min(4, L('Workshop')) * 7 + (L('Kitchen') < 4 ? 28 : 18);
     const shop = L('Stall') ? (L('Stall') >= 4 ? 25 : 60) : 0, // kedai dibuka sehari dalam dua, atau dijaga teman
       dive = C ? C.day(d, bag, at, coin) : { t: 0, coin: 0, pay: 0 },
-      free = Math.max(0, 1 - (care + shop) / DAY - dive.t);
+      free = Math.max(0, 1 - (care * (R.season ? R.season(d).care : 1) + shop) / DAY - dive.t),
+      SE = R.season ? R.season(d) : { crop: 1, sea: 1, green: 1 };
     /* hasil mentah */
     const good = Math.min(beds, 20) + 0.5 * Math.max(0, beds - 20), // pasar kenyang
       green = [0, 100, 110, 170, 200, 250][L('Greenhouse')],
-      crop = good * (15 + d * 0.06) + green,
-      water = free * (190 + 3.4 * d), // memancing, mengait, dan pulau, makin jauh makin baik
+      crop = good * (15 + Math.min(d, 112) * 0.06) * SE.crop + green * SE.green,
+      water = free * (190 + 3.4 * Math.min(d, 112)) * SE.sea, // memancing, mengait, dan pulau, makin jauh makin baik
       animal = [0, 45, 125, 190, 270, 310][L('AnimalHouse')] + [0, 50, 95, 170, 230, 290][L('SeaRoom')];
     /* mengolah */
     const raw = crop + animal,
@@ -118,7 +119,7 @@ function year(R, spend = 0.8, C = null) {
       price = 80 + 10 * (beds - 8);
     if (!short && beds < cap && coin > price + 200 && bag.w >= R.plank) ((coin -= price), (bag.w -= R.plank), (used.w += R.plank), (bedCoins += price), beds++);
     idle = Math.max(idle, coin / inc);
-    if ([7, 14, 21, 42, 63, 84, 112].includes(d)) log[d] = [Math.round(inc), Math.round(((care + shop) / DAY) * 100), Math.round(coin), beds];
+    if ((R.log || [7, 14, 21, 42, 63, 84, 112]).includes(d)) log[d] = [Math.round(inc), Math.round(((care + shop) / DAY) * 100), Math.round(coin), beds];
   }
   return { log, at, left: todo, used, bag, wait, idle, total, bedCoins, paid };
 }

@@ -58,7 +58,7 @@ Karena bedanya kecil, memilih benih kembali soal **alasan khususnya** ([SYSTEMS.
 | **Benih misteri** ✅ | Terbawa angin, ditangkap dengan melompat (`js/leap.js`). Baru ketahuan isinya setelah bertunas; satu dari delapan adalah mutiara beri, yang tidak dijual siapa pun |
 | **Rekor** | Halaman panen di Logbook, seperti buku ikan: jenis, jumlah, yang terbesar |
 | **Kompos, tiga pilihan** | Bintang lebih tinggi, tumbuh lebih cepat, atau tetap basah dua hari. Satu per bak |
-| **Pergantian musim** | Hari ke-21 ladang berganti. Benih yang tidak sempat matang diberi tahu sebelum dibeli |
+| **Pergantian musim** ([SEASONS.md](SEASONS.md)) | Hari ke-21 ladang berganti. Benih yang tidak sempat matang diberi tahu sebelum dibeli |
 
 **Tidak ada hukuman:** yang lupa disiram hanya menunggu. Camar tidak pernah mencuri panen.
 

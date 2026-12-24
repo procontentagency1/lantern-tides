@@ -214,11 +214,13 @@ Di **laut dalam terbuka**, Teacup dipakai menjelajah tanpa makhluk dan tanpa lam
 
 Jatuhnya di antara rumah hewan (14) dan lambung (19), jadi tetap satu hal besar pada satu waktu.
 
-## 9. Setahun, bersama seluruh ekonomi
+## 9. Bersama seluruh ekonomi
+
+**Hitungan ini 112 hari, setahun kita (84) lebih empat minggu, dan tanpa musim dingin.** Versi dengan musim: [SEASONS.md](SEASONS.md) 6.
 
 `node docs/calc/cave.js`: gua, sepuluh bangunan, kebun, bahan, dan waktu pagi dihitung sekaligus.
 
-| | Turun | Pendapatan setahun | Bangunan dan alat yang belum terbeli |
+| | Turun | Pendapatan 112 hari | Bangunan dan alat yang belum terbeli |
 |---|---|---|---|
 | **Penambang**, dua hari sekali | 47 kali, 16 di antaranya The Deep | 183 ribu | Tidak ada |
 | **Biasa**, dua kali seminggu | 27 kali, 8 di antaranya The Deep | 181 ribu | Tidak ada |
