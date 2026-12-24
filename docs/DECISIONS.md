@@ -339,3 +339,8 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 - **Kartu barang membaca tabel game, bukan daftar tulisan tangan,** supaya tidak bisa salah menyebut tempat saat harga atau resep berubah.
 - **"Good for" hanya menyebut yang masih perlu** (bangunan belum jadi, halaman suar belum penuh) dan hadiah yang sudah pernah terlihat disukai, supaya tidak membocorkan kejutan.
 - **Ditunda:** gerak kecil pada benda yang bisa dikerjakan, dan halaman barang yang belum ditemukan.
+
+## A2: kalimat tugas (25 Desember 2026, diputuskan Claude)
+
+- **Kalimatnya disambung ke sapaan pertama,** bukan jendela baru, supaya tidak menambah satu ketukan.
+- **Tidak ada tas yang dipindah,** karena belum ada tas yang dijual. Aturannya berlaku saat tas itu dibuat.

@@ -788,6 +788,13 @@ Isinya dari [BACKBONE.md](BACKBONE.md) 4, 8, dan 12a.
 - **Dibanding Stardew:** di Stardew tempat menemukan barang dan gunanya sering harus dicari di wiki. Di sini ada di kartunya, dan tempatnya bisa langsung dituju. Ini yang lebih baik. Yang belum setara: tidak ada daftar barang yang belum pernah ditemukan.
 - **Ditunda:** barang yang bisa dikerjakan bergerak sedikit saat didekati, dan halaman "?" untuk barang yang belum ditemukan.
 
+### A2. Satu kalimat tugas ✅ dibangun
+
+- **Dilihat:** sapaan pertama Marisol, Tobi, Salma, Mira, Pell, Rosa, dan Auntie Ondo memuat satu kalimat tentang urusannya. Kartu barang menyebut tempat membeli (A1).
+- **Tas di Marisol:** belum ada tas yang dijual di game ini, jadi belum ada yang dipindah. Saat tas yang lebih besar dibuat, Marisol yang menjualnya ([RULES.md](RULES.md)).
+- **Tidak boleh berubah:** harga, jam buka, dan simpanan pemain. Yang sudah pernah bertemu tidak mendengar sapaan pertama lagi; ia tetap bisa membaca kartu barang.
+- **Dibanding Stardew:** di Stardew urusan tiap orang baru ketahuan setelah masuk tokonya. Di sini diucapkan sejak bertemu.
+
 ### A4. Kapal yang terbaca 🔨
 
 *(disetujui Ardy, 25 Desember 2026: "game kita kapalnya aga terlalu rame sampe kadang kebungungan sendiri". Contoh pertama dinilai Ardy, lalu diperbaiki menurut kata-katanya: "Pastikan tetap indah ... lebih keliatan dan besar untuk kotak jualan dan kotak inboxnya. Bunga2nya juga tetap ada gapapa yang penting ga berlebihan dan engga sampe menutupi bagian yang penting". Sesudah contoh kedua: "Itu udah bagus yang kamu buat". Lalu: "bunganya aga dikurangi aja bro kalau bagian kiri ternyata nutupin", dan kedua kotak "diperindah dan tetap stands out". **Contoh keempat adalah acuannya:** tanaman di sudut kiri tinggal satu rumpun di atap dan sulur pendek di atas; kotak jual berupa peti pasar kuning dengan tutup bergaris, bunga lukisan, koin utuh, dan panen kebun yang terlihat; kotak surat berupa rumah kecil merah beratap genteng rumah, dengan amplop di depan dan bendera di sisi buritan, supaya tidak tertutup tiang.)* Naik sendiri sesudah A1 sampai A3, dan diperiksa sendiri.

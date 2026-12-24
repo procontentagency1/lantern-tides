@@ -4,6 +4,7 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Everybody says what they do.** The first time you meet the shopkeeper, the shipwright, the cook, the keeper of the light, and others, one sentence of their greeting tells what you can get from them.
 - **A row of tools, and cards that answer.** The can, the hook, and later the rod and the axe stand above the belt and on the bag page. A touch tells what each does and what comes next, and “Show me” points at the nearest thing it is for. The sign by the hero shows the tool it takes.
 - **Every thing says where it is found and what it is good for.** A place on a card opens the sea map there, with “Sail here”. Only what is still to be built or filled is listed, and only gifts you have seen somebody like.
 - **Flour can be bought.** Marisol's page stopped as soon as flour was chosen, because it asked when the flour would ripen; so the oven ran out after its first four bags. Found by `tests/play.js`.
