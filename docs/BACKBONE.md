@@ -35,6 +35,40 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 | **Seminggu** | Naik satu tingkat alat | Satu putaran: alat naik, tempat terbuka, rumah berubah | Paling lama enam hari tanpa hal baru |
 | **Semusim** (21 hari pada kita) | Tanaman ganti, festival | Musim semi: kapak dan kait. Musim panas: kapal dirombak | Tujuan besar terlihat sejak lama |
 
+### Kalender musim semi pertama
+
+**Disetujui Ardy, 24 Desember 2026.**
+
+**Ini satu-satunya tempat hari-hari musim semi pertama ditulis.** Dokumen lain menunjuk ke sini. Kalau ada yang ingin muncul di musim semi pertama, ia masuk tabel ini dulu.
+
+**Tiga aturannya:**
+1. **Paling banyak satu hal besar tiap dua hari.** Hal besar artinya sesuatu yang harus dipelajari cara pakainya.
+2. **Hari festival hanya festival.**
+3. **Hal kecil tidak dihitung** (resep, ikan, sudut peta, tingkat baru bangunan yang sudah dikenal). Pemain yang memilih kapan, seperti membeli kandang di Stardew. Hari di tabel adalah kapan game **menyodorkannya**; yang punya uang boleh membeli lebih awal.
+
+| Hari | Yang baru | Besar? |
+|---|---|---|
+| 1–7 | Kebun, dapur, rakit Kakek, kapak (hari 4), bangkai perahu (bagian 3 dan 10) | Ya, dikenalkan pelan-pelan oleh cerita |
+| 8 | **Kincir** | Ya |
+| 9 | Hujan pertama: mengisi tong yang baru dipasang | Tidak |
+| 10 | **Puffhen.** Ini juga rumah hewan tingkat 1; dulu tertulis dua kali dengan hari berbeda | Ya |
+| 11 | Lomba mancing | Tidak, memancing sudah dikenal |
+| 12 | **Kapak tembaga** | Ya |
+| 13 | Angin pertama | Tidak |
+| 14 | Flower Festival saja | Festival |
+| 15 | **Kapal lebih panjang, lalu berlayar ke Breakwater.** Satu momen | Ya |
+| 17 | **Gua** | Ya |
+| 19 | Kite Day saja | Festival |
+| 20 | **Lambung** | Ya |
+| 21 | Moon Market, lalu malamnya musim berganti | Tidak |
+| Musim panas hari 1 (22) | Dunia berganti warna. Tidak ada pelajaran baru | – |
+| Musim panas hari 3 (24) | **Kedai** | Ya |
+
+- **Kabut pertama** pindah ke musim panas ([SEASONS.md](SEASONS.md) 3).
+- **Hal besar di hari 8 sampai 21: enam**, dulu sekitar sepuluh, dengan empat hari berisi dua hal sekaligus.
+- Kenapa: Stardew di musim semi pertama hanya menyodorkan pancing (hari 2), tambang (hari 5), dan dua festival; sisanya pemain yang memilih ([CLARITY.md](CLARITY.md) 3.1).
+- Hari-harinya masih tebakan sampai dimainkan.
+
 ## 3. Tiga putaran pertama 🔨
 
 ### Putaran 1: kapak, sekitar hari 4 sampai 16

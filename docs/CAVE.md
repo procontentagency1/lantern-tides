@@ -212,7 +212,7 @@ Di **laut dalam terbuka**, Teacup dipakai menjelajah tanpa makhluk dan tanpa lam
 | Lantai 2 | Bijih pertama. Lantai 3: makhluk pertama. Lantai 5: lift keranjang |
 | Paginya | Bram mengantar **tungku** |
 
-Jatuhnya di antara rumah hewan (14) dan lambung (19), jadi tetap satu hal besar pada satu waktu.
+Jatuhnya di antara kapal yang lebih panjang (15) dan lambung (20), jadi tetap satu hal besar pada satu waktu ([BACKBONE.md](BACKBONE.md) 2).
 
 ## 9. Bersama seluruh ekonomi
 

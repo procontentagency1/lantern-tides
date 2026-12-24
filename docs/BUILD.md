@@ -366,7 +366,7 @@ Usul Ardy, dan **ini kemungkinan pembeda kita yang paling kuat**: rumah yang seb
 
 **1. Bawah rakit (minggu pertama).** Masih berupa tempat bekerja, dilihat dari samping: tali kelp dan kerang, kincir air, jaring, rantai naik. Nanti taman karang, dan lampu yang mengundang ikan malam.
 
-**2. Lambung (sekitar hari 19).** Turun tangga dari geladak. Sejuk dan gelap: panci, peti, rak keju, jamur, dan ruang mesin yang poros kincirnya terlihat berputar. Barang dari rakit masuk lewat lubang bulat di dindingnya.
+**2. Lambung (sekitar hari 20).** Turun tangga dari geladak. Sejuk dan gelap: panci, peti, rak keju, jamur, dan ruang mesin yang poros kincirnya terlihat berputar. Barang dari rakit masuk lewat lubang bulat di dindingnya.
 
 **3. Ruang kaca (musim panas), yang paling diinginkan.** Lantai paling bawah, dengan jendela besar ke laut:
 

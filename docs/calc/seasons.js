@@ -17,8 +17,8 @@ function season(s, first) {
   for (;;) {
     const fix = Object.fromEntries(FEAST[s].map(d => [d, 'cerah']));
     if (s === 'semi') fix[19] = 'angin';
-    if (first) Object.assign(fix, { 1: 'cerah', 2: 'cerah', 3: 'cerah', 4: 'cerah', 5: 'cerah', 6: 'cerah', 7: 'cerah', 8: 'cerah', 9: 'hujan', 12: 'angin', 16: 'kabut' });
-    const left = first ? { cerah: 12, hujan: 4, angin: 3, kabut: 2 } : { ...DECK[s] }; // musim pertama lebih cerah
+    if (first) Object.assign(fix, { 1: 'cerah', 2: 'cerah', 3: 'cerah', 4: 'cerah', 5: 'cerah', 6: 'cerah', 7: 'cerah', 8: 'cerah', 9: 'hujan', 13: 'angin' });
+    const left = first ? { cerah: 14, hujan: 4, angin: 3, kabut: 0 } : { ...DECK[s] }; // musim pertama lebih cerah
     for (const w of Object.values(fix)) left[w]--;
     const pile = Object.entries(left).flatMap(([w, n]) => Array(Math.max(0, n)).fill(w));
     const W = [];

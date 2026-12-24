@@ -8,6 +8,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Rencana lama | Artinya dulu | Sekarang | Kenapa |
 |---|---|---|---|
+| **Hari-hari musim semi pertama yang tersebar** di banyak dokumen | Tiap sistem memilih harinya sendiri: kabut 16, angin 12, rumah hewan 14, lambung 19, kedai 22 | **Diganti** oleh satu kalender ([BACKBONE.md](BACKBONE.md) 2) | Empat belas hal baru dalam lima belas hari |
 | **Bonus bertetangga** ([HOUSE.md](HOUSE.md), [DESIGN.md](DESIGN.md) 7.4) | Ruangan atau bagian rakit yang bersebelahan saling memberi bonus, misalnya dapur di sebelah gudang | **Ditolak.** Yang menyambungkan adalah talang dan rantai yang dipasang sendiri ([BUILD.md](BUILD.md) 3b) | Ardy: terasa seperti template, selalu ada satu susunan terbaik |
 | **Jenis tempat dan pasangan di ladang** ([FIELD.md](FIELD.md)) | Rakit dibagi kotak-kotak berjenis, tanaman tertentu akur dengan tetangganya | **Diganti** oleh rakit sebagai lantai kosong ([BUILD.md](BUILD.md) 3) | Sejenis dengan bonus bertetangga |
 | **Enam tempat cara hidup di rakit** ([VARIETY.md](VARIETY.md) 2) | Dua rakit punya enam kotak, tiap kotak diisi satu cara hidup | **Diganti** oleh lantai kosong; cara hidup muncul dari apa yang kamu taruh | Terlalu template |
@@ -28,6 +29,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Keputusan | Alasan |
 |---|---|
+| **Satu kalender musim semi pertama:** paling banyak satu hal besar tiap dua hari, hari festival hanya festival. Kincir 8, Puffhen 10, kapak tembaga 12, kapal dan Breakwater 15, gua 17, lambung 20; kabut dan kedai pindah ke musim panas ([BACKBONE.md](BACKBONE.md) 2) | Ardy, 24 Desember 2026: "Setuju". Dulu empat belas hal baru dalam lima belas hari |
 | **Kincir tetap, hanya satu**, dengan tenaga yang dibagi; pembagiannya terlihat dan baru terasa di tingkat 3. **Semua cara upgrade tetap:** bangunan lima tingkat, ruangan custom (dibuka satu per satu), dan Refit dengan pilihan A atau B. Bigger, Better, New ditandai sudah diganti. Yang dirapikan hanya dokumennya ([CLARITY.md](CLARITY.md)) | Ardy, 24 Desember 2026: "jelasin dulu setiap fungsi dan cara kerjanya sebelum main hapus"; "Setuju, rapikan dokumennya" |
 | Rancang untuk pemain yang tidak membaca apa pun; paling banyak satu hal baru untuk dipelajari dalam sehari bermain ([LESSONS.md](LESSONS.md) K18) | Ardy, 24 Desember 2026: AI yang cerdas menganggap pemain secepat dirinya memahami game |
 | **Badai tidak pernah merusak apa pun**, dan **tanaman yang tidak sempat matang saat musim berganti menjadi kompos, benihnya kembali** ([SEASONS.md](SEASONS.md) 10) | Ardy, 24 Desember 2026: "Setuju dua-duanya". Yang hilang hanya waktu |

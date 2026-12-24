@@ -64,7 +64,7 @@ Faktanya dari wikinya (tautan di bawah). Kolom "kenapa bekerja" adalah tafsiran 
 | S15 | Bijih butuh arang dan waktu untuk dilebur; tungkunya datang pagi sesudah bijih pertama | Pulang dari petualangan membawa pekerjaan untuk rumah | Sama, dan driftwood bisa menjadi arang | [CAVE.md](CAVE.md) 4 |
 | S16 | Pandai besi menjual bijih dengan harga tinggi | Yang tidak suka tambang tidak pernah buntu | Bram, paling banyak dua sehari | [CAVE.md](CAVE.md) 9 |
 | S18 | Hujan membebaskan pagi, dan ikannya berbeda | Cuaca mengubah rencana, bukan hanya pemandangan | Tiap cuaca membuka satu hal yang hanya ada hari itu | [SEASONS.md](SEASONS.md) |
-| S19 | Cuaca hari-hari pertama ditentukan, hujan di hari ke-3 | Yang baru datang pada saat yang tepat | Hujan hari 9, angin 12, kabut 16 | [SEASONS.md](SEASONS.md) |
+| S19 | Cuaca hari-hari pertama ditentukan, hujan di hari ke-3 | Yang baru datang pada saat yang tepat | Hujan hari 9, angin 13, kabut di musim panas ([BACKBONE.md](BACKBONE.md) 2) | [SEASONS.md](SEASONS.md) |
 | S20 | Musim dingin hampir tanpa kebun | Memaksa mencoba kegiatan lain | Rumah kaca, gua, simpanan musim gugur, dan orang | [SEASONS.md](SEASONS.md) |
 
 ### Yang sengaja tidak ditiru

@@ -26,33 +26,9 @@ Daftar lengkap rencana lama yang tidak berlaku: [DECISIONS.md](DECISIONS.md), ba
 
 Diurutkan dari yang paling terasa oleh pemain baru.
 
-### 3.1 Musim semi pertama terlalu padat ❓
+### 3.1 Musim semi pertama terlalu padat ✔ diputuskan
 
-Hari 8 sampai 22 menurut rencana yang ada sekarang:
-
-| Hari | Yang baru |
-|---|---|
-| 8 | Kincir |
-| 9 | Hujan pertama |
-| 10 | Puffhen |
-| 11 | Lomba mancing |
-| 12 | Kapak tembaga, dan angin pertama |
-| 14 | Flower Festival, dan rumah hewan |
-| 15 | Kapal lebih panjang, dan Breakwater |
-| 16 | Kabut pertama |
-| 17 | Gua |
-| 19 | Lambung, dan Kite Day |
-| 21 | Moon Market, dan musim berganti |
-| 22 | Kedai |
-
-**Ada empat belas hal baru dalam lima belas hari**, dan di empat hari ada dua sekaligus. Masing-masing sudah diatur dengan baik, tetapi tidak pernah dilihat bersama.
-
-**Stardew** di musim semi pertama: pancing hari 2, tambang hari 5, Egg Festival hari 13, dan Flower Dance hari 24. Sisanya pemain yang mencari sendiri.
-
-**Usul:**
-- Paling banyak **satu hal besar tiap dua hari**, dan tidak pernah di hari festival.
-- Kabut pindah ke musim panas. Kedai pindah ke awal musim panas. Rumah hewan menunggu sesudah festival.
-- Hal kecil yang dicari sendiri (resep, ikan, sudut peta) tidak dihitung, karena pemain yang memilih kapan.
+Dulu ada empat belas hal baru dalam lima belas hari, dan di empat hari ada dua sekaligus. Puffhen dan rumah hewan, yang sebenarnya satu hal, juga tertulis dua kali dengan hari yang berbeda. **Disetujui Ardy, 24 Desember 2026:** paling banyak satu hal besar tiap dua hari, dan hari festival hanya festival. Kalendernya sekarang di satu tempat: [BACKBONE.md](BACKBONE.md) 2.
 
 ### 3.2 Dua ramalan tiap pagi ❓
 
