@@ -4,6 +4,8 @@ Rumah topik ini: **apakah orang yang tidak membaca apa pun bisa memahami game ki
 
 ## 1. Tiga aturan
 
+Semua aturan game, termasuk tiga ini, terkumpul di [RULES.md](RULES.md).
+
 1. **Rancang untuk orang yang tidak membaca apa pun** ([LESSONS.md](LESSONS.md) K18). Kalau sebuah ide butuh penjelasan, ide itu yang diperbaiki, bukan penjelasannya.
 2. **Mudah bukan berarti sedikit isi** (K19). Stardew punya puluhan bahan dan lima toko, dan tetap mudah karena namanya sudah dikenal, datangnya satu per satu, dan tiap barang jelas asal dan gunanya.
 3. **Jangan hapus sebelum menjelaskan.** Ardy, 24 Desember 2026: *"jelasin dulu setiap fungsi dan cara kerjanya sebelum main hapus."* Sering yang membingungkan bukan rancangannya, tetapi dokumennya.
@@ -46,15 +48,16 @@ Keahlian, cabang di tingkat 5, kartu jalan ✅, dan impian. Cabang dan kartu isi
 
 Rinciannya di [VARIETY.md](VARIETY.md) 3. **Masih terbuka:** empat jalan akhir di tingkat 10 ([SYSTEMS.md](SYSTEMS.md) 4) juga pilihan keunggulan, jadi masalahnya sama.
 
-### 3.4 Harga yang turun tanpa terlihat ❓
+### 3.4 Harga yang berubah ✔ diputuskan
 
-- Pasar **kenyang** kalau satu barang dijual terlalu banyak. Menurut dokumen, ini sudah ada untuk ikan. Apakah sudah terlihat di layar, belum saya periksa.
-- Mesin, rak, dan meja kedai punya **tempat terbatas** (BUILDINGS 6b).
-- Tiap pelabuhan punya **selera** (kedai tingkat 3).
+Ternyata harga ikan di game sudah dikerjakan dengan baik: Marisol mengatakannya sekali, dan di samping harga tertulis *"full price for 3 more today, then half"*. Tiga batas lain di rencana (tempat terbatas, barang yang makin mahal di rak sejuk, dan selera pelabuhan) belum punya cara seperti itu.
 
-Ketiganya perlu untuk ekonomi. Tetapi kalau tidak terlihat, pemain hanya merasa dirugikan.
+**Disetujui Ardy, 24 Desember 2026:** semuanya tetap, asal ditunjukkan seperti harga ikan.
+1. Seseorang mengatakannya sekali, saat pertama terjadi.
+2. Terlihat di bendanya: rak penuh tampak penuh, keju berubah warna.
+3. Tulisan kecil atau panah di samping harga. Kalau layar HP terlalu penuh, cukup panah, dan tulisannya muncul saat diketuk.
 
-**Usul:** semua batas **terlihat di tempatnya**. Harga punya panah kecil yang turun, rak yang penuh tampak penuh, dan papan di dermaga menulis *"Wants: soup"*. Selera pelabuhan cukup satu barang tiap pelabuhan.
+**Selera pelabuhan cukup satu papan di tiap dermaga**, misalnya *"Breakwater wants: smoked fish"*, mirip papan permintaan di Stardew ([BUILDINGS.md](BUILDINGS.md), Kedai).
 
 ### 3.5 Banyak tempat di bawah air ❓
 

@@ -10,6 +10,8 @@ Berhasil kalau: pemain memotret kapalnya untuk dipamerkan, dan dua pemain tidak 
 
 ## 2. Tujuh aturan
 
+Ringkasan semua aturan game: [RULES.md](RULES.md).
+
 1. **Membuka butuh usaha, memakai gratis.** Sekali didapat, dipakai dan diganti sepuasnya.
 2. **Rupa dan kekuatan dipisah.** Cat, motif, bagian, dan bentuk kapal **tidak memberi bonus**. Kalau rupa punya bonus, orang memilih yang kuat, bukan yang disukai. Kekuatan datang dari model barang, alat, dan Refit.
 3. **Tidak ada pilihan yang jelek.** Hanya contoh warna yang sudah diuji di semua benda. Tidak ada pemilih warna bebas.

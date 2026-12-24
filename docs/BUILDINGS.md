@@ -161,7 +161,7 @@ Dulu perpustakaan. Buku-bukunya ✅ tetap ada.
 |---|---|---|
 | **1** | Harga di peti selalu sama | Meja lipat: tiga barang, harga lebih baik, dan kamu melihat siapa yang membeli |
 | **2** | Orang bertanya barang yang tidak kamu bawa | Atap dan rak enam barang. **Pesanan untuk besok** |
-| **3** | Barang yang laku di satu kota tidak laku di kota lain | Selera tiap pelabuhan terbaca. Berlayar membawa barang yang tepat |
+| **3** | Barang yang laku di satu kota tidak laku di kota lain | Selera tiap pelabuhan terbaca: **satu papan di tiap dermaga** menulis satu barang yang dicari. Berlayar membawa barang yang tepat |
 | **4** | Kalau berjualan, kamu tidak bisa memancing | Teman menjaga kedai selagi kamu pergi |
 | **5** | Pasar bulan purnama hanya sekali seminggu | **Pasar malam di geladakmu:** pedagang lain menyewa tempat, dan kamu yang menata lapaknya |
 
@@ -261,6 +261,7 @@ Harga satu lobak bisa dinaikkan berkali-kali: diperas, lalu dimatangkan di lambu
 1. **Pengalinya kecil:** pemeras × 1,6 (dulu 1,9), rak lambung paling banyak × 1,4, kedai + 15%. Kembang kol 260 koin paling tinggi menjadi 670, bukan 1.284.
 2. **Tiap langkah punya tempat terbatas.** Mesin, rak, dan meja kedai cepat penuh. Yang tidak muat dijual biasa. Jadi pertanyaannya: *yang mana yang layak ditunggu?*
 3. **Pasar tetap kenyang** ✅, seperti pada ikan.
+4. **Tiap batas ditunjukkan seperti harga ikan** ([RULES.md](RULES.md) F3).
 
 Dengan itu olahan menjadi 19% pendapatan, kebun 40%, laut 17%, hewan 18%, kedai 6%.
 

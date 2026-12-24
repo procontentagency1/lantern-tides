@@ -196,6 +196,8 @@ Dari halaman wikinya ([Carpenter's Shop](https://stardewvalleywiki.com/Carpenter
 
 ### Lima syarat sebuah bangunan
 
+Juga di [RULES.md](RULES.md) D.
+
 1. **Hanya ia yang bisa** melakukan satu hal.
 2. Ada alasan mendatanginya hampir setiap hari.
 3. Hasilnya dipakai bangunan lain, atau ia memakai hasil mereka.

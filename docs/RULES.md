@@ -1,0 +1,97 @@
+# Aturan game
+
+**Satu tempat untuk semua aturan yang berlaku.** Permintaan Ardy, 24 Desember 2026: *"pastikan dokumen jadi lebih rapi untuk rules game dan tidak tercecer."*
+
+- Tiap aturan satu baris. Rinciannya ada di dokumen yang ditautkan.
+- **Aturan baru ditulis di sini dulu**, baru dirinci di tempat lain.
+- Rencana yang sudah tidak berlaku ada di [DECISIONS.md](DECISIONS.md), bagian pertama.
+- Sebelum mengusulkan apa pun, jawab enam pertanyaan di [LESSONS.md](LESSONS.md) 4.
+
+## A. Tujuan dan rasa
+
+1. **Seseru dan senagih Stardew, tetapi cozy.** Ujian tiap ide: apakah ini membuat pemain ingin main satu hari lagi? ([DESIGN.md](DESIGN.md) 1)
+2. **Patokannya seluruh rencana terbaru, bukan game yang sekarang** ([LESSONS.md](LESSONS.md) 1).
+3. **Tidak ada kalah, tidak ada yang mati, tidak ada yang hilang.** Yang tidak dirawat hanya menunda hasilnya ([DESIGN.md](DESIGN.md) 2).
+4. **Tiap malam paling sedikit tiga hal menunggu besok** ([DESIGN.md](DESIGN.md) 2).
+5. **Tidak ada yang cuma pajangan.** Benda yang terlihat bisa dipakai atau menanggapi ([DESIGN.md](DESIGN.md) 1).
+6. **Tidak ada yang melayang.** Tiap bagian bertumpu, tergantung, atau terpasang pada sesuatu ([ART.md](ART.md)).
+7. **Indah dulu, baru beragam. Mutu sebelum kecepatan.**
+
+## B. Kedalaman
+
+| | Aturan | Ujiannya |
+|---|---|---|
+| 0 | **Kebebasan dulu.** Lahan kosong, dan terserah pemain. Tidak ada susunan yang benar, tidak ada bonus tersembunyi ([BUILD.md](BUILD.md)) | Bisakah pemain menaruhnya di tempat lain tanpa rugi? |
+| 1 | **Tempat yang terbatas melahirkan pilihan.** Yang membatasi kita adalah rakit, ruangan, dan mesin, bukan larangan | Apa yang tidak jadi dibangun karena ini? |
+| 2 | **Tiap hal terhubung ke dua kegiatan lain atau lebih** | Sebutkan keduanya |
+| 3 | **Tidak ada satu jawaban terbaik.** Selisih cara hidup paling banyak 20%, campuran terbaik paling banyak 10% di atas cara murni | Hitung semua kombinasinya di `docs/calc/` |
+| 4 | **Pilihan mengubah kegiatan besok**, bukan hanya angkanya | Apa yang dilakukan berbeda besok pagi? |
+| 5 | **Bisa ditebak dari dunia nyata.** Ayam memberi kompos, pohon memberi teduh | Bisakah dijelaskan dalam satu kalimat tanpa angka? |
+| 6 | **Terlihat, tidak pernah diam-diam.** Tiap bantuan punya gambarnya | Kelihatan tanpa membuka halaman? |
+| 7 | **Hanya bonus, tidak pernah hukuman.** Menukar gratis, kecuali janji pernikahan | Apa yang hilang kalau pemain salah? Harus: tidak ada |
+| 8 | **Satu hal besar tiap dua hari, paling banyak**, dikenalkan oleh orang atau benda. Hari festival hanya festival ([BACKBONE.md](BACKBONE.md) 2) | Hari berapa, dan oleh siapa? Sudah masuk kalender? |
+| 9 | **Kaya dari hubungan, bukan dari jumlah.** Sepuluh benda yang saling terkait lebih baik daripada lima puluh yang tidak | Kalau ini dihapus, apa yang ikut rusak? |
+| 10 | **Pemain memilih tujuannya, permainan mengingatnya** | Apa yang tertinggal di rumahnya? |
+
+**Yang membatasi harus terasa seperti teka-teki, bukan seperti pelit.** Selalu ada tempat berikutnya yang sudah terlihat.
+
+**Yang membatasi harus terasa seperti teka-teki, bukan seperti pelit.** Selalu ada tempat berikutnya yang sudah terlihat.
+
+## C. Mudah dipahami
+
+Rinciannya di [CLARITY.md](CLARITY.md).
+
+1. **Rancang untuk orang yang tidak membaca apa pun.** Kalau butuh penjelasan, idenya yang diperbaiki.
+2. **Mudah bukan berarti sedikit isi.** Stardew mudah karena nama yang dikenal, datang satu per satu, dan tiap barang jelas asal dan gunanya.
+3. **Jelaskan dulu sebelum menghapus.** Sering yang membingungkan dokumennya, bukan rancangannya.
+4. **Satu kalender untuk musim semi pertama** ([BACKBONE.md](BACKBONE.md) 2). Yang ingin muncul di sana masuk kalender itu dulu.
+5. **Satu kata, satu arti.** *Pasang* berarti air surut atau tinggi, tidak dipakai untuk hal lain.
+6. **Tidak ada yang tersembunyi.** Tidak ada keberuntungan tersembunyi, dan tiap perubahan harga terlihat (bagian F).
+7. **Dua gerakan untuk semuanya:** seret untuk menaruh, ketuk untuk memakai ([BUILDINGS.md](BUILDINGS.md) 9).
+8. **Tiap kartu barang menyebut asalnya, gunanya, dan tempat mendapatkannya.**
+9. **Hal yang rumit datang saat dibutuhkan.** Contohnya, tenaga kincir yang terbagi baru terasa di tingkat 3.
+
+## D. Bangunan dan upgrade
+
+1. **Tiap bangunan punya keahlian yang hanya ada padanya, dan keahlian itu yang naik tingkat** ([BUILD.md](BUILD.md) 6).
+2. **Lima syarat bangunan:** hanya ia yang bisa, ada alasan mendatanginya hampir tiap hari, terhubung dengan bangunan lain, tiap tingkat membuka kegiatan baru, dan tingkatnya terlihat dari luar ([BUILD.md](BUILD.md) 6a).
+3. **Satu tangga lima tingkat tiap bangunan.** Yang terlihat hanya tingkat berikutnya ([BUILDINGS.md](BUILDINGS.md)).
+4. **Tiap upgrade membuka kegiatan, menghapus kerepotan, atau menjangkau tempat baru.** Angka saja tidak cukup ([DESIGN.md](DESIGN.md) 7.2).
+5. **Ujian tiap upgrade:** apa yang bisa kulakukan besok, yang kemarin tidak bisa?
+6. **Ruangan custom tetap ada**, dan tambahannya dibuka satu per satu ([BUILDINGS.md](BUILDINGS.md) 2).
+7. **Tidak ada bonus bertetangga.** Yang menyambungkan adalah talang dan rantai yang dipasang sendiri ([BUILD.md](BUILD.md) 3b).
+8. **Memindah selalu gratis dan bisa diurungkan.** Kesalahan menghasilkan pemandangan lucu, bukan kerugian.
+
+## E. Keahlian dan tujuan
+
+1. **Keahlian naik sendiri karena dilakukan,** dan membuka barang baru ([VARIETY.md](VARIETY.md) 3).
+2. **Kartu jalan adalah profesi kita,** satu keunggulan, dan bisa diganti tiap musim. Tidak ada cabang keahlian.
+3. **Impian dipilih sendiri,** dan hadiahnya bukan uang ([VARIETY.md](VARIETY.md) 4).
+
+## F. Uang dan harga
+
+1. **Harga di game tidak diubah tanpa kata Ardy.**
+2. **Pengali kecil, dan tiap langkah punya tempat terbatas** ([BUILDINGS.md](BUILDINGS.md) 6b).
+3. **Tiap batas harga ditunjukkan seperti harga ikan sekarang:** seseorang mengatakannya sekali, terlihat di bendanya, dan ada tulisan kecil atau panah di samping harga ([CLARITY.md](CLARITY.md) 3.4).
+4. **Tidak ada bangkrut, utang berbunga, atau judi** ([SYSTEMS.md](SYSTEMS.md) 7).
+
+## G. Musim, cuaca, dan kejutan
+
+1. **Tidak ada cuaca buruk.** Tiap cuaca membuka satu hal yang hanya ada hari itu ([SEASONS.md](SEASONS.md) 3).
+2. **Badai tidak pernah merusak apa pun.**
+3. **Tanaman yang tidak sempat matang menjadi kompos, dan benihnya kembali.**
+4. **Cuaca setumpuk kartu:** jumlahnya pasti tiap musim, urutannya dikocok. Festival selalu cerah.
+5. **Aturan kejutan:** paling banyak dua sehari, tidak pernah lebih dari dua hari sepi, dan tiap kejutan bisa disentuh ([SYSTEMS.md](SYSTEMS.md) 9).
+
+## H. Menghias
+
+**Tujuh aturan menghias** ada di [CUSTOMIZE.md](CUSTOMIZE.md) 2. Yang terpenting: rupa dan kekuatan dipisah, dan tidak ada pilihan yang jelek.
+
+## I. Dunia, cerita, dan nilai
+
+1. **Aturan dunia dan aturan narasi** dari Halcyon tetap berlaku ([DESIGN.md](DESIGN.md), "Aturan dunia" dan "Aturan narasi").
+2. **Tidak ada sihir atau hantu.** Keajaiban adalah makhluk atau alam.
+3. **Tidak ada alkohol, babi, judi, jimat, atau makhluk yang disembah.**
+4. **Nilai Islam hadir lewat perbuatan,** tanpa ceramah. **Ardy memeriksa tiap kalimat tentang agama.**
+5. **Romansa hanya untuk orang dewasa, hangat dan sopan, dan tidak pernah wajib** ([PEOPLE.md](PEOPLE.md)).
+6. **Kalimat warga paling panjang 90 huruf,** dan tidak pernah disalin dari game lain.

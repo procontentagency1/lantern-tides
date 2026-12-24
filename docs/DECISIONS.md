@@ -31,6 +31,8 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Keputusan | Alasan |
 |---|---|
+| **Semua aturan game di satu dokumen, [RULES.md](RULES.md).** Aturan kedalaman pindah dari DESIGN 1b ke sana | Ardy, 24 Desember 2026: dokumen rapi untuk aturan game, tidak tercecer |
+| **Tiap batas harga ditunjukkan seperti harga ikan sekarang;** selera pelabuhan cukup satu papan di tiap dermaga ([CLARITY.md](CLARITY.md) 3.4) | Ardy, 24 Desember 2026: "Setuju" |
 | **Kartu jalan tetap sebagai profesi; cabang keahlian di tingkat 5 dihapus;** kartu dan keahlian di satu halaman "You"; impian terpisah, disarankan Guild sesuai kartu ([VARIETY.md](VARIETY.md) 3) | Ardy, 24 Desember 2026: "Setuju". Dua pilihan keunggulan yang mirip membingungkan |
 | **Tidak ada keberuntungan tersembunyi.** Pasang berarti air surut atau tinggi yang terlihat; keduanya membuka kegiatan berbeda, dan bulan purnama adalah surut terjauh. Radio Dot satu kalimat untuk cuaca dan air ([SEASONS.md](SEASONS.md) 3) | Ardy, 24 Desember 2026: "Setuju" |
 | **Satu kalender musim semi pertama:** paling banyak satu hal besar tiap dua hari, hari festival hanya festival. Kincir 8, Puffhen 10, kapak tembaga 12, kapal dan Breakwater 15, gua 17, lambung 20; kabut dan kedai pindah ke musim panas ([BACKBONE.md](BACKBONE.md) 2) | Ardy, 24 Desember 2026: "Setuju". Dulu empat belas hal baru dalam lima belas hari |
