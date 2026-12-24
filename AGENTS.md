@@ -25,6 +25,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | Farm, animals, raft, and fish in balance: prices, days, places | `docs/FARM.md` (Indonesian), numbers from `docs/calc/farm.js` | A number of the farm or the fish changes |
 | Who the people are: character sheets, how friendship and talk work, how lines are written | `docs/PEOPLE.md` (Indonesian) | Ardy decides something about a person, or lines are added |
 | Paint, patterns, paintings, models, the look of the boat | `docs/CUSTOMIZE.md` (Indonesian) | Any of that is decided or built |
+| What Stardew taught us, our own design mistakes, how we stand beside it | `docs/LESSONS.md` (Indonesian) | Ardy rejects or corrects something, or we learn something about Stardew: the same day |
 | Every decision, with its reason | `docs/DECISIONS.md` (Indonesian) | Ardy decides something |
 | Shapes, names, recipes, past mistakes in the code | `docs/CODE.md` | The code's shapes change |
 | Pictures, people, movement, light | `docs/ART.md` | The kit or the style changes |
@@ -34,7 +35,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | Task | Read besides the two above |
 |---|---|
 | A bug | `docs/CODE.md`, the file in question, its test |
-| A new system or item | The section in `docs/DESIGN.md`, `docs/CODE.md` |
+| A new idea, plan, system, or item | **`docs/LESSONS.md` first**, then the section in `docs/DESIGN.md`, `docs/CODE.md` |
 | Pictures or movement | `docs/ART.md` |
 | Buttons, pages, icons | `docs/UI.md` |
 | "What next?" | `docs/PLAN.md` |
@@ -46,6 +47,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 - Ardy plays on an **Android phone in landscape**. Phone and PC count equally, and the phone is checked first.
 - **Every release adds its new moments and places to the sandbox** (`?sandbox`, `docs/CODE.md`), so Ardy can try them without playing up to them.
 - **No release without its sheet.** Write it in `docs/PLAN.md` (goal, contents, what is left out, texts, tests), Ardy agrees, then build only that. New ideas go to "Kotak ide" in `docs/SYSTEMS.md`. Exceptions: bugs, and what makes the game unpleasant to play.
+- **At least like Stardew, and beyond it where we can** (Ardy, 24 December 2026). Before proposing anything, answer the five questions in `docs/LESSONS.md`, 4. Never repeat a mistake listed there.
 - "Rencanain dulu" means plan only: change nothing until Ardy agrees.
 - Say plainly what was tested and what was not. A browser that imitates a phone is not a phone.
 - Movement and pictures are judged by eye. Look at real frames beside the hero before you call them good.

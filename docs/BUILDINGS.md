@@ -341,18 +341,35 @@ Menggantikan urutan di [BUILD.md](BUILD.md), 13.
 | 4 | **Kedai** 1 dan 2, **ruang peta** 2 | Ia berlayar karena sebuah potongan peta |
 | 5 | **Cuaca** sederhana: cerah, hujan, berangin | Tiga bangunan menunggunya (6b) |
 | 6 | **Ruang laut** 1 dan 2 | Ia turun hanya untuk melihat |
-| 7 | Tingkat 3 semua bangunan, lalu 4 dan 5 mengikuti yang paling sering dimainkan | – |
+| 7 | **Gua Dalam**, 10 lantai pertama, dengan lembarnya sendiri dan dua lubang di bab 9 sudah ditutup. Boleh maju kalau rumahnya sudah enak | "Satu lantai lagi" |
+| 8 | Tingkat 3 semua bangunan, lalu 4 dan 5 bersama bahan dari gua | – |
 
 ## 9. Nagih, intuitif, dan dalam: dibandingkan jujur dengan Stardew
 
-Permintaan Ardy, 24 Desember 2026. **Penilaian ini pendapat perancangnya.** Bukti yang ada baru satu orang yang memainkan mainan percobaan.
+Permintaan Ardy, 24 Desember 2026. **Yang dibandingkan seluruh rencana terbaru kita**, bukan game yang sekarang: bangunan di sini, dan gua, menyelam, wilayah, serta orang di [DESIGN.md](DESIGN.md). Versi pertama bab ini lupa Gua Dalam; Ardy membetulkannya hari itu juga. **Penilaian ini pendapat perancangnya**, dan baru terbukti kalau dimainkan.
 
-| | Game kita sekarang | Rencana ini, kalau berhasil | Sebabnya |
-|---|---|---|---|
-| **Nagih** | Di bawah Stardew | Mendekati | Selalu ada yang hampir terbeli, dan setiap malam ada yang ditunggu. Yang kurang: kejutan dan petualangan |
-| **Intuitif** | Mendekati | **Belum setara** | Aturannya mudah ditebak, tetapi jenis hal yang harus dipahami lebih banyak |
-| **Dalam: rumah dan kebun** | Di bawah | **Bisa melebihi** | Semua bangunan tumbuh, saling memberi, dan bisa dirangkai |
-| **Dalam: seluruh game** | Jauh di bawah | Di bawah | Tambang, pertarungan, jumlah orang, ikan, hewan, dan barang |
+| | Rencana kita dibanding Stardew | Sebabnya |
+|---|---|---|
+| **Nagih** | **Bisa setara** | Selalu ada yang hampir terbeli, setiap malam ada yang ditunggu, dan gua memberi "satu lantai lagi" |
+| **Intuitif** | **Belum setara** | Aturannya mudah ditebak, tetapi jenis hal yang harus dipahami lebih banyak |
+| **Dalam: rumah dan kebun** | **Bisa melebihi** | Semua bangunan tumbuh, saling memberi, dan bisa dirangkai |
+| **Dalam: petualangan** | **Bisa setara dalam rasa.** Lebih beragam, tetapi lebih pendek | Gua kering, gua terendam, menyelam, dan lima wilayah; guanya seperempat kedalaman mereka |
+| **Banyaknya isi** | Di bawah, dan tidak dikejar | Kita kaya dari hubungan antarbarang |
+
+### Petualangan: tambang Stardew dan rencana kita
+
+| | [Tambang Stardew](https://stardewvalleywiki.com/The_Mines) | Rencana kita |
+|---|---|---|
+| Kedalaman | 120 lantai, tiga suasana | Gua Dalam 30 lantai: 20 jalan kaki, 10 terendam dengan kapal selam Teacup |
+| Titik lanjut | Tiap 5 lantai | Tiap 5 lantai |
+| Hadiah besar | Lantai hadiah tiap 10 | Bos tiap 10 |
+| Kalau kalah | Kehilangan koin, dan bisa kehilangan barang | Bangun di kapal, **semua barang tetap ada** |
+| Selain gua | Tambang kedua di gurun | Menyelam bebas, bangkai kapal, dan lima wilayah dengan 20 tempat |
+| Turunnya | **Tangganya tersembunyi:** pecahkan batu atau kalahkan makhluk sampai muncul | **Belum dirancang** |
+
+**Dua lubang di rencana kita:**
+1. **Belum ada yang membuat orang berkata "satu lantai lagi".** Di Stardew itu tangga yang tersembunyi: batu berikutnya mungkin jawabannya. *Usulan: di gua kita yang dicari jalan airnya. Dengarkan tetesannya, buka batu yang benar, airnya surut, dan tangganya terlihat.*
+2. **Guanya belum tersambung ke sepuluh bangunan.** Bahan bangunan ditulis tanpa bijih dan permata, jadi rumah tidak pernah menyuruhmu turun, dan gua tidak punya alasan. *Usulan: tingkat 4 dan 5 meminta sesuatu yang hanya ada di gua, dan bekal dari dapur serta alat dari bengkel membuatmu turun lebih dalam.*
 
 ### Kenapa belum seintuitif Stardew
 
@@ -382,7 +399,7 @@ Permintaan Ardy, 24 Desember 2026. **Penilaian ini pendapat perancangnya.** Bukt
 | 2 | **Kejutan dari bangunannya:** telur dengan warna aneh, bunga silang yang tidak diduga, tamu tak dikenal di jendela ruang laut. Sekitar sekali tiap tiga hari, tidak pernah dijanjikan |
 | 3 | **Yang berikutnya selalu terlihat:** tepat satu bayangan samar di tiap bangunan |
 
-**Yang tidak bisa ditambal oleh bangunan:** rasa bertualang. Di Stardew itu tambang. Di kita itu laut dan pulau, dan sekarang masih terlalu sedikit isinya. Itu pekerjaan berikutnya sesudah rumahnya ([BACKBONE.md](BACKBONE.md) 6).
+**Yang tidak bisa diberikan bangunan** adalah rasa bertualang. Itu tugas Gua Dalam, menyelam, dan wilayah baru.
 
 ### Cara membuktikan intuitif
 

@@ -1,0 +1,96 @@
+# Pelajaran: dari Stardew, dan dari kesalahan kita sendiri
+
+Permintaan Ardy, 24 Desember 2026: *"Setiap pembelajaran dari Stardew kamu catat supaya keputusannya bisa diingat dan kesalahan tidak diulangi. Kita harus bisa setidaknya mirip dan bahkan melebihi Stardew."*
+
+**Dibaca sebelum mengusulkan ide, bukan sesudahnya.** Apa yang diputuskan ada di [DECISIONS.md](DECISIONS.md), rinciannya di dokumen masing-masing. Di sini hanya **pelajarannya**. Kesalahan di dalam kode ada di [CODE.md](CODE.md).
+
+## 1. Ukuran kita
+
+**Paling sedikit mirip Stardew, dan di beberapa hal melebihinya.** Yang diukur **seluruh rencana terbaru**, bukan game yang sekarang. Penilaiannya pendapat perancang; yang membuktikan hanya pemain.
+
+| | Sasaran | Rencana terbaru | Yang masih kurang di rencananya |
+|---|---|---|---|
+| **Rumah dan kebun** | **Melebihi** | Bisa melebihi | Tinggal dicoba ([BUILDINGS.md](BUILDINGS.md)) |
+| **Rumah yang ikut bepergian** | **Melebihi** | Melebihi | Jangan pernah menyuruh pemain meninggalkan rumahnya untuk maju |
+| **Tahu harus ke mana** | **Melebihi** | Bisa melebihi | Kartu dan petunjuk di dalam game ([BACKBONE.md](BACKBONE.md) 8) |
+| **Nagih** | Setara | Bisa setara | Pandangan sebelum tidur ([BUILDINGS.md](BUILDINGS.md) 9) |
+| **Petualangan** | Setara dalam rasa | Bisa setara: Gua Dalam 30 lantai, menyelam, Teacup, lima wilayah ([DESIGN.md](DESIGN.md) 4 dan 8) | Cara menemukan jalan turun, dan sambungan gua ke bangunan ([BUILDINGS.md](BUILDINGS.md) 9) |
+| **Orang dan hubungan** | Setara dalam rasa, bukan jumlah | Bisa setara ([PEOPLE.md](PEOPLE.md)) | 2c menunggu "setuju" |
+| **Mudah dipahami** | Setara | **Belum setara** | Diuji pada orang yang belum pernah melihat game-nya |
+| **Banyaknya isi** | Tidak dikejar | Di bawah | Kaya dari hubungan antarbarang |
+
+## 2. Yang kita pelajari dari Stardew
+
+Faktanya dari wikinya (tautan di bawah). Kolom "kenapa bekerja" adalah tafsiran kita.
+
+| | Di Stardew | Kenapa bekerja | Yang kita ambil | Di |
+|---|---|---|---|---|
+| S1 | Ladang kosong, terserah pemain | Yang dibuat sendiri terasa milik sendiri | Lantai rakit kosong, tidak ada susunan yang benar | [BUILD.md](BUILD.md) |
+| S2 | Kandang naik tingkat dan membawa **hewan baru** | Upgrade membuka kegiatan, bukan angka | Tiap tingkat dari sepuluh bangunan membuka yang kemarin tidak bisa | [BUILDINGS.md](BUILDINGS.md) |
+| S3 | Kolam ikan: **ikannya yang meminta** barang | Ada yang membutuhkanmu, jadi kamu mencari | Ikan di ruang laut meminta | [BUILDINGS.md](BUILDINGS.md) |
+| S4 | Keju biasa 230, menjadi 460 kalau dimatangkan sampai mutu tertinggi | Menunggu menjadi pilihan: jual sekarang atau nanti | Rak lambung, tetapi tempatnya terbatas | [BUILDINGS.md](BUILDINGS.md) |
+| S5 | Satu panen bisa dijual, dimasak, diolah, dihadiahkan, atau disimpan | Satu benda, banyak nasib | Tiap barang punya sedikitnya dua guna selain dijual | [VARIETY.md](VARIETY.md) |
+| S6 | Bahan pokok sedikit, dipakai terus | Hafal tanpa belajar | Lima bahan, tidak ditambah | [BACKBONE.md](BACKBONE.md) |
+| S7 | Batang besar menutup hutan sampai kapaknya baja | Benda yang menolak lebih kuat daripada daftar misi | Batang raksasa di Gullrest, dan benda yang menolak menyebut jawabannya | [BACKBONE.md](BACKBONE.md) |
+| S8 | Penyiram otomatis membebaskan pagi | Hadiah terbaik adalah waktu | Kincir, tong, dan talang | [BUILD.md](BUILD.md) |
+| S9 | Waktu dan tenaga tidak cukup untuk semuanya | Memilih melahirkan "gayaku" | Tempat, waktu, dan mesin yang terbatas | [DESIGN.md](DESIGN.md) 1b |
+| S10 | Tiap pemain mengejar tujuannya sendiri (kata Ardy) | Tidak ada yang selesai bersamaan | Impian yang dipilih sendiri | [VARIETY.md](VARIETY.md) |
+| S11 | Orang yang makin dekat, sampai menikah (kata Ardy) | Alasan bersemangat yang bukan uang | Direncanakan, menunggu "setuju" untuk 2c | [PEOPLE.md](PEOPLE.md) |
+| S12 | Lahan awalnya berantakan | Tangan selalu punya kerjaan, dan kemajuannya terlihat | Rakit kedua dibersihkan sedikit demi sedikit | [BACKBONE.md](BACKBONE.md) 7 |
+| S13 | Tangga di tambang tersembunyi: pecahkan batu atau kalahkan makhluk sampai muncul | Batu berikutnya mungkin jawabannya, jadi sulit berhenti | **Belum ada padanannya.** Usulan: mencari jalan airnya | [BUILDINGS.md](BUILDINGS.md) 9 |
+| S14 | Makin dalam, makin banyak bijih; titik lanjut tiap 5 lantai | Berani turun, dan boleh pulang kapan saja | Sama, tiap 5 lantai | [DESIGN.md](DESIGN.md) 4 |
+
+### Yang sengaja tidak ditiru
+
+| Di Stardew | Kita | Sebabnya |
+|---|---|---|
+| Alat ditahan bengkel dua hari | Alat lama tetap dipakai | Tidak ada hari tanpa alat |
+| Pingsan di tambang menghilangkan koin, dan bisa menghilangkan barang | Bangun di kapal dengan semua barang | Santai, tidak ada hukuman |
+| Pemain memilih alat dari tas | Alat yang tepat diambil sendiri | Layar HP |
+| Penyiram berbentuk bulat | Air mengalir turun | Dari samping, bak hanya satu baris |
+| Beberapa bangunan dibangun sekali lalu selesai | Semua bangunan tumbuh | Di sinilah kita bisa melebihi |
+| Memindah bangunan lewat toko | Seret di tempat, gratis, bisa diurungkan | Mengotak-atik adalah kesenangannya, bukan urusannya |
+| Menang dengan jumlah barang | Menang dengan hubungan antarbarang | Tim kita kecil, dan rakitnya juga |
+
+Yang bertentangan dengan nilai game ini, seperti alkohol dan judi, tidak pernah masuk, seberapa pun bagusnya di sana.
+
+## 3. Kesalahan kita, dan supaya tidak terulang
+
+| | Yang terjadi | Sebab sebenarnya | Mulai sekarang |
+|---|---|---|---|
+| K1 | Aturan "tetangga saling memberi bonus" untuk kapal dan rakit. **Ditolak Ardy:** terasa seperti template | Kedalaman disamakan dengan hafalan. Kalau ada susunan terbaik, tidak ada lagi kebebasan | Tidak ada bonus karena letak. Ujian: bisakah ditaruh di tempat lain tanpa rugi? |
+| K2 | "Tidak ada jenis ruangan, isinya yang menentukan", lalu dibalik menjadi "semua bangunan jadi". **Dua-duanya kurang** | Melompat dari satu ujung ke ujung lain | Keduanya hidup berdampingan: bangunan berkeahlian **dan** ruangan kosong. Mengganti arah tidak berarti membuang yang lama |
+| K3 | Pemain ikut memalu saat upgrade. Tidak jadi | Ide menarik yang tidak menjawab tujuannya | Tanya dulu: ini membuat orang ingin satu hari lagi, atau hanya lucu sekali? Kalau hanya lucu, masuk Kotak ide |
+| K4 | Benda hias yang bisa disentuh dianggap isi utama ruangan | Pelengkap tertukar dengan inti | Intinya **fungsi unik yang bisa terus naik**. Hiasan datang sesudahnya |
+| K5 | Membuat mainan percobaan padahal yang diminta memperdalam rencana | Permintaan ditafsirkan terlalu jauh | "Rencanain" berarti rencana. Membangun hanya sesudah kata "mulai" |
+| K6 | Pengali harga bertumpuk: peras, simpan, lalu jual di kedai. Terhitung 248 ribu koin menganggur dalam setahun | Tiap bangunan dinilai sendiri-sendiri | Yang baru dihitung **bersama semuanya**: `docs/calc/economy.js` |
+| K7 | Kincir, oven, rumah hewan, dan kedai semuanya jatuh di minggu kedua | Jadwal disusun dari uang, bukan dari kepala pemain | Paling banyak satu bangunan baru tiap sekitar lima hari |
+| K8 | Ruang laut baru terbeli di hari 63, dan daftarnya lebih panjang dari setahun | Harga ditulis sebelum dihitung | Harga lahir dari hari kerja, bukan dari perasaan |
+| K9 | Koin menumpuk sesudah hari 14 di game sungguhan | Barang besar berikutnya belum ada | Sebelum menambah sumber uang, sebutkan ke mana uangnya pergi |
+| K10 | Rencana terus bertambah, sedangkan isi yang bisa dimainkan tetap sedikit | Rencana terasa seperti kemajuan | Sesudah satu putaran audit, langkah berikutnya **dicoba**, bukan diaudit lagi. Kalau diminta audit lagi, katakan ini |
+| K11 | Menilai diri sendiri dengan angka, seperti "8 dari 10" | Angka terlihat seperti bukti | Tulis "pendapat perancang", lalu sebutkan apa yang bisa membuktikannya |
+| K12 | Penjelasan ke Ardy terlalu padat, atau menyebut "salah arah" tanpa bilang apanya | Lupa bahwa ia tidak menyimpan isi dokumen di kepala | Ingatkan dulu bendanya apa, lalu contoh dari game, baru pendapat |
+| K13 | Membandingkan dengan Stardew memakai **game yang sekarang**, dan menyebut petualangan "celah terbesar" padahal Gua Dalam sudah direncanakan. Ardy harus mengingatkan | Hanya membaca dokumen yang sedang dikerjakan | Yang dibandingkan **seluruh rencana terbaru**. Sebelum menulis "kita belum punya", cari dulu di semua dokumen |
+| K14 | Sepuluh bangunan dirancang tanpa satu pun bahan dari gua | Rencana baru tidak disambungkan ke rencana lama | Tiap rencana baru menyebut dari mana ia mengambil dan ke mana ia memberi, termasuk ke yang belum dibangun |
+
+## 4. Sebelum mengusulkan ide baru
+
+Lima pertanyaan. Sepuluh aturan lengkapnya di [DESIGN.md](DESIGN.md) 1b.
+
+1. **Apa yang dilakukan Stardew di sini, dan kenapa itu bekerja?** Kalau belum tahu, baca wikinya dulu.
+2. **Apakah seluruh rencana kita mirip, melebihi, atau di bawah?** Cari dulu di semua dokumen. Kalau di bawah, apa alasannya diterima?
+3. **Pernahkah kita salah di sini?** Lihat bab 3.
+4. **Apa yang ikut berubah?** Bahan, barang, uang, waktu pagi, dan jadwal hal baru.
+5. **Bagaimana kita tahu ini berhasil?** Sebutkan yang akan terlihat saat dimainkan.
+
+## 5. Cara menambah
+
+- **Ardy menolak atau membetulkan sesuatu:** tambah satu baris K di hari yang sama, dengan sebab sebenarnya, bukan hanya kejadiannya.
+- **Belajar sesuatu dari Stardew:** tambah satu baris S, dengan tautannya. Tanpa sumber, tulis dari mana tahunya.
+- **Kesalahan yang bisa diukur** menjadi tes atau hitungan, supaya tidak bergantung pada ingatan.
+- **Kesalahan yang terulang** berarti aturannya tidak bekerja. Perbaiki aturannya, jangan menulis baris kedua.
+- Nomor tidak pernah dipakai ulang, supaya dokumen lain bisa menunjuk ke sini.
+
+## Sumber tentang Stardew
+
+[Carpenter's Shop](https://stardewvalleywiki.com/Carpenter%27s_Shop) · [Coop](https://stardewvalleywiki.com/Coop) · [Barn](https://stardewvalleywiki.com/Barn) · [Fish Pond](https://stardewvalleywiki.com/Fish_Pond) · [Farmhouse](https://stardewvalleywiki.com/Farmhouse) · [Artisan Goods](https://stardewvalleywiki.com/Artisan_Goods) · [The Mines](https://stardewvalleywiki.com/The_Mines) · [Tools](https://stardewvalleywiki.com/Tools) · [Cindersap Forest](https://stardewvalleywiki.com/Cindersap_Forest) · [Sprinklers](https://stardewvalleywiki.com/Crafting#Sprinklers) · [Farm Maps](https://stardewvalleywiki.com/Farm_Maps)
