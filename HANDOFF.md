@@ -125,6 +125,7 @@ Prompts Ardy can paste into any AI:
 
 - Writes casual Indonesian, often from the phone, often with a screenshot. Several short messages can belong to one thought.
 - Looks closely. Has caught a neck, a shoulder, a nodding head, and leaves that grew from nothing. Look for such things first: does every part join something? Does it move like a body?
+- **Nothing of the new plans is built until Ardy says "mulai"** (again on 24 December 2026: only document).
 - **When Ardy compares with Stardew, they mean the whole newest plan**, not the game as it is. Read `docs/LESSONS.md` before proposing or comparing.
 - Prefers one honest number or picture over a promise. Wants to know what was not checked.
 - Asks for ideas "dulu" when nothing should be changed yet.

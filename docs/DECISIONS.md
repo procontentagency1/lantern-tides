@@ -6,6 +6,8 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| **Belum membangun apa pun.** Rencana dan pelajarannya dicatat dulu; membangun menunggu kata "mulai" | Ardy, 24 Desember 2026: "Jangan dibangun dulu cukup catat semua dokumentasi" |
+| Perbandingan dengan Stardew memakai seluruh rencana terbaru, termasuk Gua Dalam | Ardy, 24 Desember 2026, membetulkan saya |
 | **Pelajaran dari Stardew dan kesalahan kita dicatat di satu tempat,** dibaca sebelum mengusulkan ide ([LESSONS.md](LESSONS.md)). Ukurannya: paling sedikit mirip Stardew, dan melebihinya kalau bisa | Ardy, 24 Desember 2026: supaya keputusan diingat dan kesalahan tidak diulangi |
 | *(usulan saya)* Paling banyak satu bangunan baru tiap sekitar lima hari; pandangan sebelum tidur; uji intuitif dengan orang yang belum pernah melihat game-nya ([BUILDINGS.md](BUILDINGS.md), 9) | Dibanding Stardew, rencana ini lebih dalam di rumahnya tetapi belum setara dalam mudahnya dipahami |
 | *(usulan saya)* Pengali harga kecil dan tiap langkah olahan bertempat terbatas; bak dua kayu; cuaca dibangun lebih awal ([BUILDINGS.md](BUILDINGS.md), 6b) | Dihitung setahun: kalau semua pengali ditumpuk, 248 ribu koin menganggur. Tiga bangunan menunggu cuaca |

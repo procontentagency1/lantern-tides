@@ -350,7 +350,7 @@ Permintaan Ardy, 24 Desember 2026. **Yang dibandingkan seluruh rencana terbaru k
 
 | | Rencana kita dibanding Stardew | Sebabnya |
 |---|---|---|
-| **Nagih** | **Bisa setara** | Selalu ada yang hampir terbeli, setiap malam ada yang ditunggu, dan gua memberi "satu lantai lagi" |
+| **Nagih** | **Bisa setara** | Selalu ada yang hampir terbeli, setiap malam ada yang ditunggu, dan guanya bisa memberi "satu lantai lagi" kalau lubang pertama di bawah ditutup |
 | **Intuitif** | **Belum setara** | Aturannya mudah ditebak, tetapi jenis hal yang harus dipahami lebih banyak |
 | **Dalam: rumah dan kebun** | **Bisa melebihi** | Semua bangunan tumbuh, saling memberi, dan bisa dirangkai |
 | **Dalam: petualangan** | **Bisa setara dalam rasa.** Lebih beragam, tetapi lebih pendek | Gua kering, gua terendam, menyelam, dan lima wilayah; guanya seperempat kedalaman mereka |
