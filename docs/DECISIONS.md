@@ -6,6 +6,7 @@ Keputusan Ardy dan alasannya, supaya tidak dibahas ulang dari nol. Terbaru di at
 
 | Keputusan | Alasan |
 |---|---|
+| Pemain **tidak** ikut membangun saat upgrade; masuk Kotak ide untuk nanti | Ardy, 24 Desember 2026: sudah berbeda dari tujuan kita |
 | Otomatisasi dan menata letak menjadi bagian inti; ruang bawah rakit dan bawah kapal dipakai ([BUILD.md](BUILD.md), 3b dan 6d) | Ardy, 24 Desember 2026: kepuasan tersendiri di Stardew |
 | *(usulan saya)* Satu aturan untuk air dan barang: yang dilepas akan turun; di laut mengapung. Dicoba dulu di `lab/flow.html` | Bisa ditebak tanpa penjelasan, dan hanya bisa di game yang dilihat dari samping |
 | *(usulan saya)* Tidak ada jenis ruangan, hanya lima macam tempat dan isinya; dinding bisa ditarik dan dibuka | Bebas, tetap mudah ditebak; sekarang ruangan hanya bisa dipindah |

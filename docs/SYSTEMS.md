@@ -549,6 +549,7 @@ Ada di [PLAN.md](PLAN.md): babak, lembar rilis, dan cara kerja.
 
 ### Kotak ide
 
+- **Ikut membangun saat upgrade** (24 Desember 2026): memalu bersama Tobi, mengangkat jendela berdua. Ardy: menarik, tetapi berbeda dari tujuan kita sekarang; mungkin di masa depan.
 - **Bersih-bersih bertahap, seperti kebun Stardew** (pertanyaan Ardy, 24 Desember 2026): masuk rencana, [BACKBONE.md](BACKBONE.md) bab 7. Rumput laut kecil tiap pagi masih menunggu keputusannya.
 - **Lampu di sepanjang luar** (Ardy, 23 Desember 2026): **dibangun**, lihat [PLAN.md](PLAN.md) (2a+l). Yang tersisa dari ide itu: lampu jalan di kota, bersama rencana membangun kota.
 - **Memasak sebagai permainan kecil** (Ardy, 23 Desember 2026). Belum diputuskan. Sekarang memasak hanya: pilih hidangan, "Cook", satu gerakan mengaduk, jadi. Usulan:

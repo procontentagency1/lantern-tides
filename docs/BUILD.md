@@ -262,16 +262,16 @@ Tidak ada langkah yang disuruh. Tiap langkah lahir dari yang sebelumnya.
 
 ### Rasa puas saat upgrade 🔨
 
-**Audit:** sekarang pilih, bayar, tidur, jadi. Hanya paginya yang terasa, saat terpalnya ditarik ✅. Stardew juga begitu: bayar, tunggu, selesai. **Bagian yang paling ditunggu justru dilewati.** Upgrade besar kita punya lima saat:
+**Audit:** sekarang pilih, bayar, tidur, jadi. Hanya paginya yang terasa, saat terpalnya ditarik ✅. Stardew juga begitu: bayar, tunggu, selesai. Alurnya tetap sederhana seperti itu; yang diperkuat hanya sebelum dan sesudahnya. Upgrade besar punya empat saat:
 
 1. **Ingin.** Bayangannya sudah terlihat di tempatnya.
 2. **Mengumpulkan.** Kayu yang kamu bawa **menumpuk sungguhan** di geladak. Tiap kali lewat, tumpukannya lebih tinggi.
-3. **Membangun.** Tobi datang, dan kamu ikut memasang: tiga pukulan palu, satu jendela yang diangkat berdua.
-4. **Membuka.** Paginya kamu menarik terpalnya sendiri ✅.
-5. **Memakai.** Orang pertama datang dan memakainya. Foto sebelum dan sesudah masuk ke album ✅.
+3. **Membuka.** Tobi mengerjakannya semalam. Paginya kamu menarik terpalnya sendiri ✅.
+4. **Memakai.** Orang pertama datang dan memakainya. Foto sebelum dan sesudah masuk ke album ✅.
 
 - **Yang kecil tidak perlu semua itu.** Satu talang cukup berbunyi *tok* dan airnya langsung mengalir.
 - **Kapal yang dipanjangkan adalah hari besar:** kapal ditarik ke darat, seluruh pelabuhan memegang tali, lalu diluncurkan lagi.
+- **Ikut membangun sendiri (memalu, mengangkat) tidak dibuat.** Ardy, 24 Desember 2026: berbeda dari tujuan kita. Disimpan di Kotak ide ([SYSTEMS.md](SYSTEMS.md)).
 - **Barang lama tidak hilang.** Kompor lama boleh pindah ke lambung atau diberikan kepada teman.
 
 ### Rasa puas saat menata 🔨
@@ -395,7 +395,7 @@ Dihitung dengan orang yang serakah, yang membelanjakan semua uangnya untuk bak (
 | Pergi berpetualang | Ladang ditinggal | Ladang ikut |
 | Otomatis | Mesin bekerja diam-diam | Air dan barang terlihat mengalir, dan bisa berbunyi |
 | Bawah air | Dikunjungi lewat memancing | Ditinggali |
-| Upgrade | Bayar, lalu tunggu | Ikut membangun, lalu membuka sendiri |
+| Upgrade | Bayar, lalu tunggu | Tumpukan bahannya terlihat, lalu membuka sendiri |
 | Memindah | Bak dan mesin harus dibongkar; bangunan lewat toko | Seret, gratis, tanaman ikut |
 | Rumah | Membesar beberapa kali, isinya bebas | Ruangan ditambah dan disusun sendiri |
 | Terlihat dari luar | Ladangnya | Seluruh rumah berubah bentuk, dan ikut berlayar |
