@@ -54,6 +54,16 @@ test(
     ok(crate[0] === crate[1] && !crate[2], `the crate brings what it is worth (${crate[0]} of ${crate[1]})`);
     ok(crate[3], 'and the morning says so');
 
+    /* Tobi's wide can: paid once, his, and not offered again */
+    const can = await E(() => {
+      const S = DAY.state;
+      Object.assign(S, { n: 12, coins: 500, can: 0, raft: { st: 2, day: 4, off: [], field: Array(8).fill(null) } });
+      const q = RAFT.jobs().find(q => q.k === 'can');
+      RAFT.hire('can');
+      return [q?.need.coins, 500 - S.coins, S.can, RAFT.jobs().some(q => q.k === 'can')];
+    });
+    ok(can[0] > 0 && can[1] === can[0] && can[2] > 0 && !can[3], `the wide can is paid and his (${can})`);
+
     /* a note on the board, brought by courier */
     const sent = await E(() => {
       const S = DAY.state,

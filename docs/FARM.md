@@ -151,6 +151,27 @@ Ladang cepat kembali tetapi **tidur di musim dingin**. Ternak mahal tetapi mengh
 
 **Yang belum pasti:** detik per pekerjaan, porsi waktu, dan harga ikan musim berikutnya adalah perkiraan. Isi garis air dan tiram, rumput laut, serta kolam ikan belum dihitung. Sesudah hari ke-7 pun baru di atas kertas: angkanya disetel lagi setelah Ardy bermain.
 
+### Dimainkan sungguhan, 24 Desember 2026
+
+`node tests/play.js` memainkan game aslinya selama 28 hari dengan lima gaya. Satu kali jalan tiap gaya; angkanya bergeser tiap kali karena game-nya memakai keberuntungan.
+
+| Gaya | Koin hari 7 | Hari 14 | Hari 21 | Hari 28 | Pendapatan sehari |
+|---|---|---|---|---|---|
+| Santai (sering tidur jam 9 pagi, tidak ke mana-mana) | 57 | 616 | 3.233 | 6.107 | 306 |
+| Grower | 187 | 1.093 | 4.907 | 9.086 | 422 |
+| Trader | 159 | 2.697 | 7.545 | 12.606 | 548 |
+| Angler | 390 | 2.881 | 8.228 | 13.224 | 568 |
+| Cook | 628 | 2.304 | 8.557 | 14.065 | 640 |
+
+- **Dua minggu pertama pas.** Koin selalu ada tujuannya, dan hampir setiap dua atau tiga hari ada yang terbeli.
+- **Sesudah sekitar hari 14 uang menumpuk.** Sebab utamanya: barang besar berikutnya di tabel "Impian" (lambung, rakit kedua, Refit) belum dibangun. Yang tersisa hanya 20 perabot, 4.720 koin semuanya.
+- **Sea pea terlalu kuat:** sekitar seperlima sampai setengah pendapatan semua gaya. Sekali tanam, enam kali panen.
+- **Cook sekitar setengah kali lebih banyak dari Grower.** Batas di [DESIGN.md](DESIGN.md) seperlima.
+- Tidak ada permainan yang macet, dan simpanan yang dibuka lagi selalu sama.
+- **Batas simulasinya:** pemain otomatis tidak membeli perabot, tidak bersantai, dan memilih yang paling untung. Pemain sungguhan lebih miskin. Golden leaf dan pearlberry belum pernah ia pegang, karena ia belum memakai kucing untuk mencari dan belum ikut lomba mancing; itu bukan bukti barangnya mustahil.
+
+Harga belum diubah. Arahnya menunggu keputusan Ardy.
+
 ## 8. Uang tidak boleh terlalu mudah, dan selalu ada gunanya
 
 Aturan Ardy, 23 Desember 2026. Berlaku untuk semua sumber uang, termasuk warung dan kru.
