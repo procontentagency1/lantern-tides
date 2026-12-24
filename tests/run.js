@@ -1,6 +1,7 @@
-/* node tests/run.js            everything, four at a time (about twenty-five minutes)
+/* node tests/run.js            everything, four at a time (about ten minutes); then tests/map.json is written anew
    node tests/run.js day touch  only files whose name contains a word
    node tests/run.js quick raft  a small change: the core on two devices, and what has "raft" in its name
+   node tests/run.js changed    what your change since the last whole run asks for; `changed list` only says which and why
    V=1 node tests/run.js day    also print every passed check */
 'use strict';
 const { spawn } = require('child_process'),
@@ -27,22 +28,35 @@ const DEVICES = {
     touch: ['phone', 'portrait'],
   },
   ALL = ['phone', 'small', 'portrait', 'pc'],
+  changed = process.argv[2] === 'changed', // what a change since the last whole run asks for: tests/pick.js
   quick = process.argv[2] === 'quick', // a small change: the core on two devices, and what the words name
   CORE = ['structure.', 'day-1.', 'touch.', 'saves.'],
-  words = process.argv.slice(quick ? 3 : 2);
+  words = process.argv.slice(quick || changed ? 3 : 2);
+const { choose, gather, LEAVES } = require('./pick.js');
+let asked = changed && choose();
+if (asked) {
+  for (const n of asked.notes || []) console.log('Note:', n);
+  if (asked.everything) console.log('Everything:', asked.everything);
+  else for (const t of asked.tests) console.log(`  ${t}: ${[...new Set(asked.why.get(t))].slice(0, 3).join('; ')}`);
+  if (words[0] === 'list') process.exit(0);
+}
+if (asked?.everything) asked = null;
+const whole = !words.length && !quick && !asked;
+if (whole) {
+  fs.rmSync(LEAVES, { recursive: true, force: true });
+  process.env.MAP = '1'; // each test writes down what it reached
+}
+const base = f => f.split('.')[0].replace(/-\d.*/, ''),
+  few = quick || (asked && !asked.wide); // two devices are enough where the shape of the screen says nothing
 const jobs = fs
   .readdirSync(__dirname)
-  .filter(
-    f =>
-      f.endsWith('.test.js') &&
-      ((!words.length && !quick) || words.some(w => f.includes(w)) || (quick && CORE.some(w => f.startsWith(w)))),
+  .filter(f => f.endsWith('.test.js'))
+  .filter(f =>
+    asked
+      ? asked.tests.includes(f.slice(0, -8))
+      : whole || words.some(w => f.includes(w)) || (quick && CORE.some(w => f.startsWith(w))),
   )
-  .flatMap(f =>
-    (quick && !DEVICES[f.split('.')[0].replace(/-\d.*/, '')]
-      ? ['phone', 'pc']
-      : DEVICES[f.split('.')[0].replace(/-\d.*/, '')] || ALL
-    ).map(d => [f, d]),
-  );
+  .flatMap(f => (DEVICES[base(f)] || (few ? ['phone', 'pc'] : ALL)).map(d => [f, d]));
 const slow = []; // how long each took
 const again = []; // what failed while the machine was full: once more, alone
 let failed = 0,
@@ -62,6 +76,7 @@ const next = () => {
         `in ${Math.round((Date.now() - start) / 1000)} s`,
         unsteady ? `(${unsteady} only at the second try: look at them when there is time)` : '',
       );
+      if (whole && !failed) console.log(gather());
       slow.sort((a, b) => b[0] - a[0]);
       if (slow.length > 12)
         console.log('Longest:', slow.slice(0, 8).map(q => `${q[1]} ${Math.round(q[0] / 1000)} s`).join(', ')); // prettier-ignore

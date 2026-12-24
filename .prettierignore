@@ -7,3 +7,4 @@ js/town-art.js
 art/cutouts/work/
 js/boat-art.js
 js/deep-art.js
+tests/map.json
