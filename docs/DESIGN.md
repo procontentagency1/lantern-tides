@@ -276,7 +276,7 @@ Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada ya
 - **Lambung dan rakit** menambah petak. Petak bebas, seret, dan tukar milik kita dipertahankan. Harus ada penopang, dan memindahkan selalu gratis.
 - **Paling besar: tiga lantai di atas air dan satu lantai di bawah air.**
 
-**Lantai bawah laut (palka).** Di versi sebelumnya saya menyusutkannya jadi satu ruangan. Itu kurang, jadi sekarang satu lantai penuh.
+**Lantai bawah laut (palka).** *Nama lama:* palka sekarang **Lambung**, dan akuarium, kamar bawah laut, serta ruang selam menjadi **Ruang laut** dan ruangan custom ([RULES.md](RULES.md), nama resmi). Di versi sebelumnya saya menyusutkannya jadi satu ruangan. Itu kurang, jadi sekarang satu lantai penuh.
 - Awalnya terendam dan gelap. Tobi memompanya kering, lalu dua tempat bisa diisi. Tempat ketiga terbuka setelah lambung dipanjangkan.
 - Isinya: akuarium, kamar bawah laut, ruang pengawetan, gudang, atau ruang selam.
 - Jendela bulat di lambung kita sudah pas menjadi jendelanya. Saat kamu turun, air dibuka seperti potongan sehingga dalam laut terlihat.

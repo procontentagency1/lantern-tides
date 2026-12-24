@@ -16,6 +16,7 @@
 5. **Tidak ada yang cuma pajangan.** Benda yang terlihat bisa dipakai atau menanggapi ([DESIGN.md](DESIGN.md) 1).
 6. **Tidak ada yang melayang.** Tiap bagian bertumpu, tergantung, atau terpasang pada sesuatu ([ART.md](ART.md)).
 7. **Indah dulu, baru beragam. Mutu sebelum kecepatan.**
+8. **Sikap kita:** seolah kita pembuat Stardew sendiri yang membuat versi berikutnya. Kelemahannya diperbaiki, kekuatannya dibawa lebih jauh, tetap intuitif, dan tidak pernah membanjiri pemain (Ardy, 24 Desember 2026).
 
 ## B. Kedalaman
 
@@ -45,11 +46,25 @@ Rinciannya di [CLARITY.md](CLARITY.md).
 2. **Mudah bukan berarti sedikit isi.** Stardew mudah karena nama yang dikenal, datang satu per satu, dan tiap barang jelas asal dan gunanya.
 3. **Jelaskan dulu sebelum menghapus.** Sering yang membingungkan dokumennya, bukan rancangannya.
 4. **Satu kalender untuk musim semi pertama** ([BACKBONE.md](BACKBONE.md) 2). Yang ingin muncul di sana masuk kalender itu dulu.
-5. **Satu kata, satu arti.** *Pasang* berarti air surut atau tinggi, tidak dipakai untuk hal lain.
+5. **Satu kata, satu arti, satu tempat, satu nama.** *Pasang* berarti air surut atau tinggi. Nama resmi ada di bawah; nama lama di dokumen berarti yang sama.
 6. **Tidak ada yang tersembunyi.** Tidak ada keberuntungan tersembunyi, dan tiap perubahan harga terlihat (bagian F).
 7. **Dua gerakan untuk semuanya:** seret untuk menaruh, ketuk untuk memakai ([BUILDINGS.md](BUILDINGS.md) 9).
 8. **Tiap kartu barang menyebut asalnya, gunanya, dan tempat mendapatkannya.**
 9. **Hal yang rumit datang saat dibutuhkan.** Contohnya, tenaga kincir yang terbagi baru terasa di tingkat 3.
+
+### Nama resmi
+
+| Nama | Artinya | Nama lama yang berarti sama |
+|---|---|---|
+| **Kincir** | Satu bangunan di bawah rakit yang menggerakkan pompa, rantai, dan batu giling | Kincir angin, kincir air |
+| **Bawah rakit** | Bagian bawah rakit yang terbuka ke laut | – |
+| **Lambung** | Lantai sejuk dan gelap di dalam kapal: peti, rak, pengiriman | Palka, ruang pengawetan, gudang |
+| **Ruang laut** | Lantai paling bawah, jendela besar dan kolam ikan | Ruang kaca, akuarium, kamar bawah laut, ruang selam |
+| **Teacup** | Kapal selam kecil milik Kakek, diperbaiki Tobi | – |
+| **Gua Dalam** | Gua 20 lantai, berjalan kaki | Tambang |
+| **The Deep** | Penyelaman tanpa dasar dengan Teacup. Bukan bagian rumah | Lantai 21–30 |
+| **Kartu jalan** | Profesi yang dipilih di Beacon Guild, ganti tiap musim | Kartu cara hidup |
+| **Pasang** | Air surut atau air tinggi | "Pasang hari ini" sebagai keberuntungan, sudah dihapus |
 
 ## D. Bangunan dan upgrade
 

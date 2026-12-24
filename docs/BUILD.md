@@ -370,13 +370,13 @@ Usul Ardy, dan **ini kemungkinan pembeda kita yang paling kuat**: rumah yang seb
 
 **2. Lambung (sekitar hari 20).** Turun tangga dari geladak. Sejuk dan gelap: panci, peti, rak keju, jamur, dan ruang mesin yang poros kincirnya terlihat berputar. Barang dari rakit masuk lewat lubang bulat di dindingnya.
 
-**3. Ruang kaca (musim panas), yang paling diinginkan.** Lantai paling bawah, dengan jendela besar ke laut:
+**3. Ruang laut (musim panas), yang paling diinginkan.** Dulu di sini disebut ruang kaca; namanya satu sekarang ([BUILDINGS.md](BUILDINGS.md) 5). Lantai paling bawah, dengan jendela besar ke laut:
 
 - **Pemandangannya bergantung pada tempat kamu berlabuh.** Lantern Harbor: kaki dermaga dan ikan kecil. Shell Islet: karang. Laut lepas pada malam hari: yang besar lewat pelan-pelan. Jadi berlayar mengubah ruang tamumu.
 - **Kolam di lantai:** lubang yang airnya naik setinggi lantai. Memancing dari dalam rumah saat hujan, dan kadang ada yang muncul untuk menyapa.
 - **Taman di balik kaca:** karang, bunga laut, dan lampu yang kamu susun sendiri. Ikan yang datang mengikuti apa yang kamu tanam.
 - **Lampu dan ketukan:** nyalakan lampu, ikan malam mendekat. Ketuk kacanya pelan, dan yang penasaran datang.
-- Boleh menjadi apa saja: kamar tidur, tempat makan, perpustakaan.
+- Mau kamar tidur atau tempat makan di samping ikan? Itu **ruangan custom di bawah air** ([BUILDINGS.md](BUILDINGS.md) 2), bukan tempat keempat.
 
 **Aturannya tetap cozy:** kacanya tidak pecah, tidak pernah bocor, tidak ada yang menyeramkan.
 

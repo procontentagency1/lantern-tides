@@ -59,16 +59,16 @@ Ternyata harga ikan di game sudah dikerjakan dengan baik: Marisol mengatakannya 
 
 **Selera pelabuhan cukup satu papan di tiap dermaga**, misalnya *"Breakwater wants: smoked fish"*, mirip papan permintaan di Stardew ([BUILDINGS.md](BUILDINGS.md), Kedai).
 
-### 3.5 Banyak tempat di bawah air ❓
+### 3.5 Tempat di bawah air ✔ diputuskan
 
-Lambung, ruang laut, bawah rakit, ruangan custom di bawah air, dok kapal selam, dan The Deep.
+Masalahnya ternyata nama, bukan jumlah: lambung juga disebut palka, dan ruang laut juga disebut ruang kaca, akuarium, dan kamar bawah laut. **Disetujui Ardy, 24 Desember 2026:** tiga tempat, satu nama masing-masing, dan berbeda dari rupanya.
 
-**Usul:** di rumah cukup tiga tempat, yang **berbeda dari rupanya**:
-- **Lambung**, gelap dan berisi peti.
-- **Ruang laut**, berjendela besar. Dok kapal selam ada di sini.
-- **Bawah rakit**, terbuka ke laut, dengan tali kelp.
-
-Ruangan custom di bawah air tetap boleh, karena itu kotak kosong milik pemain. **The Deep bukan bagian rumah**: ia tempat yang dituju, seperti gua (disetujui Ardy, 24 Desember 2026). Rumah kedua di bawah air masuk Kotak ide ([SYSTEMS.md](SYSTEMS.md)).
+- **Bawah rakit:** terbuka ke laut, tempat kerja. Kelp, kerang, kincir, jaring, rantai.
+- **Lambung:** sejuk dan gelap, dengan peti, rak, dan poros kincir.
+- **Ruang laut:** terang, dengan jendela besar dan kolam ikan.
+- Ruangan custom di bawah air tetap boleh, karena itu ruangan pemain sendiri.
+- **The Deep bukan bagian rumah**, tetapi tempat yang dituju seperti gua. Rumah kedua di bawah air masuk Kotak ide ([SYSTEMS.md](SYSTEMS.md)).
+- **Tempat Teacup ❓:** Ardy menyetujui usul "ditambat di bawah rakit". Sesudah itu ditemukan rencana lama yang lebih baik: Teacup **digantung di bawah kapal dan diturunkan dari lambung** ([DESIGN.md](DESIGN.md) 4, "Di atas dan di bawah air"). Menunggu pilihan Ardy.
 
 ### 3.6 Jalan turun di gua terlalu halus ❓
 

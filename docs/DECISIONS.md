@@ -8,6 +8,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Rencana lama | Artinya dulu | Sekarang | Kenapa |
 |---|---|---|---|
+| **Nama ganda untuk tempat yang sama:** palka, ruang kaca, akuarium, kamar bawah laut, ruang selam, kincir angin, kincir air | Dokumen dari waktu yang berbeda memberi nama yang berbeda | **Satu nama** tiap tempat ([RULES.md](RULES.md), nama resmi) | Pembaca mengira ada tujuh tempat, padahal tiga |
 | **Cabang keahlian di tingkat 5** ([SYSTEMS.md](SYSTEMS.md) 4, [VARIETY.md](VARIETY.md) 3) | Pilih satu dari dua keunggulan, misalnya Tiller atau Rancher | **Dihapus.** Kartu jalan di Beacon Guild menjadi profesinya | Isinya sama dengan kartu jalan |
 | **"Pasang hari ini" sebagai keberuntungan** ([SYSTEMS.md](SYSTEMS.md) 9) | Tiap pagi laut tenang, murah hati, atau ramai, dan itu diam-diam mengubah hasil hari | **Diganti** oleh air surut atau tinggi yang terlihat ([SEASONS.md](SEASONS.md) 3) | Tidak terlihat, dan kata *pasang* dipakai untuk dua hal |
 | **Hari-hari musim semi pertama yang tersebar** di banyak dokumen | Tiap sistem memilih harinya sendiri: kabut 16, angin 12, rumah hewan 14, lambung 19, kedai 22 | **Diganti** oleh satu kalender ([BACKBONE.md](BACKBONE.md) 2) | Empat belas hal baru dalam lima belas hari |
@@ -31,6 +32,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Keputusan | Alasan |
 |---|---|
+| **Tiga tempat bawah air, satu nama masing-masing:** bawah rakit, lambung, ruang laut. Ruangan custom bawah air tetap boleh. Sikap kita: pembuat Stardew yang membuat versi berikutnya, intuitif dan tidak membanjiri ([RULES.md](RULES.md) A8) | Ardy, 24 Desember 2026: "Alhamdulillah saya setuju" |
 | **Semua aturan game di satu dokumen, [RULES.md](RULES.md).** Aturan kedalaman pindah dari DESIGN 1b ke sana | Ardy, 24 Desember 2026: dokumen rapi untuk aturan game, tidak tercecer |
 | **Tiap batas harga ditunjukkan seperti harga ikan sekarang;** selera pelabuhan cukup satu papan di tiap dermaga ([CLARITY.md](CLARITY.md) 3.4) | Ardy, 24 Desember 2026: "Setuju" |
 | **Kartu jalan tetap sebagai profesi; cabang keahlian di tingkat 5 dihapus;** kartu dan keahlian di satu halaman "You"; impian terpisah, disarankan Guild sesuai kartu ([VARIETY.md](VARIETY.md) 3) | Ardy, 24 Desember 2026: "Setuju". Dua pilihan keunggulan yang mirip membingungkan |
