@@ -81,6 +81,21 @@ Sesudah tabel ini dibuat, isi yang sempat saya potong dikembalikan dan dijadwalk
 
 **Fokus kita, kata Ardy, 25 Desember 2026:** menaikkan skor akhir secara objektif dan jujur sampai menjadi next level Stardew yang sangat matang. Rencana boleh dirombak atau dibuang tanpa sayang, asal dijelaskan dulu.
 
+### Audit: kenapa belum next level, 25 Desember 2026
+
+Diminta Ardy sesudah cerita utama selesai. Diurutkan dari yang paling menahan. **Usul perbaikannya menunggu Ardy; belum ada di [ROADMAP.md](ROADMAP.md).**
+
+| | Kelemahan | Buktinya | Usul |
+|---|---|---|---|
+| 1 | **Nagihnya belum pernah dibuktikan, dan baru dinilai sangat terlambat** | Titik tinjau besar ada di akhir C, D1, D2: 23 rilis dari awal A. Tiga percobaan kecil tahap 0 dilewati. Beberapa rilis lama juga belum dinilai Ardy di HP ([HANDOFF.md](../HANDOFF.md)) | Sesudah A, Ardy memainkan tujuh hari dari pelayaran baru, tanpa sandbox |
+| 2 | **Warga masih dangkal, dan pendalamannya terlalu akhir** | Empat adegan hati di game. Kalimat dan adegan berikutnya baru di F, sesudah E, jadi musim semi dinilai tanpa kekuatan terbesar Stardew | Marisol, Tobi, Salma, dan Mira didalamkan di C: kalimat bersyarat dan adegan hati ke-4 |
+| 3 | **Tidak ada musik, dan tidak ada rilisnya** | Hanya disebut "dipoles" di L4. `js/sound.js` berisi suara, bukan lagu. Padahal cerita utama bergantung pada lagu Wayfin | Satu rilis musik di C: beberapa contoh pendek, Ardy yang memilih, karena AI tidak bisa mendengar |
+| 4 | **Rasa memukul di HP belum pernah dicoba** | Risiko terbesar menurut [CAVE.md](CAVE.md) sendiri. Percobaan 0b dilewati | Satu lantai gua (D1) di sandbox, sebelum C |
+| 5 | **Pemain santai hampir tidak melihat kota berubah** | `docs/calc/year2.js`: 1 dari 12 proyek kota di akhir tahun kedua, sedangkan pemain biasa 11 | Tiga proyek pertama dibuat kecil, supaya terjangkau di tahun pertama |
+| 6 | **Belum ada satu orang pun selain Ardy yang mencobanya** | Uji pemain baru ada di rencana, orangnya belum ada | Satu teman yang suka Stardew, lima menit, di akhir A |
+
+**Yang tidak lagi menjadi kelemahan rencana:** cerita utama, hubungan antarkegiatan, dan jadwal hal baru. **Di game sekarang,** pemain tiruan gaya Cook membeli barang besar terakhirnya di hari 13 dan memegang 11.901 koin di hari 28 (`tests/play.js`, 28 hari). Rencana sudah menjawabnya, tetapi baru terasa sesudah B dan C dibangun.
+
 ## 2. Yang kita pelajari dari Stardew
 
 ### Apa yang sebenarnya membuat nagih

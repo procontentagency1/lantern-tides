@@ -58,10 +58,10 @@ Seperti Stardew, tiap orang adalah pekerjaan yang sudah kamu kenal ([RULES.md](R
 
 ## Urutan membangunnya
 
-**Tiga percobaan kecil dulu:** menata kebun dengan Kincir, tiga malam dengan sesuatu yang hampir selesai, dan satu lantai gua. Kalau itu seru, barulah dua belas tahap sampai versi 1 ([ROADMAP.md](ROADMAP.md)). Titik tinjau terbesar: musim semi pertama harus nagih dulu, baru lanjut.
+**Dua belas tahap sampai versi 1,** dan tiap tahap naik ke game live untuk kamu coba dulu ([ROADMAP.md](ROADMAP.md)). Titik tinjau terbesar: musim semi pertama harus nagih dulu, baru lanjut.
 
 ## Yang masih terbuka
 
-- Isi The Deep, dan kalender musim gugur serta dingin.
+- Isi The Deep, dan kalender musim gugur serta dingin (kami yang menulis, lalu melaporkan).
 - Romansa dan hidup sesudah menikah ([VARIETY.md](VARIETY.md)).
 - Semua wilayah selain empat yang sudah ada **belum digambar**.
