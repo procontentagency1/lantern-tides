@@ -1615,7 +1615,22 @@ Cabang dan commit, hasil `node lab/flow.test.js` apa adanya, gambar di 860x360, 
 | Yang baru di rakit | **Waktu:** kapan tuas ditarik mengubah hasilnya | **Lingkaran:** kebun memberi makan hewan, hewan menyuburkan kebun | **Keragaman:** masakan yang berbeda dibayar lebih | **Penyaring dan pelayaran:** hanya mengambil yang dipesan, dan harus diantar |
 | Kerja tangannya | Menunggu saat yang tepat | Mengelus hewan | Mengganti masakan | Memilih pesanan dan berlayar |
 
-**Sama untuk keempatnya:** 900 koin, delapan driftwood dan dua good log. Yang kedua dari jenis yang sama seharga itu juga. Diajak sesudah pemain melakukan hal kecilnya: tali kelp yang pertama kali terangkat (Net), kandang yang berdiri (Trough), dua masakan berbeda (Long table), sepuluh barang terjual di kedai atau peti (Cargo boom). **Tidak dikunci:** sebelum itu pun mesinnya ada di baris, dengan harganya. Di baris Build keempatnya satu kelompok, `Ways to live`.
+**Tangan dulu, mesin kemudian** *(Ardy, 25 Desember 2026: "Jangan langsung dari awal terbuka otomatisasinya")*. Tiap mesin mengerjakan sesuatu yang sudah pernah dilakukan pemain dengan tangannya. **Yang membukanya adalah melakukannya tiga kali**, bukan nomor hari. Sebelum itu baris Build tidak menampilkannya; sesudah itu Tobi menawarkannya dengan satu kalimat, dan pemain tetap harus membelinya.
+
+| | Dengan tangan, sejak awal | Terbuka sesudah | Yang diambil alih mesin |
+|---|---|---|---|
+| **Trough** | Pegang satu hasil kebun, ketuk hewan yang sudah dielus. Ia makan dari tanganmu, dan paginya ada satu karung kompos. Bawa karungnya ke satu bak. Satu kali sehari tiap hewan | Tiga kali memberi makan | Memberi makan dan membagi kompos ke bak bawah. **Mengelus tetap dengan tangan** |
+| **Net** | Ketuk bayangan ikan di tepi rakit: serok kecil mengambil satu ikan. Paling banyak dua sehari | Tiga ikan diserok | Menunggu dan mengumpulkan. Memilih jamnya tetap pemain |
+| **Long table** | Sore hari seorang warga mampir. Beri satu masakan dari tas, dan ia membayar setengah lagi | Tiga tamu dijamu | Mengantar masakan, dan ada tiga kursi. Memilih menunya tetap pemain |
+| **Cargo boom** | Seorang warga meminta dua barang. Bawa sendiri dari tas, lalu berlayar mengantarnya | Tiga pesanan kecil diantar | Mengumpulkan dan mengangkat, enam sekaligus. Berlayar tetap pemain |
+
+1. **Cara tangan tidak pernah hilang.** Sesudah mesinnya berdiri, hewan tetap boleh diberi makan dari tangan; jatah dua kali makan tiap hewan dihitung bersama.
+2. **Tidak ada hukuman.** Hewan yang tidak diberi makan tetap sehat, tetap memberi hadiahnya kalau dielus, dan tidak sedih. Pakan hanya menambah.
+3. **Tidak ada halaman baru untuk belajar.** Gelembung kecil di atas hewan yang sudah dielus menunjukkan gambar radish, sampai pemain pernah memberi makan sekali.
+4. Rakit jadi dan mode tanpa batas menampilkan semua mesin. Yang sudah terbuka tersimpan; mesin yang sudah terbuka tidak pernah tertutup lagi.
+5. Kalimat Tobi: `You feed them by hand every day. I could build you a trough.`, `You keep reaching over the rail. A net would do it.`, `People keep coming to eat. They could use a table.`, `Two in a bag, four trips. I could build you a boom.`
+
+**Sama untuk keempatnya:** 900 koin, delapan driftwood dan dua good log. Yang kedua dari jenis yang sama seharga itu juga. Di baris Build keempatnya satu kelompok, `Ways to live`, yang baru muncul saat mesin pertama terbuka.
 
 **Aturan yang berlaku untuk semua:**
 1. Menaruh yang ketiga bukan galat. Kalimatnya: `The raft carries two of these. Which one rests in the shed?` dengan dua gambar untuk diketuk, dan `Neither`.
@@ -1648,11 +1663,11 @@ Cabang dan commit, hasil `node lab/flow.test.js` apa adanya, gambar di 860x360, 
 
 | Rilis | Isinya | Lulus kalau |
 |---|---|---|
-| **N1** | Net, tiga ikan, Fish stew, dan batas dua. Rakit jadi: *Angler* | Pemain menarik tuas dua kali sehari tanpa disuruh, sebab bayangan di jaring |
+| **N1** | Serok tangan, lalu Net, tiga ikan, Fish stew, dan batas dua. Rakit jadi: *Angler* | Pemain menarik tuas dua kali sehari tanpa disuruh, sebab bayangan di jaring |
 | **N2** | Rupa kapal **untuk Angler saja**, sebagai satu contoh. Ardy melihat gambarnya dulu | Dari jauh terbaca "nelayan", dan tidak lebih ramai dari sebelumnya |
-| **N3** | Trough dan kompos. Rakit jadi: *Grower*, *Grower and Angler* | Lingkarannya terlihat dalam satu malam, tanpa membaca |
-| **N4** | Long table. Rakit jadi: *Cook*, *Cook and Angler*, *Cook and Grower* | Pemain mengganti tanaman supaya masakannya berbeda |
-| **N5** | Cargo boom dan pesanan. Rakit jadi: *Trader*, dan tiga campurannya | Pemain memilih pesanan menurut rakitnya, atau mengubah rakitnya demi pesanan |
+| **N3** | Memberi makan dari tangan dan kompos, lalu Trough. Rakit jadi: *Grower*, *Grower and Angler* | Lingkarannya terlihat dalam satu malam, tanpa membaca |
+| **N4** | Menjamu satu tamu, lalu Long table. Rakit jadi: *Cook*, *Cook and Angler*, *Cook and Grower* | Pemain mengganti tanaman supaya masakannya berbeda |
+| **N5** | Pesanan kecil dari tas, lalu Cargo boom. Rakit jadi: *Trader*, dan tiga campurannya | Pemain memilih pesanan menurut rakitnya, atau mengubah rakitnya demi pesanan |
 | **N6** | Rupa kapal untuk tiga lainnya dan semua campuran | Sepuluh gambar kecil, dan orang bisa mencocokkan delapan dengan namanya |
 
 Tiap rilis diperiksa sebelum yang berikutnya. N3 boleh dimulai sambil menunggu Ardy melihat N2.
@@ -1681,6 +1696,11 @@ Tiap rilis diperiksa sebelum yang berikutnya. N3 boleh dimulai sambil menunggu A
 | N3b | Sama, satu hewan dielus | Dua karung, satu gandum tersisa |
 | N3c | Karung dengan talang berair di sampingnya, dua bak kosong pupuk | Dua bak pertama dipupuk, karung ketiga ke tempat akhirnya |
 | N3d | Panen dari bak berpupuk, dengan tangan dan dengan tuas | Dua buah, pupuknya habis |
+| N3e | Rakit baru, belum pernah memberi makan | Trough tidak ada di baris; hari ke-100 pun tidak |
+| N3f | Memberi makan dari tangan tiga kali, lalu tutup dan buka lagi | Trough terbuka dan tetap terbuka; koin belum berkurang |
+| N3g | Hewan diberi makan sekali dari tangan, lalu ada tiga gandum di palung | Ia hanya makan satu lagi malam itu |
+| N3h | Tidak pernah diberi makan, dielus tiap hari | Hadiahnya sama seperti sekarang |
+| Nc | N3e dan N3f untuk Net, Long table, dan Cargo boom | Sama |
 | N4a | Tiga masakan berbeda | Tiga tamu, masing-masing 1,5 kali |
 | N4b | Tiga yang sama | 1,5 sekali, 1,1 dua kali |
 | N4c | Radish mentah menggelinding ke meja | Lewat, tidak diterima |
