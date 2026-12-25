@@ -148,6 +148,7 @@ Prompts Ardy can paste into any AI:
 
 ## How Ardy works
 
+- **Is a person without our context. Read "How to report to Ardy" in `AGENTS.md` before writing to them** (25 December 2026).
 - Writes casual Indonesian, often from the phone, often with a screenshot. Several short messages can belong to one thought.
 - Looks closely. Has caught a neck, a shoulder, a nodding head, and leaves that grew from nothing. Look for such things first: does every part join something? Does it move like a body?
 - **Every stage goes live, then waits until Ardy has played it and says "mulai"** (25 December 2026). Within a stage: no questions.
