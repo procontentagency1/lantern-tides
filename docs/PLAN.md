@@ -804,6 +804,7 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 - **Juga:** kandang Puffhen 250 koin dan 6 kayu; Cook satu porsi tambahan sehari; Grower mendapat malam berkilau kedua tiap tujuh hari, dan tiap bak yang berkilau memberi dua moondew.
 - **Tidak boleh berubah:** harga jual, benih, ikan, dan simpanan lama.
 - **Tes:** `tests/garden.test.js`, `tests/hen.test.js`, dan `node tests/play.js 28` sebelum dan sesudah.
+- **Hasil simulasi 28 hari (koin per hari, rata-rata tiga permainan):** Grower 433, Cook 519, Angler 545 (sebelumnya 428, 592, 565). Cook sudah di tengah. Grower masih sekitar seperlima di bawah Angler: di simulasi ia tidak memancing sejak hari pertama, jadi selisihnya bukan hanya dari kartunya.
 - **Dibanding Stardew:** di Stardew harga tidak pernah turun, jadi satu tanaman terbaik ditanam terus. Di sini mencampur selalu lebih untung, dan batasnya tertulis di label harga sehingga tidak perlu ditebak.
 
 ### A4. Kapal yang terbaca 🔨

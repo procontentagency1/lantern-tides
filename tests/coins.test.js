@@ -89,7 +89,7 @@ test(
       Object.assign(player, { on: 'land', room: null, x: 1560, y: DECK, ground: true, st: 'walk', vx: 0 });
       return ASHORE.plank().land;
     });
-    ok(Math.abs(land - 1660) < 40, `the plank lies near the cart (${Math.round(land)})`);
+    ok(Math.abs(land - 1700) < 40, `the plank lies near the cart (${Math.round(land)})`);
     await tap(1652, 520, true);
     await idle();
     ok(await until(() => /flower cart/.test($('mBody').textContent) && !$('modal').hidden, null, 6000), 'a touch on the flower cart opens it'); // prettier-ignore

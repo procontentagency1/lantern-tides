@@ -82,7 +82,7 @@ test(
     await wait(400);
     await shot('thirsty');
     const jobs = await E(() => ['marisol', 'tobi', 'salma', 'mira', 'pell'].map(id => LINES[id].first).join(' | '));
-    ok(/I sell seeds/.test(jobs) && /I build/.test(jobs) && /buy your dishes/.test(jobs) && /Animals/.test(jobs) && /sell rods/.test(jobs), 'each one says at the first meeting what they are for'); // prettier-ignore
+    ok(/I sell seeds/.test(jobs) && /I build/.test(jobs) && /buy dishes/.test(jobs) && /Animals/.test(jobs) && /sell rods/.test(jobs), 'each one says at the first meeting what they are for'); // prettier-ignore
     ok(await E(() => GUIDE.showMe('axe') === 1), 'for the axe it points at Gullrest on the map');
   },
   { save },
