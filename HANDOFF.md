@@ -6,6 +6,7 @@
 
 ## Now
 
+- **25 December 2026: days only invite, they never lock an upgrade** (Ardy agreed; `docs/RULES.md`, D11; what opens each thing: `docs/BACKBONE.md` 2; counted in `docs/ECONOMY.md` 7: no price changes). **A6, the small release for the live game, has its sheet and is ready to build** (`docs/PLAN.md`, "A6"; logic only, Sonnet). The raft toy still locks by day on purpose: Ardy wants its design left alone until its audit is discussed.
 - **25 December 2026: A7, a mailbox that is useful** (Ardy asked for it after stage A; `docs/PLAN.md`, "A7"). Built (`js/post.js`, `js/postbag.js`, `tests/post.test.js`; sandbox "A full mailbox"). Next: the check, then `main`, then A6 (days never lock an upgrade).
 - **25 December 2026: stage A is live, whole** (A0 to A5; checked release by release by the audit conversation; the whole suite and `node tests/play.js 28` passed). Now it waits: Ardy tries it on the phone, and stage B starts only when Ardy says so.
 - **25 December 2026: stage B waits for one thing more.** Ardy found placing, arranging, and upgrading in the raft toy confusing; the sheet of stage B had the same gaps (`docs/PLAN.md`, "Menaruh, menata, dan meningkatkan"). The new way is tried in `lab/flow.html` first; once Ardy likes it, it goes into the sheet and the mark 🟡 there is removed.

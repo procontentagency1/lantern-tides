@@ -38,6 +38,16 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 **Yang sering dikira lama, padahal tetap berlaku:** Refit dengan pilihan A atau B, ruangan custom dengan lima tambahannya, Kincir dengan tenaga yang dibagi, dan lima toko.
 
+## 25 Desember 2026: hari hanya mengundang
+
+| Keputusan | Kenapa |
+|---|---|
+| **Hari hanya mengundang, tidak pernah mengunci upgrade.** Yang membuka: uang, bahan, tingkat sebelumnya, kemampuan, atau cerita. Berlaku untuk rencana dan game live. **Mainan rakit menyusul:** Ardy minta desainnya jangan diubah dulu | Ardy: "Setuju." Ia terus menemui upgrade yang tertahan nomor hari, dan Stardew hampir tidak punya kunci seperti itu |
+| Harga tidak berubah | Dihitung: uang dan bahan yang menahan laju, bukan hari ([ECONOMY.md](ECONOMY.md) 7) |
+| Bram menjual besi sesudah suar kedua, perak dan permata sesudah suar ketiga *(diputuskan Claude)* | Tanpa itu tingkat 5 bisa terbeli di hari 36 |
+| Kartu jalan terbuka sesudah tiga tempat terisi di halaman suar yang baru, dan paling lambat hari 14 *(diputuskan Claude)* | Kalau hanya halaman pertama, ia muncul di hari 4 atau 5, terlalu dini. Hari 14 menjaga yang santai dan simpanan lama |
+| Meja lipat terbuka sesudah dua halaman suar penuh *(diputuskan Claude)* | Kedai di hari ketiga akan menumpuk di minggu belajar |
+
 ## 25 Desember 2026: mainan percobaan `lab/flow.html`
 
 Keputusan model saat membangun ulang mainan atas permintaan Ardy. Hanya berlaku di mainan, bukan di game.

@@ -270,3 +270,33 @@ Seluruhnya 400.000 koin. Sesudah hari 168 pemain biasa butuh sekitar 117 hari la
 - **Kenapa isi tiga, bukan lima:** dengan lima, pemain rajin mendapat 16% lebih banyak di minggu ketiga dan uangnya menganggur 5,5 hari.
 - **Ini batas atas.** Tambahannya ditumpuk di atas olahan bengkel yang sudah dihitung, jadi yang sebenarnya lebih kecil.
 - **Belum dihitung:** biaya kesempatan, yaitu panen yang tadinya untuk memasak atau hadiah, dan gabungannya dengan bintang.
+
+## 7. Dihitung: upgrade tanpa kunci hari
+
+Ardy, 25 Desember 2026: hari hanya mengundang, tidak pernah mengunci upgrade. Pertanyaannya: apakah pemain rajin lalu membuka semuanya terlalu cepat?
+
+**Rencana dua tahun,** `node docs/calc/unlocks.js`. Tiga cara membeli dengan harga yang sama:
+
+| Pemain biasa | Menunggu harinya | Termurah lebih dulu | Mengejar uang |
+|---|---|---|---|
+| Terbeli sampai hari 14 / 28 | 8 / 20 | 11 / 22 | 6 / 13 |
+| Koin sehari, hari 28 | 1.014 | 816 | 1.052 |
+| Setahun pertama | 107 ribu | 99 ribu | 107 ribu |
+| Tingkat 5 pertama | hari 88 | hari 84 | hari 63 |
+| Uang menganggur paling lama, tahun kedua | 3,8 hari | 3,8 hari | 3,6 hari |
+
+- **Harga tidak perlu diubah.** Yang menahan laju ternyata uang, bahan, dan satu pekerjaan semalam, bukan nomor hari. Santai dan rajin memberi gambaran yang sama.
+- **Yang berubah satu:** perak di Bram. Selama ia menjualnya sejak awal, yang mengejar uang membeli tingkat 5 di hari 36 sampai 39. Sesudah suar ketiga: hari 63.
+- **Pemain rajin** tetap punya uang menganggur 14 sampai 16 hari di akhir tahun kedua. Itu sudah ada sebelumnya (bagian 5), dan bukan karena aturan ini.
+
+**Game live,** `node tests/play.js 28` di salinan tanpa kunci hari, satu permainan tiap gaya. Koin sehari rata-rata selama 28 hari:
+
+| | Grower | Angler | Cook | Trader | Santai |
+|---|---|---|---|---|---|
+| Sekarang | 395 | 545 | 569 | 506 | 298 |
+| Tanpa kunci hari | 433 | 544 | 587 | 523 | 324 |
+
+- Yang paling terbantu Grower dan santai, sekitar 9%. Keduanya memang paling belakang. Puffhen datang di hari 6 sampai 10, dulu 9 atau 10.
+- **Kartu jalan tidak boleh hanya menunggu halaman pertama:** ia lalu muncul di hari 4 atau 5, sebelum pemain tahu apa yang ia suka. Dengan tiga tempat terisi: hari 7 atau 8.
+
+**Belum terbukti:** satu permainan tiap gaya bisa berbeda beberapa persen karena nasib. Pendapatan sesudah hari 28 perkiraan. Apakah pilihannya terasa terlalu banyak sekaligus hanya bisa dijawab pemain sungguhan.

@@ -1272,7 +1272,7 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 
 #### B4b. Masuk game biasa
 
-**Hari ditawarkan** ([BACKBONE.md](BACKBONE.md) 2; yang punya uang boleh lebih awal kecuali disebut):
+**Hari diundang, bukan hari dibuka** ([BACKBONE.md](BACKBONE.md) 2; sejak rakit utuh semuanya sudah bisa dibeli, dan yang belum bisa menyebut apa yang kurang):
 
 | Hari | Yang muncul | Lewat |
 |---|---|---|
@@ -1280,7 +1280,7 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 | 8 | Kincir 1 dengan satu tong dan tiga talang | Tobi |
 | Sesudah Kincir 1 | Papan lantai atas dan tangga | Laci, tanpa pengumuman |
 | 11 | Tali kelp dan tali kerang | Laci, tab Below |
-| Sesudah tiga pagi dengan Kincir 1 | Kincir 2 dengan rantai | Tobi |
+| Sesudah Kincir 1 menyiram satu panen | Kincir 2 dengan rantai | Tobi |
 | 31 | Gubuk | Tobi |
 
 **Harga:**
@@ -1378,6 +1378,51 @@ Setelah 2a++, sebelum 2b. Pemain hampir tidak melihat bedanya.
 **Dibangun 25 Desember 2026:** `tests/gangplank.test.js` (T1 sampai T3 dan T6) dan `tests/ashore.test.js` (T4, T5). Jarak kapal boleh merapat sengaja tidak diubah, supaya kapal di simpanan lama tidak bergeser; hanya titiannya yang menjulur lebih jauh ke dermaga. Gambarnya dari pemeriksa (`gangplank.webp`), bukan cat ulang pembangun.
 
 **Gambar titiannya sudah jadi dan dipakai apa adanya**, tidak dilukis ulang; yang dibangun hanya ketukannya. Bahan contohnya ada di patch yang sama dengan A4. Di contoh, titian baru sudah dicoba dengan satu ketukan dan bekerja; pembagian dengan kemudi **belum** dibuat.
+
+### A6. Upgrade tanpa menunggu hari 🔨 siap dibangun
+
+*(Ardy, 25 Desember 2026, menyetujui: hari hanya mengundang, tidak pernah mengunci upgrade. Rilis kecil, menyusul tahap A. **Seluruhnya logika dan tes, dibuat Sonnet.** Tidak ada gambar atau tombol baru.)*
+
+**Mulai dari Stardew:** kandang di Robin dan alat di Clint terbuka sejak awal, cukup uang dan bahan. Kita harus setara. Yang bisa melebihi: tiap baris yang belum bisa dibeli menyebut persis apa yang kurang. Yang bisa di bawah: dua tawaran baru di Tobi pada pagi yang sama terasa ramai.
+
+| Bagian | Sekarang | Menjadi |
+|---|---|---|
+| **Kandang Puffhen** (`js/hen.js`, `FROM`) | Rakit utuh dan hari 8 | Rakit utuh. `FROM` dihapus |
+| **Penyiram lebar** (`js/raft.js`, `jobs`) | Rakit utuh dan hari 6 | Rakit utuh |
+| **Kartu jalan** (`js/beacon.js`, `PATH_FROM`) | Halaman pertama dan hari 14 | Halaman pertama, **dan salah satu:** tiga tempat terisi di Garden, Sea, dan Harbor bersama-sama; atau hari 14 |
+
+**Yang dilihat pemain:** pagi sesudah Tobi menyelesaikan rakit, di bengkelnya sudah ada kandang dan penyiram. Urutannya: penyiram, kandang, oven, seperti sekarang. Yang belum mampu dibeli tetap terlihat, tombolnya pucat, dan yang kurang ditulis di sana. Halaman Tobi sudah begitu (`js/day.js`), jadi tidak perlu diubah.
+
+**Kalimat baru, hanya satu.** Selama halaman pertama sudah penuh tetapi kartunya belum terbuka, halaman Guild menulis: `Three places filled, and the Guild writes you a card.` dengan hitungan `1/3`. Bukan pesan melayang, dan bukan di ★.
+
+**Yang tidak boleh berubah:**
+1. Kartu yang sudah dipilih, dan kapan ia boleh diganti (tiap musim).
+2. Semua harga dan bahan. Oven, yang memang tidak dikunci hari.
+3. Pasar tiap tujuh hari, lomba, kunjungan Ondo, joran di hari 2, dan surat serta cerita hari 2 sampai 4.
+4. ★ tetap satu ajakan pada satu waktu: kandang baru diajak kalau uang dan kayunya sudah cukup, seperti sekarang.
+5. **Mainan di `lab/`.** Tidak disentuh.
+
+**Kasus tes, dibuat gagal dulu:**
+
+| Kode | Keadaan | Yang harus terjadi | Di mana |
+|---|---|---|---|
+| H1 | Rakit utuh, hari 4 | Tobi menawarkan kandang dan penyiram | `tests/hen.test.js`, `tests/raft.test.js` |
+| H2 | Rakit belum utuh, hari 20 | Tidak menawarkan keduanya | sama |
+| H3 | Uang 100, kayu 0, hari 4 | Kandang terlihat, tidak bisa ditekan, dan menyebut yang kurang | `tests/hen.test.js` |
+| H4 | Beli kandang di hari 4, tidur | Kandang berdiri paginya, Mira menjual Puffhen, telur pertama seperti biasa | sama |
+| H5 | Halaman pertama penuh, dua tempat terisi, hari 7 | Kartu belum terbuka, halaman menulis 2/3 | `tests/beacon.test.js` |
+| H6 | Tempat ketiga diisi di hari 7 | Kartu terbuka saat itu juga | sama |
+| H7 | Halaman pertama penuh, tidak ada tempat terisi, hari 14 | Kartu terbuka | sama |
+| H8 | Simpanan lama: kartu sudah dipilih; dan hari 15 belum memilih | Kartunya tetap; yang belum tetap boleh memilih | sama |
+| H9 | Hari 20, halaman pertama belum penuh | Kartu belum terbuka | sama |
+
+Tes lama "from day 8 Tobi offers a coop", "and not before", dan "no path before the fourteenth day" diganti oleh kasus di atas, bukan dilonggarkan. Ketiganya memang memeriksa aturan yang sekarang dihapus.
+
+**Sebelum naik:** `node tests/run.js changed`, lalu seluruh tes dan `node tests/play.js 28`, sebab ini mengubah jalannya minggu pertama. **Yang diharapkan** ([ECONOMY.md](ECONOMY.md) 7): Puffhen di hari 6 sampai 10, kartu jalan di hari 7 sampai 14, koin sehari paling banyak sekitar 15% di atas sekarang untuk gaya mana pun. Kalau lebih, kirim angkanya ke pemeriksa, jangan ubah harga.
+
+**Dokumen di commit yang sama:** `CHANGELOG.md`, [CODE.md](CODE.md) kalau ia menyebut hari-hari itu, [HANDOFF.md](../HANDOFF.md), adegan sandbox "A house for a Puffhen" kalau kalimatnya menyebut hari, dan tanda di [ROADMAP.md](ROADMAP.md) 4.
+
+**Untuk pemeriksa:** cabang dan commit, hasil tes apa adanya, tabel `node tests/play.js 28` sebelum dan sesudah, dan dua gambar di HP dan HP kecil: halaman Tobi di pagi pertama rakit utuh dengan uang kurang, dan halaman Guild dengan 1/3.
 
 ### A7. Kotak surat yang berguna ✅ dibangun, menunggu diperiksa
 
