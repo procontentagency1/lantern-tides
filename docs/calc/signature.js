@@ -3,8 +3,9 @@
 // Yang dihitung hanya tambahan sehari dari mesinnya, di atas rakit yang sama. Pemainnya santai: menarik tuas sekali atau dua kali sehari.
 const FLOW = require('../../lab/flow.js');
 const V = { ...FLOW.VALUE, golden: 185, pancakes: 125, stew: 170, bream: 40, eel: 60, ribbon: 55 };
-const PRICE = 900,
-  PLACES = 2; // paling banyak dua mesin khas berdiri sekaligus
+// satu mesin sampai tingkat 3, dan yang kedua dari jenis yang sama, langsung setingkat. Paling banyak dua berdiri sekaligus
+const FULL = 300 + 500 + 700,
+  SECOND = 900;
 const DISHES = ['golden', 'chowder', 'pancakes', 'soup', 'custard'];
 V.custard = 70;
 /* n: berapa yang berdiri; also: mesin khas lain di rakit yang sama; keen: pemain yang memperhatikan */
@@ -39,7 +40,7 @@ for (const keen of [false, true]) {
       all.push({ n: a === b ? `${a}, dua` : `${a} + ${b}`, v, pure: a === b });
     }
   console.log(`\n${keen ? 'Pemain yang teliti' : 'Pemain santai'}: tambahan sehari di atas rakit ${base} koin`);
-  for (const x of all.sort((p, q) => q.v - p.v)) console.log('  ' + x.n.padEnd(18), Math.round(x.v), ' sehari', Math.round(base + x.v), ' balik modal', (((PRICE * PLACES) / x.v) | 0) + 1, 'hari');
+  for (const x of all.sort((p, q) => q.v - p.v)) console.log('  ' + x.n.padEnd(18), Math.round(x.v), ' sehari', Math.round(base + x.v), ' balik modal', Math.ceil((FULL + (x.pure ? SECOND : FULL)) / x.v), 'hari');
   const day = L => L.map(x => base + x.v),
     pure = day(all.filter(x => x.pure)),
     mix = day(all.filter(x => !x.pure));

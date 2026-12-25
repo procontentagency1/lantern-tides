@@ -209,6 +209,7 @@ const BOARD = (() => {
     goal,
     fresh,
     pay,
+    left,
     has,
     open,
     sent,
