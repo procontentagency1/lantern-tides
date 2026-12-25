@@ -1550,6 +1550,7 @@
     HAUL = 1.1;
   /* the towns of what is loaded, or already under way */
   const whereTo = () => [...new Set((W.trip ? W.trip.load : loaded().map(t => t.order)).map(o => o.to))].join(' and ');
+  const sailWord = () => (loaded().length > 1 ? 'Sail both over' : `Sail it to ${whereTo()}`);
   const loaded = () => W.things.filter(t => t.k === 'boom' && W.full(t));
   const MANY = { radish: 'radishes', potato: 'potatoes', sunflower: 'sunflowers', clam: 'clams', fig: 'figs', egg: 'eggs', eel: 'eels', stew: 'fish stews', chowder: 'clam chowders', soup: 'radish soups' };
   const some = want => Object.entries(want).map(([k, n]) => `${n} ${(n > 1 && MANY[k]) || called(k).toLowerCase()}`).join(' and '); // prettier-ignore
@@ -1681,7 +1682,7 @@
     e.load.filter(o => o.mat).forEach((o, i) => words.push({ s: '+1', k: MAT[o.mat], x: x + 8, y: y + 22 * (i + 1), t: 2.4 }));
     coin();
     tone(660, 0.5, 0.04, 'sine', 0.2);
-    note(`${brought(e)} +${fmt(e.sum)}${e.load.some(o => o.mat) ? `, and ${[...new Set(e.load.filter(o => o.mat).map(o => FLOW.MATS[o.mat].n.toLowerCase()))].join(' and ')}` : ''}.${loadedAny() ? ' New orders hang at the boom.' : ''}`);
+    note(`${e.load.length > 1 ? 'Both orders are delivered.' : brought(e)} +${fmt(e.sum)}${e.load.some(o => o.mat) ? `, and ${[...new Set(e.load.filter(o => o.mat).map(o => FLOW.MATS[o.mat].n.toLowerCase()))].join(' and ')}` : ''}.${loadedAny() ? ' New orders hang at the boom.' : ''}`);
     hud();
     keep();
   }
@@ -3637,7 +3638,7 @@
       ripe = (W.waiting() && !W.hooked()) || W.lifts(night_()); // the hook leaves the nets alone, so they still want the lever
     /* one large button for the one thing that waits: the tarp, the lever, or the night */
     main = W.stage || trial ? null : o?.done ? 'haul' : bare ? 'raft' : building ? (o ? 'sleep' : null) : ripe ? 'pull' : loaded().length && !W.trip ? 'cargo' : o || W.raft === 'tobi' || W.energy < 1 || (pace !== 'fast' && hour() > 20) ? 'sleep' : null;
-    $('lever').textContent = { haul: 'Pull off the tarp', raft: 'Tobi: make her whole', pull: 'Pull the lever', cargo: `Sail it to ${whereTo()}`, sleep: o || W.raft === 'tobi' ? 'Sleep: Tobi builds' : 'Go to bed' }[main] || '';
+    $('lever').textContent = { haul: 'Pull off the tarp', raft: 'Tobi: make her whole', pull: 'Pull the lever', cargo: sailWord(), sleep: o || W.raft === 'tobi' ? 'Sleep: Tobi builds' : 'Go to bed' }[main] || '';
     $('lever').style.display = main ? 'block' : 'none';
     const up = built().some(can);
     $('up').classList.toggle('ready', up);
@@ -3691,7 +3692,7 @@
       const L = t.order && !t.offers.includes(t.order) ? [t.order, ...t.offers.filter(o => JSON.stringify(o) !== JSON.stringify(t.order))].slice(0, 3) : t.offers;
       el.innerHTML = `<h2>Cargo boom ${dots('boom')}</h2><p>${W.trip ? 'She is under way. You can load the next order already.' : full ? 'Everything is in the net.' : t.order ? (l > 2 ? 'It takes only what is on its flag. All the rest rolls on.' : 'Load it from your bag, then sail it over.') : 'Pick an order. The boom takes only what they asked for, and you sail it over.'}</p>
         <div class="orders">${L.map(o => btn('order_:' + t.offers.findIndex(q => JSON.stringify(q) === JSON.stringify(o)), `<b>${o.to[0].toUpperCase() + o.to.slice(1)}</b><span class="want">${Object.entries(o.want).map(([k, n]) => `${img(k)}${n}<i>${called(k)}</i>`).join('')}</span><span class="pay">${img('coin')}${fmt(o.pay)}${o.mat ? `${img(MAT[o.mat])}1` : ''}</span><small>${way(o)}</small>`, `data-id="${t.id}" ${o === t.order ? 'class="go" aria-pressed="true"' : ''}`)).join('')}</div>
-        <div class="row">${full && !W.trip ? btn('cast', `Sail it to ${whereTo()}`, 'class="go"') : fits.length ? btn('load:' + t.id, `Load from the bag: ${fits.map(k => called(k).toLowerCase()).join(', ')}`, 'class="go"') : ''}${W.next('boom') ? btn('build:boom', 'Upgrade') : ''}${btn('close', 'Back')}</div>`; // prettier-ignore
+        <div class="row">${full && !W.trip ? btn('cast', sailWord(), 'class="go"') : fits.length ? btn('load:' + t.id, `Load from the bag: ${fits.map(k => called(k).toLowerCase()).join(', ')}`, 'class="go"') : ''}${W.next('boom') ? btn('build:boom', 'Upgrade') : ''}${btn('close', 'Back')}</div>`; // prettier-ignore
     } else if (name === 'small') {
       const o = W.small,
         img = k => `<canvas width="66" height="66" data-icon="${k}"></canvas>`,
@@ -4924,6 +4925,7 @@
     document.body.classList.toggle('inhold', aside > 0);
     document.body.classList.toggle('crowded', aside > 0 && wide - aside - lever < free + 98); // no room for the two zoom buttons between them
     $('lever').style.right = aside > 0 ? `${aside}px` : '';
+    $('note').style.right = lever && aside <= 0 ? `${Math.max(building ? 190 : 200, lever + 26)}px` : ''; // the words end before the button, however long it is
     document.body.classList.toggle('noting', now < noted);
     document.body.classList.toggle('tracing', !!traced && !building);
     document.body.classList.toggle('holding', building && !!(hand || sel || drag || grab?.mode === 'move'));
