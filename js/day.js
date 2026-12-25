@@ -222,7 +222,7 @@ const DAY = (() => {
     host.hit('pull', wx, F.y + 2);
     if (!quick && host.HERO.doing === 'pick') gain(b.c, n, p.x + p.dir * 17, F.y - 18, 1, 0.6);
     else gain(b.c, n, wx, F.y - 20, 1);
-    if (b.m) gain('dew', 1, wx + 16, F.y - 34, 1);
+    if (b.m) gain('dew', host.beacon.on('grower') ? 2 : 1, wx + 16, F.y - 34, 1);
     const book = (state.harvest ??= {}),
       row = (book[b.c] ??= [0, 0]);
     row[0] += n;

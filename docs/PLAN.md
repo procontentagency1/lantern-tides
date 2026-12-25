@@ -801,7 +801,7 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 
 - **Dilihat:** di kartu jual Marisol dan peti kirim, di bawah harga: "full price for N more today, then half". Sesudah habis: "enough of these today, so half price until tomorrow". Sama seperti ikan.
 - **Angka:** 12 per jenis hasil kebun sehari; ikan tetap 5 (8 sesudah halaman laut). Telur, custard, masakan, dan barang hanyut tidak dibatasi.
-- **Juga:** kandang Puffhen 250 koin dan 6 kayu; Cook satu porsi tambahan sehari; Grower mendapat malam berkilau kedua tiap tujuh hari.
+- **Juga:** kandang Puffhen 250 koin dan 6 kayu; Cook satu porsi tambahan sehari; Grower mendapat malam berkilau kedua tiap tujuh hari, dan tiap bak yang berkilau memberi dua moondew.
 - **Tidak boleh berubah:** harga jual, benih, ikan, dan simpanan lama.
 - **Tes:** `tests/garden.test.js`, `tests/hen.test.js`, dan `node tests/play.js 28` sebelum dan sesudah.
 - **Dibanding Stardew:** di Stardew harga tidak pernah turun, jadi satu tanaman terbaik ditanam terus. Di sini mencampur selalu lebih untung, dan batasnya tertulis di label harga sehingga tidak perlu ditebak.

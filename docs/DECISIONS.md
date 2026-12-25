@@ -356,3 +356,4 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 - **Batas 12 berlaku untuk tanaman kebun saja** (lobak sampai pearlberry), bukan telur, custard, masakan, atau barang hanyut. Yang membuat satu jawaban terbaik hanya tanaman.
 - **"Panen berkilau Grower dua kali lebih sering" dibuat sebagai malam kedua** tiap tujuh hari. Game sudah melipatgandakan peluang berkilau untuk Grower, jadi melipatgandakan peluang lagi hampir tidak terasa (diputuskan Claude).
+- **Bak Grower yang berkilau memberi dua moondew.** Simulasi menunjukkan Grower masih paling rendah sesudah malam kedua.
