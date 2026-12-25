@@ -148,6 +148,8 @@ const FLOW = (() => {
       gift: {}, // pieces that came with the wheel and are not set yet
       order: null, // Tobi's one job: { k, to, c, paid, need, done }. Done: he worked last night, and the tarp still hangs over it
       hutName: 'The hut',
+      layouts: [null, null, null], // arrangements he kept: { n: name, L: [[kind, column, floor], …] }
+      shed: [], // pieces that are his but stand nowhere now, whole, with their age and what is in them
       level: 0,
       parts: {},
       hook: false,
@@ -168,8 +170,11 @@ const FLOW = (() => {
     const boards = c => !!at('boards', c);
     const count = k => W.things.filter(t => t.k === k).length;
 
+    const owned = k => count(k) + W.shed.filter(t => t.k === k).length;
+
     /* may a thing of this kind stand here? Returns '' or why not. `self` is the thing being moved */
     function why(k, c, s, self) {
+      self ??= W.shed.find(t => t.k === k); // what waits in the shed is his already: no price, no limit
       const K = KINDS[k],
         w = width(k);
       if (W.raft !== 'whole') return 'First the wreck: clear it, and let Tobi make it whole.';
@@ -196,10 +201,10 @@ const FLOW = (() => {
       }
       if (self) return '';
       if (lock(k)) return lock(k);
-      if (K.max && count(k) >= K.max) return `Only ${K.max} of these.`;
-      if (W.level === 1 && k === 'gutter' && count('gutter') >= 3) return 'Level 1 has three gutters. Upgrade the wheel for more.';
-      if (W.level === 1 && k === 'tank' && count('tank') >= 1) return 'Level 1 fills one barrel. Upgrade the wheel for more.';
-      if (K.layer === 'under' && K.nights && count('kelp') + count('clam') >= ROPES) return `Six ropes is all the raft can hold.`;
+      if (K.max && owned(k) >= K.max) return `Only ${K.max} of these.`;
+      if (W.level === 1 && k === 'gutter' && owned('gutter') >= 3) return 'Level 1 has three gutters. Upgrade the wheel for more.';
+      if (W.level === 1 && k === 'tank' && owned('tank') >= 1) return 'Level 1 fills one barrel. Upgrade the wheel for more.';
+      if (K.layer === 'under' && K.nights && owned('kelp') + owned('clam') >= ROPES) return `Six ropes is all the raft can hold.`;
       return '';
     }
     /* what a kind still asks for, besides coins and a place; '' when it may be had */
@@ -221,6 +226,16 @@ const FLOW = (() => {
       const K = KINDS[k];
       if (K.layer === 'boards') s = 1;
       if (K.layer === 'under') s = 0;
+      /* what waits in the shed is his already, and comes out as it went in */
+      const old = W.shed.find(t => t.k === k);
+      if (old) {
+        const no = why(k, c, s, old);
+        if (no) return { no };
+        W.shed.splice(W.shed.indexOf(old), 1);
+        W.things.push(Object.assign(old, { c, s }));
+        water();
+        return { t: old, shed: true };
+      }
       const no = why(k, c, s);
       if (no) return { no };
       const gift = W.gift[k] > 0,
@@ -254,6 +269,15 @@ const FLOW = (() => {
       water();
       return { t };
     }
+    /* back into the shed, for Undo */
+    function shelve(old) {
+      const t = thing(old);
+      if (!t || (t.k === 'boards' && loaded(t))) return false;
+      W.things.splice(W.things.indexOf(t), 1);
+      W.shed.unshift(t);
+      water();
+      return true;
+    }
     /* put a removed thing back, for Undo */
     function restore(t) {
       if (thing(t) || why(t.k, t.c, t.s, t)) return false;
@@ -285,6 +309,106 @@ const FLOW = (() => {
       t.s = s;
       water();
       return {};
+    }
+
+    /* ---------- arrangements: only where things stand is kept. Whatever moves, moves whole; nothing is bought, sold, or emptied ---------- */
+    const layoutNo = () => (W.stage || W.guest ? 'Only on your own raft.' : W.raft !== 'whole' ? 'First the wreck: clear it, and let Tobi make it whole.' : W.order ? 'Tobi is at work. Tomorrow.' : '');
+    const NAME = n => String(n || '').replace(/[<>&"]/g, '').trim().slice(0, 18);
+    /* returns what stood in that place before, for Undo */
+    function keepLayout(i) {
+      const was = W.layouts[i];
+      W.layouts[i] = { n: was?.n || `Layout ${i + 1}`, L: W.things.map(t => [t.k, t.c, t.s]) };
+      return was;
+    }
+    const nameLayout = (i, n) => W.layouts[i] && (W.layouts[i].n = NAME(n) || `Layout ${i + 1}`);
+    /* what stands in a column now sends the goods that lay there into the bag */
+    function clearPiles(before) {
+      const gone = [];
+      for (const c of Object.keys(W.piles)) {
+        if (!at('floor', +c, 0) || before.has(+c)) continue;
+        gone.push([c, W.piles[c]]);
+        take(+c);
+      }
+      return gone;
+    }
+    /* a pile taken back out of the bag, for Undo; false when some of it has been used */
+    function unbag(p) {
+      const L = Object.entries(p.mix || {}),
+        all = L.reduce((a, [, q]) => a + q.n, 0) === p.n ? L.map(([k, q]) => [k, q.n, q.v]) : [[p.last || p.k, p.n, p.v]];
+      if (!W.bag || !all.every(([k, n, v]) => W.bag[k]?.n >= n && W.bag[k].v >= v)) return false;
+      for (const [k, n, v] of all) if (((W.bag[k].v -= v), !(W.bag[k].n -= n))) delete W.bag[k];
+      return true;
+    }
+    /* returns { no } or { missing: { kind: n }, places: [[kind, column, floor]], stored: n, undo } */
+    function useLayout(i) {
+      const plan = W.layouts[i];
+      if (!plan) return { no: 'Nothing is kept here yet.' };
+      if (layoutNo()) return { no: layoutNo() };
+      const was = { day: W.day, stand: W.things.map(t => [t.id, t.c, t.s]), shed: W.shed.map(t => t.id), dry: [] },
+        covered = new Set(W.things.filter(t => KINDS[t.k].layer === 'floor' && !t.s).flatMap(t => Array.from({ length: width(t.k) }, (_, q) => t.c + q)));
+      const all = [...W.things],
+        stays = t => KINDS[t.k].tobi || t.fixed,
+        free = [...all.filter(t => !stays(t)), ...W.shed];
+      W.things = [];
+      const stand = (t, c, s) => {
+        if (why(t.k, c, s, t)) return false;
+        W.things.push(Object.assign(t, { c, s }));
+        return true;
+      };
+      /* Tobi's buildings first: where the plan has them, or where they are, or as near to it as there is room */
+      const mine = all.filter(stays),
+        planned = t => plan.L.find(q => q[0] === t.k);
+      for (const t of [...mine.filter(planned), ...mine.filter(t => !planned(t))]) {
+        const c = planned(t)?.[1] ?? t.c;
+        const near = Array.from({ length: COLS }, (_, q) => q).sort((a, b) => Math.abs(a - c) - Math.abs(b - c));
+        if (!near.some(q => stand(t, q, 0))) W.things.push(t);
+      }
+      /* then every place of the plan, from the boards up, takes the nearest of its kind */
+      const RANK = { boards: 0, floor: 1, lane: 2, under: 3 },
+        places = plan.L.filter(q => KINDS[q[0]] && !KINDS[q[0]].tobi).sort((a, b) => RANK[KINDS[a[0]].layer] - RANK[KINDS[b[0]].layer]),
+        far = (t, q) => (W.shed.includes(t) ? 1e3 : Math.abs(t.c - q[1]) + 40 * Math.abs(t.s - q[2])),
+        pairs = places.flatMap((q, n) => free.filter(t => t.k === q[0]).map(t => ({ n, t, d: far(t, q) }))).sort((a, b) => a.d - b.d),
+        took = new Map(),
+        used = new Set();
+      for (const { n, t } of pairs) if (!took.has(n) && !used.has(t)) (took.set(n, t), used.add(t));
+      const missing = {},
+        gaps = [],
+        set = new Set();
+      places.forEach((q, n) => {
+        const t = took.get(n);
+        if (t) stand(t, q[1], q[2]) && set.add(t);
+        else if (!why(q[0], q[1], q[2], {})) ((missing[q[0]] = (missing[q[0]] || 0) + 1), gaps.push(q));
+      });
+      W.shed = free.filter(t => !set.has(t));
+      const piles = clearPiles(covered),
+        dry = W.things.filter(t => KINDS[t.k].bed && !t.wet);
+      water();
+      was.dry = dry.filter(t => t.wet).map(t => t.id); // those the new way of the water reached
+      return { missing, places: gaps, stored: W.shed.filter(t => !was.shed.includes(t.id)).length, undo: () => backTo(was, piles) };
+    }
+    /* everything where it stood; what came or went since then is left as it is */
+    function backTo(was, piles) {
+      const pool = [...W.things, ...W.shed],
+        find = id => pool.find(t => t.id === id),
+        old = new Set([...was.stand.map(q => q[0]), ...was.shed]),
+        since = W.things.filter(t => !old.has(t.id)),
+        later = W.shed.filter(t => !old.has(t.id)),
+        lost = [];
+      W.things = [];
+      for (const t of since) W.things.push(t);
+      for (const pass of ['boards', '']) for (const [id, c, s] of was.stand) {
+        const t = find(id);
+        if (!t || (KINDS[t.k].layer === 'boards') !== !!pass) continue;
+        if (why(t.k, c, s, t)) lost.push(t);
+        else W.things.push(Object.assign(t, { c, s }));
+      }
+      const order = new Map(was.stand.map((q, n) => [q[0], n]));
+      W.things.sort((a, b) => (order.get(a.id) ?? 1e6) - (order.get(b.id) ?? 1e6));
+      for (const t of lost.filter(t => KINDS[t.k].tobi)) W.things.push(t);
+      W.shed = [...was.shed.map(find).filter(Boolean), ...later, ...lost.filter(t => !KINDS[t.k].tobi)];
+      for (const [c, p] of piles) if (!W.piles[c] && unbag(p)) W.piles[c] = p;
+      if (W.day === was.day) for (const id of was.dry) if (find(id)) find(id).wet = false;
+      water();
     }
 
     /* ---------- water (B2a): a barrel fills its own lane both ways, and the lane right below; water runs away from the barrel, never up ---------- */
@@ -1118,7 +1242,7 @@ const FLOW = (() => {
       return { need, supply, share, speed: share * (W.sail ? 2 : 1) };
     }
 
-    const KEEP = ['coins', 'free', 'level', 'parts', 'hook', 'sail', 'off', 'day', 'things', 'piles', 'seq', 'figs', 'stats', 'open', 'raft', 'cleared', 'tugs', 'house', 'animals', 'hearts', 'egg', 'finds', 'hutName', 'shop', 'want', 'mats', 'gift', 'order', 'bag', 'chest', 'energy', 'pantry', 'dishes', 'guest'];
+    const KEEP = ['coins', 'free', 'level', 'parts', 'hook', 'sail', 'off', 'day', 'things', 'piles', 'seq', 'figs', 'stats', 'open', 'raft', 'cleared', 'tugs', 'house', 'animals', 'hearts', 'egg', 'finds', 'hutName', 'shop', 'want', 'mats', 'gift', 'order', 'bag', 'chest', 'energy', 'pantry', 'dishes', 'guest', 'layouts', 'shed'];
     const save = () => JSON.parse(JSON.stringify(Object.fromEntries(KEEP.map(k => [k, W[k]]))));
     const load = s => {
       for (const k of KEEP) if (s[k] !== undefined) W[k] = JSON.parse(JSON.stringify(s[k]));
@@ -1128,10 +1252,12 @@ const FLOW = (() => {
       W.things = W.things.filter(t => KINDS[t.k]);
       if (s.dishes === undefined) W.dishes = Object.fromEntries(DISHES.filter(d => W.stats[d.k]).map(d => [d.k, true]));
       if (s.guest === undefined) W.guest = false;
+      if (!s.layouts) W.layouts = [null, null, null]; // kept before there were arrangements
+      if (!s.shed) W.shed = [];
       if (s.shop === undefined) W.shop = count('stall') ? 2 : 0; // kept before the stall had levels
       W.events = [];
     };
-    return Object.assign(W, { gaps, fits, give, stow, unstow, worth, eat, wanted, next, unplaced, lacks, ask, cancel, unveil, drip, below, chainOut, gather, lit, limit, open4, crates, lock, first, links, ways, waits, takeOut, unshelve, lumps, loose, clear, makeWhole, pet, upgradeHouse, collect, findEgg, customer, empty, coop, at, boards, count, why, place, remove, restore, move, solve, water, roll, drops, ripe, lever, waiting, hooked, dawn, fruit, sell, take, tend, upgrade, buyPart, power, save, load });
+    return Object.assign(W, { gaps, fits, give, stow, unstow, worth, eat, wanted, next, unplaced, lacks, ask, cancel, unveil, drip, below, chainOut, gather, lit, limit, open4, crates, lock, first, links, ways, waits, takeOut, unshelve, lumps, loose, clear, makeWhole, pet, upgradeHouse, collect, findEgg, customer, empty, coop, at, boards, count, why, place, remove, restore, shelve, layoutNo, keepLayout, nameLayout, useLayout, move, solve, water, roll, drops, ripe, lever, waiting, hooked, dawn, fruit, sell, take, tend, upgrade, buyPart, power, save, load });
   }
 
   /* ---------- ready rafts, to see it run: [kind, column, floor, how many in a row] ---------- */
