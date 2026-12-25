@@ -697,6 +697,19 @@ const FLOW = (() => {
     ...row('kelp', 14, 0, 3),
     ['chain', 17, 0],
   ];
+  /* the small one, moved beside the boat: barrel, falling harvest, pot, crate, and wheel in one look */
+  const BESIDE = [
+    ...row('boards', 16, 1, 3),
+    ['tank', 18, 1],
+    ...row('gutter', 20, 1, 6),
+    ...row('radish', 20, 1, 6),
+    ...row('gutter', 19, 0, 7),
+    ...row('potato', 20, 0, 6),
+    ['soup', 26, 0],
+    ['crate', 27, 0],
+    ...row('kelp', 18, 0, 3),
+    ['chain', 21, 0],
+  ];
   const BIG = [
     ...SMALL,
     ...row('boards', 0, 1, 2),
@@ -725,7 +738,7 @@ const FLOW = (() => {
     if (big) PARTS.forEach(p => (W.parts[p.k] = true));
     W.hook = !!big;
     const no = [];
-    for (const [k, c, s] of big ? BIG : SMALL) {
+    for (const [k, c, s] of big ? BIG : BESIDE) {
       const r = W.place(k, c, s);
       if (r.no) no.push(k + ' ' + c + ' ' + s + ': ' + r.no);
     }
