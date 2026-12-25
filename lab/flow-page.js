@@ -2162,7 +2162,10 @@
     over = null;
     for (const f of L) f();
   };
+  let upper = false; // whether there is an upper floor: then the view stands a little farther off
   function paint(dt) {
+    const two = W.things.some(t => t.k === 'boards');
+    if (two !== upper) ((upper = two), zoom(cam.zoom));
     const s = cam.z * cam.k;
     c.setTransform(s, 0, 0, s, -cam.x * s, -cam.top * s);
     const F = W.solve(),
@@ -3936,8 +3939,11 @@
     /* with a piece in the hand nothing on the screen may stand before a green place */
     /* when the hold is in the picture, the lever's button steps aside from it */
     const wide = canvas.clientWidth,
-      aside = !building && FLOW.HOLD_IS_OPEN && cam.x + cam.w > WORLD + 30 ? Math.min(wide - $('lever').offsetWidth - $('right').offsetLeft - $('right').offsetWidth - 7, Math.round((cam.x + cam.w - WORLD) * cam.z + 8)) : 0;
+      free = $('right').offsetLeft + $('right').offsetWidth + 7, // where the arrows end
+      lever = $('lever').offsetWidth, // 0 when there is nothing to pull
+      aside = !building && lever && FLOW.HOLD_IS_OPEN && cam.x + cam.w > WORLD + 30 ? Math.min(wide - lever - free, Math.round((cam.x + cam.w - WORLD) * cam.z + 8)) : 0;
     document.body.classList.toggle('inhold', aside > 0);
+    document.body.classList.toggle('crowded', aside > 0 && wide - aside - lever < free + 98); // no room for the two zoom buttons between them
     $('lever').style.right = aside > 0 ? `${aside}px` : '';
     document.body.classList.toggle('noting', now < noted);
     document.body.classList.toggle('tracing', !!traced && !building);

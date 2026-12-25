@@ -116,7 +116,7 @@ Yang menunggu persetujuan: watak, beban, dan rahasianya. Nama dan perannya sudah
 | **Butuh** | Membiarkan orang lain membantu | Naik kapal lagi | Membiarkan tetangga membantunya | Percaya orang seperti ia percaya hewan |
 | **Beban** | Takut pelabuhan ini habis bersamanya | Tiga hari hanyut di malam suar padam, lalu ditarik pulang Kakek. Tidak pernah berlayar lagi | Berhenti memasak di musim dingin suar padam | Lebih mudah bicara dengan hewan daripada dengan orang |
 | **Rahasia, hati ke-8** | Hampir menjual toko di musim dingin Kakek pergi | Menyimpan tagihan Kakek yang belum lunas, karena menagihnya berarti mengakui Kakek pergi | Tiket pergi dari kota masih terlipat di saku celemeknya | Hewan pertama yang ia rawat tidak kembali, dan ia masih menyiapkan mangkuknya |
-| **Perubahan, hati ke-10** | "I can manage" menjadi "Can you hold this?" | Berdiri di geladakmu, dan kapalnya jalan | Meminta seseorang menjaga pancinya semalam | Mengundang semua orang ke rumahnya |
+| **Perubahan, hati ke-10** | "I can manage" menjadi "Can you hold this?" | Berdiri di geladakmu, dan kapalnya jalan. **Menunggu malam badai** ([STORY.md](STORY.md) 5b) | Meminta seseorang menjaga pancinya semalam | Mengundang semua orang ke rumahnya |
 | **Sangat suka** | Sup, ikan matahari | Kaca laut, kopi Marisol | Radish segar, teh | Selada, kerang |
 | **Tidak suka** | Besi tua di mejanya | Teh | Kayu basah di dekat makanan | Apa pun yang berbunyi keras |
 
@@ -126,7 +126,7 @@ Yang menunggu persetujuan: watak, beban, dan rahasianya. Nama dan perannya sudah
 |---|---|---|---|
 | **Kiki** | Cepat, semuanya lomba | Takut Bas suatu hari tidak ikut lagi | Selalu menang di lomba yang aturannya ia buat sendiri |
 | **Bas** | Pelan dan yakin, logikanya aneh | Tahu Kiki membiarkannya menang, dan tidak pernah bilang | Menempel stiker, lalu menyangkal |
-| **Edda** | Sopan, tajam, ingat semua orang | Satu buku pinjaman Kakek tidak pernah kembali | Mendenda dirinya sendiri kalau terlambat |
+| **Edda** | Sopan, tajam, ingat semua orang | Satu buku pinjaman Kakek tidak pernah kembali. Ia tahu tentang Hazel, dan Wren memintanya diam ([STORY.md](STORY.md) 2) | Mendenda dirinya sendiri kalau terlambat |
 | **Vale** | Halus, hati-hati, terlalu melindungi | Lima belas tahun lalu ia menandatangani perintah tidak menyalakan lampu satu malam, untuk menghemat minyak ([STORY.md](STORY.md) 2). Petunjuknya sejak musim semi, diketahui di akhir | Mengingatkan semua orang soal anak tangga |
 
 ### Orang yang sudah berdiri di dermaga
@@ -263,7 +263,7 @@ Di urutan lama, hati baru datang di 2b. Usulannya dimajukan sedikit demi sedikit
 | **P6** | **Kartu orang menjawab semuanya**: di mana ia sekarang, kesukaan yang sudah diketahui, ulang tahun, dan **keinginannya musim ini** | "Nell wants to see the tea terraces bloom" | Menebak lewat wiki |
 | **P7** | **Datang bertahap: paling banyak empat orang baru seminggu.** Pelabuhan di minggu pertama, Breakwater di hari 15, lalu satu wilayah tiap musim ([REGIONS.md](REGIONS.md)) | Musim panas: enam orang Fernwick, dalam dua minggu | Tiga puluh orang sekaligus |
 
-**Penumpang menyatukan semuanya.** Orang yang ikut kapalmu ([DESIGN.md](DESIGN.md) 5) adalah cara paling dekat untuk mengenal mereka: mereka mengobrol di geladak, membantu satu kegiatan, dan bermain dengan petmu. Penumpang yang diusulkan: Tobi, Nell, Anwen, Juno, Trill, dan Vale.
+**Penumpang menyatukan semuanya.** Orang yang ikut kapalmu ([DESIGN.md](DESIGN.md) 5) adalah cara paling dekat untuk mengenal mereka: mereka mengobrol di geladak, membantu satu kegiatan, dan bermain dengan petmu. Penumpang yang diusulkan: Tobi (sesudah malam badai), Nell, Anwen, Juno, Trill, dan Vale.
 
 ### Dua belas orang dulu, sampai dalam
 
