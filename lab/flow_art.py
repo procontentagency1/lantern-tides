@@ -1116,6 +1116,111 @@ for n in (2, 3):
                 L.shape(f'M{s * 57} -30H{s * 71}Q{s * 71} -26 {s * 67} -25.5H{s * 60}Q{s * 57} -26 {s * 57} -30Z', 'copper', 0.58, form='roll', line=0.75)
 
 
+# ---------- the cargo boom of a Trader, in three levels, measured from the middle of its two places: a mast at the left, an arm, and a net that hangs from it ----------
+for n in (1, 2, 3):
+
+    @pic(f'boom{n}_back', -48, -100, 48, 3, 121)
+    def _(L, n=n):
+        end = 24 if n == 1 else 42
+        L.shade(oval(-28, 0, 16, 2.2), 1.5, 0.4)
+        # the pole of the flag, thin, up over the gutter
+        L.shape(rect(-29.4, -95, 2.8, 40), 'oak_light', 0.6, form='column', line=0.55)
+        L.shape(oval(-28, -95.600, 2.8, 2.6), 'brass', 0.66, form='dome', line=0.5)
+        # the foot: two struts on a beam
+        for x in (-41, -15):
+            L.stroke(f'M{x} -2L-28 -23', 'walnut', 0.12, 5.6, 1, False)
+            L.stroke(f'M{x} -2L-28 -23', 'oak', 0.5, 4, 1)
+        plank(L, -44, -5, 32, 6, 'walnut', 0.46, line=0.75)
+        w = 6 if n == 1 else 8
+        L.shape(rect(-28 - w / 2, -60, w, 59), 'oak' if n < 3 else 'walnut', 0.56, form='column', line=0.85, grain=1)
+        # the arm, and what holds it up
+        L.stroke(f'M-28 -38L{end * 0.36} -54', 'walnut', 0.12, 4.8, 1, False)
+        L.stroke(f'M-28 -38L{end * 0.36} -54', 'oak', 0.52, 3.2, 1)
+        plank(L, -36, -58, end + 38, 5 if n == 1 else 6, 'oak_light', 0.62, line=0.85)
+        m = 'rope' if n == 1 else 'iron' if n == 2 else 'copper'
+        for y in (-59, -43) if n > 1 else (-59,):
+            if n == 1:
+                rope(L, 'M-33 -57L-23 -52M-33 -52L-23 -57', 2)
+            else:
+                L.shape(rect(-33.5, y, 11, 5.4), m, 0.56, form='column', line=0.6)
+                nail(L, -28, y + 2.7, 0.9)
+        if n > 1:
+            # a winch on the mast
+            L.shape(ring_(-28, -29, 7, 7), m, 0.56, form='dome', line=0.75)
+            for q in range(4):
+                a = q * math.pi / 2 + 0.5
+                L.shape(oval(-28 + math.cos(a) * 7.6, -29 + math.sin(a) * 7.6, 1.7, 1.7), 'oak_light', 0.7, form='dome', line=0.4)
+            L.stroke('M-25 -35L10 -51', 'linen', 0.5, 1.2, 1)
+        x = 10 if n == 1 else 15
+        L.shape(ring_(x, -50, 3.6, 3.8), 'iron' if n < 3 else 'copper', 0.52, form='dome', line=0.6)
+        if n == 3:
+            # the copper mouth: it leans into the gutter that runs above, and drops what was ordered into the net
+            L.shape('M-3 -66Q15 -62 33 -66L25 -50V-44H5V-50Z', 'copper', 0.56, form='column', line=0.95)
+            L.shape(oval(15, -66, 18.4, 3.4), 'copper', 0.8, line=0.7)
+            L.shape(oval(15, -65.700, 15.6, 2.3), 'walnut', 0.2, line=0.3)
+            L.stroke('M5 -47H25', 'copper', 0.88, 1.3, 0.9, False)
+
+
+def sling(L, r, deep, front):
+    """a cargo net under a ring of rope, measured from the middle of the ring; it hangs from two cords"""
+    if not front:
+        net_back(L, r, deep)
+        return
+    for x in (-r * 0.96, r * 0.96):
+        cord(L, f'M0 -14L{x:.1f} 0', 0.6, 1.7)
+    net_front(L, r, deep, ())
+
+
+for n, r, deep in ((1, 15, 23), (2, 27, 29)):
+
+    @pic(f'sling{n}_back', -32, -17, 32, 33, 122)
+    def _(L, r=r, deep=deep):
+        sling(L, r, deep, False)
+
+    @pic(f'sling{n}_front', -32, -17, 32, 33, 123)
+    def _(L, r=r, deep=deep):
+        sling(L, r, deep, True)
+
+
+@pic('flag', -2, -11, 34, 13, 124)
+def _(L):
+    """linen with a red hem; the page puts on it what was ordered"""
+    d = 'M0 -10Q9 -7.600 16 -9.600Q24 -11.400 33 -8.600Q30.500 1 33 10.400Q24 7.800 16 9.800Q9 11.600 0 9.200Z'
+    L.shape(d, 'linen', 0.76, line=0.85)
+    k = L.mask(d)
+    for e, y in ((-1, -9.4), (1, 9)):
+        L.shape(f'M0 {y - 1.4}Q9 {y + 0.9} 16 {y - 1}Q24 {y - 2.8 * -e * -1} 33 {y + 0.4}V{y + 3}Q24 {y + 0.4} 16 {y + 1.8}Q9 {y + 3.4} 0 {y + 1.6}Z', 'red_cloth', 0.56, line=0, clip=k)
+
+
+@pic('port', -120, -84, 120, 4, 125)
+def _(L):
+    """a small town on the edge of the sea, far away: it comes nearer when somebody waits there for an order"""
+    L.shape('M-118 2Q-104 -20 -72 -26Q-40 -52 -6 -46Q30 -56 60 -32Q96 -24 118 2Z', 'leaf_green', 0.5, line=0.6)
+    for _ in range(46):
+        x = R(L, -92, 94)
+        y = R(L, -34, -12) + abs(x) * 0.12
+        L.shape(oval(x, y, R(L, 5, 10), R(L, 3.4, 6.4)), 'leaf_green', R(L, 0.4, 0.74), form='dome', line=0.25)
+    L.shape(hewn('M-119 3L-108 -8Q-60 -12 0 -9Q60 -12 108 -8L119 3Z', 0.06, 0.3), 'stone', 0.6, line=0.7)
+    houses = ((-78, -9, 22, 17, 'red_cloth', 'cream'), (-52, -10, 19, 24, 'teal', 'linen'), (-28, -24, 21, 17, 'red_cloth', 'cream'), (-6, -9, 24, 20, 'slate', 'cream'), (20, -25, 19, 18, 'teal', 'linen'), (40, -10, 23, 21, 'red_cloth', 'cream'))
+    for x, y, w, h, roof, wall in sorted(houses, key=lambda q: q[1]):
+        L.shape(rect(x - w / 2, y - h, w, h), wall, 0.66, line=0.6)
+        L.shape(f'M{x - w / 2 - 3} {y - h + 1}L{x - w / 4} {y - h - 9}H{x + w / 4}L{x + w / 2 + 3} {y - h + 1}Z', roof, 0.54, line=0.65)
+        for q in (-w * 0.24, w * 0.24):
+            L.shape(rect(x + q - 2, y - h + 5, 4, 5), 'yellow', 0.72, line=0.4)
+        L.shape(rect(x - 2, y - 7, 4.4, 7), 'walnut', 0.36, line=0.4)
+    # the light at the end of the mole
+    L.shape('M80 -6L83 -54H93L96 -6Z', 'cream', 0.72, form='column', line=0.7)
+    k = L.mask('M80 -6L83 -54H93L96 -6Z')
+    for y in (-46, -28):
+        L.shape(rect(78, y, 20, 9), 'red_cloth', 0.56, form='column', line=0, clip=k)
+    L.shape(rect(83.5, -63, 9, 9), 'yellow', 0.8, line=0.55)
+    L.shape('M81 -63L88 -72L95 -63Z', 'red_cloth', 0.52, line=0.65)
+    # a quay, and a boat that has come in
+    plank(L, -100, -5, 172, 4.5, 'oak', 0.52, line=0.6)
+    for x in range(-96, 72, 21):
+        plank(L, x, -3, 3.4, 7, 'walnut', 0.44, line=0.45)
+
+
 # ---------- what a building grows, and what Tobi asks for ----------
 @pic('table', -4, -62, 96, 2, 80)
 def _(L):
