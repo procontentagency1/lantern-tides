@@ -2,7 +2,7 @@
 const { test, REPAIRED } = require('./helpers');
 const FIELD = { st: 2, day: 1, off: [], field: Array(8).fill(null) },
   MET = Object.fromEntries(['mira', 'tobi'].map(k => [k, { met: 1, day: 0, n: 0, said: {}, p: 0 }])),
-  life = x => ({ ...REPAIRED, life: { ...REPAIRED.life, n: 8, coins: 700, inv: { wood: 6 }, folk: MET, raft: FIELD, seen: { ...REPAIRED.life.seen, field: 1 }, ...x } }); // prettier-ignore
+  life = x => ({ ...REPAIRED, life: { ...REPAIRED.life, n: 4, coins: 700, inv: { wood: 6 }, folk: MET, raft: FIELD, seen: { ...REPAIRED.life.seen, field: 1 }, ...x } }); // prettier-ignore
 
 test(
   'hen',
@@ -16,16 +16,25 @@ test(
       return false;
     };
     /* the coop */
-    ok(await E(() => !HEN.S() && RAFT.jobs().some(q => q.k === 'coop')), 'from day 8 Tobi offers a coop');
-    ok(await E(() => ((DAY.state.n = 7), !RAFT.jobs().some(q => q.k === 'coop'))), 'and not before');
+    ok(await E(() => !HEN.S() && ['coop', 'can'].every(k => RAFT.jobs().some(q => q.k === k))), 'the raft whole, on day 4 Tobi offers a coop and a wide can'); // prettier-ignore
+    ok(await E(() => ((DAY.state.n = 20), (DAY.state.raft.st = 0), !RAFT.jobs().some(q => q.k === 'coop' || q.k === 'can'))), 'and neither before it is whole'); // prettier-ignore
     await E(() => {
-      DAY.state.n = 8;
+      Object.assign(DAY.state, { n: 4, coins: 100, inv: {} });
+      DAY.state.raft.st = 2;
+      DAY.people.trade('tobi');
+    });
+    await wait(300);
+    await shot('tobi-short');
+    ok(await E(() => { const b = document.querySelector('[data-a="job coop"]'); return b?.disabled && /250/.test($('mBody').textContent) && /6/.test($('mBody').textContent); }), 'without the coins and wood it is seen, cannot be pressed, and says what it needs'); // prettier-ignore
+    await E(() => {
+      closeModal();
+      Object.assign(DAY.state, { coins: 700, inv: { wood: 6 } });
       DAY.people.trade('tobi');
     });
     await wait(300);
     await shot('tobi');
     await E(() => document.querySelector('[data-a="job coop"]').click());
-    ok(await E(() => HEN.S().st === 1 && DAY.state.coins === 200 && !DAY.has('wood')), '500 coins and six wood');
+    ok(await E(() => HEN.S().st === 1 && DAY.state.coins === 450 && !DAY.has('wood')), '250 coins and six wood');
     ok(await E(() => DAY.waiting().some(q => /coop/.test(q[1]))), 'the evening promises it');
     await E(() => DAY.dawn(false));
     await wait(300);
@@ -41,7 +50,7 @@ test(
     await shot('mira');
     await E(() => document.querySelector('[data-a="pick fog"]').click());
     await E(() => document.querySelector('[data-a="take fog"]').click());
-    ok(await E(() => HEN.lives() && DAY.state.coins === 100 && HEN.S().name === 'Misty'), 'a hundred coins, and she has a name already'); // prettier-ignore
+    ok(await E(() => HEN.lives() && DAY.state.coins === 350 && HEN.S().name === 'Misty'), 'a hundred coins, and she has a name already'); // prettier-ignore
     await E(() => document.querySelector('[data-a="other"]').click());
     ok(await E(() => $('henName').value === 'Pebble'), 'another name with one touch');
     await shot('name');

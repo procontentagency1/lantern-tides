@@ -1,5 +1,5 @@
 'use strict';
-// Enam cara hidup di akhir musim semi: semua kombinasi tempat, mesin, dan cabang keahlian dicoba. Untuk docs/VARIETY.md. Jalankan: node docs/calc/styles.js
+// Empat cara hidup di akhir musim semi (enam sampai 25 Desember 2026; Ardy melebur dua): semua kombinasi tempat, mesin, dan cabang keahlian dicoba. Untuk docs/VARIETY.md. Jalankan: node docs/calc/styles.js
 // Harga panen dan ikan dari game dan farm.js; mesin, cabang, bengkel barang lama, dan dagang usulan. Detik perkiraan, belum diukur dari pemain.
 const DAY = 400, // detik sehari yang dipakai bekerja; sisanya berjalan, mengobrol, dan memandang laut
   ENERGY = 75, // 60 dan bekal
@@ -31,7 +31,7 @@ function value(b, R) {
   const room = (press * 5) / 3,
     bigIn = Math.min(big, room);
   coin += bigIn * Math.min(R.cap, 260 * R.press) + Math.min(greens - inJar, room - bigIn) * Math.min(R.cap, 55 * R.press);
-  /* tetangga yang berbeda saling membantu: tiap jenis kedua dan seterusnya menaikkan hasil rumah */
+  /* bonus bertetangga, ditolak Ardy (docs/HOUSE.md): mix 0. Angkanya tinggal untuk membandingkan */
   const kinds = [b.quick, b.slow, b.hens, b.deck].filter(Boolean).length;
   coin *= 1 + Math.max(0, kinds - 1) * (R.mix || 0);
   t += b.deck * 14;
@@ -82,11 +82,10 @@ function every(f) {
 }
 /* tiap cara hidup: apa yang menandainya. Yang terbaik dari tiap cara dibandingkan */
 const STYLE = {
-  Grower: b => b.quick + b.slow >= 4 && b.farm === 'tiller' && b.path === 'none',
-  Keeper: b => b.hens >= 3 && b.farm === 'rancher' && b.path === 'none',
+  /* kebun, hewan, atau keduanya */
+  Grower: b => b.quick + b.slow + b.hens >= 4 && b.path === 'none',
   Angler: b => b.quick + b.slow + b.hens <= 2 && b.sea === 'angler' && b.path === 'none' && b.kind === 'ikan' && 'ikan',
   Cook: b => b.quick + b.slow + b.hens <= 2 && b.path === 'cook' && b.kind === 'dapur' && 'dapur',
-  Mender: b => b.quick + b.slow + b.hens <= 2 && b.roam === 'comber' && b.path === 'none' && b.kind === 'barang' && 'barang',
   Trader: b => b.quick + b.slow + b.hens <= 2 && b.path === 'trader' && b.kind === 'dagang' && 'dagang',
 };
 function show(name, R) {
@@ -110,11 +109,11 @@ function show(name, R) {
     `${Math.round(coin)} sehari | dari rumah ${Math.round(home * 100)}% | ladang cepat ${b.quick}, sabar ${b.slow}, kandang ${b.hens}, geladak ${b.kind || '-'} ${b.deck} | stoples ${b.jar}, pemeras ${b.press}, pengasap ${b.smoke} | ${what}`;
   for (const s in best) console.log('  ' + s.padEnd(7), say(best[s]));
   const L = Object.values(best).map(x => x.coin);
-  console.log(`  selisih enam cara: ${Math.round((Math.max(...L) / Math.min(...L) - 1) * 100)}% | terbaik dari ${all.length} kombinasi: ${say(top)}, ${top.b.farm} ${top.b.path}`);
+  console.log(`  selisih empat cara: ${Math.round((Math.max(...L) / Math.min(...L) - 1) * 100)}% | terbaik dari ${all.length} kombinasi: ${say(top)}, ${top.b.farm} ${top.b.path}`);
   console.log(`  kombinasi terbaik di atas cara terbaik: ${Math.round((top.coin / Math.max(...L) - 1) * 100)}% | kombinasi yang mencapai 80% dari yang terbaik: ${Math.round((all.filter(v => v > top.coin * 0.8).length / all.length) * 100)}%`);
 }
 show('Rancangan lama: pemeras mengalikan tanpa batas, tanpa geladak kerja', { jar: 20, press: 0.9, cap: 1e9, smoke: 18, dish: 33, mend: 40, deal: 28, deck: 0 });
-const NEW = { jar: 26, press: 0.6, cap: 50, smoke: 18, dish: 47, mend: 100, deal: 72, deck: 125, mix: 0.06 };
+const NEW = { jar: 26, press: 0.6, cap: 50, smoke: 18, dish: 47, mend: 100, deal: 72, deck: 125, mix: 0 };
 show('Usulan: untung pemeras dibatasi, geladak kerja, tetangga yang berbeda saling membantu', NEW);
 show('Usulan, ikan seperlima lebih murah: apakah cara lain tetap hidup?', { ...NEW, smoke: 14, fish: 0.8 });
 if (process.argv[2]) show('Coba', { ...NEW, ...JSON.parse(process.argv[2]) });

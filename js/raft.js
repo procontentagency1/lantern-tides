@@ -51,11 +51,7 @@ const RAFT = (() => {
     for (const [j, [q, n]] of Object.entries(K.gives).entries()) DAY.gain(q, n, x + j * 22, deckAt(x) - 26, 1);
     shipDirty = true;
     if (k === 'chest')
-      DAY.open(
-        `<h2>Under the moss, a chest</h2><p>Sea glass, a twist of paper with seeds in it, and inside the lid, in Grandpa’s hand: “This was going to be a garden. Then one neighbour after the other needed a plank. Finish it for me, will you? Peas like the sea wind.”</p><p class="sig">Grandpa Wren</p>`,
-        null,
-        'I will',
-      );
+      POSTBAG.read('chest', 'I will', '<p>Under the moss, a chest: sea glass, a twist of paper with seeds in it, and words inside the lid.</p>');
     else if (!left().length) toast('Every board is bare. Now she only needs good wood, and Tobi.', 4.5);
     saveGame();
     updateHud();
@@ -164,6 +160,8 @@ const RAFT = (() => {
       return { x: player.x, y: player.y, quiet: true, s: 'A free place', f: spot };
     return null;
   }
+  /* is there a lump of the wreck under the finger? The mailbox, its neighbour, gives way to it */
+  const lumpAt = (x, finger) => here() && x < sternX - 6 && left().some(i => Math.abs(at(i) - x) < 22 + finger);
   /* a touch: true if it was meant for the raft */
   function tap(x, y, finger) {
     if (!here() || player.room || x > sternX - 6 || x < LEFT - 10) return false;
@@ -203,7 +201,7 @@ const RAFT = (() => {
     if (!here()) return L;
     if (S().st === 0 && DAY.state.kitchen === 3)
       L.push({ k: 'raft', name: 'Wren’s raft', need: NEED, go: 'Give him the wood', line: 'Whole by tomorrow morning, with a field of eight beds. He asks no coins for it: he owes your grandfather a raft.' }); // prettier-ignore
-    if (whole() && DAY.state.n >= 6 && !DAY.state.can)
+    if (whole() && !DAY.state.can)
       L.push({ k: 'can', name: 'A wide watering can', need: { coins: CAN }, go: `Buy · ${CAN}`, line: 'Waters three beds in one go, for the energy of one.' }); // prettier-ignore
     if (HEN.job()) L.push(HEN.job());
     if (OVEN.job()) L.push(OVEN.job());
@@ -377,6 +375,7 @@ const RAFT = (() => {
     deckAt,
     option,
     tap,
+    lumpAt,
     plot,
     bedX,
     jobs,

@@ -43,13 +43,13 @@
 | **Oyster** (baru) | 13% | 30 | **Kadang berisi mutiara** (1 dari 8). Bibit tiram untuk tali bawah rakit |
 | Sea glass ✅ | 5% | 30 | Rumah kaca, ruang laut, lampu |
 
-**Dalam**, dengan Teacup, sekitar hari 65:
+**Dalam**, dengan Teacup, sekitar hari 65 (hari kedua musim dingin; yang rajin mendapatnya di musim gugur):
 
 | Temuan | Seberapa sering | Harga | Gunanya selain dijual |
 |---|---|---|---|
 | Oyster | 25% | 30 | Sama dengan di atas |
 | Scrap metal ✅ | 25% | 12 | Empat menjadi satu tembaga di Tobi |
-| Old thing to mend | 20% | 60 | Diperbaiki di bengkel, lalu dijual, dipajang, atau dikembalikan ke pemiliknya ([VARIETY.md](VARIETY.md) 2, Mender) |
+| Old thing to mend | 20% | 60 | Diperbaiki di bengkel, lalu dijual, dipajang, atau dikembalikan ke pemiliknya ([VARIETY.md](VARIETY.md) 2) |
 | Coral cutting | 20% | 15 | Sama dengan di atas |
 | Sea glass ✅ | 10% | 30 | Sama dengan di atas |
 
@@ -87,4 +87,4 @@ Diperiksa 24 Desember 2026 atas pertanyaan Ardy: apakah ini membatalkan rencana 
 ## 5. Yang belum pasti
 
 - Angkanya dari hitungan, bukan permainan. Seru atau tidaknya menyelam baru terbukti di HP.
-- Hari pertama menyelam ditentukan saat kalender musim panas ditulis.
+- Hari pertama menyelam: **hari 26** ([BACKBONE.md](BACKBONE.md) 2).

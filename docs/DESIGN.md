@@ -49,7 +49,7 @@ Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew.
 
 **Bahan → alat dan kapal → tempat atau benda yang tadinya tertutup → bahan baru.** Lalu berputar lagi, sedikit lebih besar. **Seluruh rancangannya (bahan, alat, tempat, petunjuk, harga, dan perbandingan dengan Stardew) ada di [BACKBONE.md](BACKBONE.md).**
 
-**Saringan untuk ide baru:** apa yang ia ambil dari kegiatan lain, dan apa yang ia berikan? Kalau salah satunya kosong, idenya ditunda. **Ditahan karena itu:** warung, kru, kapal selam, cincin, dan sebagian besar senjata.
+**Saringan untuk ide baru:** apa yang ia ambil dari kegiatan lain, dan apa yang ia berikan? Kalau salah satunya kosong, idenya ditunda. Yang dulu ditahan karena ini (kedai, pegawai, kapal selam, cincin) sekarang punya waktunya sendiri: [BACKBONE.md](BACKBONE.md) 2.
 
 ## 3. Satu hari main (12 menit)
 
@@ -93,7 +93,7 @@ Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew.
 - **Lantai 1–20 kering, dijelajahi jalan kaki.** Lari, lompat, dan tangga kita sudah jadi.
 - **Bagian terendam dimasuki dengan Teacup** dan menjadi The Deep, tanpa dasar ([CAVE.md](CAVE.md) 7b; dulu lantai 21–30). Jadi pertarungan kapal selam Halcyon tetap ada, dan guanya terasa baru lagi di tengah permainan.
 - Tiap 5 lantai ada titik lanjut, tiap 10 lantai ada bos.
-- **Lima senjata Halcyon:** Harpun, Peniup gelembung, Gema sonar, Suar, dan Torpedo. Bisa digenggam di gua kering dan dipasang di Teacup, jadi tidak ada dua set senjata.
+- **Tiga senjata, dan satu torpedo khusus Teacup** *(disetujui Ardy, 25 Desember 2026)*: harpun, gema sonar, peniup gelembung. Dipegang di gua dan dipasang di Teacup, jadi tidak ada dua set senjata. Rinciannya di [CAVE.md](CAVE.md) 6.
 - Makhluknya berubah karena gelap. Saat kalah, mereka pecah menjadi cahaya. Ikan biasa tidak pernah ditembak.
 - Tenaga habis berarti kamu bangun di kapal **dengan semua barang tetap ada**.
 
@@ -104,7 +104,7 @@ Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew.
 
 - **24 tanaman** dari Halcyon: 8 per musim semi, panas, dan gugur. Ada yang sekali panen, ada yang berbuah terus.
 - **Delapan tanaman per ladang rakit**, dua baris, disiram sekali jalan. Bersama rumah kaca totalnya 38 tanaman.
-- **Teka-teki tanam bersebelahan, tiga aturan saja:** bunga di samping buah menaikkan bintang, tiga tanaman besar sejenis bisa menjadi raksasa, dan kacang menyuburkan bak untuk tanaman berikutnya.
+- **Dua kejutan tanam** ✅: tiga tanaman besar sejenis bisa tumbuh menjadi raksasa, dan kacang menyuburkan baknya untuk tanaman berikutnya. Bunga di samping buah **dihapus**, karena termasuk bonus bertetangga ([RULES.md](RULES.md) D7).
 - **Tiap tanaman punya satu alasan khusus:** tepung untuk roti, pewarna kain, pakan kambing, atau hadiah kesukaan.
 - Kualitas bintang, kompos, dan penyiram otomatis.
 - Musim dingin untuk rumah kaca, gua, dan ikan musim dingin.
@@ -138,15 +138,15 @@ Arahnya disetujui Ardy, 24 Desember 2026, setelah dibandingkan dengan Stardew.
 - Mini-game tarik-ulur yang ramah untuk ikan biasa dan menantang untuk ikan langka.
 - Ikan berbeda menurut musim, cuaca, jam, dan tempat. Tiap musim punya satu ikan legenda.
 
-### Berlayar dan bensin
+### Berlayar dan Turbo
 
+**Berlayar biasa selalu gratis** *(disetujui Ardy, 25 Desember 2026)*. Tidak ada tangki yang harus diisi supaya bisa pulang.
+
+- **Turbo** muncul di musim panas, bersama mesin baru. Hanya Turbo yang memakai bensin: tahan tuasnya, dan kapal melesat.
+- **Bensin dibuat sendiri** dari kelp dengan pemeras minyak, atau dibeli. Habis berarti berlayar seperti biasa.
+- Hari berangin membuat kapal dua kali lebih cepat tanpa bensin.
 - **Rute sekitar 40–60 detik** dengan 2–3 hal yang boleh disinggahi: kayu hanyut, kawanan ikan, pulau kecil, penyu. ✅ Jarak dan barang hanyut sudah ada.
 - Rute yang suarnya menyala punya arus cepat, jadi perjalanan rutin tetap singkat.
-- **Bensin tetap ada, tapi hampir tidak pernah mengganggu.** Satu tangki cukup untuk satu perjalanan pergi-pulang ke pelabuhan mana pun.
-- **Gratis** di jalur yang suarnya sudah menyala, dan saat angin mengisi layar.
-- Merapat di pelabuhan langsung menawarkan isi penuh dengan satu ketukan. Minggu pertama gratis.
-- Kehabisan bensin berarti berlayar pelan, atau ditarik pulang Pell tanpa biaya.
-- **Yang membuatnya seru:** Turbo memakai bensin untuk melesat, dan kelak kamu bisa **membuat bensin sendiri** dari kelp dengan pemeras minyak.
 - **Kerusakan lambung dihapus.** Teritip di lambung tetap ada sebagai hadiah kerang, tanpa akibat kalau dibiarkan.
 
 ### Musim, cuaca, dan festival
@@ -195,7 +195,7 @@ Menebang pohon di Stardew terasa enak karena satu ketukan memberi banyak tanggap
 Contoh Nell, ahli tanaman yang terpisah dari kebun tehnya:
 1. Kamu bertemu Nell di pelabuhan. Nell ingin pulang ke Fernwick.
 2. Kamu membangun **kamar tamu**, lalu Nell naik.
-3. Selama tinggal, Nell berjalan-jalan di kapal, makan masakanmu, dan tiap pagi menyiram beberapa tanaman.
+3. Selama tinggal, Nell berjalan-jalan di kapal, makan masakanmu, merawat satu pot teh di geladak, dan mengomentari kebunmu. Menyiram tetap tugasmu dan talangmu ([SYSTEMS.md](SYSTEMS.md) 7b).
 4. Kalian makin dekat. Kamu membantu menyiapkan bahan untuk suar Fernwick.
 5. Nell pulang, suarnya menyala, dan pulaunya ramai. Nell membuka toko benih langka dan sesekali menginap lagi.
 
@@ -203,7 +203,7 @@ Contoh Nell, ahli tanaman yang terpisah dari kebun tehnya:
 
 **Posisinya saya ubah.** Di versi 1 penumpang jadi inti game. Sekarang intinya kegiatan harian ala Stardew, dan penumpang jadi pelengkap ceritanya.
 
-**Yang sudah akrab bisa menetap sebagai kru** dan membantu warung terapung: [SYSTEMS.md](SYSTEMS.md) bagian 7b.
+**Yang sudah akrab bisa menetap sebagai pegawai** dan membantu kedaimu: [SYSTEMS.md](SYSTEMS.md) bagian 7b.
 
 ## 6. Tokoh: 27 orang
 
@@ -271,7 +271,7 @@ Penyiram otomatis didapat terpisah. Saat itu menyiram bukan lagi kewajiban, dan 
 | **Tobi** | Semua yang menempel di kapal dan rakit: ruangan, lambung, kandang, Refit |
 | **Pandai besi** | Alat dan senjata, lima tingkat: Biasa, Tembaga, Besi, Perak, Emas |
 | **Toko** | Pancing dari Pell, tas dari Marisol, lampu dari Bram, dan sonar dari Anwen bersama ceritanya. Auntie Ondo hanya menjual yang langka (Ardy, 24 Desember 2026; [RULES.md](RULES.md), siapa mengurus apa) |
-| **Meja bengkelmu** | Barang kecil: peti, mesin, umpan, perabot, sisipan |
+| **Meja bengkelmu** | Barang kecil: peti, mesin, umpan, perabot, cincin |
 
 Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada yang ditunggu tanpa menumpuk.
 
@@ -282,10 +282,12 @@ Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada ya
 
 | Refit | Pilihan A | Pilihan B |
 |---|---|---|
-| Tembaga | Kompor memasak dua hidangan | Jaring buritan terisi tiap pagi |
-| Besi | Mesin olahan selesai semalam lebih cepat | Kapal lebih gesit saat badai |
-| Perak | Peta menunjukkan kawanan ikan langka | Bijih terlihat dari pintu masuk lantai gua |
-| Emas | Panen terbaik lebih sering | Teman lebih sering berkunjung |
+| Tembaga | Turbo lebih lama | Jaring buritan terisi tiap pagi |
+| Besi | Lebih gesit saat badai | Lampu haluan: berlayar malam secepat siang |
+| Perak | Peta menunjukkan kawanan ikan langka | Lampu Teacup lebih tahan |
+| Emas | Menembus arus kuat ke mana pun | Tempat untuk dua penumpang |
+
+- **Pilihannya hanya soal kemampuan kapal** *(disetujui Ardy, 25 Desember 2026)*, supaya tidak terasa seperti profesi kedua. Isinya usulan; yang dulu tentang masakan, mesin, dan panen dipindah ke bangunannya.
 
 - ~~Bersebelahan saling membantu.~~ **Ditolak** Ardy, 24 Desember 2026 ([HOUSE.md](HOUSE.md)): bonus antartetangga terasa seperti template.
 - **Lambung dan rakit** menambah petak. Petak bebas, seret, dan tukar milik kita dipertahankan. Harus ada penopang, dan memindahkan selalu gratis.
@@ -325,7 +327,7 @@ Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada ya
 | **Rumah kaca** | Menanam, menyiram, memanen | Tong air menggratiskan siraman, letak bak, pembuat benih | Tumbuhnya tanaman | ✅ dasar |
 | **Bengkel** | Membuat perabot dan mesin | Tiga mesin olahan pilihan | Isi mesin yang selesai | ✅ kerajinan |
 | **Perpustakaan** | Membaca, membuka peta, merangkai catatan Kakek | Koleksi yang dipajang di rak membuka cerita baru | Satu buku petunjuk per hari | ✅ baca dan peta, 🔨 koleksi |
-| **Gudang** | Menata peti | **Isi semua peti terbaca di dapur dan bengkel**, jadi bahan tidak perlu dibawa | Kiriman masuk | ✅ peti, 🔨 terhubung |
+| **Gudang** | Menata peti | **Isi semua peti terbaca di dapur dan bengkel**, jadi bahan tidak perlu dibawa | Kiriman masuk | ✅ peti, 🔨 terhubung dan kulkas ([SYSTEMS.md](SYSTEMS.md) 7a) |
 | **Kamar tamu** | Mengobrol, bermain papan bersama tamu | Perabot kesukaan tamu membuatnya lebih betah dan membantu lebih banyak | Cerita dan permintaan tamu | 🔨 |
 | **Beranda pancing** | Mancing dari kursi, memasang jaring | Pengasap ikan | Isi jaring | 🔨 |
 | **Pojok hewan** | Main dan melatih trik | Mainan menentukan trik | Tingkah pet | 🔨 |
@@ -340,7 +342,7 @@ Satu pekerjaan sekaligus di Tobi dan satu di pandai besi, sehingga selalu ada ya
 
 #### Tiga level tiap ruangan 🔨
 
-**Diganti** oleh lima tingkat tiap bangunan di [BUILDINGS.md](BUILDINGS.md). *Bigger, Better, New* di [BUILD.md](BUILD.md) 6b juga sudah diganti. Dapur level 2 yang sudah dibangun tetap.
+**Diganti** oleh lima tingkat tiap bangunan di [BUILDINGS.md](BUILDINGS.md). *Bigger, Better, New* di [BUILD.md](BUILD.md) 6b juga sudah diganti. Dapur level 2 yang sudah dibangun tetap. **Pilihan A atau B di level 3 ikut diganti:** semua keunggulannya boleh dimiliki lewat tingkatnya, dan yang dipilih pemain sekarang rupanya ([CUSTOMIZE.md](CUSTOMIZE.md) 8b). A atau B tinggal ada di Refit.
 
 Disetujui Ardy, 23 Desember 2026. Versi 2 pernah punya tiga tingkat yang hanya soal membayar Tobi, dan itu dihapus. Sekarang kembali dengan syarat aturan 7.2: tiap level mengubah cara bermain, dan bedanya terlihat.
 
@@ -364,7 +366,7 @@ Disetujui Ardy, 23 Desember 2026. Versi 2 pernah punya tiga tingkat yang hanya s
 - **Hiasan pemain tidak pernah berubah.** Naik level hanya menambah benda baru; wallpaper, lantai, dan letak perabot tetap. Kalau tempat benda baru terisi, perabot itu digeser, bukan dihapus.
 - **Makin luas dari dalam:** lebar 440 → 490 → 540 (gudang 300 → 335 → 370). Angkanya usulan, dinilai di HP bersama dapur level 2: di level 3 kamera mungkin harus mengikuti pemain.
 - **Yang bertambah punya wujud**, bukan lantai kosong: sudut oven, ceruk baca, teras kaca. Ruangannya memanjang ke sisi yang jauh dari pintu, jadi semua perabot tetap di tempatnya.
-- **Dari luar ukurannya tetap**, hanya bentuknya yang berubah: cerobong oven, tong hujan, lalu balkon, jendela menonjol, atau atap baru di level 3. Susunan kapal tidak terganggu.
+- **Dari luar ukurannya tetap**, hanya bentuknya yang berubah. Susunan kapal tidak terganggu. Yang berubah dipilih pemain lewat satu slot tiap tingkat ([CUSTOMIZE.md](CUSTOMIZE.md) 8b), menggantikan cerobong, tong, dan balkon yang ditentukan game.
 - **Cara melukis:** satu lukisan terlebar tiap ruangan, dan level di bawahnya menampilkan sebagian. Kalau tiap level lebih indah dilukis sendiri, lukis sendiri.
 - Ruangan tambahan (kamar tamu, beranda, palka) mendapat tabelnya sendiri saat dibangun.
 
@@ -381,6 +383,8 @@ Disetujui Ardy, 23 Desember 2026. Versi 2 pernah punya tiga tingkat yang hanya s
 - Sekarang ada **55 benda dengan 23 fungsi**, dan 18 di antaranya bisa dibuat sendiri.
 - Berikutnya 🔨: menaruh barang di rakit, dermaga rumah, dan kemah di pulau. Cat, wallpaper, dan lantai ada di 7.7.
 
+> **Tidak berlaku lagi:** bonus bertetangga ditolak Ardy ([RULES.md](RULES.md) D7). Tabel di bawah tinggal sejarah.
+
 **Bertetangga itu berguna.** Bersebelahan atau atas-bawah dihitung, dan tangga di antaranya tidak memutus. Hanya bonus, tidak pernah hukuman.
 
 | Pasangan | Bonus |
@@ -395,19 +399,20 @@ Saya mencoba ini dengan aturan tumpu kita. Dengan 7 ruangan di lambung 14 petak,
 
 ### 7.6 Memodifikasi barang
 
-- **Sisipan alat, ditunda sampai tahun kedua:** mulai tingkat Tembaga, tiap alat punya **satu** tempat sisipan. Ini memperluas aturan joran Halcyon ke semua alat. Menukarnya gratis di meja bengkel.
+- **Alat naik lewat satu jalan saja: Bram.** Sisipan alat dibuang *(disetujui Ardy, 25 Desember 2026)*, karena ia tangga kedua untuk benda yang sama.
+- **Enam cincin, dipakai satu saja** *(disetujui Ardy, 25 Desember 2026)*. Tiap cincin punya satu efek yang terlihat dan bisa ditukar kapan saja. Isinya usulan:
 
-| Alat | Pilihan sisipan |
+| Cincin | Efeknya |
 |---|---|
-| Penyiram | Embun: tetap basah dua hari · Pupuk: kualitas panen naik |
-| Kait | Magnet: lebih banyak logam · Jangkar: tarikan lebih jauh |
-| Sabit | Ayunan lebar · Peluang mendapat benih |
-| Kapak | Peluang permata · Memecah dua batu berdampingan |
-| Senjata | Dorongan kuat · Memulihkan sedikit tenaga |
+| Amber | Lampumu lebih terang |
+| Sea glass | Barang hanyut berkilau dari jauh |
+| Pearl | Menyelam lebih lama |
+| Copper | Gema sonar lebih lebar |
+| Moonstone | Ikan malam tidak kabur dari bayanganmu |
+| Feather | Lompat lebih tinggi |
 
 - **Barang olahan membawa jejak kebunmu** (keputusan Halcyon): sabun memakai wangi bungamu, kain memakai warna tanamanmu, dan namanya ikut berubah.
-- **Bintang kualitas** tiga tingkat: biasa, perak, emas. Bahan bagus menghasilkan olahan bagus.
-- **Dua cincin** yang bisa dipakai bersamaan.
+- **Bintang mutu** empat tingkat, dan bahan bagus menghasilkan olahan bagus: [SYSTEMS.md](SYSTEMS.md) 5b.
 - **Setiap barang punya minimal tiga kegunaan**, jadi tidak ada sampah.
 
 ### 7.7 Mengubah dan menghias 🔨
@@ -446,16 +451,16 @@ Ini hitungan kasar: bahan dianggap cukup dan barang kerajinan kecil belum dihitu
 3. **Satu jenis upgrade baru pada satu waktu.** Yang belum waktunya tidak ditampilkan.
 4. **Tiap kartu menjawab empat hal saja:** jadi apa, butuh apa, berapa malam, dan apa yang berubah.
 5. **"Buy what's missing"** membeli kekurangan bahan biasa dengan satu ketukan.
-6. **Tidak ada pilihan yang salah.** Susunan, sisipan, keunggulan Refit, dan warna bisa diganti gratis.
+6. **Tidak ada pilihan yang salah.** Susunan, cincin, keunggulan Refit, dan warna bisa diganti gratis.
 
 | Waktu | Yang diperkenalkan |
 |---|---|
 | Hari 1–3 | Memperbaiki rumah kaca dan dapur, membersihkan rakit Kakek |
 | Hari 3–7 | Ladang pertama, meja bengkel dan peti |
-| Minggu 2 | Puffhen dan pengaduk, memanjangkan lambung, cat kapal |
-| Minggu 3 | Ladang kedua, siput, alat Tembaga, suar pertama |
+| Minggu 2 | Kincir, Puffhen, kapak tembaga, cat kapal |
+| Minggu 3 | Kapal lebih panjang, Breakwater, gua, suar pertama ([BACKBONE.md](BACKBONE.md) 2) |
 | Minggu 4–6 | Refit pertama |
-| Sesudahnya | Mesin olahan, sonar, cincin. Sisipan di tahun kedua |
+| Sesudahnya | Mesin olahan, cincin |
 
 ### 7.10 Sistem RPG: karaktermu ikut tumbuh
 
@@ -467,12 +472,12 @@ Bagian ini terlewat di versi 1 sampai 4. Semuanya dari Halcyon.
 |---|---|---|
 | Fishing | Memancing | Umpan, perangkap, ikan kecil langsung tertangkap |
 | Farming | Kebun dan ternak | Kompos, penyiram otomatis, mesin olahan |
-| Voyaging | Berlayar, mengait, menebang, memungut | Turbo |
+| Voyaging | Berlayar, mengait, menebang, memungut | Melihat barang hanyut dari jauh |
 | Exploring | Gua, menyelam, Teacup | Menyelam lebih dalam, senjata, cincin |
 | Crafting | Memasak dan membuat barang | Resep dan perabot |
 
-- **Di tingkat 5 dan 10 kamu memilih satu dari dua jalan.** Misalnya Farming: harga panen lebih tinggi, atau hasil ternak lebih mahal. Bisa diubah nanti di tempat Pell.
-- **Perlengkapan:** satu senjata utama, dua cincin, pancing, lampu, tas, dan sonar.
+- **Tanpa pilihan di tingkat mana pun.** Profesimu hanya kartu jalan ([VARIETY.md](VARIETY.md) 3).
+- **Perlengkapan:** satu senjata, satu cincin, pancing, lampu, dan tas.
 - **Masakan memberi bonus** sebelum berlayar atau masuk gua, jadi dapur ikut menentukan strategi.
 - **Teman laut dan pet** naik tingkat dan punya satu keahlian khusus.
 - **Karaktermu:** rambut, warna, dan pakaian bisa diganti. Pakaian baru dari Linnet dan Ondo.
@@ -482,8 +487,8 @@ Bagian ini terlewat di versi 1 sampai 4. Semuanya dari Halcyon.
 
 | Wilayah | Sumber | Kapan dipikirkan |
 |---|---|---|
-| Sebelum pergi | Senjata, masakan, cincin. Teman laut kalau memakai Teacup | Tiap berangkat |
-| Rumah | Yang bersebelahan saling membantu | Saat menyusun |
+| Sebelum pergi | Senjata, cincin, masakan ([FOOD.md](FOOD.md) 3). Teman laut kalau memakai Teacup | Tiap berangkat |
+| Rumah | Bangunan dan tingkatnya, talang dan rantai yang kamu pasang | Saat menyusun |
 | Jangka panjang | Kartu jalan dan Refit | Beberapa kali setahun |
 
 Pet tidak memberi bonus angka. Gunanya kasih sayang, hadiah kecil, dan trik.
@@ -524,14 +529,15 @@ Pindah ke [BACKBONE.md](BACKBONE.md), bab 4: penyiram, kait, pancing, kapak, dan
 |---|---|
 | Tanaman | 24, ditambah 4 pohon buah dan tanaman air |
 | Ikan | 50, termasuk 5 legenda |
-| Masakan | 50 |
+| Masakan | 52 ([FOOD.md](FOOD.md)) |
 | Kerajinan | 80 |
 | Perabot | 150 |
-| Makhluk gua, senjata, cincin | 24, 15, 16 |
+| Makhluk gua | 24: delapan keluarga, masing-masing tiga rupa |
+| Senjata, cincin | 3 dan torpedo Teacup, 6 |
 | Alat | 6 alat, 5 tingkat |
 | Mesin olahan | 6 ([SYSTEMS.md](SYSTEMS.md) bagian 7) |
 
-Jumlahnya dicapai bertahap. Senjata berjumlah 15 karena lima jenisnya punya beberapa bentuk.
+Jumlahnya dicapai bertahap. 
 
 ## 8. Dunia dan cerita
 
@@ -539,7 +545,7 @@ Jumlahnya dicapai bertahap. Senjata berjumlah 15 karena lima jenisnya punya bebe
 
 - **Lumora**, planet laut dengan bulan pucat raksasa bernama **Ama**.
 - **Wayfin**, paus raksasa lembut yang dulu menuntun kapal. Jalur lentera adalah jalur mereka.
-- **The Long Dark**, badai 40 tahun lalu saat semua suar padam. Sesudahnya kota-kota menjauh. Masa itu disebut **the Quiet**.
+- **The Long Dark**, badai 15 tahun lalu saat semua suar padam (dulu tertulis 40 tahun; diganti supaya Tobi, Salma, dan Marisol, yang sudah dewasa malam itu, tidak menjadi terlalu tua). Sesudahnya kota-kota menjauh. Masa itu disebut **the Quiet**.
 - **Tidefolk**, bangsa pemalu yang hidup di laut dan darat, penjaga lagu Wayfin. Mereka diperlihatkan pelan-pelan: bayangan, jejak kaki basah, seorang anak, baru desanya.
 - **Kota sepi, bukan kota mati.** Semua bisa dikunjungi sejak awal dan tetap cerah. Suar membuatnya ramai lagi.
 - **Tidak ada sihir atau hantu.** Semua keajaiban adalah makhluk atau alam. Surat Kakek ditulis semasa hidup.
@@ -568,7 +574,7 @@ Ditambah yang belum dibangun: **Saltmarrow** dengan menara badai **Spireback**, 
 | **Lantern Harbor** | Toko, warung malam, museum | Hutan Gullrest: menebang, jamur, sarang | Karang dangkal, untuk belajar menyelam | Bengkel lama Kakek di bawah dermaga |
 | **The Breakwater** | Suar, pandai besi | Tebing angin dan **Gua Dalam** | Celah penuh kepiting | Teluk Hush |
 | **Fernwick** | Penjahit, penggilingan, studio kaca | Teras teh dan hutan bambu, serangga malam | Padang lamun | Rumah kaca yang terlupakan |
-| **Saltmarrow** | Laboratorium, bengkel mesin | Kuburan kapal saat air surut | Bangkai kapal pertama Kakek | Ruang radio Spireback |
+| **Saltmarrow** | Laboratorium, bengkel mesin | Kuburan kapal saat air surut | Bangkai kapal lama Kakek | Ruang radio Spireback |
 | **Kelp Cathedral** | Desa Tidefolk | Lorong kelp yang disusuri dengan berjalan | Laut dalam bersama Teacup | Panggung lagu Wayfin |
 
 Totalnya **20 tempat utama**, ditambah Coral Mesas, Moonglass Flats, Shell Islet, dan Moonwell. Aturannya:
@@ -595,8 +601,10 @@ Empat kota terlihat sejak awal. Hanya Kelp Cathedral yang tersembunyi.
 
 1. Tiap suar punya **empat halaman, cukup selesaikan tiga**. Kegiatan yang tidak disukai boleh dilewati.
 2. Tiap halaman meminta 3–4 barang dari kegiatan berbeda.
-3. Halaman selesai berarti **sesuatu di dunia pulih**, dan satu kenangan Kakek terbuka.
+3. Halaman selesai berarti **sesuatu di dunia pulih**, dan satu kenangan Kakek terbuka. Kedua puluhnya ditulis di [STORY.md](STORY.md) 5c.
 4. Tiga halaman selesai berarti suar siap dinyalakan.
+5. *(disetujui Ardy, 25 Desember 2026: progres lebih mirip Stardew)* **Halaman semua suar terlihat sejak Logbook dibuka, dan boleh diisi lebih awal,** seperti Community Center. Jadi ada alasan menyimpan permata yang ditemukan di musim semi. **Suarnya tetap menyala berurutan,** karena ceritanya berurutan. Barang yang belum pernah dilihat tampil sebagai bayangan dan petunjuk tempat, bukan nama.
+6. **Tiga yang bisa dikejar.** Logbook selalu menawarkan satu untuk rumah, satu untuk suar, dan satu untuk warga atau petualangan. Pemain memilih satu untuk ★ di layar ([RULES.md](RULES.md)). **Kalender di [BACKBONE.md](BACKBONE.md) 2 tetap berlaku:** ia mengatur kapan hal baru dikenalkan, dan tiga ini mengisi hari di antaranya.
 
 | Halaman suar pertama | Yang diminta | Yang pulih |
 |---|---|---|
@@ -612,7 +620,7 @@ Empat kota terlihat sejak awal. Hanya Kelp Cathedral yang tersembunyi.
 | **2 · Fernwick** | **The Loom** | Bulu ternak dan pewarna. Penjahit buka |
 | | **The Grove** | Kayu keras dan serangga malam. Jalan bambu menyala |
 | | **The Deep Caves** | Tembaga dan permata. Studio kaca buka |
-| | **The Table** | Masakan. Rumah teh buka |
+| | **The Table** | Masakan. Teras teh Fernwick buka ([FOOD.md](FOOD.md) 4) |
 | **3 · Saltmarrow** | **The Wreck** | Menyelam |
 | | **The Storm Catch** | Memancing saat hujan dan badai |
 | | **The Forge** | Gua dan peleburan |
@@ -640,7 +648,7 @@ Kalau belum memilih, ★ menunjuk langkah yang bisa dikerjakan sekarang. Sumber 
 
 ### Jalur sendiri
 
-**Diperluas 24 Desember 2026: enam cara hidup, geladak kerja, dua belas impian, dan permainan kedua ada di [VARIETY.md](VARIETY.md).** Kalau berbeda dengan di bawah, berkas itu yang benar.
+**Diperluas 24 Desember 2026: empat cara hidup (dulu enam), geladak kerja, dua belas impian, dan permainan kedua ada di [VARIETY.md](VARIETY.md).** Kalau berbeda dengan di bawah, berkas itu yang benar.
 
 Ide Ardy, 23 Desember 2026: Stardew tidak membosankan karena tiap pemain punya skenarionya sendiri, dan hasilnya banyak tapi tetap terawat. **Bagian pertamanya dibangun 23 Desember 2026**: tiga halaman, empat keahlian (2b1 di [PLAN.md](PLAN.md)). Barang gabungan belum.
 
@@ -654,36 +662,60 @@ Ide Ardy, 23 Desember 2026: Stardew tidak membosankan karena tiap pemain punya s
 | **Teman hewan** | Kucing, Pip, nuri | Rahasia yang ditemukan duluan |
 | **Halaman yang dilewati** | Tiga dari empat | Bagian kota mana yang pulih lebih dulu |
 
-**Empat keahlian.** Dipilih di Beacon Guild sekitar hari 14, boleh diganti tiap musim, dan semuanya bisa menyelesaikan permainan:
+**Empat keahlian.** Dipilih di Beacon Guild sekitar hari 16, boleh diganti tiap musim, dan semuanya bisa menyelesaikan permainan:
 
 | Keahlian | Rasanya | Bonusnya |
 |---|---|---|
 | **Grower** | Menata ladang, menunggu panen besar | Panen berkilau lebih sering |
 | **Angler** | Mengejar jam dan tempat | Ikan besar lebih sering datang |
-| **Cook** | Bahan murah jadi masakan mahal | Satu porsi tambahan dari dua masakan pertama tiap hari |
+| **Cook** | Bahan murah jadi masakan mahal | Satu porsi tambahan dari masakan pertama tiap hari ([ECONOMY.md](ECONOMY.md) 3.6) |
 | **Trader** | Membeli di satu kota, menjual di kota lain | Satu pesanan jarak jauh setiap hari |
 
 **Supaya banyak tapi tetap terawat:** bonus mengubah *cara bermain*, bukan sekadar persen uang. Penghasilan sehari keempatnya dihitung dulu di tabel ekonomi, dan selisihnya paling banyak seperlima. Tiap dua keahlian yang pernah dipakai membuka satu barang gabungan, misalnya Angler dan Cook membuka sup ikan asap. Jadi ada alasan mencoba yang lain tanpa mengulang dari awal.
 
 ### Cerita: "Love lets go"
 
+**Rumah cerita utama sejak 25 Desember 2026: [STORY.md](STORY.md).** Di sana ceritanya utuh: apa yang sebenarnya terjadi, hubungannya dengan rumahmu, dan akhirnya. Di bawah hanya ringkasannya.
+
 Kamu membesarkan anak paus yang dititipkan Kakek Wren, dan menyalakan suar yang menuntun keluarganya pulang.
 
 | Suar | Yang terjadi | Pertanyaan yang membuat penasaran |
 |---|---|---|
-| **1 · Breakwater** | Anak paus ditemukan di teluk Hush, dengan pesan Kakek: "Look after her for me." | Kenapa Kakek begitu peduli pada paus ini? |
-| **2 · Fernwick** | Orang Fernwick bilang Kakek meninggalkan keluarganya. Tobi mengaku masih marah. Trill, anak Tidefolk, ditolong | Benarkah Kakek pergi begitu saja? |
-| **3 · Saltmarrow** | Jurnal di kapal pertama Kakek: induk paus mati menyelamatkannya, dan ia berjanji mengantar anaknya pulang | Siapa yang masih ingat lagunya? |
-| **4 · Kelp Cathedral** | Anak paus menuntun kapal menembus kabut. Tidefolk memperlihatkan desanya, dan Hum mengajarkan lagu Wayfin | Kenapa semua suar padam malam itu? |
-| **5 · Serikat Suar, Lantern Harbor** | Badai besar. Anak paus terdampar, dan seisi pelabuhan menemaninya semalaman. Vale mengaku dialah penyebabnya, lalu dimaafkan | Bisakah kamu melepasnya? |
-| **Moonwell** | Mesin kapal mati dan Tobi menariknya, seperti dulu Kakek menarik Tobi. Keluarga paus datang | – |
-| **Sesudahnya** | Esok paginya anak paus menyapa di mulut pelabuhan. Game berlanjut tanpa batas | – |
+| **1 · Breakwater** | Anak paus ditemukan di teluk Hush, dengan pesan Kakek: "Look after her for me." | "I know how that is." Kenapa Kakek tahu rasanya? |
+| **2 · Fernwick** | Orang Fernwick bilang Kakek meninggalkan keluarganya, dan **itu keluargamu**. Lima belas ikat kayu untuk ibumu, Hazel, tidak pernah dikirim | Kalau ia menyiapkan kamar untuk Ibu, kenapa ia tidak pernah datang? |
+| **3 · Saltmarrow** | Jurnal di peti kapal Kakek, di kuburan kapal, berhenti sebelum badai musim dingin lalu. Halaman terakhirnya disimpan Captain Brandt: induk paus melindungi kapalnya, dan rumah kapal ini dibangun untuk kalian | Maukah Ibu datang? |
+| **4 · Kelp Cathedral** | Anak paus menuntun kapal menembus kabut. Tidefolk memperlihatkan desanya, dan anak paus mengingat nada yang hilang. Arsip menunjukkan kenapa semua suar padam | Beranikah kamu menyalakan suar terakhir? |
+| **5 · Serikat Suar, Lantern Harbor** | Badai besar. Anak paus terdampar, seisi pelabuhan mengoper ember di dermaga bersamamu, dan rumahmu menyala di sebelahnya ([STORY.md](STORY.md) 4). Ibu datang. Vale mengaku, dimaafkan, dan menyalakan lampu terakhir | Bisakah kamu melepasnya? |
+| **Moonwell** | Mesin kapal mati dan Tobi menariknya, seperti dulu Kakek menarik Tobi. Semua lampu rumahmu menyala, dan keluarga paus menjawab | – |
+| **Sesudahnya** | Makan malam di meja panjang. Paginya anak paus menyapa di mulut pelabuhan, dan ia kembali tiap musim. Game berlanjut tanpa batas | – |
 
 **Yang saya tingkatkan:**
 1. **Suar terakhir terlihat sejak menit pertama**, tepat di atas rumahmu. Halcyon menaruhnya di tempat terjauh.
 2. **Bayangan paus lewat di pelayaran pertama**, jadi rasa penasarannya mulai hari itu juga.
 3. **Penumpang melatih tema "melepas".** Setiap kali teman turun di rumahnya, pemain belajar bahwa yang disayangi akan datang lagi.
 4. **Tiap suar menyisakan satu pertanyaan**, seperti di tabel.
+
+### Anak paus sedikit demi sedikit
+
+*(keputusan saya, atas izin Ardy, 25 Desember 2026; isinya usulan)* Dulu anak paus muncul saat suar menyala, lalu hampir hilang sampai suar berikutnya, berminggu-minggu kemudian. Orang menyayangi yang ditemui sering. Jadi ia punya **satu momen kecil sekitar sekali seminggu**, dan sebelum itu terasa kehadirannya.
+
+| Sekitar | Yang terjadi |
+|---|---|
+| **Hari 1** | Bayangan besar lewat di bawah kapal |
+| **Hari 5** | Kabar tentang nyanyian di bawah tebing |
+| **Hari 7** | Cahaya dari laut membalas lentera Pip |
+| **Hari 18** | Suar pertama menyala. Ia ada di teluk Hush, kecil dan malu. Kamu memberinya nama |
+| **Hari 20** | Ia mengintip dari balik lambung yang baru dipompa kering |
+| **Musim panas, minggu 1** | Ia menirukan peluit kapalmu, salah satu nada |
+| **Minggu 2** | Ia membawa topi kapten tua di mulutnya, dengan nama Brandt ([STORY.md](STORY.md) 4) |
+| **Minggu 3** | Ia tidur di bayangan rakitmu. Orang pelabuhan mulai datang untuk melihat |
+| **Musim gugur** | Badannya sudah sepanjang rakit. Ia berenang di samping kapal saat badai lewat |
+| **Musim dingin** | Ia menuntun kapal menembus kabut, lalu menjawab lagu Hum dengan nada yang benar |
+| **Moonwell** | Kamu melepasnya |
+
+- **Ukurannya terlihat tumbuh** di samping kapal, jadi waktu yang lewat terasa tanpa kalimat apa pun.
+- **Bukan pekerjaan.** Ia tidak diberi makan tiap hari, tidak menghasilkan barang, dan tidak pernah sedih karena tidak dikunjungi.
+- **Pesannya hidup di tindakan,** sesuai "Love lets go": yang ditemui tiap minggu itulah yang nanti dilepas.
 
 ### Aturan narasi (dari Halcyon, tetap)
 
@@ -729,7 +761,7 @@ Babak, rilis, dan syarat lulusnya ada di [PLAN.md](PLAN.md). Angka babak di bagi
 | Setiap Refit sama untuk semua pemain | Kapal semua orang berakhir sama | Satu pilihan dari dua |
 | Selesai saat fajar, diberi tahu lewat ringkasan | Momen terbaiknya hanya jadi tulisan | Pemain menarik terpalnya sendiri |
 | Letak ruangan hanya soal selera | Rakitnya sudah punya bonus antar-lapisan, kapalnya belum | Lima pasangan bonus |
-| Meter bensin dan lambung | Dua versi perbaikan dalam sehari melonggarkannya (0.6.3.2 dan 0.6.3.3) | **Sudah kamu putuskan:** kerusakan lambung dihapus, bensin tetap ada dan dibuat ringan (bagian 4) |
+| Meter bensin dan lambung | Dua versi perbaikan dalam sehari melonggarkannya (0.6.3.2 dan 0.6.3.3) | **Sudah kamu putuskan:** kerusakan lambung dihapus, berlayar gratis, bensin hanya untuk Turbo (bagian 4) |
 | 13 tokoh belum punya nama | Belum bisa ditulis | Usulan nama di bagian 6 |
 | Tujuh kota terpisah | Banyak lukisan baru | Digabung jadi lima wilayah, nama lain jadi kawasan atau tempat kecil (bagian 8) |
 | Bingkai ruangan tetap | Petak bebas kita sudah jalan dan lebih luwes | Petak kita, dengan aturan keindahan mereka |
@@ -746,12 +778,12 @@ Babak, rilis, dan syarat lulusnya ada di [PLAN.md](PLAN.md). Angka babak di bagi
 - **Gambar musim.** Pemandangan kita lukisan, bukan kode. Mengubah warna daun kemungkinan bisa lewat skrip, sedangkan salju perlu gambar tambahan. Keduanya belum saya coba.
 - **Gua butuh pertarungan yang enak di layar sentuh.** Karena itu dibuat 10 lantai dulu, lalu kamu coba.
 - **Keseimbangan uang.** Hitungan di 7.8 masih kasar. Simulasi lengkap dibuat sebelum babak 2 selesai.
-- **Pilihan bisa menumpuk.** Karena itu bonus dibagi tiga wilayah (7.10) dan sisipan alat menunggu musim kedua.
+- **Pilihan bisa menumpuk.** Karena itu bonus dibagi tiga wilayah (7.10).
 - **Yang seru belum terbukti.** Isi yang sekarang baru lolos tes teknis. Hanya kamu yang bisa bilang apakah nagih.
 
 ## 12. Keputusan
 
-**Sudah diputuskan:** isi Halcyon dipakai dan Lantern Tides jadi penerusnya · penumpang tetap ada · kerusakan lambung dihapus · bensin ringan · teks game berbahasa Inggris · gua lantai 1–20 jalan kaki, lalu The Deep dengan Teacup · 13 nama tokoh dan nama tempat Halcyon · semua usulan audit versi 5 · tidak ada benda yang cuma pajangan · lima suar.
+**Sudah diputuskan:** isi Halcyon dipakai dan Lantern Tides jadi penerusnya · penumpang tetap ada · kerusakan lambung dihapus · bensin hanya untuk Turbo · teks game berbahasa Inggris · gua lantai 1–20 jalan kaki, lalu The Deep dengan Teacup · 13 nama tokoh dan nama tempat Halcyon · semua usulan audit versi 5 · tidak ada benda yang cuma pajangan · lima suar.
 
 **Arah gaya:** [contoh kamar](img/style-bedroom.webp) sudah dinilai jauh lebih bagus. Semua ruangan mengikutinya di rilis 1. Catatan lengkap dengan alasannya di [DECISIONS.md](DECISIONS.md).
 

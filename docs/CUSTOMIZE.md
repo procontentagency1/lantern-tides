@@ -229,8 +229,8 @@ Satu-satunya lapis yang mengubah kegunaan. Dibuat di meja bengkel, paling banyak
 
 | Lapis | Isi | Dibuka oleh |
 |---|---|---|
-| **Cat**, 5 bagian | Lambung, garis, dinding, atap, bendera | Minggu kedua, saat Tobi memanjangkan lambung |
-| **Bagian**, sekitar 18 | Jendela, pintu, pagar, cerobong, hiasan haluan, lentera | Refit, teman, festival, Logbook |
+| **Cat**, 5 bagian | Lambung, garis, bendera. Dinding dan atap lewat slot tiap bangunan (8b) | Minggu kedua, saat Tobi memanjangkan lambung. Dinding dan atap: bangunan tingkat 2 |
+| **Bagian**, sekitar 18 | Pagar, hiasan haluan, lentera kapal. Jendela, pintu, dan cerobong lewat slot (8b) | Refit, teman, festival, Logbook |
 | **Kenangan suar**, 5 | Satu benda tergantung di kapal | Tiap suar |
 | **Bentuk**, 5 | Haluan, buritan, dan garis lambung | Tabel berikut |
 
@@ -245,6 +245,51 @@ Satu-satunya lapis yang mengubah kegunaan. Dibuat di meja bengkel, paling banyak
 - **Bentuk hanya mengubah ujung kapal.** Petak ruangan tetap, jadi susunan selalu muat.
 - Bentuk dikerjakan Tobi semalam, dan paginya pemain menarik terpalnya. Mengganti ke bentuk yang sudah dimiliki tidak bayar.
 - Kapal tetap bernama The Kettle apa pun bentuknya. Papan namanya boleh ditambah nama kecil dari pemain.
+
+## 8b. Luar bangunan: tiap tingkat membuka satu slot
+
+**Rumah topik ini.** Idenya dari Ardy, disetujui 25 Desember 2026 ("Alhamdulillah cocok semua bro"). Sebabnya: rumah di awal game sudah terlalu indah, jadi naik tingkat kurang terasa. Baris bertanda *(usulan)* adalah rincian dari saya.
+
+| Tingkat | Slot yang terbuka | Contoh isinya |
+|---|---|---|
+| **1** | Belum ada | Rumah tua yang **pudar tetapi tetap indah** |
+| **2** | **Warna** dinding dan atap | Toska, merah bata, krem |
+| **3** | **Atap dan cerobong** | Genting, jerami, kayu. Atap kaca dipesan di Tobi |
+| **4** | **Jendela dan pintu** | Bulat, melengkung, jendela menonjol |
+| **5** | **Hiasan khas** | Bunga rambat, lentera, balkon kecil |
+
+**Tidak pernah jadi lebih jelek:**
+1. **Slot baru langsung terisi bagian yang bagus.** Pemain yang tidak suka menghias tetap melihat rumahnya naik kelas.
+2. **Kondisi dasarnya membaik sendiri tiap tingkat:** cat segar, kayu kokoh, lampu bertambah. Tidak perlu dipilih.
+3. **Semua bagian sudah dicocokkan,** jadi campuran apa pun enak dilihat. Diganti kapan saja, gratis, dan bisa diurungkan.
+4. **Hanya rupa, tanpa bonus** (aturan 2 di bagian 2). Tetapi tiap bagian menjawab sentuhan: cerobong mengepul, jendela terbuka, balkon bisa diduduki.
+
+**Pudar tetapi indah, artinya:** warna yang lembut karena matahari, papan yang ditambal rapi, bunga liar di sudut, cahaya hangat dari jendela. Tidak ada kotoran, sampah, atau warna abu-abu.
+
+**Dari mana bagiannya:**
+
+| Cara | Isinya |
+|---|---|
+| **Gratis, begitu slot terbuka** | Tiga pilihan. Tidak menunggu kejadian apa pun |
+| **Dibeli atau dibuat di Tobi, kapan saja** | Sumber utamanya, dengan koin dan kayu. **Harganya belum dibahas dengan Ardy** |
+| **Bonus khas** | Beberapa dari festival, sahabat, atau pulau baru. Festival yang terlewat kembali tahun depan |
+
+**Rincian** *(usulan)*:
+- **Bagian yang sudah dimiliki berlaku untuk semua bangunan** yang slotnya terbuka. Tidak dibeli dua kali.
+- **Di dalam ruangan** kondisi dasarnya ikut membaik: cat, lantai, dan perabot bawaan. **Hiasan, wallpaper, lantai, dan letak yang sudah kamu ubah tidak disentuh.**
+- **Matching set** (bagian 5) memasang satu gaya ke seluruh kapal dengan sekali ketuk, supaya sepuluh bangunan tidak perlu diatur satu per satu.
+- **Kincir, kedai, lambung, dan ruang laut** tidak punya atap biasa, jadi memakai padanannya, misalnya baling-baling, tenda, atau jendela kapal. Daftarnya ditulis saat bangunannya dilukis.
+- **Ruangan custom** tidak punya lima tingkat. Ia boleh memakai slot tertinggi yang sudah dibuka bangunan mana pun.
+- **Simpanan lama:** tampilannya tidak diturunkan. Ruangan yang sudah ada tetap seperti sekarang sampai pemain menggantinya.
+
+**Yang tetap di luar slot:**
+- **Lambung kapal, garis, dan bendera** dicat seperti di bagian 8.
+- **Benda lepas** yang ditaruh di mana saja dengan Build: tangga, derek, tenda kain, kotak bunga, tempat duduk di atap ([BUILD.md](BUILD.md) 6).
+- **Refit A atau B** tetap ada, karena itu soal kemampuan kapal, bukan rupa ([DESIGN.md](DESIGN.md) 7.4).
+
+**Ruginya:** gambarnya jauh lebih banyak, dan kesan pertama harus tetap memikat. Karena itu **dapur dibuat dulu** dan dinilai Ardy (rilis C8, [ROADMAP.md](ROADMAP.md)) sebelum bangunan lain.
+
+**Lulus kalau** kelima gambar dapur diacak, dan orang yang belum pernah melihatnya bisa mengurutkan tingkatnya, tetapi tetap menyebut tingkat 1 indah.
 
 ## 9. Yang sudah dibuktikan, dan yang belum
 
@@ -286,7 +331,7 @@ own = { color: [], motif: [], floor: [], style: [], subject: [], scene: [], part
 
 **Gambar.** Tiap benda menyatakan bagian catnya di kit, misalnya kayu = `oak`, kain = `red_cloth`. Pembungkus menyimpan dasar dan tiga lapis terang-gelap. Game mewarnai sekali, menyimpan hasilnya, lalu tinggal menempel.
 
-**Tampilan.** Tidak ada mode baru. Di **Decorate**, sentuh benda lalu tekan **Paint**. Sentuh dinding kosong untuk motif. Di **Arrange**, sentuh lambung atau atap. Panelnya di bawah layar, dan benda tetap terlihat di atasnya.
+**Tampilan.** Tidak ada mode baru. Di **Decorate**, sentuh benda lalu tekan **Paint**. Sentuh dinding kosong untuk motif. Di **Arrange**, sentuh lambung, atau sebuah bangunan untuk membuka slotnya (8b). Panelnya di bawah layar, dan benda tetap terlihat di atasnya.
 - Contoh warna minimal 44 piksel, enam per baris.
 - Yang tampil: semua yang dimiliki, dan **dua terdekat** beserta cara mendapatkannya.
 - **Paint all like this** mewarnai semua benda sejenis di ruangan itu.
@@ -300,7 +345,7 @@ own = { color: [], motif: [], floor: [], style: [], subject: [], scene: [], part
 | **Rilis 1** ✅ | Uji cat satu ranjang, penyimpanan baru | Satu ranjang dicat di HP Ardy tanpa tersendat |
 | **Babak 3, menata** | Meja cat, 7 warna pertama, **12 motif dalam 4 susunan**, 4 lantai, 2 gaya perabot | Kamu mengecat ulang kamar tanpa disuruh |
 | **Babak 3, lukisan** | Kuda-kuda, **12 tokoh, 6 latar**, 4 bingkai, lukisan pemandangan, 10 pernak-pernik, model barang | Dindingmu penuh, dan kamu mencari dinding lagi |
-| **Babak 3, kapal** | Cat kapal, bagian pertama, kenangan suar, sketsa Kakek pertama | Kapalmu dikenali dari jauh |
+| **Babak 3, kapal** | Cat kapal, slot luar bangunan (8b, dapur lebih dulu di C8), kenangan suar, sketsa Kakek pertama | Kapalmu dikenali dari jauh |
 | **Babak 4** | Bentuk kapal, warna Tembaga | Kamu mengincar bentuk berikutnya |
 | **Babak 5–8** | Satu gelombang isi tiap rilis: warna musim, gaya perabot, motif wilayah, tokoh lukisan | Tiap gelombang lolos aturan di bagian 5 |
 

@@ -50,7 +50,7 @@ const serve = () =>
 /* A graphics card, imitated by the processor: right in every dot, but slow. gl: true asks for it; GL=1 in front of the command for every test */
 const CARD = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
 /* those that look at the painting itself get every picture; the others every fourth, and a screenshot is always painted anew */
-const PAINTERS = ['stage', 'glass', 'brush', 'oldcard', 'figure', 'ship', 'sky', 'arrive', 'app'];
+const PAINTERS = ['stage', 'glass', 'brush', 'oldcard', 'figure', 'ship', 'sky', 'arrive', 'app', 'bench'];
 /* test(name, async t => ...): opens the game on the device named on the command line and reports every failed check */
 async function test(
   name,

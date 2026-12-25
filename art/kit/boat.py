@@ -326,8 +326,8 @@ def _(L):
             L.shape(f'M{x0} {y0 - 7}Q{x1 - s_ * 1} {y1 - 13} {x1 + s_ * 1.4} {y1 - 3}L{x1 + s_ * 0.6} {y1 + 4.4}L{x0} {y0 + 5}Z', 'red_cloth', v + R(L, -0.06, 0.08), form='dome', line=0.85)  # fmt: skip
     L.shape(f'M{c - 9} {top + 3}Q{c - 8} {top - 14} {c} {top - 16}Q{c + 8} {top - 14} {c + 9} {top + 3}Q{c} {top - 4} {c - 9} {top + 3}Z', 'red_cloth', 0.62, form='dome', line=0.9)  # fmt: skip
     L.shape(oval(c, top - 17, 3, 3), 'brass', 0.6, form='dome', line=0.6)
-    ivy(L, [(-22, 26), (-8, 4), (22, -12), (56, -32)], 15, 14, 0.85, 7, 5, drop=(18, 36))
-    ivy(L, [(300, 22), (284, 4), (252, -14)], 11, 13, 0.85, 4, 2, 'yellow', drop=(16, 36))
+    ivy(L, [(-20, 22), (-8, 4), (22, -12), (48, -28)], 9.5, 13, 0.82, 3, 4, drop=(8, 14))
+    ivy(L, [(300, 20), (286, 6), (262, -8)], 9.5, 12.5, 0.85, 3, 2, 'yellow', drop=(12, 20))
 
 
 # ---------- edges ----------
@@ -377,19 +377,167 @@ def _(L):
 @part('vine', -34, -36, 122, 150, 41)
 def _(L):
     """on the corner by the stern: it climbs the post and spreads along the shingles"""
-    ivy(L, [(-10, 118), (-9, 84), (-13, 52), (-10, 24), (8, 10), (44, 12), (82, 4)], 13, 14, 0.85, 9, 6, drop=(18, 42))
+    ivy(L, [(14, 12), (40, 13), (74, 7)], 8, 12.5, 0.8, 2, 3, drop=(5, 9))
 
 
 @part('vine_side', -36, -12, 34, 184, 42)
 def _(L):
     """up the free end of a room on an upper floor"""
-    ivy(L, [(2, 156), (-4, 120), (1, 84), (-6, 50), (-3, 20)], 9.5, 13, 0.85, 6, 4, drop=(14, 28))
+    ivy(L, [(-5, 74), (-7, 48), (-4, 22)], 6.5, 12, 0.75, 2, 2, drop=(8, 14))
 
 
 @part('vine_drape', -52, -26, 44, 90, 43)
 def _(L):
     """falls over the free right end of an eave"""
-    ivy(L, [(-34, 4), (-12, 4), (6, 8), (14, 22), (12, 40)], 10.5, 13.5, 0.9, 6, 2, 'yellow', drop=(18, 38))
+    ivy(L, [(-28, 4), (-8, 5), (6, 10), (14, 22)], 9.5, 13, 0.85, 4, 2, 'yellow', drop=(12, 22))
+
+
+# The two boxes at the stern, in ship units. They are put together and moved by js/porch.js, from back to front as they stand here:
+# lid, inside, goods (the icons of the bag), chest, shut lid; flag, mailbox, its little door
+CHEST = (391, 66, 588, 42)  # left, width, foot, height
+
+
+def coin(L, c, d, r=9):
+    """the coin of the game, with its anchor: here things turn into money"""
+    k = r / 9
+    L.shape(oval(c, d, r * 1.16, r * 1.16), 'walnut', 0.4, line=0.7)
+    L.shape(oval(c, d, r, r), 'gold', 0.78, form='dome', line=0.7)
+    L.stroke(f'M{c} {d - 2.6 * k}V{d + 5 * k}M{c - 2 * k} {d - 1.6 * k}H{c + 2 * k}M{c - 5.4 * k} {d + 0.4 * k}Q{c - 4.4 * k} {d + 5 * k} {c} {d + 5 * k}Q{c + 4.4 * k} {d + 5 * k} {c + 5.4 * k} {d + 0.4 * k}', 'walnut', 0.25, 1.5 * k, 0.95, False)
+    L.stroke(f'M{c} {d - 6.4 * k}Q{c - 2.6 * k} {d - 6.2 * k} {c - 2.2 * k} {d - 4 * k}Q{c} {d - 1.8 * k} {c + 2.2 * k} {d - 4 * k}Q{c + 2.6 * k} {d - 6.2 * k} {c} {d - 6.4 * k}', 'walnut', 0.25, 1.2 * k, 0.95, False)
+
+
+@part('salebox_lid', 386, 500, 462, 546, 61)
+def _(L):
+    """the lid, wide open and seen from inside: striped cloth in a carved frame, with a wave along the top"""
+    x, w, y, h = CHEST
+    t = y - h
+    top = t - 36
+    L.shape(f'M{x + 1} {t - 3}V{top + 12}Q{x + 2} {top + 4} {x + 14} {top + 4}Q{x + w / 2 - 12} {top + 3} {x + w / 2} {top - 3}Q{x + w / 2 + 12} {top + 3} {x + w - 14} {top + 4}Q{x + w - 2} {top + 4} {x + w - 1} {top + 12}V{t - 3}Z', 'walnut', 0.55, line=1)
+    k = L.mask(f'M{x + 5} {t - 4}V{top + 14}Q{x + 6} {top + 8} {x + 15} {top + 8}Q{x + w / 2 - 10} {top + 7} {x + w / 2} {top + 2}Q{x + w / 2 + 10} {top + 7} {x + w - 15} {top + 8}Q{x + w - 6} {top + 8} {x + w - 5} {top + 14}V{t - 4}Z')
+    for i in range(8):
+        L.shape(rect(x + 5 + i * 7, top, 7, 40), 'linen' if i % 2 else 'teal', 0.72 if i % 2 else 0.6, line=0.3, clip=k)
+    L.shade(rect(x, t - 16, w, 14), 4, 0.4, clip=k)
+    coin(L, x + w / 2, top + 14)
+
+
+@part('salebox_in', 386, 532, 462, 556, 63)
+def _(L):
+    """what one sees of its inside from the deck: the back wall, the two sides, and a floor of pale straw in the shade"""
+    x, w, y, h = CHEST
+    t = y - h
+    L.shape(f'M{x + 1} {t - 10}H{x + w - 1}V{t + 5}H{x + 1}Z', 'walnut', 0.3, line=0.8)
+    for i in range(6):
+        plank(L, x + 6 + i * 9, t - 9, 9, 7, 'walnut', 0.36 + 0.03 * (i % 2), veins=False, line=0.4)
+    L.shape(f'M{x + 6} {t - 3.4}H{x + w - 6}L{x + w - 2} {t + 5}H{x + 2}Z', 'rope', 0.36, line=0.4)
+    for i in range(16):
+        u = x + 7 + i * 3.4
+        L.stroke(f'M{u} {t - 0.6 - (i % 3) * 0.8}l{R(L, 3, 6)} {R(L, -1.6, 1.2)}', 'rope', 0.8, 0.8, 0.9, False)
+    for a, b in ((x + 1, x + 6), (x + w - 1, x + w - 6)):
+        L.shape(f'M{a} {t - 10}L{b} {t - 9}V{t - 3}L{a} {t + 5}Z', 'walnut', 0.46 if a < b else 0.4, line=0.5)
+    L.shade(rect(x + 2, t - 10, w - 4, 5), 2.4, 0.4)
+    plank(L, x - 1, t - 11.6, w + 2, 2.6, 'oak_light', 0.62, form='roll', line=0.6)
+
+
+@part('salebox', 380, 536, 474, 594, 61)
+def _(L):
+    """what one wants to sell goes in here: a painted market chest, yellow boards, a sunk panel, teal posts with brass corners"""
+    x, w, y, h = CHEST
+    t, c = y - h, x + w / 2
+    for i in range(3):
+        plank(L, x, t + i * h / 3, w, h / 3, 'gold', 0.6 + 0.04 * i, line=0.6)
+    L.shape(rect(x + 12, t + 9, w - 24, h - 19), 'yellow', 0.76, line=0.7)
+    L.shade(rect(x + 12, t + 9, w - 24, 3), 1.4, 0.4)
+    # painted on by hand: a flower between two sprigs
+    for a in (-1, 1):
+        L.stroke(f'M{c + a * 5} {t + 20}Q{c + a * 11} {t + 15} {c + a * 18} {t + 20}', 'teal', 0.4, 1.4, 0.95, False)
+        for u, q in ((9, 30), (13, 150), (17, 60)):
+            leaf(L, c + a * u, t + 18.5, 6, a * q, 'teal', 0.5, 0.5)
+    for q in range(5):
+        leaf(L, c, t + 20, 7, q * 72, 'radish', 0.66, 0.7)
+    L.shape(oval(c, t + 20, 2.4, 2.4), 'linen', 0.85, line=0.4)
+    for q in (x - 2, x + w - 6):
+        plank(L, q, t - 2, 8, h + 2, 'teal', 0.58, veins=False, line=0.8)
+        for u in (t, y - 8):
+            L.shape(rect(q - 0.6, u, 9.2, 6), 'brass', 0.66, form='roll', line=0.6)
+    plank(L, x - 4, t - 1, w + 8, 5, 'oak_light', 0.7, form='roll', line=0.8)
+    plank(L, x - 3, y - 2, w + 6, 4.6, 'walnut', 0.5, line=0.7)
+
+
+@part('salebox_shut', 380, 516, 468, 554, 64)
+def _(L):
+    """the lid from outside, shut: the same stripes over a round back, and the coin as its clasp"""
+    x, w, y, h = CHEST
+    t, c = y - h, CHEST[0] + CHEST[1] / 2
+    d = f'M{x - 3} {t}V{t - 9}Q{x - 2} {t - 20} {x + 11} {t - 21}H{x + w - 11}Q{x + w + 2} {t - 20} {x + w + 3} {t - 9}V{t}Z'
+    L.shape(d, 'walnut', 0.5, line=1)
+    k = L.mask(f'M{x} {t - 1}V{t - 9}Q{x + 1} {t - 18} {x + 12} {t - 18.6}H{x + w - 12}Q{x + w - 1} {t - 18} {x + w} {t - 9}V{t - 1}Z')
+    for i in range(10):
+        L.shape(rect(x - 2 + i * 7, t - 21, 7, 22), 'linen' if i % 2 else 'teal', 0.76 if i % 2 else 0.62, form='roll', line=0.3, clip=k)
+    L.shade(rect(x - 3, t - 5, w + 6, 5), 2.4, 0.35, clip=k)
+    for q in (x + 7, x + w - 13):  # brass bands over the round back
+        L.shape(f'M{q} {t}V{t - 19}H{q + 6}V{t}Z', 'brass', 0.62, form='roll', line=0.6)
+        L.shape(oval(q + 3, t - 13, 1.2, 1.2), 'brass', 0.9, line=0.3)
+    plank(L, x - 4, t - 4, w + 8, 5, 'oak_light', 0.72, form='roll', line=0.8)
+    coin(L, c, t - 8, 9.4)
+
+
+MAIL = (356, 591)  # its middle, and its foot
+
+
+@part('mail_flag', -22, -48, 6, 6, 65)
+def _(L):
+    """the flag of the mailbox, up; it turns round (0, 0), where the arm is screwed to the box"""
+    L.shape('M0 -42.500Q-7 -46 -17 -42.500L-14.500 -36.500L-17 -30Q-7 -33 0 -29.500Z', 'gold', 0.82, line=0.95)
+    L.shape(oval(-6.4, -37, 2.5, 2.5), 'red_cloth', 0.6, line=0.5)
+    plank(L, -1.6, -43, 3.4, 45, 'brass', 0.68, veins=False, line=0.6)
+    L.shape(oval(0, -43.4, 2.4, 2.4), 'brass', 0.8, form='dome', line=0.6)
+    L.shape(oval(0, 0, 3, 3), 'brass', 0.6, form='dome', line=0.7)
+
+
+@part('mail', 320, 484, 388, 594, 62)
+def _(L):
+    """letters: a small red house on a turned post. Behind its little door it is dark"""
+    c, y = MAIL
+    # the post, and what grows round its foot
+    plank(L, c - 3.6, y - 44, 7.2, 44, 'linen', 0.62, veins=False, form='column', line=0.8)
+    for u in (y - 14, y - 38):
+        L.shape(rect(c - 5.4, u, 10.8, 3.6), 'linen', 0.76, form='roll', line=0.6)
+    L.shape(f'M{c - 4} {y - 32}Q{c - 6} {y - 41} {c - 15} {y - 43}H{c - 4}Z', 'linen', 0.6, line=0.6)
+    L.shape(f'M{c + 4} {y - 32}Q{c + 6} {y - 41} {c + 15} {y - 43}H{c + 4}Z', 'linen', 0.68, line=0.6)
+    shrub(L, c, y + 1, 26, 11, 'radish', 14, 5.4)
+    # the box
+    L.shape(f'M{c - 17} {y - 43}V{y - 71}L{c} {y - 86}L{c + 17} {y - 71}V{y - 43}Z', 'red_cloth', 0.6, line=1)
+    L.shape(f'M{c - 17} {y - 43}V{y - 71}L{c} {y - 86}L{c + 17} {y - 71}V{y - 43}Z', 'radish', 0.6, a=0.55, line=0)
+    L.shape(rect(c - 11.5, y - 65, 23, 16), 'walnut', 0.2, line=0.8)
+    L.shade(rect(c - 11.5, y - 65, 23, 6), 2, 0.5)
+    L.shape(rect(c - 8, y - 71.500, 16, 3.6), 'brass', 0.7, line=0.5)
+    L.shape(rect(c - 6.4, y - 70.4, 12.8, 1.5), 'ink', 0.1, line=0)
+    plank(L, c - 19.500, y - 45, 39, 4.6, 'linen', 0.72, veins=False, form='roll', line=0.7)
+    # its roof, in the shingles of the house
+    for a, b in ((-1, 0.5), (1, 0.7)):
+        L.shape(f'M{c} {y - 93}L{c + a * 23.500} {y - 72}L{c + a * 20.500} {y - 66.500}L{c} {y - 85}Z', 'teal', b, line=0.9)
+        for f in (0.28, 0.52, 0.76):
+            q = c + a * 23.5 * f
+            L.stroke(f'M{q} {y - 93 + 21 * f}l{-a * 1.4} 7', 'teal', 0.15, 0.7, 0.8, False)
+    L.shape(oval(c, y - 93, 3, 3), 'brass', 0.72, form='dome', line=0.6)
+
+
+@part('mail_letter', 342, 522, 370, 546, 66)
+def _(L):
+    """what waits inside: two letters leaning in the dark, one with a seal"""
+    c, y = MAIL
+    L.shape(rect(c - 9, y - 62, 15, 13), 'yellow', 0.8, turn=(-7, c, y - 50), line=0.6)
+    L.shape(rect(c - 5, y - 61, 15, 12), 'linen', 0.9, turn=(5, c, y - 50), line=0.6)
+    L.shape(oval(c + 2.6, y - 55, 2.4, 2.4), 'red_cloth', 0.56, form='dome', line=0.4)
+
+
+@part('mail_door', 342, 524, 370, 544, 67)
+def _(L):
+    """its door, painted as an envelope; the hinge is below"""
+    c, y = MAIL
+    L.shape(rect(c - 11.5, y - 65, 23, 16), 'linen', 0.86, line=0.8)
+    L.stroke(f'M{c - 11} {y - 64.500}L{c} {y - 55.500}L{c + 11} {y - 64.500}', 'walnut', 0.4, 0.9, 0.9, False)
+    L.shape(oval(c, y - 56, 2.8, 2.8), 'red_cloth', 0.56, form='dome', line=0.5)
 
 
 # ---------- hull, rails, wheel, mast: in ship units ----------
@@ -496,13 +644,7 @@ def hull_section(z):
 
 @part('porch', 336, 408, 470, 594, 52)
 def _(L):
-    """the little roof over the stern, its lamp, and the rail"""
-    for y, h in ((547, 5), (567, 4)):
-        L.shade(rect(346, y + 5, 80, 3), 1.6, 0.4)
-        plank(L, 344, y, 88, h, 'oak', 0.6, form='roll', line=0.75)
-    for x in (346, 366, 404, 424):
-        plank(L, x, 545, 4.4, 47, 'oak', 0.52, line=0.7)
-        L.shape(oval(x + 2.2, 544.6, 3, 2), 'oak_light', 0.7, form='dome', line=0.6)
+    """the little roof over the stern, and its lamp. No rail: it would stand before the mailbox"""
     plank(L, 379, 448, 7, 144, 'oak', 0.54, line=0.85)
     L.shape('M386 470L404 446H411L386 480Z', 'oak', 0.6, line=0.75)
     # rafters and red tiles that lean out over the water
@@ -517,21 +659,23 @@ def _(L):
     lantern_hanging(L, 399, 493)
 
 
-@part('gangplank', -12, -44, 68, 14, 58)
+@part('gangplank', -16, -72, 112, 18, 58)
 def _(L):
-    """from the deck to a quay, seen from the side; the boat lies on the left, the quay on the right"""
-    for x in (-3, 56):
-        L.shade(rect(x - 4, -34, 6, 36), 2, 0.3)
-        plank(L, x, -36, 5, 38, 'oak', 0.56, line=0.8)
-        L.shape(oval(x + 2.5, -37, 3.8, 3), 'brass', 0.55, form='dome', line=0.7)
-    rope(L, 'M0 -31Q29 -17 58 -31', 3)
-    rope(L, 'M0 -16Q29 -5 58 -16', 2.4)
-    L.shade(rect(-8, 4, 74, 6), 2, 0.45)
-    plank(L, -10, -1, 76, 6.6, 'oak_light', 0.62, line=0.9)
-    for i in range(7):
-        plank(L, -2 + i * 10, -3, 2.6, 2.8, 'walnut', 0.55, veins=False, line=0.5)
-    for x in (-9, 58):  # iron shoes that hold it on the deck and on the stone
-        L.shape(f'M{x} -2.5H{x + 7}V10.5H{x + 3.6}V1.5H{x}Z', 'iron', 0.5, line=0.6)
+    """from the deck to a quay, seen from the side; the boat lies on the left, the quay on the right. A gate with a small lantern says: here one goes ashore"""
+    for x in (-4, 92):
+        L.shade(rect(x - 4, -52, 8, 54), 2, 0.3)
+        plank(L, x, -56, 7, 58, 'linen', 0.62, veins=False, form='column', line=0.8)
+        L.shape(rect(x - 1.6, -12, 10.2, 3.6), 'red_cloth', 0.6, form='roll', line=0.6)
+        L.shape(rect(x - 1.6, -48, 10.2, 3.6), 'red_cloth', 0.6, form='roll', line=0.6)
+        L.shape(oval(x + 3.5, -60, 5.4, 5.4), 'gold', 0.72, form='dome', line=0.8)
+    rope(L, 'M0 -45Q48 -26 95 -45', 3.8)
+    rope(L, 'M0 -24Q48 -9 95 -24', 3)
+    L.shade(rect(-10, 6, 116, 7), 2.4, 0.45)
+    plank(L, -13, -2, 121, 9, 'oak_light', 0.74, line=1)
+    for i in range(9):
+        plank(L, 6 + i * 10, -4.6, 3.4, 3.8, 'walnut', 0.55, veins=False, line=0.5)
+    for x in (-13, 98):
+        L.shape(f'M{x} -3.5H{x + 10}V14H{x + 5}V2H{x}Z', 'iron', 0.5, line=0.7)
 
 
 @part('landing', -46, -62, 46, 66, 59)
@@ -565,17 +709,27 @@ def _(L):
     railing(L, 1018, 1156, 545, 591)
 
 
-@part('rail_greenhouse', -34, 104, 296, 160, 54)
-def _(L):
-    railing(L, -30, 292, 114, 158, 40)
+def rail_of_glass(L, left, boxes):
+    railing(L, left, 292, 114, 158, 40)
     for x, m, f in ((168, 'terracotta', 'radish'), (196, 'glaze', None)):
         pot(L, x, 158, 19, 17, m)
         shrub(L, x, 143, 34, 27 if f else 34, f, 30, 9)
-    for x in (18, 246):
+    for x in boxes:
         plank(L, x - 20, 112, 40, 9, 'walnut', 0.56, line=0.75)
         shrub(L, x, 114, 42, 9, 'yellow' if x < 99 else 'radish', 20, 6.6)
         for i in range(4):
             tail(L, x - 15 + i * 10, 117, R(L, 10, 20), 6, 0)
+
+
+@part('rail_greenhouse', -34, 104, 296, 160, 54)
+def _(L):
+    rail_of_glass(L, -30, (18, 246))
+
+
+@part('rail_greenhouse_stern', 22, 104, 296, 160, 54)
+def _(L):
+    """down at the stern it begins beyond the chest, which would stand behind bars otherwise"""
+    rail_of_glass(L, 28, (246,))
 
 
 @part('helm', -10, -72, 60, 2, 55)

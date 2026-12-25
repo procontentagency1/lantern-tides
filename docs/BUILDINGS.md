@@ -2,7 +2,7 @@
 
 24 Desember 2026. **Ardy menyetujui kesepuluh bangunannya** dan meminta semuanya dirinci, sama seru dan sama dalam. Rincian di bawah usulan, dan belum ada yang dibangun kecuali yang bertanda ✅. Alasan memilih sepuluh ini dan perbandingan dengan Stardew: [BUILD.md](BUILD.md), 6a. Angka: `node docs/calc/buildings.js`.
 
-**Semua bangunan punya lima tingkat.** Tiap tingkat menjawab: *apa yang bisa kulakukan besok, yang kemarin tidak bisa?*
+**Semua bangunan punya lima tingkat.** Tiap tingkat menjawab: *apa yang bisa kulakukan besok, yang kemarin tidak bisa?* **Tiap tingkat mulai dari 2 juga membuka satu slot untuk mengubah bagian luarnya:** warna, atap dan cerobong, jendela dan pintu, lalu hiasan khas ([CUSTOMIZE.md](CUSTOMIZE.md) 8b).
 
 ## 1. Seberapa besar rumahnya
 
@@ -71,7 +71,7 @@ Permintaan Ardy: kotak kosong yang isinya terserah pemain, di samping bangunan j
 |---|---|---|
 | **1** ✅ | – | Satu panci: sup dan salad |
 | **2** ✅ | Tepung menganggur | Oven: roti dan pai |
-| **3** | Bolak-balik ke peti, menunggu satu panci | Dua panci, dan bahan diambil dari semua peti |
+| **3** | Bolak-balik ke peti, menunggu satu panci | Dua panci, dan bahan diambil dari semua peti. Sebelumnya hanya dari tas dan kulkas ([SYSTEMS.md](SYSTEMS.md) 7a) |
 | **4** | Orang terus meminta sup yang sama | Satu resep jalan sendiri tiap pagi, diisi talang |
 | **5** | Masakanmu dikenal, tetapi hanya dimakan sendiri-sendiri | **Makan malam pelabuhan:** kamu memilih menunya, warga datang ke geladak |
 
@@ -85,7 +85,7 @@ Permintaan Ardy: kotak kosong yang isinya terserah pemain, di samping bangunan j
 | | Yang terasa merepotkan | Yang terbuka |
 |---|---|---|
 | **1** ✅ | – | Perabot kayu ✅, talang bambu |
-| **2** | Talang bambu tidak bisa bercabang | Pipa tembaga, stoples, pengaduk |
+| **2** | Talang bambu tidak bisa bercabang | Pipa tembaga, stoples berikutnya dan isinya lima ([SYSTEMS.md](SYSTEMS.md) 7) |
 | **3** | Wol dan panen mahal dijual mentah | Alat tenun, pemeras, pengering |
 | **4** | Rangkaianmu mencampur semua barang | Mesin pintar: penyaring, jungkat-jungkit, pemetik |
 | **5** | Ada tempat dangkal yang tidak bisa dimasuki kapal | **Perahu kecil** yang kamu susun sendiri: badan, layar, warna |
@@ -162,7 +162,7 @@ Dulu perpustakaan. Buku-bukunya ✅ tetap ada.
 | **1** | Harga di peti selalu sama | Meja lipat: tiga barang, harga lebih baik, dan kamu melihat siapa yang membeli |
 | **2** | Orang bertanya barang yang tidak kamu bawa | Atap dan rak enam barang. **Pesanan untuk besok** |
 | **3** | Barang yang laku di satu kota tidak laku di kota lain | Selera tiap pelabuhan terbaca: **satu papan di tiap dermaga** menulis satu barang yang dicari. Berlayar membawa barang yang tepat |
-| **4** | Kalau berjualan, kamu tidak bisa memancing | Teman menjaga kedai selagi kamu pergi |
+| **4** | Kalau berjualan, kamu tidak bisa memancing | **Pegawai** menjaga kedai selagi kamu pergi, dan Nell menyimpan kabar untukmu ([SYSTEMS.md](SYSTEMS.md) 7b) |
 | **5** | Pasar bulan purnama hanya sekali seminggu | **Pasar malam di geladakmu:** pedagang lain menyewa tempat, dan kamu yang menata lapaknya |
 
 **Yang membuatnya dalam:** barang yang kamu pajang di depan mengundang orang yang berbeda. Bunga memanggil Marisol, ikan asap memanggil nelayan. Pembeli membawa kabar dan potongan peta.
@@ -178,8 +178,8 @@ Tempatnya di bawah rakit.
 
 | | Yang terasa merepotkan | Yang terbuka |
 |---|---|---|
-| **1** | Menyiram satu-satu | Memompa air ke tong |
-| **2** | Hasil bawah rakit diangkat dengan tangan | Rantai naik |
+| **1** | Menyiram satu-satu | Memompa air ke satu tong: **tiga bak tersiram sendiri**, sisanya masih dengan tangan |
+| **2** | Kebun lebih besar daripada airnya, dan hasil bawah rakit diangkat dengan tangan | Tong dan talang boleh ditambah sampai seluruh kebun tersiram. Rantai naik |
 | **3** | Tepung selalu beli | Batu giling: tepung dan minyak |
 | **4** | Pelan saat berlabuh | Layar angin: tetap kuat walau kapal diam |
 | **5** | Semua mesin berjalan bersamaan | **Jam besar:** kamu mengatur apa yang bergerak kapan. Malam hari ia menyalakan semua lampu rumahmu, satu per satu |
@@ -187,6 +187,8 @@ Tempatnya di bawah rakit.
 **Yang membuatnya dalam:** tenaganya terbatas. Pompa, rantai, dan batu giling berbagi putaran yang sama. Tidak pernah berhenti, hanya lebih pelan.
 
 - **Pembagiannya harus terlihat:** dari poros ada tali ke tiap mesin, dan tali yang berbagi berputar lebih pelan. Tanpa itu pemain hanya melihat semuanya melambat dan tidak tahu kenapa.
+- **Tanpa angka** (disetujui Ardy, 25 Desember 2026): kincirnya sendiri berputar lebih berat dan pelan begitu mesin ketiga menyala, dan ringan lagi begitu satu dilepas. Pemain melihat sebab dan akibatnya dalam satu detik, karena perubahannya langsung, bukan besok. Saat mesin baru diseret di Build, putarannya sudah ikut melambat sebagai bayangan.
+- **Garis bayangan** menunjukkan ke mana air dan panen akan pergi selama sesuatu diseret, sebelum dilepas ([PLAN.md](PLAN.md), B2a).
 - **Tingkat 1 dan 2 tenaganya selalu cukup.** Teka-teki membagi baru datang di tingkat 3, saat memang ada tiga mesin.
 - **Kincirnya hanya satu.** Nama kincir angin dan kincir air di dokumen lama berarti bangunan ini (Ardy, 24 Desember 2026).
 
@@ -197,7 +199,7 @@ Tempatnya di bawah rakit.
 | | Yang terasa merepotkan | Yang terbuka |
 |---|---|---|
 | **1** | Peti tersebar, lupa apa ada di mana | Dipompa kering, dan semua peti di kapal tersambung |
-| **2** | Selai dan keju dijual murah | Rak sejuk: makin lama makin mahal, warnanya berubah tiap minggu |
+| **2** | Selai dan keju dijual murah | Rak sejuk: makin lama makin tinggi bintangnya ([SYSTEMS.md](SYSTEMS.md) 5b), warnanya berubah tiap minggu |
 | **3** | Mengantar pesanan memakan waktu | Pintu muat: pesanan berangkat sendiri dengan perahu pos |
 | **4** | Ikan harus dijual hari itu juga | Ruang es: tetap segar sampai kota lain |
 | **5** | Barangmu terkenal, tetapi tanpa nama | **Rumah dagang:** cap buatanmu di tiap peti, dan pelanggan tetap di tiap pelabuhan. Kamu melihat barangmu dipakai di sana |
@@ -220,6 +222,8 @@ Tempatnya di bawah rakit.
 **Tetap cozy:** kacanya tidak pecah dan tidak bocor. Ikan yang dipelihara tidak pernah hilang.
 
 ## 6. Harga dan waktu (usulan)
+
+**Hari di hitungan bangunan adalah perkiraan, bukan kunci.** Yang membuka tiap tingkat: tingkat sebelumnya, uang, dan bahannya ([BACKBONE.md](BACKBONE.md) 2).
 
 Harga kandang lama di FARM.md dan SYSTEMS.md diganti oleh tabel ini saat dibangun. Oven yang sudah ada tetap dengan harganya sekarang.
 
@@ -270,7 +274,7 @@ Dengan itu olahan menjadi 19% pendapatan, kebun 40%, laut 17%, hewan 18%, kedai 
 ### Waktu pagi: tadinya terlalu penuh
 
 Dengan semua bangunan, urusan rumah memakan **41%** hari. Batas kita 35%. Sesudah diperbaiki paling tinggi 34%, sekitar hari 63, lalu turun ke 28%:
-- Kincir tidak hanya menyiram. **Panen yang matang ikut jatuh ke talang**, seperti di mainan percobaan.
+- Kincir tidak hanya menyiram. **Panen yang matang ikut jatuh ke talang** saat tuasnya ditarik, atau sendiri keesokan paginya ([BUILD.md](BUILD.md) 3b).
 - Hewan tingkat 4 ke atas makan sendiri. Yang tersisa hanya elusan.
 
 ### Bahan: lima di atas tanah
@@ -390,7 +394,7 @@ Permintaan Ardy, 24 Desember 2026. **Yang dibandingkan seluruh rencana terbaru k
 
 | | Perbaikan |
 |---|---|
-| 1 | **Satu bangunan baru tiap sekitar lima hari:** kincir (8), rumah hewan dengan Puffhen (10), lambung (20), kedai (24), ruangan custom (27), ruang laut (46). Hari-hari musim semi mengikuti kalender di [BACKBONE.md](BACKBONE.md) 2 |
+| 1 | **Satu bangunan baru tiap sekitar lima hari:** kincir (8), rumah hewan dengan Puffhen (10), lambung (20), kedai (24), ruangan custom (31), ruang laut (46). Hari-hari musim semi mengikuti kalender di [BACKBONE.md](BACKBONE.md) 2 |
 | 2 | **Satu kalimat untuk tiga pintu.** Toko menjual benih dan barang jadi. Bengkel membuat yang kamu **taruh**. Tobi mengerjakan yang **menempel** pada rumah |
 | 3 | **Dua gerakan untuk semuanya:** seret untuk menaruh, ketuk untuk memakai. Sama di kebun, di ruangan, dan di bawah air |
 | 4 | **Satu bentuk kartu** untuk semua upgrade: gambarnya nanti, butuh apa, cari di mana |

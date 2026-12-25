@@ -30,7 +30,7 @@
 | | |
 |---|---|
 | **Janjinya** | Orang, uang, dan perbaikan |
-| **Kota** | Marisol (toko, tas), Tobi (rumah dan kapal), Mira (hewan), Salma (warung malam), Edda (perpustakaan dan museum), Kiki dan Bas, Director Vale (Serikat Suar) |
+| **Kota** | Marisol (toko, tas), Tobi (rumah dan kapal), Mira (hewan), Salma (warung malam), Rosa (rumah teh, [FOOD.md](FOOD.md) 4), Edda (perpustakaan dan museum), Kiki dan Bas, Director Vale (Serikat Suar) |
 | **Alam** | Taman dan pantai kecil ✅. Hutan ada di Gullrest, di sebelahnya |
 | **Titik selam** | Karang dangkal di mulut pelabuhan, **tempat belajar menyelam** di awal musim panas |
 | **Rahasia** | Bengkel lama Kakek di bawah dermaga. **Kuncinya:** hanya terlihat saat surut terjauh, malam bulan purnama |
@@ -48,7 +48,7 @@
 | **Titik selam** | Celah penuh kepiting, dangkal, mulai musim panas |
 | **Rahasia** | Teluk Hush, tempat anak paus ditemukan. **Kuncinya:** suar pertama menyala |
 | **Yang berubah** | Ikan besar malam hari dan saat bulan purnama. Saat badai, Halvard mengajak memancing |
-| **Suar** | Pertama. Anak paus ditemukan |
+| **Suar** | Pertama, paling cepat malam hari 18. Anak paus ditemukan |
 
 ### Fernwick, musim panas
 
@@ -58,7 +58,7 @@
 | **Kota** | Nell (tanaman, benih langka), Linnet (penjahit, baju dan pewarna), Farro (penggilingan), Sora dan Ilo (studio kaca), Cleo (pelukis, cat kapal) |
 | **Alam** | Teras teh dan hutan bambu. Serangga malam yang ditangkap dengan jaring |
 | **Titik selam** | Padang lamun, dangkal: kuda laut dan penyu ditemui di sini |
-| **Rahasia** | Rumah kaca yang terlupakan. **Kuncinya:** jalan bambu menyala sesudah halaman suar *The Grove* |
+| **Rahasia** | Rumah kaca yang terlupakan, milik Hazel, ibu pemain ([STORY.md](STORY.md)). **Kuncinya:** jalan bambu menyala sesudah halaman suar *The Grove* |
 | **Yang berubah** | Teh dipetik tiap pagi, serangga hanya malam, bunga ganti tiap musim |
 | **Suar** | Kedua. Kepergian Kakek dipertanyakan |
 | **Yang khas** | **Studio kaca memakai kaca laut** untuk kaca berwarna dan lampu. Bahan yang paling ketat punya tujuan indah |
@@ -71,8 +71,8 @@
 |---|---|
 | **Janjinya** | Barang rusak dan besi tua, ikan badai, dan suku cadang mesin |
 | **Kota** | Dr. Anwen Ka (peneliti laut, sonar), Juno (penyelam, permintaan pencarian), Gil (suku cadang untuk Kincir dan Teacup; Tobi tetap yang memasang), Captain Brandt (kisah kapal Kakek), Skerry (penjaga suar) |
-| **Alam** | **Kuburan kapal**, hanya bisa dijalani saat air surut. Barang rusak untuk diperbaiki |
-| **Titik selam** | Bangkai kapal pertama Kakek, **dalam, dengan Teacup** (sekitar hari 65, awal musim gugur) |
+| **Alam** | **Kuburan kapal**, hanya bisa dijalani saat air surut. Barang rusak untuk diperbaiki, dan peti Kakek dengan jurnalnya ([STORY.md](STORY.md) 4) |
+| **Titik selam** | Bangkai kapal lama Kakek, dari pelayaran terakhirnya, **dalam, dengan Teacup** (sekitar hari 65, saat gugur berganti dingin). Boleh dilewati: jurnalnya sudah ditemukan di kuburan kapal |
 | **Rahasia** | Ruang radio di menara Spireback. **Kuncinya:** halaman suar *The Storm Catch*, memancing saat hujan dan badai |
 | **Yang berubah** | Badai musim gugur paling terasa di sini. Air surut membuka kuburan kapal |
 | **Suar** | Ketiga. Jurnal Kakek terbuka |
@@ -111,6 +111,7 @@
 | Besi tua, kaca laut | Shell Islet | Titik selam, kuburan kapal Saltmarrow |
 | Batu, bijih, permata | Gua Dalam, Breakwater | Bram menjual bijih, paling banyak dua sehari |
 | Bahan masak langka, teh, pewarna | Fernwick | – |
+| Bahan liar musim ini | Tersebar, tiap bahan di tempatnya sendiri ([FOOD.md](FOOD.md) 2) | – |
 | Barang rusak | Kuburan kapal Saltmarrow | Titik selam dalam |
 | Barang Tidefolk | Barter di Kelp Cathedral | – |
 
@@ -118,7 +119,7 @@
 - **Lantern Harbor:** rumah, toko, dan semua orang.
 - **Breakwater:** gua tidak pernah habis, dan ikan besar.
 - **Fernwick:** teh, pewarna, dan kaca berwarna dibutuhkan bangunan tingkat 4 dan 5.
-- **Saltmarrow:** barang rusak untuk Mender, dan suku cadang untuk Kincir dan Teacup.
+- **Saltmarrow:** barang rusak untuk diperbaiki siapa pun, dan suku cadang untuk Kincir dan Teacup.
 - **Kelp Cathedral:** barter dan laut dalam.
 - **Uang tidak bertambah dari wilayah baru.** Wilayah baru memberi **jenis** barang baru, bukan koin yang lebih banyak. Hitungan setahun di [BUILDINGS.md](BUILDINGS.md) 6 tetap berlaku.
 

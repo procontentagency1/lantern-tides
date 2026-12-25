@@ -17,7 +17,7 @@ Semua aturan game, termasuk tiga ini, terkumpul di [RULES.md](RULES.md).
 | Yang tampak membingungkan | Ternyata | Yang dilakukan |
 |---|---|---|
 | Tiga kincir | Satu bangunan, tiga nama di dokumen yang berbeda umur | Satu nama: **Kincir** ([BUILDINGS.md](BUILDINGS.md) 5) |
-| Tenaga kincir dibagi | Teka-teki yang bagus, asal terlihat | Ada tali dari poros ke tiap mesin. Baru terasa di tingkat 3 |
+| Tenaga kincir dibagi | Teka-teki yang bagus, asal terlihat | Ada tali dari poros ke tiap mesin, dan kincirnya terlihat melambat, tanpa angka. Baru terasa di tingkat 3 |
 | Lima cara upgrade ruangan | Dua sudah diganti tetapi masih tertulis | Tetap: bangunan lima tingkat, ruangan custom, Refit A atau B. Ditandai sudah diganti: Bigger/Better/New, tiga level lama, dan bonus bertetangga. Lima jenis tempat hanya catatan perancang |
 | Ruangan custom punya lima tambahan | Semuanya gerakan dunia nyata | Tetap, dibuka satu per satu |
 | Usulan membuang batu bara, menyatukan permata, satu jatuhan makhluk | Bertentangan dengan Stardew | **Ditarik** |
@@ -46,7 +46,7 @@ Keahlian, cabang di tingkat 5, kartu jalan ✅, dan impian. Cabang dan kartu isi
 - Keahlian dan kartu tampil di satu halaman Logbook, "You".
 - **Impian tetap terpisah;** Guild menyarankan satu yang cocok dengan kartu.
 
-Rinciannya di [VARIETY.md](VARIETY.md) 3. **Masih terbuka:** empat jalan akhir di tingkat 10 ([SYSTEMS.md](SYSTEMS.md) 4) juga pilihan keunggulan, jadi masalahnya sama.
+Rinciannya di [VARIETY.md](VARIETY.md) 3. **Selesai 25 Desember 2026:** keahlian tetap sepuluh tingkat, tanpa pilihan. Kartu jalan satu-satunya profesi.
 
 ### 3.4 Harga yang berubah ✔ diputuskan
 
@@ -84,7 +84,7 @@ Satu aturan dengan tiga arah, dan semuanya sudah dikenal dari dunia nyata. **Tet
 
 1. Air turun, bersama kincir.
 2. Rantai naik, di kincir tingkat 2.
-3. Panen ikut jatuh ke talang.
+3. Panen ikut jatuh ke talang, saat tuas ditarik.
 4. Mengapung, bersama ruang laut.
 
 ### 3.9 Ke mana membeli apa ✔ diputuskan (tetap)

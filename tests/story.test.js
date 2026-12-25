@@ -18,7 +18,9 @@ test(
         landOn(DECK);
       });
     await morning();
-    await until(() => /Penny/.test(document.getElementById('mBody').textContent));
+    await until(() => STORY.mail());
+    ok(!(await panel()), 'the letter does not open by itself');
+    await E(() => STORY.post());
     ok(/pinned up two/.test(await panel()), 'on the second morning Penny has left a letter');
     await click('#mClose');
     ok(await E(() => BOARD.open() && !!BOARD.notes().length), 'and the board has notes');

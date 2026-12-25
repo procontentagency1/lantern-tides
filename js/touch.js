@@ -142,10 +142,29 @@ function tapAt(cx, cy) {
     if (player.st === 'helm') player.st = 'walk';
     return ASHORE.leave();
   }
+  /* the two boxes at the stern stand close: each takes at least a finger's width, outward from the line between them, and the wall behind them waits */
+  if (!player.room && y > DECK - 92 && y < DECK + 10 && !FISH.tapRod(x, y)) {
+    const w = (44 * screenW) / innerWidth / scale,
+      /* (from the raft the mailbox keeps to itself: the beds beside it are meant) */
+      mail = x <= DAY.SPLIT && !RAFT.lumpAt(x, finger) && x > (player.x < sternX ? DAY.MAIL - 34 : Math.min(DAY.MAIL - 34, DAY.SPLIT - w)),
+      /* the chest is as high as it looks: with its lid shut, the wall of the house begins just above it */
+      box = x > DAY.SPLIT && x < Math.max(DAY.CRATE + 38, DAY.SPLIT + w) && y > DECK - (PORCH.lid > 0.5 ? 92 : 57);
+    if (mail || box) {
+      if (player.st === 'helm') player.st = 'walk';
+      return travel(
+        mail
+          ? { x: DAY.MAIL + 16, s: 0, y: DECK, f: STORY.post }
+          : { x: DAY.CRATE - 14, s: 0, y: DECK, f: DAY.crate },
+      );
+    }
+  }
   if (HEN.tap(x, y, finger) || RAFT.tap(x, y, finger)) return;
   if (!player.room && tapHouse(x, y)) return;
   if (!player.room && (WILD.tap(wx, y, finger) || AIR.tap(wx, y) || TIDE.tap(wx, y) || FISH.near(wx, y))) return;
-  const helm = Math.abs(x - helmX()) < 34 && y > DECK - 90 && y < DECK + 14;
+  /* the whole picture of the wheel is the helm's, and never less than a thumb: it grows toward the deck, not toward the plank */
+  const right = helmX() + ASHORE.WHEEL,
+    left = Math.min(helmX() - 34, right - (44 * screenW) / innerWidth / scale),
+    helm = x > left && x <= right && y > DECK - 90 && y < DECK + 14;
   if (player.st === 'helm') {
     if (helm || (Math.abs(x - player.x) < 24 && y > DECK - 115 && y < DECK)) {
       player.st = 'walk';
@@ -197,8 +216,6 @@ function tapAt(cx, cy) {
     return quayAt(wx) && y > 330 && y < SHORE + 40 ? ASHORE.hint() : walkDeck();
   }
   if (FISH.tapRod(x, y)) return FISH.walkToRod();
-  if (Math.abs(x - DAY.CRATE) < 34 && y > DECK - 60 && y < DECK + 10)
-    return travel({ x: DAY.CRATE + 14, s: 0, y: DECK, f: DAY.crate });
   {
     const o = y > DECK - 125 && DECOR.find('deck', x, y, clamp((7 * screenW) / innerWidth / scale, 5, 14)),
       dr = ship.rooms.some(r => ROOMS[r.t].door && !r.s && onDoor(r, x, y));

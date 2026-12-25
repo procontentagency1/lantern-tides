@@ -106,6 +106,11 @@ const ISLE = (() => {
     got.push('beech');
     DAY.gain('nut', 1, x, DECK - 170, 0);
   }
+  /* the nearest tree that can still be felled, while he is on this isle: for "Show me" (js/guide.js) */
+  function standing(x) {
+    const t = TREES.filter(stands).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
+    return t && Math.abs(t.x - x) < 1600 ? { x: t.x, y: GROUND - 90 } : null;
+  }
   const HEIGHT = { beech: 290, birch: 290, pine: 270 },
     LEAF = { beech: ['#4b8348', '#7fb04a', '#b9d064'], birch: ['#7fb04a', '#b9d064', '#dcea8a'], pine: ['#2f6b4f', '#3f8258', '#5f9a5c'] }; // prettier-ignore
   function leaves(t, n, along = 0) {
@@ -480,6 +485,7 @@ const ISLE = (() => {
     X,
     HUT,
     TREES,
+    standing,
     board,
     near,
     stage,

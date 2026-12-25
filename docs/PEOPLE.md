@@ -115,8 +115,8 @@ Yang menunggu persetujuan: watak, beban, dan rahasianya. Nama dan perannya sudah
 | **Ingin** | Pelabuhan ramai lagi | Dibiarkan bekerja | Warungnya penuh di musim dingin | Tiap hewan punya rumah |
 | **Butuh** | Membiarkan orang lain membantu | Naik kapal lagi | Membiarkan tetangga membantunya | Percaya orang seperti ia percaya hewan |
 | **Beban** | Takut pelabuhan ini habis bersamanya | Tiga hari hanyut di malam suar padam, lalu ditarik pulang Kakek. Tidak pernah berlayar lagi | Berhenti memasak di musim dingin suar padam | Lebih mudah bicara dengan hewan daripada dengan orang |
-| **Rahasia, hati ke-8** | Hampir menjual toko di tahun Kakek pergi | Menyimpan tagihan Kakek yang belum lunas, karena menagihnya berarti mengakui Kakek pergi | Tiket pergi dari kota masih terlipat di saku celemeknya | Hewan pertama yang ia rawat tidak kembali, dan ia masih menyiapkan mangkuknya |
-| **Perubahan, hati ke-10** | "I can manage" menjadi "Can you hold this?" | Berdiri di geladakmu, dan kapalnya jalan | Meminta seseorang menjaga pancinya semalam | Mengundang semua orang ke rumahnya |
+| **Rahasia, hati ke-8** | Hampir menjual toko di musim dingin Kakek pergi | Menyimpan tagihan Kakek yang belum lunas, karena menagihnya berarti mengakui Kakek pergi | Tiket pergi dari kota masih terlipat di saku celemeknya | Hewan pertama yang ia rawat tidak kembali, dan ia masih menyiapkan mangkuknya |
+| **Perubahan, hati ke-10** | "I can manage" menjadi "Can you hold this?" | Berdiri di geladakmu, dan kapalnya jalan. **Menunggu malam badai** ([STORY.md](STORY.md) 5b) | Meminta seseorang menjaga pancinya semalam | Mengundang semua orang ke rumahnya |
 | **Sangat suka** | Sup, ikan matahari | Kaca laut, kopi Marisol | Radish segar, teh | Selada, kerang |
 | **Tidak suka** | Besi tua di mejanya | Teh | Kayu basah di dekat makanan | Apa pun yang berbunyi keras |
 
@@ -126,8 +126,8 @@ Yang menunggu persetujuan: watak, beban, dan rahasianya. Nama dan perannya sudah
 |---|---|---|---|
 | **Kiki** | Cepat, semuanya lomba | Takut Bas suatu hari tidak ikut lagi | Selalu menang di lomba yang aturannya ia buat sendiri |
 | **Bas** | Pelan dan yakin, logikanya aneh | Tahu Kiki membiarkannya menang, dan tidak pernah bilang | Menempel stiker, lalu menyangkal |
-| **Edda** | Sopan, tajam, ingat semua orang | Satu buku pinjaman Kakek tidak pernah kembali | Mendenda dirinya sendiri kalau terlambat |
-| **Vale** | Halus, hati-hati, terlalu melindungi | Dialah penyebab suar padam. Baru diketahui di akhir cerita | Mengingatkan semua orang soal anak tangga |
+| **Edda** | Sopan, tajam, ingat semua orang | Satu buku pinjaman Kakek tidak pernah kembali. Ia tahu tentang Hazel, dan Wren memintanya diam ([STORY.md](STORY.md) 2) | Mendenda dirinya sendiri kalau terlambat |
+| **Vale** | Halus, hati-hati, terlalu melindungi | Lima belas tahun lalu ia menandatangani perintah tidak menyalakan lampu satu malam, untuk menghemat minyak ([STORY.md](STORY.md) 2). Petunjuknya sejak musim semi, diketahui di akhir | Mengingatkan semua orang soal anak tangga |
 
 ### Orang yang sudah berdiri di dermaga
 
@@ -141,6 +141,18 @@ Delapan orang di kota sekarang sudah punya badan dan baju. Usulannya:
 | Kuli, penjual bunga, juru tulis, tamu warung teh | **Tetangga**: Otto, Ivy, Percy, Rosa. Punya nama, jadwal, dan sekitar 15 kalimat. Tanpa hati dulu |
 
 Salma dan Mira punya badan, rumah, dan jadwal sejak 1c1. Adegan hati ke-2 keempatnya ada di `HEARTS` (`js/story.js`).
+
+### Hazel, ibu pemain
+
+Bukan warga tetap sampai akhir cerita ([STORY.md](STORY.md)). Sebelumnya hanya kartu pendek lewat Penny.
+
+| | |
+|---|---|
+| **Suara** | Praktis dan cepat. Bertanya apakah kamu sudah makan. Membetulkan cara orang memegang sesuatu |
+| **Ingin** | Tidak perlu melihat laut lagi |
+| **Butuh** | Tahu bahwa ayahnya menunggu juga |
+| **Beban** | Satu kalimat yang ia ucapkan 15 tahun lalu, dan tidak bisa ditarik kembali |
+| **Kebiasaan** | Melangkahi anak tangga ketiga. Bangun paling pagi |
 
 ### Orang di wilayah lain
 
@@ -158,9 +170,9 @@ Salma dan Mira punya badan, rumah, dan jadwal sejak 1c1. Adegan hati ke-2 keempa
 | **Sora dan Ilo**, studio kaca | Sora bicara, Ilo menyelesaikan kalimatnya | Membuat lampu untuk suar terakhir | Berselisih soal warna sejak lama | Kaca berwarna dari kaca lautmu, dan jendela studio menyala tiap malam | Kaca laut, pasir halus |
 | **Cleo**, pelukis | Menanyakan warna segala hal | Melukis kapal Kakek | Tidak pernah menyelesaikan lukisan | Lukisan kapalmu tergantung di pelabuhan, dan cat kapal baru terbuka | Bunga, pewarna |
 | **Dr. Anwen Ka**, Saltmarrow, peneliti laut | Teliti, membaca dari catatan | Memahami lagu paus | Dulu tidak percaya cerita Kakek | Ia ikut mendengarkan anak paus dari kapalmu | Contoh karang, teh |
-| **Juno**, penyelam | Berani, singkat | Menemukan bangkai kapal pertama Kakek | Diam-diam takut gelap yang dalam | Ia menyelam bersamamu sebagai penumpang | Tiram, kerang |
+| **Juno**, penyelam | Berani, singkat | Menemukan bangkai kapal lama Kakek | Diam-diam takut gelap yang dalam | Ia menyelam bersamamu sebagai penumpang | Tiram, kerang |
 | **Gil**, mesin | Menirukan bunyi mesin | Mesin tua hidup lagi | Ia yang terakhir memperbaiki mesin Kakek | Satu suku cadang gratis tiap musim | Besi tua, minyak |
-| **Captain Brandt**, kapten tua | Resmi, penuh kenangan | Berlayar sekali lagi | Ia selamat dari kapal Kakek, dan Kakek tidak | Ia ikut pelayaran ke Moonwell | Peta, teh hitam |
+| **Captain Brandt**, kapten tua | Resmi, penuh kenangan | Berlayar sekali lagi | Ikut pelayaran terakhir Kakek, dan menyimpan halaman terakhirnya. Ia tidak tahu harus memberikannya kepada siapa | Ia ikut pelayaran ke Moonwell | Peta, teh hitam |
 | **Skerry**, suar Spireback | Bicara pada burung | Punya teman | Sendirian di menara badai | Ia turun ke Moon Market tiap bulan | Biji, roti |
 | **Hum**, Tidefolk, penyanyi | Bernyanyi alih-alih bicara | Lagu Wayfin dinyanyikan lagi | Lupa satu nada | Lagunya terdengar di festival musim dingin | Kerang, karang |
 | **Lilt**, guru lagu | Sabar, tegas | Ada murid baru | Takut lagunya hilang bersamanya | Ia mengajar anak-anak pelabuhan | Kelp, kaca laut |
@@ -175,7 +187,7 @@ Ujinya: tutup namanya, dan kamu tetap tahu siapa yang bicara.
 
 | Saat | Marisol | Tobi | Salma | Mira |
 |---|---|---|---|---|
-| **Pertama bertemu** | "You stand like Wren. As if the floor might move. Coffee?" | "Hm. Wren's boat. She was quieter with him." | "First bowl is free. The second one costs a story." | "Stand very still. No, stiller. There. Now she likes you." |
+| **Pertama bertemu** | "You stand like Wren, as if the floor might move. Seeds? I buy whatever you grow, too." | "Hm. Wren's boat. She was quieter with him. I build boats, and I sell wood and scrap." | "Salma. I cook at night and buy dishes. First bowl is free. The second costs a story." | "Stand still. No, stiller. ...There, she likes you. I'm Mira. I find Puffhens a home." |
 | **Hari biasa** | "Seeds before noon, gossip after. I run a strict shop." | "Measure twice. Ask Rusty. Then cut." | "Soup is ready when it stops arguing." | "The grey one is not hiding. He is just early for bed." |
 | **Hujan, hati ke-6** | "Sit till it passes. That stool is yours anyway." | "Rain finds every mistake I made. Saves me looking." | "Nobody came tonight. I cooked for nine. Take two." | "Listen. When it rains they all breathe slower. So do I." |
 | **Tentang orang lain** | "Tobi says he hates my coffee. He is on his third cup." | "Salma fed me a whole winter. I never said thank you. Hm." | "Bas gave my good ladle to a crab. He says they shook on it." | "Marisol talks to the cat when she thinks I have left." |
@@ -245,13 +257,26 @@ Di urutan lama, hati baru datang di 2b. Usulannya dimajukan sedikit demi sedikit
 |---|---|---|---|
 | **P1** | **Tiap orang punya watak lengkap** sebelum satu kalimat ditulis | Bagian 4 | Orang yang kosong |
 | **P2** | **Hati ke-10 mengubah dunia**, bukan hanya kalimatnya | Tobi berlayar lagi, dan ikut kapalmu. Salma membuka warung musim dingin. Pell memberi kunci menara | Sesudah hati 10 tidak ada apa-apa |
-| **P3** | **Berteman lewat kegiatan bersama.** Sekali seminggu kamu bisa mengajak seseorang melakukan kegiatannya: memancing dengan Pell, ke gua dengan Bram, menyelam dengan Juno. **Nilainya sama dengan hadiah yang disukai (+45) dan memakai salah satu dari dua jatah hadiah seminggu**, jadi kecepatan berteman tidak berubah | Juno menunjukkan titik selam rahasianya | Berteman terasa seperti tugas |
+| **P3** | **Berteman lewat kegiatan bersama.** Sekali seminggu kamu bisa mengajak seseorang melakukan kegiatannya: memancing dengan Pell, ke gua dengan Bram, menyelam dengan Juno. **Nilainya sama dengan hadiah yang sangat disukai (+80) dan memakai salah satu dari dua jatah hadiah seminggu**, jadi kecepatan berteman tidak berubah | Juno menunjukkan titik selam rahasianya | Berteman terasa seperti tugas |
 | **P4** | **Kota yang berubah sendiri.** Satu kabar kota tiap musim yang mengubah hubungan dua orang, dan terlihat di dunia | Musim panas Sora dan Ilo berdamai, dan jendela studio berganti warna. Musim gugur Edda dan Brandt menemukan buku pinjaman Kakek | Kota yang beku |
 | **P5** | **Sahabat membantu.** Tiap sahabat di hati ke-10 memberi satu bantuan tiap musim, sesuai tugasnya | Tobi menyelesaikan satu pekerjaan dalam setengah malam | Hati penuh tanpa arti |
 | **P6** | **Kartu orang menjawab semuanya**: di mana ia sekarang, kesukaan yang sudah diketahui, ulang tahun, dan **keinginannya musim ini** | "Nell wants to see the tea terraces bloom" | Menebak lewat wiki |
 | **P7** | **Datang bertahap: paling banyak empat orang baru seminggu.** Pelabuhan di minggu pertama, Breakwater di hari 15, lalu satu wilayah tiap musim ([REGIONS.md](REGIONS.md)) | Musim panas: enam orang Fernwick, dalam dua minggu | Tiga puluh orang sekaligus |
 
-**Penumpang menyatukan semuanya.** Orang yang ikut kapalmu ([DESIGN.md](DESIGN.md) 5) adalah cara paling dekat untuk mengenal mereka: mereka mengobrol di geladak, membantu satu kegiatan, dan bermain dengan petmu. Penumpang yang diusulkan: Tobi, Nell, Anwen, Juno, Trill, dan Vale.
+**Penumpang menyatukan semuanya.** Orang yang ikut kapalmu ([DESIGN.md](DESIGN.md) 5) adalah cara paling dekat untuk mengenal mereka: mereka mengobrol di geladak, membantu satu kegiatan, dan bermain dengan petmu. Penumpang yang diusulkan: Tobi (sesudah malam badai), Nell, Anwen, Juno, Trill, dan Vale.
+
+### Dua belas orang dulu, sampai dalam
+
+*(keputusan saya, atas izin Ardy, 25 Desember 2026)* 27 orang ditulis sekaligus akan terasa sama. **Dua belas orang yang ditemui setiap minggu ditulis sampai dalam lebih dulu**, yang lain lebih ringan dan menyusul bersama wilayahnya.
+
+| Gelombang | Siapa | Isinya |
+|---|---|---|
+| **Pertama, dua belas** | Marisol, Tobi, Salma, Mira, Kiki, Bas, Edda, Vale · Pell, Bram, Dot, Halvard | Semua kalimat bersyarat, adegan hati, satu kegiatan bersama, dan pendapat tentang tiga orang lain |
+| **Kedua** | Lima belas orang wilayah lain, saat wilayahnya dibangun | Sekitar sepertiganya dulu, lalu ditambah |
+| **Tetangga** | Rosa, Percy, Otto, Ivy | Tanpa hati. Rosa mendapat kalimat tambahan karena rumah teh ([FOOD.md](FOOD.md) 4) |
+
+- **Kegiatan bersama +80** karena dengan +45 hadiah kesukaan selalu lebih untung daripada menemani orangnya. Sekarang keduanya sama, jadi yang dipilih adalah yang disukai. Batas dua kali seminggu tidak berubah, jadi berteman tidak menjadi lebih cepat.
+- **Umur Tobi sekitar 35.** Ia dewasa muda, sekitar 20, di malam semua suar padam, 15 tahun lalu ([DESIGN.md](DESIGN.md) 8). Dulu tertulis 40 tahun lalu, yang membuatnya sekitar 60 dan tidak cocok sebagai calon pasangan. *Menunggu dibaca Ardy.*
 
 ### Keseimbangan
 

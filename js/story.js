@@ -1,7 +1,7 @@
 /* STORY: the small questions of the first seven days, and the talks. A chapter is one row of CHAPTERS: when its time has come it happens once, and it leaves
    a question behind that stands in the logbook until something answers it. Nothing has a date: whoever is slow gets the same chapters later.
    A talk is a list of beats: [who, words], [{ pick: [[answer, beats that follow], …] }], or a function. Who '' tells what happens. While they talk the clock
-   and the feet stand still. Kept: DAY.state.story = { did: { chapter: day }, told: { person: day } } */
+   and the feet stand still. Kept: DAY.state.story = { did: { chapter: day }, told: { person: day }, mail: the chapter that waits in the mailbox } */
 'use strict';
 const STORY = (() => {
   const S = () => (DAY.state.story ??= { did: {}, told: {} }),
@@ -186,13 +186,9 @@ const STORY = (() => {
       ask: 'What swam under the boat?',
     },
     penny: {
+      post: true, // it waits in the mailbox until he opens it
       when: () => early() && DAY.state.n >= 2 && world.hour < 14 && !player.room && DAY.state.seen.harvest,
-      go: () =>
-        DAY.open(
-          `<h2>${DAY.icon('bottle')} Post, on the railing</h2><p>“I carry the mail and the crates. You sleep late, so I leave this here. The harbor used to pin its wishes on the board by the pump. It has been empty since Wren left, and I am tired of looking at one mitten. I pinned up two. Go and read them.”</p><p>“P.S. Tobi mends your kitchen but will not set foot on your boat. Otto has to carry everything. Do not ask me why. Ask him, some day.”</p><p class="sig">Penny, mail boat</p>`, // prettier-ignore
-          null,
-          'I will have a look',
-        ),
+      go: () => POSTBAG.read('penny', 'I will have a look'),
       ask: 'Why does Tobi never come aboard?',
       by: 'why_tobi',
       with: 'He was three days adrift the night the lamps went out. It is not the boat.',
@@ -357,6 +353,11 @@ const STORY = (() => {
     return false;
   }
 
+  /* what still waits for an answer, for the mailbox */
+  const asks = () =>
+    Object.entries(CHAPTERS)
+      .filter(([k, q]) => did(k) && q.ask && !(q.by && did(q.by)))
+      .map(([, q]) => ({ ask: PIP.named(q.ask), hint: q.hint ? PIP.named(q.hint) : '' }));
   /* the logbook's page of questions */
   function page() {
     const L = Object.entries(CHAPTERS).filter(([k, q]) => did(k) && q.ask);
@@ -382,8 +383,10 @@ const STORY = (() => {
     return RAFT.star() || BOARD.goal();
   }
   /* an old voyage, far into the story, gets one chapter a day and not all at once */
-  let last = 0;
+  let last = 0,
+    shut = 0;
   function update() {
+    if (PORCH.open && $('modal').hidden && time > shut) PORCH.open = false;
     if (talk) {
       if (talk.who) Object.assign(talk.who, { pause: Math.max(talk.who.pause, 0.5), face: player });
       const on = pressed.act || pressed.jump;
@@ -393,18 +396,38 @@ const STORY = (() => {
     }
     if (HERO.busy()) return;
     for (const [k, q] of Object.entries(CHAPTERS))
-      if (!did(k) && (/shadow|hut|light/.test(k) || last !== DAY.state.n) && q.when()) {
+      if (!did(k) && S().mail !== k && (/shadow|hut|light/.test(k) || last !== DAY.state.n) && q.when()) {
         if (k !== 'shadow' && k !== 'hut') last = DAY.state.n;
-        done(k);
-        q.go();
+        if (q.post) {
+          S().mail = k;
+          saveGame();
+        } else {
+          done(k);
+          q.go();
+        }
         updateHud();
         return;
       }
+  }
+  /* the mailbox at the stern */
+  const mail = () => !!DAY.state.story?.mail;
+  function post() {
+    const k = S().mail;
+    PORCH.open = true; // its little door; update() shuts it
+    shut = time + 1.2;
+    if (!k) return POSTBAG.show(); // nothing new: what waits to be done, and every letter so far
+    delete S().mail;
+    done(k);
+    CHAPTERS[k].go();
+    updateHud();
   }
   el().onclick = tap;
   return {
     play,
     tell,
+    mail,
+    post,
+    asks,
     stove,
     wood,
     tap,

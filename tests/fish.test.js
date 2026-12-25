@@ -25,7 +25,7 @@ test(
       ),
     );
     is('the star sends him to the old rod', await E(() => /old rod/.test(FISH.goal())));
-    await t.tap(364, 500);
+    await t.tap(await E(() => DAY.CRATE + 44), 500); // it leans on the right side of the chest
     is('an old save finds the rod on deck, takes it, and has an empty book', await until(() => FISH.S().rod === 1 && !Object.keys(FISH.S().book).length, null, 9000)); // prettier-ignore
     is('the lesson begins, and marks an easy shadow near him', await until(() => /shadow/.test(FISH.advice()) && document.getElementById('lesson').classList.contains('on') && FISH.shadows.some(o => FISH.KINDS[o.k].easy && Math.abs(o.x - player.x - ship.x) < 260), null, 9000)); // prettier-ignore
     is(

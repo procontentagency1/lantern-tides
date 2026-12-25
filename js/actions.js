@@ -140,9 +140,12 @@ function whatIsHere() {
     if (k) return { x: player.x, y: player.y, door: true, ...k };
   }
   if (!r && Math.abs(player.y - deckAt(player.x)) < 3) {
-    if (Math.abs(player.x - DAY.CRATE) < 34 && FISH.goal() && !FISH.rod())
+    const box = player.x > DAY.SPLIT && player.x < DAY.CRATE + 38;
+    if ((box || Math.abs(player.x - DAY.SPLIT) < 14) && FISH.goal() && !FISH.rod())
       return { x: player.x, y: player.y, s: 'Take Grandpa’s old rod', f: FISH.take };
-    if (Math.abs(player.x - DAY.CRATE) < 34) return { x: player.x, y: player.y, s: 'Shipping crate', f: DAY.crate };
+    if (box) return { x: player.x, y: player.y, s: 'Shipping crate', f: DAY.crate };
+    if (player.x <= DAY.SPLIT && player.x > DAY.MAIL - 34)
+      return { x: player.x, y: player.y, s: 'Open the mailbox', f: STORY.post };
     const o = Math.abs(ship.v) < 140 && DAY.near();
     if (o && Math.abs(o.x - player.x - ship.x) < 170)
       return { x: player.x, y: player.y, quiet: true, s: 'Hook it', f: () => DAY.hook(o) };

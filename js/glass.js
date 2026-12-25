@@ -191,7 +191,7 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
       if (all <= limit) return [[0, a, a + len]];
       const L = [],
         step = limit - LAP;
-      for (let p = a; p < a + len - 1e-6; ) {
+      for (let p = a; p < a + len - 1e-6;) {
         const o = Math.max(0, Math.floor(p / step)) * step,
           e = Math.min(a + len, o + limit);
         L.push([o, p, e]);
@@ -362,9 +362,11 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
       return [y, ...L.sort((a, b) => a - b), y + h];
     }
   }
+  const veiled = () => !!pen.veil && pen.globalCompositeOperation !== 'lighter',
+    dim = q => (veiled() ? q.map((v, i) => (i < 3 ? v + ((pen.veil[i] - v) * pen.veil[3]) / 255 : v)) : q);
   const plainFill = () => {
     if (typeof pen.fillStyle !== 'string') throw new Error('glass: a gradient fills only rectangles');
-    return pack(colour(pen.fillStyle), pen.globalAlpha);
+    return pack(dim(colour(pen.fillStyle)), pen.globalAlpha);
   };
   const KEPT = [
     'globalAlpha',
@@ -403,6 +405,8 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
     /* for whole pictures: [colour of the top, of the bottom] to multiply by, and to lay over. Set it, draw, set it back to null */
     tint: null,
     wash: null,
+    /* a thin colour over everything that is painted, as [r, g, b, a], 0 to 255 (the veil over the land, js/draw.js). What shines is left alone */
+    veil: null,
     save() {
       saved.push([this.m.slice(), ...KEPT.map(k => this[k])]);
     },
@@ -461,7 +465,7 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
         run(null);
         for (let i = 1; i < Y.length; i++) {
           room();
-          const [a, b] = [Y[i - 1], Y[i]].map(v => pack(this.fillStyle.at(v), this.globalAlpha));
+          const [a, b] = [Y[i - 1], Y[i]].map(v => pack(dim(this.fillStyle.at(v)), this.globalAlpha));
           quad(x, Y[i - 1], w, Y[i] - Y[i - 1], -9, 0, -9, 0, a, b);
         }
         return;
@@ -489,13 +493,14 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
       }
       room();
       const q = textureOf(im);
-      run(q.tex, q.mip && this.imageSmoothingQuality !== 'low', 0, pen.guard, !target.fine && !this.wash);
+      run(q.tex, q.mip && this.imageSmoothingQuality !== 'low', 0, pen.guard, !target.fine && !this.wash && !veiled());
       const W = im.width,
         H = im.height,
         u0 = sx / W,
         u1 = (sx + sw) / W,
-        c = pack(WHITE, this.globalAlpha);
-      if (!this.tint && !this.wash) return quad(x, y, w, h, u0, sy / H, u1, (sy + sh) / H, c, c);
+        c = pack(WHITE, this.globalAlpha),
+        v = veiled() ? pack(this.veil, 1) : 0;
+      if (!this.tint && !this.wash) return quad(x, y, w, h, u0, sy / H, u1, (sy + sh) / H, c, c, v, v);
       /* tint and wash are gradients over the whole height of the picture */
       const G = this.tint || this.wash,
         Y = G.cuts(sy, sh);
@@ -617,7 +622,7 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
       }
     },
     stroke() {
-      const c = pack(colour(pen.strokeStyle), pen.globalAlpha);
+      const c = pack(dim(colour(pen.strokeStyle)), pen.globalAlpha);
       for (let { L, rect, ell } of path) {
         if (rect) {
           const [x, y, w, h] = rect;
@@ -1238,7 +1243,7 @@ void main() { o = texture(pic, uv, -.5) * col; }`;
         pen.m = q[0];
         KEPT.forEach((k, i) => (pen[k] = q[i + 1]));
       }
-      pen.tint = pen.wash = null;
+      pen.tint = pen.wash = pen.veil = null;
       if (told.has(name + e.message)) return;
       told.add(name + e.message);
       setTimeout(() => {

@@ -39,6 +39,7 @@ const parse = s => Object.fromEntries(s.split(' ').filter(Boolean).map(x => [x[0
 const GET = { w: 7, l: 3.4, s: 5.5, g: 1.7, k: 4 }; // sehari rata-rata, sudah dengan hari tanpa mencari; s besi tua, empat menjadi satu tembaga
 
 /* R: press pengali pemeras, age pengali rak, stall tambahan kedai, share bagian panen yang boleh lewat semuanya */
+/* after: tanpa kunci hari. { nama + tingkat: nama lain yang harus sudah ada, atau nomor hari untuk yang memang menunggu tempat atau cerita }. Yang termurah dibeli lebih dulu; first: yang ini didahulukan */
 /* C: gua dari cave.js: { mat, other, day(d, bag, at), } atau kosong */
 function year(R, spend = 0.8, C = null) {
   const lv = { Kitchen: 1, Workshop: 1, Greenhouse: 1, MapRoom: 1, Bedroom: 1 },
@@ -55,7 +56,7 @@ function year(R, spend = 0.8, C = null) {
     paid = 0;
   const todo = [...Object.entries(B).flatMap(([n, l]) => l.map(([d, p], i) => ({ n, l: i + 1, d, p, m: parse((C ? C.mat : MAT)[n][i] || '') }))), ...[...OTHER, ...(C ? C.other : [])].map(([n, d, p, m]) => ({ n, l: 1, d, p, m: parse(m) }))]
     .filter(q => q.p)
-    .sort((a, b) => a.d - b.d);
+    .sort((a, b) => (R.after ? (R.first ? R.first.test(b.n) - R.first.test(a.n) : 0) || a.p - b.p : a.d - b.d));
   const total = { crop: 0, water: 0, animal: 0, make: 0, stall: 0, cave: 0 };
   for (let d = 1; d <= (R.days || DAYS); d++) {
     const L = n => lv[n] || 0;
@@ -72,20 +73,22 @@ function year(R, spend = 0.8, C = null) {
       crop = good * (15 + Math.min(d, 112) * 0.06) * SE.crop + green * SE.green,
       water = free * (190 + 3.4 * Math.min(d, 112)) * SE.sea, // memancing, mengait, dan pulau, makin jauh makin baik
       animal = [0, 45, 125, 190, 270, 310][L('AnimalHouse')] + [0, 50, 95, 170, 230, 290][L('SeaRoom')];
+    /* bintang (stars.js): harga rata-rata naik sekian; tempat di mesin dan rak dihitung per barang, jadi nilainya ikut naik */
+    const star = R.star ? R.star(d) : { land: 1, sea: 1, make: 1 };
     /* mengolah */
-    const raw = crop + animal,
-      slots = [0, 0, 90, 190, 260, 300][L('Workshop')], // senilai berapa koin yang muat di mesin sehari
+    const raw = (crop + animal) * star.land,
+      slots = [0, 0, 90, 190, 260, 300][L('Workshop')] * star.make, // senilai berapa koin yang muat di mesin sehari
       through = Math.min(raw * R.share, slots * (R.free ? 9 : 1)),
       pressed = through * (R.press - 1) * (L('Workshop') > 1),
-      aged = L('Hold') > 1 ? Math.min(through + pressed, R.free ? 1e9 : [0, 0, 150, 190, 230, 270][L('Hold')]) * (R.age - 1) : 0,
-      cook = [0, 40, 70, 105, 150, 170][L('Kitchen')],
-      make = pressed + aged + cook,
-      sold = raw + water + make,
+      aged = L('Hold') > 1 ? Math.min(through + pressed, R.free ? 1e9 : [0, 0, 150, 190, 230, 270][L('Hold')] * star.make) * (R.age - 1) : 0,
+      cook = [0, 40, 70, 105, 150, 170][L('Kitchen')] * star.make,
+      make = pressed + aged + cook + (R.jar ? R.jar(d) * star.make : 0), // stoples pertama (jar.js)
+      sold = raw + water * star.sea + make,
       stall = L('Stall') ? Math.min(sold, R.free ? 1e9 : [0, 260, 420, 700, 900, 1200][L('Stall')]) * R.stall : 0;
     const inc = dive.coin + (sold + stall) * Math.min(1, 0.4 + 0.035 * d); // minggu pertama semuanya masih belajar
-    total.crop += crop;
-    total.water += water;
-    total.animal += animal;
+    total.crop += crop * star.land;
+    total.water += water * star.sea;
+    total.animal += animal * star.land;
     total.make += make;
     total.stall += stall;
     total.cave += dive.coin;
@@ -96,14 +99,17 @@ function year(R, spend = 0.8, C = null) {
     let short = false;
     for (let i = 0; i < todo.length; i++) {
       const q = todo[i];
-      if (q.d > d) break;
+      if (R.after) {
+        const w = R.after[q.n + q.l];
+        if (typeof w === 'number' ? w > d : w && !at[w]) continue;
+      } else if (q.d > d) break;
       if (B[q.n] && (lv[q.n] || 0) !== q.l - 1) continue;
       const lack = Object.keys(q.m).filter(k => bag[k] < q.m[k]);
       if (coin < q.p) {
         short = true;
         break; // menabung untuk yang ini
       }
-      if (lack.length && C && C.shop) for (const k of lack) if (C.shop[k] && coin > q.p + C.shop[k] * 2) ((bag[k] += 2), (coin -= C.shop[k] * 2), (paid += C.shop[k] * 2)); // Bram, dua sehari
+      if (lack.length && C && C.shop) for (const k of lack) if (C.shop[k] && !(R.after?.Bram?.[k] > d) && coin > q.p + C.shop[k] * 2) ((bag[k] += 2), (coin -= C.shop[k] * 2), (paid += C.shop[k] * 2)); // Bram, dua sehari
       if (lack.length) {
         for (const k of lack) wait[k]++;
         continue;

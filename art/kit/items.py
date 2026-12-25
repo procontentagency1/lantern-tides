@@ -1,5 +1,5 @@
 """ITEMS: icons of 32 x 32 units (96 px), with the same brush as the furniture and stronger colours, because they are seen small.
-Bowls, seed packets, and leafy bunches are families: one row each. ORDER is the order on the sheet and must match ICONS in js/day.js.
+Bowls, seed packets, and leafy bunches are families: one row each. ORDER is the order on the sheet and must match ICONS in js/items.js.
 """
 
 import math
@@ -7,7 +7,7 @@ import math
 from things import *
 from crops import tulip_head, pod, coral
 
-ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod pea tulip s_pea s_tulip peasoup moonbean cauliflower berry s_moonbean s_cauliflower s_berry egg custard dew omelette bake s_mystery goldleaf float flour loaf nutbun tart gratin'.split()
+ORDER = 'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod pea tulip s_pea s_tulip peasoup moonbean cauliflower berry s_moonbean s_cauliflower s_berry egg custard dew omelette bake s_mystery goldleaf float flour loaf nutbun tart gratin can hook'.split()
 
 
 RECIPE = {}  # the drawing alone: art/kit/deep.py paints the same fish larger
@@ -699,6 +699,34 @@ def _(L):
     L.shape('M5.200 6.200Q6.200 13.400 12.200 16.600L13.800 14Q9 11.400 8.200 6.800Z', 'steel', 0.92, line=0.2, clip=k)
     L.stroke('M10.800 8.200Q15.600 7.800 19.200 6.600', 'steel', 1, 0.8, 0.9)
     L.shade('M18.600 4L25 8L21.600 14L17.600 12Z', 0.9, 0.35, clip=k)
+
+
+@item('can', (16, 29.6, 11, 1.6))
+def _(L):
+    """the watering can: copper, a long spout with a brass rose, one handle over the top"""
+    L.stroke('M9 13Q10 3.500 17.500 5Q22 6.500 21.500 13', 'walnut', 0.3, 2.8, 1, False)
+    L.stroke('M9 13Q10 3.500 17.500 5Q22 6.500 21.500 13', 'copper', 0.7, 1.4, 1, False)
+    L.shape('M18.500 22L27.500 8.500L30 10.200L22.500 24.500Z', 'copper', 0.5, form='roll', line=0.55)
+    L.shape('M26 7.500L30.800 6.200L31.600 11.600Z', 'brass', 0.66, line=0.55)
+    body = 'M5.500 13H22.500L21 28Q14 30.800 7 28Z'
+    L.shape(body, 'copper', 0.56, form='roll', line=0.65)
+    L.shape(oval(14, 13, 8.6, 2.4), 'copper', 0.3, line=0.5)
+    L.stroke('M6.500 18.500Q14 21 21.800 18.500', 'brass', 0.75, 1.1, 0.9)
+    L.stroke('M9 16V26', 'copper', 0.95, 1.3, 0.6, False)
+
+
+@item('hook', (16, 29.6, 10, 1.4))
+def _(L):
+    """the drift hook: a coil of rope and a three-pronged iron at its end"""
+    for d, w in (('M4 9Q3 3 10 3Q17 3.500 16 9Q14.500 14 8.500 13Q4 12 4.500 8Q6 5 11 5.500Q14 7 13 10', 2.6),):
+        L.stroke(d, 'walnut', 0.25, w, 1, False)
+        L.stroke(d, 'oak_light', 0.7, w - 1.2, 1, False)
+    L.stroke('M13 10L20 17', 'walnut', 0.25, 2.6, 1, False)
+    L.stroke('M13 10L20 17', 'oak_light', 0.7, 1.4, 1, False)
+    L.shape(oval(21, 18, 2.2, 2.2), 'brass', 0.6, form='dome', line=0.55)
+    for d in ('M22 19.500L25.500 27Q23 31 18.500 28.500', 'M22.500 19L29 23.500Q30.500 19 27.500 16.500', 'M22 19.500L26.500 25.500'):
+        L.stroke(d, 'iron', 0.25, 2.9, 1, False)
+        L.stroke(d, 'steel', 0.7, 1.4, 1, False)
 
 
 @item('log', (18, 26.2, 12, 1.8))

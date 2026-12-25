@@ -24,7 +24,7 @@ Dari wikinya: [The Mines](https://stardewvalleywiki.com/The_Mines), [Furnace](ht
 | Tungku datang pagi hari sesudah bijih pertama | Alat muncul tepat saat dibutuhkan | Sama: Bram mengantarnya |
 | Batu yang harus dipecahkan pandai besi, isinya acak | Hadiah yang dibuka nanti | **Knockstone** |
 | Lift tiap 5 lantai, lantai hadiah tiap 10 | Berani turun, boleh pulang | Lift keranjang Kakek |
-| Pandai besi menjual bijih, mahal | Tidak pernah buntu | Bram menjual, paling banyak dua sehari |
+| Pandai besi menjual bijih, mahal | Tidak pernah buntu | Bram menjual, paling banyak dua sehari. Besi sesudah suar kedua, perak dan permata sesudah suar ketiga |
 | 53 mineral untuk museum | Tiap ayunan punya harapan kecil | 12 mineral untuk museum Edda |
 
 **Yang bisa lebih baik daripada mereka:**
@@ -68,6 +68,25 @@ Dilihat dari samping, sekitar dua layar HP: beberapa pijakan, tangga, genangan, 
 | **Tenang** | Tanpa makhluk. Jamur bercahaya, kolam, bangku tua. Tempat makan bekal |
 | **Gelap** | Hanya lampumu dan Pip. Tandanya harus didengar atau diraba |
 | **Bekas Kakek** | Tulisan, alat, atau pintu tua. Hanya sekali, dan tidak pernah acak |
+
+### Tiap lantai punya satu godaan
+
+*(keputusan saya, atas izin Ardy, 25 Desember 2026)* Kalau jalan turun langsung terbaca, pemain bisa hanya turun tanpa memandang apa-apa. **Karena itu tiap lantai punya satu hal bagus yang terlihat, dan letaknya menjauh dari jalan turun.** Bukan jebakan: yang dibayar hanya waktu dan tenaga.
+
+| Lantai | Contoh godaannya |
+|---|---|
+| **Biasa** | Urat tembaga besar di ujung seberang, sekitar 12 tenaga |
+| **Bertingkat** | Peti di atas: buka sumbatnya, mengapung, lalu tunggu airnya surut |
+| **Sarang** | Makhluk yang membawa sesuatu berkilau di cangkangnya |
+| **Tenang** | Glow cap di balik kolam, dan bangku untuk makan bekal |
+| **Gelap** | Kilau jauh yang hanya terlihat kalau lampu diredupkan |
+| **Bekas Kakek** | Tulisan yang terpotong; sambungannya di lorong samping |
+
+1. **Selalu terlihat dari tempat kamu tiba,** jadi pemain memilih dengan sadar.
+2. **Selalu boleh dilewati,** dan yang sejenis kembali di turun berikutnya. Hanya tulisan Kakek yang tetap menunggu di tempatnya.
+3. **Hadiahnya bahan yang memang sedang dicari,** bukan angka: rumahmu yang membuatnya menggoda.
+
+**Ujinya, sudah sejak satu lantai pertama:** pemain berhenti sejenak dan melihat bar tenaganya sebelum memutuskan.
 
 Lantainya disusun ulang tiap kali turun, dari potongan yang digambar tangan. Bijihnya selalu ada lagi.
 
@@ -149,10 +168,25 @@ Harinya untuk pemain biasa. **Emas** hanya ada di The Deep, jauh di bawah.
 
 - **Di HP:** ketuk makhluknya, tokohmu maju dan memukul. Usap untuk melompat menghindar. Tidak ada tombol tambahan.
 - **Tiap serangan didahului isyarat** yang terlihat sekitar setengah detik.
-- **Dua senjata dulu:** harpun dan gema sonar.
 - **Bertarung selalu pilihan.** Jalan turun tidak pernah menunggu makhluknya habis.
 - **Bos lantai 10: Old Barnacle**, kepiting raksasa yang duduk di atas sumbat terbesar. Tiga kali airnya dipasang-surutkan, dan ia terbalik. Hadiahnya lift sampai lantai 10 dan catatan Kakek.
 - **Tenaga habis:** kamu bangun di kapal dengan semua barang.
+
+### Tiga senjata, dan rasanya beda semua
+
+*(disetujui Ardy, 25 Desember 2026)* Dulu lima belas. Ketiganya mengeluarkan cahaya yang memecahkan kelam. **Tidak ada peluru, dan tidak ada yang mati.**
+
+| Senjata | Untuk | Didapat |
+|---|---|---|
+| **Harpun** | Satu makhluk di depanmu. Ditarik kembali dengan tali | Pertama, dari Bram |
+| **Gema sonar** | Banyak makhluk kecil sekaligus, gelombangnya melingkar | Lantai 5 sampai 10 |
+| **Peniup gelembung** | Membungkus makhluk sebentar, jadi kamu bisa lewat tanpa bertarung | Lantai 11 ke bawah |
+
+**Naik di Bram** dengan tembaga, besi, lalu perak. Senjatanya tetap sama, makin kuat, dan rupanya berubah. Sonar Dr. Anwen adalah alat untuk **mencari** di laut, bukan senjata ini.
+
+### Delapan keluarga makhluk, tiga rupa masing-masing
+
+*(disetujui Ardy, 25 Desember 2026)* Dua puluh empat makhluk, tetapi yang dipelajari hanya delapan gerakan. Yang sekeluarga bergerak mirip; rupa di lantai bawah menambah satu kejutan kecil. Empat keluarga di atas ada di lantai 1 sampai 10. Dua keluarga baru di lantai 11 sampai 20, dan dua di The Deep. Namanya menunggu Ardy.
 
 ## 7. Tiga suasana
 
@@ -184,6 +218,24 @@ Ide Ardy, 24 Desember 2026: bagian kapal selam lebih mirip [Skull Cavern](https:
 
 **Satu lapis:** ruang bawah air yang dijelajahi ke segala arah. Airnya tetap menunjukkan jalan: **gelembung dan rumput laut tertarik ke arah lubang**. Senjatanya membidik sendiri, seperti di Halcyon.
 
+### Torpedo cahaya, khusus Teacup
+
+*(disetujui Ardy, 25 Desember 2026)* Ketiga senjata gua dipasang di Teacup. **Torpedo hanya ada di sini**, dan ia dibuat untuk satu hal: ledakan yang memuaskan. Dipilih daripada roket, karena jeda menunggunya yang membuat ledakannya terasa.
+
+| Saat | Yang terjadi |
+|---|---|
+| **Lepas** | Bunyi *tunk* berat, Teacup terdorong mundur sedikit |
+| **Melaju** | Berputar, meninggalkan jejak gelembung, dengungnya makin tinggi |
+| **Hening sekejap** | Suara laut hilang, gambar berhenti sepersekian detik |
+| **Boom** | Cahaya emas mengembang, dentuman dalam, layar dan HP bergetar. Kelp, batu kecil, dan Teacup ikut terdorong |
+| **Sesudahnya** | Batu besar runtuh, bijihnya beterbangan, kelam pecah menjadi ratusan titik cahaya, dan hewan aslinya berenang keluar |
+
+- **Batu yang retak meledak beruntun** ke batu di sebelahnya. Jadi menunggu saat yang pas lebih puas daripada asal tembak.
+- **Tiga torpedo tiap menyelam** (tebakan awal), ditambah lewat Bram. Yang tidak terpakai tetap ada.
+- **Bidikannya otomatis.** Kamu mengemudi dan memilih kapan menembak.
+- Getaran bisa dimatikan di Settings. Gambarnya harus ringan di HP: cahaya dan titik dari satu lembar yang disiapkan lebih dulu.
+- **Dinilai sendiri di sandbox:** apakah kamu menembakkan yang kedua hanya untuk melihatnya lagi?
+
 ### Yang didapat
 
 | Kedalaman | Yang mulai muncul | Untuk apa |
@@ -201,7 +253,7 @@ Ide Ardy, 24 Desember 2026: bagian kapal selam lebih mirip [Skull Cavern](https:
 
 ### Teacup punya satu tugas lain, dan itu tenang
 
-Di **laut dalam terbuka**, Teacup dipakai menjelajah tanpa makhluk dan tanpa lampu yang habis: bangkai kapal pertama Kakek, rahasia, dan jalan ke Kelp Cathedral ([DESIGN.md](DESIGN.md) 4 dan 8). Yang tegang hanya di The Deep, jadi yang ingin ceritanya saja tidak perlu ke sana.
+Di **laut dalam terbuka**, Teacup dipakai menjelajah tanpa makhluk dan tanpa lampu yang habis: bangkai kapal lama Kakek, rahasia, dan jalan ke Kelp Cathedral ([DESIGN.md](DESIGN.md) 4 dan 8). Yang tegang hanya di The Deep, jadi yang ingin ceritanya saja tidak perlu ke sana.
 
 ## 8. Hari pertama di gua
 
@@ -244,8 +296,8 @@ Jatuhnya di antara kapal yang lebih panjang (15) dan lambung (20), jadi tetap sa
 | **1. Satu lantai, di sandbox** | 14 batu, tiga tanda, air yang surut. Tanpa makhluk, tanpa cerita | Ia turun lagi tanpa disuruh |
 | **2. Lima lantai** | Tembaga, batu, arang, tungku, lift, dua makhluk, harpun | "Satu lantai lagi" |
 | **3. Sepuluh lantai** | Enam macam lantai, empat makhluk, Old Barnacle, permata, Knockstone, Bram | Sebuah bangunan membuatnya ingin turun |
-| **4. The Singing Stone** | Lantai 11–20, besi | – |
-| **5. The Deep** | Teacup, lampu, arus turun, perak. Lima lapis dulu di sandbox | "Sekali lagi, tadi hampir sampai sepuluh" |
+| **4. The Singing Stone** | Lantai 11–20, besi, dua keluarga makhluk baru, peniup gelembung | – |
+| **5. The Deep** | Teacup, lampu, arus turun, perak, **torpedo**. Lima lapis dulu di sandbox | "Sekali lagi, tadi hampir sampai sepuluh" |
 
 **Kalau langkah 1 tidak seru, berhenti di situ.** Makhluk dan hadiah tidak akan memperbaikinya.
 

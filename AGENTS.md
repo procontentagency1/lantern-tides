@@ -17,7 +17,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | Sheets of finished releases, 1a to 1c, as they were | `docs/ARCHIVE.md` (Indonesian) | Never, except when another finished sheet moves there |
 | How the game should be: systems, people, story, numbers | `docs/DESIGN.md` (Indonesian, long: read only your section) | Ardy decides something |
 | The backbone: materials, tools, places, hints, what opens what, beside Stardew | `docs/BACKBONE.md` (Indonesian), numbers from `docs/calc/backbone.js` | Ardy decides something, or a loop is built |
-| A full first season, the six ways to live, the player's own goals, a second voyage | `docs/VARIETY.md` (Indonesian), numbers from `docs/calc/styles.js` | Ardy decides something, or a step is built |
+| A full first season, the four ways to live, the player's own goals, a second voyage | `docs/VARIETY.md` (Indonesian), numbers from `docs/calc/styles.js` | Ardy decides something, or a step is built |
 | The floating field: neighbours, levels, places on the raft, arranging and decorating it | `docs/FIELD.md` (Indonesian), numbers from `docs/calc/field.js` | Ardy decides something, or a part is built |
 | Building freely: garden, animals, machines, home, boat, the Build screen | `docs/BUILD.md` (Indonesian), numbers from `docs/calc/build.js` and `docs/calc/flow.js` | Ardy decides something, or a part is built |
 | The ten buildings, their five levels, rooms of one's own, how large home can grow | `docs/BUILDINGS.md` (Indonesian), numbers from `docs/calc/buildings.js` and `docs/calc/economy.js` | Ardy decides something, or a level is built |
@@ -25,6 +25,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | Old plans that no longer count (rejected, replaced, withdrawn): never propose them again without a new reason | `docs/DECISIONS.md`, first section | A plan is replaced |
 | **Ardy's one-page view of the whole game**, told as one day and one year, no new rules or numbers | `docs/OVERVIEW.md` (Indonesian) | **Every big decision** |
 | Economy: comparison with Stardew and Halcyon, where each number lives, and the economy audit | `docs/ECONOMY.md` (Indonesian) | A price, income or material rule changes |
+| Wild things to gather, dishes, the tea house and other places to rest | `docs/FOOD.md` (Indonesian), numbers from `docs/calc/food.js` | Ardy decides something, or a part is built |
 | Regions and places: what each promises, its people, dive site, secret and key, and why one returns | `docs/REGIONS.md` (Indonesian) | Ardy decides something, or a place is painted |
 | The sea: everything it gives, dive sites, and its balance against fishing and the cave | `docs/SEA.md` (Indonesian), numbers from `docs/calc/dive.js` | Ardy decides something, or a part is built |
 | Ease of understanding: rules, what was tidied, the audit of what still confuses | `docs/CLARITY.md` (Indonesian) | Ardy decides something, or a test with a newcomer |
@@ -33,6 +34,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | The boat and the raft as one house: what places give and like, the Home screen, how upgrading works | `docs/HOUSE.md` (Indonesian, **rejected by Ardy**, only its audit still counts), numbers from `docs/calc/house.js` | Ardy decides something, or a part is built |
 | The contents of each system: missions, skills, recipes, crops, animals, pets, surprises, festivals | `docs/SYSTEMS.md` (Indonesian) | Ardy decides something, or a stage teaches us better |
 | Farm, animals, raft, and fish in balance: prices, days, places | `docs/FARM.md` (Indonesian), numbers from `docs/calc/farm.js` | A number of the farm or the fish changes |
+| **The main story:** what really happened, its five acts, how the house tells it, what is planted and when it pays off | `docs/STORY.md` (Indonesian) | Ardy decides something about the story, or an act is built |
 | Who the people are: character sheets, how friendship and talk work, how lines are written | `docs/PEOPLE.md` (Indonesian) | Ardy decides something about a person, or lines are added |
 | Paint, patterns, paintings, models, the look of the boat | `docs/CUSTOMIZE.md` (Indonesian) | Any of that is decided or built |
 | What Stardew taught us, our own design mistakes, how we stand beside it | `docs/LESSONS.md` (Indonesian) | Ardy rejects or corrects something, or we learn something about Stardew: the same day |
@@ -40,6 +42,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | Shapes, names, recipes, past mistakes in the code | `docs/CODE.md` | The code's shapes change |
 | Pictures, people, movement, light | `docs/ART.md` | The kit or the style changes |
 | Everything on the screen that is not the world: signs, pages, icons | `docs/UI.md` | A sign or page is added or changes |
+| What the builder of stage B hands to the checker, release by release | `docs/CHECK-B.md` (Indonesian) | At the end of every release of stage B; it goes away once stage B is live |
 | What changed for players | `CHANGELOG.md` | In the same commit as the change |
 
 | Task | Read besides the two above |
@@ -53,6 +56,14 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 ## The owner and the goal
 
 - The owner is **Ardy**. Chat in **Indonesian**, casual. When you explain progress or think ideas through with Ardy, write at length, like a very good game developer talking to a friend (his wish, 24 December 2026): the context, why it matters, an example from the game, plain words instead of terms, and never more at once than one can follow. Small answers stay small. **He is a person without a long memory for our documents** (he asked for this twice): tell it as a story, remind him what a thing is before you build on it, no tables of scores and no lists of rules in the chat, and one question at the end. **All text in the game and all code is English.** `PLAN.md`, `DESIGN.md`, `BACKBONE.md`, `VARIETY.md`, `FIELD.md`, `HOUSE.md`, `BUILD.md`, `BUILDINGS.md`, `SYSTEMS.md`, `PEOPLE.md`, `CUSTOMIZE.md`, and `DECISIONS.md` are Indonesian because Ardy reads and approves them.
+- **The players: people who have played and love Stardew Valley** (Ardy, 25 December 2026; `docs/RULES.md`, A0). Do not teach at length what they know; show early what is different.
+- **How to report to Ardy, and how to read them** (Ardy, 25 December 2026: "kamu ga pernah ngasih konteks", "saya ini manusia biasa"). This holds for every builder and checker, and a check also reads the report:
+  1. **Every report about a change says four things:** how it was before, how it is now, why, and what it means for Ardy or for the player, the drawbacks too. Say again in a few words what a thing is; never count on Ardy remembering it.
+  2. **Mark what you decided yourself,** and say that Ardy may change it. Say what was not checked. Never call a thing done when it is not.
+  3. **If Ardy's words can be read in more than one way, ask first,** with one short question. This is about what Ardy means. Technical choices inside a stage that Ardy started are still ours ("What we decide without asking").
+  4. **A question from Ardy is a question, not an order.** Answer it. Change nothing because of it, and do not give up a good reason only because Ardy asked about it.
+  5. **Do what was asked, no more.** Criticism of one part is not leave to redo the rest. Further ideas are offered as ideas.
+  6. **End with what still waits for Ardy's decision,** and what stands still until then.
 - The goal, in Ardy's words: a game as fun and as hard to put down as Stardew Valley, but cozy. Test every idea with: does this make someone want to play one more day?
 - Ardy plays on an **Android phone in landscape**. Phone and PC count equally, and the phone is checked first.
 - **Every release adds its new moments and places to the sandbox** (`?sandbox`, `docs/CODE.md`), so Ardy can try them without playing up to them.
@@ -90,6 +101,9 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `story.js` | `STORY`: talks, the chapters of the first days, the questions in the logbook, the scenes of the second heart |
 | `fish.js` | `FISH`: the nine fish, shadows, one cast from throw to catch, the fish book |
 | `deep-art.js`, `deep.js` | `DEEP`: a trial, only in the sandbox: fishing with the water below in sight (2a+f) |
+| `porch.js` | `PORCH`: how the mailbox and the chest at the stern look and move: flag, little door, lid, goods |
+| `post.js` | `POST`: the page of the mailbox, how it looks: what is to do, and every letter by its sender |
+| `postbag.js` | `POSTBAG`: the words of every letter, which of them have been opened, and what “To do” says |
 | `raft.js` | `RAFT`: Wren's raft behind the stern, the wreck, its field; `tail()`, `deckAt(x)` |
 | `hen.js` | `HEN`: the coop, the Puffhen, her hidden egg, the churn |
 | `shell.js` | `SHELLS`: Shell Islet, its tide, the pool, the castle |
@@ -114,6 +128,7 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `looks.js`, `first.js` | `LOOKS`: skin, hair, and clothes of the hero, dyed. `OPENING`: the first pages, the pegs, the names, the flag |
 | `errand.js` | `ERRAND`: where the cat and Pip can be sent, what they find, the paws, the page “Finds” |
 | `sail.js` | `SAIL`: wind, swell, whistle, the album of pictures, the seat at the bow, soft landings: one sign at the helm |
+| `guide.js` | `GUIDE`: the tools and their cards, “Found at” and “Good for” of every thing, “Show me” |
 | `sandbox.js` | The sandbox: jump to any moment or place, with a save of its own |
 | `sky.js`, `sea.js`, `wild.js` | `AIR`: colours of the hour, sun, moon, clouds, stars, mist. `TIDE`: ripples, mirrors, glitter, wake, reeds. `WILD`: gulls, fish, dolphins, and who else passes |
 | `settings.js` | Sharpness and effects, chosen by the player and kept on the device; the speed meter |
@@ -191,6 +206,7 @@ V=1 node tests/run.js doors    print passed checks too
 node tests/play.js 28 cook     not a test: somebody plays for four weeks in minutes, five styles; coins, purchases, what goes wrong
 REAL=1 node tests/run.js day   on the clock on the wall, without running ahead
 node tests/scenes.js beds pot  not a test: the hero at work in the game, eight moments in a row
+node tests/bench.js walk       not a test: the bench for movements: every one from start to end, three sides, and a body checker (--old <folder>)
 node tests/cat-frames.js       not a test: the cat walking, trotting, running, and sitting down, eight moments each
 node tests/ui.js flat tall pc  not a test: every sign and page on one sheet per device
 node tests/town.js pc          not a test: along the quay of Lantern Harbor, by day and by night (SHARP=2 for sharp pictures)
@@ -213,10 +229,33 @@ node tests/speed.js ../old     not a test: what a frame costs, beside another ve
 - **`tests/map.json` is written by every whole run that passes** with `js/` committed: which test comes through which function. Commit it with the change. Tables of numbers have no function that tells who reads them: `TABLES` in `tests/pick.js` says it by hand, so a new table needs a row there.
 - Settle before you tap: the camera moves after most actions (`t.settle()`, `t.idle()`). The very first tap of a voyage only brings the camera in.
 
+## Who builds, who checks
+
+Ardy, 25 December 2026: quality matters more than speed, and this runs by itself, without asking him each time. **Hard decisions are made by the strongest model at hand (now Opus); a lighter one (now Sonnet) builds what they say.** **Everything that can be seen is made by the stronger model:** pictures, animation, light, effects, and the look of pages. The lighter one makes logic, data, and tests (Ardy, 25 December 2026: "Setuju bro", after a toy built by the lighter one came back uglier than the old one).
+
+1. **A sheet before every stage.** The stronger model writes it in `docs/PLAN.md` before the stage starts: what the player sees and touches, in order; the words on the screen; what must not change; cases for the tests; what counts as good. **It starts from Stardew** (Ardy, 25 December 2026): for each release, what Stardew does there, what we do, where we must be beyond it, and where we could fall below (`docs/LESSONS.md`, 4b). A release that cannot name what it does better is designed again before it is built. A builder who has to guess about taste, or finds the sheet wrong, asks the checker, not Ardy, and writes the answer into the sheet.
+2. **A check before `main`.** A small stage (A) is checked once, at its end, as a whole; a large one (B, C, and what is as large) after every release, because its parts stand on each other (Ardy, 25 December 2026). The builder pushes the release to its own branch and gives the checker: branch and commit, test results as they are, pictures (phone, small phone, PC; day and night; before and after), what differs from the sheet, what was not checked. The checker runs or reads the tests, **looks at the pictures**, reads the change beside the sheet, and answers "passed" or a list of what to repair. **Without "passed", nothing goes to `main`.** Passed: the builder pushes at once, without waiting for Ardy. While waiting, the builder may prepare the next release.
+   **Pictures are judged first, side by side with what was there before** and with the sample Ardy approved (Ardy, 25 December 2026, after a toy came back uglier than the old one). Less beautiful or less alive than either: not passed, however many tests pass.
+   **Every check compares what the release touches with Stardew,** openly and by name, through the seven glasses in `docs/LESSONS.md`, 4b (Ardy, 25 December 2026). Easy to understand and pleasant to use may never be below Stardew; at least one glass must be beyond it, in one sentence a player can see. Say what the evidence is: played by a person, seen in the game, or only on paper.
+3. **Whoever built it does not check it.**
+4. **One feature, one release.** Two large things in one sheet are two releases. The sheet says for each part who makes it. Pictures are finished first; the lighter model puts them in and does not repaint them.
+5. **One example first** for pictures of a new kind: Ardy judges it, then the others follow it.
+6. **Built by the stronger model as well**, besides everything that can be seen: movement of the body, the flow of water and goods, how a blow feels in the cave, and saves. Their cases in the sheet become tests before the code.
+7. **At the end of a stage Ardy plays it on the phone,** about ten minutes. Give him three things to try, and one question.
+
+**What we decide without asking** (Ardy, 25 December 2026: "langsung saya percayain sama kamu", and the same for dialogue and characters): prices, names of creatures, what The Deep holds, the style of pictures, which model builds what, lines and the depth of people, small repairs. Write each in `docs/DECISIONS.md` with its reason and tell Ardy at the end of the stage; he may change any of it. Within a stage nothing is asked; it runs until it is live.
+
+**Where we still stop:**
+- **after every stage:** it goes live, Ardy plays it, and the next one starts only when Ardy says "mulai" (Ardy, 25 December 2026: "tiap tahap selesai dipush dulu saya biar coba dulu bro di live gamenya")
+- marriage, and every line or thing that touches faith: always ask
+- **stage B is the exception to "who builds" and "after every release"** (Ardy, 25 December 2026): Opus builds all of it in one run on the branch `tahap-b`, without a stop after B1, and never pushes to `main`; it is checked whole, release by release, before `main` (`docs/PLAN.md`, "Tahap B")
+- the whole first spring is judged after stage C with D1 and D2. We can check that the game is right, not that it is fun
+- when Ardy says stop. And nothing agreed with Ardy is cut without explaining it first
+
 ## Git and publishing
 
 - `main` is what players get: GitHub Pages publishes it after each push (`.github/workflows/pages.yml`), only what `site/build.js` copies (the game and `lab/`), with a service worker that keeps it on the device. Finished, tested work only.
-- **Push only when Ardy says so.** (He has, on 23 December 2026, for the stages of the night plan in `HANDOFF.md`, each after the tests its size asks for, see Tests; a stage means the whole suite.) Short English subject lines, one subject per commit, `CHANGELOG.md` in the same commit.
+- **Ardy, 25 December 2026: every finished release of the stage he started goes to `main` at once,** after the tests its size asks for and the check above (`docs/ROADMAP.md`, 2). Work that belongs to no started stage: push only when Ardy says so. (He has, on 23 December 2026, for the stages of the night plan in `HANDOFF.md`, each after the tests its size asks for, see Tests; a stage means the whole suite.) Short English subject lines, one subject per commit, `CHANGELOG.md` in the same commit.
 - Never commit saves, personal details, keys, or `tests/out/`.
 - GitHub is the home of the game. The repository is public. The Claude artifact was only a preview.
 

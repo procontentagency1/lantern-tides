@@ -9,6 +9,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 | Rencana lama | Artinya dulu | Sekarang | Kenapa |
 |---|---|---|---|
 | **Urutan babak 1 sampai 8, dan sembilan daftar urutan di dokumen lain** ([PLAN.md](PLAN.md), Urutan babak) | Tiap dokumen punya urutannya sendiri | **Diganti** oleh satu jalan bertahap, [ROADMAP.md](ROADMAP.md). Daftar lama menjadi langkah rinci | Urutan tercecer dan saling bertentangan, misalnya "tiga level tiap ruangan" di babak 3 |
+| **Dua belas proyek kota di tahun kedua, 120 ribu koin** | Tujuan uang tahun kedua | **Diganti:** lima proyek, satu sesudah tiap suar, dan enam impian rumah ([ECONOMY.md](ECONOMY.md) 5) | Terlalu telat, tidak terhubung ke cerita, dan pemain santai hanya menyelesaikan satu |
 | **Tiga toko perlengkapan** ([DESIGN.md](DESIGN.md) 7.3) | Pancing dari Pell, tas dan lampu dari Ondo, sonar dari Anwen | **Diganti:** tas di Marisol, lampu di Bram, sonar barang cerita, Ondo hanya yang langka | Pedagang keliling tidak bisa ditebak datangnya |
 | **Tiga tanda jalan turun di gua yang sama pentingnya** ([CAVE.md](CAVE.md) 3) | Batu lebih gelap, lumut condong, dan tetesan lebih cepat | **Diganti:** satu tanda utama, tetesan air, dan jaminan tidak buntu | Terlalu halus untuk layar HP |
 | **Nama ganda untuk tempat yang sama:** palka, ruang kaca, akuarium, kamar bawah laut, ruang selam, kincir angin, kincir air | Dokumen dari waktu yang berbeda memberi nama yang berbeda | **Satu nama** tiap tempat ([RULES.md](RULES.md), nama resmi) | Pembaca mengira ada tujuh tempat, padahal tiga |
@@ -17,6 +18,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 | **Hari-hari musim semi pertama yang tersebar** di banyak dokumen | Tiap sistem memilih harinya sendiri: kabut 16, angin 12, rumah hewan 14, lambung 19, kedai 22 | **Diganti** oleh satu kalender ([BACKBONE.md](BACKBONE.md) 2) | Empat belas hal baru dalam lima belas hari |
 | **Bonus bertetangga** ([HOUSE.md](HOUSE.md), [DESIGN.md](DESIGN.md) 7.4) | Ruangan atau bagian rakit yang bersebelahan saling memberi bonus, misalnya dapur di sebelah gudang | **Ditolak.** Yang menyambungkan adalah talang dan rantai yang dipasang sendiri ([BUILD.md](BUILD.md) 3b) | Ardy: terasa seperti template, selalu ada satu susunan terbaik |
 | **Jenis tempat dan pasangan di ladang** ([FIELD.md](FIELD.md)) | Rakit dibagi kotak-kotak berjenis, tanaman tertentu akur dengan tetangganya | **Diganti** oleh rakit sebagai lantai kosong ([BUILD.md](BUILD.md) 3) | Sejenis dengan bonus bertetangga |
+| **Kartu Keeper dan Mender** ([VARIETY.md](VARIETY.md) 2) | Enam cara hidup, dua di antaranya kartu baru | **Dilebur** menjadi empat, 25 Desember 2026 | Terlalu banyak pilihan sekaligus |
 | **Enam tempat cara hidup di rakit** ([VARIETY.md](VARIETY.md) 2) | Dua rakit punya enam kotak, tiap kotak diisi satu cara hidup | **Diganti** oleh lantai kosong; cara hidup muncul dari apa yang kamu taruh | Terlalu template |
 | **Tiga level tiap ruangan** ([DESIGN.md](DESIGN.md) 7.5) | Ruangan naik tiga level lewat Tobi | **Diganti** oleh lima tingkat tiap bangunan ([BUILDINGS.md](BUILDINGS.md)) | Kurang dalam |
 | **Daftar ruangan lama** ([DESIGN.md](DESIGN.md) 7.5) | Tiga belas ruangan, termasuk perpustakaan, gudang, dan akuarium | **Diganti** oleh sepuluh bangunan dan ruangan custom | Lima ruangan tidak punya kegiatan sendiri |
@@ -27,14 +29,100 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 | **Kayu ketiga** | Tiga macam kayu | **Dibatalkan**, tinggal dua | Membingungkan |
 | **"Tidak ada batu"** (dari Halcyon) | Game tanpa batu | **Diganti:** batu menjadi bahan dari gua ([CAVE.md](CAVE.md)) | Ardy, 24 Desember 2026 |
 | **Membuang batu bara, menyatukan permata, satu jatuhan makhluk** | Usulan saya untuk menyederhanakan | **Ditarik** sebelum dipakai | Bertentangan dengan Stardew ([LESSONS.md](LESSONS.md) K19) |
+| **Warung terapung dan kedai sebagai dua sistem, hari gajian** ([SYSTEMS.md](SYSTEMS.md) 7b) | Dua cara berjualan, dan gaji mingguan dengan empat pilihan | **Digabung** jadi satu tangga bisnis, gaji diambil sendiri dari hasil kedai | Tugasnya sama; gaji mingguan terasa seperti kewajiban |
+| **Sisipan alat** ([DESIGN.md](DESIGN.md) 7.6) | Benda kecil yang dipasang di alat | **Dibuang** | Tangga kedua untuk benda yang sama |
+| **Lima belas senjata, enam belas cincin, sepuluh pet tambahan** | Jumlah dari Halcyon | **Menjadi** 3 senjata dan torpedo Teacup, 6 cincin, 5 pet | Kebanyakan, dan banyak yang mirip |
+| **Bensin untuk berlayar** ([DESIGN.md](DESIGN.md) 4) | Satu tangki untuk pulang-pergi | **Diganti:** berlayar gratis, bensin hanya untuk Turbo | Hadiah, bukan beban |
+| **Empat jalan akhir di tingkat 10** ([SYSTEMS.md](SYSTEMS.md) 4) | Memilih keunggulan lagi | **Dihapus.** Sepuluh tingkatnya tetap | Kartu jalan sudah menjadi profesinya |
+| **The Long Dark 40 tahun lalu** (dari Halcyon) | Badai saat semua suar padam | **Diganti** 15 tahun lalu, *menunggu dibaca Ardy* | Tobi, Salma, dan Marisol sudah dewasa malam itu |
 | **Hitungan tahun 112 hari** | Hitungan bangunan dan gua | **Dibetulkan** ke 84 hari ([SEASONS.md](SEASONS.md) 6) | Itu panjang tahun Stardew ([LESSONS.md](LESSONS.md) K16) |
 
 **Yang sering dikira lama, padahal tetap berlaku:** Refit dengan pilihan A atau B, ruangan custom dengan lima tambahannya, Kincir dengan tenaga yang dibagi, dan lima toko.
+
+## 25 Desember 2026: misi dan cerita disambungkan
+
+Ardy: *"audit sistem misi dan storyline lalu update buat jadi lebih baik dan lebih nyambung lagi"*. Temuannya di [STORY.md](STORY.md) 10. Semua baris di bawah diputuskan Claude atas kepercayaan Ardy untuk cerita dan tokoh, dan boleh diubah. Tidak ada yang dipotong.
+
+| Keputusan | Kenapa |
+|---|---|
+| **Tiap misi punya benang,** dan tidak ada utas cerita yang diam satu babak penuh ([RULES.md](RULES.md) E5 dan E6) | Misi sampingan selesai sendiri-sendiri, dan dua pertanyaan di game live baru terjawab di musim dingin |
+| **Tobi naik kapal pertama kali di malam badai.** The Unpaid Bill berakhir dengan satu kaki di papan titian; hati ke-10 menunggu badai. Otto yang memasang di kapal dan rakit | Tiga dokumen memberinya tiga "pertama kali" |
+| **Jurnal Kakek di peti kuburan kapal,** bukan di bangkai kapal | Bangkainya butuh Teacup, yang baru ada sesudah babak itu selesai |
+| **Kamu lima tahun saat pindah, bukan tujuh,** dan garis tinggi badan di atasnya tebakan Kakek | Anak tujuh tahun ingat nama kotanya. Tebakan lima belas tahun bercerita lebih banyak daripada satu ukuran |
+| **Kakek menebang untuk dua musim dingin karena akhirnya mau menemui kalian** | Baris itu sudah ada di game live tanpa arti |
+| **Dua puluh kenangan Kakek ditulis,** satu tiap halaman suar | Dijanjikan [DESIGN.md](DESIGN.md) 8, baru tiga yang ada |
+| **Dua belas kisah orang dibagi dua musim** | Satu kisah berjalan sekaligus dan mulai minggu kedua: dua belas tidak muat di satu musim |
+| **Kisah pertama Tobi dan Salma maju dari F4 ke tahap C** (C6e di [ROADMAP.md](ROADMAP.md)) | Ardy, 25 Desember 2026: "Setuju semua". Musim semi pertama dinilai bersama kisah warganya |
+| **Halaman Questions tiga baris** | Pemain HP bermain sepuluh menit dan lupa. Halamannya sudah ada, bentuknya dirapikan |
+
+## 25 Desember 2026: hari hanya mengundang
+
+| Keputusan | Kenapa |
+|---|---|
+| **Hari hanya mengundang, tidak pernah mengunci upgrade.** Yang membuka: uang, bahan, tingkat sebelumnya, kemampuan, atau cerita. Berlaku untuk rencana dan game live. **Mainan rakit menyusul:** Ardy minta desainnya jangan diubah dulu | Ardy: "Setuju." Ia terus menemui upgrade yang tertahan nomor hari, dan Stardew hampir tidak punya kunci seperti itu |
+| Harga tidak berubah | Dihitung: uang dan bahan yang menahan laju, bukan hari ([ECONOMY.md](ECONOMY.md) 7) |
+| Bram menjual besi sesudah suar kedua, perak dan permata sesudah suar ketiga *(diputuskan Claude)* | Tanpa itu tingkat 5 bisa terbeli di hari 36 |
+| Kartu jalan terbuka sesudah tiga tempat terisi di halaman suar yang baru, dan paling lambat hari 14 *(diputuskan Claude)* | Kalau hanya halaman pertama, ia muncul di hari 4 atau 5, terlalu dini. Hari 14 menjaga yang santai dan simpanan lama |
+| Meja lipat terbuka sesudah dua halaman suar penuh *(diputuskan Claude)* | Kedai di hari ketiga akan menumpuk di minggu belajar |
+
+## 25 Desember 2026: mainan percobaan `lab/flow.html`
+
+Keputusan model saat membangun ulang mainan atas permintaan Ardy. Hanya berlaku di mainan, bukan di game.
+
+| Keputusan | Kenapa |
+|---|---|
+| Mulai dari rakit berisi puing, hari mengikuti kalender, tetapi bisa dilompati atau dibuka semua dari Menu | Ardy ingin merasakan alurnya dari kosong, tanpa harus menunggu 110 hari |
+| Satu hari 16 detik, tanaman tumbuh lagi sendiri, koin bisa diatur | Supaya serunya terasa dalam hitungan menit |
+| Harga kambing, siput, kelinci, barangnya, panci, dan tanaman gandum serta bunga matahari adalah angka mainan | Belum ada di rencana |
+| **Satu panci untuk semua masakan, tiga susunan yang bisa disimpan, dan satu baris rekor sesudah tuas** ([PLAN.md](PLAN.md), "Mainan rakit, tiga rilis kecil") | Ardy, 25 Desember 2026: "setuju dengan simpan susunan dan rekor tarikan saja", lalu "Itu tolong dibangun" |
+| Dua masakan baru di mainan: Golden potatoes (185) dan Egg pancakes (125) | Diputuskan sendiri. Tanpa itu tidak ada resep untuk ditemukan. Tiap masakan menambah 55 sampai 60 koin, jadi tidak ada yang selalu terbaik |
+| Panci menerima tiga dari tiap jenis, tidak memilih satu masakan | Diputuskan sendiri. Panci yang memilih akan macet kalau bahan tanpa pasangan datang lebih dulu |
+| Benda yang tidak terpakai di sebuah susunan masuk gudang bersama umur dan isinya | Diputuskan sendiri. Berganti susunan tidak boleh menghilangkan tanaman atau barang |
+| Rekor hanya satu baris, tanpa bintang, peringkat, atau selisih | Rakit yang tenang tidak boleh terasa gagal |
+| **Mesin khas: jaring, palung, meja panjang, derek muatan, dan rakit menahan paling banyak dua** ([PLAN.md](PLAN.md), "Empat mesin khas") | Mesinnya diminta Ardy; jenis dan batas duanya diputuskan sendiri. Tanpa batas, memasang keempatnya selalu menang (`docs/calc/signature.js`) |
+| **Tangan dulu, mesin kemudian** ([RULES.md](RULES.md) D13): memberi makan hewan, menyerok ikan, menjamu tamu, dan mengantar pesanan dilakukan sendiri dulu; mesinnya terbuka sesudah tiga hari, lalu tumbuh tiga tingkat, dan baru tingkat terakhir yang otomatis | Ardy, 25 Desember 2026: "Jangan langsung dari awal terbuka otomatisasinya" dan "Dibuat progresnya tetap seru dan ga instan". Jumlah hari, tingkat, dan harganya diputuskan sendiri |
+| **Empat cara hidup, bukan enam** ([VARIETY.md](VARIETY.md) 2): beternak masuk Grower, dan kartunya juga berlaku untuk hewan; memperbaiki barang menjadi kegiatan semua orang. Berlaku untuk game, bukan hanya mainan | Ardy, 25 Desember 2026: "Menurut saya aga terlalu banyak", lalu "Iya digabung aja bro". Empat itu kartu yang sudah ada di game |
 
 ## 23 Desember 2026
 
 | Keputusan | Alasan |
 |---|---|
+| **Kotak surat berisi dua tab, "To do" dan "Letters"; jurnal tetap** ([PLAN.md](PLAN.md), "A7"). Surat baru tetap terbuka sendirian lebih dulu | Ardy, 25 Desember 2026, meminta surat yang bisa dibaca, disaring, dan "mungkin to do list". Bentuknya diputuskan sendiri: memindahkan jurnal ke kotak surat membuatnya tidak bisa dibuka di darat |
+| **Pesanan di "To do" menyebut di mana orangnya, dan hanya muncul sesudah dibaca di papan** | 25 Desember 2026, diputuskan sendiri. Berguna sebelum turun ke kota, dan papan di alun-alun tetap punya alasan dikunjungi |
+| **Tiap pengirim punya prangko: Kakek bulu pena, Penny layar kapal pos, botol dari laut, orang kota wajahnya sendiri** (`js/post.js`) | 25 Desember 2026, diputuskan sendiri. Pengirim dikenali tanpa membaca, dan surat baru nanti tidak butuh gambar baru |
+| **Kotak jual tertutup kalau kosong, terbuka terus selama ada isinya** (`js/porch.js`), dan yang terlihat adalah gambar barang yang benar-benar ada di dalamnya, paling banyak delapan | 25 Desember 2026, diputuskan sendiri. Dari ujung mana pun di kapal pemain tahu ada yang menunggu Penny; di Stardew isinya tidak terlihat |
+| **Bendera yang turun menggantung di samping tiang**, bukan hilang; kotak surat punya pintu kecil yang jatuh terbuka | 25 Desember 2026, diputuskan sendiri. Naik dan turun harus terbedakan di HP, dan membuka surat terasa di tangan |
+| **Titik tengah kotak jual pindah dari 380 ke 424**, joran Kakek bersandar di sisi kanannya, tiang pendek di buritan dihapus, dan pagar rumah kaca di sudut buritan mulai sesudah kotak | 25 Desember 2026. Di tempat lama semuanya menutupi kotak surat atau kotak jual |
+| **Kapal yang terbaca, A4** ([PLAN.md](PLAN.md)): kotak surat merah, kotak jual kuning, bunga dikurangi, kota memucat saat di kapal | Ardy, 25 Desember 2026: "kapalnya aga terlalu rame", lalu "Saya setuju semua bro dengann semua saranmu". Contoh gambarnya dinilai dulu |
+| **Turun ke darat yang gampang, A5** ([PLAN.md](PLAN.md)): titian hampir dua kali lebih panjang, daerah sentuh paling sedikit 48 piksel, roda kemudi sepenuhnya milik kemudi | Ardy, 25 Desember 2026: "terlalu mepet dan kurang besar jadi kadang dipencet aga susah". Diukur: gambarnya 26 piksel dan berebut dengan kemudi |
+| **Tahap B dibangun sekali jalan** oleh Opus effort low di cabang `tahap-b`, tanpa jeda sesudah B1, tidak pernah langsung ke `main` ([PLAN.md](PLAN.md), "Tahap B") | Ardy, 25 Desember 2026: "yang full dan relatif aman juga". Yang membuatnya aman: cabang sendiri, tes tiap rilis, dan pemeriksaan sebelum `main` |
+| **Tuas panen: pertunjukan menunggu pemain** ([PLAN.md](PLAN.md), B2b, B2c, B4a). Yang matang bergoyang sampai tuas ditarik; lupa ditarik berarti jatuh sendiri fajar berikutnya. Telur yang tidak ditemukan menggelinding ke sarang atau peti saat pemain lewat; permainan mencari telur tetap | Ardy, 25 Desember 2026: "tapi kadang kan player ga terus menerus melihat waktu panen", lalu "Iya saya setuju". Menggantikan panen yang jatuh diam-diam tiap fajar |
+| **Pohon everfig dan Kincir Raya, puncak otomatisasi di tahun kedua** ([BUILD.md](BUILD.md) 3c, [ECONOMY.md](ECONOMY.md) 5b, tahap K6 dan K7). Paling banyak dua pohon. Angkanya diganti, lihat baris di bawah | Ardy, 25 Desember 2026: idenya sendiri, lalu "Setuju bro. Sebenarnya mengotomatisasi yang dalam dan variatif ini ternyata justru sangat adiktif". Nama dan angka dari kita |
+| **Semua yang terlihat dikerjakan Opus; logika, data, dan tes tetap Sonnet** ([AGENTS.md](../AGENTS.md), "Who builds, who checks"). Menggantikan "implementasi tiap tahap memakai Sonnet" untuk gambar, animasi, cahaya, dan tampilan halaman | Ardy, 25 Desember 2026: "Setuju bro", sesudah mainan percobaan buatan Sonnet jauh lebih jelek dari yang lama. Lebih boros kuota, lebih aman mutunya |
+| **Akhir game boleh kaya raya, dengan merangkai** ([ECONOMY.md](ECONOMY.md) 5b): Kincir Raya 50.000 koin, balik modal 22 sampai 46 hari, pendapatan sekitar dua kali lipat, dan empat kemewahan seharga 400.000 koin. Terbuka sesudah puncak cerita | Ardy, 25 Desember 2026: "Lalu gunanya apa invest mahal2 bro kalau ga kaya", lalu "Alhamdulillah setuju semua bro. Kaya rayanya tidak secepat stardew tapi jangan terlalu pelit bro". Dihitung di `docs/calc/super.js`. Angka pertama, 72.000 koin untuk 19%, ditolak |
+| **Mesin mengurus barang, orang mengurus orang:** Nell tidak lagi menyiram, ia tuan rumah kedai yang mengingat langganan dan membawa kabar ([SYSTEMS.md](SYSTEMS.md) 7b) | Ardy, 25 Desember 2026: "Saya setuju semua bro". Pegawai yang menyiram menyaingi talang yang disusun pemain sendiri |
+| **Garis bayangan saat menyeret, dan tenaga kincir terlihat dari putarannya, tanpa angka** ([PLAN.md](PLAN.md) B2a, [BUILDINGS.md](BUILDINGS.md), "Kincir") | Ardy, 25 Desember 2026: "Bismillah setuju semua". Menjawab dua hal yang paling mungkin membingungkan: kenapa bak bawah tidak ikut jatuh, dan kenapa mesinnya melambat |
+| **Halaman semua suar terlihat sejak awal, dan tiga yang bisa dikejar** ([DESIGN.md](DESIGN.md) 8). Kalender tetap | Ardy: "progresnya kalau bisa dibuat mirip dengan stardew". Membuang kalender diusulkan lalu ditarik, karena kalender menjaga supaya tidak menumpuk |
+| **Musik masuk tahap C** (C9), Ardy memilih dari contoh | Disetujui bersama yang di atas |
+| **Proyek kota jadi lima, satu sesudah tiap suar** ([ECONOMY.md](ECONOMY.md) 5) | Ide Ardy, 25 Desember 2026: "Proyek kota itu konsekuensi dari menyalakan beacon ya?", lalu "ini rencana lebih baik bro, nanti ekonominya kamu pikir lagi" |
+| *(keputusan saya, atas izin Ardy)* **Enam impian rumah menggantikan proyek kota sebagai tujuan uang tahun kedua** | Uangnya kembali ke rumah, hal yang paling disukai Ardy dari Stardew. Dihitung di `docs/calc/year2.js`; pemain rajin masih kehabisan tujuan |
+| **Malam badai dipindah ke dermaga dan dimainkan sendiri** ([STORY.md](STORY.md) 4, babak 5) | Ardy, 25 Desember 2026: "Kalau emang beneran sulit banget cari pendekatan lain aja". Banyak orang di dalam susunan rumah yang bebas adalah bagian tersulitnya |
+| **Yang ekspansif disimpan untuk DLC atau pembaruan** ([ROADMAP.md](ROADMAP.md) 8). Akhir cerita tetap di versi 1 | Ardy, 25 Desember 2026: "Jadi yang ekspansif kita rencanakan untuk DLC" |
+| **Sasaran pemainnya orang yang pernah dan suka bermain Stardew** ([RULES.md](RULES.md) A0). Yang sama tidak diajarkan panjang, yang berbeda terlihat dalam sepuluh menit pertama, dan pengujinya penyuka Stardew | Ardy, 25 Desember 2026: "target audiensnya adalah orang yang pernah dan suka main stardew" |
+| **Kulkas sejak dapur pertama, tombol "Simpan yang sejenis", dan stoples pertama maju ke hari 13** ([SYSTEMS.md](SYSTEMS.md) 7 dan 7a, [ECONOMY.md](ECONOMY.md) 6b). Kulkas dan tombol dibangun di C0, stoples di C4 | Ardy, 25 Desember 2026: "Bismillah setuju semua". Rasa "besok selainya jadi" muncul di musim semi, dan memasak tidak lagi bolak-balik ke peti |
+| **Tiap tingkat bangunan membuka satu slot untuk bagian luarnya**, dan tingkat 1 pudar tetapi tetap indah ([CUSTOMIZE.md](CUSTOMIZE.md) 8b). Tiga pilihan gratis, sisanya di Tobi atau bonus khas. Dapur jadi contoh pertama (C8). Harga di Tobi belum dibahas | Ide Ardy, 25 Desember 2026: "tiap upgrade membuka slot edit eksterior", lalu "Alhamdulillah cocok semua bro". Rumah di awal game terlalu cepat indah, dan upgrade tidak boleh membuatnya lebih jelek |
+| **Model yang lebih kuat menulis lembar kerja dan memeriksa, model yang lebih ringan membangun** ([AGENTS.md](../AGENTS.md), "Who builds, who checks"). Berjalan sendiri tanpa bertanya tiap rilis | Ardy, 25 Desember 2026: "Saya sangat peduli juga dengan kualitas", lalu "Apakah bisa dimasukkan jadi semacam aturan dan bisakah otomatis?" |
+| **Kepercayaan lebih besar:** harga, nama makhluk, isi The Deep, gaya gambar, dialog, dan pendalaman tokoh kita putuskan sendiri, dicatat, lalu dilaporkan. Tetap ditanyakan: pernikahan dan agama. **Tiap tahap naik ke live, lalu berhenti sampai Ardy mencobanya dan bilang "mulai"** | Ardy, 25 Desember 2026: "Kalau langsung saya percayain sama kamu gabisa kah bro?", lalu "Untuk dialog dan semua pendalaman ide karakter juga saya percayain saja ke kamu". Jawaban kedua dibaca sebagai setuju, kecuali tahap yang berjalan sendiri, yang langsung dikoreksi Ardy: "tiap tahap selesai dipush dulu saya biar coba dulu bro di live gamenya" |
+| **Tiap rilis dinilai lewat cermin Stardew** ([LESSONS.md](LESSONS.md) 4b): mudah dipahami dan enak dipakai tidak boleh di bawah, dan paling sedikit satu hal harus melebihi | Ardy, 25 Desember 2026: evaluasi "secara eksplisit dibandingkan dengan Stardew", supaya menjadi next level dalam aspek apa pun, termasuk mudah dipahami |
+| **Cerita utama ditulis ulang dan menyatu dengan rumah** ([STORY.md](STORY.md)): keluarga yang ditinggalkan Kakek adalah keluarga pemain, induk paus mati musim dingin lalu, suar padam karena satu perintah menghemat minyak, akhirnya bahagia | Ardy, 25 Desember 2026: "Saya setuju semua buat ini happy ending dan sangat sangat relevan juga dengan aspek membangun kapal kita. Buat ini pixar level story!" |
+| **Isi bawah rakit dijadwalkan:** kelp dan kerang di tahap B, supaya rantai punya sesuatu untuk diangkat; tiram, jaring, taman karang, dan lampu di tahap G. ~~Tahap B berhenti sekali sesudah B1.~~ (diganti di bawah) Tahap kecil diperiksa sekali di akhir, tahap besar tiap rilis | Ardy, 25 Desember 2026: "Setuju semua" dan "Bismillah setuju" |
+| **Harga benda kebun bebas** (papan 120, tangga 60, talang 60, tong 150, tali 60, semuanya dengan driftwood; [PLAN.md](PLAN.md) B4b) | Diputuskan model: talang dekat angka 65 di `docs/calc/build.js`, tali kembali modal sekitar 6 hari. Disetel lagi dengan pemain tiruan sebelum B4b |
+| **Bintang mutu** ([SYSTEMS.md](SYSTEMS.md) 5b): maju dari tahap E ke C, berlaku untuk panen, ikan, bahan liar, dan hasil hewan, tingkat ungu untuk tahun kedua, dan bahan berbintang menghasilkan olahan berbintang. Harga +10%, +20%, +40% *(disetujui Ardy, 25 Desember 2026)* | Ardy, 25 Desember 2026: "Oke setuju semua". Mengganti "mesin tidak melihat bintang". Dihitung: harga Stardew membuat uang menumpuk lagi |
+| **Tahap A dimulai, tahap 0 dilewati, dan tiap rilis yang lulus tes langsung ke `main`** ([ROADMAP.md](ROADMAP.md) 2 dan 4). Implementasi memakai Sonnet 5.6, tingkat medium | Ardy, 25 Desember 2026: "Bismillah kita mulai tahap A sampe push ke main ke game live" |
+| **Kalender musim panas pertama, hari 22 sampai 42** ([BACKBONE.md](BACKBONE.md) 2), dan **detail dibuat saat tahapnya dikerjakan** ([ROADMAP.md](ROADMAP.md) 2) | Ardy, 25 Desember 2026: "Boleh dan saya setuju semua". Lima hal besar dalam tiga minggu, dengan Fernwick di minggu kedua. Detail yang ditulis terlalu awal akan berubah sesudah dicoba |
+| **Isinya tetap kaya, waktunya diatur, dan caranya disatukan** ([BACKBONE.md](BACKBONE.md) 2, [SYSTEMS.md](SYSTEMS.md) 4, 7b, 8, [CAVE.md](CAVE.md) 6 dan 7b): satu tangga bisnis, Turbo, keahlian sepuluh tingkat tanpa pilihan, 3 senjata dan torpedo cahaya, 6 cincin, 24 makhluk dalam delapan keluarga, 5 pet, 12 proyek kota satu per satu, satu tujuan di layar | Ardy, 25 Desember 2026, sesudah dijelaskan satu per satu: "Tolong dibuat tidak membingungkan. Boleh tulis semuanya". Pemangkasan pertama saya dibatalkan karena dikerjakan sebelum dijelaskan |
+| **Bahan liar, masakan, dan rumah teh** ([FOOD.md](FOOD.md)): 22 bahan, 52 masakan dalam enam keluarga, rumah teh Rosa sebagai tempat bersantai, satu tempat duduk tiap wilayah. Arahnya permintaan Ardy; isinya keputusan saya | Ardy, 25 Desember 2026: isi ditingkatkan lewat bahan liar dan jenis makanan seperti Stardew, dan ada kafe atau tempat bersantai. Diperiksa `docs/calc/food.js` |
+| *(keputusan saya, atas izin Ardy)* **Tujuh perbaikan sesudah audit, 25 Desember 2026:** suar pertama dan anak paus hari 18 dengan momen tiap minggu; hari dengan dua hal bagus; semua tujuan lewat ★ dan impian mulai hari 23; satu aturan pasar kenyang; satu godaan tiap lantai gua; dua belas orang ditulis dalam dulu dan kegiatan bersama +80; sepuluh pertemuan antarhal yang sudah ada | Ardy: "tolong audit dan review lagi. Terus setelah itu segera lakukan perbaikannya" |
 | **Pemain simulasi dibuat manusiawi**: seperti orang yang pernah main Stardew dan baru membuka game ini; masuk A0 bersama bangku animasi ([PLAN.md](PLAN.md), A0). AI yang bermain dengan melihat layar **ditolak** | Ardy, 24 Desember 2026: cara kedua "terlalu boros", cukup seolah manusia yang pernah main Stardew |
 | *(keputusan saya, atas izin Ardy)* **Puffhen dan kandang 350; harga sea pea tetap, hasil kebun ikut pasar kenyang; Cook satu porsi tambahan sehari, panen berkilau Grower dua kali lebih sering** ([ECONOMY.md](ECONOMY.md) 3) | Ardy, 24 Desember 2026: "putuskan yang terbaik paling masuk akal menurutmu". Dibangun di rilis A3, diperiksa dengan `node tests/play.js` |
 | **Jalan ke versi 1** ([ROADMAP.md](ROADMAP.md)): dua belas tahap A sampai L, titik tinjau terbesar di akhir musim semi, keputusan Ardy dipetakan ke tahap yang membutuhkannya | Ardy, 24 Desember 2026: rencana bertahap yang lengkap untuk AI sampai versi 1 |
@@ -142,7 +230,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 | Lemari sederhana dimajukan ke setelah rakit, dan hewan memakai aksesori kecil | Ardy ingin karakter dan hewannya bisa digayakan. Potongannya sudah ada dari warga |
 | Angin, ombak, peluit, album, dan duduk di haluan dimajukan dari 2b jadi satu rilis berlayar setelah rakit | Ardy ingin berlayar dinikmati karena berlayarnya sendiri |
 | Warung terapung di babak 3, kru dari penumpang, dan membangun kota sebagai tujuan uang jangka panjang | Ide Ardy. Setelah tahun pertama uang kehilangan tujuan. Syaratnya: seru, tidak membuat kewalahan, dan semuanya boleh diabaikan |
-| Kru digaji sekali seminggu. Gaji kurang menurunkan hati, dan dua minggu tanpa gaji membuatnya pulang sebentar | Permintaan Ardy: harus ada dinamikanya, tetapi sederhana |
+| *(diganti 25 Desember 2026: gaji diambil dari hasil kedai)* Kru digaji sekali seminggu. Gaji kurang menurunkan hati, dan dua minggu tanpa gaji membuatnya pulang sebentar | Permintaan Ardy: harus ada dinamikanya, tetapi sederhana |
 | Uang tidak boleh terlalu mudah, dan selalu ada yang bisa dibeli atau dinaikkan. Harga diukur dengan hari kerja | Aturan Ardy ([FARM.md](FARM.md) bagian 8) |
 | Enam mesin olahan, bukan tiga belas. Stoples cepat untuk yang murah, pemeras lambat untuk yang mahal | Ardy: yang penting seimbang. Tiap mesin paling baik untuk sesuatu |
 | Tujuh misi utama di minggu pertama, satu mekanisme tiap misi, dan percobaan pertama tidak bisa gagal | Permintaan Ardy: pemain harus terpandu. Ia sendiri tidak tahu cara memancing |
@@ -302,3 +390,27 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 | Karakter jadi kerangka bersendi, bukan lembar gambar | Gerakan halus, dan bisa dipakai semua tokoh |
 | Kepala tidak mengangguk tiap langkah. Badan sedikit condong saat berjalan | Mengangguk terlalu sering terasa tidak alami |
 | Canvas dan JavaScript biasa, tanpa mesin game | Ringan, langsung jalan di HP dan GitHub Pages |
+
+## A1: alat dan kartu barang (25 Desember 2026, diputuskan Claude)
+
+- **Alat punya baris sendiri, tidak memakan kotak tas.** Alatnya selalu dibawa, jadi menaruhnya di kotak hanya mengurangi tempat.
+- **Kartu barang membaca tabel game, bukan daftar tulisan tangan,** supaya tidak bisa salah menyebut tempat saat harga atau resep berubah.
+- **"Good for" hanya menyebut yang masih perlu** (bangunan belum jadi, halaman suar belum penuh) dan hadiah yang sudah pernah terlihat disukai, supaya tidak membocorkan kejutan.
+- **Ditunda:** gerak kecil pada benda yang bisa dikerjakan, dan halaman barang yang belum ditemukan.
+
+## A2: kalimat tugas (25 Desember 2026, diputuskan Claude)
+
+- **Kalimatnya disambung ke sapaan pertama,** bukan jendela baru, supaya tidak menambah satu ketukan.
+- **Tidak ada tas yang dipindah,** karena belum ada tas yang dijual. Aturannya berlaku saat tas itu dibuat.
+
+## A3: pasar dan harga (25 Desember 2026)
+
+- **Batas 12 berlaku untuk tanaman kebun saja** (lobak sampai pearlberry), bukan telur, custard, masakan, atau barang hanyut. Yang membuat satu jawaban terbaik hanya tanaman.
+- **"Panen berkilau Grower dua kali lebih sering" dibuat sebagai malam kedua** tiap tujuh hari. Game sudah melipatgandakan peluang berkilau untuk Grower, jadi melipatgandakan peluang lagi hampir tidak terasa (diputuskan Claude).
+- **Bak Grower yang berkilau memberi dua moondew.** Simulasi menunjukkan Grower masih paling rendah sesudah malam kedua.
+
+**A4, sentuhan di buritan (25 Desember 2026).** Kedua kotak membagi daerah sentuh tepat di tengah, paling sedikit 44 piksel layar, melebar ke luar, dan menang atas dinding rumah di belakangnya. Dua hal tetap didahulukan: bongkahan bangkai rakit yang benar-benar ada di bawah jari, dan joran Kakek selama belum diambil. Sesudah diambil, joran tidak menghalangi apa pun. Selama pemain berdiri di rakit, kotak surat tidak melebar, supaya bak di ujung rakit tidak tercuri. Tobi berdiri dan memaku sedikit lebih ke kiri, tidak lagi di belakang kotak surat.
+
+**A8, memancing tanpa menunggu bayangan (Ardy, 25 Desember 2026).** Cukup berdiri di dekat air, lalu pilihannya muncul. Diputuskan Claude: berlaku di seluruh geladak bawah, rakit, dan tepi dermaga; tandanya memudar sesudah empat detik supaya layar tetap tenang; bayangan tetap ada sebagai cara memilih ikan, bukan sebagai syarat.
+
+**Cara melapor ke Ardy (Ardy, 25 Desember 2026).** Ardy menegur: konteks tidak pernah diberikan, perubahan tidak dijelaskan, dampaknya tidak disebut, dan yang membingungkan tidak ditanyakan. Akibatnya Ardy tidak bisa memberi masukan yang tepat. Sejak ini tiap laporan memuat sebelumnya, sekarang, sebabnya, dan dampaknya; yang diputuskan sendiri ditandai; maksud yang bisa dibaca dua cara ditanyakan dulu; pertanyaan dijawab sebagai pertanyaan; yang dikerjakan hanya yang diminta. Aturannya di `AGENTS.md`, "The owner and the goal".

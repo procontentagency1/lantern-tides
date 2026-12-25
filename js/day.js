@@ -15,6 +15,7 @@ const DAY = (() => {
     COMMON,
     FRESH,
     FRESHER,
+    PLENTY,
     DISHES,
     REPAIR,
     COST,
@@ -27,7 +28,10 @@ const DAY = (() => {
     NODES,
   } = TABLES;
   const fullPrice = () => (host.beacon.whole('sea') ? FRESHER : FRESH);
-  const CRATE = 380; // ship-local x of the shipping crate
+  /* ship-local x of the two boxes at the stern, and the line a finger is split at */
+  const MAIL = 356,
+    CRATE = 424,
+    SPLIT = (MAIL + CRATE) / 2;
 
   /* ---------- state: everything here is saved ---------- */
   const fresh = () => ({
@@ -70,15 +74,16 @@ const DAY = (() => {
     state.inv[k] -= n;
     if (state.inv[k] <= 0) delete state.inv[k];
   };
-  /* what n of a thing bring together, at a price for one; and how many of this fish still go at the full price today */
-  const fresh5 = k => Math.max(0, fullPrice() - (state.day.sold?.[k] || 0)),
+  /* the market takes so much of one kind a day at the full price, fish and garden alike; the rest goes at half */
+  const limit = k => (ITEMS[k].fish ? fullPrice() : k in CROPS ? PLENTY : 0),
+    fresh5 = k => Math.max(0, limit(k) - (state.day.sold?.[k] || 0)),
     worthOf = (k, n, one = ITEMS[k].sell) => {
-      if (!ITEMS[k].fish) return one * n;
+      if (!limit(k)) return one * n;
       const full = Math.min(n, fresh5(k));
       return one * full + Math.round(one / 2) * (n - full);
     },
     freshness = k =>
-      !ITEMS[k].fish
+      !limit(k)
         ? ''
         : fresh5(k)
           ? ` · full price for ${fresh5(k)} more today, then half`
@@ -220,7 +225,7 @@ const DAY = (() => {
     host.hit('pull', wx, F.y + 2);
     if (!quick && host.HERO.doing === 'pick') gain(b.c, n, p.x + p.dir * 17, F.y - 18, 1, 0.6);
     else gain(b.c, n, wx, F.y - 20, 1);
-    if (b.m) gain('dew', 1, wx + 16, F.y - 34, 1);
+    if (b.m) gain('dew', host.beacon.on('grower') ? 2 : 1, wx + 16, F.y - 34, 1);
     const book = (state.harvest ??= {}),
       row = (book[b.c] ??= [0, 0]);
     row[0] += n;
@@ -357,13 +362,14 @@ const DAY = (() => {
       });
     show();
   }
-  /* L: rows of { k, n: how many, dim: not possible now, dot: new, art: another picture }; card(k) is the card; least: empty places are drawn up to here */
-  function shelf(name, L, card, least = 0) {
+  /* L: rows of { k, n: how many, dim: not possible now, dot: new, art: another picture }; card(k) is the card; least: empty places are drawn up to here;
+     under(k): what is told of it below the pictures, where there is room */
+  function shelf(name, L, card, least = 0, under) {
     const k = L.some(q => q.k === chosen[name]) ? chosen[name] : (L.find(q => !q.dim) || L[0])?.k;
-    return `<div class="shelf"><div class="slots">${L.map(
+    return `<div class="shelf${under ? ' pack' : ''}"><div class="slots">${L.map(
       q =>
         `<button data-a="pick ${q.k}" class="slot${q.k === k ? ' on' : ''}${q.dim ? ' dim' : ''}${q.belt ? ' belt' : ''}${q.held ? ' held' : ''}" aria-label="${q.name || ITEMS[q.k].n}">${q.art || icon(q.k, 36)}${q.n > 1 ? `<small>${q.n}</small>` : ''}${q.dot ? '<em></em>' : ''}</button>`,
-    ).join('')}${'<span class="slot"></span>'.repeat(Math.max(0, least - L.length))}</div>${k ? card(k) : ''}</div>`;
+    ).join('')}${'<span class="slot"></span>'.repeat(Math.max(0, least - L.length))}</div>${k ? card(k) : ''}${k && under ? `<div class="under">${under(k)}</div>` : ''}</div>`;
   }
   const about = (k, line, buttons = '', more = '', name, art) =>
     `<div class="about">${art || icon(k, 46)}<div><h3>${name || ITEMS[k].n}</h3><small>${line}</small></div>${more ? `<div class="needs">${more}</div>` : ''}${buttons ? `<div class="do">${buttons}</div>` : ''}</div>`;
@@ -381,6 +387,12 @@ const DAY = (() => {
       .replace(/^./, c => c.toUpperCase());
   };
 
+  /* where it is found and what it is good for (js/guide.js), without what the card beside it says already */
+  const known = k =>
+    GUIDE.card(k)
+      .replace(/<span>(Eating|Planting|Selling): [^<]*<\/span>/g, (_, w) => (w === 'Planting' ? `<span>${sowing(k)}</span>` : ''))
+      .replace('<p class="know"><b>Good for</b></p>', '');
+
   /* sixteen squares: the first eight are the belt (js/bag.js) */
   function bag() {
     const B = host.bag;
@@ -390,23 +402,24 @@ const DAY = (() => {
         const h = B.held(),
           front = B.belt(),
           L = B.squares();
-        return `<h2>Bag ${energyBar()}${coins(state.coins)}</h2>${shelf(
+        return `<h2>Bag ${L.length >= B.SQUARES ? '<small>full</small>' : ''}<div class="toolrow">${toolRow(32)}</div>${energyBar()}${coins(state.coins)}</h2>${shelf(
           'bag',
           L.map(q => ({ ...q, held: q.k === h, belt: front.includes(q.k) })),
           k =>
             about(
               k,
-              facts(k),
+              ITEMS[k].seed ? 'For an empty bed' : facts(k),
               btn('hold ' + k, k === h ? 'Put back' : 'Hold', false, !ITEMS[k].eat || state.energy >= ENERGY) +
                 (ITEMS[k].eat && state.energy < ENERGY ? btn('eat ' + k, 'Eat', false, true) : '') +
                 (front[0] === k ? '' : btn('front ' + k, 'To the front')),
             ),
           B.SQUARES,
-        )}${L.length >= B.SQUARES ? '<p>Every square is taken. What you leave lying waits for you.</p>' : ''}${
-          state.axe ? `<p class="tool">${icon('axe', 30)}Wren’s axe. He takes it out by himself, at a tree.</p>` : ''
-        }`;
+          known,
+        )}`;
       },
       (v, k) => {
+        if (v === 'tool') return (toolCard(k), true);
+        if (v === 'map') return (openPlace(+k), true);
         if (v === 'eat') swallow(k);
         if (v === 'front') B.first(k);
         if (v !== 'hold') return;
@@ -418,6 +431,29 @@ const DAY = (() => {
       },
     );
   }
+  /* the tools are not carried in squares: they stand left of the belt and in the title of the bag page, and each has a card (js/guide.js) */
+  const toolRow = z =>
+    GUIDE.tools()
+      .map(
+        k =>
+          `<button class="toolbtn" data-a="tool ${k}" data-tool="${k}" title="${GUIDE.TOOLS[k].n}" aria-label="${GUIDE.TOOLS[k].n}">${icon(k, z)}</button>`,
+      )
+      .join('');
+  function toolCard(k) {
+    const T = GUIDE.TOOLS[k],
+      next = T.next();
+    open(
+      `<h2>${T.n}</h2><div class="tool">${icon(k, 64)}<p>${T.line()}${next ? `<small>${next}</small>` : ''}</p></div><div class="do">${btn('back', 'Back to the bag')}${btn('show', 'Show me', false, true)}</div>`,
+      a => {
+        if (a === 'back') return bag();
+        const to = GUIDE.showMe(k);
+        if (typeof to === 'number') return openPlace(to);
+        host.closeModal();
+        if (to) host.toast(to, 4);
+      },
+    );
+  }
+  const openPlace = port => host.map(port);
   function swallow(k) {
     take(k);
     state.energy = Math.min(ENERGY, state.energy + ITEMS[k].eat);
@@ -609,7 +645,7 @@ const DAY = (() => {
         if (v === 'sell' || v === 'sellall') {
           const n = v === 'sell' ? 1 : has(k),
             c = worthOf(k, n, price(k));
-          if (ITEMS[k].fish) (state.day.sold ??= {})[k] = (state.day.sold[k] || 0) + n;
+          if (limit(k)) (state.day.sold ??= {})[k] = (state.day.sold[k] || 0) + n;
           take(k, n);
           state.coins += c;
           host.sound('coin');
@@ -683,7 +719,7 @@ const DAY = (() => {
           if (!all(DISHES[k])) return;
           for (const [i, n] of Object.entries(DISHES[k])) take(i, n);
           /* a Cook fills one bowl more, twice a day */
-          const more = host.beacon.on('cook') && (state.day.bowls || 0) < 2 && host.bag.room(k, 2) ? 1 : 0;
+          const more = host.beacon.on('cook') && (state.day.bowls || 0) < 1 && host.bag.room(k, 2) ? 1 : 0;
           if (more) state.day.bowls = (state.day.bowls || 0) + 1;
           gain(k, 1 + more, host.player.x, host.player.y - 120, 1);
           host.puff(host.player.x + 8, host.player.y - 86, 10);
@@ -771,7 +807,8 @@ const DAY = (() => {
       'Wonderful',
     );
   }
-  function today() {
+  /* what waits aboard: the beds and the tarp */
+  function chores() {
     const L = [],
       n = k => everyBed().filter(b => need(b) === k).length,
       pl = (c, s) => `${c} ${s}${c > 1 ? 's' : ''}`;
@@ -779,6 +816,10 @@ const DAY = (() => {
     if (n('pull')) L.push(`${pl(n('pull'), 'plant')} ready to harvest`);
     if (n('water')) L.push(`${pl(n('water'), 'plant')} to water`);
     if (n('sow') && seeds().length) L.push(`${pl(n('sow'), 'empty bed')} to plant`);
+    return L;
+  }
+  function today() {
+    const L = chores();
     if (host.board.fresh()) L.push('New notes on the board, on the square');
     if (stallOpen()) L.push('Salma’s stall is open');
     L.push('Something new is drifting by on the tide');
@@ -849,6 +890,7 @@ const DAY = (() => {
         ? `You have it all. See Tobi, ${host.where('tobi')}`
         : `Kitchen · driftwood ${Math.min(4, has('wood'))}/4 · scrap ${Math.min(2, has('scrap'))}/2 · coins ${Math.min(40, state.coins)}/40`;
     if (state.kitchen === 2) return 'Pull the tarp off the kitchen';
+    if (host.story.mail()) return 'There is post in your mailbox';
     /* learning to fish fills the day of waiting; later it never stands before the story */
     if (state.kitchen === 1 && host.fishing()) return host.fishing();
     if (state.kitchen === 1) return 'The kitchen is ready tomorrow. Sleep when you like';
@@ -898,8 +940,8 @@ const DAY = (() => {
     if (host.bird.soon()) L.push(host.bird.soon());
     if (host.contest.soon()) L.push(host.contest.soon());
     if (trios().length) L.push([GIANT.of, 'Three cauliflowers lean on each other. Leave them, and who knows']);
-    if (state.n % 7 === 0 && everyBed().some(b => ripe(b) || (b?.w && b.d === CROPS[b.c] - 1)))
-      L.push(['dew', 'Full moon tonight. What is ripe may shine in the morning']);
+    if (moonNight() && everyBed().some(b => ripe(b) || (b?.w && b.d === CROPS[b.c] - 1)))
+      L.push(['dew', `${state.n % 7 ? 'A bright moon' : 'Full moon'} tonight. What is ripe may shine in the morning`]);
     for (const b of everyBed())
       if (b && !ripe(b)) {
         if (b.q) {
@@ -952,13 +994,15 @@ const DAY = (() => {
     }
     return L;
   }
+  /* the moon that makes beds shine: the full one, every seventh night; a Grower knows a second one (js/beacon.js) */
+  const moonNight = () => state.n % 7 === 0 || (host.beacon.on('grower') && state.n % 7 === 3);
   function moonlight() {
     const L = everyBed().filter(b => ripe(b) && b.g == null);
     if (!L.length) return [];
     for (const b of L) if (Math.random() < MOONLIT * (host.beacon.on('grower') ? 2 : 1)) b.m = 1;
-    for (let i = host.beacon.on('grower') ? 2 : 1; L.filter(b => b.m).length < Math.min(i, L.length); )
+    for (let i = host.beacon.on('grower') ? 2 : 1; L.filter(b => b.m).length < Math.min(i, L.length);)
       L[(Math.random() * L.length) | 0].m = 1; // there is always one, for a Grower two
-    return [['dew', 'The moon was full, and something in the beds still shines']];
+    return [['dew', `The moon was ${state.n % 7 ? 'bright' : 'full'}, and something in the beds still shines`]];
   }
   function evening() {
     const g = Object.entries(state.day.got),
@@ -993,7 +1037,7 @@ const DAY = (() => {
         }
       }
     if (state.kitchen === 1) state.kitchen = 2;
-    if (state.n % 7 === 0) odd.push(...moonlight());
+    if (moonNight()) odd.push(...moonlight());
     state.n++;
     host.nightfall();
     state.got = [];
@@ -1030,11 +1074,11 @@ const DAY = (() => {
     );
   }
   function letter() {
-    const { name, boat } = state.me || {};
     state.seen.letter = 1;
+    POSTBAG.keep('helm');
     host.save();
     open(
-      `<h2>A letter on the helm</h2><p>“${name ? `Dear ${name}, the ${boat}` : 'She'} is yours now. The stove is cold, the lamps along the coast are dim, and I never did finish my logbook. There is a radish or two in the greenhouse that ought to be ripe. Start there. The rest of the sea can wait until you have eaten.”</p><p class="sig">Grandpa Wren</p>`,
+      `<h2>A letter on the helm</h2>${POSTBAG.LETTERS.helm.text()}<p class="sig">Grandpa Wren</p>`,
       null,
       'Step aboard',
     );
@@ -1048,7 +1092,7 @@ const DAY = (() => {
       host.fade(() => dawn(true));
     }
     if (tarp > 0) tarp = Math.max(0, tarp - dt / 0.9);
-    for (let i = drift.length; i--; ) {
+    for (let i = drift.length; i--;) {
       const o = drift[i];
       if (!o.st || !host.stillness()) o.t += dt;
       if (!o.st || o.t < 0) continue;
@@ -1260,6 +1304,17 @@ const DAY = (() => {
     y > host.DECK - 170 && Math.abs(x - STALL.x) < 80
       ? STALL.x
       : NODES.find(o => nodeUp(o) && Math.abs(o.x - x) < 26 && y > host.DECK - 60)?.x;
+  /* the nearest thirsty bed, on the raft or in the greenhouse, and the nearest thing adrift: for "Show me" (js/guide.js) */
+  function thirsty() {
+    const here = heroX();
+    const dry = F => F.beds.map((b, i) => b && !b.w && !ripe(b) && { x: F.x(i) + host.ship.x, y: F.y }).filter(Boolean);
+    const L = state.raft?.field && host.raft.whole() ? dry(host.raft.plot()) : [];
+    const room = host.ship.rooms.find(r => DECOR.isRoom(r.t) && DECOR.list(r).some(o => o.i === 'trough'));
+    if (room) L.push(...dry(house(room)));
+    return L.sort((a, b) => Math.abs(a.x - here) - Math.abs(b.x - here))[0];
+  }
+  const nearDrift = () =>
+    drift.filter(o => !o.st && Math.abs(o.x - heroX()) < 900).sort((a, b) => Math.abs(a.x - heroX()) - Math.abs(b.x - heroX()))[0];
   const doing = F => ({
     s: { pull: 'Harvest', water: 'Water the plants', sow: 'Plant seeds', '': 'All watered' }[first(F.beds)],
     f: () => work(F),
@@ -1314,6 +1369,10 @@ const DAY = (() => {
     work,
     reap,
     doing,
+    thirsty,
+    toolRow,
+    toolCard,
+    nearDrift,
     ripe,
     hook,
     near,
@@ -1363,6 +1422,7 @@ const DAY = (() => {
     trios,
     GIANT,
     today,
+    chores,
     dawn,
     sowing,
     chosen: name => chosen[name],
@@ -1383,8 +1443,11 @@ const DAY = (() => {
     YIELD,
     AGAIN,
     FRESH,
+    PLENTY,
     worthOf,
     CRATE,
+    MAIL,
+    SPLIT,
     STALL,
     stallOpen,
     NODES,

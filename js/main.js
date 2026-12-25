@@ -149,6 +149,7 @@ Promise.all(FIRST.map(loadPicture))
       lanes: () => [
         ...RAFT.lanes(),
         [helmX(), 36, 'helm'],
+        [DAY.MAIL, 30, 'mailbox'],
         [DAY.CRATE, 30, 'shipping crate'],
         ...ship.rooms
           .filter(r => !r.s && (ROOMS[r.t].door || r.t === 'ladder'))
@@ -202,6 +203,10 @@ Promise.all(FIRST.map(loadPicture))
       toast,
       openPanel,
       closeModal,
+      map: port => {
+        mapPick = port;
+        openMap();
+      },
       travel,
       save: saveGame,
       sound: SOUND.play,

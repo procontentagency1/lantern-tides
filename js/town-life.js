@@ -88,7 +88,7 @@ const ROUTINE = (() => {
     tobi: [
       { at: 6, hold: '', do: [stay('netloft')] },
       { at: 6.8, hold: 'hammer', do: [into('netloft', 2, 'hammer'), at(94, 1, 30)] },
-      { at: 7.8, hold: 'hammer', do: [at(336, 1, 24, 'hammer', [21, 17]), at(336, 1, 5, 'peer'), at(300, 1, 9)] },
+      { at: 7.8, hold: 'hammer', do: [at(272, 1, 24, 'hammer', [21, 17]), at(272, 1, 5, 'peer'), at(236, 1, 9)] },
       { at: 12, hold: 'hammer', do: [stay('netloft')] },
       {
         at: 12.8,

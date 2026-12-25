@@ -337,6 +337,7 @@ const FRIENDS = (() => {
     }
   }
   return {
+    name,
     WHO,
     SAYS,
     KEEPS,

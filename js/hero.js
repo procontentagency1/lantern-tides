@@ -1781,9 +1781,12 @@ const makeFigure = ART => {
           ]),
           t = (UP - ELBOW) / FORE + 0.06,
           m = e.map((v, n) => mix(a[n], v, ELBOW / UP));
-        q.j = P3(m.map((v, n) => mix(v, j[n], b)));
+        q.mid = m.map((v, n) => mix(v, j[n], b));
+        q.j = P3(q.mid);
         q.e = P3(e.map((v, n) => mix(v, mix(j[n], w[n], t), b)));
       }
+      q.raw = [a, e, h];
+      if (b > 0.01) q.raw[1] = q.mid;
       return q;
     });
     s.hands = A.map(q => [q.h[0] * size, -q.h[1] * size]); // across and up from his feet: tests ask whether a hand meets the thing
@@ -1793,9 +1796,19 @@ const makeFigure = ART => {
         const a = hipJ(i),
           sd = i ? 1 : -1,
           [k, f] = ik(a, [o[`a${i}f`], o[`a${i}l`], o[`a${i}u`]], THIGH, SHIN, [1, sd * mix(0.08, 0.27, s.wClimb), 0]);
-        return { i, a: P3(a), k: P3(k), F: P3(f), p: o[`a${i}p`] };
+        return { i, a: P3(a), k: P3(k), F: P3(f), p: o[`a${i}p`], raw: [a, k, f] };
       })
       .sort((a, b) => a.a[2] * 2 + a.F[2] - (b.a[2] * 2 + b.F[2]));
+    /* where the joints are, for the bench (tests/bench.js): arms and legs, left then right, in the body's own measure (forward, across, up),
+       and where the ball of each foot is seen */
+    const toe = q => {
+      const [f, l, u] = q.raw[2],
+        c = cos(q.p),
+        n = sin(q.p);
+      return { x: P3([f + 7 * c - 4 * n, l, u])[0] * size, u: u - 7 * n - 4 * c };
+    };
+    const legsIn = [0, 1].map(i => G.find(q => q.i === i));
+    s.rig = { arms: A.map(q => q.raw), legs: legsIn.map(q => q.raw), toes: legsIn.map(toe) };
     const pel = P3([o.hf, o.hl, o.hu]),
       nk = P3([sf, tilt * CHEST + o.hl, su + 3]),
       na = sp.b * 0.75 + o.neck,

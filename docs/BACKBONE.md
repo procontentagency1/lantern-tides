@@ -2,7 +2,7 @@
 
 Satu rencana utuh, 24 Desember 2026, ditulis atas permintaan Ardy dan dibandingkan langsung dengan Stardew. **Belum ada yang dibangun, dan harga di game belum berubah.** Tidak ada yang dibangun sebelum Ardy bilang mulai.
 
-Tandanya: ✅ sudah ada di game · 🔨 rencana · ❓ menunggu keputusan Ardy. Lembar rilisnya di [PLAN.md](PLAN.md), "2b2". Hitungannya: `node docs/calc/backbone.js`. Isi musim pertama, enam cara hidup, dan impian pemain ada di [VARIETY.md](VARIETY.md).
+Tandanya: ✅ sudah ada di game · 🔨 rencana · ❓ menunggu keputusan Ardy. Lembar rilisnya di [PLAN.md](PLAN.md), "2b2". Hitungannya: `node docs/calc/backbone.js`. Isi musim pertama, empat cara hidup, dan impian pemain ada di [VARIETY.md](VARIETY.md).
 
 ## 1. Intinya dalam satu menit
 
@@ -44,30 +44,100 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 **Tiga aturannya:**
 1. **Paling banyak satu hal besar tiap dua hari.** Hal besar artinya sesuatu yang harus dipelajari cara pakainya.
 2. **Hari festival hanya festival.**
-3. **Hal kecil tidak dihitung** (resep, ikan, sudut peta, tingkat baru bangunan yang sudah dikenal). Pemain yang memilih kapan, seperti membeli kandang di Stardew. Hari di tabel adalah kapan game **menyodorkannya**; yang punya uang boleh membeli lebih awal.
+3. **Hal kecil tidak dihitung** (resep, ikan, sudut peta, tingkat baru bangunan yang sudah dikenal). Pemain yang memilih kapan, seperti membeli kandang di Stardew. Hari di tabel adalah kapan game **menyodorkannya**, dan tidak pernah menguncinya (Ardy, 25 Desember 2026).
+
+**Apa yang membuka tiap hal, sebagai ganti nomor harinya.** Berlaku juga untuk tabel musim panas di bawah. Undangannya tetap datang satu per satu menurut hari; barangnya sudah bisa dibeli sebelum itu.
+
+| Hal | Diundang | Terbuka begitu |
+|---|---|---|
+| Penyiram lebar | hari 6 | Rakit Kakek utuh |
+| Kincir 1 | hari 8 | Rakit Kakek utuh, bahannya ada |
+| Puffhen | hari 10 | Rakit Kakek utuh, bahannya ada |
+| Tali kelp dan kerang | hari 11 | Rakit Kakek utuh |
+| Kapak tembaga, beliung | hari 12 dan 17 | Uang dan tembaga; beliung sesudah kapak tembaga. **Beliung membuka gua** |
+| Stoples | hari 13 | Hadiah Rosa di malam teh. Yang tidak datang: sesudah satu hati dengan Rosa |
+| Kapal lebih panjang | hari 15 | Uang dan 12 good log |
+| Kartu jalan | hari 14 | Tiga tempat terisi di halaman suar yang baru. Hari 14 tetap membukanya untuk yang belum sampai |
+| Kincir 2 | hari 11 di mainan, sekitar 20 di hitungan | Kincir 1 sudah menyiram satu panen |
+| Suar pertama | hari 18 | Malam sesudah tiga halaman penuh. Kalau malam itu festival, malam berikutnya |
+| Lambung | hari 20 | Kapal lebih panjang |
+| Meja lipat | hari 24 | Dua halaman suar penuh: kota mempercayaimu berdagang |
+| Kambing, siput, kelinci | hari 28, 43, 48 | Rumah hewan tingkat sebelumnya. Panci sabun dan alat tenun terbuka bersama hewannya |
+| Gubuk dan ruangan custom | hari 31 | Gubuk: rakit utuh. Kabin dan bilik: lambung |
+| Ruang laut | sekitar hari 46 | Lambung, dan sudah pernah menyelam |
+| Turbo | hari 38 | Refit Tembaga |
+| Tingkat 3 sampai 5 | – | Bahannya: tembaga dan batu, besi, lalu perak dari The Deep |
+| Kincir Raya | sekitar hari 106 | Kincir 5 dan akhir cerita |
+
+**Bram menjual besi sesudah suar kedua, perak dan permata sesudah suar ketiga.** Tanpa ini pemain yang mengejar satu bangunan sudah punya tingkat 5 di hari 36 ([ECONOMY.md](ECONOMY.md) 7). Dari gua dan The Deep boleh lebih cepat.
 
 | Hari | Yang baru | Besar? |
 |---|---|---|
 | 1–7 | Kebun, dapur, rakit Kakek, kapak (hari 4), bangkai perahu (bagian 3 dan 10) | Ya, dikenalkan pelan-pelan oleh cerita |
-| 8 | **Kincir** | Ya |
-| 9 | Hujan pertama: mengisi tong yang baru dipasang | Tidak |
+| 8 | **Kincir** dengan satu tong dan tiga talang: mengurus tiga bak, sisanya masih disiram tangan | Ya |
+| 9 | Hujan pertama: mengisi tong yang baru dipasang. Rosa memanggilmu berteduh, dan **rumah teh** terbuka ([FOOD.md](FOOD.md) 4) | Tidak |
 | 10 | **Puffhen.** Ini juga rumah hewan tingkat 1; dulu tertulis dua kali dengan hari berbeda | Ya |
-| 11 | Lomba mancing | Tidak, memancing sudah dikenal |
+| 11 | Lomba mancing. **Tali kelp dan kerang** bisa digantung di bawah rakit | Tidak, memancing sudah dikenal, dan talinya cukup ditarik |
 | 12 | **Kapak tembaga** | Ya |
-| 13 | Angin pertama | Tidak |
+| 13 | Angin pertama. Malam teh pertama, dan Rosa memberi **stoples selai** ([SYSTEMS.md](SYSTEMS.md) 7) | Tidak, cara pakainya sama dengan pengaduk hari 10 |
 | 14 | Flower Festival saja | Festival |
 | 15 | **Kapal lebih panjang, lalu berlayar ke Breakwater.** Satu momen | Ya |
+| 16 | Hari tenang. Beacon Guild menawarkan **kartu jalan**, boleh ditunda | Tidak |
 | 17 | **Gua** | Ya |
+| 18 | **Suar pertama menyala di malam hari, dan anak paus muncul di teluk Hush** ([DESIGN.md](DESIGN.md) 8). Perkiraan untuk pemain biasa: malam sesudah tiga halaman penuh | Tidak, ini cerita |
 | 19 | Kite Day saja | Festival |
 | 20 | **Lambung** | Ya |
 | 21 | Moon Market, lalu malamnya musim berganti | Tidak |
-| Musim panas hari 1 (22) | Dunia berganti warna. Tidak ada pelajaran baru | – |
-| Musim panas hari 3 (24) | **Kedai** | Ya |
 
+- **Suar pertama mengikuti pemain.** Ia menyala di malam sesudah halaman ketiga selesai, juga kalau itu sebelum hari 18.
+- **Cerita dan kisah orang** tidak dihitung hal besar. Iramanya per minggu di [STORY.md](STORY.md) 5b, dan enam kisah orang musim semi mulai minggu kedua ([SYSTEMS.md](SYSTEMS.md) 3).
+- **Bintang mutu** terlihat sejak panen pertama ([SYSTEMS.md](SYSTEMS.md) 5b). Hal kecil: penyuka Stardew sudah mengenalnya.
 - **Kabut pertama** pindah ke musim panas ([SEASONS.md](SEASONS.md) 3).
 - **Hal besar di hari 8 sampai 21: enam**, dulu sekitar sepuluh, dengan empat hari berisi dua hal sekaligus.
 - Kenapa: Stardew di musim semi pertama hanya menyodorkan pancing (hari 2), tambang (hari 5), dan dua festival; sisanya pemain yang memilih ([CLARITY.md](CLARITY.md) 3.1).
 - Hari-harinya masih tebakan sampai dimainkan.
+
+### Musim panas pertama, hari 22 sampai 42
+
+**Disetujui Ardy, 25 Desember 2026.** Musim semi belajar rumah; musim panas punya satu pertanyaan: *seberapa jauh aku berani pergi?* Ini garis besarnya. Harga, kalimat, resep, dan jenis ikan dibuat saat tahap G dikerjakan ([ROADMAP.md](ROADMAP.md) 2).
+
+| Hari | Yang baru | Besar? |
+|---|---|---|
+| 22 | Dunia berganti warna, benih baru, anak paus menirukan peluit kapalmu | Tidak |
+| 23 | Memilih impian ([VARIETY.md](VARIETY.md) 4) | Tidak |
+| 24 | **Kedai**, mulai dari meja lipat ([SYSTEMS.md](SYSTEMS.md) 7b) | Ya |
+| 26 | **Menyelam** di karang dangkal mulut pelabuhan ([SEA.md](SEA.md) 3) | Ya |
+| 28 | Moon Market. Surut terjauh: bengkel lama Kakek terlihat di bawah dermaga, dan di dalamnya lima belas ikat kayu untuk satu nama ([STORY.md](STORY.md) 4) | Tidak |
+| 29 | **Fernwick.** Nell minta diantar pulang. Ada yang bilang Kakek meninggalkan keluarganya, dan rumah kosong itu ternyata rumahmu dulu | Ya |
+| 30 | Museum Edda. Penyuka Stardew sudah paham gunanya | Tidak |
+| 31 | **Ruangan custom** ([BUILDINGS.md](BUILDINGS.md) 2) | Ya |
+| 32 | Lomba mancing | Tidak |
+| 33 | Kabut pertama, dan pulau yang hanya muncul hari itu | Tidak |
+| 35 | Painted Boats saja | Festival |
+| 36 | Badai pertama. Berkumpul di rumah teh; besoknya pantai penuh barang hanyut | Tidak |
+| 38 | **Turbo**, bersama Refit Tembaga | Ya |
+| 40 | Lanternfish Night saja | Festival |
+| 41 | Suar Fernwick menyala, dan pertanyaan tentang Kakek mulai terjawab | Tidak, ini cerita |
+| 42 | Moon Market, lalu malamnya musim gugur | Tidak |
+
+- **Hari yang tidak disebut sengaja kosong,** untuk kebun, kedai, dan rencana pemain sendiri.
+- **Lima hal besar.** Minggu kedua paling padat; kalau terasa ramai saat dimainkan, ruangan custom yang pertama digeser.
+- **Turbo dan suar mengikuti pemain,** jadi tidak ada yang terlewat. Fernwick boleh dikunjungi lebih awal; hari 29 adalah kapan game mengajaknya.
+- Hari-harinya masih tebakan sampai dimainkan.
+
+### Sesudah musim semi: kapan tiap hal muncul
+
+*(disetujui Ardy, 25 Desember 2026)* **Yang membuat kewalahan adalah banyak hal yang datang bersamaan, bukan banyaknya isi.** Jadi isinya tetap kaya, dan waktunya yang diatur. Satu hal pada satu waktu.
+
+| Kapan | Yang baru | Yang sudah dikenal, naik |
+|---|---|---|
+| **Musim semi** | Kebun, rumah, memancing, orang, gua | – |
+| **Musim panas** | Hari demi harinya di atas: impian, kedai, menyelam, Fernwick, museum, ruangan custom, Turbo. Juga Crafting, penyu dan anak bebek | Dapur, kebun, rakit kedua |
+| **Musim gugur** | Kuburan kapal, barang rusak, cincin, Exploring, landak | Kedai 3, gua lantai 11 sampai 20, bangunan tingkat 3 |
+| **Musim dingin** | Teacup dan torpedo, The Deep, Tidefolk, kelinci | Rumah kaca, bengkel, orang |
+| **Tahun kedua** | Pegawai, cabang kedai dan impian rumah lain ([ECONOMY.md](ECONOMY.md) 5) | Bangunan tingkat 4 dan 5, keahlian tingkat tinggi |
+
+**Empat kesamaan, supaya yang banyak tetap mudah:** semua alat dan senjata naik di Bram · semua yang menempel di rumah naik di Tobi · makhluk sekeluarga bergerak mirip · hanya satu tujuan yang tampil di layar.
 
 ## 3. Tiga putaran pertama 🔨
 
@@ -329,7 +399,7 @@ Semua angka ini penilaian, bukan pengukuran. Kolom ketiga baru terbukti setelah 
 
 **Tes:** tiap alat terlihat dan bisa dijelaskan · "Show me" menunjuk benda yang benar · tiap bahan pokok punya tiga guna · kartu tidak pernah menyebut tempat yang salah · yang menolak selalu menyebut jawabannya · simpanan lama terbuka, penyiram lebar dan pancing Pell menjadi tingkat 2 · `node tests/play.js` sebelum dan sesudah.
 
-**Tidak termasuk:** senjata, cincin, alat tingkat 4 dan 5, cangkul, sabit, kayu ketiga, warung, kru, kapal selam.
+**Tidak termasuk:** senjata, cincin, alat tingkat 4 dan 5, cangkul, sabit, kayu ketiga, kedai, pegawai, kapal selam. Waktunya ada di bagian 2.
 
 ## 13. Menunggu keputusan Ardy ❓
 

@@ -114,6 +114,33 @@ STAGE.sheet('mist', {
   drift: (p, V) => (V.t - p.t) * 8,
   paint: (c, L, U, R) => AIR.drawMist(c, L, R),
 });
+/* While he is aboard, everything on land steps back: a veil of sky lies over the houses, the trees, and what stands on the quay, so that the boat and
+   what can be used on it are read first. The people keep their colours, for they can be spoken to. Ashore the veil lifts, in half a second */
+const VEIL = [196, 222, 232, 0.22];
+let veil = 1; // 0 ashore, 1 aboard
+function liftVeil(dt) {
+  const to = player.on === 'land' ? 0 : 1;
+  veil = calm ? to : clamp(veil + Math.sign(to - veil) * dt * 2, 0, 1);
+}
+const veilStep = () => (GLASS ? '' : ' ' + Math.ceil(veil * 5)), // without a card a sheet is painted again for it, five times in all
+  veiled = f => (c, L, U, R, B) => {
+    const a = VEIL[3] * smooth(GLASS ? veil : Math.ceil(veil * 5) / 5);
+    if (c.glass) {
+      c.veil = a > 0.002 ? [...VEIL.slice(0, 3), 255 * a] : null;
+      f(c, L, U, R, B);
+      c.veil = null;
+      return;
+    }
+    f(c, L, U, R, B);
+    if (!a) return;
+    c.save();
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.globalCompositeOperation = 'source-atop';
+    c.globalAlpha = a;
+    c.fillStyle = `rgb(${VEIL.slice(0, 3)})`;
+    c.fillRect(0, 0, c.canvas.width, c.canvas.height);
+    c.restore();
+  };
 const inSight = V => PORTS.map(TOWN.ends).filter(([a, b]) => a < V.R + 0.3 * V.w && b > V.L - 0.3 * V.w);
 STAGE.sheet('land', {
   flat: true,
@@ -132,12 +159,13 @@ STAGE.sheet('land', {
       }
     );
   },
-  paint(c, L, U, R) {
+  key: veilStep,
+  paint: veiled((c, L, U, R) => {
     for (const q of PORTS) {
       const [a, b] = TOWN.ends(q);
       if (a < R && b > L) TOWN.drawPort(c, q, L, R);
     }
-  },
+  }),
 });
 
 /* what stands on the quay: behind the boat, whose sheets come later */
@@ -162,10 +190,11 @@ STAGE.sheet('quay', {
     CONTEST.here() +
     SHELLS.low() +
     SHELLS.built() +
-    !!MOLE.kite,
+    !!MOLE.kite +
+    veilStep(),
   every: 0.066,
   always: () => ISLE.near() && ISLE.moving(),
-  paint(c, L, U, R) {
+  paint: veiled((c, L, U, R) => {
     TOWN.draw(c, L, R, time);
     ISLE.draw(c, L, R, time);
     SHELLS.draw(c, L, R, time);
@@ -174,7 +203,7 @@ STAGE.sheet('quay', {
     MARKET.draw(c, L, R, time);
     PARK.draw(c, L, R, time);
     DAY.drawLand(c, L, R, time);
-  },
+  }),
 });
 /* inside a house in town (js/indoors.js) the room covers everything outside; the dark round it is painted with it */
 STAGE.sheet('indoors', {
@@ -197,7 +226,8 @@ STAGE.sheet('windbells', {
   where: V => (INDOORS.now() || V.R < 680 || V.L > 860 ? null : { x0: 684, y0: 354, x1: 856, y1: 440, dx: 0, dy: 0 }),
   always: () => LEAP.moving(),
   every: 0.05,
-  paint: c => LEAP.drawBells(c),
+  key: veilStep,
+  paint: veiled(c => LEAP.drawBells(c)),
 });
 STAGE.sheet('fountain', {
   flat: true,
@@ -210,7 +240,8 @@ STAGE.sheet('fountain', {
     return V.L < x + 70 && V.R > x - 70 ? { x0: x - 62, y0: y - 122, x1: x + 62, y1: y + 6, dx: x, dy: y } : null;
   },
   every: 0.05,
-  paint: c => PARK.drawFountain(c, time),
+  key: veilStep,
+  paint: veiled(c => PARK.drawFountain(c, time)),
 });
 for (const [i, q] of PARK.SWINGS.entries())
   STAGE.sheet('swing-' + i, {
@@ -220,7 +251,7 @@ for (const [i, q] of PARK.SWINGS.entries())
     margin: 0.2,
     where: V => (q.who || q.a) && V.L < q.x + 130 && V.R > q.x - 130 ? { x0: q.x - 120, y0: q.top - 4, x1: q.x + 120, y1: DECK, dx: q.x, dy: DECK } : null, // prettier-ignore
     always: () => true,
-    paint: c => SWING.draw(c, q),
+    paint: veiled(c => SWING.draw(c, q)),
   });
 
 /* everyone on the quay, each on a sheet of his own like the hero, painted more often while he moves */
@@ -353,6 +384,19 @@ STAGE.sheet('boat', {
   where: () => boatAt(SHIP_PIC_Y, KEEL + 6),
   key: () => shipKey(),
   paint: c => (c.glass ? drawShip(c) : cacheShip(c)),
+});
+/* the mailbox and the chest at the stern, before the wall and behind the hero */
+STAGE.sheet('boxes', {
+  flat: true,
+  whole: true,
+  small: true,
+  res: () => fineness(),
+  where: () => shipBox(...PORCH.box()),
+  key: () => fineness() + PORCH.goods().join() + PORCH.letters,
+  always: () => PORCH.moving(),
+  every: 0.5,
+  drift: (p, V) => (PORCH.flies() ? (V.t - p.t) / 0.06 : 0), // the flag in the wind
+  paint: aboard(c => PORCH.draw(c)),
 });
 STAGE.sheet('ondeck', {
   flat: true,
@@ -1022,7 +1066,7 @@ function paintLight(c, L, U, R, B) {
   aboard = false;
   for (const [x, y, r, a] of WILD.lights()) lamp(x, y, r, n * a);
   aboard = aboat;
-  if (aboat) lamp(bx + 399, 493 + by, 70, n); // by the stairs at the stern
+  if (aboat) lamp(bx + 399, 493 + by, 130, n); // by the stairs at the stern
   for (const r of ship.rooms)
     if (r.a < 1) {
       const q = DECOR.frame(r);
@@ -1255,6 +1299,7 @@ function signsNow(V) {
       FEEL.flights.length > 0 ||
       FRIENDS.rising.length > 0 ||
       FRIENDS.calls() ||
+      !!GUIDE.point ||
       fade > 0;
   if (!sign) {
     actionChip = null;
@@ -1277,7 +1322,7 @@ function signsNow(V) {
     way,
     words,
     band:
-      arranging || FEEL.flights.length || FRIENDS.rising.length || FRIENDS.calls() || fade > 0
+      arranging || FEEL.flights.length || FRIENDS.rising.length || FRIENDS.calls() || GUIDE.point || fade > 0
         ? [-FAR, FAR]
         : [Math.min(...Y), Math.max(...Y)],
     busy: !!busy,
@@ -1308,6 +1353,7 @@ function paintSigns(c, L, U, R, B) {
     if (signs.label) actionChip = drawLabel(signs.label);
     if (signs.way) drawLabel(signs.way);
     if (signs.words) drawSpeech(signs.words);
+    GUIDE.draw(c, L, U, R, B, signSize());
   }
   if (fade > 0) {
     c.globalAlpha = Math.min(1, fade);

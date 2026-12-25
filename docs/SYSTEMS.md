@@ -36,7 +36,7 @@ Nilai 0–10 dibanding Stardew. Ini penilaian saya dari membaca rancangan dan ko
 
 ## 2. Cerita: tiga minggu pertama
 
-Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah adalah **satu pertanyaan kecil hampir tiap hari** sebelum anak paus muncul.
+Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. **Ceritanya yang utuh ada di [STORY.md](STORY.md).** Yang ditambah adalah **satu pertanyaan kecil hampir tiap hari** sebelum anak paus muncul.
 
 | Hari | Yang terjadi | Pertanyaan yang tertinggal |
 |---|---|---|
@@ -47,12 +47,12 @@ Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. Yang ditambah ada
 | **5** | Warung Salma. Rumor: ada yang bernyanyi di bawah tebing Breakwater | Siapa yang bernyanyi? |
 | **6** | Setengah peta lagi di kolam pasang surut Shell Islet, dan di sebelahnya **Pip**, dengan lentera yang padam. Petanya menunjuk Breakwater | Apa yang disembunyikan Kakek? |
 | **7** | Pasar bulan purnama. Malamnya lentera Pip berkedip, dan **dari laut ada cahaya yang membalas** | Pip mengenalnya? |
-| **8–10** | Berkenalan dengan Pell | |
-| **9** | Puffhen pertama, dibeli dari Mira dengan harga kenalan | |
+| **8–15** | Berkenalan dengan Pell | |
+| **10** | Puffhen pertama, dibeli dari Mira dengan harga kenalan | |
 | **14** | Flower Festival | |
-| **15–20** | Tiga halaman selesai, suar menyala, dan anak paus muncul membawa pesan Kakek | Kenapa Kakek menitipkannya padaku? |
+| **18** | Tiga halaman selesai, suar menyala, dan anak paus muncul membawa pesan Kakek. Harinya mengikuti pemain ([BACKBONE.md](BACKBONE.md) 2) | *"I know how that is."* Kenapa Kakek tahu rasanya? |
 
-**Aturan:** pertanyaan dijawab dalam tujuh hari, lalu diganti pertanyaan lain. Tidak ada tanggal yang menghukum. Kalau pemain lambat, urutannya tetap dan harinya bergeser.
+**Aturan:** pertanyaan kecil dijawab dalam tujuh hari, lalu diganti pertanyaan lain. **Tiga pertanyaan besar boleh lama,** asal mendapat satu petunjuk baru tiap babak ([STORY.md](STORY.md) 5b): siapa yang menjawab dari laut, kenapa Kakek tidak pernah datang, dan kenapa semua lampu padam. Tidak ada tanggal yang menghukum. Kalau pemain lambat, urutannya tetap dan harinya bergeser.
 
 ### Pelajaran dari Kakek: tujuh misi utama di minggu pertama
 
@@ -66,7 +66,7 @@ Permintaan Ardy, 23 Desember 2026: misi utama dan acara di awal mengenalkan meka
 | **4** | Ambil kapak di Gullrest | Menebang, tas | Menebang, mencari jamur | Tinggal beberapa kayu lagi |
 | **5** | Panen pertama, rakit jadi, tanam delapan bak | Rakit dan ladang | Warung Salma malamnya | Ada yang bernyanyi di bawah tebing |
 | **6** | Cari setengah peta di Shell Islet, bertemu Pip | Menjelajah, memungut | Menyiram ladang. Hari yang lebih tenang | Petanya menunjuk Breakwater |
-| **7** | Jual hasil di pasar bulan purnama | Peti kirim, harga, menabung | Memilih impian pertama | Cahaya dari laut membalas Pip |
+| **7** | Jual hasil di pasar bulan purnama | Peti kirim, harga, menabung | Berkeliling pasar | Cahaya dari laut membalas Pip |
 
 **Hari ke-5 sengaja jadi puncak kecil.** Yang wajib satu per hari; yang ditambah hanya kesibukan bebas. Berlayar boleh sejak hari pertama, tetapi tidak diwajibkan.
 
@@ -78,11 +78,11 @@ Permintaan Ardy, 23 Desember 2026: misi utama dan acara di awal mengenalkan meka
 |---|---|---|
 | **Hari ini** ★ | Tangkap ikan pertama | 5–10 menit |
 | **Minggu ini** | Berkenalan dengan semua warga, perbaiki rakit | Hari 5–7 |
-| **Musim ini** | Nyalakan suar Breakwater, yang gelap di kejauhan | Hari 15–20 |
+| **Musim ini** | Nyalakan suar Breakwater, yang gelap di kejauhan | Sekitar hari 18 |
 
 **Misi sampingan dilipat** (permintaan Ardy): layar utama hanya ★, dan ketukan membuka atau menyembunyikan sisanya ([UI.md](UI.md)). Misinya datang dari orang, surat, atau barang Kakek, bukan dari menu.
 
-Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), Flower Festival (14), suar pertama (15–20).
+Sesudahnya harinya mengikuti satu kalender di [BACKBONE.md](BACKBONE.md) 2.
 
 **Aturannya:**
 1. **Satu hal baru tiap misi**, dan langsung dilakukan, bukan dibaca. Paling banyak satu kalimat tiap langkah.
@@ -111,27 +111,91 @@ Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), 
 3. Papan permintaan hanya meminta barang yang **sudah pernah kamu dapat**, dan bayarnya sekitar 1,5 kali harga jual ditambah kedekatan.
 4. Permintaan yang lewat hilang tanpa hukuman dan tanpa kalimat kecewa.
 5. Paling banyak tiga hal di "Today", dan satu ★ *(tetap)*.
+6. **Satu pintu untuk semua tujuan** ([RULES.md](RULES.md) E4): hanya ★ yang pernah mengumumkan sesuatu. Yang lain menunggu di Logbook tanpa tanda.
+7. **Tiap misi punya benang** ([RULES.md](RULES.md) E5): ia meninggalkan satu hal yang muncul lagi di misi atau adegan lain. Benangnya boleh kecil, dan melewatkannya tidak pernah menghentikan cerita.
 
-### Dua belas kisah orang untuk musim pertama
+### Bagaimana lima jenis itu saling menyambung
 
-| Tokoh | Judul | Yang dilakukan | Yang tertinggal di dunia |
+| Jenis | Dulu | Sekarang |
+|---|---|---|
+| **Halaman Logbook** | Daftar barang | Barang, satu bagian kota yang pulih, **dan satu kenangan Kakek** ([STORY.md](STORY.md) 5c) |
+| **Kisah orang** | Selesai sendiri-sendiri | Satu benang ke cerita utama, dan satu kursi di akhir (tabel di bawah) |
+| **Papan permintaan** | Bawakan barang, dapat koin | Tetap ringan, tetapi **sekitar satu dari lima adalah surat yang bersambung**: tiga surat pendek dari orang yang sama, dan yang ketiga memperlihatkan hasilnya. Contoh: Rosa meminta kelp, lalu cangkir kecil, lalu *"Come at four. It is Otto's birthday. He thinks nobody knows."* |
+| **Pesanan besar** | Tantangan mingguan | Pilihannya selalu **satu dari rumah dan satu dari wilayah suar berikutnya**, dan barangnya terlihat dipakai di sana |
+| **Catatan rahasia** | Temuan lepas | Dua puluh catatan dibagi empat tiap babak, membicarakan hal yang sama dengan kenangan halamannya. Sepuluh legenda tetap bebas |
+
+### Halaman Questions: "tadi ceritanya sampai mana?"
+
+Halaman ini sudah ada di Logbook ✅. Sekarang ia daftar pertanyaan yang makin panjang. Orang yang bermain sepuluh menit sehari lupa. Jadi bentuknya menjadi **tiga baris yang tidak pernah bertambah: The house · The sea · The family.** Tiap baris hanya memuat tiga hal:
+
+> **The sea** · *Who answered Pip's lantern?*
+> Last: wet footprints at Hush, too small for yours.
+> Look: when the fog comes in.
+
+- **Last** adalah petunjuk terakhir, **Look** adalah tempat atau saat berikutnya, bukan jawabannya. Yang sudah terjawab dilipat di bawah dan bisa dibaca ulang.
+- **The family** baru muncul bersama kartu pertama dari Ibu.
+- **Kalau ★ memang cerita,** kalimatnya sama dengan baris Look, jadi tidak ada dua petunjuk yang berbeda.
+- **Dibanding Stardew:** di sana jurnalnya menyebut tugas, dan cerita kakek tidak punya halaman. Di sini satu ketukan menjawab "sampai mana".
+
+### Kapan tiap jenis tujuan muncul
+
+Stardew juga punya banyak tujuan, tetapi datangnya bergiliran. Supaya tidak semuanya mengetuk di minggu pertama:
+
+| Tujuan | Mulai | Muncul di | Sebelum itu |
 |---|---|---|---|
-| **Marisol** | The Empty Shelf | Satu rak selalu kosong. Tanyai tiga orang apa yang dulu ada di sana, lalu pilih sendiri isinya | Pilihanmu terpajang di toko |
-| | Minding the Shop | Jaga toko satu pagi. Tiga pembeli hanya memberi petunjuk, kamu menebak barangnya | Kamu boleh mengambil barang sebelum toko buka |
-| **Tobi** | Rusty Knows | Kotak perkakas hilang. Ikuti Rusty mengendus sampai Gullrest, lalu gali | Rusty menyambutmu tiap hari |
-| | The Unpaid Bill | Tagihan lama Kakek terselip di buku. Katakan sekarang atau simpan dulu | Tobi akhirnya naik ke kapal |
-| **Salma** | A Taste From Home | Menebak resep dari tiga petunjuk rasa. Setiap percobaan bisa dimakan | Resep baru, namanya dari kamu |
-| | Nine Chairs | Atur siapa duduk di samping siapa pada satu malam | Bangku panjang di warung |
-| **Kiki dan Bas** | Round the Buoy | Balap perahu kecil, tanpa batas waktu | Catatan waktu di tiang dermaga |
-| | The Sticker Thief | Stiker Bas hilang satu per satu. Pelakunya Pip | Stiker di cangkang Pip |
-| **Pell** | Keeper's Night | Menjaga lampu sampai tengah malam: minyak, sumbu, kaca | Kunci menara. Dari atas, peta lebih terbuka |
-| | The One That Got Away | Memancing ikan yang sama dengan cerita Pell, yang makin lama makin besar | Fotonya di dinding Pell |
-| **Mira** | Quiet Feet | Mendekati hewan yang takut: jalan pelan, berhenti, duduk | Hewan itu tinggal di halaman Mira |
-| | The Right Home | Tiga hewan, tiga keluarga. Cocokkan dari sifatnya | Hewannya terlihat di rumah barunya |
+| **Pelajaran Kakek** | Hari 1 | ★ | – |
+| **Halaman suar** | Hari 1 ✅ | ★, kalau pemain memilihnya | – |
+| **Papan permintaan** | Sekitar hari 4 | Papan di dermaga saja | Papannya kosong |
+| **Kisah orang** | Minggu kedua, satu berjalan sekaligus, sekitar dua seminggu | Orangnya sendiri | Mereka hanya mengobrol |
+| **Kartu jalan** | Sesudah tiga tempat terisi di halaman suar yang baru, paling lambat hari 14 | Beacon Guild | Pintunya terkunci, dengan jam buka |
+| **Pesanan besar** | Musim panas | Papan di dermaga | Tidak ditulis di mana pun |
+| **Impian** | **Hari 23**, musim panas hari kedua | Halaman pertama Logbook | Halamannya kosong. Yang membukanya sendiri boleh mengisi lebih awal |
+
+**Ujinya:** kapan pun ditanya, pemain bisa menjawab "sekarang aku sedang mengerjakan apa?" dengan satu kalimat.
+
+### Dua belas kisah orang: enam di musim semi, enam di musim panas
+
+Dulu dua belas untuk musim pertama, padahal hanya satu yang boleh berjalan sekaligus dan mulainya minggu kedua. Itu satu kisah baru tiap hari. **Isinya tidak berkurang, waktunya dibagi** (25 Desember 2026).
+
+**Tiap kisah meninggalkan dua hal:** satu perubahan di dunia, dan satu benang ke cerita utama ([STORY.md](STORY.md)). Pemain tidak diberi tahu bahwa itu benang; ia menyadarinya nanti.
+
+| Musim | Tokoh | Judul | Yang dilakukan | Yang tertinggal di dunia | Benangnya |
+|---|---|---|---|---|---|
+| **Semi** | **Marisol** | The Empty Shelf | Satu rak selalu kosong. Tanyai tiga orang apa yang dulu ada di sana, lalu pilih sendiri isinya | Pilihanmu terpajang di toko | Dulu rak itu untuk barang dari **empat pelabuhan lain**. Tiap suar yang menyala menambah satu barang di sebelah pilihanmu |
+| | **Tobi** | Rusty Knows | Kotak perkakas hilang. Ikuti Rusty mengendus sampai Gullrest, lalu gali | Rusty menyambutmu tiap hari | Di dalamnya **pensil merah**: *"Red. So nobody mixes up his lines and mine."* |
+| | **Salma** | A Taste From Home | Menebak resep dari tiga petunjuk rasa. Setiap percobaan bisa dimakan | Resep baru, namanya dari kamu | Sup lobak yang selalu diminta Wren, *"and he said it lacked something."* Resep aslinya milik Hazel |
+| | **Kiki dan Bas** | Round the Buoy | Balap perahu kecil, tanpa batas waktu | Catatan waktu di tiang dermaga | Aturan Kiki: yang kalah menerima satu ember air, dioper dari tangan ke tangan. **Barisan ember pertama** |
+| | **Mira** | Quiet Feet | Mendekati hewan yang takut: jalan pelan, berhenti, duduk | Hewan itu tinggal di halaman Mira | Cara yang sama dipakai di Hush untuk mendekati anak paus |
+| | **Pell** | Keeper's Night | Menjaga lampu sampai tengah malam: minyak, sumbu, kaca | Kunci menara. Dari atas, peta lebih terbuka | Buku jaganya: lima belas tahun lalu, satu baris kosong, dan tangki tertulis **penuh** |
+| **Panas** | **Marisol** | Minding the Shop | Jaga toko satu pagi. Tiga pembeli hanya memberi petunjuk, kamu menebak barangnya | Kamu boleh mengambil barang sebelum toko buka | Salah satunya **Vale**: minyak lampu, setiap tahun di tanggal yang sama, dan tidak pernah bilang untuk apa |
+| | **Tobi** | The Unpaid Bill | Tagihan lama Kakek terselip di buku. Katakan sekarang atau simpan dulu | Satu kaki Tobi di papan titianmu, sebentar | *"One short bed. Boards, nails."* Untuk siapa? Kenapa ia tidak menagih: adegan hati ke-8 |
+| | **Salma** | Nine Chairs | Atur siapa duduk di samping siapa pada satu malam | Bangku panjang di warung | Ia menambah **satu kursi kosong**: *"For whoever is late."* |
+| | **Kiki dan Bas** | The Sticker Thief | Stiker Bas hilang satu per satu. Pelakunya Pip | Stiker di cangkang Pip | Satu stiker tidak kembali; di tempatnya ada **kerang basah**. Musim gugur ketahuan siapa: Trill |
+| | **Pell** | The One That Got Away | Memancing ikan yang sama dengan cerita Pell, yang makin lama makin besar | Fotonya di dinding Pell | Ikannya kecil. **Yang besar di cerita Pell bukan ikan** |
+| | **Mira** | The Right Home | Tiga hewan, tiga keluarga. Cocokkan dari sifatnya | Hewannya terlihat di rumah barunya | Latihan melepas: *"One looks back. Then he goes in. That is a good sign."* |
+
+**Aturannya:**
+1. **Cerita utama tidak pernah menunggu kisah orang.** Yang dilewati hanya kehilangan benangnya. Tanpa Rusty Knows, Tobi membeli pensil merah baru; tanpa Round the Buoy, Kiki menjelaskan barisan ember dengan satu kalimat.
+2. **Pell mulai hari 15,** saat kapal sampai ke Breakwater, jadi kisahnya yang terakhir di musim semi.
+3. **Sesudah kisahnya selesai, orangnya mampir** ke rumahmu sekali dan duduk di kursi kedua. Tobi tidak: ia berdiri di dermaga dengan cangkirnya.
+
+### Benda yang kembali di malam badai dan meja panjang
+
+Di Stardew tiap kisah warga selesai sendiri-sendiri. Di sini semuanya bertemu di akhir. **Yang tidak kamu kerjakan tidak ditandai sebagai hilang,** tidak ada hitungan, dan semua orang tetap datang.
+
+| Kalau kamu pernah | Yang terlihat di akhir |
+|---|---|
+| Menyelesaikan kisah seseorang | Kursinya di meja panjang dikenali: berstiker, bertanda pensil merah, atau berbulu kucing |
+| Round the Buoy | Kiki yang memimpin barisan ember: *"Like the race! But everybody loses!"* |
+| Quiet Feet dan The Right Home | Mira yang menenangkan anak paus, dan menunjukkan tempat berdiri |
+| A Taste From Home | Hazel mencicipi supnya, diam, lalu menambahkan daun teh. Resepmu mendapat baris kedua |
+| Nine Chairs | Kursi kosong Salma. Ibu yang mendudukinya |
+| Menampung penumpang | Benda yang mereka tinggalkan menyala di jendela kamarnya |
+| Proyek kota ([ECONOMY.md](ECONOMY.md) 5) | Roti Farro di meja, panggung Kiki untuk lagunya, dan radio Dot yang memberi kabar badai sehari lebih awal |
 
 ## 4. Keahlian: lima, masing-masing sepuluh tingkat
 
-**Yang dibangun dulu: tiga keahlian, lima tingkat** ([VARIETY.md](VARIETY.md), 3). Sisanya di bawah menunggu.
+**Yang berlaku: lima keahlian, sepuluh tingkat, tanpa pilihan di jalan** *(disetujui Ardy, 25 Desember 2026)*. Naik sendiri karena dilakukan, dan tiap tingkat membuka satu barang atau cara baru yang jelas. Profesimu hanya satu: **kartu jalan** ([VARIETY.md](VARIETY.md) 3). Farming, Fishing, dan Voyaging mulai musim semi, Crafting musim panas, Exploring musim gugur. Tingkat 6 ke atas terasa mulai musim gugur bagi pemain yang tekun.
 
 **Masalah yang ditemukan:** di pembagian lama (Fishing, Farming, Sailing, Diving, Crafting), menebang, mengait, dan memungut tidak menaikkan apa pun, sedangkan Sailing naik hanya karena memegang tuas. **Keputusan:** dua di antaranya diperluas dan diberi nama baru.
 
@@ -141,30 +205,19 @@ Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), 
 | Tk. | Farming | Fishing | Voyaging | Exploring | Crafting |
 |---|---|---|---|---|---|
 | 1 | Pengompos | Umpan | Kail kait lebih jauh | Lampu genggam | Peti besar |
-| 2 | Pengaduk (custard) | Perangkap kepiting | Jalan setapak, pagar | Peledak kecil | Bekal: biskuit pelaut |
-| 3 | Rak pengering | Pengasap | **Turbo** | Penanda lubang turun | Peralatan pet |
-| 4 | Stoples selai, panci sabun | Pelampung tenang | Pohon bisa ditanam | Cincin pertama | Masak dua porsi |
-| **5** | ~~Tiller atau Rancher~~ Satu barang besar | ~~Angler atau Trapper~~ Satu barang besar | ~~Woodwright atau Beachcomber~~ Satu barang besar | ~~Delver atau Diver~~ Satu barang besar | ~~Chef atau Tinkerer~~ Satu barang besar |
-| 6 | Penyiram satu baris, pemeras | Pemoles mutiara | Peta menandai kawanan ikan | Kantong bijih | Resep perabot kedua |
+| 2 | Stoples selai | Perangkap kepiting | Jalan setapak, pagar | Peledak kecil | Bekal: biskuit pelaut |
+| 3 | Rak pengering | Pengasap | Melihat barang hanyut dari jauh | Penanda lubang turun | Peralatan pet |
+| 4 | Pemeras, panci sabun | Pelampung tenang | Pohon bisa ditanam | **Cincin** bisa dibuat | Masak dua porsi |
+| **5** | Satu barang besar | Satu barang besar | Satu barang besar | Satu barang besar | Satu barang besar |
+| 6 | Penyiram satu baris | Pemoles mutiara | Peta menandai kawanan ikan | Kantong bijih | Resep perabot kedua |
 | 7 | Alat tenun | Umpan aroma | Batang keras sekali angkut | Lompat dua lantai turun | Bumbu: masakan naik bintang |
-| 8 | Resep jus dan teh | Ikan kecil langsung tertangkap | Kapal berbelok tajam | Cincin kedua | Mesin menerima sepuluh |
+| 8 | Resep jus dan teh | Ikan kecil langsung tertangkap | Kapal berbelok tajam | Dua cincin baru bisa dibuat | Mesin menerima sepuluh |
 | 9 | Penyiram otomatis penuh | Petunjuk ikan legenda | Suar kilat pulang | Tahan arus dalam | Barang buatan bertanda namamu |
-| **10** | Empat jalan akhir *(tetap)* | Empat jalan akhir | Empat jalan akhir | Empat jalan akhir | Empat jalan akhir |
+| **10** | Barang puncak, satu untuk semua | Barang puncak | Barang puncak | Barang puncak | Barang puncak |
 
-**Cabang tingkat 5: dihapus** (Ardy, 24 Desember 2026). Kartu jalan di Beacon Guild menggantikannya ([VARIETY.md](VARIETY.md) 3). Tabel di bawah tinggal sejarah. **Empat jalan akhir di tingkat 10** juga pilihan keunggulan, jadi menunggu keputusan dengan alasan yang sama ([CLARITY.md](CLARITY.md) 3.3).
+Tidak ada cabang di tingkat 5 maupun 10. Isi barang besar dan barang puncak menyusul.
 
-**Cabang tingkat 5, isinya dulu:**
-
-| Keahlian | Pilihan A | Pilihan B |
-|---|---|---|
-| Farming | Tiller: harga panen +10% | Rancher: hasil ternak +20% |
-| Fishing | Angler: ikan langka lebih sering | Trapper: perangkap selalu terisi |
-| Voyaging | Woodwright: kayu keras dari pohon biasa | Beachcomber: temuan pantai naik satu bintang |
-| Exploring | Delver: bijih ekstra tiap lantai | Diver: titik selam pulih lebih cepat |
-| Crafting | Chef: masakan bertahan dua kegiatan | Tinkerer: menghemat satu bahan |
-
-- Cabang bisa diganti di tempat Pell *(tetap)*. Cabang tingkat 10 selain Farming ditulis saat babaknya dibangun.
-- **Tiap tingkat membuka benda atau cara baru.** Angka saja hanya boleh di tingkat 5 dan 10.
+- **Tiap tingkat membuka benda atau cara baru.** Angka saja tidak cukup.
 - Kenaikannya muncul di layar akhir hari dengan gambar bendanya.
 
 **Hitungan awal** (`docs/calc/rhythm.js`): pemain yang fokus mencapai tingkat 5 sekitar hari 27 dan tingkat 9 di hari 76. Pemain campuran naik satu tingkat tiap 2,8 hari. Digabung dengan upgrade yang datang tiap 2,3 hari, hampir selalu ada yang baru. Belum diuji dengan bermain.
@@ -181,19 +234,44 @@ Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), 
 
 | Keluarga | Jumlah | Contoh |
 |---|---|---|
-| Penyimpanan | 6 | Peti besar, kotak benih, kotak es dapur |
+| Penyimpanan | 6 | Peti besar, kotak benih, kulkas kedua (yang pertama sudah ada, bagian 7a) |
 | Kebun | 11 | Kompos tiga jenis, penyiram tiga tingkat, para-para, orang-orangan |
 | Memancing | 10 | Umpan, umpan aroma, perangkap, pelampung |
-| Gua | 9 | Peledak, amunisi suar, penanda jalan |
+| Gua | 9 | Peledak, tungku kecil, penanda jalan |
 | Perjalanan | 3 | Suar kilat, layar cadangan, termos |
 | Luar ruangan | 12 | Jalan setapak, pagar, jembatan, papan nama |
-| Cincin | 10 | Kaca laut, tembaga, mutiara. Enam lagi hanya ditemukan |
+| Cincin | 6 | Dipakai satu saja, efeknya terlihat ([DESIGN.md](DESIGN.md) 7.6) |
 | Bekal | 5 | Biskuit, buah kering |
 | Mesin | 7 | Enam olahan dan tungku |
 
 **Sumber resep:** keahlian sekitar 30, Tinker 20, orang 18, buku dan legenda 12. Musim pertama memuat 24 resep.
 
 **Aturan *(tetap dari Halcyon)*:** setiap barang punya minimal tiga kegunaan, dan ada tes yang menolak barang buntu.
+
+## 5b. Bintang mutu: biasa, perak, emas, dan ungu
+
+**Rumah topik ini.** Arahnya disetujui Ardy, 25 Desember 2026 ("Oke setuju semua"): dibangun di tahap C, berlaku untuk panen, ikan, bahan liar, dan hasil hewan, tingkat keempat yang langka untuk tahun kedua, dan bahan berbintang menghasilkan olahan berbintang. Rinciannya usulan. Harganya disetujui: +10%, +20%, +40%, di [ECONOMY.md](ECONOMY.md) 6.
+
+| Dari | Bintangnya naik karena | Terlihat di mana |
+|---|---|---|
+| **Panen** | Tingkat Farming, dan kompos ([FARM.md](FARM.md) 4) | Di tanamannya, sejak pagi ia matang |
+| **Ikan** | Tangkapan yang mulus: talinya tidak pernah memerah | Saat ikannya terangkat |
+| **Bahan liar** | Tingkat Voyaging, dan cuaca kesukaannya: jamur sesudah hujan | Di bendanya, sebelum dipetik |
+| **Telur, susu, wol** | Hati hewannya | Di hasilnya pagi itu |
+
+1. **Panen pertama selalu punya satu perak,** jadi pemain melihat bintang sejak minggu pertama. Penyuka Stardew langsung paham, jadi ini tidak dihitung hal besar baru.
+2. **Peluangnya tertulis di kartu,** misalnya *"Silver: 1 in 5"*. Tidak ada keberuntungan tersembunyi.
+3. **Mesin meneruskan bintangnya:** susu emas menjadi keju emas. **Ini beda dari Stardew,** yang sebagian besar mesinnya mengabaikan bintang bahan ([Artisan Goods](https://stardewvalleywiki.com/Artisan_Goods)).
+4. **Masakan** mengikuti rata-rata bintang bahannya, dibulatkan ke bawah. Autumn shallot dan Crafting tingkat 7 menaikkannya satu. Masakan berbintang memberi tenaga lebih.
+5. **Rak lambung menaikkan bintang,** satu demi satu, seperti tong Stardew: tingkat 2 sampai perak, tingkat 3 dan 4 sampai emas, tingkat 5 sampai ungu. Bintang **adalah** kenaikan harganya, jadi tidak ada dua pengali yang bertumpuk.
+6. **Ungu hanya di tahun kedua:** dari rak lambung tingkat 5, dan sesekali dari pemain dengan keahlian tingkat 9 ke atas. Tahun pertama berhenti di emas.
+7. **Emas dan ungu lebih berguna daripada mahal:** hadiah ([PEOPLE.md](PEOPLE.md) 2), Harvest Fair, bangunan tingkat 5, dan sebagian proyek kota memintanya. Selalu ada jalan lain, jadi tidak pernah buntu.
+8. **Di tas:** semua bintang sejenis memakai satu slot. Yang dipakai dan dijual lebih dulu yang terendah, kecuali pemain memilih sendiri. Jatah harga penuh di pasar dihitung per jenis, bukan per bintang.
+9. **Barang di simpanan lama** menjadi biasa. Tidak ada yang hilang.
+
+**Tidak berbintang:** kayu, batu, bijih, kaca laut, benih, dan perabot.
+
+**Lulus kalau** pemain berhenti sebentar sebelum menjual yang emas: dijual, dimasak, atau disimpan untuk seseorang?
 
 ## 6. Kebun
 
@@ -207,7 +285,7 @@ Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), 
 | Moonbean | 9, lalu tiap 3 | 24 | Menyuburkan bak untuk tanaman berikutnya |
 | Sea pea | 6, lalu tiap 3 | 22 | Merambat, jadi bisa ditanam di belakang tanaman lain |
 | Coral cauliflower | 11 | 260 | Bisa menjadi raksasa |
-| Mist tulip | 5 | 48 | Bunga: menaikkan bintang buah di sebelahnya. Wangi sabun |
+| Mist tulip | 5 | 48 | Bunga: hadiah, hiasan kedai, dan wangi sabun |
 | Pearlberry *langka* | 7, lalu tiap 4 | 55 | Hanya dari Flower Festival. Hadiah untuk siapa saja |
 
 | Musim panas | Hari | Jual | Alasannya |
@@ -242,7 +320,7 @@ Sesudahnya acara yang mengajar: Puffhen (hari 9), lomba memancing (sekitar 12), 
 
 | Hewan | Cara mendapatkannya | Harga | Hasil | Jadi apa |
 |---|---|---|---|---|
-| **Puffhen** | Mira, setelah rakit diperbaiki, sekitar hari 9 | Kandang 500, yang pertama 100, berikutnya 250 | Telur, kadang bulu | Custard, kue. Bulu jadi bantal |
+| **Puffhen** | Mira, setelah rakit diperbaiki, hari 10 | Kandang 250 dan 6 kayu, yang pertama 100, berikutnya 250 | Telur, kadang bulu | Custard, kue. Bulu jadi bantal |
 | **Kambing** | Mira, sekitar hari 28 | Rumah 1.500, seekor 600 | Susu | Yoghurt, mentega, keju yang matang di palka |
 | **Siput laut** | Datang sendiri saat hujan kalau ada rumahnya, mulai hari 18 | Rumah 800 | Lendir | Sabun dan losion, wanginya dari bungamu |
 | **Kelinci** | Mira, sekitar hari 48 | Rumah 1.600, seekor 600 | Wol | Benang, lalu kain berwarna dari tanamanmu |
@@ -262,7 +340,7 @@ Semua harga dihitung bersama di `docs/calc/farm.js`, dan belum diuji dengan berm
 
 ### Mesin olahan: enam, dan masing-masing paling baik untuk sesuatu
 
-**Pengali pemeras sekarang × 1,6**, dan rak lambung paling banyak × 1,4 ([BUILDINGS.md](BUILDINGS.md), 6b). **Angka stoples dan pemeras diganti** di [VARIETY.md](VARIETY.md), 2: pemeras yang mengalikan tanpa batas membuat semua orang menanam kembang kol.
+Angka stoples dan pemeras berasal dari [VARIETY.md](VARIETY.md) 2: pemeras yang mengalikan tanpa batas membuat semua orang menanam kembang kol.
 
 Menggantikan tiga belas mesin. Disetujui Ardy, dengan syarat seimbang.
 
@@ -271,90 +349,104 @@ Menggantikan tiga belas mesin. Disetujui Ardy, dengan syarat seimbang.
 | Mesin | Untuk | Kelebihannya | Usulan angka |
 |---|---|---|---|
 | **Pengaduk** | Telur dan susu: custard, mentega, yoghurt | Bahan masakan terbaik | Datang bersama Puffhen |
-| **Stoples** | Sayur dan buah: selai, acar | **Cepat.** Terbaik untuk panen murah | 1 malam, harga + 20 |
-| **Pemeras** | Jus, minyak, keju | **Lambat tetapi mahal.** Terbaik untuk panen mahal | 3 malam, harga × 1,9 |
+| **Stoples** | Sayur dan buah: selai, acar | **Cepat.** Terbaik untuk panen murah | 1 malam, harga + 26. **Yang pertama hari 13**, isi tiga |
+| **Pemeras** | Jus, minyak, keju | **Lambat tetapi mahal.** Terbaik untuk panen mahal | 3 malam, harga + 60%, paling banyak + 50 |
 | **Pengering** | Ikan asap, buah kering, teh | **Bekal:** tahan lama dan memberi tenaga untuk gua | 2 malam |
 | **Panci sabun** | Lendir, bunga | **Hadiah**, wanginya dari bungamu | 2 malam |
 | **Alat tenun** | Wol | **Gaya:** kain untuk baju dan perabot | 2 malam |
 
-- Titik imbang stoples dan pemeras ada di harga sekitar 67 koin, jadi pilihannya bergantung pada panennya.
-- Lima barang sekali isi, paling banyak dua mesin per ruangan (bengkel tiga). Mesin tidak pernah merusak isinya.
+- **Per buah** pemeras menang mulai harga sekitar 43 koin. **Per malam** stoples selalu menang, karena pemeras butuh tiga malam. Ini perlu ditimbang lagi saat pemeras dibangun (E1).
+- Lima barang sekali isi (stoples pertama tiga), paling banyak dua mesin per ruangan (bengkel tiga). Mesin tidak pernah merusak isinya.
 - Menjual mentah tetap berguna untuk uang cepat, dan yang mentah dipakai memasak, hadiah, dan pesanan.
 - Mesin kelewat tidak rugi: hasilnya menunggu.
 - **Dihitung sebelum dibangun:** tidak ada mesin yang untungnya per malam lebih dari satu setengah kali mesin lain pada panen yang cocok untuknya, dan olahan paling banyak sekitar sepertiga pendapatan.
 
+### Stoples pertama: hari 13
+
+*(disetujui Ardy, 25 Desember 2026: "Bismillah setuju semua". Rinciannya usulan.)*
+
+- **Rosa memberikannya di malam teh pertama,** bersama satu sendok selai untuk dicicipi. Tanpa koin dan tanpa bahan.
+- **Cara pakainya sama dengan pengaduk telur ✅** yang sudah dikenal sejak hari 10: masukkan, tidur, ambil besok. Karena itu ia hal kecil di kalender, bukan pelajaran baru.
+- **Isi tiga buah.** Boleh ditaruh di dapur, di geladak, atau di rakit. Warnanya mengikuti isinya, dan paginya tutupnya berbunyi "pop".
+- **Bengkel tingkat 2** membuka stoples berikutnya, dan semua stoples lalu berisi lima.
+- Pilihannya terasa sejak malam pertama: tiga Bubble radish dijual sekarang 96 koin, atau besok pagi 174. Hitungannya di [ECONOMY.md](ECONOMY.md) 6b.
+- **Lulus kalau** pemain tidur sambil menunggu isinya, dan mengisinya lagi tanpa disuruh.
+
 ### Penyederhanaan lain, disetujui Ardy
 
-- **Jenis bonus di tahun pertama enam**, dikenalkan satu per satu: bintang, kompos, Refit, level ruangan, ruangan bersebelahan, keahlian. **Sisipan alat** menunggu tahun kedua. **Cincin** hanya berguna di gua.
-- **Bintang tiga tingkat:** biasa, perak, emas. Semua tingkat memakai satu slot tas. Yang dipakai dan dijual lebih dulu selalu yang terendah, kecuali pemain memilih sendiri.
+- **Jenis bonus di tahun pertama lima**, dikenalkan satu per satu: bintang, kompos, Refit, tingkat bangunan, keahlian. *(Ruangan bersebelahan dihapus, [RULES.md](RULES.md) D7.)*
+- **Bintang empat tingkat:** biasa, perak, emas, lalu ungu di tahun kedua. Aturannya di bagian 5b.
 - **Tiga kartu upgrade:** yang murah, yang berguna, dan yang diimpikan. Sisanya di "See all".
 - **Tiap barang di tas menjawab satu hal:** "Good for: cooking, gift for Mira, sell 32."
 - **Kartu upgrade** menunjukkan gambar sebelum dan sesudah, bukan persen.
 
-## 7b. Warung terapung, kru, dan membangun kota
+## 7a. Menyimpan: kulkas dan peti
 
-Ide Ardy, disetujui 23 Desember 2026. Babak 3 ke atas. **Syaratnya: tetap seru dan tidak membuat kewalahan.** Angkanya belum dihitung.
+**Rumah topik ini.** Disetujui Ardy, 25 Desember 2026 ("Bismillah setuju semua"). Rinciannya usulan. Dibangun di C0.
 
-**Kenapa:** upgrade tahun pertama berjumlah sekitar 113 ribu koin, dan pemain campuran mendapat sekitar 124 ribu (`docs/calc/farm.js`, `docs/calc/upgrades.js`). Sesudah itu uang kehilangan tujuan. Menjual lewat peti juga tidak punya cerita maupun pilihan.
-
-### Warung terapung
-
-1. **Pilih tiga menu** dari hasil kebun, ikan, ternak, dan dapur.
-2. **Buka sore hari** saat merapat, 1–2 menit. Warga naik ke geladak dan memesan, pemain menyajikan.
-3. **Tiap kota punya selera sendiri**, jadi berlayar ke sana ada gunanya.
-
-| Tahap | Isinya |
+| Kapan | Yang terbuka |
 |---|---|
-| **Meja kecil** | Tiga menu, beberapa tamu. Salma mengajari caranya; dia guru, bukan saingan |
-| **Warung** | Tenda dan kursi yang dihias sendiri, tamu tetap dengan kesukaan dan ceritanya |
-| **Cabang** | Satu di kota lain, dijaga kru |
+| Sekarang ✅ | Tas 16 tempat; peti, peti kecil, dan keranjang tanpa batas isi. Barang ditaruh satu jenis demi satu jenis, dan memasak hanya memakai isi tas |
+| **Dapur pertama diperbaiki** | **Kulkas.** Memasak memakai isi tas dan kulkas sekaligus |
+| **Rilis yang sama** | Tombol **Simpan yang sejenis** di kulkas dan tiap peti |
+| Hari 20, Lambung 1 | Semua peti di kapal tersambung ([BUILDINGS.md](BUILDINGS.md) 5) |
+| Dapur 3 | Memasak memakai isi semua peti |
 
-Untungnya sedikit di atas peti kirim, karena memakai waktu pemain. Salah menyajikan hanya membuat tamu tertawa. Tidak dibuka pun tidak rugi, dan tidak ada tamu yang kecewa.
+1. **Kulkas adalah satu benda di dapur,** muncul bersama kompor yang diperbaiki Tobi. Simpanan lama yang dapurnya sudah jadi langsung mendapatkannya, dan tidak ada barang yang dipindahkan sendiri.
+2. **Isinya semua yang bisa dimasak atau dimakan.** Tidak ada makanan yang busuk, di kulkas maupun di luar, jadi pemain tidak pernah rugi karena lupa.
+3. **Kartu masakan menghitung keduanya:** *"Potato 3: 1 in your bag, 2 in the fridge."* Yang dipakai dulu isi kulkas, supaya bekal di tas tidak habis diam-diam. Bintang terendah lebih dulu (bagian 5b).
+4. **Simpan yang sejenis** (*"Put in what matches"*): sekali ketuk, barang di tas yang jenisnya sudah ada di peti itu ikut masuk. Isi sabuk dan benda di tangan tidak pernah ikut. Sesudahnya tertulis apa yang masuk, dengan tombol **Undo**.
+5. **Sesudah peti tersambung,** tombol yang sama mengirim tiap barang ke peti yang berisi jenisnya, di mana pun petinya.
+6. Kalau tidak ada yang cocok, tombolnya redup, bukan hilang.
 
-### Kru
+**Belum beres:** Lambung 4 menjanjikan ikan "tetap segar" ([BUILDINGS.md](BUILDINGS.md)), padahal ikan memang tidak busuk. Gunanya harus dibuat jelas sebelum tingkat itu dibangun.
 
-**Bukan sistem baru:** penumpang (DESIGN bagian 5) yang sudah akrab bisa diajak menetap.
+**Beda dari Stardew:** di sana kulkas menunggu rumah diperbesar, dan peti lain tidak terbaca saat memasak. Di sini kulkas datang bersama dapur pertama.
 
-| Kru | Membantu |
-|---|---|
-| **Nell** | Menyiram beberapa tanaman tiap pagi |
-| **Juru masak** | Menjaga warung saat pemain pergi |
-| **Pelaut** | Mengantar barang ke cabang |
+**Lulus kalau** pemain memasak tanpa bolak-balik ke peti, dan pulang dari pulau lalu merapikan tasnya dalam beberapa detik.
 
-- Paling banyak tiga, satu tugas tiap orang. Dua yang terakhir dipilih dari 27 tokoh saat babaknya dirancang.
-- Mereka mendapat kamar, makan bersama, dan **gaji sekali seminggu**.
+## 7b. Bisnis: satu tangga, dari meja lipat sampai cabang
 
-**Hari gajian** (permintaan Ardy: tetap ada dinamikanya, tetapi sederhana). Tiap tujuh hari, di pagi pasar bulan purnama, satu halaman kecil untuk semua kru. Satu ketukan "Same as last week" sudah cukup.
+*(disetujui Ardy, 25 Desember 2026)* Dulu ada dua sistem yang tugasnya sama, warung terapung dan kedai. Sekarang **satu usaha yang tumbuh**. Tingkat 1 sampai 5 adalah bangunan **kedai** ([BUILDINGS.md](BUILDINGS.md) 4).
 
-| Pilihan | Akibatnya |
-|---|---|
-| **Generous**, satu setengah kali | Hati naik, kadang ada balasan kecil: kue, kerang, cerita |
-| **Fair**, gaji biasa | Hati tetap |
-| **Short**, separuh | Hati turun sedikit, dan ia mengatakannya dengan jujur |
-| **Not this week** | Hati turun lebih banyak. Dua minggu berturut-turut: ia pulang sebentar dan tugasnya berhenti |
+| Anak tangga | Kapan | Yang berubah untukmu |
+|---|---|---|
+| **1. Meja lipat** | Musim panas, hari 24 | Tiga barang, dan kamu melihat siapa yang membeli |
+| **2. Kedai beratap** | Musim panas | Enam barang, dan pesanan untuk besok |
+| **3. Selera pelabuhan** | Musim gugur | Papan tiap dermaga menulis satu barang yang dicari |
+| **4. Pegawai** | Tahun kedua | Kedai tetap buka selagi kamu pergi, dan ada kabar saat kamu pulang |
+| **5. Pasar malam di geladakmu** | Tahun kedua | Pedagang lain menyewa tempat |
+| **Cabang** | Tahun kedua, sesudah tingkat 5 | Satu kedai di kota lain, dijaga pegawaimu |
 
-- Yang pulang **selalu bisa diajak kembali** dengan gaji berikutnya dan obrolan. Tidak ada yang hilang selamanya.
-- Tidak ada tunggakan yang menumpuk, dan hati tidak turun di bawah tingkat saat ia menjadi kru minus satu.
-- Uang bukan satu-satunya jalan: hadiah dan masakan kesukaan menaikkan hati seperti biasa.
-- Malam sebelumnya halaman akhir hari menulis "Payday tomorrow" beserta jumlahnya, jadi tidak pernah mengejutkan.
-- Gaji biasa selalu lebih kecil daripada yang dihasilkan bantuannya. Angkanya dihitung bersama warungnya.
-- Kru mengambil sebagian pekerjaan rutin saja. Bagian yang seru tetap milik pemain.
+**Cara mainnya:** buka sore hari saat merapat. Warga datang, memesan, dan kamu menyajikan; Salma mengajari caranya. Tamu tetap punya kesukaan dan ceritanya sendiri. Salah menyajikan hanya membuat mereka tertawa, dan tenda, kursi, serta warnanya kamu hias sendiri.
 
-### Membangun kota
+**Kenapa ada:** sesudah upgrade tahun pertama selesai, uang kehilangan tujuan.
 
-Tujuan uang jangka panjang: lampu jalan, jembatan, taman, kapal baru untuk Tobi. **Satu proyek pada satu waktu**, dibayar sedikit demi sedikit tanpa batas hari. Hasilnya terlihat selamanya, dan warga berubah karenanya.
+### Pegawai
+
+**Mesin mengurus barang, orang mengurus orang** *(disetujui Ardy, 25 Desember 2026)*. Menyiram dan memanen adalah tugas talang dan tuas yang kamu susun sendiri ([BUILD.md](BUILD.md) 3b), jadi tidak ada pegawai yang mengambilnya.
+
+- **Paling banyak tiga**, dari penumpang yang sudah akrab:
+  - **Nell, tuan rumah kedai.** Ia menyambut tamu, mengingat pesanan langganan, dan sepulangmu menceritakan satu kabar yang ia dengar: "Farro was looking for a pumpkin. For the festival, he said." Kabarnya selalu benar dan bisa ditindaklanjuti: permintaan, kejadian besok, atau rahasia kecil. Paling banyak satu sehari, dan masuk ke baris Today hanya kalau kamu mau.
+  - **Juru masak** menjaga kedai dan melayani pembeli selagi kamu pergi.
+  - **Pelaut** mengantar barang ke cabang di kota lain.
+- **Melayani sendiri tetap lebih baik:** hasilnya sedikit lebih besar, dan hanya itu yang mendekatkanmu dengan tamunya. Pegawai untuk hari saat kamu ingin memancing atau masuk gua.
+- **Gaji diambil sendiri dari hasil kedai.** Kedai tutup berarti tidak ada gaji dan tidak ada utang. Tidak ada hari gajian yang harus diingat.
+- **Kalau mau, beri bonus:** satu ketukan, dan orangnya membalas dengan cerita atau hadiah kecil. Tidak memberi bonus tidak menurunkan hati.
+- Besar gaji belum dihitung. Syaratnya selalu lebih kecil daripada yang dihasilkan bantuannya.
 
 ### Supaya tidak membuat kewalahan
 
-1. **Satu hal baru pada satu waktu:** warung dulu, kru setelah warungnya terasa biasa, cabang dan proyek kota paling akhir.
-2. **Semuanya boleh diabaikan.** Tidak ada yang rusak atau basi. Satu-satunya kewajiban adalah gaji mingguan, dan itu hanya kalau pemain memilih punya kru.
-3. **Satu halaman, tiga pilihan.** Tidak ada tabel stok, laporan keuangan, atau harga yang harus diatur.
-4. **Tidak ada tanda baru di layar utama.** Warung dibuka dari mejanya, kru diajak bicara langsung.
-5. Pekerjaan rutin tetap di bawah 35% dari sehari, termasuk warung.
-6. Penghasilan yang datang sendiri paling banyak seperempat, jadi bermain selalu lebih menguntungkan.
-7. Tidak ada bangkrut, utang berbunga, atau judi.
+1. **Sekali buka paling lama dua menit, dan boleh dilewati.** Barang yang tidak laku kembali ke peti.
+2. **Satu halaman, tiga pilihan.** Tidak ada tabel stok atau laporan keuangan.
+3. Penghasilan yang datang sendiri paling banyak seperempat, jadi bermain selalu lebih menguntungkan. **Pegawai, cabang, dan everfig dihitung bersama** di batas ini; peti berangkat Kincir Raya tidak, karena isinya dirangkai pemain ([ECONOMY.md](ECONOMY.md) 5b).
+4. Tidak ada bangkrut, utang berbunga, atau judi.
 
-**Lulus kalau** Ardy membuka warung karena ingin bertemu tamunya, bukan karena merasa harus. Kalau satu tahap tidak seru, tahap berikutnya tidak dibangun.
+**Lulus kalau** Ardy membuka kedai karena ingin bertemu tamunya, bukan karena merasa harus.
+
+### Membangun kota
+
+Lima proyek, satu sesudah tiap suar, dibayar kebanyakan dengan bahan, sedikit demi sedikit tanpa batas hari. Daftarnya di [ECONOMY.md](ECONOMY.md) 5.
 
 ## 8. Kucing Kakek, Pip, dan pet
 
@@ -389,24 +481,25 @@ Ditemukan sekitar **hari ke-6 di kolam Shell Islet**, lenteranya padam. Beri kel
 
 **Simpanan lama:** yang sudah punya Pip tetap memilikinya, dan kucingnya datang sebagai tambahan. **Ditulis di lembar 2a+c:** makanan kucing di hari pertama, dan memindahkan kejutan "Pip di panci" ke setelah hari ke-6.
 
-### Pet tambahan: sepuluh, dan setiap cara mendapatkannya berbeda
+### Pet tambahan: lima, dan setiap cara mendapatkannya berbeda
 
-| Pet | Cara mendapatkannya | Kebiasaan khasnya |
-|---|---|---|
-| **Anak anjing Rusty** | Tobi menawarkan di hati ke-6 | Menggonggong ke barang hanyut, menyambut saat pulang |
-| **Penyu** | Tolong dari jaring hanyut, mulai hari ke-9 | Lambat, menemukan kerang |
-| **Nuri laut** | Auntie Ondo, di kunjungan pertamanya *(dimajukan)* | Kurir. Mengulang kata yang baru dikatakan orang |
-| Kucing **calico** dan **tabby** | Adopsi dari Mira | Pemburu bayangan, penidur |
-| Anjing **spotted** dan **fluffy** | Adopsi dari Mira | Pelari, penempel |
-| **Anak bebek** | Adopsi dari Mira | Mengikuti berbaris, berenang di samping kapal |
-| **Landak** | Adopsi dari Mira | Menggulung kalau kaget, lalu mengintip pelan-pelan |
-| **Kelinci** | Adopsi dari Mira, mulai musim panas | Melompat ke pangkuan |
+*(disetujui Ardy, 25 Desember 2026)* Di luar kucing Kakek, Pip, dan nuri. Dulu sepuluh; dua kucing dan dua anjing lagi dibuang karena kemampuannya sama dengan yang sudah ada. **Muncul dari kejadian di dunia, bukan dari daftar.**
+
+| Pet | Kapan | Cara mendapatkannya | Kebiasaan khasnya |
+|---|---|---|---|
+| **Penyu** | Musim panas | Ditolong dari jaring hanyut | Lambat, menemukan kerang |
+| **Anak bebek** | Musim panas | Mengikuti kapalmu sampai pulang; Mira yang mengenalkannya | Berbaris di belakangmu, berenang di samping kapal |
+| **Landak** | Musim gugur | Tidur di tumpukan daun Gullrest | Menggulung kalau kaget, lalu mengintip pelan-pelan |
+| **Anak anjing Rusty** | Tobi di hati ke-6 | Tobi menawarkannya | Menggonggong ke barang hanyut, menyambut saat pulang |
+| **Kelinci** | Musim dingin | Jejak kakinya di salju menuju kapalmu | Melompat ke pangkuan |
+
+**Nuri laut** datang bersama Auntie Ondo ✅ dan tetap menjadi kurir.
 
 **Cara adopsi** (bukan "membeli" *(tetap)*):
 1. Terbuka setelah dapur selesai, jadi kapal sudah layak ditinggali.
-2. Mira selalu punya dua hewan, berganti tiap minggu.
+2. Mira membantu mengenal hewannya. Tidak ada daftar hewan untuk dibeli.
 3. **Duduk bersamanya dulu sebentar.** Kalau ia mendekat, kalian cocok. Semua akhirnya mendekat.
-4. Donasi 250 koin *(tetap)*. Beri nama, lalu bawa pulang.
+4. Donasi 250 koin untuk halaman Mira *(tetap)*. Beri nama, lalu bawa pulang.
 
 **Tempat:** dua di kapal, tiga dengan pojok hewan *(tetap)*. Sisanya di Mira dan bisa diambil kapan saja.
 
@@ -426,9 +519,9 @@ Tidak ada tombol baru di layar. Kalau tidak ada yang bisa dikerjakan, ketukan it
 
 | Teman | Kemampuan | Yang membuatnya seru |
 |---|---|---|
-| **Kucing Kakek** (calico dan tabby sama) | **Masuk celah sempit dan naik ke rak tinggi** | Ekornya hilang, sunyi, lalu ia keluar dari tempat lain sambil menggigit sesuatu |
+| **Kucing Kakek** | **Masuk celah sempit dan naik ke rak tinggi** | Ekornya hilang, sunyi, lalu ia keluar dari tempat lain sambil menggigit sesuatu |
 | **Nuri laut** | **Mengantar dan mengambil** | Terbang keluar layar dan benar-benar kembali. Lihat di bawah |
-| **Anjing** (Rusty, spotted, fluffy) | **Mengikuti jejak bau** | Pemain berlari mengikutinya, ia berhenti dan mengendus di persimpangan, lalu kalian menggali berdua |
+| **Anak anjing Rusty** | **Mengikuti jejak bau** | Pemain berlari mengikutinya, ia berhenti dan mengendus di persimpangan, lalu kalian menggali berdua |
 | **Penyu** | **Menyelam ke dasar yang dangkal** | Gelembung naik, lalu ia muncul dengan sesuatu di punggungnya |
 | **Anak bebek** | **Mengumpulkan yang mengapung** | Menggiring barang hanyut kecil ke tepi, berbaris di belakangnya |
 | **Landak** | **Menemukan yang tersembunyi di bawah daun** | Berguling masuk semak, keluar dengan jamur tertancap di durinya |
@@ -558,7 +651,7 @@ Ada di [PLAN.md](PLAN.md): babak, lembar rilis, dan cara kerja.
 - **Memasak sebagai permainan kecil** (Ardy, 23 Desember 2026). Belum diputuskan. Sekarang memasak hanya: pilih hidangan, "Cook", satu gerakan mengaduk, jadi. Usulan:
   - *Di dapurnya sendiri, tanpa layar baru,* 8 sampai 10 detik, tiga langkah dengan bahasa jari yang sama dengan memancing: **ketuk** untuk memasukkan atau memotong bahan · **tahan** untuk mengaduk, lepas saat hampir meluap · **ketuk** untuk mengangkat saat uapnya keemasan.
   - *Tiap jenis punya satu langkah khas:* sup diaduk, ikan dibalik, salad dipotong, pai dilipat pinggirnya.
-  - *Tidak pernah gagal.* Hasil biasa tetap jadi. Hasil bagus jadi hidangan berbintang: tenaga dan harga naik sedikit (angka dihitung dulu, supaya uang tidak terlalu mudah).
+  - *Tidak pernah gagal.* Hasil biasa tetap jadi. Hasil bagus menaikkan bintangnya satu (5b): tenaga dan harga naik sedikit (angka dihitung dulu, supaya uang tidak terlalu mudah).
   - *Tidak wajib diulang:* hidangan yang pernah berbintang boleh dimasak cepat, dengan hasil biasa.
   - *Mencoba resep:* masukkan dua atau tiga bahan sesukanya. Ini mengisi "eksperimen resep" yang sudah direncanakan.
   - Usulan tempat: bersama dapur level 2 (2a++), didahului percobaan satu sup di sandbox.
@@ -587,4 +680,4 @@ Ada di [PLAN.md](PLAN.md): babak, lembar rilis, dan cara kerja.
 
 Ketujuh usulan disetujui: urutan per waktu bermain · Pip paling awal · Voyaging dan Exploring · lomba mancing sekali semusim · Kite Day, Lanternfish Night, dan Story Night · Tinker · siput, berang-berang, dan manatee datang lewat kejadian. Alasannya di [DECISIONS.md](DECISIONS.md).
 
-**Belum diputuskan,** dan tidak menghambat babak 1: cabang keahlian tingkat 10, isi suar 2–5, dan pembagian penghasilan.
+**Belum diputuskan,** dan tidak menghambat babak 1: isi suar 2–5, dan pembagian penghasilan.

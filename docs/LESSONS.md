@@ -59,7 +59,58 @@ Diminta Ardy sesudah sepuluh temuan [CLARITY.md](CLARITY.md) selesai. Masih pend
 
 Game yang bisa dimainkan sekarang masih jauh di bawah semua kolom ini. Skor naik hanya kalau dimainkan, bukan kalau direncanakan lagi (K10, K11).
 
+### Skor sesudah audit dan perombakan, 25 Desember 2026
+
+Ardy meminta skornya dinaikkan dengan jujur, dan boleh membongkar rencana. **Dua angka, supaya tidak tertukar:** *di atas kertas* menilai rancangannya; *jujur sekarang* dikurangi 1,5 karena belum ada yang memainkannya. Penilainya perancangnya sendiri, jadi condong murah hati.
+
+| Aspek | Di atas kertas, sebelum | Di atas kertas, sesudah | Jujur sekarang | Yang bisa menaikkannya lagi |
+|---|---|---|---|---|
+| Cerita | 8 | 9 | 7,5 | Ditulis, lalu dibaca Ardy |
+| Nagih | 8,5 | 9 | 7,5 | Percobaan 0c ([ROADMAP.md](ROADMAP.md)) |
+| Tidak membuat kewalahan | 7 | 8,5 | 7 | Pemain baru di akhir tahap A |
+| Ekonomi | 7 | 8 | 6,5 | `tests/play.js` di rilis A3 dan E6 |
+| Gua | 8,5 | 9 | 7,5 | Percobaan 0b |
+| Orang | 8 | 8,5 | 7 | Dua belas orang ditulis |
+| Banyaknya isi | 7 | 8 | 6,5 | Dibangun, satu musim demi satu musim |
+
+**Cerita diturunkan menjadi 8 di atas kertas, 25 Desember 2026.** Angka 9 terlalu murah hati: saat dibaca ulang ada empat lubang logika. Lubangnya ditutup di [STORY.md](STORY.md); angkanya baru dinilai lagi sesudah babak 1 dimainkan.
+
+Sesudah tabel ini dibuat, isi yang sempat saya potong dikembalikan dan dijadwalkan ([BACKBONE.md](BACKBONE.md) 2). **Angkanya sengaja tidak dinaikkan,** karena belum ada bukti baru.
+
+**Dokumen tidak bisa menaikkan kolom "jujur sekarang" lagi.** Yang bisa hanya bermain (K10).
+
+**Fokus kita, kata Ardy, 25 Desember 2026:** menaikkan skor akhir secara objektif dan jujur sampai menjadi next level Stardew yang sangat matang. Rencana boleh dirombak atau dibuang tanpa sayang, asal dijelaskan dulu.
+
+### Audit: kenapa belum next level, 25 Desember 2026
+
+Diminta Ardy sesudah cerita utama selesai. Diurutkan dari yang paling menahan. **Usul perbaikannya menunggu Ardy; belum ada di [ROADMAP.md](ROADMAP.md).**
+
+| | Kelemahan | Buktinya | Usul |
+|---|---|---|---|
+| 1 | **Nagihnya belum pernah dibuktikan, dan baru dinilai sangat terlambat** | Titik tinjau besar ada di akhir C, D1, D2: 23 rilis dari awal A. Tiga percobaan kecil tahap 0 dilewati. Beberapa rilis lama juga belum dinilai Ardy di HP ([HANDOFF.md](../HANDOFF.md)) | Sesudah A, Ardy memainkan tujuh hari dari pelayaran baru, tanpa sandbox |
+| 2 | **Warga masih dangkal, dan pendalamannya terlalu akhir** | Empat adegan hati di game. Kalimat dan adegan berikutnya baru di F, sesudah E, jadi musim semi dinilai tanpa kekuatan terbesar Stardew | Marisol, Tobi, Salma, dan Mira didalamkan di C: kalimat bersyarat dan adegan hati ke-4 |
+| 3 | ~~**Tidak ada musik, dan tidak ada rilisnya**~~ ✔ dijadwalkan | `js/sound.js` berisi suara, bukan lagu, padahal cerita utama bergantung pada lagu Wayfin | Rilis C9: beberapa contoh pendek, Ardy yang memilih, karena AI tidak bisa mendengar |
+| 4 | **Rasa memukul di HP belum pernah dicoba** | Risiko terbesar menurut [CAVE.md](CAVE.md) sendiri. Percobaan 0b dilewati | Satu lantai gua (D1) di sandbox, sebelum C |
+| 5 | ~~**Pemain santai hampir tidak melihat kota berubah**~~ ✔ | Dulu 1 dari 12 proyek di akhir tahun kedua | **Diperbaiki 25 Desember 2026:** lima proyek, satu sesudah tiap suar. Pemain santai menyelesaikan semuanya di hitungan `docs/calc/year2.js` |
+| 6 | **Belum ada satu orang pun selain Ardy yang mencobanya** | Uji pemain baru ada di rencana, orangnya belum ada | Satu teman yang suka Stardew, lima menit, di akhir A |
+
+**Yang tidak lagi menjadi kelemahan rencana:** cerita utama, hubungan antarkegiatan, dan jadwal hal baru. **Di game sekarang,** pemain tiruan gaya Cook membeli barang besar terakhirnya di hari 13 dan memegang 11.901 koin di hari 28 (`tests/play.js`, 28 hari). Rencana sudah menjawabnya, tetapi baru terasa sesudah B dan C dibangun.
+
 ## 2. Yang kita pelajari dari Stardew
+
+### Apa yang sebenarnya membuat nagih
+
+Pertanyaan Ardy, 25 Desember 2026. Pendapat Ardy: variasi kegiatan, ditambah **upgrade rumah, kebun, dan bisnis, dan kustomisasinya, di lahan milik sendiri**. Kesimpulan bersama, pendapat perancang, diurutkan:
+
+1. **Selalu ada yang hampir selesai**, dan selesainya di hari yang berbeda. Tidak pernah ada saat yang pas untuk berhenti. Ini mesinnya.
+2. **Lahan, rumah, dan bisnis yang tumbuh karena pilihanmu** (pendapat Ardy). Ini tempat semua hasilnya terkumpul dan terlihat.
+3. **Semua kegiatan saling memberi.** Variasi yang tidak tersambung hanya kumpulan permainan kecil.
+4. **Sehari terlalu pendek,** jadi yang belum sempat menjadi alasan besok.
+5. **Orang dan kejutan** yang membuatnya hangat.
+
+**Akibatnya untuk kita:** kebun bebas, bangunan, dan kedai adalah pusatnya. Sistem lain melayani pusat ini.
+
+### Satu per satu
 
 Faktanya dari wikinya (tautan di bawah). Kolom "kenapa bekerja" adalah tafsiran kita.
 
@@ -124,11 +175,16 @@ Yang bertentangan dengan nilai game ini, seperti alkohol dan judi, tidak pernah 
 | K17 | Hadiah hujan hampir hanya "tidak perlu menyiram", padahal kincir sudah menyiram | Sistem baru menghapus guna sistem lain tanpa ketahuan | Tanyakan: apakah hadiah ini masih berarti sesudah rumahnya otomatis? |
 | K18 | Rencana makin pintar, tetapi makin sulit dipahami: tiga tanda air di gua, enam cuaca dengan tiga akibat, sebelas bahan, lima puluh tingkat bangunan | Perancangnya membaca semua dokumen dalam sekejap, lalu mengira pemain juga begitu. Pengamatan Ardy, 24 Desember 2026 | Rancang untuk orang yang **tidak membaca apa pun**: lihat pertanyaan 6 di bawah |
 | K19 | Untuk menyederhanakan, saya mengusulkan membuang batu bara, menyatukan permata, dan menyisakan satu jatuhan makhluk. Padahal Stardew punya semuanya, dan pemain tidak bingung | Mengira mudah dipahami berarti sedikit isinya | Stardew mudah karena **cara mengenalkannya**: nama yang sudah dikenal, satu per satu, dan tiap barang jelas asal dan gunanya. Yang dipangkas hanya yang **tidak ada padanannya** di Stardew dan membingungkan |
+| K20 | Skor "tidak kewalahan" rendah, lalu saya langsung memangkas banyak sistem sebelum menjelaskannya. Ardy menghentikannya | Mengira kewalahan datang dari banyaknya isi, dan mengira "boleh membongkar" berarti "potong saja" | Kewalahan datang dari yang **bersamaan**. Atur waktunya, satukan caranya, gabungkan yang tugasnya sama. Yang mau dibuang dijelaskan dulu: apa, kenapa, dan apa ruginya |
+| K21 | Mesin termahal hanya menambah 19% dan balik modal sesudah 375 hari | Batas untuk menjaga awal game dipakai juga di akhir game. Angkanya lolos hitungan, tetapi rasanya mengecewakan | Untuk tiap benda mahal tanyakan dulu: besok pagi, apakah pemain merasa lebih kaya? |
+| K22 | Mainan percobaan dibangun ulang: aturannya benar, 62 tes lolos, tetapi jauh lebih jelek dari yang lama. Pemeriksa kita pun tidak membandingkannya | Yang diperiksa hanya aturan dan tombolnya | Gambar lama dan baru dijejerkan dulu, sebelum tes dibaca. Kalau lebih jelek, tidak lulus |
+| K23 | Ardy bingung cara menaruh, menata, dan meningkatkan di mainan rakit, padahal pemeriksanya sudah meluluskannya | Pemeriksa sudah hafal caranya. Yang diuji "apakah bisa", bukan "apakah ditemukan sendiri" | Untuk tiap hal yang bisa dilakukan, tanyakan: apa di layar yang mengatakannya **sebelum** disentuh? Tempat yang boleh harus menyala, dan peningkatan punya tombol yang selalu terlihat |
+| K24 | Menggeser pandangan di mainan rakit ikut memindahkan barang (Ardy, 25 Desember 2026) | Satu gerakan jari punya dua arti, dan pemeriksa hanya mencoba menggeser barang dengan sengaja | Melihat-lihat tidak boleh mengubah apa pun. Uji juga gerakan yang **tidak** dimaksudkan: geser dan cubit yang dimulai di atas barang |
+| K25 | Upgrade dikunci nomor hari di mainan rakit dan di beberapa tempat game live (Ardy, 25 Desember 2026: "gabisa upgrade atau dibatasi karena baru dibuka hari ke berapa") | Kalender untuk **mengundang** dipakai sebagai kunci. Stardew hampir tidak pernah begitu: bangunan dan alat cukup uang dan bahan | Tanyakan pada tiap kunci: apa yang bisa kulakukan **hari ini** untuk membukanya? Kalau jawabannya hanya menunggu, kuncinya salah |
 
-## 4. Sebelum mengusulkan
+## 4. Sebelum mengusulkan ide baru
 
 Usulan juga harus lolos semua aturan di [RULES.md](RULES.md).
- ide baru
 
 Enam pertanyaan. Sepuluh aturan lengkapnya di [DESIGN.md](DESIGN.md) 1b.
 
@@ -138,6 +194,42 @@ Enam pertanyaan. Sepuluh aturan lengkapnya di [DESIGN.md](DESIGN.md) 1b.
 4. **Apa yang ikut berubah?** Bahan, barang, uang, waktu pagi, dan jadwal hal baru.
 5. **Bagaimana kita tahu ini berhasil?** Sebutkan yang akan terlihat saat dimainkan.
 6. ([CLARITY.md](CLARITY.md)) **Bisakah orang yang tidak membaca apa pun memahaminya dalam satu menit, hanya dengan melihat dan mencoba?** Kalau perlu penjelasan, sederhanakan dulu. Paling banyak **satu hal baru yang harus dipelajari dalam sehari bermain**, dan yang rumit baru muncul saat pemain sudah membutuhkannya.
+
+## 4b. Cermin Stardew: menilai tiap rilis
+
+Ardy, 25 Desember 2026: *evaluasi dibandingkan secara eksplisit dengan Stardew, dan dibuat menjadi next level Stardew dalam aspek apa pun, termasuk mudah dipahami dan intuitif.*
+
+Berlaku untuk **tiap rilis**, sesudah tes dan gambarnya diperiksa. Yang dibandingkan adalah **bagian yang disentuh rilis itu**, bukan seluruh game. Cermin ini dipakai **dua kali**:
+
+1. **Saat menulis lembar tahap** (Ardy, 25 Desember 2026: *"dimasukkan juga sebagai pedoman tiap bikin lembar rencana tiap tahap"*). Sebelum merancang isinya: baca wiki Stardew tentang bagian itu, tulis apa yang membuatnya enak dan apa yang dikeluhkan pemain, lalu isi lima kolom: rilis, di Stardew, di sini, yang harus melebihi, yang bisa jatuh di bawah. **Kalau kolom "melebihi" tidak bisa diisi dengan jujur, rancangannya diubah dulu**, bukan kalimatnya. Contohnya: "Cermin Stardew untuk tahap B" di [PLAN.md](PLAN.md).
+2. **Saat memeriksa hasilnya.** Pemeriksa menilai hasil jadinya, bukan rencananya.
+
+**Tujuh kaca:**
+
+| Kaca | Pertanyaannya | Yang dihitung, kalau bisa |
+|---|---|---|
+| **Mudah dipahami** | Apakah penyuka Stardew tahu apa yang harus dilakukan tanpa membaca? | Percobaan yang salah sebelum berhasil, dan jumlah kata yang harus dibaca |
+| **Enak dipakai** | Apakah jari melakukan yang dimaksud? | Ketukan untuk hal yang sama di sana dan di sini, salah sentuh |
+| **Puas** | Apakah ada yang terasa dan terdengar saat berhasil? | Delapan saat berurutan, dilihat |
+| **Bebas** | Adakah lebih dari satu cara yang masuk akal? | Dua susunan berbeda yang sama-sama jalan |
+| **Dalam** | Apakah pilihan hari ini mengubah besok? | Hitungan di `docs/calc/` |
+| **Ingin besok** | Apa yang ditunggu saat tidur? | Satu kalimat: "besok pagi aku mau lihat ..." |
+| **Indah dan hidup** | Apakah enak dilihat dan bergerak wajar? | Gambar siang dan malam |
+
+**Tiga nilai saja:** di bawah, setara, melebihi. Untuk tiap nilai ditulis apa yang Stardew lakukan, apa yang kita lakukan, dan **buktinya**: *dimainkan orang*, *terlihat di game*, atau *baru di atas kertas*. Tidak ada angka 1 sampai 10 per rilis, karena angka itu selalu condong murah hati.
+
+**Lulus kalau:**
+1. **Mudah dipahami** dan **enak dipakai** tidak di bawah Stardew. Tidak ada pengecualian; kalau di bawah, diperbaiki dulu.
+2. Kaca lain yang di bawah punya sebab yang tertulis, dan rilis mana yang memperbaikinya.
+3. **Paling sedikit satu kaca melebihi**, dalam satu kalimat yang bisa dilihat pemain: "Di Stardew ..., di sini ...". Rilis yang hanya setara boleh naik kalau ia alat kerja atau perbaikan, bukan fitur.
+4. Melebihi berarti **lebih baik untuk pemain, bukan lebih banyak.** Tambahan yang membuatnya lebih sulit dipahami bukan kelebihan.
+5. Banyaknya isi tidak dinilai per rilis. Stardew dikerjakan bertahun-tahun, dan kita masih di bawah di sini sampai tahap akhir.
+
+**Batas kejujurannya:** pemeriksa mengenal Stardew dari wikinya dan pengetahuan umum, bukan dari jarinya. Ia bisa menilai kejelasan, ketukan, dan gambar; **"seru" dan "intuitif" baru terbukti oleh orang.** Jadi di akhir tiap tahap:
+- Ardy menjawab satu pertanyaan sesudah bermain: *bagian mana yang masih lebih enak di Stardew?*
+- Kalau ada, satu penyuka Stardew yang belum pernah membuka game ini mengerjakan tiga tugas dalam lima menit tanpa bantuan. Dicatat di mana ia berhenti. Selama belum ada orangnya, "mudah dipahami" paling tinggi ditulis *setara, belum terbukti*.
+
+Tabel skor di bab 1 hanya diperbarui di akhir tahap, dan hanya kolom yang punya bukti baru.
 
 ## 5. Cara menambah
 
@@ -149,4 +241,4 @@ Enam pertanyaan. Sepuluh aturan lengkapnya di [DESIGN.md](DESIGN.md) 1b.
 
 ## Sumber tentang Stardew
 
-[Carpenter's Shop](https://stardewvalleywiki.com/Carpenter%27s_Shop) · [Coop](https://stardewvalleywiki.com/Coop) · [Barn](https://stardewvalleywiki.com/Barn) · [Fish Pond](https://stardewvalleywiki.com/Fish_Pond) · [Farmhouse](https://stardewvalleywiki.com/Farmhouse) · [Artisan Goods](https://stardewvalleywiki.com/Artisan_Goods) · [The Mines](https://stardewvalleywiki.com/The_Mines) · [Skull Cavern](https://stardewvalleywiki.com/Skull_Cavern) · [Tools](https://stardewvalleywiki.com/Tools) · [Cindersap Forest](https://stardewvalleywiki.com/Cindersap_Forest) · [Sprinklers](https://stardewvalleywiki.com/Crafting#Sprinklers) · [Farm Maps](https://stardewvalleywiki.com/Farm_Maps)
+[Carpenter's Shop](https://stardewvalleywiki.com/Carpenter%27s_Shop) · [Coop](https://stardewvalleywiki.com/Coop) · [Barn](https://stardewvalleywiki.com/Barn) · [Fish Pond](https://stardewvalleywiki.com/Fish_Pond) · [Farmhouse](https://stardewvalleywiki.com/Farmhouse) · [Artisan Goods](https://stardewvalleywiki.com/Artisan_Goods) · [The Mines](https://stardewvalleywiki.com/The_Mines) · [Skull Cavern](https://stardewvalleywiki.com/Skull_Cavern) · [Tools](https://stardewvalleywiki.com/Tools) · [Cindersap Forest](https://stardewvalleywiki.com/Cindersap_Forest) · [Sprinklers](https://stardewvalleywiki.com/Crafting#Sprinklers) · [Farm Maps](https://stardewvalleywiki.com/Farm_Maps) · [Sprinkler](https://stardewvalleywiki.com/Sprinkler) · [Junimo Hut](https://stardewvalleywiki.com/Junimo_Hut)
