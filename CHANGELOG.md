@@ -4,6 +4,7 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Fishing needs no shadow first.** Stand still by the water and **Cast a line** comes up over your head, on the phone too; or touch the water, and the float drops where you touched. With no shadow near, a fish swims in to it. A shadow you aim at still comes sooner, and it is that fish. (Before, the sign was hidden on touch screens and the water said nothing moved.)
 - **Nothing waits for a day number any more.** Once Wren’s raft is whole, Tobi offers the Puffhen house and the wide watering can the same morning. Your path card comes as soon as three places are filled on the Garden, Sea, and Harbor pages, or on day fourteen at the latest.
 - **The mailbox is worth a visit.** A waiting letter opens alone, as before. With nothing new, the box now opens a page of two leaves: **To do** (what the star says, what waits aboard, the board notes you have read with how many you already have, and the questions still open) and **Letters** (every letter you have opened, to read again, by sender). Grandpa’s letters, Penny’s post and the notes from bottles are all kept, also in older voyages. Reading again pays no coins.
 - **Post waits in the mailbox.** When Penny brings a letter it no longer opens by itself: the yellow flag goes up, the star says so, and one touch from anywhere aboard brings you there.

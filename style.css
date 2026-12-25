@@ -580,9 +580,16 @@ body.deep #lesson {
 #lesson.on {
   opacity: 1;
 }
+/* on a narrow screen the middle is where he stands, with the sign over his head: the line goes to the foot, above the toast */
 @media (max-width: 760px) {
   #lesson {
-    top: calc(var(--top) + 108px);
+    top: auto;
+    bottom: calc(52px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  #lesson {
+    bottom: calc(76px + env(safe-area-inset-bottom));
   }
 }
 .fishes ~ details,
