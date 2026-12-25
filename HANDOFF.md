@@ -6,7 +6,7 @@
 
 ## Now
 
-- **25 December 2026: the raft toy gets three small releases** (`docs/PLAN.md`, "Mainan rakit, tiga rilis kecil"): one cooking pot, saved layouts, the best pull. A machine of its own for each way to live waits: Ardy finds six ways too many, and four are proposed (Grower with animals, Angler, Cook, Trader). Nothing of that is decided or changed yet.
+- **25 December 2026: the raft toy gets three small releases** (`docs/PLAN.md`, "Mainan rakit, tiga rilis kecil"): one cooking pot, saved layouts, the best pull. Then, still in the toy, **one machine for each of the four ways to live** (net, trough, long table, cargo boom; at most two on a raft, so four pure rafts and six mixes; sheet N1 to N6, `docs/calc/signature.js`). **Six ways became four at Ardy’s word**: animals belong to the Grower, mending is for everybody (`docs/VARIETY.md`, 2).
 - **25 December 2026: days only invite, they never lock an upgrade** (Ardy agreed; `docs/RULES.md`, D11; what opens each thing: `docs/BACKBONE.md` 2; counted in `docs/ECONOMY.md` 7: no price changes). **A6, the small release for the live game, has its sheet and is ready to build** (`docs/PLAN.md`, "A6"; logic only, Sonnet). The raft toy no longer locks by day either (checked and passed, 01a9c17).
 - **25 December 2026: stage A is live, whole** (A0 to A5; checked release by release by the audit conversation; the whole suite and `node tests/play.js 28` passed). Now it waits: Ardy tries it on the phone, and stage B starts only when Ardy says so.
 - **25 December 2026: stage B waits for one thing more.** Ardy found placing, arranging, and upgrading in the raft toy confusing; the sheet of stage B had the same gaps (`docs/PLAN.md`, "Menaruh, menata, dan meningkatkan"). The new way is tried in `lab/flow.html` first; once Ardy likes it, it goes into the sheet and the mark 🟡 there is removed.
@@ -159,7 +159,7 @@ Prompts Ardy can paste into any AI:
 | Question | Blocks |
 |---|---|
 | ~~Puffhen with coop for 350~~ (decided: 350, `docs/ECONOMY.md` 3.2). Tobi sells two scrap a day at most? Small weeds on the raft each morning? (`docs/BACKBONE.md`, 13) | 2b2, from step b on |
-| Are the six ways to live right? (`docs/VARIETY.md`, 12) | 2b2, step d |
+| ~~Are the six ways to live right?~~ Four now: Grower with animals, Angler, Cook, Trader (`docs/VARIETY.md`, 2) | Nothing now |
 | A small gift from where one spends the night? (`docs/FIELD.md`, 3) | Nothing now |
 | Is the toy `lab/flow.html` fun? What feels wrong? Then: the free garden in the sandbox (`docs/BUILDINGS.md`, 8) | 2b2 |
 | Which sounds are good, which must change? | Nothing, but nobody else can answer it |

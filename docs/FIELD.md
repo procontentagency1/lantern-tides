@@ -86,9 +86,9 @@ Sudah dirancang di [FARM.md](FARM.md), 4: **bintang, cepat, atau basah dua hari*
 |---|---|---|
 | **Lantern Harbor** | Tamu datang lebih awal ke mejamu | Cook, Trader |
 | **Fernwick** | Embun hutan: dua bak kering tersiram sendiri | Grower |
-| **Gullrest** | Burung meninggalkan satu benih, kadang benih misteri | Grower, Keeper |
+| **Gullrest** | Burung meninggalkan satu benih, kadang benih misteri | Grower |
 | **Breakwater** | Arus dalam: jaring dan perangkap terisi lebih baik | Angler |
-| **Shell Islet** | Sesuatu tersangkut di bawah rakit | Mender |
+| **Shell Islet** | Sesuatu tersangkut di bawah rakit | Yang suka memperbaiki |
 | **Laut terbuka** | Tenang, dan sesekali cahaya di air | Slow Mornings |
 
 - Nilainya kecil, sekitar 5% dari sehari. **Tidak pernah wajib**, dan tidur di pelabuhan tidak pernah salah.
