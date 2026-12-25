@@ -405,7 +405,9 @@ const FISH = (() => {
     /* during the lesson an arrow shows which shadow is meant */
     const near = !st && lesson() && can() && shadows.filter(o => o.a > 0.3 && !o.st).sort((p, q) => Math.abs(p.x - heroX()) - Math.abs(q.x - heroX()))[0]; // prettier-ignore
     if (near) arrow(c, near.x, near.y - 16 + (calm ? 0 : Math.sin(T * 4) * 4));
-    if (waits() && player.on === 'ship' && !player.room) arrow(c, ROD[1] + ship.x, DECK - 136 + ship.bob + (calm ? 0 : Math.sin(T * 4) * 4)); // prettier-ignore
+    /* one arrow at the stern: the rod first, then the post that waits (its flag is only a few dots on a small phone) */
+    const at = player.on === 'ship' && !player.room && (waits() ? ROD[1] : STORY.mail() && PORCH.MAIL);
+    if (at) arrow(c, at + ship.x, DECK - 136 + ship.bob + (calm ? 0 : Math.sin(T * 4) * 4));
     if (!st) return;
     const [x0, y0] = tip(),
       t = st === 'cast' ? clamp((f.t - 0.3) / 0.45, 0, 1) : 1,
@@ -477,7 +479,8 @@ const FISH = (() => {
   }
   const box = () => {
     const L = shadows.filter(o => o.a).map(o => [o.x - 55, o.y - (lesson() ? 50 : 22), o.x + 55, o.y + 26]);
-    if (waits() && player.on === 'ship') L.push([ROD[1] + ship.x - 14, DECK - 175, ROD[1] + ship.x + 14, DECK - 120]);
+    const at = player.on === 'ship' && (waits() ? ROD[1] : STORY.mail() && PORCH.MAIL);
+    if (at) L.push([at + ship.x - 14, DECK - 175, at + ship.x + 14, DECK - 120]);
     if (st) {
       const [x, y] = tip();
       L.push([

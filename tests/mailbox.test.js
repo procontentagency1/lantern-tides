@@ -22,6 +22,10 @@ test(
     await night();
     ok(await E(() => STORY.mail()), 'unopened, it is still there the next morning');
 
+    await t.put({ x: 640 });
+    await wait(600);
+    await shot('arrow');
+
     /* from upstairs, one touch */
     await t.put({ x: 800 });
     await E(() => Object.assign(player, { y: DECK - FLOOR, x: 800 }));
