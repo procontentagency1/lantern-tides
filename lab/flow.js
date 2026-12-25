@@ -2,35 +2,42 @@
    harvest, ropes and the chain), docs/BUILDINGS.md "Kincir" (shared power), and docs/BUILD.md, 3c (everfig, the Great Wheel). Every result is worked out
    at once; the page only shows afterwards what already happened. It is a toy: prices, growth and pots are its own (lab/flow.test.js checks the rules).
    A place is a column (0 to 27, the boat is to the right) and a floor s (0 the raft boards, 1 the upper boards). Each floor has things standing on it,
-   and one gutter lane above them. Below the raft hang ropes and the chain */
+   and one gutter lane above them. Below the raft hang ropes and the chain. A lower gutter that reaches the boat runs into her hold: there the columns go
+   on (29 to 31, for pots and jars), and what nobody wants lands on the shelf. One is free to leave it alone: a crate on the raft does as well.
+   HOLD_IS_OPEN = false takes it away again */
 'use strict';
 const FLOW = (() => {
   const COLS = 28,
-    WHEEL_AT = [22, 23, 24, 25]; // the wheel's own columns below the raft
-  /* layer: floor (stands on a floor), lane (in a gutter line), boards, under. `day` is when the game first offers it (docs/BACKBONE.md, 2) */
+    WHEEL_AT = [22, 23, 24, 25], // the wheel's own columns below the raft
+    HOLD_IS_OPEN = true, // Ardy tries it here first; in the game Tobi builds the hold (docs/BUILDINGS.md)
+    HOLD = [29, 31],
+    SHELF = 33.5;
+  const inHold = c => c > COLS;
+  /* layer: floor (stands on a floor), lane (in a gutter line), boards, under; hold: it may stand in the boat's hold too. `day` is only when the game comes
+     with the idea (docs/BACKBONE.md, 2): a day never locks anything. What locks is money, material, the level before, or whoever brings what goes in */
   const KINDS = {
     radish: { n: 'Radish', layer: 'floor', price: 80, bed: 1, nights: 1 },
     potato: { n: 'Potato', layer: 'floor', price: 80, bed: 1, nights: 2 },
-    wheat: { n: 'Wheat', layer: 'floor', price: 80, bed: 1, nights: 1 },
-    sunflower: { n: 'Sunflower', layer: 'floor', price: 80, bed: 1, nights: 2 },
-    tree: { n: 'Everfig', layer: 'floor', price: 2000, w: 3, max: 2, low: 1 },
+    wheat: { n: 'Wheat', layer: 'floor', level: 3, price: 80, bed: 1, nights: 1 },
+    sunflower: { n: 'Sunflower', layer: 'floor', level: 3, price: 80, bed: 1, nights: 2 },
+    tree: { n: 'Everfig', layer: 'floor', level: 5, price: 2000, w: 3, max: 2, low: 1 },
     boards: { n: 'Upstairs', layer: 'boards', price: 120, w: 4 },
     tank: { n: 'Barrel', layer: 'floor', price: 150, w: 2, level: 1 },
     gutter: { n: 'Gutter', layer: 'lane', price: 60, level: 1 },
     crate: { n: 'Crate', layer: 'floor', price: 30 },
-    soup: { n: 'Soup pot', layer: 'floor', price: 200, low: 1, of: ['radish', 'kelp'] },
-    chowder: { n: 'Chowder', layer: 'floor', price: 300, low: 1, of: ['potato', 'clam'] },
-    kelp: { n: 'Kelp rope', layer: 'under', price: 60, nights: 1, gives: 2 },
-    clam: { n: 'Clam rope', layer: 'under', price: 60, nights: 2, gives: 1 },
+    soup: { n: 'Soup pot', layer: 'floor', hold: 1, price: 200, low: 1, of: ['radish', 'kelp'] },
+    chowder: { n: 'Chowder', layer: 'floor', hold: 1, price: 300, low: 1, of: ['potato', 'clam'] },
+    kelp: { n: 'Kelp rope', layer: 'under', level: 2, price: 60, nights: 1, gives: 2 },
+    clam: { n: 'Clam rope', layer: 'under', level: 2, price: 60, nights: 2, gives: 1 },
     chain: { n: 'Chain', layer: 'under', price: 150, level: 2 },
     mill: { n: 'Millstone', layer: 'lane', price: 400, level: 3, low: 1 },
     presser: { n: 'Presser', layer: 'lane', price: 0, part: 'presser', max: 1, low: 1 },
     post: { n: 'Post', layer: 'floor', price: 0, w: 2, part: 'shaft', max: 1, low: 1, day: 107 },
     coop: { n: 'Coop', layer: 'floor', price: 350, w: 6, max: 1, low: 1, day: 10, tobi: 'house' },
-    churn: { n: 'Churn', layer: 'floor', price: 0, max: 1, low: 1, day: 10, holds: ['egg', 'milk'], room: 3 },
-    jar: { n: 'Jam jar', layer: 'floor', price: 200, low: 1, day: 13, holds: ['radish', 'potato', 'fig'], room: 3 },
-    soap: { n: 'Soap pot', layer: 'floor', price: 250, low: 1, day: 43, holds: ['slime'], room: 3 },
-    loom: { n: 'Loom', layer: 'floor', price: 300, low: 1, day: 48, holds: ['wool'], room: 3 },
+    churn: { n: 'Churn', layer: 'floor', house: 1, price: 0, max: 1, low: 1, day: 10, holds: ['egg', 'milk'], room: 3 },
+    jar: { n: 'Jam jar', layer: 'floor', hold: 1, price: 200, low: 1, day: 13, holds: ['radish', 'potato', 'fig'], room: 3 },
+    soap: { n: 'Soap pot', layer: 'floor', house: 3, price: 250, low: 1, day: 43, holds: ['slime'], room: 3 },
+    loom: { n: 'Loom', layer: 'floor', house: 4, price: 300, low: 1, day: 48, holds: ['wool'], room: 3 },
     stall: { n: 'Stall', layer: 'floor', price: 350, w: 2, max: 1, low: 1, day: 24, tobi: 'stall' },
     hut: { n: 'Hut', layer: 'floor', price: 500, w: 6, max: 1, low: 1, day: 31, tobi: 'hut' },
   };
@@ -114,7 +121,8 @@ const FLOW = (() => {
       auto: false, // days of a few seconds, only to watch: beds are sown by themselves
       paid: 0, // what the chest paid this morning
       free: false,
-      open: false, // everything may be had, whatever the day
+      open: false, // everything may be had, whatever it asks for
+      pantry: { n: 0, v: 0, mix: {} }, // the shelf in the hold
       raft: 'wreck', // 'wreck', 'tobi' (he works tonight), 'whole'
       cleared: [],
       tugs: {},
@@ -144,7 +152,6 @@ const FLOW = (() => {
     };
     const say = e => W.events.length < 300 && W.events.push(e);
     const width = k => KINDS[k].w || 1;
-    const opened = d => W.open || !d || W.day >= d;
     const covers = (t, c) => c >= t.c && c < t.c + width(t.k);
     const at = (layer, c, s = 0) => W.things.find(t => KINDS[t.k].layer === layer && (layer === 'under' || layer === 'boards' || t.s === s) && covers(t, c));
     const boards = c => !!at('boards', c);
@@ -156,6 +163,12 @@ const FLOW = (() => {
         w = width(k);
       if (W.raft !== 'whole') return 'First the wreck: clear it, and let Tobi make it whole.';
       const site = W.order?.c >= 0 && K.layer === 'floor' && !s && W.order;
+      if (inHold(c) && K.layer === 'floor' && !s) {
+        if (!K.hold || !HOLD_IS_OPEN) return 'The hold is for pots and jars.';
+        if (c < HOLD[0] || c > HOLD[1]) return 'No room there.';
+        if (at('floor', c, 0) && at('floor', c, 0) !== self) return 'Something stands there.';
+        return self ? '' : lock(k);
+      }
       if (c < 0 || c + w > COLS) return 'That is off the edge of the raft.';
       if (K.layer === 'boards') s = 1;
       if (K.layer === 'under') s = 0;
@@ -171,14 +184,19 @@ const FLOW = (() => {
         if (k === 'tank' && at('lane', q, s)) return 'Something stands there.';
       }
       if (self) return '';
-      if (!opened(K.day)) return `The game offers this on day ${K.day}. (Menu can jump there.)`;
-      if (k === 'churn' && !W.house) return 'The churn comes with the coop.';
-      if (K.level && W.level < K.level) return K.level === 1 ? 'Build the water wheel first: tap Upgrade.' : `This needs the water wheel at level ${K.level}.`;
-      if (K.part && !W.parts[K.part]) return 'Buy this part of the Great Wheel first: tap Upgrade.';
+      if (lock(k)) return lock(k);
       if (K.max && count(k) >= K.max) return `Only ${K.max} of these.`;
       if (W.level === 1 && k === 'gutter' && count('gutter') >= 3) return 'Level 1 has three gutters. Upgrade the wheel for more.';
       if (W.level === 1 && k === 'tank' && count('tank') >= 1) return 'Level 1 fills one barrel. Upgrade the wheel for more.';
       if (K.layer === 'under' && K.nights && count('kelp') + count('clam') >= ROPES) return `Six ropes is all the raft can hold.`;
+      return '';
+    }
+    /* what a kind still asks for, besides coins and a place; '' when it may be had */
+    function lock(k) {
+      const K = KINDS[k];
+      if (K.house && W.house < K.house && !W.open) return K.house === 1 ? 'It comes with the coop.' : `First the ${HOUSE[K.house].who.toLowerCase()}: upgrade the animal house.`;
+      if (K.level && W.level < K.level) return K.level === 1 ? 'Build the water wheel first: tap Upgrade.' : `This needs the water wheel at level ${K.level}.`;
+      if (K.part && !W.parts[K.part]) return 'Buy this part of the Great Wheel first: tap Upgrade.';
       return '';
     }
     const pay = n => {
@@ -360,6 +378,7 @@ const FLOW = (() => {
         [k, v] = passes(k, v, m);
         path.push({ c: q, row: 'g0', k, via: m.k });
         const n = q + d;
+        if (n >= COLS && HOLD_IS_OPEN) return hold(k, v, path);
         if (n < 0 || n >= COLS) return { k, v, to: q, path };
         if (!at('lane', n, 0) || F.fed.get('0,' + n)?.dir !== d) {
           q = n;
@@ -375,6 +394,13 @@ const FLOW = (() => {
       }
       path.push({ c: q, row: 'f0' });
       return { k, v, to: q, take: wants(take, k) ? take : null, path };
+    }
+    /* off the end beside the boat: through the round hole, along the rail under her deck, and into the first thing that wants it. The shelf takes the rest */
+    function hold(k, v, path) {
+      const take = W.things.filter(t => inHold(t.c) && wants(t, k)).sort((a, b) => a.c - b.c)[0] || null,
+        to = take ? take.c : SHELF;
+      path.push({ c: COLS, row: 'g0' }, { c: COLS, row: 'rail' }, { c: to, row: 'rail' }, { c: to, row: 'h0' });
+      return { k, v, to, take, path, hold: true };
     }
     function pile(c, k, v) {
       const p = (W.piles[c] ??= { n: 0, v: 0, k });
@@ -395,6 +421,7 @@ const FLOW = (() => {
       if (r.take && !wants(r.take, r.k)) r.take = null; // filled up by the one before
       const t = r.take;
       flight.to = r.to;
+      if (!t && r.hold) return (put(W.pantry, r.k, r.v), (flight.into = 'shelf'), say(flight));
       if (!t) return (pile(r.to, r.k, r.v), say(flight));
       flight.into = t.id;
       say(flight);
@@ -411,13 +438,15 @@ const FLOW = (() => {
       while (of.every(q => p.has[q])) {
         of.forEach(q => p.has[q]--);
         W.stats[p.k] = (W.stats[p.k] || 0) + 1;
-        const beside = [p.c + 1, p.c - 1].map(c => at('floor', c, 0)).find(t => t && (t.k === 'crate' || wants(t, p.k)));
-        const flight = { e: 'fly', k: p.k, path: [{ c: p.c, row: 'f0' }, { c: beside ? beside.c : p.c, row: 'f0' }], cooked: true };
+        const beside = [p.c + 1, p.c - 1].map(c => at('floor', c, 0)).find(t => t && inHold(t.c) === inHold(p.c) && (t.k === 'crate' || wants(t, p.k)));
+        const low = inHold(p.c),
+          row = low ? 'h0' : 'f0',
+          flight = { e: 'fly', k: p.k, path: [{ c: p.c, row }, { c: beside ? beside.c : low ? SHELF : p.c, row }], cooked: true, pot: p.id };
         if (beside?.k === 'post') (beside.inside.push({ k: p.k, v: VALUE[p.k] }), (flight.into = beside.id));
         else {
-          const into = beside || p;
+          const into = beside || (low ? W.pantry : p);
           put(into, p.k, VALUE[p.k]);
-          flight.into = into.id;
+          flight.into = into.id || 'shelf';
         }
         say(flight);
       }
@@ -502,6 +531,11 @@ const FLOW = (() => {
     function gaps() {
       const L = [];
       if (W.raft !== 'whole' || !W.level) return L;
+      if (W.stage === 'home') {
+        /* this lesson is about the way into the boat, and nothing else */
+        for (let c = 25; c < COLS; c++) if (!at('lane', c, 0)) return [{ c, s: 0, layer: 'lane', say: 'On to the boat: her hull has a round hole.', fits: ['gutter'] }];
+        return W.things.some(t => t.k === 'soup') ? L : [{ c: 30, s: 0, layer: 'floor', say: 'Under the rail there is room for a pot.', fits: ['soup'] }];
+      }
       const F = solve(),
         add = (c, s, layer, say, list) => {
           const can = list.filter(k => fits(c, s).includes(k));
@@ -539,13 +573,18 @@ const FLOW = (() => {
       /* what lands on the bare boards */
       const land = (c, k) => {
         const e = roll(k, 1, c, F, true);
-        if (!e.take && !holes.has(e.to)) add(e.to, 0, 'floor', `${KINDS[e.k]?.n || e.k[0].toUpperCase() + e.k.slice(1)} ends up on the deck here.`, ['crate', 'soup', 'chowder', 'jar', 'post', 'stall']);
+        if (!e.take && !e.hold && !holes.has(e.to)) add(e.to, 0, 'floor', `${KINDS[e.k]?.n || e.k[0].toUpperCase() + e.k.slice(1)} ends up on the deck here.`, ['crate', 'soup', 'chowder', 'jar', 'post', 'stall']);
       };
       for (const t of up) if (drops(t, F)) land(t.c, t.k);
       for (const ch of W.things.filter(t => t.k === 'chain')) {
         const out = chainOut(ch.c);
         for (const k of new Set(below(ch).map(t => t.k))) if (out) land(out.c, k);
         if (!out && below(ch).length) lane(ch.c, 0, 'What the chain lifts needs a gutter to roll in.');
+      }
+      /* a pot whose second half grows in the sea, and nothing there yet */
+      for (const [pot, rope] of [['soup', 'kelp'], ['chowder', 'clam']]) {
+        if (!W.things.some(t => t.k === pot) || W.things.some(t => t.k === rope)) continue;
+        for (let c = COLS - 2; c >= 0; c--) if (at('lane', c + 1, 0) && fits(c, -1).includes(rope) && fits(c + 1, -1).includes('chain')) { add(c, -1, 'under', `The ${pot} wants ${rope} too. It grows on a rope down here.`, [rope]); break; } // prettier-ignore
       }
       return L.filter(g => g.say).slice(0, 4);
     }
@@ -621,6 +660,58 @@ const FLOW = (() => {
     };
     const hooked = () => W.parts.shaft && W.hook;
 
+    /* ---------- where a thing comes from and where it goes, for the light that shows it ---------- */
+    /* every way on this raft: { k, path, start, end, via }. start, end, and via are numbers of things; end 'shelf' is the shelf in the hold, null the bare deck */
+    function ways() {
+      const F = solve(),
+        L = [],
+        lanes = path => path.filter(p => p.row === 'g0').map(p => at('lane', p.c, 0)?.id),
+        add = (k, start, head, r, via = []) => L.push({ k: r.k, was: k, start: start.id, path: [...head, ...r.path], end: r.take ? r.take.id : r.hold ? 'shelf' : null, via: [...new Set([...via, ...lanes(r.path)])].filter(Boolean) });
+      if (W.level > 1) {
+        for (const t of W.things) if (drops(t, F)) add(t.k, t, [{ c: t.c, row: 'f1' }], roll(t.k, 1, t.c, F, true));
+        for (const ch of W.things.filter(t => t.k === 'chain')) {
+          const out = chainOut(ch.c);
+          for (const r of below(ch)) if (out) add(r.k, r, [{ c: r.c, row: 'u' }, { c: ch.c, row: 'u' }, { c: ch.c, row: 'g0' }], roll(r.k, 1, out.c, F, true), [ch.id]);
+        }
+      }
+      for (const t of W.things.filter(q => q.k === 'tree')) {
+        const c = [t.c + 1, t.c, t.c + 2].find(c => F.fed.get('0,' + c)?.by === 'water');
+        if (c !== undefined) add('fig', t, [{ c, row: 'f1' }], roll('fig', 1, c, F, true));
+      }
+      const row = t => (inHold(t.c) ? 'h0' : 'f0'),
+        mid = t => t.c + (width(t.k) - 1) / 2,
+        by = (k, a, b, hand) => L.push({ k, was: k, start: a.id, end: b ? b.id : 'shelf', via: [], hand, path: [{ c: mid(a), row: row(a) }, { c: b ? mid(b) : SHELF, row: row(b || a) }] });
+      for (const p of W.things.filter(t => KINDS[t.k].of)) {
+        const b = [p.c + 1, p.c - 1].map(c => at('floor', c, 0)).find(t => t && inHold(t.c) === inHold(p.c) && (t.k === 'crate' || wants(t, p.k)));
+        if (b || inHold(p.c)) by(p.k, p, b);
+      }
+      const h = coop(),
+        shop = W.things.find(t => t.k === 'post') || stall();
+      for (const m of W.things.filter(t => KINDS[t.k].holds)) {
+        if (h) for (let l = 1; l <= Math.min(4, W.house); l++) if (KINDS[m.k].holds.includes(HOUSE[l].gives)) by(HOUSE[l].gives, h, m, true);
+        const makes = m.k === 'jar' ? ['jam'] : KINDS[m.k].holds.filter((q, i) => !i || W.house > 1).map(q => MADE[q][0]);
+        for (const k of makes)
+          if (inHold(m.c)) by(k, m, null);
+          else if (shop) by(k, m, shop, true);
+      }
+      return L;
+    }
+    /* what has to do with this thing: { from, to } numbers of things (or 'shelf'), the ways between them, and whom its water reaches */
+    function links(t) {
+      const near = ways().filter(w => w.start === t.id || w.end === t.id || w.via.includes(t.id)),
+        from = new Set(near.filter(w => w.start !== t.id).map(w => w.start)),
+        to = new Set(near.filter(w => w.end !== t.id && w.end !== null).map(w => w.end)),
+        water = [];
+      if (t.k === 'tank' || (KINDS[t.k].bed && !near.length)) {
+        const F = solve(),
+          tanks = W.things.filter(q => q.k === 'tank').sort((a, b) => Math.abs(a.c - t.c) - Math.abs(b.c - t.c));
+        for (const b of t.k === 'tank' ? W.things : [t]) if (wetted(b, F)) water.push(b.id);
+        if (t.k !== 'tank' && water.length && tanks[0]) from.add(tanks[0].id);
+        if (t.k === 'tank') water.forEach(q => to.add(q));
+      }
+      return { from: [...from], to: [...to], ways: near, water };
+    }
+
     /* ---------- the wreck ---------- */
     const lumps = () => (W.raft === 'wreck' ? WRECK.map((k, i) => ({ k, c: 25 - i, i })).filter(q => !W.cleared.includes(q.i)) : []);
     const loose = i => i < 6 * W.day;
@@ -655,7 +746,6 @@ const FLOW = (() => {
     function upgradeHouse() {
       const next = HOUSE[W.house + 1];
       if (!next) return { no: 'The animal house is complete.' };
-      if (!opened(next.day)) return { no: `The game offers this on day ${next.day}. (Menu can jump there.)` };
       if (!pay(next.price)) return { no: `Not enough coins (${next.price}). Tap your coins to set them.` };
       W.house++;
       return { who: next.who };
@@ -764,12 +854,14 @@ const FLOW = (() => {
     /* a building that does not stand yet needs a place */
     const unplaced = k => !!KIND[k] && !count(KIND[k]);
     const lacks = l => (W.free ? [] : l.need.map(([m, n]) => [m, n - (W.mats[m] || 0)]).filter(q => q[1] > 0));
+    /* one thing to have lived through first: the second wheel comes after a harvest the first one has watered */
+    const first = (k, l) => (k === 'wheel' && l.to === 2 && !W.stats.grown && !W.open ? 'First let the wheel water one harvest.' : '');
     function ask(k, col) {
       const l = next(k);
       if (!l) return { no: 'Complete. There is nothing left to build here.' };
       if (W.raft !== 'whole') return { no: 'First the raft has to be whole.' };
       if (W.order) return { no: W.order.done ? 'First pull off the tarp.' : 'Tobi does one job at a time. Sleep, and he is free again.' };
-      if (!opened(l.day)) return { no: `The game offers this on day ${l.day}. (Menu can jump there.)` };
+      if (first(k, l)) return { no: first(k, l) };
       if (unplaced(k)) {
         const no = col === undefined ? 'Choose a place first.' : why(KIND[k], col, 0);
         if (no) return { no };
@@ -832,6 +924,7 @@ const FLOW = (() => {
       ship();
       const n = lever();
       morning();
+      const F = solve();
       for (const t of W.things) {
         const K = KINDS[t.k];
         if (K.holds && t.inside.length) {
@@ -840,18 +933,25 @@ const FLOW = (() => {
             put(t, ...made);
           }
           t.inside = [];
+          if (inHold(t.c)) {
+            /* in the hold it goes on to the shelf by itself */
+            for (const [k, q] of Object.entries(t.mix)) for (let i = 0; i < q.n; i++) (put(W.pantry, k, Math.round(q.v / q.n)), say({ e: 'fly', k, path: [{ c: t.c, row: 'h0' }, { c: SHELF, row: 'h0' }], into: 'shelf' }));
+            Object.assign(t, { n: 0, v: 0, mix: {} });
+          }
           continue;
         }
         if (K.bed) {
-          if (t.wet && !t.bare && t.age < K.nights) t.age++;
+          if (t.wet && !t.bare && t.age < K.nights && ++t.age === K.nights && wetted(t, F)) W.stats.grown = 1;
           t.wet = false;
         } else if (K.nights && t.age < K.nights) t.age++; // a rope keeps one load, never more
       }
       W.figs = count('tree') ? FRUIT : 0;
       water();
       W.want = wanted();
-      const levels = (list, n) => list.map((l, i) => (i && l.day === W.day && (i > 1 || n === 'Water wheel') ? `${n} ${i}` : null)).filter(Boolean);
-      const fresh = W.open ? [] : [...Object.values(KINDS).filter(K => K.day === W.day).map(K => K.n), ...levels(WHEEL, 'Water wheel'), ...levels(HOUSE, 'Animal house'), ...levels(STALL, 'Stall')];
+      /* an idea for today: only a word, never a lock */
+      const have = { 'Water wheel': W.level, 'Animal house': W.house, Stall: W.shop, Hut: count('hut') },
+        ideas = (n, list) => list.map((l, i) => l && l.day === W.day && have[n] < i && (i > 1 ? `${n} ${i}` : n)),
+        fresh = [...Object.entries(KINDS).filter(([k, K]) => K.day === W.day && !K.tobi && !lock(k) && !count(k)).map(q => q[1].n), ...ideas('Water wheel', WHEEL), ...ideas('Animal house', HOUSE), ...ideas('Stall', STALL), ...ideas('Hut', HUT)].filter(Boolean);
       say({ e: 'dawn', n, fresh });
       return n;
     }
@@ -916,6 +1016,14 @@ const FLOW = (() => {
       out(p);
       return p.v;
     }
+    /* what lies on the shelf in the hold, into his bag */
+    function unshelve() {
+      const p = W.pantry;
+      if (!p.n) return 0;
+      out(p);
+      W.pantry = { n: 0, v: 0, mix: {} };
+      return p.v;
+    }
     function tend(t) {
       const K = KINDS[t.k];
       if (ripe(t)) {
@@ -940,7 +1048,6 @@ const FLOW = (() => {
       const next = WHEEL[W.level + 1];
       if (!next) return { no: 'The wheel is complete.' };
       if (W.raft !== 'whole') return { no: 'First the raft has to be whole.' };
-      if (!opened(next.day)) return { no: `The game offers this on day ${next.day}. (Menu can jump there.)` };
       if (!pay(next.price)) return { no: `Not enough coins (${next.price}). Tap your coins to set them.` };
       W.level++;
       water();
@@ -950,7 +1057,6 @@ const FLOW = (() => {
       const next = PARTS.find(p => !W.parts[p.k]);
       if (!next) return { no: 'The Great Wheel is complete.' };
       if (W.level < 5) return { no: 'The Great Wheel is built on a level 5 wheel.' };
-      if (!opened(next.day)) return { no: `The game offers this on day ${next.day}. (Menu can jump there.)` };
       if (!pay(next.price)) return { no: `Not enough coins (${next.price}). Tap your coins to set them.` };
       W.parts[next.k] = true;
       if (next.k === 'shaft') W.hook = true;
@@ -967,7 +1073,7 @@ const FLOW = (() => {
       return { need, supply, share, speed: share * (W.sail ? 2 : 1) };
     }
 
-    const KEEP = ['coins', 'free', 'level', 'parts', 'hook', 'sail', 'off', 'day', 'things', 'piles', 'seq', 'figs', 'stats', 'open', 'raft', 'cleared', 'tugs', 'house', 'animals', 'hearts', 'egg', 'finds', 'hutName', 'shop', 'want', 'mats', 'gift', 'order', 'bag', 'chest', 'energy'];
+    const KEEP = ['coins', 'free', 'level', 'parts', 'hook', 'sail', 'off', 'day', 'things', 'piles', 'seq', 'figs', 'stats', 'open', 'raft', 'cleared', 'tugs', 'house', 'animals', 'hearts', 'egg', 'finds', 'hutName', 'shop', 'want', 'mats', 'gift', 'order', 'bag', 'chest', 'energy', 'pantry'];
     const save = () => JSON.parse(JSON.stringify(Object.fromEntries(KEEP.map(k => [k, W[k]]))));
     const load = s => {
       for (const k of KEEP) if (s[k] !== undefined) W[k] = JSON.parse(JSON.stringify(s[k]));
@@ -975,7 +1081,7 @@ const FLOW = (() => {
       if (s.shop === undefined) W.shop = count('stall') ? 2 : 0; // kept before the stall had levels
       W.events = [];
     };
-    return Object.assign(W, { gaps, fits, give, stow, unstow, worth, eat, wanted, next, unplaced, lacks, ask, cancel, unveil, drip, below, chainOut, gather, lit, limit, open4, crates, opened, lumps, loose, clear, makeWhole, pet, upgradeHouse, collect, findEgg, customer, empty, coop, at, boards, count, why, place, remove, restore, move, solve, water, roll, drops, ripe, lever, waiting, hooked, dawn, fruit, sell, take, tend, upgrade, buyPart, power, save, load });
+    return Object.assign(W, { gaps, fits, give, stow, unstow, worth, eat, wanted, next, unplaced, lacks, ask, cancel, unveil, drip, below, chainOut, gather, lit, limit, open4, crates, lock, first, links, ways, unshelve, lumps, loose, clear, makeWhole, pet, upgradeHouse, collect, findEgg, customer, empty, coop, at, boards, count, why, place, remove, restore, move, solve, water, roll, drops, ripe, lever, waiting, hooked, dawn, fruit, sell, take, tend, upgrade, buyPart, power, save, load });
   }
 
   /* ---------- ready rafts, to see it run: [kind, column, floor, how many in a row] ---------- */
@@ -998,24 +1104,26 @@ const FLOW = (() => {
     ['tank', 18, 1],
     ...row('gutter', 20, 1, 6),
     ...row('radish', 20, 1, 6),
-    ...row('gutter', 19, 0, 7),
+    ...row('gutter', 19, 0, 9),
     ...row('potato', 20, 0, 6),
-    ['soup', 26, 0],
-    ['crate', 27, 0],
+    ['crate', 26, 0],
+    ['soup', 30, 0],
     ...row('kelp', 18, 0, 3),
     ['chain', 21, 0],
   ];
   const BIG = [
-    ...SMALL,
+    /* one board less than the small raft: the fig tree grows up through that gap */
+    ...SMALL.filter(q => q[0] !== 'boards' || q[1] !== 8),
     ...row('boards', 0, 1, 2),
     ['tank', 1, 1],
-    ...row('gutter', 3, 1, 5),
-    ...row('wheat', 3, 1, 5),
+    ...row('gutter', 3, 1, 4),
+    ...row('wheat', 3, 1, 4),
     ...row('gutter', 2, 0, 5),
-    ['tree', 3, 0],
-    ['presser', 7, 0],
+    ['mill', 7, 0],
     ...row('gutter', 8, 0, 2),
-    ['mill', 10, 0],
+    ['presser', 10, 0],
+    /* in the open, beside the upper floor and not behind it */
+    ['tree', 8, 0],
     ['post', 11, 0],
     ['coop', 22, 0],
     ['churn', 0, 0],
@@ -1040,8 +1148,8 @@ const FLOW = (() => {
     },
     {
       id: 'first', when: 'Early', n: 'First machine', day: 11, level: 2, house: 0, list: BESIDE,
-      line: 'Radishes fall into the soup.',
-      steps: ['The wheel pumps water into the barrel, and the barrel waters both floors.', 'Pull the lever: the radishes drop into the gutter and the chain lifts the kelp. Both roll to the pot.', 'Radish and kelp make soup. It lands in the crate; tap the crate to sell.'],
+      line: 'Radishes fall into the soup, down in your boat.',
+      steps: ['The wheel pumps water into the barrel, and the barrel waters both floors.', 'Pull the lever: the radishes drop into the gutter and the chain lifts the kelp. Both roll into the boat.', 'In her hold a pot makes soup of them, and it lands on the shelf. Tap the shelf to take it.'],
     },
     {
       id: 'kitchens', when: 'Middle', n: 'Two kitchens', day: 24, level: 2, house: 1, right: 1,
@@ -1102,13 +1210,13 @@ const FLOW = (() => {
     {
       id: 'river', when: 'Late', n: 'The long river', day: 91, level: 5, house: 0, x: 0,
       line: 'One gutter as long as the raft.',
-      steps: ['One barrel at the far end. Its water runs the whole raft, on both floors.', 'Pull the lever, then follow the harvest: wheat turns to flour on the way, and kelp joins in the middle.', 'All of it arrives beside the boat. Radish and kelp become soup, everything else fills the crate.'],
+      steps: ['One barrel at the far end. Its water runs the whole raft, on both floors.', 'Pull the lever, then follow the harvest: wheat turns to flour on the way, and kelp joins in the middle.', 'All of it rolls into your boat. In the hold radish and kelp become soup, potatoes become jam, and the shelf takes the rest.'],
       list: [
         ...row('boards', 0, 1, 7), ['tank', 0, 1], ...row('gutter', 2, 1, 24),
         ...row('wheat', 2, 1, 6), ...row('sunflower', 8, 1, 4), ...row('potato', 12, 1, 7), ...row('radish', 19, 1, 7),
-        ...row('gutter', 1, 0, 12), ['mill', 13, 0], ...row('gutter', 14, 0, 12), ['soup', 26, 0], ['crate', 27, 0],
+        ...row('gutter', 1, 0, 12), ['mill', 13, 0], ...row('gutter', 14, 0, 14), ['soup', 29, 0], ['jar', 31, 0],
         ...row('kelp', 16, 0, 3), ['chain', 19, 0], ...row('kelp', 20, 0, 2),
-        ...row('potato', 2, 0, 5), ...row('sunflower', 7, 0, 5), ...row('radish', 12, 0, 5), ...row('potato', 17, 0, 9),
+        ...row('potato', 2, 0, 5), ...row('sunflower', 7, 0, 5), ...row('radish', 12, 0, 5), ...row('potato', 17, 0, 9), ['crate', 27, 0],
       ],
     },
     {
@@ -1160,7 +1268,7 @@ const FLOW = (() => {
     {
       id: 'biggest', when: 'Late', n: 'Everything at once', day: 110, level: 5, parts: 4, house: 1, x: 0, list: BIG,
       line: 'Every machine on one raft.',
-      steps: ['The hook lets everything fall by itself, one after the other, all day.', 'Figs and wheat go left to right through presser and millstone into the post crates.', 'Radish and kelp still meet in the soup pot on the right.'],
+      steps: ['The hook lets everything fall by itself, one after the other, all day.', 'Wheat and figs go left to right through millstone and presser into the post crates.', 'Radish and kelp still meet in the soup pot on the right.'],
     },
   ];
   /* small puzzles that teach by building: a raft with one thing missing, a few pieces, and one wish. Each adds one idea to the one before */
@@ -1197,6 +1305,14 @@ const FLOW = (() => {
       after: 'Two ways meet in one gutter, and the pot takes what it needs. The crate behind it takes the rest.',
       list: [...row('boards', 13, 1, 2), ['tank', 13, 1], ...row('gutter', 15, 1, 4), ...row('radish', 15, 1, 4), ...row('gutter', 13, 0, 7), ['crate', 21, 0]],
       won: q => q.got.soup >= 1,
+    },
+    {
+      id: 'home', n: 'Into the boat', level: 2, x: 19, give: { gutter: 3, soup: 1 },
+      goal: 'Cook the soup in the hold, the room under the deck.',
+      steps: ['See the round hole in the hull? A gutter that reaches the boat runs right in.', 'The pot goes inside, under the rail. What it does not want lands on the shelf.'],
+      after: 'The harvest comes home by itself. The hold is the cool room under the deck: pots and jars fit in, and the shelf keeps what they make.',
+      list: [...row('boards', 17, 1, 2), ['tank', 17, 1], ...row('gutter', 19, 1, 4), ...row('radish', 19, 1, 4), ...row('gutter', 18, 0, 7), ['chain', 18, 0], ...row('kelp', 19, 0, 2)],
+      won: q => q.got.soup >= 1 && q.lost === 0 && q.to.things.some(t => t.k === 'soup' && inHold(t.c)),
     },
     {
       id: 'flour', n: 'On the way', level: 3, x: 12, give: { mill: 1, crate: 1 },
@@ -1236,6 +1352,7 @@ const FLOW = (() => {
       w.stage = null;
       w.order = null;
       w.piles = {};
+      w.pantry = { n: 0, v: 0, mix: {} };
       w.finds = [];
       w.egg = null;
       for (const t of w.things) {
@@ -1256,6 +1373,7 @@ const FLOW = (() => {
       for (const g of t.inside || []) add(g.k);
       for (const [k, q] of Object.entries(t.mix || {})) add(k, q.n);
     }
+    for (const [k, q] of Object.entries(w.pantry.mix)) add(k, q.n);
     const lost = Object.values(w.piles).reduce((a, p) => a + p.n, 0);
     return { got, lost, thirsty, to: fresh() };
   }
@@ -1279,6 +1397,7 @@ const FLOW = (() => {
     /* ready, so that the lever can be tried at once, and with the gifts of this morning */
     for (const t of W.things) if (KINDS[t.k].nights) t.age = KINDS[t.k].nights;
     W.house = r.house;
+    if (W.level) W.stats.grown = 1;
     const h = W.coop();
     if (h) {
       W.hearts = 12;
@@ -1312,10 +1431,11 @@ const FLOW = (() => {
       }
       for (let i = 0; i < 4; i++) W.customer();
       for (const c of Object.keys(W.piles)) W.take(c);
+      W.unshelve();
       W.dawn();
     }
     return Math.round(((W.stats.earned || 0) - from) / days / 10) * 10;
   }
-  return { ENERGY, EAT, COLS, WHEEL_AT, KINDS, MATS, FOUND, VALUE, WHEEL, STALL, HUT, PARTS, BONUS, ORIGIN, FRUIT, HOUSE, WRECK, make, RAFTS, example, LESSONS, lesson, rehearse, income };
+  return { ENERGY, EAT, COLS, HOLD, SHELF, HOLD_IS_OPEN, WHEEL_AT, KINDS, MATS, FOUND, VALUE, WHEEL, STALL, HUT, PARTS, BONUS, ORIGIN, FRUIT, HOUSE, WRECK, make, RAFTS, example, LESSONS, lesson, rehearse, income };
 })();
 if (typeof module !== 'undefined') module.exports = FLOW;

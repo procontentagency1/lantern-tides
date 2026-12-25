@@ -2,7 +2,7 @@
 
 Satu rencana utuh, 24 Desember 2026, ditulis atas permintaan Ardy dan dibandingkan langsung dengan Stardew. **Belum ada yang dibangun, dan harga di game belum berubah.** Tidak ada yang dibangun sebelum Ardy bilang mulai.
 
-Tandanya: ✅ sudah ada di game · 🔨 rencana · ❓ menunggu keputusan Ardy. Lembar rilisnya di [PLAN.md](PLAN.md), "2b2". Hitungannya: `node docs/calc/backbone.js`. Isi musim pertama, enam cara hidup, dan impian pemain ada di [VARIETY.md](VARIETY.md).
+Tandanya: ✅ sudah ada di game · 🔨 rencana · ❓ menunggu keputusan Ardy. Lembar rilisnya di [PLAN.md](PLAN.md), "2b2". Hitungannya: `node docs/calc/backbone.js`. Isi musim pertama, empat cara hidup, dan impian pemain ada di [VARIETY.md](VARIETY.md).
 
 ## 1. Intinya dalam satu menit
 
@@ -90,6 +90,7 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 | 21 | Moon Market, lalu malamnya musim berganti | Tidak |
 
 - **Suar pertama mengikuti pemain.** Ia menyala di malam sesudah halaman ketiga selesai, juga kalau itu sebelum hari 18.
+- **Cerita dan kisah orang** tidak dihitung hal besar. Iramanya per minggu di [STORY.md](STORY.md) 5b, dan enam kisah orang musim semi mulai minggu kedua ([SYSTEMS.md](SYSTEMS.md) 3).
 - **Bintang mutu** terlihat sejak panen pertama ([SYSTEMS.md](SYSTEMS.md) 5b). Hal kecil: penyuka Stardew sudah mengenalnya.
 - **Kabut pertama** pindah ke musim panas ([SEASONS.md](SEASONS.md) 3).
 - **Hal besar di hari 8 sampai 21: enam**, dulu sekitar sepuluh, dengan empat hari berisi dua hal sekaligus.
@@ -107,7 +108,7 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 | 24 | **Kedai**, mulai dari meja lipat ([SYSTEMS.md](SYSTEMS.md) 7b) | Ya |
 | 26 | **Menyelam** di karang dangkal mulut pelabuhan ([SEA.md](SEA.md) 3) | Ya |
 | 28 | Moon Market. Surut terjauh: bengkel lama Kakek terlihat di bawah dermaga, dan di dalamnya lima belas ikat kayu untuk satu nama ([STORY.md](STORY.md) 4) | Tidak |
-| 29 | **Fernwick.** Nell minta diantar pulang. Ada yang bilang Kakek meninggalkan keluarganya | Ya |
+| 29 | **Fernwick.** Nell minta diantar pulang. Ada yang bilang Kakek meninggalkan keluarganya, dan rumah kosong itu ternyata rumahmu dulu | Ya |
 | 30 | Museum Edda. Penyuka Stardew sudah paham gunanya | Tidak |
 | 31 | **Ruangan custom** ([BUILDINGS.md](BUILDINGS.md) 2) | Ya |
 | 32 | Lomba mancing | Tidak |

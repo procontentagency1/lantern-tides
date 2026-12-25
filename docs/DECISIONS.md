@@ -18,6 +18,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 | **Hari-hari musim semi pertama yang tersebar** di banyak dokumen | Tiap sistem memilih harinya sendiri: kabut 16, angin 12, rumah hewan 14, lambung 19, kedai 22 | **Diganti** oleh satu kalender ([BACKBONE.md](BACKBONE.md) 2) | Empat belas hal baru dalam lima belas hari |
 | **Bonus bertetangga** ([HOUSE.md](HOUSE.md), [DESIGN.md](DESIGN.md) 7.4) | Ruangan atau bagian rakit yang bersebelahan saling memberi bonus, misalnya dapur di sebelah gudang | **Ditolak.** Yang menyambungkan adalah talang dan rantai yang dipasang sendiri ([BUILD.md](BUILD.md) 3b) | Ardy: terasa seperti template, selalu ada satu susunan terbaik |
 | **Jenis tempat dan pasangan di ladang** ([FIELD.md](FIELD.md)) | Rakit dibagi kotak-kotak berjenis, tanaman tertentu akur dengan tetangganya | **Diganti** oleh rakit sebagai lantai kosong ([BUILD.md](BUILD.md) 3) | Sejenis dengan bonus bertetangga |
+| **Kartu Keeper dan Mender** ([VARIETY.md](VARIETY.md) 2) | Enam cara hidup, dua di antaranya kartu baru | **Dilebur** menjadi empat, 25 Desember 2026 | Terlalu banyak pilihan sekaligus |
 | **Enam tempat cara hidup di rakit** ([VARIETY.md](VARIETY.md) 2) | Dua rakit punya enam kotak, tiap kotak diisi satu cara hidup | **Diganti** oleh lantai kosong; cara hidup muncul dari apa yang kamu taruh | Terlalu template |
 | **Tiga level tiap ruangan** ([DESIGN.md](DESIGN.md) 7.5) | Ruangan naik tiga level lewat Tobi | **Diganti** oleh lima tingkat tiap bangunan ([BUILDINGS.md](BUILDINGS.md)) | Kurang dalam |
 | **Daftar ruangan lama** ([DESIGN.md](DESIGN.md) 7.5) | Tiga belas ruangan, termasuk perpustakaan, gudang, dan akuarium | **Diganti** oleh sepuluh bangunan dan ruangan custom | Lima ruangan tidak punya kegiatan sendiri |
@@ -38,6 +39,22 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 **Yang sering dikira lama, padahal tetap berlaku:** Refit dengan pilihan A atau B, ruangan custom dengan lima tambahannya, Kincir dengan tenaga yang dibagi, dan lima toko.
 
+## 25 Desember 2026: misi dan cerita disambungkan
+
+Ardy: *"audit sistem misi dan storyline lalu update buat jadi lebih baik dan lebih nyambung lagi"*. Temuannya di [STORY.md](STORY.md) 10. Semua baris di bawah diputuskan Claude atas kepercayaan Ardy untuk cerita dan tokoh, dan boleh diubah. Tidak ada yang dipotong.
+
+| Keputusan | Kenapa |
+|---|---|
+| **Tiap misi punya benang,** dan tidak ada utas cerita yang diam satu babak penuh ([RULES.md](RULES.md) E5 dan E6) | Misi sampingan selesai sendiri-sendiri, dan dua pertanyaan di game live baru terjawab di musim dingin |
+| **Tobi naik kapal pertama kali di malam badai.** The Unpaid Bill berakhir dengan satu kaki di papan titian; hati ke-10 menunggu badai. Otto yang memasang di kapal dan rakit | Tiga dokumen memberinya tiga "pertama kali" |
+| **Jurnal Kakek di peti kuburan kapal,** bukan di bangkai kapal | Bangkainya butuh Teacup, yang baru ada sesudah babak itu selesai |
+| **Kamu lima tahun saat pindah, bukan tujuh,** dan garis tinggi badan di atasnya tebakan Kakek | Anak tujuh tahun ingat nama kotanya. Tebakan lima belas tahun bercerita lebih banyak daripada satu ukuran |
+| **Kakek menebang untuk dua musim dingin karena akhirnya mau menemui kalian** | Baris itu sudah ada di game live tanpa arti |
+| **Dua puluh kenangan Kakek ditulis,** satu tiap halaman suar | Dijanjikan [DESIGN.md](DESIGN.md) 8, baru tiga yang ada |
+| **Dua belas kisah orang dibagi dua musim** | Satu kisah berjalan sekaligus dan mulai minggu kedua: dua belas tidak muat di satu musim |
+| **Kisah pertama Tobi dan Salma maju dari F4 ke tahap C** (C6e di [ROADMAP.md](ROADMAP.md)) | Ardy, 25 Desember 2026: "Setuju semua". Musim semi pertama dinilai bersama kisah warganya |
+| **Halaman Questions tiga baris** | Pemain HP bermain sepuluh menit dan lupa. Halamannya sudah ada, bentuknya dirapikan |
+
 ## 25 Desember 2026: hari hanya mengundang
 
 | Keputusan | Kenapa |
@@ -57,6 +74,14 @@ Keputusan model saat membangun ulang mainan atas permintaan Ardy. Hanya berlaku 
 | Mulai dari rakit berisi puing, hari mengikuti kalender, tetapi bisa dilompati atau dibuka semua dari Menu | Ardy ingin merasakan alurnya dari kosong, tanpa harus menunggu 110 hari |
 | Satu hari 16 detik, tanaman tumbuh lagi sendiri, koin bisa diatur | Supaya serunya terasa dalam hitungan menit |
 | Harga kambing, siput, kelinci, barangnya, panci, dan tanaman gandum serta bunga matahari adalah angka mainan | Belum ada di rencana |
+| **Satu panci untuk semua masakan, tiga susunan yang bisa disimpan, dan satu baris rekor sesudah tuas** ([PLAN.md](PLAN.md), "Mainan rakit, tiga rilis kecil") | Ardy, 25 Desember 2026: "setuju dengan simpan susunan dan rekor tarikan saja", lalu "Itu tolong dibangun" |
+| Dua masakan baru di mainan: Golden potatoes (185) dan Egg pancakes (125) | Diputuskan sendiri. Tanpa itu tidak ada resep untuk ditemukan. Tiap masakan menambah 55 sampai 60 koin, jadi tidak ada yang selalu terbaik |
+| Panci menerima tiga dari tiap jenis, tidak memilih satu masakan | Diputuskan sendiri. Panci yang memilih akan macet kalau bahan tanpa pasangan datang lebih dulu |
+| Benda yang tidak terpakai di sebuah susunan masuk gudang bersama umur dan isinya | Diputuskan sendiri. Berganti susunan tidak boleh menghilangkan tanaman atau barang |
+| Rekor hanya satu baris, tanpa bintang, peringkat, atau selisih | Rakit yang tenang tidak boleh terasa gagal |
+| **Mesin khas: jaring, palung, meja panjang, derek muatan, dan rakit menahan paling banyak dua** ([PLAN.md](PLAN.md), "Empat mesin khas") | Mesinnya diminta Ardy; jenis dan batas duanya diputuskan sendiri. Tanpa batas, memasang keempatnya selalu menang (`docs/calc/signature.js`) |
+| **Tangan dulu, mesin kemudian** ([RULES.md](RULES.md) D13): memberi makan hewan, menyerok ikan, menjamu tamu, dan mengantar pesanan dilakukan sendiri dulu; mesinnya terbuka sesudah tiga hari, lalu tumbuh tiga tingkat, dan baru tingkat terakhir yang otomatis | Ardy, 25 Desember 2026: "Jangan langsung dari awal terbuka otomatisasinya" dan "Dibuat progresnya tetap seru dan ga instan". Jumlah hari, tingkat, dan harganya diputuskan sendiri |
+| **Empat cara hidup, bukan enam** ([VARIETY.md](VARIETY.md) 2): beternak masuk Grower, dan kartunya juga berlaku untuk hewan; memperbaiki barang menjadi kegiatan semua orang. Berlaku untuk game, bukan hanya mainan | Ardy, 25 Desember 2026: "Menurut saya aga terlalu banyak", lalu "Iya digabung aja bro". Empat itu kartu yang sudah ada di game |
 
 ## 23 Desember 2026
 

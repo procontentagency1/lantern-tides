@@ -71,8 +71,8 @@
 |---|---|
 | **Janjinya** | Barang rusak dan besi tua, ikan badai, dan suku cadang mesin |
 | **Kota** | Dr. Anwen Ka (peneliti laut, sonar), Juno (penyelam, permintaan pencarian), Gil (suku cadang untuk Kincir dan Teacup; Tobi tetap yang memasang), Captain Brandt (kisah kapal Kakek), Skerry (penjaga suar) |
-| **Alam** | **Kuburan kapal**, hanya bisa dijalani saat air surut. Barang rusak untuk diperbaiki |
-| **Titik selam** | Bangkai kapal lama Kakek, dari pelayaran terakhirnya, **dalam, dengan Teacup** (sekitar hari 65, saat gugur berganti dingin) |
+| **Alam** | **Kuburan kapal**, hanya bisa dijalani saat air surut. Barang rusak untuk diperbaiki, dan peti Kakek dengan jurnalnya ([STORY.md](STORY.md) 4) |
+| **Titik selam** | Bangkai kapal lama Kakek, dari pelayaran terakhirnya, **dalam, dengan Teacup** (sekitar hari 65, saat gugur berganti dingin). Boleh dilewati: jurnalnya sudah ditemukan di kuburan kapal |
 | **Rahasia** | Ruang radio di menara Spireback. **Kuncinya:** halaman suar *The Storm Catch*, memancing saat hujan dan badai |
 | **Yang berubah** | Badai musim gugur paling terasa di sini. Air surut membuka kuburan kapal |
 | **Suar** | Ketiga. Jurnal Kakek terbuka |
@@ -119,7 +119,7 @@
 - **Lantern Harbor:** rumah, toko, dan semua orang.
 - **Breakwater:** gua tidak pernah habis, dan ikan besar.
 - **Fernwick:** teh, pewarna, dan kaca berwarna dibutuhkan bangunan tingkat 4 dan 5.
-- **Saltmarrow:** barang rusak untuk Mender, dan suku cadang untuk Kincir dan Teacup.
+- **Saltmarrow:** barang rusak untuk diperbaiki siapa pun, dan suku cadang untuk Kincir dan Teacup.
 - **Kelp Cathedral:** barter dan laut dalam.
 - **Uang tidak bertambah dari wilayah baru.** Wilayah baru memberi **jenis** barang baru, bukan koin yang lebih banyak. Hitungan setahun di [BUILDINGS.md](BUILDINGS.md) 6 tetap berlaku.
 

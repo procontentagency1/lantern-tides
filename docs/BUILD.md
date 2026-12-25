@@ -402,7 +402,7 @@ Tidak ada langkah yang disuruh. Tiap langkah lahir dari yang sebelumnya.
 ## 6c. Rumah yang ditanggapi orang 🔨
 
 - Sesekali sore ada tamu naik. **Ia memakai apa yang kamu bangun:** duduk di bangkumu, memandang kincir, mengelus ayam di lantai atas.
-- Tiap warga punya kesukaan. Marisol berhenti di bunga, Tobi mengetuk tiang dan menilai sambunganmu.
+- Tiap warga punya kesukaan. Marisol berhenti di bunga, Tobi menilai sambunganmu dari dermaga, dan baru sesudah malam badai ia naik dan mengetuk tiangnya sendiri.
 - Mereka menyebutnya lagi beberapa hari kemudian: *"That gutter of yours. I dreamed about it."*
 - **Tidak ada nilai atau peringkat.** Hanya orang yang melihat, karena membangun lebih menyenangkan kalau ada yang melihatnya.
 - Bagian ini murah: orang, jadwal, dan bangku yang bisa diduduki sudah ada ✅.
@@ -499,7 +499,7 @@ Dihitung dengan orang yang serakah, yang membelanjakan semua uangnya untuk bak (
 - **Uang yang menumpuk sesudah hari 14 ikut teratasi**, karena selalu ada papan, talang, atau bak berikutnya.
 - **Belum dibuktikan:** hitungannya menganggap lima kayu sehari dan setengah hari untuk kegiatan lain. Pemain sungguhan pasti berbeda.
 - Rakit penuh sayur berarti tidak ada halaman, tamu, pohon, atau tempat duduk. Itu boleh, dan itu pilihan.
-- Enam cara hidup di [VARIETY.md](VARIETY.md) tetap ada, tetapi muncul dari apa yang kamu bangun, bukan dari kotak yang dipilih.
+- Empat cara hidup di [VARIETY.md](VARIETY.md) tetap ada, tetapi muncul dari apa yang kamu bangun, bukan dari kotak yang dipilih.
 - Diuji dengan `node tests/play.js` sebelum naik.
 
 ## 11. Dibanding Stardew

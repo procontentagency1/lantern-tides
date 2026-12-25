@@ -601,7 +601,7 @@ Empat kota terlihat sejak awal. Hanya Kelp Cathedral yang tersembunyi.
 
 1. Tiap suar punya **empat halaman, cukup selesaikan tiga**. Kegiatan yang tidak disukai boleh dilewati.
 2. Tiap halaman meminta 3–4 barang dari kegiatan berbeda.
-3. Halaman selesai berarti **sesuatu di dunia pulih**, dan satu kenangan Kakek terbuka.
+3. Halaman selesai berarti **sesuatu di dunia pulih**, dan satu kenangan Kakek terbuka. Kedua puluhnya ditulis di [STORY.md](STORY.md) 5c.
 4. Tiga halaman selesai berarti suar siap dinyalakan.
 5. *(disetujui Ardy, 25 Desember 2026: progres lebih mirip Stardew)* **Halaman semua suar terlihat sejak Logbook dibuka, dan boleh diisi lebih awal,** seperti Community Center. Jadi ada alasan menyimpan permata yang ditemukan di musim semi. **Suarnya tetap menyala berurutan,** karena ceritanya berurutan. Barang yang belum pernah dilihat tampil sebagai bayangan dan petunjuk tempat, bukan nama.
 6. **Tiga yang bisa dikejar.** Logbook selalu menawarkan satu untuk rumah, satu untuk suar, dan satu untuk warga atau petualangan. Pemain memilih satu untuk ★ di layar ([RULES.md](RULES.md)). **Kalender di [BACKBONE.md](BACKBONE.md) 2 tetap berlaku:** ia mengatur kapan hal baru dikenalkan, dan tiga ini mengisi hari di antaranya.
@@ -648,7 +648,7 @@ Kalau belum memilih, ★ menunjuk langkah yang bisa dikerjakan sekarang. Sumber 
 
 ### Jalur sendiri
 
-**Diperluas 24 Desember 2026: enam cara hidup, geladak kerja, dua belas impian, dan permainan kedua ada di [VARIETY.md](VARIETY.md).** Kalau berbeda dengan di bawah, berkas itu yang benar.
+**Diperluas 24 Desember 2026: empat cara hidup (dulu enam), geladak kerja, dua belas impian, dan permainan kedua ada di [VARIETY.md](VARIETY.md).** Kalau berbeda dengan di bawah, berkas itu yang benar.
 
 Ide Ardy, 23 Desember 2026: Stardew tidak membosankan karena tiap pemain punya skenarionya sendiri, dan hasilnya banyak tapi tetap terawat. **Bagian pertamanya dibangun 23 Desember 2026**: tiga halaman, empat keahlian (2b1 di [PLAN.md](PLAN.md)). Barang gabungan belum.
 
@@ -681,9 +681,9 @@ Kamu membesarkan anak paus yang dititipkan Kakek Wren, dan menyalakan suar yang 
 
 | Suar | Yang terjadi | Pertanyaan yang membuat penasaran |
 |---|---|---|
-| **1 · Breakwater** | Anak paus ditemukan di teluk Hush, dengan pesan Kakek: "Look after her for me." | Kenapa Kakek begitu peduli pada paus ini? |
+| **1 · Breakwater** | Anak paus ditemukan di teluk Hush, dengan pesan Kakek: "Look after her for me." | "I know how that is." Kenapa Kakek tahu rasanya? |
 | **2 · Fernwick** | Orang Fernwick bilang Kakek meninggalkan keluarganya, dan **itu keluargamu**. Lima belas ikat kayu untuk ibumu, Hazel, tidak pernah dikirim | Kalau ia menyiapkan kamar untuk Ibu, kenapa ia tidak pernah datang? |
-| **3 · Saltmarrow** | Jurnal di kapal lama Kakek berhenti sebelum badai musim dingin lalu. Halaman terakhirnya disimpan Captain Brandt: induk paus melindungi kapalnya, dan rumah kapal ini dibangun untuk kalian | Maukah Ibu datang? |
+| **3 · Saltmarrow** | Jurnal di peti kapal Kakek, di kuburan kapal, berhenti sebelum badai musim dingin lalu. Halaman terakhirnya disimpan Captain Brandt: induk paus melindungi kapalnya, dan rumah kapal ini dibangun untuk kalian | Maukah Ibu datang? |
 | **4 · Kelp Cathedral** | Anak paus menuntun kapal menembus kabut. Tidefolk memperlihatkan desanya, dan anak paus mengingat nada yang hilang. Arsip menunjukkan kenapa semua suar padam | Beranikah kamu menyalakan suar terakhir? |
 | **5 · Serikat Suar, Lantern Harbor** | Badai besar. Anak paus terdampar, seisi pelabuhan mengoper ember di dermaga bersamamu, dan rumahmu menyala di sebelahnya ([STORY.md](STORY.md) 4). Ibu datang. Vale mengaku, dimaafkan, dan menyalakan lampu terakhir | Bisakah kamu melepasnya? |
 | **Moonwell** | Mesin kapal mati dan Tobi menariknya, seperti dulu Kakek menarik Tobi. Semua lampu rumahmu menyala, dan keluarga paus menjawab | – |
@@ -707,7 +707,7 @@ Kamu membesarkan anak paus yang dititipkan Kakek Wren, dan menyalakan suar yang 
 | **Hari 18** | Suar pertama menyala. Ia ada di teluk Hush, kecil dan malu. Kamu memberinya nama |
 | **Hari 20** | Ia mengintip dari balik lambung yang baru dipompa kering |
 | **Musim panas, minggu 1** | Ia menirukan peluit kapalmu, salah satu nada |
-| **Minggu 2** | Ia membawa sesuatu di mulutnya: topi seseorang |
+| **Minggu 2** | Ia membawa topi kapten tua di mulutnya, dengan nama Brandt ([STORY.md](STORY.md) 4) |
 | **Minggu 3** | Ia tidur di bayangan rakitmu. Orang pelabuhan mulai datang untuk melihat |
 | **Musim gugur** | Badannya sudah sepanjang rakit. Ia berenang di samping kapal saat badai lewat |
 | **Musim dingin** | Ia menuntun kapal menembus kabut, lalu menjawab lagu Hum dengan nada yang benar |

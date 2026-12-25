@@ -50,9 +50,9 @@ Arah besarnya *(tetap)*: "Love lets go", lima suar, anak paus. **Ceritanya yang 
 | **8–15** | Berkenalan dengan Pell | |
 | **10** | Puffhen pertama, dibeli dari Mira dengan harga kenalan | |
 | **14** | Flower Festival | |
-| **18** | Tiga halaman selesai, suar menyala, dan anak paus muncul membawa pesan Kakek. Harinya mengikuti pemain ([BACKBONE.md](BACKBONE.md) 2) | Kenapa Kakek menitipkannya padaku? |
+| **18** | Tiga halaman selesai, suar menyala, dan anak paus muncul membawa pesan Kakek. Harinya mengikuti pemain ([BACKBONE.md](BACKBONE.md) 2) | *"I know how that is."* Kenapa Kakek tahu rasanya? |
 
-**Aturan:** pertanyaan dijawab dalam tujuh hari, lalu diganti pertanyaan lain. Tidak ada tanggal yang menghukum. Kalau pemain lambat, urutannya tetap dan harinya bergeser.
+**Aturan:** pertanyaan kecil dijawab dalam tujuh hari, lalu diganti pertanyaan lain. **Tiga pertanyaan besar boleh lama,** asal mendapat satu petunjuk baru tiap babak ([STORY.md](STORY.md) 5b): siapa yang menjawab dari laut, kenapa Kakek tidak pernah datang, dan kenapa semua lampu padam. Tidak ada tanggal yang menghukum. Kalau pemain lambat, urutannya tetap dan harinya bergeser.
 
 ### Pelajaran dari Kakek: tujuh misi utama di minggu pertama
 
@@ -112,6 +112,30 @@ Sesudahnya harinya mengikuti satu kalender di [BACKBONE.md](BACKBONE.md) 2.
 4. Permintaan yang lewat hilang tanpa hukuman dan tanpa kalimat kecewa.
 5. Paling banyak tiga hal di "Today", dan satu ★ *(tetap)*.
 6. **Satu pintu untuk semua tujuan** ([RULES.md](RULES.md) E4): hanya ★ yang pernah mengumumkan sesuatu. Yang lain menunggu di Logbook tanpa tanda.
+7. **Tiap misi punya benang** ([RULES.md](RULES.md) E5): ia meninggalkan satu hal yang muncul lagi di misi atau adegan lain. Benangnya boleh kecil, dan melewatkannya tidak pernah menghentikan cerita.
+
+### Bagaimana lima jenis itu saling menyambung
+
+| Jenis | Dulu | Sekarang |
+|---|---|---|
+| **Halaman Logbook** | Daftar barang | Barang, satu bagian kota yang pulih, **dan satu kenangan Kakek** ([STORY.md](STORY.md) 5c) |
+| **Kisah orang** | Selesai sendiri-sendiri | Satu benang ke cerita utama, dan satu kursi di akhir (tabel di bawah) |
+| **Papan permintaan** | Bawakan barang, dapat koin | Tetap ringan, tetapi **sekitar satu dari lima adalah surat yang bersambung**: tiga surat pendek dari orang yang sama, dan yang ketiga memperlihatkan hasilnya. Contoh: Rosa meminta kelp, lalu cangkir kecil, lalu *"Come at four. It is Otto's birthday. He thinks nobody knows."* |
+| **Pesanan besar** | Tantangan mingguan | Pilihannya selalu **satu dari rumah dan satu dari wilayah suar berikutnya**, dan barangnya terlihat dipakai di sana |
+| **Catatan rahasia** | Temuan lepas | Dua puluh catatan dibagi empat tiap babak, membicarakan hal yang sama dengan kenangan halamannya. Sepuluh legenda tetap bebas |
+
+### Halaman Questions: "tadi ceritanya sampai mana?"
+
+Halaman ini sudah ada di Logbook ✅. Sekarang ia daftar pertanyaan yang makin panjang. Orang yang bermain sepuluh menit sehari lupa. Jadi bentuknya menjadi **tiga baris yang tidak pernah bertambah: The house · The sea · The family.** Tiap baris hanya memuat tiga hal:
+
+> **The sea** · *Who answered Pip's lantern?*
+> Last: wet footprints at Hush, too small for yours.
+> Look: when the fog comes in.
+
+- **Last** adalah petunjuk terakhir, **Look** adalah tempat atau saat berikutnya, bukan jawabannya. Yang sudah terjawab dilipat di bawah dan bisa dibaca ulang.
+- **The family** baru muncul bersama kartu pertama dari Ibu.
+- **Kalau ★ memang cerita,** kalimatnya sama dengan baris Look, jadi tidak ada dua petunjuk yang berbeda.
+- **Dibanding Stardew:** di sana jurnalnya menyebut tugas, dan cerita kakek tidak punya halaman. Di sini satu ketukan menjawab "sampai mana".
 
 ### Kapan tiap jenis tujuan muncul
 
@@ -122,29 +146,52 @@ Stardew juga punya banyak tujuan, tetapi datangnya bergiliran. Supaya tidak semu
 | **Pelajaran Kakek** | Hari 1 | ★ | – |
 | **Halaman suar** | Hari 1 ✅ | ★, kalau pemain memilihnya | – |
 | **Papan permintaan** | Sekitar hari 4 | Papan di dermaga saja | Papannya kosong |
-| **Kisah orang** | Minggu kedua, satu berjalan sekaligus | Orangnya sendiri | Mereka hanya mengobrol |
+| **Kisah orang** | Minggu kedua, satu berjalan sekaligus, sekitar dua seminggu | Orangnya sendiri | Mereka hanya mengobrol |
 | **Kartu jalan** | Sesudah tiga tempat terisi di halaman suar yang baru, paling lambat hari 14 | Beacon Guild | Pintunya terkunci, dengan jam buka |
 | **Pesanan besar** | Musim panas | Papan di dermaga | Tidak ditulis di mana pun |
 | **Impian** | **Hari 23**, musim panas hari kedua | Halaman pertama Logbook | Halamannya kosong. Yang membukanya sendiri boleh mengisi lebih awal |
 
 **Ujinya:** kapan pun ditanya, pemain bisa menjawab "sekarang aku sedang mengerjakan apa?" dengan satu kalimat.
 
-### Dua belas kisah orang untuk musim pertama
+### Dua belas kisah orang: enam di musim semi, enam di musim panas
 
-| Tokoh | Judul | Yang dilakukan | Yang tertinggal di dunia |
-|---|---|---|---|
-| **Marisol** | The Empty Shelf | Satu rak selalu kosong. Tanyai tiga orang apa yang dulu ada di sana, lalu pilih sendiri isinya | Pilihanmu terpajang di toko |
-| | Minding the Shop | Jaga toko satu pagi. Tiga pembeli hanya memberi petunjuk, kamu menebak barangnya | Kamu boleh mengambil barang sebelum toko buka |
-| **Tobi** | Rusty Knows | Kotak perkakas hilang. Ikuti Rusty mengendus sampai Gullrest, lalu gali | Rusty menyambutmu tiap hari |
-| | The Unpaid Bill | Tagihan lama Kakek terselip di buku. Katakan sekarang atau simpan dulu | Tobi akhirnya naik ke kapal |
-| **Salma** | A Taste From Home | Menebak resep dari tiga petunjuk rasa. Setiap percobaan bisa dimakan | Resep baru, namanya dari kamu |
-| | Nine Chairs | Atur siapa duduk di samping siapa pada satu malam | Bangku panjang di warung |
-| **Kiki dan Bas** | Round the Buoy | Balap perahu kecil, tanpa batas waktu | Catatan waktu di tiang dermaga |
-| | The Sticker Thief | Stiker Bas hilang satu per satu. Pelakunya Pip | Stiker di cangkang Pip |
-| **Pell** | Keeper's Night | Menjaga lampu sampai tengah malam: minyak, sumbu, kaca | Kunci menara. Dari atas, peta lebih terbuka |
-| | The One That Got Away | Memancing ikan yang sama dengan cerita Pell, yang makin lama makin besar | Fotonya di dinding Pell |
-| **Mira** | Quiet Feet | Mendekati hewan yang takut: jalan pelan, berhenti, duduk | Hewan itu tinggal di halaman Mira |
-| | The Right Home | Tiga hewan, tiga keluarga. Cocokkan dari sifatnya | Hewannya terlihat di rumah barunya |
+Dulu dua belas untuk musim pertama, padahal hanya satu yang boleh berjalan sekaligus dan mulainya minggu kedua. Itu satu kisah baru tiap hari. **Isinya tidak berkurang, waktunya dibagi** (25 Desember 2026).
+
+**Tiap kisah meninggalkan dua hal:** satu perubahan di dunia, dan satu benang ke cerita utama ([STORY.md](STORY.md)). Pemain tidak diberi tahu bahwa itu benang; ia menyadarinya nanti.
+
+| Musim | Tokoh | Judul | Yang dilakukan | Yang tertinggal di dunia | Benangnya |
+|---|---|---|---|---|---|
+| **Semi** | **Marisol** | The Empty Shelf | Satu rak selalu kosong. Tanyai tiga orang apa yang dulu ada di sana, lalu pilih sendiri isinya | Pilihanmu terpajang di toko | Dulu rak itu untuk barang dari **empat pelabuhan lain**. Tiap suar yang menyala menambah satu barang di sebelah pilihanmu |
+| | **Tobi** | Rusty Knows | Kotak perkakas hilang. Ikuti Rusty mengendus sampai Gullrest, lalu gali | Rusty menyambutmu tiap hari | Di dalamnya **pensil merah**: *"Red. So nobody mixes up his lines and mine."* |
+| | **Salma** | A Taste From Home | Menebak resep dari tiga petunjuk rasa. Setiap percobaan bisa dimakan | Resep baru, namanya dari kamu | Sup lobak yang selalu diminta Wren, *"and he said it lacked something."* Resep aslinya milik Hazel |
+| | **Kiki dan Bas** | Round the Buoy | Balap perahu kecil, tanpa batas waktu | Catatan waktu di tiang dermaga | Aturan Kiki: yang kalah menerima satu ember air, dioper dari tangan ke tangan. **Barisan ember pertama** |
+| | **Mira** | Quiet Feet | Mendekati hewan yang takut: jalan pelan, berhenti, duduk | Hewan itu tinggal di halaman Mira | Cara yang sama dipakai di Hush untuk mendekati anak paus |
+| | **Pell** | Keeper's Night | Menjaga lampu sampai tengah malam: minyak, sumbu, kaca | Kunci menara. Dari atas, peta lebih terbuka | Buku jaganya: lima belas tahun lalu, satu baris kosong, dan tangki tertulis **penuh** |
+| **Panas** | **Marisol** | Minding the Shop | Jaga toko satu pagi. Tiga pembeli hanya memberi petunjuk, kamu menebak barangnya | Kamu boleh mengambil barang sebelum toko buka | Salah satunya **Vale**: minyak lampu, setiap tahun di tanggal yang sama, dan tidak pernah bilang untuk apa |
+| | **Tobi** | The Unpaid Bill | Tagihan lama Kakek terselip di buku. Katakan sekarang atau simpan dulu | Satu kaki Tobi di papan titianmu, sebentar | *"One short bed. Boards, nails."* Untuk siapa? Kenapa ia tidak menagih: adegan hati ke-8 |
+| | **Salma** | Nine Chairs | Atur siapa duduk di samping siapa pada satu malam | Bangku panjang di warung | Ia menambah **satu kursi kosong**: *"For whoever is late."* |
+| | **Kiki dan Bas** | The Sticker Thief | Stiker Bas hilang satu per satu. Pelakunya Pip | Stiker di cangkang Pip | Satu stiker tidak kembali; di tempatnya ada **kerang basah**. Musim gugur ketahuan siapa: Trill |
+| | **Pell** | The One That Got Away | Memancing ikan yang sama dengan cerita Pell, yang makin lama makin besar | Fotonya di dinding Pell | Ikannya kecil. **Yang besar di cerita Pell bukan ikan** |
+| | **Mira** | The Right Home | Tiga hewan, tiga keluarga. Cocokkan dari sifatnya | Hewannya terlihat di rumah barunya | Latihan melepas: *"One looks back. Then he goes in. That is a good sign."* |
+
+**Aturannya:**
+1. **Cerita utama tidak pernah menunggu kisah orang.** Yang dilewati hanya kehilangan benangnya. Tanpa Rusty Knows, Tobi membeli pensil merah baru; tanpa Round the Buoy, Kiki menjelaskan barisan ember dengan satu kalimat.
+2. **Pell mulai hari 15,** saat kapal sampai ke Breakwater, jadi kisahnya yang terakhir di musim semi.
+3. **Sesudah kisahnya selesai, orangnya mampir** ke rumahmu sekali dan duduk di kursi kedua. Tobi tidak: ia berdiri di dermaga dengan cangkirnya.
+
+### Benda yang kembali di malam badai dan meja panjang
+
+Di Stardew tiap kisah warga selesai sendiri-sendiri. Di sini semuanya bertemu di akhir. **Yang tidak kamu kerjakan tidak ditandai sebagai hilang,** tidak ada hitungan, dan semua orang tetap datang.
+
+| Kalau kamu pernah | Yang terlihat di akhir |
+|---|---|
+| Menyelesaikan kisah seseorang | Kursinya di meja panjang dikenali: berstiker, bertanda pensil merah, atau berbulu kucing |
+| Round the Buoy | Kiki yang memimpin barisan ember: *"Like the race! But everybody loses!"* |
+| Quiet Feet dan The Right Home | Mira yang menenangkan anak paus, dan menunjukkan tempat berdiri |
+| A Taste From Home | Hazel mencicipi supnya, diam, lalu menambahkan daun teh. Resepmu mendapat baris kedua |
+| Nine Chairs | Kursi kosong Salma. Ibu yang mendudukinya |
+| Menampung penumpang | Benda yang mereka tinggalkan menyala di jendela kamarnya |
+| Proyek kota ([ECONOMY.md](ECONOMY.md) 5) | Roti Farro di meja, panggung Kiki untuk lagunya, dan radio Dot yang memberi kabar badai sehari lebih awal |
 
 ## 4. Keahlian: lima, masing-masing sepuluh tingkat
 

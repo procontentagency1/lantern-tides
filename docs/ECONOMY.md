@@ -254,7 +254,7 @@ Seluruhnya 400.000 koin. Sesudah hari 168 pemain biasa butuh sekitar 117 hari la
 - **Harga Stardew terlalu tinggi untuk kita.** Pemain rajin menumpuk sekitar 147 ribu koin tanpa tujuan di akhir tahun kedua.
 - **Harga kecil saja belum cukup.** Yang menutupnya: mulai musim dingin sekitar tiga dari sepuluh barang emas dan ungu **dipakai**, bukan dijual, untuk hadiah, festival, bangunan, dan proyek kota.
 - **Pemain rajin** paling lama 15,8 hari, hampir sama dengan tanpa bintang (15,6). Bintang tidak memperburuknya, dan tujuannya memang masih kurang (bagian 5). Yang sangat teliti mengejar bintang mendapat 13% lebih banyak daripada yang tidak peduli, di bawah batas 20%.
-- **Belum dihitung:** harga bak dan bangunan tidak diubah, dan enam cara hidup belum dibandingkan dengan bintang. Diulang dengan `tests/play.js` di rilis C0 dan E6.
+- **Belum dihitung:** harga bak dan bangunan tidak diubah, dan keempat cara hidup belum dibandingkan dengan bintang. Diulang dengan `tests/play.js` di rilis C0 dan E6.
 
 ### 6b. Dihitung: stoples pertama di hari 13
 

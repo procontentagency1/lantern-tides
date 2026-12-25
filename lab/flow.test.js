@@ -75,7 +75,7 @@ harvest('H1', [['radish', 1, 11, 12], ['gutter', 0, ...span(9, 12)], ['crate', 0
 harvest('H2', [['radish', 1, 11, 12], ['gutter', 0, ...span(9, 12)]], 'crate  pile 13:2');
 harvest('H3', [['radish', 1, 15], ['gutter', 0, ...span(9, 12)]], 'crate  pile ');
 harvest('H4', [['radish', 0, 11], ['gutter', 0, ...span(9, 12)]], 'crate  pile ');
-harvest('H7', [['radish', 1, 11], ['gutter', 0, ...span(9, 27)]], 'crate  pile 27:1');
+harvest('H7', [['radish', 1, 11], ['gutter', 0, ...span(9, 27)]], 'crate  pile ');
 {
   const w = raft(2, [['tank', 1, 8], ['radish', 1, 11], ['gutter', 0, ...span(9, 12)], ['crate', 0, 13]]);
   ripen(w);
@@ -229,7 +229,7 @@ for (const { id, steps } of F.RAFTS) {
   w.remove(w.place('tree', 3, 0).t);
   check('free', w.coins === 500);
   w.free = w.open = false;
-  check('locked', !!w.place('gutter', 1, 0).no && !!w.place('chain', 1, 0).no && !!w.place('coop', 1, 0).no);
+  check('locked', !!w.place('gutter', 1, 0).no && !!w.place('chain', 1, 0).no && !!w.place('loom', 1, 0).no);
 }
 /* from the start: the wreck, Tobi, eight beds where the game has them */
 {
@@ -322,11 +322,60 @@ for (const { id, steps } of F.RAFTS) {
   while (w.drip());
   check('all in the end', w.waiting() === 0);
 }
-/* the days of the plan */
+/* a day invites and never locks: what locks is money, material, and what came before */
 {
   const w = F.make();
-  w.raft = 'whole';
-  check('wheel on day 8', !!w.upgrade().no && ((w.day = 8), !w.upgrade().no));
+  Object.assign(w, { raft: 'whole', coins: 1e6, mats: { w: 99, k: 99, l: 99, c: 99, g: 99, t: 99, i: 99, v: 99, m: 99 } });
+  const build = (k, c) => (w.ask(k, c).no || (w.dawn(), w.unveil(), (w.day = 1), ''));
+  check('D1 the wheel on the first day', !build('wheel') && w.level === 1);
+  check('D2 the second after one harvest', /harvest/.test(w.ask('wheel').no));
+  w.place('tank', 10, 0);
+  w.place('gutter', 12, 0);
+  w.place('radish', 12, 0);
+  w.dawn();
+  check('D3 a harvest the wheel has watered', w.stats.grown === 1);
+  w.day = 1;
+  check('D4 then every level, one after the other', [2, 3, 4, 5].every(() => !build('wheel')) && w.level === 5);
+  check('D5 the loom waits for the rabbit', /rabbit/.test(w.place('loom', 20, 0).no) && !build('house', 0) && /rabbit/.test(w.place('loom', 20, 0).no));
+  check('D6 up to the rabbit', [2, 3, 4].every(() => !build('house')) && !w.place('loom', 20, 0).no);
+  check('D7 no kind names a day', Object.keys(F.KINDS).every(k => !/day/.test(w.lock(k))));
+}
+/* the hold: a gutter that reaches the boat runs in; the first that wants it takes it, the shelf the rest */
+{
+  const w = raft(2, [['tank', 1, 8], ['radish', 1, 10, 11], ['potato', 1, 12], ['gutter', 0, ...span(9, 27)], ['kelp', 0, 9], ['chain', 0, 10]]);
+  ripen(w);
+  w.lever();
+  check('V1 all on the shelf', w.pantry.n === 5 && w.pantry.mix.radish.n === 2, JSON.stringify(w.pantry));
+  const v = F.make();
+  v.load(w.save());
+  check('V2 kept', v.pantry.n === 5);
+  w.bag = {};
+  w.unshelve();
+  check('V3 into the bag', w.bag.kelp.n === 2 && !w.pantry.n);
+  check('V4 what fits there', !w.place('soup', 29, 0).no && !w.place('jar', 31, 0).no && [['crate', 30], ['radish', 30], ['churn', 30], ['soup', 28], ['soup', 32], ['soup', 29]].every(([k, c]) => w.place(k, c, 0).no));
+  ripen(w);
+  w.things.forEach(t => delete t.bare);
+  w.lever();
+  check('V5 soup on the shelf, the potato in the jar', w.pantry.mix.soup.n === 2 && w.pantry.n === 2 && w.things.find(t => t.k === 'jar').inside.length === 1, JSON.stringify(w.pantry));
+  w.dawn();
+  check('V6 the jar works for the shelf', w.pantry.mix.jam.n === 1 && !w.things.find(t => t.k === 'jar').n);
+  check('V7 it can be moved in and out', !w.move(w.things.find(t => t.k === 'jar'), 20, 0).no && !w.move(w.things.find(t => t.k === 'jar'), 30, 0).no);
+}
+/* where a thing comes from, and where it goes */
+{
+  const w = F.make();
+  F.example(w, 'first');
+  const one = (k, s) => w.things.find(t => t.k === k && (s === undefined || t.s === s)),
+    kinds = L => [...new Set(L.map(i => (i === 'shelf' ? i : w.things.find(t => t.id === i).k)))].sort().join();
+  let q = w.links(one('soup'));
+  check('K1 the pot', kinds(q.from) === 'kelp,radish' && kinds(q.to) === 'shelf', JSON.stringify(q));
+  check('K2 a bed upstairs', kinds(w.links(one('radish', 1)).to) === 'soup');
+  check('K3 the chain', kinds(w.links(one('chain')).from) === 'kelp');
+  check('K4 the barrel', w.links(one('tank')).water.length === 12);
+  check('K5 a bed below', kinds(w.links(one('potato', 0)).from) === 'tank');
+  F.example(w, 'farmyard');
+  q = w.links(one('churn'));
+  check('K6 the churn', kinds(q.from) === 'coop' && kinds(q.to) === 'stall', JSON.stringify(q));
 }
 /* the first lesson, watering and sleeping, is learned once */
 {
@@ -396,6 +445,7 @@ for (const { id, steps } of F.RAFTS) {
     fall: [['crate', 20, 0]],
     soup: [['soup', 20, 0], ['kelp', 14, 0], ['chain', 15, 0]],
     flour: [['mill', 19, 0], ['crate', 21, 0]],
+    home: [['gutter', 25, 0], ['gutter', 26, 0], ['gutter', 27, 0], ['soup', 30, 0]],
     both: [['chowder', 11, 0], ['crate', 10, 0], ['soup', 21, 0], ['crate', 22, 0], ['chain', 14, 0], ['chain', 17, 0]],
   }; // prettier-ignore
   for (const l of F.LESSONS) {

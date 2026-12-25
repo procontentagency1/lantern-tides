@@ -121,6 +121,7 @@ Seperti Stardew: tiap toko adalah pekerjaan yang sudah dikenal (Ardy, 24 Desembe
 10. **Investasi besar harus terasa.** Di akhir game pemain boleh kaya raya, dan kayanya datang dari menyambungkan, bukan dari satu tanaman. Bagian mesin besar balik modal dalam satu sampai satu setengah musim ([ECONOMY.md](ECONOMY.md) 5b).
 11. **Hari hanya mengundang, tidak pernah mengunci upgrade** (Ardy, 25 Desember 2026). Yang membuka upgrade: uang, bahan, tingkat sebelumnya, kemampuan, atau cerita. Yang tetap ikut hari: musim, cuaca, festival, Moon Market, lomba, kunjungan Ondo, dan surat hari-hari pertama. Nomor hari boleh **membuka lebih cepat** sebagai jaring pengaman, tidak pernah menahan ([BACKBONE.md](BACKBONE.md) 2).
 12. **Yang belum bisa dibeli menyebut apa yang kurang,** misalnya `needs 3 copper`, tidak pernah nomor harinya.
+13. **Tangan dulu, mesin kemudian** (Ardy, 25 Desember 2026). Sebuah mesin baru ditawarkan sesudah pemain beberapa kali melakukan pekerjaannya sendiri. Yang membuka adalah perbuatannya, bukan harinya, cara tangan tidak pernah hilang, dan mesinnya mulai kecil: bagian yang otomatis datang di tingkat terakhir ([PLAN.md](PLAN.md), "Empat mesin khas").
 
 ## E. Keahlian dan tujuan
 
@@ -128,6 +129,8 @@ Seperti Stardew: tiap toko adalah pekerjaan yang sudah dikenal (Ardy, 24 Desembe
 2. **Kartu jalan satu-satunya profesi,** satu keunggulan, dan bisa diganti tiap musim. Keahlian sepuluh tingkat tanpa pilihan; Refit hanya soal kemampuan kapal.
 3. **Impian dipilih sendiri,** dan hadiahnya bukan uang ([VARIETY.md](VARIETY.md) 4). Ditawarkan mulai hari 23, di musim panas.
 4. **Semua tujuan lewat satu pintu, ★.** Hanya satu tujuan pilihanmu yang tampil di layar. Baris Today, paling banyak tiga, dan yang lain menunggu di Logbook tanpa tanda ([SYSTEMS.md](SYSTEMS.md) 3).
+5. **Tiap misi punya benang.** Ia meninggalkan satu hal yang muncul lagi di misi atau adegan lain, dan cerita utama tidak pernah menunggu misi sampingan ([SYSTEMS.md](SYSTEMS.md) 3).
+6. **Tidak ada utas cerita yang diam satu babak penuh.** Pertanyaan besar mendapat satu petunjuk baru tiap babak ([STORY.md](STORY.md) 5b).
 
 ## F. Uang dan harga
 
