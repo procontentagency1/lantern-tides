@@ -39,7 +39,9 @@ const docked = () => Math.abs(ship.v) < 3 && ship.thr === 0;
 /* ---------- what E would do here ---------- */
 function nearbyAction() {
   if (FISH.st) return null;
-  return whatIsHere() || FISH.option();
+  const o = whatIsHere();
+  /* a quiet sign is not seen on a touch screen: there it must not stand in the way of the line */
+  return o && !(touch && o.quiet) ? o : FISH.option() || o;
 }
 function whatIsHere() {
   if (player.st === 'helm') return { x: player.x, y: player.y, s: 'Let go of the helm', f: () => (player.st = 'walk') };

@@ -6,7 +6,7 @@
 
 ## Now
 
-- **25 December 2026: A8, fishing without waiting for a shadow** (Ardy asked for it), has its sheet and is ready to build after A6 (`docs/PLAN.md`, "A8"; Sonnet).
+- **25 December 2026: A8, fishing without waiting for a shadow** (Ardy asked for it), is built (`js/fish.js`, `tests/fish.test.js` K1 to K9; `docs/PLAN.md`, "A8") and waits for the check before `main`. In the sandbox: "A day of fishing".
 - **25 December 2026: days only invite, they never lock an upgrade** (Ardy agreed; `docs/RULES.md`, D11; what opens each thing: `docs/BACKBONE.md` 2; counted in `docs/ECONOMY.md` 7: no price changes). **A6, the small release for the live game, is checked and live** (`docs/PLAN.md`, "A6"). The raft toy no longer locks by day either (checked and passed, 01a9c17).
 - **25 December 2026: A7, a mailbox that is useful** (Ardy asked for it after stage A; `docs/PLAN.md`, "A7"). Built (`js/post.js`, `js/postbag.js`, `tests/post.test.js`; sandbox "A full mailbox"), checked and live.
 - **25 December 2026, plan only: missions and the main story are tied together** (Ardy asked for an audit and an update; findings in `docs/STORY.md` 10). Every mission leaves a thread, every beacon page a memory of Wren's (`docs/STORY.md` 5c), no thread rests for a whole act (5b), twelve personal stories spread over two seasons (`docs/SYSTEMS.md` 3). Contradictions repaired: Tobi first comes aboard on the storm night, so Otto does what must be done on boat and raft (stage B too); the journal lies where one can reach it in autumn. Ardy agreed: the first stories of Tobi and Salma move from F4 to stage C (`docs/ROADMAP.md`, C6e).

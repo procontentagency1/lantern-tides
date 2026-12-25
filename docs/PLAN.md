@@ -1478,7 +1478,7 @@ Tes lama "from day 8 Tobi offers a coop", "and not before", dan "no path before 
 
 **Lulus kalau:** M1 sampai M10 lolos; gambarnya di HP, HP kecil, tegak, dan PC sama dengan `tests/ui.js`; dan pemain menemukan surat lama Kakek dalam tiga ketukan. **Belum terbukti sampai orang mencobanya:** apakah pemain Stardew menduga ada daftar tugas di dalam kotak surat.
 
-### A8. Memancing tanpa menunggu bayangan 🔨 siap dibangun
+### A8. Memancing tanpa menunggu bayangan 🔨 dibangun, menunggu pemeriksaan
 
 *(Ardy, 25 Desember 2026: "Kayaknya kalau mancing gausah nunggu ada bayangan ikan. Cukup berdiri dekat air aja nanti ada opsi mancing aja bro". Rilis kecil sesudah A6. Logika, kalimat, dan tes oleh Sonnet; tandanya memakai gambar yang sudah ada. Diperiksa sebelum `main`.)*
 

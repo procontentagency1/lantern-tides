@@ -27,7 +27,7 @@ test(
     is('the star sends him to the old rod', await E(() => /old rod/.test(FISH.goal())));
     await t.tap(await E(() => DAY.CRATE + 44), 500); // it leans on the right side of the chest
     is('an old save finds the rod on deck, takes it, and has an empty book', await until(() => FISH.S().rod === 1 && !Object.keys(FISH.S().book).length, null, 9000)); // prettier-ignore
-    is('the lesson begins, and marks an easy shadow near him', await until(() => /shadow/.test(FISH.advice()) && document.getElementById('lesson').classList.contains('on') && FISH.shadows.some(o => FISH.KINDS[o.k].easy && Math.abs(o.x - player.x - ship.x) < 260), null, 9000)); // prettier-ignore
+    is('the lesson begins, and marks an easy shadow near him', await until(() => /Touch the water/.test(FISH.advice()) && document.getElementById('lesson').classList.contains('on') && FISH.shadows.some(o => FISH.KINDS[o.k].easy && Math.abs(o.x - player.x - ship.x) < 260), null, 9000)); // prettier-ignore
     is(
       'every fish bites somewhere, at an hour the game has',
       await E(() => {
@@ -154,4 +154,140 @@ test(
     is('the catch is saved', await E(() => JSON.parse(localStorage['rumah-perahu-1']).life !== undefined));
   },
   { save: REPAIRED, query: '?sandbox' },
+);
+
+/* A8: fishing without waiting for a shadow. K1 to K9 of docs/PLAN.md. */
+test(
+  'fish',
+  async t => {
+    const { eval: E, wait, until, ok, press, toScreen, settle } = t;
+    await press([t.view.width / 2, t.view.height * 0.9]);
+    const stand = async (x, extra) => {
+      await E(([x, extra]) => {
+        closeModal();
+        FISH.stop('');
+        stopTrip();
+        userZoom = 1;
+        Object.assign(player, { on: 'ship', room: null, st: 'walk', x, y: DECK, vx: 0, ...extra });
+        ship.v = 0;
+        FISH.shadows.length = 0;
+        DAY.drift.length = 0;
+      }, [x, extra || {}]);
+      await wait(900);
+      await settle();
+    };
+    const sign = () => E(() => (actionChip ? nearbyAction()?.s : null));
+    const tapWater = async (dx, y = 740) => press(await toScreen(await E(dx => player.x + (player.on === 'land' ? 0 : ship.x) + dx, dx), y));
+    const fresh = () => E(() => ((DAY.state.n = 3), (DAY.state.fish = { rod: 1, float: 0, book: { glassfin: [1, 10] } }), (DAY.state.seen.fish = 1), (world.hour = 10), (DAY.state.energy = 100)));
+    await E(() => closeModal());
+    await fresh();
+
+    /* K1: the sign, and a touch on it */
+    await stand(560);
+    await E(() => (FISH.shadows.length = 0));
+    ok((await sign()) === 'Cast a line', 'K1: standing by the water with no shadow, the sign is there');
+    await press(await E(() => [(actionChip[0] + actionChip[2]) / 2, (actionChip[1] + actionChip[3]) / 2]));
+    ok(await until(() => FISH.st, null, 3000), 'K1: a touch on it casts');
+
+    /* K2: a touch on the water, no shadow */
+    await stand(560);
+    await E(() => (FISH.shadows.length = 0));
+    let at;
+    for (const dx of [120, 90, 150]) {
+      at = await E(dx => player.x + ship.x + dx, dx);
+      await tapWater(dx);
+      if (await until(() => FISH.st, null, 1500)) break;
+    }
+    ok(await until(() => FISH.st, null, 3000), `K2: a touch on the water casts ${await E(() => JSON.stringify([FISH.st, FISH.can(), player.x, player.y, $('toast').textContent, FISH.shadows.length]))}`);
+    ok(await E(at => Math.abs(FISH.f.x - at) < 25, at), 'K2: the float falls where it was touched');
+    const from = Date.now();
+    const bit = await E(() => new Promise(done => { let n = 0; const i = setInterval(() => { n += 30; if (FISH.st === 'bite' || n > 9000) (clearInterval(i), done(FISH.st === 'bite' ? n : 99999)); }, 30); }));
+    ok(bit <= 7300, `K2: it bites within seven seconds (${bit})`);
+    await E(() => FISH.press(true));
+    ok(await E(() => FISH.st === 'pull'), 'K2: and can be caught');
+
+    /* K3: a shadow near the touch is the one that comes */
+    await stand(560);
+    await E(() => (FISH.shadows.length = 0, FISH.shadows.push({ k: 'puffcod', x: player.x + ship.x + 190, y: 760, dir: 1, v: 0, t: 0, turn: 99, a: 1, st: '' })));
+    await tapWater(100);
+    ok(await E(() => FISH.st === 'cast' && FISH.f.k === 'puffcod' && FISH.shadows.length === 1), 'K3: that fish comes, and no new one');
+
+    /* K4: it fades, and comes back after a walk */
+    await stand(560);
+    await wait(5200);
+    ok((await sign()) === null, 'K4: after a few seconds it is gone');
+    await E(() => (player.vx = 120, player.x += 30));
+    await wait(1200);
+    ok((await sign()) === 'Cast a line', 'K4: after a step it is back');
+
+    /* K5: what else is here wins */
+    for (const [what, x] of [['mailbox', 'DAY.MAIL'], ['crate', 'DAY.CRATE'], ['door', 'roomX(ship.rooms.find(r => ROOMS[r.t].door && !r.s)) + ROOMS[ship.rooms.find(r => ROOMS[r.t].door && !r.s).t].door']]) {
+      await stand(await E(x => eval(x), x));
+      const s = await sign();
+      ok(s && s !== 'Cast a line', `K5: at the ${what} its own sign (${s})`);
+    }
+    await stand(await E(() => helmX() - 20), { st: 'helm' });
+    ok((await sign()) !== 'Cast a line', 'K5: at the helm no line');
+
+    /* K6: the raft, and something drifting by */
+    await E(() => (DAY.state.raft = { st: 2, day: 1, off: [], field: Array(8).fill(null) }, shipDirty = true));
+    await stand(-200);
+    ok((await sign()) === 'Cast a line', `K6: on the raft the line is offered (${await sign()})`);
+    await stand(560);
+    await E(() => (DAY.adrift('wood', player.x + ship.x + 60), (player.vx = 120), (player.x += 6)));
+    await wait(900);
+    const touched = await E(() => touch); // with a mouse the quiet sign is seen, and keeps its place
+    ok((await sign()) === (touched ? 'Cast a line' : 'Hook it'), `K6: with something drifting by, ${touched ? 'still the line' : 'the hook'}`);
+    await E(() => (window.hooked = 0, window.realHook = DAY.hook, DAY.hook = () => (window.hooked = 1)));
+    await press(await toScreen(await E(() => DAY.drift.find(o => o.k === 'wood').x), await E(() => DAY.drift.find(o => o.k === 'wood').y)));
+    ok(await until(() => window.hooked, null, 4000) && !(await E(() => FISH.st)), 'K6: a touch on it still hooks it');
+    await E(() => (DAY.hook = window.realHook, DAY.drift.length = 0));
+
+    /* K7: why not */
+    const refuse = async (setup, words, what) => {
+      await stand(560);
+      await wait(12500);
+      await E(setup);
+      await E(() => ($('toast').textContent = ''));
+      await E(() => FISH.near(player.x + ship.x + 90, KEEL + 54));
+      await wait(100);
+      const s = await E(() => $('toast').textContent);
+      ok(words.test(s) && !(await E(() => FISH.st)), `K7: ${what} (${s})`);
+    };
+    await refuse(() => ((DAY.state.n = 1), (DAY.state.fish.rod = 0)), /A rod would be nice/, 'day 1');
+    await refuse(() => ((DAY.state.n = 2), (DAY.state.fish.rod = 0)), /old rod leans/, 'the rod not taken');
+    await refuse(() => ((DAY.state.n = 3), (DAY.state.fish.rod = 1), (ship.v = 300)), /Too fast/, 'under way');
+    await refuse(() => (player.y = DECK - FLOOR), /Too high/, 'upstairs');
+
+    /* K8: casting and giving up cannot shop for a fish */
+    await fresh();
+    await stand(560);
+    await E(() => (FISH.shadows.length = 0, (window.called = 0)));
+    for (let i = 0; i < 10; i++) {
+      await E(dx => {
+        const before = [...FISH.shadows];
+        FISH.near(player.x + ship.x + dx, 740);
+        if (!before.includes(FISH.f.o)) called++;
+        FISH.stop('');
+      }, i % 2 ? 200 : -200);
+      await wait(150);
+    }
+    ok((await E(() => called)) <= 1, `K8: ten casts given up, one fish called (${await E(() => called)})`);
+
+    /* K9: from a quay */
+    await E(() => (FISH.stop(''), DAY.state.fish.rod = 1));
+    await E(() => {
+      const p = PORTS[0];
+      Object.assign(ship, { x: p.dock ?? ship.x });
+      Object.assign(player, { on: 'land', room: null, st: 'walk', x: p.quay[1] - 40, y: DECK, vx: 0, dir: 1 });
+      FISH.shadows.length = 0;
+    });
+    await wait(1200);
+    await settle();
+    const s9 = await E(() => FISH.option()?.s);
+    ok(s9 === 'Cast a line', 'K9: on a quay the line is offered');
+    await E(() => (FISH.shadows.length = 0, FISH.option().f()));
+    ok(await E(() => FISH.st === 'cast' && FISH.f.y > SHORE), 'K9: and it lands in the water');
+  },
+  { save: REPAIRED },
 );
