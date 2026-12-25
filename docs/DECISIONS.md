@@ -39,6 +39,22 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 **Yang sering dikira lama, padahal tetap berlaku:** Refit dengan pilihan A atau B, ruangan custom dengan lima tambahannya, Kincir dengan tenaga yang dibagi, dan lima toko.
 
+## 25 Desember 2026: misi dan cerita disambungkan
+
+Ardy: *"audit sistem misi dan storyline lalu update buat jadi lebih baik dan lebih nyambung lagi"*. Temuannya di [STORY.md](STORY.md) 10. Semua baris di bawah diputuskan Claude atas kepercayaan Ardy untuk cerita dan tokoh, dan boleh diubah. Tidak ada yang dipotong.
+
+| Keputusan | Kenapa |
+|---|---|
+| **Tiap misi punya benang,** dan tidak ada utas cerita yang diam satu babak penuh ([RULES.md](RULES.md) E5 dan E6) | Misi sampingan selesai sendiri-sendiri, dan dua pertanyaan di game live baru terjawab di musim dingin |
+| **Tobi naik kapal pertama kali di malam badai.** The Unpaid Bill berakhir dengan satu kaki di papan titian; hati ke-10 menunggu badai. Otto yang memasang di kapal dan rakit | Tiga dokumen memberinya tiga "pertama kali" |
+| **Jurnal Kakek di peti kuburan kapal,** bukan di bangkai kapal | Bangkainya butuh Teacup, yang baru ada sesudah babak itu selesai |
+| **Kamu lima tahun saat pindah, bukan tujuh,** dan garis tinggi badan di atasnya tebakan Kakek | Anak tujuh tahun ingat nama kotanya. Tebakan lima belas tahun bercerita lebih banyak daripada satu ukuran |
+| **Kakek menebang untuk dua musim dingin karena akhirnya mau menemui kalian** | Baris itu sudah ada di game live tanpa arti |
+| **Dua puluh kenangan Kakek ditulis,** satu tiap halaman suar | Dijanjikan [DESIGN.md](DESIGN.md) 8, baru tiga yang ada |
+| **Dua belas kisah orang dibagi dua musim** | Satu kisah berjalan sekaligus dan mulai minggu kedua: dua belas tidak muat di satu musim |
+| **Kisah pertama Tobi dan Salma maju dari F4 ke tahap C** (C6e di [ROADMAP.md](ROADMAP.md)) | Ardy, 25 Desember 2026: "Setuju semua". Musim semi pertama dinilai bersama kisah warganya |
+| **Halaman Questions tiga baris** | Pemain HP bermain sepuluh menit dan lupa. Halamannya sudah ada, bentuknya dirapikan |
+
 ## 25 Desember 2026: hari hanya mengundang
 
 | Keputusan | Kenapa |

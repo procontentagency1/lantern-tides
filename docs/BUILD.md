@@ -402,7 +402,7 @@ Tidak ada langkah yang disuruh. Tiap langkah lahir dari yang sebelumnya.
 ## 6c. Rumah yang ditanggapi orang 🔨
 
 - Sesekali sore ada tamu naik. **Ia memakai apa yang kamu bangun:** duduk di bangkumu, memandang kincir, mengelus ayam di lantai atas.
-- Tiap warga punya kesukaan. Marisol berhenti di bunga, Tobi mengetuk tiang dan menilai sambunganmu.
+- Tiap warga punya kesukaan. Marisol berhenti di bunga, Tobi menilai sambunganmu dari dermaga, dan baru sesudah malam badai ia naik dan mengetuk tiangnya sendiri.
 - Mereka menyebutnya lagi beberapa hari kemudian: *"That gutter of yours. I dreamed about it."*
 - **Tidak ada nilai atau peringkat.** Hanya orang yang melihat, karena membangun lebih menyenangkan kalau ada yang melihatnya.
 - Bagian ini murah: orang, jadwal, dan bangku yang bisa diduduki sudah ada ✅.

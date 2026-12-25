@@ -111,6 +111,8 @@ Mengikuti kalender di [BACKBONE.md](BACKBONE.md) 2, hari demi hari.
 | C6 | **Suar pertama dan anak paus** (hari 18), dengan momen kecil mingguannya. **Babak 1 cerita:** kartu dari Ibu, kursi kedua, tangki Pell, rencana pensil biru. Dipecah menjadi rilis kecil saat lembarnya ditulis | [STORY.md](STORY.md), [DESIGN.md](DESIGN.md) 8 | Ardy mencarinya lagi keesokan harinya, dan penasaran dengan Ibu |
 | C6b | **Panggung dermaga**, proyek kota pertama: warga memintanya sesudah suar menyala, dibayar bahan, dan besoknya ada malam musik | [ECONOMY.md](ECONOMY.md) 5 | Ardy berkata kotanya berubah, tanpa diberi tahu |
 | C6c | **Halaman kelima suar terlihat di Logbook** dan boleh diisi lebih awal. Logbook selalu menawarkan **tiga yang bisa dikejar**: rumah, suar, dan warga atau petualangan | [DESIGN.md](DESIGN.md) 8, "Logbook Wren" | Ardy menyimpan sesuatu untuk halaman yang jauh |
+| C6d | **Cerita yang tidak hilang:** halaman Questions dengan tiga baris (house, sea, family), jejak basah di Hush, dan kenangan Kakek di halaman The Galley. Surat bersambung di papan, dua rangkaian | [SYSTEMS.md](SYSTEMS.md) 3, [STORY.md](STORY.md) 5b dan 5c | Sesudah dua hari tidak bermain, Ardy tahu ceritanya sampai mana dengan satu ketukan |
+| C6e | **Dua kisah orang pertama:** Rusty Knows (Tobi) dan A Taste From Home (Salma), dengan benangnya ke cerita utama. Maju dari F4, disetujui Ardy 25 Desember 2026 | [SYSTEMS.md](SYSTEMS.md) 3 | Ardy bertanya sendiri siapa pemilik resep sup itu |
 | C7 | **Rumah teh Rosa** bisa dimasuki, malam teh, empat bahan liar, tujuh masakan | [FOOD.md](FOOD.md) | Ia duduk lebih dari satu menit tanpa disuruh |
 | C8 | **Contoh dapur, hanya di sandbox:** kelima tingkatnya dari luar, dari pudar tetapi indah sampai istimewa, dengan tiga pilihan di tiap slot. Belum masuk game biasa, supaya satu ruangan tidak pudar sendirian di antara yang lain | [CUSTOMIZE.md](CUSTOMIZE.md) 8b | Gambarnya bisa diurutkan tanpa label, dan Ardy tetap menyebut tingkat 1 indah |
 | C9 | **Musik pertama:** beberapa contoh pendek dulu, Ardy yang memilih, lalu lagu untuk siang, malam, dan berlayar. Lagu Wayfin untuk cerita menyusul dari tema yang sama | [LESSONS.md](LESSONS.md) 1 | Ardy tidak mematikan suaranya |
@@ -151,7 +153,7 @@ Perubahan harga dari E6 kita putuskan dengan hitungannya, lalu laporkan.
 | F1 | Kartu orang dengan keinginan musim ini, kegiatan bersama sekali seminggu | [PEOPLE.md](PEOPLE.md) 8, P3 dan P6 | Ia mengajak seseorang memancing tanpa disuruh |
 | F2 | Kalimat bersyarat gelombang pertama untuk delapan orang pelabuhan dan empat orang Breakwater: sepuluh contoh dinilai Ardy dulu | [PEOPLE.md](PEOPLE.md) 3 dan 8 | Nama ditutup, tetap ketahuan siapa yang bicara |
 | F3 | Adegan hati ke-4 dan ke-6, kabar yang menyebar, ulang tahun | [PEOPLE.md](PEOPLE.md) 2 | Ada kalimat yang diingat sesudah game ditutup |
-| F4 | Dua belas impian (ditawarkan mulai hari 23), kisah orang pertama | [VARIETY.md](VARIETY.md) 11e–f | Pemain bisa menyebut impiannya |
+| F4 | Dua belas impian (ditawarkan mulai hari 23), sepuluh kisah orang berikutnya (dua yang pertama di C6e) | [VARIETY.md](VARIETY.md) 11e–f | Pemain bisa menyebut impiannya |
 
 ### Tahap G. Musim panas: Fernwick dan menyelam · L
 

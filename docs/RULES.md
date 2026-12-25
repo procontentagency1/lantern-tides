@@ -129,6 +129,8 @@ Seperti Stardew: tiap toko adalah pekerjaan yang sudah dikenal (Ardy, 24 Desembe
 2. **Kartu jalan satu-satunya profesi,** satu keunggulan, dan bisa diganti tiap musim. Keahlian sepuluh tingkat tanpa pilihan; Refit hanya soal kemampuan kapal.
 3. **Impian dipilih sendiri,** dan hadiahnya bukan uang ([VARIETY.md](VARIETY.md) 4). Ditawarkan mulai hari 23, di musim panas.
 4. **Semua tujuan lewat satu pintu, ★.** Hanya satu tujuan pilihanmu yang tampil di layar. Baris Today, paling banyak tiga, dan yang lain menunggu di Logbook tanpa tanda ([SYSTEMS.md](SYSTEMS.md) 3).
+5. **Tiap misi punya benang.** Ia meninggalkan satu hal yang muncul lagi di misi atau adegan lain, dan cerita utama tidak pernah menunggu misi sampingan ([SYSTEMS.md](SYSTEMS.md) 3).
+6. **Tidak ada utas cerita yang diam satu babak penuh.** Pertanyaan besar mendapat satu petunjuk baru tiap babak ([STORY.md](STORY.md) 5b).
 
 ## F. Uang dan harga
 
