@@ -1478,6 +1478,72 @@ Tes lama "from day 8 Tobi offers a coop", "and not before", dan "no path before 
 
 **Lulus kalau:** M1 sampai M10 lolos; gambarnya di HP, HP kecil, tegak, dan PC sama dengan `tests/ui.js`; dan pemain menemukan surat lama Kakek dalam tiga ketukan. **Belum terbukti sampai orang mencobanya:** apakah pemain Stardew menduga ada daftar tugas di dalam kotak surat.
 
+### A8. Memancing tanpa menunggu bayangan 🔨 siap dibangun
+
+*(Ardy, 25 Desember 2026: "Kayaknya kalau mancing gausah nunggu ada bayangan ikan. Cukup berdiri dekat air aja nanti ada opsi mancing aja bro". Rilis kecil sesudah A6. Logika, kalimat, dan tes oleh Sonnet; tandanya memakai gambar yang sudah ada. Diperiksa sebelum `main`.)*
+
+**Yang salah sekarang:** di layar sentuh tidak pernah ada pilihan memancing. Tandanya sengaja disembunyikan di HP, dan ketukan di air hanya bekerja kalau kebetulan sudah ada bayangan. Kalau belum ada, jawabannya "Nothing moves down there yet". Ardy sendiri menyimpulkan bahwa dari kapal tidak bisa memancing.
+
+**Cermin Stardew:** pilih joran, tekan ke air, tunggu beberapa detik. Tidak pernah harus menunggu ikan sebelum melempar.
+
+| Kaca | Di sini sesudah A8 | Nilai (baru di atas kertas) |
+|---|---|---|
+| Mudah dipahami | Berhenti di dekat air, tandanya muncul di atas kepala: **Cast a line** | Melebihi: tidak perlu memilih joran dulu |
+| Enak dipakai | Satu ketukan, di tanda atau langsung di air | Melebihi |
+| Dalam | Bayangan tetap ada: yang melempar ke arahnya memilih ikannya dan menunggu lebih sebentar | Melebihi: di sana ikannya baru diketahui sesudah ditarik |
+| Bisa jatuh di bawah | Tanda yang selalu melayang membuat layar ramai | Tandanya memudar sendiri |
+
+**Satu kalimat untuk pemain:** berdiri di dekat air, ketuk, dan kailmu sudah di dalam.
+
+**1. Dekat air itu di mana.** Tidak ada tempat khusus. Semua tempat yang sekarang sudah boleh (`can()` di `js/fish.js`): geladak bawah, rakit, dan tepi dermaga, saat kapal hampir diam. Dari lantai atas dan di dalam rumah tidak bisa.
+
+**2. Tandanya.**
+- Muncul di atas kepala sesudah ia berdiri diam **setengah detik**, di HP maupun PC, ada bayangan atau tidak. Tulisannya `Cast a line`.
+- Sesudah **empat detik** ia memudar, supaya kapal tidak selalu berlabel. Muncul lagi saat ia berjalan lalu berhenti. Selama belum pernah menangkap ikan, ia tidak memudar.
+- **Selalu mengalah.** Pintu, kotak, orang, hewan, kemudi, dan barang yang terlihat tandanya tetap menang. Yang bertanda `quiet` di layar sentuh tidak terlihat, jadi ia tidak boleh lagi menutupi tanda memancing (di rakit, dan saat ada barang hanyut). Ketukan di barangnya sendiri tetap bekerja seperti sekarang.
+- Tidak muncul saat kapal berlayar, sedang ada halaman atau obrolan, menata, atau tokoh sedang bekerja.
+
+**3. Melempar.**
+- **Ketuk tanda:** ke bayangan terdekat dalam 200. Kalau tidak ada, 110 di depan tempat ia menghadap; kalau di sana daratan, ke sisi yang ada airnya.
+- **Ketuk air:** pelampung jatuh **di tempat yang diketuk**, paling jauh sejauh lemparan sekarang. Kalau ada bayangan di dekat ketukan (jarak seperti sekarang), ikan itulah yang datang.
+- **Tanpa bayangan:** satu ikan dipilih dengan peluang yang sama (`pick()`), muncul samar 90 sampai 130 dari pelampung, lalu berenang mendekat. Jadi pemain melihatnya datang. Sesudah itu semuanya persis seperti sekarang: mencicip, tenggelam, tarik.
+- Dari lemparan sampai pelampung tenggelam **paling lama tujuh detik**. Melempar ke bayangan tetap lebih cepat; itu hadiahnya bagi yang memperhatikan.
+- Lemparan yang dibatalkan meninggalkan ikannya sebagai bayangan. Jadi membatalkan berulang tidak bisa dipakai untuk mencari ikan langka, sebab ikan yang sama yang datang lagi.
+
+**4. Belum bisa, dan sebabnya** (paling sering sekali dalam 12 detik, seperti sekarang):
+
+| Keadaan, saat air diketuk | Kalimat |
+|---|---|
+| Hari 1, belum ada joran | `Something moves down there. A rod would be nice.` |
+| Hari 2 dan seterusnya, joran belum diambil | Seperti sekarang: `Grandpa’s old rod leans beside the crate, at the stern. Take it, and fish from here.` |
+| Kapal berlayar | `Too fast for a line. Stop the boat first.` |
+| Dari lantai atas | Seperti sekarang |
+| Tenaga habis | Seperti sekarang |
+
+`Nothing moves down there yet. Wait a moment.` dihapus.
+
+**5. Kalimat yang ikut berubah.** Pelajaran pertama: `Touch the water` (dulu "Touch a shadow in the water"). Buku ikan, "How to fish", langkah 1: `Stand on deck or at the edge of a quay, and touch the water. Touch a shadow, and that one comes.` Kalimat kosongnya: `Nothing yet. Stand by the water and cast.` Adegan sandbox "A day of fishing" ikut disesuaikan.
+
+**Yang tidak boleh berubah:** jenis ikan, peluang, jam, harga, lima tenaga per ikan, cara menarik, lomba Pell, malam dengan lampu, dan percobaan air terlihat di sandbox. Mengetuk hewan laut, lumba-lumba, atau barang hanyut tetap menang atas melempar. Berjalan dengan mengetuk geladak tidak boleh berubah menjadi melempar.
+
+**Kasus tes, dibuat gagal dulu** (`tests/fish.test.js`, di HP dan PC):
+
+| Kode | Keadaan | Yang harus terjadi |
+|---|---|---|
+| K1 | Joran ada, tidak ada bayangan, diam di geladak | Tanda `Cast a line` terlihat di layar sentuh, dan ketukan padanya melempar |
+| K2 | Sama, air diketuk | Pelampung jatuh di tempat itu, ikan datang, tergigit dalam tujuh detik, bisa ditangkap |
+| K3 | Ada bayangan di dekat ketukan | Ikan itu yang datang, tidak ada ikan baru |
+| K4 | Diam lima detik, sudah pernah menangkap ikan | Tandanya hilang; berjalan lalu berhenti, muncul lagi |
+| K5 | Di depan pintu, kotak surat, peti, orang, dan kemudi | Tanda mereka yang terlihat |
+| K6 | Di rakit, dan saat barang hanyut lewat | Tanda memancing terlihat; ketukan di barang hanyut tetap mengaitnya |
+| K7 | Hari 1; hari 2 tanpa joran; berlayar; lantai atas | Kalimat dari tabel di atas, dan tidak melempar |
+| K8 | Melempar tanpa bayangan lalu batal, sepuluh kali | Tidak lebih dari satu ikan baru |
+| K9 | Di dermaga, tepi pulau | Sama dengan K1 dan K2, dan tidak pernah melempar ke darat |
+
+**Sebelum naik:** `node tests/run.js changed`, lalu seluruh tes, dan `node tests/play.js 28 angler cook --runs 4` sebelum dan sesudah. Koin di hari 28 tidak boleh berubah lebih dari sekitar 10%. Kalau lebih, kirim angkanya, jangan ubah harga.
+
+**Untuk pemeriksa:** gambar di HP kecil dan HP: tanda di geladak, di rakit, dan di dermaga, siang dan malam; pelampung tanpa bayangan; dan satu gambar sesudah tandanya memudar. **Lulus kalau** orang yang baru membuka adegan sandbox-nya menangkap ikan tanpa membaca apa pun.
+
 ### Mainan rakit, tiga rilis kecil: M1 satu panci, M2 simpan susunan, M3 rekor tarikan 🔨 siap dibangun
 
 *(Ardy, 25 Desember 2026: "setuju dengan simpan susunan dan rekor tarikan saja", satu panci disetujui di pesan sebelumnya, lalu "Itu tolong dibangun dan nanti segera ditest". Hanya `lab/`, tidak menyentuh game. Dimulai dari 01a9c17, yang sudah lulus.)*

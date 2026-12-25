@@ -79,6 +79,7 @@ Semua yang sudah ada menjadi mudah dipahami, sebelum ada yang baru.
 | A5 | **Turun ke darat yang gampang:** titian lebih besar, dan tidak berebut tempat dengan kemudi | [PLAN.md](PLAN.md), "A5" | Sekali ketuk langsung turun, dan memegang kemudi tidak pernah membuat turun |
 | A6 | **Upgrade tanpa menunggu hari:** kandang, penyiram lebar, dan kartu jalan terbuka karena yang kamu lakukan. Live | [PLAN.md](PLAN.md), "A6" | Pemain yang uangnya cukup tidak pernah disuruh menunggu nomor hari |
 | A7 | **Kotak surat yang berguna:** surat lama bisa dibaca lagi dan disaring per pengirim, dan daftar yang bisa dikerjakan hari ini. Permintaan Ardy sesudah tahap A live | [PLAN.md](PLAN.md), "A7" | Surat lama Kakek ditemukan dalam tiga ketukan |
+| A8 | **Memancing tanpa menunggu bayangan:** berdiri di dekat air, dan pilihannya muncul. Permintaan Ardy, sesudah A6 | [PLAN.md](PLAN.md), "A8" | Orang baru menangkap ikan pertamanya tanpa membaca apa pun |
 
 **Sudah diputuskan untuk A3** ([ECONOMY.md](ECONOMY.md) 3.2, 3.4, 3.6): Puffhen dan kandang 350, harga sea pea tetap dengan pasar kenyang untuk hasil kebun, Cook dan Grower digeser ke tengah. Diperiksa dengan `node tests/play.js` sebelum naik.
 
