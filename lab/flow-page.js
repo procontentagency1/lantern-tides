@@ -79,6 +79,7 @@
     reed1: IMG + 'deep_weed1.webp',
     reed2: IMG + 'deep_weed2.webp',
     boat: 'flow_boat.webp',
+    ledge: 'flow_ledge.webp', // the same boat without the flowers on her ledge
     art: 'flow_art.webp',
     folk: 'flow_folk.webp',
     cl4: IMG + 'cl4.webp',
@@ -2148,6 +2149,7 @@
     PORCH.draw(c);
     c.restore();
     art('hold', x, Y.deck + 2, { z: 0.94 });
+    livery();
     if (dusk > 0.3) for (const [wx, wy, wr] of WINDOWS) lights.push([x + wx, Y.deck + wy, wr]);
     if (!calm) for (const q of [190]) glow(x + q * 0.94, Y.deck + 34, 27 + Math.sin(now * 7 + q) * 1.5, '255,200,104', 0.3);
     if (FLOW.HOLD_IS_OPEN) shelf();
@@ -2155,6 +2157,35 @@
     c.textAlign = 'center';
     c.fillStyle = '#ffe9c4';
     c.fillText('the hold, under the deck', x + 176, Y.deck + 88.5);
+  }
+  /* the way of living, seen from afar: the machine farther left gives the awning over the door, the one farther right what lies on the ledge,
+     where the flowers were, and the pennant flies for both. Without such a machine she looks as ever */
+  const LEDGE = [234, 716, 0.375]; // lab/flow_boat.js cut it there
+  function livery() {
+    const own = W.standing()
+      .filter(t => 'awning_' + t.k in FLOW_ART) // the others get theirs once Ardy has seen this one
+      .sort((a, b) => a.c - b.c);
+    if (!own.length) return;
+    const x = WORLD - 20,
+      y = Y.deck - 389,
+      left = own[0].k,
+      right = own[own.length - 1].k;
+    if (ok(pictures.ledge)) c.drawImage(pictures.ledge, x + LEDGE[0] * LEDGE[2], y + LEDGE[1] * LEDGE[2], 75, 33.75);
+    art('ledge_' + right, x + 140, Y.deck - 91);
+    art('awning_' + left, x + 271, Y.deck - 84);
+    if (W.level < 4) art('mast', WORLD + 2, Y.deck); // later the sail stands there, and carries it
+    pennant(left, WORLD + 4, Y.deck - 92);
+  }
+  /* in slices, so that it ripples from the mast outwards */
+  function pennant(k, x, y) {
+    for (let i = 0; i < 46; i += 2) {
+      c.save();
+      c.beginPath();
+      c.rect(x + i, y - 20, 2.4, 40);
+      c.clip();
+      art('pennant_' + k, x, y + (calm ? 0 : Math.sin(now * 4.2 - i * 0.16) * i * 0.05));
+      c.restore();
+    }
   }
   /* the shelf in the hold: what came in, kind by kind, on three boards */
   function shelf() {

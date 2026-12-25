@@ -460,6 +460,56 @@ def _(L):
         glass_float(L, x, -7, 5)
 
 
+# ---------- the boat of an Angler: what takes the place of the pennant, the door's lintel, and the flowers on the ledge ----------
+@pic('mast', -4, -106, 4, 3, 96)
+def _(L):
+    plank(L, -2.2, -101, 4.4, 103, 'oak', 0.54, line=0.7)
+    L.shape(oval(0, -102, 3, 3), 'brass', 0.66, form='dome', line=0.5)
+    L.shape(rect(-3, -3, 6, 4), 'iron', 0.5, form='column', line=0.5)
+
+
+@pic('pennant_net', 0, -11, 46, 12, 97)
+def _(L):
+    d = 'M1 -10L45 0L1 10Z'
+    L.shape(d, 'blue', 0.64, line=0.8)
+    k = L.mask(d)
+    L.shape(rect(1, -10, 4, 20), 'linen', 0.8, line=0.4, clip=k)
+    L.shape('M10 0Q16 -5.400 23 0L28 -3.400V3.400L23 0Q16 5.400 10 0Z', 'linen', 0.86, line=0.5, clip=k)
+
+
+@pic('awning_net', -38, -16, 38, 24, 98)
+def _(L):
+    """a blue net drawn over two short poles; three glass floats hold its hem down"""
+    d = 'M-31 -11L31 -11L36 9Q30 15 24 9Q18 16 12 9Q6 16 0 9Q-6 16 -12 9Q-18 16 -24 9Q-30 15 -36 9Z'
+    L.shape(d, 'blue', 0.6, form='roll', line=0.8)
+    for i in range(9):
+        for p in (-1, 1):
+            x = -30 + i * 7.5
+            t = min(1, max(0, (p * 32 - x) / (p * 17)))  # the last ones end at the edge
+            L.stroke(f'M{x} -10L{x + p * 17 * t:.1f} {-10 + 21 * t:.1f}', 'linen', 0.72, 1, 0.8, False)
+    plank(L, -34, -14, 68, 4.6, 'oak_light', 0.62, line=0.7)
+    cord(L, 'M-36 9Q-30 15 -24 9Q-18 16 -12 9Q-6 16 0 9Q6 16 12 9Q18 16 24 9Q30 15 36 9', 0.7, 1.7)
+    for x in (-24, 0, 24):
+        glass_float(L, x, 14.5, 4.6)
+
+
+@pic('ledge_net', -44, -28, 44, 5, 99)
+def _(L):
+    """two oars on a rack, and red floats beside them, so that they stand out from the green shingles"""
+    for x in (-26, 22):
+        plank(L, x, -21, 5, 23, 'walnut', 0.5, line=0.75)
+    for y, a in ((-16.6, 1), (-7, -1)):
+        L.shape(rect(-34 if a > 0 else -26, y - 1.5, 60, 3), 'oak_light', 0.7, form='roll', line=0.7)
+        x = 24 * a
+        L.shape(f'M{x} {y - 1.6}Q{x + 5 * a} {y - 5} {x + 16 * a} {y - 4.4}V{y + 4.4}Q{x + 5 * a} {y + 5} {x} {y + 1.6}Z', 'linen', 0.84, form='dome', line=0.75)
+        L.shape(rect(min(x + 11 * a, x + 16 * a), y - 4.4, 5, 8.8), 'blue', 0.62, line=0.4)
+    for x, y in ((-6, -4.6), (7, -4.6)):
+        b = oval(x, y, 6, 6)
+        L.shape(b, 'red_cloth', 0.6, form='dome', line=0.75)
+        L.shape(rect(x - 7, y - 1.6, 14, 3.2), 'linen', 0.84, line=0, clip=L.mask(b))
+        plump(L, b, x, y, 6)
+
+
 # ---------- the two dishes that only the toy has ----------
 def dish(n):
     return pic('i_' + n, -16, -16, 16, 16, 60, 1.22)
