@@ -1145,8 +1145,8 @@ for (const { id, steps } of F.RAFTS) {
     check('every bed is wet at dawn ' + id, dry === (CAN[id] || ''), dry);
     check('the can is named ' + id, !CAN[id] || steps.join().includes('watering can'));
   }
-  const pure = ['grower', 'angler', 'cook'].map(id => F.income(id)),
-    mixed = ['grower-angler', 'cook-angler', 'cook-grower'].map(id => F.income(id));
+  const pure = ['grower', 'angler', 'cook', 'trader'].map(id => F.income(id)),
+    mixed = ['grower-angler', 'cook-angler', 'cook-grower', 'trader-grower', 'trader-angler', 'trader-cook'].map(id => F.income(id));
   check('Na the pure ones', Math.max(...pure) / Math.min(...pure) <= 1.2, pure.join());
   check('Na the best mixture', Math.max(...mixed) <= Math.max(...pure) * 1.1, mixed.join());
 }
@@ -1265,6 +1265,189 @@ for (const { id, steps } of F.RAFTS) {
     }
     check('N4 its evenings are varied ' + id, best >= (id === 'cook-grower' ? 2 : 3) && !Object.keys(w.piles).length, best + JSON.stringify(w.piles));
   }
+}
+/* ---------- N5: small orders by hand, then the cargo boom ---------- */
+{
+  const V = F.VALUE,
+    order = (want, pay = 100, mat = 'g') => ({ to: 'Fernwick', want, pay, mat });
+  /* two booms under one line that runs to the right, and a crate where it ends */
+  const quay = (lvl = 3, booms = [12, 16]) => {
+    const w = F.make();
+    w.makeWhole();
+    w.things = [];
+    w.piles = {};
+    Object.assign(w, { free: true, open: true, level: 4, bag: {} });
+    w.craftOf('boom').lvl = lvl;
+    for (const [k, c, s] of [['boards', 6, 1], ['tank', 6, 1], ...Array.from({ length: 11 }, (_, i) => ['gutter', 7 + i, 0]), ...booms.map(c => ['boom', c, 0]), ['crate', 18, 0]]) {
+      const r = w.place(k, c, s);
+      if (r.no) throw new Error(k + c + ': ' + r.no);
+    }
+    w.open = w.free = false;
+    w.coins = 0;
+    w.mats = {};
+    return w;
+  };
+  const booms = w => w.things.filter(t => t.k === 'boom'),
+    put = (w, k, n) => (w.bag[k] = { n: (w.bag[k]?.n || 0) + n, v: (w.bag[k]?.v || 0) + V[k] * n }),
+    goods = w => Object.values(w.bag).reduce((a, q) => a + q.n, 0) + w.things.reduce((a, t) => a + (t.inside?.length || 0) + (t.n || 0), 0);
+  let w = quay();
+  let [a, b] = booms(w);
+  a.order = order({ potato: 6 });
+  let F0 = w.solve(),
+    r = w.roll('radish', 30, 8, F0);
+  check('N5a a radish rolls on', r.take?.k === 'crate', JSON.stringify(r.to));
+  r = w.roll('potato', 70, 8, F0);
+  check('N5a a potato is taken in the middle of the line', r.take === a, JSON.stringify(r.to));
+  for (let i = 0; i < 6; i++) a.inside.push({ k: 'potato', v: 70 });
+  check('N5a when it has them all, the next one rolls on', w.roll('potato', 70, 8, F0).take?.k === 'crate' && w.full(a));
+  for (const l of [1, 2]) {
+    const w = quay(l);
+    booms(w)[0].order = order({ potato: l === 1 ? 2 : 6 });
+    check('Nd boom level ' + l + ' takes nothing by itself', w.roll('potato', 70, 8, w.solve()).take?.k === 'crate');
+    put(w, 'potato', 7);
+    check('Nd but out of the bag', w.give(booms(w)[0]) === (l === 1 ? 2 : 6) && w.full(booms(w)[0]));
+  }
+  /* another order: what was loaded comes back */
+  w = quay();
+  [a] = booms(w);
+  put(w, 'potato', 4);
+  a.offers = [order({ potato: 6 }), order({ radish: 6 }), order({ eel: 6 })];
+  check('N5b picked', w.pickOrder(a, 0) && w.give(a) === 4 && !w.bag.potato);
+  check('N5b swapped, and four are in the bag', w.pickOrder(a, 1) && w.bag.potato.n === 4 && w.bag.potato.v === 280 && !a.inside.length && a.order.want.radish === 6 && !w.coins);
+  check('N5b and there and back again', w.pickOrder(a, 0) && w.give(a) === 4);
+  /* one voyage for both, paid once, and the page may close on the way */
+  w = quay();
+  [a, b] = booms(w);
+  a.order = order({ potato: 6 }, 670, 'g');
+  b.order = order({ radish: 6 }, 290, 'c');
+  put(w, 'potato', 6);
+  check('N5c nothing to sail for yet', !!w.depart().no && !w.trip);
+  w.give(a);
+  put(w, 'radish', 6);
+  w.give(b);
+  check('N5c off she goes with both', w.depart().trip.load.length === 2 && w.sail && !a.inside.length && !b.order && !w.coins);
+  check('N5c not twice at once', !!w.depart().no);
+  w.voyage(0.6);
+  check('N5c not there yet', !w.coins && !!w.trip);
+  const later = F.make();
+  later.load(JSON.parse(JSON.stringify(w.save())));
+  for (const [name, w2] of [['N5c', w], ['N5d after closing the page', later]]) {
+    w2.voyage(0.5);
+    w2.voyage(5);
+    w2.dawn();
+    check(name + ' paid once', w2.coins === 960 && w2.mats.g === 1 && w2.mats.c === 1 && !w2.trip && !w2.sail, w2.coins + JSON.stringify(w2.mats));
+    check(name + ' three new ones on each', booms(w2).every(t => t.offers.length === 3 && !t.order));
+  }
+  w = quay();
+  [a] = booms(w);
+  a.order = order({ kelp: 1 }, 10);
+  w.sail = true;
+  put(w, 'kelp', 1);
+  w.give(a);
+  w.depart();
+  w.dawn();
+  check('N5c a night brings her home, and she goes on as before', w.coins === 10 && w.sail);
+  /* she never takes away what has not been loaded: a boom that waits keeps its order */
+  w = quay();
+  [a, b] = booms(w);
+  a.order = order({ potato: 1 });
+  b.order = order({ potato: 6 });
+  put(w, 'potato', 3);
+  (w.give(a), w.give(b), w.depart(), w.voyage(1));
+  check('N5 the other one waits', b.inside.length === 2 && b.order.want.potato === 6);
+  /* offers: two that can be filled, a fair price, the same after a load */
+  for (const id of ['trader', 'trader-angler', 'trader-grower', 'trader-cook']) {
+    const w = F.make();
+    check('N5 raft ' + id, !F.example(w, id).length);
+    let kinds = new Set();
+    for (let d = 0; d < 12; d++) {
+      w.dropOrder(booms(w)[0]);
+      const L = w.offers(booms(w)[0]);
+      check('N5 offers of ' + id, L.length === 3 && L.filter(w.doable).length >= 2 && L.every(o => w.size(o) === 6 && Object.keys(o.want).length < 3 && ['g', 'c', 't'].includes(o.mat)), JSON.stringify(L));
+      check('N5 three different ones ' + id, new Set(L.map(o => JSON.stringify(o.want))).size === 3, JSON.stringify(L));
+      check('N5 three fifths more ' + id, L.every(o => 'jam' in o.want || 'custard' in o.want || Math.abs(o.pay - Object.entries(o.want).reduce((s, [k, n]) => s + V[k] * n, 0) * 1.6) <= 2.5), JSON.stringify(L));
+      for (const o of L) for (const k in o.want) kinds.add(k);
+      w.dawn();
+    }
+    check('N5 they change ' + id, kinds.size >= 5, [...kinds].join());
+    /* and one is full within two days by the lever alone */
+    const w2 = F.make();
+    F.example(w2, id);
+    const seen = [];
+    for (let d = 0; d < 6; d++) (w2.lever(), w2.pass(2), w2.lever(), seen.push(booms(w2).reduce((n, t) => n + t.inside.length, 0)), w2.dawn());
+    check('N5 it fills ' + id, Math.max(...seen) >= 6, seen.join());
+  }
+  /* a pot beside a boom hands over what was ordered */
+  w = quay(3, [12]);
+  w.free = true;
+  w.place('pot', 11, 0);
+  booms(w)[0].order = order({ soup: 2 });
+  put(w, 'radish', 3);
+  put(w, 'kelp', 3);
+  w.give(w.at('floor', 11, 0));
+  check('N5 the pot serves the order first', booms(w)[0].inside.length === 2 && w.at('floor', 11, 0).n === 1);
+  /* by hand first */
+  w = F.make();
+  w.makeWhole();
+  Object.assign(w, { bag: {}, day: 100, coins: 0 });
+  check('Nc no one asks before he has a harvest', !w.smallOrder());
+  w.stats.picked = 1;
+  w.free = w.open = true;
+  if (!w.count('radish')) w.place('radish', 5, 0);
+  w.free = w.open = false;
+  for (let d = 0; d < 3; d++) {
+    w.dawn();
+    const o = w.small;
+    check('Nc two things are asked for ' + d, !!o && w.size(o) === 2 && w.doable(o) && !o.mat);
+    check('Nc not with an empty bag', !!w.depart(true).no && !w.carries(o));
+    for (const [k, n] of Object.entries(o.want)) put(w, k, n + 1);
+    const coins = w.coins;
+    check('Nc under way with it', !!w.depart(true).trip && !w.small && !w.smallOrder());
+    check('Nc one kind stays', Object.keys(o.want).every(k => w.bag[k].n === 1));
+    w.voyage(1);
+    check('Nc paid', w.coins - coins === o.pay && !w.smallOrder());
+    w.bag = {};
+    check('Nc offered after three voyages ' + d, w.craftOf('boom').open === (d === 2));
+  }
+  /* it grows by being used */
+  w = quay(1, [12]);
+  for (let d = 0; d < 3; d++) {
+    check('Nf the boom, not yet ' + d, !!w.first('boom', w.next('boom')));
+    [a] = booms(w);
+    a.order = order({ radish: 2 });
+    put(w, 'radish', 2);
+    (w.give(a), w.depart(), w.voyage(1), w.dawn());
+  }
+  check('Nf the boom, after three days', !w.first('boom', w.next('boom')));
+  /* Nb: all four machines full, and the arrangement changes there and back */
+  for (const [k1, k2] of [['boom', 'net'], ['boom', 'table'], ['boom', 'trough']]) {
+    const w = quay(3, [12]);
+    w.free = w.open = true;
+    const no = w.place(k2, k2 === 'net' ? 8 : 20, 0).no;
+    if (no) throw new Error(k2 + no);
+    booms(w)[0].order = order({ potato: 6 });
+    put(w, 'potato', 5);
+    w.give(booms(w)[0]);
+    const t2 = w.things.find(t => t.k === k2);
+    t2.inside = [{ k: k2 === 'net' ? 'eel' : k2 === 'table' ? 'stew' : 'wheat', v: 1 }];
+    const n = goods(w);
+    w.keepLayout(0);
+    w.shelve(booms(w)[0]);
+    w.shelve(t2);
+    w.keepLayout(1);
+    w.useLayout(0);
+    check('Nb nothing lost ' + k2, goods(w) === n && booms(w)[0]?.inside.length === 5 && booms(w)[0].order.want.potato === 6, goods(w) + ' of ' + n);
+    w.useLayout(1);
+    w.useLayout(0);
+    check('Nb nor the second time ' + k2, goods(w) === n && booms(w).length === 1);
+  }
+  /* saves from before */
+  const old = F.make().save();
+  for (const k of ['trip', 'small', 'brought', 'asked']) delete old[k];
+  const w3 = F.make();
+  w3.load(old);
+  w3.dawn();
+  check('N5 an older save opens', w3.trip === null && w3.asked >= 0);
 }
 console.log(`${all - bad} of ${all} checks passed`);
 process.exit(bad ? 1 : 0);
