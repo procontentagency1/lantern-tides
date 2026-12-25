@@ -202,6 +202,10 @@ Promise.all(FIRST.map(loadPicture))
       toast,
       openPanel,
       closeModal,
+      map: port => {
+        mapPick = port;
+        openMap();
+      },
       travel,
       save: saveGame,
       sound: SOUND.play,

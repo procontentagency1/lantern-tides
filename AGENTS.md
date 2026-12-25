@@ -118,6 +118,7 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `looks.js`, `first.js` | `LOOKS`: skin, hair, and clothes of the hero, dyed. `OPENING`: the first pages, the pegs, the names, the flag |
 | `errand.js` | `ERRAND`: where the cat and Pip can be sent, what they find, the paws, the page “Finds” |
 | `sail.js` | `SAIL`: wind, swell, whistle, the album of pictures, the seat at the bow, soft landings: one sign at the helm |
+| `guide.js` | `GUIDE`: the tools and their cards, “Found at” and “Good for” of every thing, “Show me” |
 | `sandbox.js` | The sandbox: jump to any moment or place, with a save of its own |
 | `sky.js`, `sea.js`, `wild.js` | `AIR`: colours of the hour, sun, moon, clouds, stars, mist. `TIDE`: ripples, mirrors, glitter, wake, reeds. `WILD`: gulls, fish, dolphins, and who else passes |
 | `settings.js` | Sharpness and effects, chosen by the player and kept on the device; the speed meter |
@@ -195,6 +196,7 @@ V=1 node tests/run.js doors    print passed checks too
 node tests/play.js 28 cook     not a test: somebody plays for four weeks in minutes, five styles; coins, purchases, what goes wrong
 REAL=1 node tests/run.js day   on the clock on the wall, without running ahead
 node tests/scenes.js beds pot  not a test: the hero at work in the game, eight moments in a row
+node tests/bench.js walk       not a test: the bench for movements: every one from start to end, three sides, and a body checker (--old <folder>)
 node tests/cat-frames.js       not a test: the cat walking, trotting, running, and sitting down, eight moments each
 node tests/ui.js flat tall pc  not a test: every sign and page on one sheet per device
 node tests/town.js pc          not a test: along the quay of Lantern Harbor, by day and by night (SHARP=2 for sharp pictures)

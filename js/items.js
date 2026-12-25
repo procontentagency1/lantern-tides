@@ -60,7 +60,7 @@ const TABLES = (() => {
     bake: { n: 'Cauliflower bake', sell: 370, eat: 60, dish: 1 },
   };
   const ICONS =
-    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod pea tulip s_pea s_tulip peasoup moonbean cauliflower berry s_moonbean s_cauliflower s_berry egg custard dew omelette bake s_mystery goldleaf float flour loaf nutbun tart gratin'.split(
+    'wood kelp scrap glass mushroom clam radish lettuce potato s_radish s_lettuce s_potato broth soup stew salad chowder coin star pip claw heart hollow axe log nut feather posy bottle map glassfin puffcod ribbon mossback eel wrasse sunsnapper ray bream grill pie rod pea tulip s_pea s_tulip peasoup moonbean cauliflower berry s_moonbean s_cauliflower s_berry egg custard dew omelette bake s_mystery goldleaf float flour loaf nutbun tart gratin can hook'.split(
       ' ',
     );
   const CROPS = { radish: 4, lettuce: 5, potato: 6, pea: 6, tulip: 5, moonbean: 9, cauliflower: 11, berry: 7 }, // watered nights until ripe
@@ -73,7 +73,8 @@ const TABLES = (() => {
     COMMON = Object.keys(CROPS).filter(c => c !== 'berry'); // all of them in the harvest book: Wren's pearlberry seeds
   /* the market likes it fresh: so many of each fish a day at the full price, the rest at half (docs/FARM.md, 3) */
   const FRESH = 5,
-    FRESHER = 8; // once the sea's page is full (js/beacon.js)
+    FRESHER = 8, // once the sea's page is full (js/beacon.js)
+    PLENTY = 12; // and so many of each thing from the garden (docs/ECONOMY.md, 4)
   const DISHES = {
     broth: { kelp: 2 },
     soup: { radish: 2, kelp: 1 },
@@ -118,6 +119,7 @@ const TABLES = (() => {
     COMMON,
     FRESH,
     FRESHER,
+    PLENTY,
     DISHES,
     REPAIR,
     COST,

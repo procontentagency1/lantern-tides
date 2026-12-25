@@ -6,6 +6,7 @@
 
 ## Now
 
+- **25 December 2026: stage A is live, without A4** (A0, A1, A2, A3, A5; checked by the audit conversation; the whole suite passed on the merged code). A4’s pictures have passed their check (`claude/project-thread-eplhiw`); its logic is being joined to them and goes live on its own. Then stop: Ardy tries stage A before stage B starts.
 - **25 December 2026: stage B waits for one thing more.** Ardy found placing, arranging, and upgrading in the raft toy confusing; the sheet of stage B had the same gaps (`docs/PLAN.md`, "Menaruh, menata, dan meningkatkan"). The new way is tried in `lab/flow.html` first; once Ardy likes it, it goes into the sheet and the mark 🟡 there is removed.
 - **25 December 2026, plan only: what automation grows into** (Ardy finds it the most fun part). A lever lets the harvest fall when the player looks (stage B, `docs/PLAN.md` B2b); the everfig and the Great Wheel crown it in the second year (K6, K7; `docs/BUILD.md` 3c, counted by `docs/calc/super.js`). The end of the game may make one rich, by connecting garden, animals, sea, and kitchen (`docs/ECONOMY.md` 5b, agreed with Ardy). Machines tend goods, people tend people: Nell hosts the stall (`docs/SYSTEMS.md` 7b).
 - **25 December 2026: A5 joins stage A, an easier way ashore** (`docs/PLAN.md`, "A5"): a larger gangplank that no longer fights with the helm for the finger. The fourth sample is the reference for A4: fewer flowers at the left, prettier boxes.
@@ -167,6 +168,7 @@ Prompts Ardy can paste into any AI:
 
 ## Known limits
 
+- Body movement, found by `node tests/bench.js` and not repaired yet (for the stronger model): the left elbow bends the wrong way when he lands from a jump; joints jump when he lands running and when a hook throw starts; the feet slide when he starts to stop.
 - No weather yet: no rain, storm, or lightning, only a thin mist at dawn. Paint for furniture and walls is planned for stage 3, not built.
 - Tested in Chromium that imitates phones. On Ardy's phone and laptop it runs very smoothly, by eye. **Not measured on a real phone:** frame rate in numbers, heat, battery. The graphics card was imitated too, by the processor.
 - iPhone Safari has not been tried. The interface leans on newer CSS (parent selectors, dynamic screen height), so it needs Safari 16.4 or newer, or Chrome 111. The stage needs the same (`OffscreenCanvas`, `bitmaprenderer`, `plus-lighter`, or WebGL 2); a much older phone does not show the game at all.

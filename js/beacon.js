@@ -41,9 +41,9 @@ const BEACON = (() => {
     },
   }; // prettier-ignore
   const PATHS = {
-    grower: { n: 'Grower', icon: 'cauliflower', say: 'You wait well. Under a full moon twice as many plants shine, and two of them always do.' },
+    grower: { n: 'Grower', icon: 'cauliflower', say: 'You wait well. Twice a week the moon makes your beds shine, and each one gives two drops of moondew.' },
     angler: { n: 'Angler', icon: 'bream', say: 'You know the hour and the place. The great fish come twice as often, and they are longer.' },
-    cook: { n: 'Cook', icon: 'chowder', say: 'You make much of little. The first two dishes of every day fill one more bowl.' },
+    cook: { n: 'Cook', icon: 'chowder', say: 'You make much of little. The first dish of every day fills one more bowl.' },
     trader: { n: 'Trader', icon: 'coin', say: 'You know who lacks what. Every day an order from the Breakwater hangs on the board. It pays more than double, and one has to sail there.' },
   }; // prettier-ignore
   const S = () => (DAY.state.beacon ??= { got: {}, done: {} }),

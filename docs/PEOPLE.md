@@ -187,7 +187,7 @@ Ujinya: tutup namanya, dan kamu tetap tahu siapa yang bicara.
 
 | Saat | Marisol | Tobi | Salma | Mira |
 |---|---|---|---|---|
-| **Pertama bertemu** | "You stand like Wren. As if the floor might move. Coffee?" | "Hm. Wren's boat. She was quieter with him." | "First bowl is free. The second one costs a story." | "Stand very still. No, stiller. There. Now she likes you." |
+| **Pertama bertemu** | "You stand like Wren, as if the floor might move. Seeds? I buy whatever you grow, too." | "Hm. Wren's boat. She was quieter with him. I build boats, and I sell wood and scrap." | "Salma. I cook at night and buy dishes. First bowl is free. The second costs a story." | "Stand still. No, stiller. ...There, she likes you. I'm Mira. I find Puffhens a home." |
 | **Hari biasa** | "Seeds before noon, gossip after. I run a strict shop." | "Measure twice. Ask Rusty. Then cut." | "Soup is ready when it stops arguing." | "The grey one is not hiding. He is just early for bed." |
 | **Hujan, hati ke-6** | "Sit till it passes. That stool is yours anyway." | "Rain finds every mistake I made. Saves me looking." | "Nobody came tonight. I cooked for nine. Take two." | "Listen. When it rains they all breathe slower. So do I." |
 | **Tentang orang lain** | "Tobi says he hates my coffee. He is on his third cup." | "Salma fed me a whole winter. I never said thank you. Hm." | "Bas gave my good ladle to a crab. He says they shook on it." | "Marisol talks to the cat when she thinks I have left." |

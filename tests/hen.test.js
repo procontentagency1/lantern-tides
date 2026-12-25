@@ -25,7 +25,7 @@ test(
     await wait(300);
     await shot('tobi');
     await E(() => document.querySelector('[data-a="job coop"]').click());
-    ok(await E(() => HEN.S().st === 1 && DAY.state.coins === 200 && !DAY.has('wood')), '500 coins and six wood');
+    ok(await E(() => HEN.S().st === 1 && DAY.state.coins === 450 && !DAY.has('wood')), '250 coins and six wood');
     ok(await E(() => DAY.waiting().some(q => /coop/.test(q[1]))), 'the evening promises it');
     await E(() => DAY.dawn(false));
     await wait(300);
@@ -41,7 +41,7 @@ test(
     await shot('mira');
     await E(() => document.querySelector('[data-a="pick fog"]').click());
     await E(() => document.querySelector('[data-a="take fog"]').click());
-    ok(await E(() => HEN.lives() && DAY.state.coins === 100 && HEN.S().name === 'Misty'), 'a hundred coins, and she has a name already'); // prettier-ignore
+    ok(await E(() => HEN.lives() && DAY.state.coins === 350 && HEN.S().name === 'Misty'), 'a hundred coins, and she has a name already'); // prettier-ignore
     await E(() => document.querySelector('[data-a="other"]').click());
     ok(await E(() => $('henName').value === 'Pebble'), 'another name with one touch');
     await shot('name');

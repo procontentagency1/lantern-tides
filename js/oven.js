@@ -122,5 +122,5 @@ const OVEN = (() => {
   }
   const goal = () => (S().st === 2 ? 'Something stands under a cloth in the kitchen' : how() === 'right' ? `Take the ${DAY.ITEMS[S().k].n.toLowerCase()} out of the oven` : offered() ? 'Tobi has an idea for your kitchen' : ''); // prettier-ignore
   const waiting = () => (S().st === 1 ? [['loaf', 'Tobi builds an oven']] : []);
-  return { NEED, WIDER, BAKES, LOADS, S, whole, grown, how, since, job, hire, dawn, fit, unveil, bake, out, doing, update, draw, goal, waiting }; // prettier-ignore
+  return { NEED, WIDER, BAKES, LOADS, S, offered, whole, grown, how, since, job, hire, dawn, fit, unveil, bake, out, doing, update, draw, goal, waiting }; // prettier-ignore
 })();

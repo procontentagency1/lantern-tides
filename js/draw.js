@@ -1255,6 +1255,7 @@ function signsNow(V) {
       FEEL.flights.length > 0 ||
       FRIENDS.rising.length > 0 ||
       FRIENDS.calls() ||
+      !!GUIDE.point ||
       fade > 0;
   if (!sign) {
     actionChip = null;
@@ -1277,7 +1278,7 @@ function signsNow(V) {
     way,
     words,
     band:
-      arranging || FEEL.flights.length || FRIENDS.rising.length || FRIENDS.calls() || fade > 0
+      arranging || FEEL.flights.length || FRIENDS.rising.length || FRIENDS.calls() || GUIDE.point || fade > 0
         ? [-FAR, FAR]
         : [Math.min(...Y), Math.max(...Y)],
     busy: !!busy,
@@ -1308,6 +1309,7 @@ function paintSigns(c, L, U, R, B) {
     if (signs.label) actionChip = drawLabel(signs.label);
     if (signs.way) drawLabel(signs.way);
     if (signs.words) drawSpeech(signs.words);
+    GUIDE.draw(c, L, U, R, B, signSize());
   }
   if (fade > 0) {
     c.globalAlpha = Math.min(1, fade);

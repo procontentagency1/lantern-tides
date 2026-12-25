@@ -12,7 +12,7 @@ test(
     await wait(300);
     await shot('plank');
     /* the town is not entered by touching it from the deck */
-    const quay = await E(() => ASHORE.plank().land + 60 - game.ship.x);
+    const quay = await E(() => ASHORE.plank().land + 140 - game.ship.x); // well past what the plank answers to
     await tap(quay, 560);
     await idle();
     ok((await on()) === 'ship', 'a tap on the town keeps him on the boat');

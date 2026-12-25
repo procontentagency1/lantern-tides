@@ -43,14 +43,15 @@ const BAG = (() => {
     $('bBag').setAttribute('aria-label', h ? `Bag. In his hand: ${DAY.ITEMS[h].n}` : 'Bag');
     if (!shown()) return;
     const L = belt();
+    el.style.setProperty('--tools', GUIDE.tools().length); // the belt is as wide as what stands on it
     el.innerHTML =
+      `<div class="toolrow">${DAY.toolRow(36)}</div>` +
       L.map(
         (k, i) =>
           `<button class="slot${k === h ? ' on' : ''}" data-k="${k}" title="${DAY.ITEMS[k].n} (${i + 1})" aria-label="${DAY.ITEMS[k].n}">${DAY.icon(k, 36)}${DAY.has(k) > 1 ? `<small>${Math.min(MOST, DAY.has(k))}</small>` : ''}</button>`,
       ).join('') + '<span class="slot"></span>'.repeat(BELT - L.length);
   }
   function show(on = true) {
-    if (on && !Object.keys(inv()).length) return DAY.bag();
     el.hidden = !on;
     $('bBag').setAttribute('aria-expanded', on);
     left = 7;
@@ -67,7 +68,11 @@ const BAG = (() => {
     updateHud();
   }
   const touched = () => (shown() ? (show(false), DAY.bag()) : show());
-  el.onclick = e => choose(e.target.closest('button')?.dataset.k);
+  el.onclick = e => {
+    const b = e.target.closest('button');
+    if (b?.dataset.tool) return (show(false), DAY.toolCard(b.dataset.tool));
+    choose(b?.dataset.k);
+  };
   function update(dt) {
     if (shown() && ((left -= dt) < 0 || !$('modal').hidden || arranging || decorZone)) show(false);
   }

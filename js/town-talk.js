@@ -11,7 +11,7 @@
 
 const LINES = {
   ondo: {
-    first: 'Ah. The one with the third step. Come here, let her look at you.',
+    first: 'Ah, the one with the third step. Come, let her look at you. I trade in rare things.',
     say: [
       ['I sleep on Salma’s floor and I pay in stories. She says I owe her change.'],
       ['Everything on this cart has been somewhere. That is what you pay for.'],
@@ -23,7 +23,7 @@ const LINES = {
     aside: ['Rare things! Rare where I come from.', 'No, that one bites.'],
   },
   pell: {
-    first: 'Pell. I keep the light. It is out, so I keep the stairs. You have Wren’s walk.',
+    first: 'Pell. I keep the light. It is out, so I keep the stairs and sell rods. You walk like Wren.',
     say: [
       ['A hundred and twelve steps. I go up every evening. Somebody has to tell her good night.'],
       ['The old rod in your boat? I sold it to him. He never paid. He sang instead.'],
@@ -42,7 +42,7 @@ const LINES = {
     aside: ['Evening, old girl.', 'Easy. Easy. Let it run.', 'One hundred and nine. One hundred and ten.'],
   },
   marisol: {
-    first: 'You stand like Wren. As if the floor might move. Coffee?',
+    first: 'You stand like Wren, as if the floor might move. Seeds? I buy whatever you grow, too.',
     say: [
       ['Wood at my door, tied the way Wren tied it. I was cutting onions, that is all.', { did: 'wood' }],
       ['A market at night! I closed early and walked ten steps to shop somewhere else.', { fair: 1 }],
@@ -91,7 +91,7 @@ const LINES = {
     aside: ['Oranges! Round ones!', 'Now who moved my broom?', 'Lemons today. Real ones.'],
   },
   tobi: {
-    first: 'Hm. Wren’s boat. She was quieter with him.',
+    first: 'Hm. Wren’s boat. She was quieter with him. I build boats, and I sell wood and scrap.',
     say: [
       ['Good wood, this winter. Good knot. Hm.', { did: 'wood' }],
       ['I came to look at the axles of the carts. I am still looking.', { fair: 1 }],
@@ -278,7 +278,7 @@ const LINES = {
     aside: ['…forty-one, forty-two, forty-two…', 'Where is my pencil? Ah. Ear.', 'Chin up, lamp. Any day now.'],
   },
   rosa: {
-    first: 'You are new, so the first cup is mint. I’m Rosa. Everyone’s first is mint.',
+    first: 'New here? Then the first cup is mint. Sit. I’m Rosa, and tea takes its time.',
     say: [
       ['Nobody drinks tea tonight. They all hold a bowl. I hold one, too.', { fair: 1 }],
       ['Tea takes its time here. So does Percy.'],
@@ -310,7 +310,7 @@ const LINES = {
     aside: ['Kettle is on.', 'Mint today.', 'Mind, it is hot. It is always hot.'],
   },
   salma: {
-    first: 'Salma. The first bowl is free. The second one costs a story.',
+    first: 'Salma. I cook at night and buy dishes. First bowl is free. The second costs a story.',
     say: [
       ['Tonight everybody is out. I like to hear it from one side.', { fair: 1 }],
       ['I used to cook here. Now I walk past and pretend it is a fence.', { page0: 1 }],
@@ -344,7 +344,7 @@ const LINES = {
     aside: ['Hot. I said hot.', 'Who has not eaten?', 'Mind the pot.'],
   },
   mira: {
-    first: 'Stand very still. No, stiller. ...There. Now she likes you. I am Mira.',
+    first: 'Stand still. No, stiller. ...There, she likes you. I’m Mira. I find Puffhens a home.',
     say: [
       ['He found a log to sleep on. Ours has your knot in it. I did not tell.', { did: 'wood' }],
       ['It is loud. I stand here at the edge, where it is only bright.', { fair: 1 }],

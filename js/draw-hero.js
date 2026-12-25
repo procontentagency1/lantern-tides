@@ -120,7 +120,8 @@ const wide = s => ((ruler.font = WRITING), ruler.measureText(s).width),
 /* a wooden sign: box is its place in the world, left, top, right, bottom */
 function labelAt([x, y, k, s]) {
   const z = signSize(),
-    w = wide(s) + (k ? 24 : 0) + 24,
+    tool = GUIDE.toolOf(s), // the tool this takes, painted on the sign
+    w = wide(s) + (k ? 24 : 0) + (tool ? 26 : 0) + 24,
     r = (w / 2 + 2) * z;
   let hx = inward(x, w, z);
   /* beside what lies on the glass, never under it */
@@ -130,7 +131,7 @@ function labelAt([x, y, k, s]) {
     hx = (((q[0] + q[2]) / 2 < camera.x ? q[2] + r + 4 * z : q[0] - r - 4 * z) - x) / z;
   }
   const m = x + hx * z;
-  return { x, y, k, s, z, w, hx, box: [m - r, y - 17 * z, m + r, y + 16 * z] };
+  return { x, y, k, s, z, w, hx, tool, box: [m - r, y - 17 * z, m + r, y + 16 * z] };
 }
 /* what lies on the glass of the screen, over the picture: measured now and then, because measuring makes the browser stop and think */
 const glassy = { at: 0, L: [] };
@@ -229,8 +230,9 @@ function drawSpeech({ x, y, who, z, L, w, h, foot, hx }) {
   L.forEach((l, i) => ctx.fillText(l, hx - w / 2 + 12, foot - h + 15.5 + i * 19));
   ctx.restore();
 }
-function drawLabel({ x, y, k, s, z, w, hx }) {
-  const kw = k ? 24 : 0;
+function drawLabel({ x, y, k, s, z, w, hx, tool }) {
+  const kw = k ? 24 : 0,
+    tw = tool ? 26 : 0;
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(z, z);
@@ -255,7 +257,8 @@ function drawLabel({ x, y, k, s, z, w, hx }) {
   }
   ctx.fillStyle = '#3a2415';
   ctx.textAlign = 'left';
-  ctx.fillText(s, -w / 2 + 12 + kw, 0);
+  if (tool) DAY.pic(ctx, tool, -w / 2 + 22 + kw, -1, 26);
+  ctx.fillText(s, -w / 2 + 12 + kw + tw, 0);
   ctx.restore();
   const q = (scale * innerWidth) / screenW,
     sx = (x + hx * z - camera.x) * q + innerWidth / 2,

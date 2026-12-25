@@ -1169,6 +1169,103 @@ body.helming #belt {
     opacity: 0;
   }
 }
+/* the tools stand left of the things, in the same painted squares, behind a strip of wood (js/guide.js) */
+.toolrow {
+  display: flex;
+  gap: 5px;
+}
+.toolbtn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: url(img/ui_slot.webp) center / 100% 100% no-repeat;
+}
+#belt {
+  --tool: 58px;
+  grid-template-columns: auto repeat(8, minmax(0, 1fr));
+  align-items: center;
+  width: min(100vw - 20px, 536px + var(--tools) * (var(--tool) + 5px));
+}
+#belt .toolrow {
+  padding-right: 8px;
+  margin-right: 3px;
+  border-right: 3px solid #b98a5c;
+}
+#belt .toolbtn {
+  width: var(--tool);
+  height: var(--tool);
+}
+@media (max-width: 820px) {
+  #belt {
+    --tool: 44px;
+  }
+}
+/* no room for one row: a small tab on the upper left edge, as wide as the tools */
+@media (max-width: 636px) {
+  #belt {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top-left-radius: 0;
+  }
+  #belt .toolrow {
+    position: absolute;
+    left: -2px;
+    bottom: 100%;
+    margin: 0;
+    padding: 6px 8px 3px;
+    background: var(--cream);
+    border: 2px solid var(--wood);
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+  }
+}
+/* where a thing is found and what it is good for: below the squares */
+.under {
+  align-self: start;
+  padding: 0 3px;
+}
+#mBody .know {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.know + .know {
+  padding-top: 4px;
+}
+.know:has(.chip) + .know {
+  padding-top: 0;
+}
+.know b {
+  margin-right: 7px;
+  color: #7a4a22;
+}
+.know span + span::before {
+  content: '\00a0· ';
+  color: #a57a48;
+}
+/* a place opens the sea map: 44 dots for the finger, 34 for the eye */
+.know .chip {
+  min-height: 44px;
+  margin-right: 5px;
+  padding: 0 10px;
+  font-size: inherit;
+  vertical-align: middle;
+  border-block: 5px solid transparent;
+  border-radius: 14px;
+  background: #fff4d6 padding-box;
+  box-shadow: inset 0 0 0 1.5px #d2a566;
+  color: var(--teal);
+}
+.know:has(.chip) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.know:has(.chip) > span {
+  order: 1; /* the places first, then the words */
+}
 /* what he holds shows on the bag */
 #bBag > span {
   position: absolute;
@@ -1188,6 +1285,37 @@ body.helming #belt {
   grid-template-columns: minmax(0, 1fr) 226px;
   gap: 14px;
   align-items: start;
+}
+/* the bag: the squares and what is told below them stand left of the card */
+.pack {
+  grid-template-rows: auto 1fr;
+  row-gap: 6px;
+}
+.pack > .about {
+  grid-area: 1 / 2 / 3 / 3;
+}
+@media (min-width: 561px) and (max-width: 700px) {
+  .pack {
+    grid-template-columns: minmax(0, 1fr) 190px;
+    gap: 2px 8px;
+  }
+  .pack .slots {
+    gap: 3px;
+    padding: 3px 0 1px;
+  }
+  .pack .about {
+    padding: 5px 8px 7px;
+  }
+  #mBody .know {
+    font-size: 13px;
+  }
+  .know:has(.chip) + .know {
+    margin-top: -5px !important;
+  }
+  #mBody h2:has(.toolrow) {
+    padding-bottom: 2px;
+    margin-bottom: 3px;
+  }
 }
 .slots {
   display: grid;
@@ -1248,6 +1376,9 @@ body.helming #belt {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+.tool small {
+  display: block;
 }
 /* somebody's card: face, hearts, what he likes */
 .slot canvas {
@@ -1693,6 +1824,12 @@ body.helming #belt {
   }
   .about {
     position: static;
+  }
+  .pack {
+    grid-template-rows: none;
+  }
+  .pack > .about {
+    grid-area: auto;
   }
   #mBody h2 {
     flex-wrap: wrap;

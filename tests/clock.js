@@ -5,15 +5,15 @@
    seconds of the game, also on a busy computer.
    REAL=1 in front of a command leaves the clock out: everything in real time, as before. */
 'use strict';
-function install() {
+function install(how) {
   const STEP = 1000 / 60,
     real = { raf: window.requestAnimationFrame.bind(window), now: performance.now.bind(performance) },
     door = new MessageChannel(),
     rest = []; // who waits for the browser to have its turn: pictures, messages, painting
   door.port1.onmessage = () => rest.shift()?.();
   const breathe = () => new Promise(f => (rest.push(f), door.port2.postMessage(0)));
-  let now = real.now(),
-    last = now,
+  let now = how?.start ?? real.now(),
+    last = real.now(),
     id = 0,
     frames = new Map(),
     hurry = 0;
@@ -105,6 +105,7 @@ function install() {
   }
   window.CLOCK = {
     heard,
+    asleep: false, // the wall clock moves nothing: only run() does
     touch: false, // between down and up of a tap the world holds its breath
     /* the test pressed something: wait until the page has felt it */
     async felt(k, n) {
@@ -141,7 +142,7 @@ function install() {
     const t = real.now(),
       gone = CLOCK.touch ? 1 : Math.min(t - last, 40); // a computer that is busy elsewhere is no reason for the world to leap, or for a tap to become a long press
     last = t;
-    if (!hurry) step(gone);
+    if (!hurry && !(how?.still && window.CLOCK.asleep)) step(gone);
   })();
 }
 module.exports = { install };

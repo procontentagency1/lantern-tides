@@ -742,16 +742,16 @@ Disetujui Ardy 24 Desember 2026, dengan pesan: tidak sembrono, dan mutunya tidak
 | **Tes maju cepat** (`tests/clock.js`) | ✅ Tes lengkap dari sekitar 33 menit menjadi 10 sampai 13 |
 | **Tes pilih sendiri** (`tests/pick.js`, `node tests/run.js changed`) | ✅ Biasanya setengah sampai tiga menit |
 | **Simulasi** (`tests/play.js`) | ✅ Lima gaya main, 28 hari, sekitar tiga menit. Hasilnya di [FARM.md](FARM.md), 7 |
-| **Bangku animasi:** satu perintah, satu lembar gerakan dari awal sampai akhir, tiga sisi, lama di samping baru | Berikutnya |
-| **Pemeriksa badan:** bahu mengecil, siku terbalik, kaki meluncur, sendi melompat, dengan detiknya | Bersama bangku animasi |
+| **Bangku animasi:** satu perintah, satu lembar gerakan dari awal sampai akhir, tiga sisi, lama di samping baru | ✅ `node tests/bench.js` |
+| **Pemeriksa badan:** bahu mengecil, siku terbalik, kaki meluncur, sendi melompat, dengan detiknya | ✅ di bangku yang sama |
 | Membungkus satu keluarga gambar saja | Sesudahnya |
 | Fitur yang mendaftarkan dirinya sendiri, satu berkas per fitur | Terakhir, dipindah satu per satu |
 
 Gerakan yang mengubah cara bermain tetap lewat jalan panjang: rancangan disetujui Ardy, sandbox, tes lengkap dan simulasi, lalu dinilai di HP.
 
-### A0. Bangku animasi dan pemain manusiawi 🔨
+### A0. Bangku animasi dan pemain manusiawi ✅ dibangun
 
-Lembar rilis pertama di [ROADMAP.md](ROADMAP.md). Alat kerja saja: **tidak ada yang berubah di game.** Isinya disetujui Ardy, 24 Desember 2026; menunggu kata "mulai".
+Lembar rilis pertama di [ROADMAP.md](ROADMAP.md). Alat kerja saja: **tidak ada yang berubah di game.** Dibangun 25 Desember 2026: `node tests/bench.js` (tes `tests/bench.test.js`) dan pemain `saver`, `spender`, `friend` di `tests/play.js` (`--runs 3 --seed 1`; nomor yang sama terbukti memberi permainan yang sama sampai baris terakhir). Isinya disetujui Ardy, 24 Desember 2026; menunggu kata "mulai".
 
 **1. Bangku animasi dan pemeriksa badan.** Isinya di tabel di atas. Lulus kalau ia menemukan sendiri kesalahan badan yang sengaja dipasang, dan semua gerakan yang sekarang sudah diperiksa.
 
@@ -774,6 +774,38 @@ Lembar rilis pertama di [ROADMAP.md](ROADMAP.md). Alat kerja saja: **tidak ada y
 - **Batasnya:** seberapa sering orang lupa atau bosan hanyalah perkiraan, sampai dicocokkan dengan permainan Ardy. Ia tidak bisa menilai apakah game ini seru, dan tidak menggantikan uji pemain baru ([CLARITY.md](CLARITY.md) 5).
 
 Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda, nomor yang sama memberi permainan yang sama, dan lupa atau bosannya terlihat di laporan. **Selesai sebelum rilis A3**, karena harga diuji di sana.
+
+**Temuan pertama pemeriksa badan (dicatat, belum diperbaiki karena rilis ini tidak mengubah game):** siku sekejap terbalik saat mendarat dari lompat, sendi melompat satu gambar saat mendarat sambil berlari dan saat mulai melempar kait, dan kaki yang sedikit meluncur di awal berhenti. Pukulan cepat (menebang, palu, memperbaiki) juga ditandai, dan itu wajar.
+
+### A1. Baris alat dan kartu barang ✅ dibangun
+
+Isinya dari [BACKBONE.md](BACKBONE.md) 4, 8, dan 12a.
+
+- **Dilihat dan disentuh:** ketuk tas, muncul baris alat di atas sabuk (siram, kait, lalu pancing dan kapak begitu punya). Ketuk alat: kartunya berisi gunanya, tingkat berikutnya, dan "Show me". Ketuk barang di halaman tas: "Found at" dan "Good for". Ketuk nama tempat: peta laut terbuka di tempat itu.
+- **Kalimat di layar:** di `js/guide.js`.
+- **Tidak boleh berubah:** 16 kotak tas, harga, resep, simpanan pemain.
+- **Tes:** `tests/guide.test.js` (alat terlihat dan dijelaskan, "Show me" menunjuk yang benar, kartu tidak pernah menyebut tempat yang salah, semua barang punya asal).
+- **Dibanding Stardew:** di Stardew tempat menemukan barang dan gunanya sering harus dicari di wiki. Di sini ada di kartunya, dan tempatnya bisa langsung dituju. Ini yang lebih baik. Yang belum setara: tidak ada daftar barang yang belum pernah ditemukan.
+- **Ditunda:** barang yang bisa dikerjakan bergerak sedikit saat didekati, dan halaman "?" untuk barang yang belum ditemukan.
+
+### A2. Satu kalimat tugas ✅ dibangun
+
+- **Dilihat:** sapaan pertama Marisol, Tobi, Salma, Mira, Pell, Rosa, dan Auntie Ondo memuat satu kalimat tentang urusannya. Kartu barang menyebut tempat membeli (A1).
+- **Tas di Marisol:** belum ada tas yang dijual di game ini, jadi belum ada yang dipindah. Saat tas yang lebih besar dibuat, Marisol yang menjualnya ([RULES.md](RULES.md)).
+- **Tidak boleh berubah:** harga, jam buka, dan simpanan pemain. Yang sudah pernah bertemu tidak mendengar sapaan pertama lagi; ia tetap bisa membaca kartu barang.
+- **Dibanding Stardew:** di Stardew urusan tiap orang baru ketahuan setelah masuk tokonya. Di sini diucapkan sejak bertemu.
+
+### A3. Pasar kenyang untuk hasil kebun ✅ dibangun
+
+Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
+
+- **Dilihat:** di kartu jual Marisol dan peti kirim, di bawah harga: "full price for N more today, then half". Sesudah habis: "enough of these today, so half price until tomorrow". Sama seperti ikan.
+- **Angka:** 12 per jenis hasil kebun sehari; ikan tetap 5 (8 sesudah halaman laut). Telur, custard, masakan, dan barang hanyut tidak dibatasi.
+- **Juga:** kandang Puffhen 250 koin dan 6 kayu; Cook satu porsi tambahan sehari; Grower mendapat malam berkilau kedua tiap tujuh hari, dan tiap bak yang berkilau memberi dua moondew.
+- **Tidak boleh berubah:** harga jual, benih, ikan, dan simpanan lama.
+- **Tes:** `tests/garden.test.js`, `tests/hen.test.js`, dan `node tests/play.js 28` sebelum dan sesudah.
+- **Hasil simulasi 28 hari (koin per hari, rata-rata tiga permainan):** Grower 433, Cook 519, Angler 545 (sebelumnya 428, 592, 565). Cook sudah di tengah. Grower masih sekitar seperlima di bawah Angler: di simulasi ia tidak memancing sejak hari pertama, jadi selisihnya bukan hanya dari kartunya.
+- **Dibanding Stardew:** di Stardew harga tidak pernah turun, jadi satu tanaman terbaik ditanam terus. Di sini mencampur selalu lebih untung, dan batasnya tertulis di label harga sehingga tidak perlu ditebak.
 
 ### A4. Kapal yang terbaca 🔨
 
@@ -1299,6 +1331,7 @@ Cara menilainya di [LESSONS.md](LESSONS.md) 4b. **Semuanya masih di atas kertas*
 4. Yang tidak sempat diperiksa.
 5. Baris cermin Stardew rilis itu, ditulis ulang dari yang benar-benar terlihat, dengan buktinya.
 
+
 ### Beres-beres ✅
 
 **Selesai 23 Desember 2026.** Tabel barang pindah ke `js/items.js`; `js/hero.js` sengaja tetap satu berkas ([DECISIONS.md](DECISIONS.md)). Tes melukis satu dari empat gambar, dan yang gagal diulang sendirian di akhir.
@@ -1312,7 +1345,7 @@ Setelah 2a++, sebelum 2b. Pemain hampir tidak melihat bedanya.
 | **Dokumen** | Lembar rilis yang selesai dipindah ke arsip, PLAN hanya berisi yang aktif |
 | **Hemat baterai** | Pilihan di Settings, misalnya 30 gambar per detik. Hanya pemain yang memilih, tidak pernah turun sendiri |
 
-### A5. Turun ke darat yang gampang 🔨
+### A5. Turun ke darat yang gampang ✅ dibangun
 
 *(Ardy, 25 Desember 2026: "tangga offshore ... terlalu mepet dan kurang besar jadi kadang dipencet aga susah". Ini memperbaiki yang tidak enak dimainkan, jadi masuk tahap A. Rilis sendiri, diperiksa sendiri.)*
 
@@ -1337,6 +1370,8 @@ Setelah 2a++, sebelum 2b. Pemain hampir tidak melihat bedanya.
 | T4 | Semua pelabuhan, juga dermaga pendek | Titian mendarat di atas dermaga, tokoh berdiri di darat |
 | T5 | Berjalan dengan tombol sampai ujung titian | Turun, seperti sekarang |
 | T6 | Simpanan lama dibuka saat kapal merapat | Tidak ada yang bergeser atau tersangkut |
+
+**Dibangun 25 Desember 2026:** `tests/gangplank.test.js` (T1 sampai T3 dan T6) dan `tests/ashore.test.js` (T4, T5). Jarak kapal boleh merapat sengaja tidak diubah, supaya kapal di simpanan lama tidak bergeser; hanya titiannya yang menjulur lebih jauh ke dermaga. Gambarnya dari pemeriksa (`gangplank.webp`), bukan cat ulang pembangun.
 
 **Gambar titiannya sudah jadi dan dipakai apa adanya**, tidak dilukis ulang; yang dibangun hanya ketukannya. Bahan contohnya ada di patch yang sama dengan A4. Di contoh, titian baru sudah dicoba dengan satu ketukan dan bekerja; pembagian dengan kemudi **belum** dibuat.
 

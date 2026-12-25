@@ -517,21 +517,23 @@ def _(L):
     lantern_hanging(L, 399, 493)
 
 
-@part('gangplank', -12, -44, 68, 14, 58)
+@part('gangplank', -16, -72, 112, 18, 58)
 def _(L):
-    """from the deck to a quay, seen from the side; the boat lies on the left, the quay on the right"""
-    for x in (-3, 56):
-        L.shade(rect(x - 4, -34, 6, 36), 2, 0.3)
-        plank(L, x, -36, 5, 38, 'oak', 0.56, line=0.8)
-        L.shape(oval(x + 2.5, -37, 3.8, 3), 'brass', 0.55, form='dome', line=0.7)
-    rope(L, 'M0 -31Q29 -17 58 -31', 3)
-    rope(L, 'M0 -16Q29 -5 58 -16', 2.4)
-    L.shade(rect(-8, 4, 74, 6), 2, 0.45)
-    plank(L, -10, -1, 76, 6.6, 'oak_light', 0.62, line=0.9)
-    for i in range(7):
-        plank(L, -2 + i * 10, -3, 2.6, 2.8, 'walnut', 0.55, veins=False, line=0.5)
-    for x in (-9, 58):  # iron shoes that hold it on the deck and on the stone
-        L.shape(f'M{x} -2.5H{x + 7}V10.5H{x + 3.6}V1.5H{x}Z', 'iron', 0.5, line=0.6)
+    """from the deck to a quay, seen from the side; the boat lies on the left, the quay on the right. A gate with a small lantern says: here one goes ashore"""
+    for x in (-4, 92):
+        L.shade(rect(x - 4, -52, 8, 54), 2, 0.3)
+        plank(L, x, -56, 7, 58, 'linen', 0.62, veins=False, form='column', line=0.8)
+        L.shape(rect(x - 1.6, -12, 10.2, 3.6), 'red_cloth', 0.6, form='roll', line=0.6)
+        L.shape(rect(x - 1.6, -48, 10.2, 3.6), 'red_cloth', 0.6, form='roll', line=0.6)
+        L.shape(oval(x + 3.5, -60, 5.4, 5.4), 'gold', 0.72, form='dome', line=0.8)
+    rope(L, 'M0 -45Q48 -26 95 -45', 3.8)
+    rope(L, 'M0 -24Q48 -9 95 -24', 3)
+    L.shade(rect(-10, 6, 116, 7), 2.4, 0.45)
+    plank(L, -13, -2, 121, 9, 'oak_light', 0.74, line=1)
+    for i in range(9):
+        plank(L, 6 + i * 10, -4.6, 3.4, 3.8, 'walnut', 0.55, veins=False, line=0.5)
+    for x in (-13, 98):
+        L.shape(f'M{x} -3.5H{x + 10}V14H{x + 5}V2H{x}Z', 'iron', 0.5, line=0.7)
 
 
 @part('landing', -46, -62, 46, 66, 59)

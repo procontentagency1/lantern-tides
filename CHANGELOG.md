@@ -4,6 +4,13 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Going ashore is easy to press.** The gangplank is nearly twice as long, with white posts and yellow knobs, and what it answers to is never narrower than a thumb. The whole wheel beside it is the helm's: reaching for the helm no longer lands him on the quay.
+- **The market likes its greens fresh too.** Twelve of one thing from the garden a day go at the full price, the rest at half; the price label says how many are left today. Mixing what you grow now pays.
+- **A Puffhen house costs 250 and six wood** (was 500), so with Mira’s hundred the hen comes within the first two weeks.
+- **Cook and Grower moved to the middle.** A Cook fills one more bowl for the first dish of a day (was two). A Grower’s beds shine twice a week, not only under the full moon, and each shining bed gives two drops of moondew.
+- **Everybody says what they do.** The first time you meet the shopkeeper, the shipwright, the cook, the keeper of the light, and others, one sentence of their greeting tells what you can get from them.
+- **A row of tools, and cards that answer.** The can, the hook, and later the rod and the axe stand above the belt and on the bag page. A touch tells what each does and what comes next, and “Show me” points at the nearest thing it is for. The sign by the hero shows the tool it takes.
+- **Every thing says where it is found and what it is good for.** A place on a card opens the sea map there, with “Sail here”. Only what is still to be built or filled is listed, and only gifts you have seen somebody like.
 - **Flour can be bought.** Marisol's page stopped as soon as flour was chosen, because it asked when the flour would ripen; so the oven ran out after its first four bags. Found by `tests/play.js`.
 - **The flower cart on market evenings** answers with its own sign and to the E key, also when the boat's plank comes down right in front of it. Before, both offered "Back aboard".
 - **The cat walks and runs like a cat.** Four legs with knees, elbows, and paws; a quiet walk, a trot, and a gallop in which her back bends and stretches. A paw on the ground stays where it is. Before she sits down she stands for a moment.

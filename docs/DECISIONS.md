@@ -349,3 +349,21 @@ Keputusan model saat membangun ulang mainan atas permintaan Ardy. Hanya berlaku 
 | Karakter jadi kerangka bersendi, bukan lembar gambar | Gerakan halus, dan bisa dipakai semua tokoh |
 | Kepala tidak mengangguk tiap langkah. Badan sedikit condong saat berjalan | Mengangguk terlalu sering terasa tidak alami |
 | Canvas dan JavaScript biasa, tanpa mesin game | Ringan, langsung jalan di HP dan GitHub Pages |
+
+## A1: alat dan kartu barang (25 Desember 2026, diputuskan Claude)
+
+- **Alat punya baris sendiri, tidak memakan kotak tas.** Alatnya selalu dibawa, jadi menaruhnya di kotak hanya mengurangi tempat.
+- **Kartu barang membaca tabel game, bukan daftar tulisan tangan,** supaya tidak bisa salah menyebut tempat saat harga atau resep berubah.
+- **"Good for" hanya menyebut yang masih perlu** (bangunan belum jadi, halaman suar belum penuh) dan hadiah yang sudah pernah terlihat disukai, supaya tidak membocorkan kejutan.
+- **Ditunda:** gerak kecil pada benda yang bisa dikerjakan, dan halaman barang yang belum ditemukan.
+
+## A2: kalimat tugas (25 Desember 2026, diputuskan Claude)
+
+- **Kalimatnya disambung ke sapaan pertama,** bukan jendela baru, supaya tidak menambah satu ketukan.
+- **Tidak ada tas yang dipindah,** karena belum ada tas yang dijual. Aturannya berlaku saat tas itu dibuat.
+
+## A3: pasar dan harga (25 Desember 2026)
+
+- **Batas 12 berlaku untuk tanaman kebun saja** (lobak sampai pearlberry), bukan telur, custard, masakan, atau barang hanyut. Yang membuat satu jawaban terbaik hanya tanaman.
+- **"Panen berkilau Grower dua kali lebih sering" dibuat sebagai malam kedua** tiap tujuh hari. Game sudah melipatgandakan peluang berkilau untuk Grower, jadi melipatgandakan peluang lagi hampir tidak terasa (diputuskan Claude).
+- **Bak Grower yang berkilau memberi dua moondew.** Simulasi menunjukkan Grower masih paling rendah sesudah malam kedua.
