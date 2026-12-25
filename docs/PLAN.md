@@ -942,7 +942,7 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 - Diuji dengan gambar **28 bak, kandang, pengaduk, tangga, dan kedua lantai terisi**, siang dan malam, di HP kecil. Orang yang baru melihatnya menunjuk tokoh, telur, dan tanaman matang dalam tiga detik.
 - Kalau sesak: kurangi dulu hiasan bawaan rakit dan tiangnya, lalu tinggi daun. **Jumlah bak tidak dipotong tanpa Ardy.**
 
-**4. Belajar talang.** Tidak ada pelajaran. **Tobi memasang talang pertama sendiri**, dari tong ke satu bak, dan airnya langsung mengalir. Dua talang sisanya ada di laci yang terbuka. Pemain meniru yang sudah terlihat. Kalau ia menaruhnya terpisah, talang itu tampak kering dan ujung yang basah berdenyut sekali di tempat sambungannya. Baru kalau dua pagi berlalu dan talangnya masih kering, satu kalimat muncul saat ia menyentuhnya.
+**4. Belajar talang.** Tidak ada pelajaran. **Talang pertama sudah terpasang: Otto yang memasang, Tobi yang mengarahkan dari dermaga** ([STORY.md](STORY.md) 5b), dari tong ke satu bak, dan airnya langsung mengalir. Dua talang sisanya ada di laci yang terbuka. Pemain meniru yang sudah terlihat. Kalau ia menaruhnya terpisah, talang itu tampak kering dan ujung yang basah berdenyut sekali di tempat sambungannya. Baru kalau dua pagi berlalu dan talangnya masih kering, satu kalimat muncul saat ia menyentuhnya.
 
 #### Menaruh, menata, dan meningkatkan: harus terlihat tanpa dijelaskan 🟡
 
@@ -1325,7 +1325,7 @@ Cara menilainya di [LESSONS.md](LESSONS.md) 4b. **Semuanya masih di atas kertas*
 | **B3** | Gudang yang bisa dihias bebas, tetapi berdiri sendiri | Gubuk dengan nama pilihanmu, dan panen masuk lewat lubangnya | **Bebas:** ruangannya tersambung dengan kebun | **Banyak perabot:** Stardew jauh lebih banyak. Diterima, menyusul di tahap E |
 | **B4** | Bangunan baru dipesan lewat menu tukang kayu di rumahnya | Kartu di laci, bayangannya ditaruh dulu, lalu dibayar | **Enak dipakai:** lihat dulu, bayar kemudian, bisa dibatalkan | **Ingin besok:** di Stardew orang menunggu bangunannya jadi. Di sini bak langsung ada, tetapi Kincir dan gubuk tetap menunggu pagi |
 
-**Akibatnya untuk bangunan besar:** Kincir dan gubuk dibeli hari ini dan berdiri **besok pagi**, lengkap dengan suara Tobi pergi saat pemain bangun. Undo untuk keduanya hanya berlaku sebelum tidur.
+**Akibatnya untuk bangunan besar:** Kincir dan gubuk dibeli hari ini dan berdiri **besok pagi**, lengkap dengan suara Otto pergi saat pemain bangun, dan Tobi yang berseru dari dermaga. **Tobi tidak pernah naik ke kapal atau rakit** sebelum akhir cerita ([STORY.md](STORY.md) 5b); di game live pun Otto yang membawa ✅. Undo untuk keduanya hanya berlaku sebelum tidur.
 
 #### Yang diserahkan ke pemeriksa di tiap rilis
 

@@ -110,6 +110,7 @@ Mengikuti kalender di [BACKBONE.md](BACKBONE.md) 2, hari demi hari.
 | C6 | **Suar pertama dan anak paus** (hari 18), dengan momen kecil mingguannya. **Babak 1 cerita:** kartu dari Ibu, kursi kedua, tangki Pell, rencana pensil biru. Dipecah menjadi rilis kecil saat lembarnya ditulis | [STORY.md](STORY.md), [DESIGN.md](DESIGN.md) 8 | Ardy mencarinya lagi keesokan harinya, dan penasaran dengan Ibu |
 | C6b | **Panggung dermaga**, proyek kota pertama: warga memintanya sesudah suar menyala, dibayar bahan, dan besoknya ada malam musik | [ECONOMY.md](ECONOMY.md) 5 | Ardy berkata kotanya berubah, tanpa diberi tahu |
 | C6c | **Halaman kelima suar terlihat di Logbook** dan boleh diisi lebih awal. Logbook selalu menawarkan **tiga yang bisa dikejar**: rumah, suar, dan warga atau petualangan | [DESIGN.md](DESIGN.md) 8, "Logbook Wren" | Ardy menyimpan sesuatu untuk halaman yang jauh |
+| C6d | **Cerita yang tidak hilang:** halaman Questions dengan tiga baris (house, sea, family), jejak basah di Hush, dan kenangan Kakek di halaman The Galley. Surat bersambung di papan, dua rangkaian | [SYSTEMS.md](SYSTEMS.md) 3, [STORY.md](STORY.md) 5b dan 5c | Sesudah dua hari tidak bermain, Ardy tahu ceritanya sampai mana dengan satu ketukan |
 | C7 | **Rumah teh Rosa** bisa dimasuki, malam teh, empat bahan liar, tujuh masakan | [FOOD.md](FOOD.md) | Ia duduk lebih dari satu menit tanpa disuruh |
 | C8 | **Contoh dapur, hanya di sandbox:** kelima tingkatnya dari luar, dari pudar tetapi indah sampai istimewa, dengan tiga pilihan di tiap slot. Belum masuk game biasa, supaya satu ruangan tidak pudar sendirian di antara yang lain | [CUSTOMIZE.md](CUSTOMIZE.md) 8b | Gambarnya bisa diurutkan tanpa label, dan Ardy tetap menyebut tingkat 1 indah |
 | C9 | **Musik pertama:** beberapa contoh pendek dulu, Ardy yang memilih, lalu lagu untuk siang, malam, dan berlayar. Lagu Wayfin untuk cerita menyusul dari tema yang sama | [LESSONS.md](LESSONS.md) 1 | Ardy tidak mematikan suaranya |
@@ -228,6 +229,7 @@ Isi The Deep kita putuskan lalu laporkan.
 - **Menulis kalimat:** tiap tahap yang membawa orang baru juga membawa kalimat mereka, mengikuti [PEOPLE.md](PEOPLE.md) 7.
 - **Menghias:** satu gelombang isi tiap tahap sesudah E ([CUSTOMIZE.md](CUSTOMIZE.md) 11).
 - **Cerita utama:** satu babak tiap wilayah, jadwalnya di [STORY.md](STORY.md) 9.
+- 🟡 **Usul, menunggu Ardy:** dua kisah orang (Rusty Knows dan A Taste From Home) maju dari F4 ke tahap C, supaya musim semi pertama yang dinilai Ardy sudah punya kisah warga. Biayanya: tahap C bertambah satu rilis.
 - **Halaman suar:** halaman suar tiap wilayah ditulis bersama wilayahnya ([DESIGN.md](DESIGN.md) 8, Logbook).
 - **Ekonomi diperiksa ulang** tiap kali barang atau bangunan baru masuk.
 - **Paling banyak satu hal besar baru tiap dua hari bermain**, dan paling banyak empat orang baru seminggu ([RULES.md](RULES.md) B8, I8).
