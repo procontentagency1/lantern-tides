@@ -147,7 +147,8 @@ function tapAt(cx, cy) {
     const w = (44 * screenW) / innerWidth / scale,
       /* (from the raft the mailbox keeps to itself: the beds beside it are meant) */
       mail = x <= DAY.SPLIT && !RAFT.lumpAt(x, finger) && x > (player.x < sternX ? DAY.MAIL - 34 : Math.min(DAY.MAIL - 34, DAY.SPLIT - w)),
-      box = x > DAY.SPLIT && x < Math.max(DAY.CRATE + 38, DAY.SPLIT + w);
+      /* the chest is as high as it looks: with its lid shut, the wall of the house begins just above it */
+      box = x > DAY.SPLIT && x < Math.max(DAY.CRATE + 38, DAY.SPLIT + w) && y > DECK - (PORCH.lid > 0.5 ? 92 : 57);
     if (mail || box) {
       if (player.st === 'helm') player.st = 'walk';
       return travel(
