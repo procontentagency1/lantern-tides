@@ -25,8 +25,8 @@ const FLOW = (() => {
     chain: { n: 'Chain', layer: 'under', price: 150, level: 2 },
     mill: { n: 'Millstone', layer: 'lane', price: 400, level: 3, low: 1 },
     presser: { n: 'Presser', layer: 'lane', price: 0, part: 'presser', max: 1, low: 1 },
-    post: { n: 'Post crates', layer: 'floor', price: 0, w: 2, part: 'shaft', max: 1, low: 1, day: 107 },
-    coop: { n: 'Puffhen coop', layer: 'floor', price: 350, w: 6, max: 1, low: 1, day: 10 },
+    post: { n: 'Post', layer: 'floor', price: 0, w: 2, part: 'shaft', max: 1, low: 1, day: 107 },
+    coop: { n: 'Coop', layer: 'floor', price: 350, w: 6, max: 1, low: 1, day: 10 },
     churn: { n: 'Churn', layer: 'floor', price: 0, max: 1, low: 1, day: 10, holds: ['egg', 'milk'], room: 3 },
     jar: { n: 'Jam jar', layer: 'floor', price: 200, low: 1, day: 13, holds: ['radish', 'potato', 'fig'], room: 3 },
     soap: { n: 'Soap pot', layer: 'floor', price: 250, low: 1, day: 43, holds: ['slime'], room: 3 },
@@ -164,7 +164,10 @@ const FLOW = (() => {
     }
     /* what stands on a board keeps it */
     const loaded = b => W.things.some(t => t !== b && t.s === 1 && KINDS[t.k].layer !== 'under' && KINDS[t.k].layer !== 'boards' && t.c < b.c + 4 && t.c + width(t.k) > b.c);
-    function remove(t) {
+    const thing = t => W.things.find(q => q.id === t.id); // by number: after a load the same thing is another object
+    function remove(old) {
+      const t = thing(old);
+      if (!t) return { no: 'It is not there any more.' };
       if (t.k === 'boards' && loaded(t)) return { no: 'Clear what stands on it first.' };
       if (t.n || t.inside?.length) empty(t);
       W.things.splice(W.things.indexOf(t), 1);
@@ -174,14 +177,16 @@ const FLOW = (() => {
     }
     /* put a removed thing back, for Undo */
     function restore(t) {
-      if (why(t.k, t.c, t.s, t)) return false;
+      if (thing(t) || why(t.k, t.c, t.s, t)) return false;
       if (!pay(t.paid)) return false;
       W.things.push(t);
       water();
       return true;
     }
     /* move, or change places with another bed */
-    function move(t, c, s) {
+    function move(old, c, s) {
+      const t = thing(old);
+      if (!t) return { no: 'It is not there any more.' };
       const K = KINDS[t.k];
       if (K.layer === 'boards') s = 1;
       if (K.layer === 'under') s = 0;
@@ -368,14 +373,22 @@ const FLOW = (() => {
 
     /* ---------- the chain and the falling harvest (B2b, B2c) ---------- */
     const ripe = t => (KINDS[t.k].nights || 0) > 0 && t.age >= KINDS[t.k].nights;
-    function liftRopes(F) {
+    /* the ropes a chain lifts: those that touch it, and those that touch them */
+    function below(ch) {
+      const list = [];
+      for (const d of [-1, 1]) for (let c = ch.c + d, r; (r = at('under', c)) && KINDS[r.k].nights; c += d) list.push(r);
+      return list;
+    }
+    function liftRopes(F, max = Infinity) {
       let n = 0;
       if (W.level < 2 || W.off.chain) return 0;
+      let loads = 0;
       for (const ch of W.things.filter(t => t.k === 'chain').sort((a, b) => a.c - b.c)) {
         const out = chainOut(ch.c);
         for (const d of [-1, 1])
           for (let c = ch.c + d, r; (r = at('under', c)) && KINDS[r.k].nights; c += d) {
-            if (!ripe(r)) continue;
+            if (!ripe(r) || loads >= max) continue;
+            loads++;
             r.age = 0;
             for (let i = 0; i < KINDS[r.k].gives; i++) {
               n++;
@@ -394,11 +407,11 @@ const FLOW = (() => {
     }
     /* can the upper crop in this bed fall? only into a water-fed gutter right below (B2b, 1 and 2) */
     const drops = (t, F) => KINDS[t.k].bed && t.s === 1 && F.fed.get('0,' + t.c)?.by === 'water';
-    function fallHarvest(F) {
+    function fallHarvest(F, max = Infinity) {
       let n = 0;
       if (W.level < 2) return 0;
       const beds = W.things.filter(t => ripe(t) && drops(t, F)).sort((a, b) => F.fed.get('0,' + a.c).dist - F.fed.get('0,' + b.c).dist);
-      for (const t of beds) {
+      for (const t of beds.slice(0, max)) {
         t.age = 0; // in this toy a crop grows back by itself
         n++;
         W.stats.fell = (W.stats.fell || 0) + 1;
@@ -413,15 +426,19 @@ const FLOW = (() => {
       const F = solve();
       return liftRopes(F) + fallHarvest(F);
     }
+    /* with the hook on, the next one only: from below first, else from above */
+    function drip() {
+      if (W.level < 2) return 0;
+      const F = solve();
+      return liftRopes(F, 1) || fallHarvest(F, 1);
+    }
+    /* how many pulls of the hook are still to come */
     const waiting = () => {
       if (W.level < 2) return 0;
       const F = solve(),
         chains = W.off.chain ? [] : W.things.filter(t => t.k === 'chain');
-      let n = W.things.filter(t => ripe(t) && drops(t, F)).length;
-      for (const ch of chains)
-        for (const d of [-1, 1])
-          for (let c = ch.c + d, r; (r = at('under', c)) && KINDS[r.k].nights; c += d) if (ripe(r)) n++;
-      return n;
+      const ropes = new Set(chains.flatMap(below).filter(ripe));
+      return W.things.filter(t => ripe(t) && drops(t, F)).length + ropes.size;
     };
     const hooked = () => W.parts.shaft && W.hook;
 
@@ -663,7 +680,7 @@ const FLOW = (() => {
       W.things = W.things.filter(t => KINDS[t.k]);
       W.events = [];
     };
-    return Object.assign(W, { gather, lit, limit, open4, crates, opened, lumps, loose, clear, makeWhole, pet, upgradeHouse, collect, findEgg, customer, empty, coop, at, boards, count, why, place, remove, restore, move, solve, water, roll, drops, ripe, lever, waiting, hooked, dawn, fruit, sell, take, tend, upgrade, buyPart, power, save, load });
+    return Object.assign(W, { drip, below, chainOut, gather, lit, limit, open4, crates, opened, lumps, loose, clear, makeWhole, pet, upgradeHouse, collect, findEgg, customer, empty, coop, at, boards, count, why, place, remove, restore, move, solve, water, roll, drops, ripe, lever, waiting, hooked, dawn, fruit, sell, take, tend, upgrade, buyPart, power, save, load });
   }
 
   /* ---------- two ready rafts, to see it run: [kind, column, floor, how many in a row] ---------- */
@@ -706,6 +723,7 @@ const FLOW = (() => {
     W.open = true;
     W.level = big ? 5 : 2;
     if (big) PARTS.forEach(p => (W.parts[p.k] = true));
+    W.hook = !!big;
     const no = [];
     for (const [k, c, s] of big ? BIG : SMALL) {
       const r = W.place(k, c, s);

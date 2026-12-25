@@ -206,6 +206,31 @@ for (const big of [false, true]) {
   check('not full waits', load(1, ['radish'])[0] === 0 && load(1, ['radish'])[1] === 1);
   check('limits', [1, 2, 3, 4].map(n => load(n, [])[2] / 4).join() === '4,6,8,10');
 }
+/* Undo must hit the right thing, also after a load has replaced every object */
+{
+  const w = F.make();
+  Object.assign(w, { raft: 'whole', open: true });
+  const radish = w.place('radish', 20, 0).t,
+    crate = w.place('crate', 10, 0).t;
+  w.load(w.save());
+  w.remove(crate);
+  check('removes by number', !w.things.some(t => t.k === 'crate') && w.things.length === 1);
+  check('not twice', !!w.remove(crate).no && w.things.length === 1);
+  w.load(w.save());
+  w.move(radish, 5, 0);
+  check('moves by number', w.things[0].c === 5);
+}
+/* the hook: one at a time */
+{
+  const w = F.make();
+  F.example(w, true);
+  const n = w.waiting();
+  w.drip();
+  check('hook is on', w.hooked() && n > 10);
+  check('one by one', w.waiting() === n - 1, `${n} -> ${w.waiting()}`);
+  while (w.drip());
+  check('all in the end', w.waiting() === 0);
+}
 /* the days of the plan */
 {
   const w = F.make();

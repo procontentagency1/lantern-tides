@@ -934,15 +934,16 @@
           arrow(r.to);
         }
       for (const ch of chains) {
-        const has = [-1, 1].some(d => K[W.at('under', ch.c + d)?.k]?.nights);
-        if (!has) continue;
-        const q = [ch.c + 1, ch.c - 1, ch.c].find(q => F.fed.has('0,' + q));
-        const x = (ch.c + 0.5) * CW;
-        if (q === undefined) (poly([[x, Y.under + 46], [x, BASE[0] - 8]], '#ffb347'), arrow(ch.c));
-        else {
-          const r = W.roll('kelp', 0, q, F, true);
-          poly([[x, Y.under + 46], [x, GUT[0] - 7], ...r.path.map(p => spot(p))], '#ffb347');
-          arrow(r.to);
+        const kinds = new Set(W.below(ch).map(r => r.k)),
+          out = W.chainOut(ch.c),
+          x = (ch.c + 0.5) * CW;
+        for (const k of kinds) {
+          if (!out) (poly([[x, Y.under + 46], [x, BASE[0] - 8]], '#ffb347'), arrow(ch.c));
+          else {
+            const r = W.roll(k, FLOW.VALUE[k], out.c, F, true);
+            poly([[x, Y.under + 46], [x, GUT[0] - 7], ...r.path.map(p => spot(p))], '#ffb347');
+            arrow(r.to);
+          }
         }
       }
     }
@@ -1179,12 +1180,22 @@
       past.push([() => (W.level--, (W.coins += price), W.water())]);
       [0, 4, 7, 12].forEach((n, i) => tone(392 * 2 ** (n / 12), 0.6, 0.07, 'triangle', i * 0.11));
     } else if (what === 'part') {
-      const r = W.buyPart();
+      const paid = W.free ? 0 : FLOW.PARTS.find(p => !W.parts[p.k])?.price,
+        r = W.buyPart();
       if (r.no) return note(r.no);
+      past.push([
+        () => {
+          delete W.parts[r.part.k];
+          if (r.part.k === 'shaft') W.hook = false;
+          W.coins += paid;
+        },
+      ]);
       [0, 4, 7, 12, 16].forEach((n, i) => tone(330 * 2 ** (n / 12), 0.8, 0.07, 'triangle', i * 0.12));
     } else if (what === 'house') {
-      const r = W.upgradeHouse();
+      const paid = W.free ? 0 : FLOW.HOUSE[W.house + 1]?.price,
+        r = W.upgradeHouse();
       if (r.no) return note(r.no);
+      past.push([() => (W.house--, delete W.animals[W.house + 1], (W.coins += paid))]);
       note(`${r.who} moved in.`);
       [0, 4, 7].forEach((n, i) => tone(392 * 2 ** (n / 12), 0.6, 0.07, 'triangle', i * 0.11));
     } else if (what === 'name') {
@@ -1205,14 +1216,14 @@
     else if (what === 'hold') W.hold = !W.hold;
     else if (what === 'small' || what === 'big') {
       const before = W.save(); // a ready raft comes with the whole boards and every crop
-      past.push([() => W.load(before)]);
+      past.push([() => W.load({ ...before, coins: W.coins, free: W.free })]);
       FLOW.example(W, what === 'big');
       flights = [];
       hand = null;
       cam.x = (what === 'big' ? 0 : 8) * CW;
       clampCam();
       panel(null);
-      note('Everything is ripe. Pull the lever. Undo brings your raft back.');
+      note(what === 'big' ? 'The hook is on: watch them fall one by one. Undo brings your raft back.' : 'Everything is ripe. Pull the lever. Undo brings your raft back.');
     } else if (what === 'reset') {
       if (b.dataset.sure) return reset();
       b.dataset.sure = 1;
@@ -1405,6 +1416,7 @@
       else note(t.k === 'crate' ? 'Empty. What rolls off the end of a gutter lands here.' : `Waiting for ${K[t.k].of.filter(q => !t.has[q]).join(' and ')}.`);
     } else if (t.k === 'tank') {
       if (W.level < 2) note('The lever comes with the wheel at level 2.');
+      else if (W.hooked()) note('The hook is on: ripe things fall one by one. Tap the wheel to take it off.');
       else pull();
     } else if (t.k === 'coop') panel('house');
     else if (['churn', 'jar', 'soap', 'loom'].includes(t.k)) {
@@ -1545,6 +1557,7 @@
 
   /* ---------- the loop ---------- */
   let was = 0,
+    hooked = 0,
     buyer = 0,
     fig = 0,
     second = 0;
@@ -1559,6 +1572,14 @@
       clock += dt;
       if (clock >= DAY) night();
       for (fig += dt; fig >= DAY / FLOW.FRUIT; fig -= DAY / FLOW.FRUIT) W.fruit();
+      /* the hook: what is ripe falls one at a time, spread over what is left of the day */
+      hooked += dt;
+      const left = W.hooked() ? W.waiting() : 0;
+      if (left && hooked >= Math.max(0.5, (DAY - clock) / (left + 1))) {
+        hooked = 0;
+        for (const t of W.things) if (t.k === 'tank') t.pulled = now + 0.35;
+        W.drip();
+      }
       if ((buyer += dt) > 3.5) ((buyer = 0), W.customer());
     }
     if (panning) ((cam.x += panning * 420 * dt), clampCam());
@@ -1570,7 +1591,6 @@
     }
     if ((second += dt) > 0.4) {
       second = 0;
-      if (W.hooked()) W.lever();
       hud();
       tips();
     }
