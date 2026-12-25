@@ -308,30 +308,105 @@ def _(L):
     L.shape('M-14 -7H14V1Q0 4 -14 1Z', 'copper', 0.6, form='roll', line=0.8)
 
 
-# ---------- pots ----------
-for n, m, z in (('soup', 'red_cloth', 'lettuce'), ('chowder', 'plum', 'cream')):
+# ---------- the one pot: a copper kettle on a stone hearth. What is cooked in it lies on top as a picture of its own ----------
+@pic('pot', -4, -46, 50, 2, 34)
+def _(L):
+    L.shade(oval(22, 0, 20, 2), 1.4, 0.4)
+    d = 'M3 0V-13Q3 -16 6 -16H40Q43 -16 43 -13V0Z'
+    L.shape(d, 'stone', 0.46, line=0.8)
+    k = L.mask(d)
+    for x, y, w in ((3, -16, 13), (16, -16, 14), (30, -16, 13), (-3, -8, 13), (33, -8, 14)):
+        L.shape(rect(x + 0.6, y + 0.6, w - 1.2, 7), 'stone', 0.5 + R(L, -0.1, 0.12), line=0.45, clip=k)
+    L.shape('M12 0V-7Q13 -12 23 -12Q33 -12 34 -7V0Z', 'ink', 0.2, line=0.8)
+    L.shape('M15 0Q14 -5 18 -8Q18 -5 21 -5Q21 -9 25 -10.500Q24 -7 28 -5.500Q29 -7 29 -8Q32 -4 31 0Z', 'fire', 0.6, line=0)
+    L.glow(oval(23, -3, 8, 4), 3, 0.6)
+    for x, q in ((1.6, 'M4 -31Q-0.600 -32 -0.200 -28.400Q0.200 -25.600 4.400 -26.200'), (44, 'M42 -31Q46.600 -32 46.200 -28.400Q45.800 -25.600 41.600 -26.200')):
+        L.stroke(q, 'brass', 0.06, 3, 1, False)
+        L.stroke(q, 'brass', 0.62, 1.7, 1, False)
+    b = 'M3.400 -34H42.600Q45.400 -23 37 -16.600Q34 -15 30 -15H16Q12 -15 9 -16.600Q0.600 -23 3.400 -34Z'
+    L.shape(b, 'copper', 0.54, form='dome', line=0.95, grain=0)
+    k = L.mask(b)
+    for i in range(26):  # beaten by hand
+        x, y = R(L, 5, 41), R(L, -30, -17)
+        L.shape(oval(x, y, R(L, 1.5, 2.3), R(L, 1.1, 1.6)), 'copper', R(L, 0.48, 0.68), line=0, a=0.55, clip=k)
+    L.shade('M3 -21Q23 -12 43 -21V-14H3Z', 2.4, 0.34, clip=k)
+    L.glow('M7 -30Q6.400 -23 11 -18.600Q9.600 -24 10.600 -30Z', 1, 0.75, '#ffe2b8', k)
+    plump(L, b, 23, -27, 15, '#ffd2a0', 0.35)
+    L.shape('M3 -32.500Q23 -27.500 43 -32.500V-30Q23 -24.800 3 -30Z', 'brass', 0.6, form='roll', line=0.6, clip=k)
+    for x, y in ((8, -29.7), (15.4, -28.6), (30.6, -28.6), (38, -29.7)):
+        nail(L, x, y, 0.8)
+    L.shape(oval(23, -34, 20.4, 4.2), 'brass', 0.66, line=0.8)
+    L.shape(oval(23, -33.8, 17.4, 3), 'copper', 0.2, line=0.5)
+    # a spoon on a small shield: it cooks, and does not say what
+    L.shape(oval(23, -21.8, 6.6, 5.6), 'cream', 0.8, form='dome', line=0.6)
+    L.stroke('M23 -20.600L25.600 -17.900', 'walnut', 0.4, 1.4, 1, False)
+    L.shape(oval(21.6, -23, 2.6, 2.1), 'walnut', 0.46, form='dome', line=0.45)
 
-    @pic('pot_' + n, -1, -46, 47, 2, 34)
-    def _(L, m=m, z=z):
-        L.shade(oval(22, 0, 20, 2), 1.4, 0.4)
-        d = 'M3 0V-13Q3 -16 6 -16H40Q43 -16 43 -13V0Z'
-        L.shape(d, 'stone', 0.46, line=0.8)
-        k = L.mask(d)
-        for x, y, w in ((3, -16, 13), (16, -16, 14), (30, -16, 13), (-3, -8, 13), (33, -8, 14)):
-            L.shape(rect(x + 0.6, y + 0.6, w - 1.2, 7), 'stone', 0.5 + R(L, -0.1, 0.12), line=0.45, clip=k)
-        L.shape('M12 0V-7Q13 -12 23 -12Q33 -12 34 -7V0Z', 'ink', 0.2, line=0.8)
-        L.shape('M15 0Q14 -5 18 -8Q18 -5 21 -5Q21 -9 25 -10.500Q24 -7 28 -5.500Q29 -7 29 -8Q32 -4 31 0Z', 'fire', 0.6, line=0)
-        L.glow(oval(23, -3, 8, 4), 3, 0.6)
-        for i in (0, 1):
-            L.shape(oval((3, 43)[i], -29, 4, 3), 'iron', 0.5, line=0.7)
-        b = 'M4 -34H42Q44 -22 36 -16H10Q2 -22 4 -34Z'
-        L.shape(b, m, 0.56, form='dome', line=0.95)
-        plump(L, b, 23, -26, 17, '#ffc0a0', 0.5)
-        L.shape(oval(23, -34, 20, 4), m, 0.76, line=0.8)
-        L.shape(oval(23, -33.8, 17, 2.9), z, 0.56, line=0.5)
-        for x, y, q in ((14, -34, 'orange'), (22, -33, 'leaf_green'), (30, -34.400, 'linen'), (25, -35, 'radish')):
-            L.shape(oval(x, y, 2.6, 1.1), q, 0.66, line=0.25)
-        L.shape(oval(23, -23, 9, 8), 'cream', 0.8, form='dome', line=0.6)
+
+# what lies in the pot after a dish: the surface, and what swims in it
+for n, m, v, bits in (
+    ('soup', 'orange', 0.6, ((13, -34.4, 'radish'), (20, -33, 'leaf_green'), (27, -34.6, 'radish'), (33, -33.6, 'leaf_green'))),
+    ('chowder', 'cream', 0.74, ((13, -34, 'potato'), (20, -33, 'linen'), (26, -34.6, 'potato'), (33, -33.6, 'leaf_green'))),
+    ('golden', 'yellow', 0.6, ((12, -34.2, 'potato'), (18, -33.4, 'yellow'), (24, -34.8, 'potato'), (29.6, -33.4, 'yellow'), (35, -34, 'leaf_green'))),
+    ('pancakes', 'linen', 0.72, ((15, -34, 'oak_light'), (24, -33.4, 'oak_light'), (32, -34.2, 'oak_light'))),
+):
+
+    @pic('in_' + n, 4, -40, 42, -29, 35)
+    def _(L, m=m, v=v, bits=bits, n=n):
+        L.shape(oval(23, -33.8, 17, 2.9), m, v, line=0.4)
+        k = L.mask(oval(23, -33.8, 17, 3.6) + rect(5, -40, 36, 6))
+        for x, y, q in bits:
+            w = 4 if n == 'pancakes' else 2.8
+            L.shape(oval(x, y, w, 1.5), q, 0.64, form='dome', line=0.35, clip=k)
+            L.shape(oval(x - 0.6, y - 0.6, w * 0.4, 0.4), 'cloud', 0.96, line=0, a=0.7, clip=k)
+
+
+# ---------- the two dishes that only the toy has ----------
+def dish(n):
+    return pic('i_' + n, -16, -16, 16, 16, 60, 1.22)
+
+
+def plate(L, m):
+    L.shade(oval(0, 13.6, 12, 1.5), 1, 0.4)
+    L.shape(hewn('M-14.600 5L-11 10L-5.600 13.200H5.600L11 10L14.600 5Z', 0.1, 0.26), m, 0.46, form='roll', line=0.5)
+    L.shape(oval(0, 5, 14.6, 5), m, 0.62, line=0.5, form='dome')
+    L.shape(oval(0, 5, 11.4, 3.6), 'glaze', 0.8, line=0.4)
+
+
+@dish('golden')
+def _(L):
+    """halved potatoes roasted in oil, crisp and scored, a sprig beside them"""
+    plate(L, 'blue')
+    L.stroke('M3 -6Q8 -10.600 12.600 -11', 'leaf_green', 0.24, 1.1, 1)
+    for x, y in ((6, -9.8), (8.6, -11.8), (11.4, -12.6), (8.4, -7.8), (11, -9), (13.6, -10.4)):
+        L.shape(oval(x, y, 1.9, 1.2), 'leaf_green', 0.58, line=0.4)
+    for x, y, w, h in ((-5.6, -3.2, 6.4, 5), (4.4, -3.6, 6.6, 5.2), (-8.2, 3.4, 6, 4.8), (7.8, 3.4, 6, 4.8), (-0.2, 4, 6.8, 5.4)):
+        L.shape(oval(x, y + 0.9, w, h), 'copper', 0.42, form='dome', line=0.6)
+        f = oval(x, y - 0.2, w - 0.7, h - 0.9)
+        L.shape(f, 'gold', 0.72, form='dome', line=0.45)
+        k = L.mask(f)
+        L.shape(oval(x, y - 0.4, w - 2.4, h - 2.4), 'yellow', 0.86, line=0, a=0.85, clip=k)
+        for d in (-2.6, 0.2, 3):
+            L.stroke(f'M{x + d - 1:.2f} {y + h * 0.42:.2f}L{x + d + 1:.2f} {y - h * 0.5:.2f}', 'copper', 0.46, 0.8, 0.7, False)
+        L.stroke(f'M{x - w * 0.6:.2f} {y - 1.4:.2f}Q{x - w * 0.3:.2f} {y - h * 0.66:.2f} {x + 0.6:.2f} {y - h * 0.68:.2f}', 'cloud', 1, 0.9, 0.9, False)
+
+
+@dish('pancakes')
+def _(L):
+    """a stack of three, butter that melts, syrup over the edge"""
+    plate(L, 'teal')
+    for i, y in enumerate((4.6, 0.8, -3)):
+        x = (0.4, -0.6, 0.3)[i]
+        d = f'M{x - 10.6} {y - 1.6}Q{x - 11.4} {y + 2.8} {x - 7} {y + 3.4}Q{x} {y + 5.2} {x + 7} {y + 3.4}Q{x + 11.4} {y + 2.8} {x + 10.6} {y - 1.6}Z'
+        L.shape(d, 'cream', 0.62, form='roll', line=0.6)
+        L.shape(f'M{x - 10.2} {y + 2.2}Q{x} {y + 5.6} {x + 10.2} {y + 2.2}L{x + 7} {y + 3.8}Q{x} {y + 5.2} {x - 7} {y + 3.8}Z', 'copper', 0.5, line=0, a=0.8)
+        L.shape(oval(x, y - 1.8, 10.8, 3.8), 'copper', 0.6, line=0.6, form='dome', mottle=0.12)
+    L.shape(oval(0.3, -5, 8.4, 2.6), 'orange', 0.66, line=0, a=0.6)
+    s = 'M-7.400 -5.200Q-2 -8.600 5 -7Q9 -5.600 8.200 -3.400L8 1Q7.200 2.800 6 1.200L5.600 -2.200Q3 -1.200 1 -1.800L0.800 4.200Q-0.600 6 -1.800 4.200L-2.200 -1.800Q-7 -2.800 -7.400 -5.200Z'
+    L.shape(s, 'orange', 0.46, form='roll', line=0.5)
+    L.glow('M-5.600 -5Q-1.600 -7 3 -6.200Q-1.600 -5.600 -5.600 -5Z', 0.5, 0.8, '#ffe6a8')
+    L.shape(hewn('M-3 -6.600L0 -9.800L4.400 -8.600L4 -5.400L0.600 -4.200L-2.600 -5Z', 0.06, 0.4), 'yellow', 0.84, form='dome', line=0.55)
+    L.glow('M-1.800 -6.800L0.400 -8.800L2.600 -8.200Q0 -7.800 -1.800 -6.800Z', 0.4, 0.8, '#fffbe0')
 
 
 # ---------- the kitchen shelf: what makes things of what the animals and the garden give ----------

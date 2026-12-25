@@ -469,6 +469,45 @@
     });
     c.restore();
   }
+  /* a pot that has one half of a dish: what is there, a plus, and what may join it, in broken lines */
+  function lacking(x, y, has, lacks, z = 1) {
+    if (over) return over.push(() => lacking(x, y, has, lacks, z));
+    const w = 32 + lacks.length * 21 + (lacks.length - 1) * 5;
+    c.save();
+    c.translate(x, y + hover_(x));
+    c.scale(z, z);
+    disc(3, 13.4, 2.6, '#fffaf0', 1);
+    disc(5.6, 18, 1.5, '#fffaf0', 0.9);
+    c.beginPath();
+    c.roundRect(-w / 2, -11, w, 22, 11);
+    c.fillStyle = '#fffaf0';
+    c.fill();
+    c.strokeStyle = INK;
+    c.lineWidth = 1.4;
+    c.stroke();
+    let q = -w / 2 + 11;
+    icon(has, q, 0, 16);
+    c.lineCap = 'round';
+    line(q + 10, 0, q + 16, 0, INK, 1.8);
+    line(q + 13, -3, q + 13, 3, INK, 1.8);
+    q += 27;
+    lacks.forEach((k, i) => {
+      if (i) (line(q - 11.4, 5, q - 7.6, -5, INK, 1.5), (q += 3));
+      c.setLineDash([3, 2.6]);
+      c.beginPath();
+      c.arc(q, 0, 8.6, 0, TAU);
+      c.strokeStyle = '#b5662c';
+      c.lineWidth = 1.5;
+      c.stroke();
+      c.setLineDash([]);
+      c.globalAlpha = 0.72;
+      icon(k, q, 0, 13);
+      c.globalAlpha = 1;
+      q += 23;
+    });
+    c.lineCap = 'butt';
+    c.restore();
+  }
   /* part: how far it is, 0 to 1; without it nobody knows, and the ring only runs */
   function works_(x, y, k, part, z = 1) {
     if (over) return over.push(() => works_(x, y, k, part, z));
@@ -525,34 +564,48 @@
     if (ok(pictures.crate)) c.drawImage(pictures.crate, x + 1 - b * 1.5, y - 34 + b * 3, CW - 2 + b * 3, 34.5 - b * 3);
     badge(n, x + CW - 6, y - 34);
   }
-  function steam(x, y, n = 3) {
+  function steam(x, y, n = 3, col = '255,255,255') {
     if (calm) return;
     for (let i = 0; i < n; i++) {
       const t = (now * 0.42 + i / n) % 1;
-      disc(x + Math.sin(now * 1.4 + i * 2 + t * 3) * 4 + (i - 1) * 5, y - t * 26, 2 + t * 5, `rgba(255,255,255,${0.42 * Math.sin(t * Math.PI)})`);
+      disc(x + Math.sin(now * 1.4 + i * 2 + t * 3) * 4 + (i - 1) * 5, y - t * 26, 2 + t * 5, `rgba(${col},${0.46 * Math.sin(t * Math.PI)})`);
     }
   }
+  const DISH = Object.fromEntries(FLOW.DISHES.map(d => [d.k, d]));
   const COOKS = 0.8; // seconds a pot is seen cooking
+  const STEAM = { soup: '255,226,196', chowder: '255,250,232', golden: '255,238,170', pancakes: '246,226,196' };
   function pot(t, x, y, n) {
     const b = jolt(t),
-      hot = n > 0 || Object.values(t.has || {}).some(Boolean);
+      /* what is on its way does not count yet; what cooks right now shows its ring */
+      pan = flights.filter(f => f.pot === t.id && f.wait > 0),
+      fire = pan.find(f => f.after.every(q => q.done)),
+      has = {},
+      up = below(t) ? RAIL - 8 : y - 50,
+      z = below(t) ? 0.82 : 1;
+    for (const q of K.pot.of) has[q] = (t.has?.[q] || 0) + pan.filter(f => DISH[f.k].of.includes(q)).length - flights.filter(f => f.into === t.id && f.last === q).length;
+    const inIt = (t.came || Object.keys(has)).filter(q => has[q] > 0).slice(-3),
+      dish = fire?.k || (n || !inIt.length ? t.dish : null);
     glow(x + 22, y - 5, 17 + (calm ? 0 : Math.sin(now * 11) * 2 + Math.sin(now * 17) * 1.4), '255,150,50', 0.55);
     c.save();
     c.translate(x + 23, y);
     c.scale(1 + b * 0.05, 1 - b * 0.08);
-    art('pot_' + t.k, -23, 0);
+    art('pot', -23, 0);
+    if (dish) art('in_' + dish, -23, 0);
+    else if (inIt.length) {
+      /* what waits looks out over the rim */
+      c.beginPath();
+      c.rect(-18, -60, 36, 27.4);
+      c.clip();
+      inIt.forEach((q, i) => icon(q, (i - (inIt.length - 1) / 2) * 11, -35 + (i % 2) + (calm ? 0 : Math.sin(now * 2 + i * 2) * 0.7), 14, [-0.2, 0.25, 0.1][i]));
+    }
     c.restore();
-    icon(t.k, x + CW / 2, y - 23, 14);
-    if (hot) steam(x + 23, y - 38);
-    /* what is on its way does not count yet; what cooks right now shows its ring */
-    const pan = flights.filter(f => f.pot === t.id && f.wait > 0),
-      fire = pan.find(f => f.after.every(q => q.done)),
-      has = q => (t.has?.[q] || 0) + pan.length - flights.filter(f => f.into === t.id && f.last === q).length > 0,
-      up = below(t) ? RAIL - 8 : y - 50,
-      z = below(t) ? 0.82 : 1;
-    if (fire) works_(x + 23, up, t.k, 1 - fire.wait / COOKS, z * 1.1);
-    else wants(x + (n ? 14 : 23), up, K[t.k].of.map(q => [q, has(q)]), z);
-    if (n) ready_(x + 42, y - 36, t.k, n, 0.86);
+    if (dish || inIt.length) steam(x + 23, y - 38, 3, STEAM[dish]);
+    if (fire) works_(x + 23, up, fire.k, 1 - fire.wait / COOKS, z * 1.1);
+    else {
+      const w = W.waits({ has, came: t.came });
+      if (w) lacking(x + (n ? 12 : 23), up, w.has, w.lacks, z);
+    }
+    if (n) ready_(x + 42, y - 36, t.last || t.dish, n, 0.86);
   }
   const SIGN = { garden: 'radish', animals: 'egg', sea: 'kelp', kitchen: 'soup' };
   /* the post crates grow a tier with every part of the Great Wheel; the signs light up for what is inside */
@@ -1216,7 +1269,7 @@
     ['Farm', ['coop', 'churn', 'jar', 'soap', 'loom']],
     ['Water', ['boards', 'tank', 'gutter']],
     ['Below', ['kelp', 'clam', 'chain']],
-    ['Town', ['stall', 'hut', 'soup', 'chowder']],
+    ['Town', ['stall', 'hut', 'pot']],
     ['Machines', ['mill', 'presser', 'post']],
   ];
   /* a piece for a card or for a shadow, its left top near 0, 0 in a square of CW */
@@ -1232,7 +1285,7 @@
     else if (k === 'tank') small(0.52, -1, 49, () => barrel(t, 0, 0, 0));
     else if (k === 'gutter') small(1, 0, 24, () => (span('gut_back', 0, 0, false, false), (c.fillStyle = '#58bdea'), c.fillRect(2, -3.4, 42, 5), span('gut_front', 0, 0, false, false)));
     else if (k === 'crate') crateBox(t, 0, 42, 0);
-    else if (k === 'soup' || k === 'chowder') small(0.82, 4, 47, () => (art('pot_' + k, 0, 0), icon(k, 23, -23, 14)));
+    else if (k === 'pot') small(0.82, 4, 47, () => art('pot', 0, 0));
     else if (k === 'kelp' || k === 'clam') small(k === 'kelp' ? 0.62 : 0.74, k === 'kelp' ? 9 : 6, 2, () => rope(t, 0, 2));
     else if (k === 'chain') for (const q of [6, 24, 42]) (line(23, q - 18, 23, q - 6, '#5a5563', 2.4), art('bucket', 23, q, { z: 1.1 }));
     else if (k === 'tree') small(0.32, 23, 49, () => (art('tree', 0, -20, { z: 0.86 }), art('tub', 0, 0)));
@@ -1240,7 +1293,8 @@
     else if (k === 'mill') art('mill_stone', 23, 25, { z: 1.25 });
     else small(1, 23, 40, () => (art('press_plate', 0, -10), art('press_frame', 0, 0)));
   }
-  const price = k => (W.free || W.gift[k] > 0 ? 0 : K[k].price);
+  const stored = k => W.shed.filter(t => t.k === k).length;
+  const price = k => (W.free || W.gift[k] > 0 || stored(k) ? 0 : K[k].price);
   const afford = k => W.coins >= price(k);
   /* the small word under a card: the price, what is left of a gift, or what became of a building */
   function tag(k) {
@@ -1249,6 +1303,7 @@
     if (b && W.order?.kind === k) return W.order.done ? 'tarp' : 'tonight';
     if (b && standing(b)) return b === 'hut' ? 'yours' : 'level ' + { house: W.house, stall: W.shop }[b];
     if (W.stage) return W.gift[k] > 0 ? `${W.gift[k]} left` : 'none left';
+    if (stored(k)) return `${stored(k)} in shed`;
     if (W.gift[k] > 0) return `free × ${W.gift[k]}`;
     return b ? 'by Tobi' : W.free || !K[k].price ? '' : K[k].price;
   }
@@ -1272,8 +1327,7 @@
     kelp: 'It hangs under the raft.',
     clam: 'It hangs under the raft.',
     crate: 'Set it where a gutter ends. What rolls off lands inside.',
-    soup: 'Set it where a gutter ends. It wants radish and kelp.',
-    chowder: 'Set it where a gutter ends. It wants potato and clam.',
+    pot: 'Set it where a gutter ends. What falls in decides the dish.',
     jar: 'Set it where a gutter ends. Radish, potato, and fig become jam overnight.',
     stall: 'Set it where a gutter ends. People come by and buy.',
     post: 'Set it where a gutter ends. The boat takes full crates in the morning.',
@@ -1368,7 +1422,7 @@
         const no = lay(k, q, done);
         if (no) note(no);
         else again(k);
-        if (done.length) (past.push(done), W.water(), changed());
+        if (done.length) (past.push(done), W.water(), (lacking_ = []), changed());
       }
       tray();
       hud();
@@ -1463,7 +1517,7 @@
       for (const k of list) {
         card(k, K[k].n, tag(k), () => sample(k));
         if (locked(k)) el.lastChild.className = 'locked';
-        else if (W.gift[k] > 0) el.lastChild.className = 'gift';
+        else if (W.gift[k] > 0 || stored(k)) el.lastChild.className = 'gift';
         if (reveal === k) seen = el.lastChild;
       }
     }
@@ -1504,7 +1558,7 @@
     for (const e of list) {
       if (e.e === 'fly') {
         const pts = track(e.path);
-        flights.push({ pts, k: e.cooked ? e.k : e.path.find(p => p.k)?.k === e.k ? e.k : e.k, i: 0, wait: e.cooked ? COOKS : n++ * Math.min(0.14, 5 / many), pot: e.pot, last: e.path.findLast(p => p.k)?.k || e.k, after: e.cooked ? flights.filter(f => f.into === e.pot || f.pot === e.pot) : [], x: pts[0].at[0], y: pts[0].at[1], v: 0, into: e.into, sold: e.sold, from: e.cooked ? '' : e.path[0].row + e.path[0].c });
+        flights.push({ pts, k: e.cooked ? e.k : e.path.find(p => p.k)?.k === e.k ? e.k : e.k, i: 0, fresh: e.fresh, wait: e.cooked ? COOKS : n++ * Math.min(0.14, 5 / many), pot: e.pot, last: e.path.findLast(p => p.k)?.k || e.k, after: e.cooked ? flights.filter(f => f.into === e.pot || f.pot === e.pot) : [], x: pts[0].at[0], y: pts[0].at[1], v: 0, into: e.into, sold: e.sold, from: e.cooked ? '' : e.path[0].row + e.path[0].c });
       } else if (e.e === 'customer') {
         visitor = { at: now, who: 1 + (guest++ % 4), x: (e.c + 1) * CW, k: e.k };
         setTimeout(() => (words.push({ s: '+' + e.v + (e.liked ? ' ♥' : ''), k: e.k, x: (e.c + 1) * CW, y: BASE[0] - 84, t: 1.4 }), coin()), 1300);
@@ -1569,7 +1623,10 @@
     for (const f of flights) {
       if (f.wait > 0) {
         if (!f.after.every(q => q.done)) continue; // a pot waits for what is still rolling
-        if ((f.wait -= dt) <= 0 && f.pot) tone(pitch(9), 0.3, 0.05);
+        if ((f.wait -= dt) <= 0 && f.pot) {
+          tone(pitch(9), 0.3, 0.05);
+          if (f.fresh && !trial) (note(`New dish: ${called(f.k)}`), SOUND.play('goal', { vol: 0.5 }));
+        }
         continue;
       }
       const to = f.pts[f.i + 1];
@@ -2068,7 +2125,101 @@
     c.fill();
   }
   const ghostOf = (k, col, s) => ({ id: -1, k, c: col, s, age: K[k].nights || 0, wet: true, has: {}, n: 0, inside: [] });
+  /* ---------- arrangements: things slide to their new places, and what is missing is only an outline ---------- */
+  const slides = new Map(), // number of the thing: { x, y, at }: how far from its place it began, and when
+    SLIDE = 0.9;
+  let lacking_ = []; // places of an arrangement nobody stands in: [kind, column, floor]
+  const high = (k, c, s) => (K[k].layer === 'lane' ? GUT[s] : K[k].layer === 'under' ? Y.under : K[k].layer === 'boards' ? Y.boards : foot({ k, c, s }));
+  function arrange(i) {
+    const was = new Map(W.things.map(t => [t.id, [t.k, t.c, t.s]])),
+      n = W.layouts[i].n,
+      u = W.useLayout(i);
+    if (u.no) return note(u.no);
+    hand = sel = last = null;
+    offer(null);
+    traced = null;
+    slides.clear();
+    if (!calm)
+      for (const t of W.things) {
+        const q = was.get(t.id);
+        if (!q) slides.set(t.id, { x: 0, y: -46, at: now });
+        else if (q[1] !== t.c || q[2] !== t.s) slides.set(t.id, { x: (q[1] - t.c) * CW, y: high(...q) - high(t.k, t.c, t.s), at: now });
+      }
+    lacking_ = u.places;
+    /* the view shows all that moved, and goes back to where it was */
+    const seen = [...W.things.filter(t => slides.has(t.id)).map(t => t.c), ...u.places.map(q => q[1])];
+    if (seen.length) ((show_ = { back: cam.zoom, l: Math.min(...seen) * CW, r: (Math.max(...seen) + 2) * CW, end: 0 }), (zooming = glide = null));
+    past.push([u.undo]);
+    if (past.length > 30) past.shift();
+    if (he.upstairs() && !W.boards(Math.floor(he.me.x / CW))) he.home();
+    const lost = Object.values(u.missing).reduce((a, q) => a + q, 0),
+      kinds = Object.keys(u.missing).map(k => K[k].n.toLowerCase()); // three by name, the dashed places tell the rest
+    note(
+      (lost
+        ? `${lost} piece${lost > 1 ? 's are' : ' is'} missing: ${kinds.slice(0, 3).join(', ')}${kinds.length > 3 ? `, and ${kinds.length - 3} more` : ''}.`
+        : `“${n}” is in place.${u.stored ? ` ${u.stored} piece${u.stored > 1 ? 's wait' : ' waits'} in the shed.` : ''}`) + ' Undo is in Build.',
+    );
+    tone(pitch(7), 0.25, 0.06, 'triangle');
+    tone(pitch(9), 0.3, 0.05, 'triangle', 0.12);
+  }
+  function outlines() {
+    if (!lacking_.length) return;
+    c.save();
+    c.setLineDash([5, 4]);
+    c.lineWidth = 2;
+    c.strokeStyle = '#fff6dc';
+    for (const [k, col, s] of lacking_) {
+      const w = (K[k].w || 1) * CW,
+        l = K[k].layer,
+        y = high(k, col, s),
+        [a, b] = l === 'lane' ? [y - 8, 20] : l === 'under' ? [y + 2, 60] : l === 'boards' ? [y - 6, 16] : [y - 44, 44];
+      c.beginPath();
+      c.roundRect(col * CW + 3, a, w - 6, b, 6);
+      c.fillStyle = '#3a241555';
+      c.fill();
+      c.stroke();
+    }
+    c.restore();
+  }
+  /* an arrangement, small: only the part where something stands */
+  function mini(L, w, h) {
+    const all = [W.things, W.shed, over, lights, dusk],
+      ends = L.length ? L : [['crate', 14, 0]],
+      left = Math.min(...ends.map(q => q[1])),
+      right = Math.max(...ends.map(q => q[1] + (K[q[0]]?.w || 1))),
+      z = Math.min(w / ((Math.max(right - left, 12) + 1) * CW), h / (Y.end - Y.boards + 100)),
+      wide = w / z,
+      x0 = ((left + right) / 2) * CW - wide / 2;
+    c.save();
+    c.fillStyle = '#a9dbe6';
+    c.fillRect(0, 0, w, h);
+    c.scale(z, z);
+    c.translate(-x0, h / z - Y.end + 6);
+    c.fillStyle = '#4fa6b4';
+    c.fillRect(x0, Y.water, wide, 400);
+    c.fillStyle = '#a8703c';
+    c.fillRect(Math.max(x0, 0), Y.deck, Math.min(WORLD, x0 + wide) - Math.max(x0, 0), 14);
+    W.things = L.filter(q => K[q[0]]).map(q => ({ ...ghostOf(...q), v: 0 }));
+    W.shed = [];
+    over = null;
+    lights = [];
+    const F = W.solve();
+    for (const t of [...W.things].sort((a, b) => rank(a) - rank(b))) drawThing(t, F, 0, 0);
+    [W.things, W.shed, over, lights] = all;
+    c.restore();
+  }
   function drawThing(t, F, power, ready) {
+    const g = slides.get(t.id);
+    if (!g) return drawAt(t, F, power, ready);
+    const q = 1 - Math.min(1, (now - g.at) / SLIDE),
+      e = q * q * (3 - 2 * q);
+    if (!q) slides.delete(t.id);
+    c.save();
+    c.translate(g.x * e, g.y * e);
+    drawAt(t, F, power, ready);
+    c.restore();
+  }
+  function drawAt(t, F, power, ready) {
     const x = t.c * CW,
       y = foot(t);
     if (K[t.k].bed) {
@@ -2083,7 +2234,7 @@
     else if (t.k === 'tank') barrel(t, x, y, ready);
     else if (t.k === 'gutter') trough(x, GUT[t.s], F.fed.get(t.s + ',' + t.c), t.s, !!W.at('lane', t.c - 1, t.s), !!W.at('lane', t.c + 1, t.s), t.c);
     else if (t.k === 'crate') crateBox(t, x, y, Math.max(0, t.n - flying(t.id)), t.last);
-    else if (t.k === 'soup' || t.k === 'chowder') pot(t, x, y, Math.max(0, t.n - flying(t.id)));
+    else if (t.k === 'pot') pot(t, x, y, Math.max(0, t.n - flying(t.id)));
     else if (t.k === 'post') postBox(t, x, y);
     else if (t.k === 'tree') tree(t, x, y);
     else if (t.k === 'coop') coopBox(t, x, y);
@@ -2100,7 +2251,7 @@
       machine(t, x, GUT[0]);
     }
   }
-  const ORDER = ['tree', 'boards', 'hut', 'coop', 'post', 'stall', 'churn', 'jar', 'soap', 'loom', 'bed', 'tank', 'crate', 'soup', 'chowder', 'gutter', 'mill', 'presser', 'kelp', 'clam', 'chain'];
+  const ORDER = ['tree', 'boards', 'hut', 'coop', 'post', 'stall', 'churn', 'jar', 'soap', 'loom', 'bed', 'tank', 'crate', 'pot', 'gutter', 'mill', 'presser', 'kelp', 'clam', 'chain'];
   const rank = t => ORDER.indexOf(K[t.k].bed ? 'bed' : t.k);
   const signs = () => {
     const L = over || [];
@@ -2129,6 +2280,7 @@
       drawThing(t, F, power, ready);
     }
     c.globalAlpha = 1;
+    outlines();
     falls(F);
     if (home()) art('chute', CHUTE, GUT[0] - 1, { z: 0.8, tall: 1.26 });
     bells();
@@ -2405,7 +2557,7 @@
   }
 
   /* ---------- the hero (flow-play.js), and what happens when his hand has met a thing ---------- */
-  const NAMES = { egg: 'Egg', milk: 'Milk', slime: 'Slime', wool: 'Wool', custard: 'Custard', butter: 'Butter', soap: 'Soap', cloth: 'Cloth', jam: 'Jam', flour: 'Flour', oil: 'Oil', juice: 'Juice', fig: 'Fig', kelp: 'Kelp', clam: 'Clam', soup: 'Soup' },
+  const NAMES = { egg: 'Egg', milk: 'Milk', slime: 'Slime', wool: 'Wool', custard: 'Custard', butter: 'Butter', soap: 'Soap', cloth: 'Cloth', jam: 'Jam', flour: 'Flour', oil: 'Oil', juice: 'Juice', fig: 'Fig', kelp: 'Kelp', clam: 'Clam', ...Object.fromEntries(FLOW.DISHES.map(d => [d.k, d.n])) },
     called = k => NAMES[k] || K[k]?.n || k;
   const he = PLAY({
     W,
@@ -2617,6 +2769,7 @@
           if (r?.posted) (SOUND.play('wood'), note(r.posted === 'post' ? 'Into the post crates.' : 'Onto the stall.'));
           if (t.n !== was) return tray();
         }
+        if (t.k === 'pot') return panel('pot:' + t.id);
         const n = W.give(t);
         hear();
         if (n) {
@@ -2641,7 +2794,7 @@
                 soap: 'Slime from the snail goes in.',
                 loom: 'Wool from the rabbit goes in.',
                 post: `${t.inside?.length || 0} inside. Full crates of four leave in the morning; a lit sign pays more.`,
-              }[t.k] || `Waiting for ${(K[t.k].of || []).filter(q => !t.has[q]).join(' and ')}. A gutter brings it, or your bag.`,
+              }[t.k],
         );
       },
       below(t) ? { move: 'heave', y: BASE[0] + 2, gap: 17 } : { y: BASE[s] - 30 },
@@ -2792,6 +2945,17 @@
         <h3>In your bag: tap to put in</h3>${any ? goods(W.bag, 'put', (k, q) => fmt(q.v) + ' coins') : '<p>Your bag is empty.</p>'}
         ${v ? `<h3>In the chest: tap to take out</h3>${goods(W.chest, 'back', (k, q) => fmt(q.v) + ' coins')}` : ''}
         <div class="row">${any ? btn('all', 'Put everything in', 'class="go"') : ''}${btn('close', 'Back')}</div>`;
+    } else if (name.startsWith('pot:')) {
+      const t = byId(+name.slice(4)),
+        w = W.waits(t),
+        fits = Object.keys(W.bag).filter(k => K.pot.of.includes(k) && (t.has[k] || 0) < 3),
+        a = k => ({ radish: 'a radish', potato: 'a potato', clam: 'a clam', egg: 'an egg' })[k] || k,
+        img = k => `<canvas width="66" height="66" data-icon="${k}"></canvas>`;
+      el.innerHTML = `<h2>${K.pot.n}</h2><p>${w ? `It has ${a(w.has)}. Now it waits for ${w.lacks.map(a).join(' or ')}.` : 'Two things that go together become a dish.'}</p>
+        ${w ? `<div class="inpot">${Object.entries(t.has).filter(q => q[1]).map(([k, n]) => `<span>${img(k)}× ${n}</span>`).join('')}</div>` : ''}
+        ${w || fits.length ? `<div class="row">${w ? btn('takeout:' + t.id, 'Take it out') : ''}${fits.length ? btn('putin:' + t.id, `Put in from the bag: ${fits.map(k => called(k).toLowerCase()).join(', ')}`, 'class="go"') : ''}</div>` : ''}
+        <ul class="book">${[...FLOW.DISHES].reverse().map(d => (W.dishes[d.k] || (W.guest && W.stats[d.k]) ? `<li>${img(d.k)}<span><b>${d.n}</b><small>${d.of.map(k => called(k)).join(' + ')}</small></span></li>` : `<li class="dim"><i>?</i><span><b>Something with ${called(d.hint).toLowerCase()}</b><small>Not cooked yet</small></span></li>`)).join('')}</ul>
+        <div class="row">${btn('close', 'Back')}</div>`; // prettier-ignore
     } else if (name === 'day')
       el.innerHTML = `<h2>Day ${W.day}${pace === 'fast' ? '' : ', ' + clockText()}</h2><p>${pace === 'fast' ? 'Days pass by themselves, to watch the raft at work. Beds are sown by themselves too.' : 'The day ends at two in the night. Better be in bed before that.'}</p>
         <div class="row">${btn('sleep', 'Go to bed now', 'class="go"')}${btn('close', 'Back')}</div>
@@ -2826,6 +2990,14 @@
       const n = W.eat(arg);
       if (n) ((SOUND.play('pot'), 0), words.push({ s: '+' + n, x: he.me.x, y: he.me.y - 84, t: 1.2, size: 16 }));
       else note('Not hungry now.');
+    } else if (what === 'takeout') {
+      const n = W.takeOut(byId(+arg));
+      if (n) (SOUND.play('pick'), note(`${n} back in your bag.`));
+    } else if (what === 'putin') {
+      if (W.give(byId(+arg))) SOUND.play('wood');
+      hear();
+      bump[arg] = now;
+      panel(null); // to see it cook
     } else if (what === 'put') (W.stow(arg), sale());
     else if (what === 'back') W.unstow(arg);
     else if (what === 'all') (Object.keys(W.bag).forEach(W.stow), sale());
@@ -2857,6 +3029,7 @@
     W.stage = null;
     past.length = 0;
     flights = [];
+    lacking_ = [];
     tobi = fallen = site = asking = visitor = null;
   }
   function goHome() {
@@ -2957,6 +3130,7 @@
     offer(null);
     if (on !== building) {
       building = on;
+      if (!on) lacking_ = [];
       traced = null;
       document.body.classList.toggle('building', on);
       document.body.classList.toggle('play', !on);
@@ -3115,12 +3289,21 @@
       el.innerHTML = `<h2>Ready-made rafts</h2><small>Look how they work, and change them as you like. Your own raft is kept: the menu brings it back.</small>${['Free', 'Early', 'Middle', 'Late'].map(w => `<h3>${{ Free: 'To try things', Early: 'Early game', Middle: 'Middle of the game', Late: 'Late game' }[w]}</h3><div class="rafts">${FLOW.RAFTS.filter(q => q.when === w).map(q => btn('raft:' + q.id, `<b>${q.n}</b><span>${q.line}</span><small>About day ${q.day}</small>`)).join('')}</div>`).join('')}<div class="row">${btn('close', 'Back')}</div>`;
     else if (name === 'menu')
       el.innerHTML = `<h2>The works</h2>
-        <div class="row">${btn('lessons', 'Learn by building: seven small puzzles', 'class="go"')}${btn('rafts', 'Ready-made rafts', 'class="go"')}${mine ? btn('mine', 'Back to my own raft', 'class="go"') : ''}</div>
+        <div class="row">${btn('lessons', 'Learn by building: seven small puzzles', 'class="go"')}${btn('rafts', 'Ready-made rafts', 'class="go"')}${mine ? btn('mine', 'Back to my own raft', 'class="go"') : btn('layouts', 'My layouts', W.raft === 'whole' ? 'class="go"' : 'disabled')}</div>
         <div class="row">A day takes ${[['fast', '16 seconds, to watch'], ['short', '3 minutes'], ['game', '12 minutes, as in the game']].map(([k, n]) => btn('pace:' + k, n, `aria-pressed="${pace === k}"`)).join('')}</div>
         <div class="row">${W.raft !== 'whole' ? btn('jump', 'Skip the wreck') : ''}${btn('mute', 'Sound: ' + (muted ? 'off' : 'on'))}${btn('hold', W.hold ? 'Days: stopped' : 'Days: running', `aria-pressed="${!!W.hold}"`)}${btn('sail', W.sail ? 'Under way' : 'At anchor', `aria-pressed="${!!W.sail}"`)}</div>
         <div class="row">${btn('reset', 'Start over')}${btn('close', 'Back')}</div>
         <small>Start over empties the raft and forgets everything here.</small>`;
-    else page(name, el, btn);
+    else if (name === 'layouts') {
+      const no = W.layoutNo() || (flights.length ? 'First let everything land.' : '');
+      el.innerHTML = `<h2>My layouts</h2><small>${no || 'Three ways to arrange your raft. Everything moves as it is; nothing is lost.'}</small><div class="plans">${W.layouts
+        .map((p, i) =>
+          p
+            ? `<div><canvas width="396" height="150" data-plan="${i}"></canvas><span><input maxlength="18" value="${p.n}" id="plan${i}" aria-label="Name of layout ${i + 1}" />${btn('nameplan:' + i, 'Name it')}</span><span>${btn('useplan:' + i, 'Use this', `class="go" ${no ? 'disabled' : ''}`)}${btn('keepplan:' + i, 'Save over it', no ? 'disabled' : '')}</span></div>`
+            : btn('keepplan:' + i, 'Keep the raft as it stands now', no ? 'class="bare" disabled' : 'class="bare"'),
+        )
+        .join('')}</div><div class="row">${btn('close', 'Back')}</div>`;
+    } else page(name, el, btn);
     el.scrollTop = 0;
     /* the pictures on the page */
     for (const cv of el.querySelectorAll('canvas')) {
@@ -3128,6 +3311,7 @@
       c = cv.getContext('2d');
       c.scale(3, 3);
       if (cv.dataset.kind) (c.scale(0.72, 0.72), sample(cv.dataset.kind));
+      else if (cv.dataset.plan) mini(W.layouts[+cv.dataset.plan].L, 132, 50);
       else if (cv.dataset.icon) icon(cv.dataset.icon, 11, 11, 22);
       else {
         const [k, l, part] = cv.dataset.build.split(':');
@@ -3141,7 +3325,7 @@
   function act(id, b) {
     const [what, arg] = id.split(':');
     if (what === 'close') return panel(null);
-    if (['rafts', 'lessons', 'bag', 'chest', 'menu'].includes(what)) return panel(what);
+    if (['rafts', 'lessons', 'bag', 'chest', 'menu', 'layouts'].includes(what)) return panel(what);
     if (what === 'get') return (panel(null), build(true), pick(arg));
     if (does(what, arg)) return;
     if (what === 'set') {
@@ -3176,6 +3360,17 @@
     } else if (what === 'name') {
       W.hutName = $('hutname').value.replace(/[<>&"]/g, '').trim().slice(0, 18) || 'The hut';
       panel(null);
+    } else if (what === 'useplan') {
+      panel(null);
+      arrange(+arg);
+    } else if (what === 'keepplan') {
+      const was = W.keepLayout(+arg);
+      past.push([() => (W.layouts[+arg] = was)]);
+      if (past.length > 30) past.shift();
+      note(was ? `Saved over “${was.n}”. Undo is in Build.` : `Kept as “${W.layouts[+arg].n}”.`);
+    } else if (what === 'nameplan') {
+      W.nameLayout(+arg, $('plan' + arg).value);
+      note(`Its name is “${W.layouts[+arg].n}”.`);
     } else if (what === 'jump') {
       if (W.raft !== 'whole') W.makeWhole();
       tipAt = Math.max(tipAt, 2);
@@ -3282,7 +3477,7 @@
     }
     const r = W.place(k, q.c, q.s);
     if (r.no) return W.stage && /coins/.test(r.no) ? 'That was the last one. Tap one that stands to move it.' : r.no;
-    done.push(() => W.remove(r.t));
+    done.push(() => (r.shed ? W.shelve(r.t) : W.remove(r.t)));
     last = r.t;
     bump[r.t.id] = now;
     tone(300 + Math.random() * 60, 0.09, 0.1, 'triangle');
@@ -3297,7 +3492,7 @@
   }
   /* what was done with one finger is one step of Undo */
   function did(done) {
-    if (done.length) (past.push(done), past.length > 30 && past.shift(), W.water());
+    if (done.length) (past.push(done), past.length > 30 && past.shift(), W.water(), (lacking_ = []));
     tray();
     hud();
     keep();
@@ -3433,7 +3628,7 @@
     if (t) return;
     if (p.x > WORLD && p.y > Y.deck && FLOW.HOLD_IS_OPEN && !W.stage) {
       const q = clamp(Math.floor(p.x / CW), ...FLOW.HOLD),
-        may = ['soup', 'chowder', 'jar'].filter(k => !W.why(k, q, 0));
+        may = ['pot', 'jar'].filter(k => !W.why(k, q, 0));
       return may.length ? offerHere(q, 0, 'The hold: what cooks here?', may) : null;
     }
     if (p.x > WORLD || p.x < 0) return;
@@ -3609,6 +3804,8 @@
     if (trial) return;
     const steps = past.pop();
     if (!steps) return note('Nothing to undo.');
+    lacking_ = [];
+    slides.clear();
     for (const f of steps.reverse()) f();
     flights = [];
     sel = last = null;
