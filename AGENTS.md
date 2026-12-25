@@ -96,6 +96,7 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `deep-art.js`, `deep.js` | `DEEP`: a trial, only in the sandbox: fishing with the water below in sight (2a+f) |
 | `porch.js` | `PORCH`: how the mailbox and the chest at the stern look and move: flag, little door, lid, goods |
 | `post.js` | `POST`: the page of the mailbox, how it looks: what is to do, and every letter by its sender |
+| `postbag.js` | `POSTBAG`: the words of every letter, which of them have been opened, and what “To do” says |
 | `raft.js` | `RAFT`: Wren's raft behind the stern, the wreck, its field; `tail()`, `deckAt(x)` |
 | `hen.js` | `HEN`: the coop, the Puffhen, her hidden egg, the churn |
 | `shell.js` | `SHELLS`: Shell Islet, its tide, the pool, the castle |

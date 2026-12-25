@@ -6,7 +6,7 @@
 
 ## Now
 
-- **25 December 2026: A6, a mailbox that is useful** (Ardy asked for it after stage A; `docs/PLAN.md`, "A6"). The sheet and the look are done (`js/post.js`, `node tests/ui.js mail`); the game does not call it yet. Next: the logic and its tests, the check, then `main`.
+- **25 December 2026: A7, a mailbox that is useful** (Ardy asked for it after stage A; `docs/PLAN.md`, "A7"). Built (`js/post.js`, `js/postbag.js`, `tests/post.test.js`; sandbox "A full mailbox"). Next: the check, then `main`, then A6 (days never lock an upgrade).
 - **25 December 2026: stage A is live, whole** (A0 to A5; checked release by release by the audit conversation; the whole suite and `node tests/play.js 28` passed). Now it waits: Ardy tries it on the phone, and stage B starts only when Ardy says so.
 - **25 December 2026: stage B waits for one thing more.** Ardy found placing, arranging, and upgrading in the raft toy confusing; the sheet of stage B had the same gaps (`docs/PLAN.md`, "Menaruh, menata, dan meningkatkan"). The new way is tried in `lab/flow.html` first; once Ardy likes it, it goes into the sheet and the mark 🟡 there is removed.
 - **25 December 2026, plan only: what automation grows into** (Ardy finds it the most fun part). A lever lets the harvest fall when the player looks (stage B, `docs/PLAN.md` B2b); the everfig and the Great Wheel crown it in the second year (K6, K7; `docs/BUILD.md` 3c, counted by `docs/calc/super.js`). The end of the game may make one rich, by connecting garden, animals, sea, and kitchen (`docs/ECONOMY.md` 5b, agreed with Ardy). Machines tend goods, people tend people: Nell hosts the stall (`docs/SYSTEMS.md` 7b).

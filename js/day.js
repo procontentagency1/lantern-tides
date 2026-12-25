@@ -807,7 +807,8 @@ const DAY = (() => {
       'Wonderful',
     );
   }
-  function today() {
+  /* what waits aboard: the beds and the tarp */
+  function chores() {
     const L = [],
       n = k => everyBed().filter(b => need(b) === k).length,
       pl = (c, s) => `${c} ${s}${c > 1 ? 's' : ''}`;
@@ -815,6 +816,10 @@ const DAY = (() => {
     if (n('pull')) L.push(`${pl(n('pull'), 'plant')} ready to harvest`);
     if (n('water')) L.push(`${pl(n('water'), 'plant')} to water`);
     if (n('sow') && seeds().length) L.push(`${pl(n('sow'), 'empty bed')} to plant`);
+    return L;
+  }
+  function today() {
+    const L = chores();
     if (host.board.fresh()) L.push('New notes on the board, on the square');
     if (stallOpen()) L.push('Salma’s stall is open');
     L.push('Something new is drifting by on the tide');
@@ -1069,11 +1074,11 @@ const DAY = (() => {
     );
   }
   function letter() {
-    const { name, boat } = state.me || {};
     state.seen.letter = 1;
+    POSTBAG.keep('helm');
     host.save();
     open(
-      `<h2>A letter on the helm</h2><p>“${name ? `Dear ${name}, the ${boat}` : 'She'} is yours now. The stove is cold, the lamps along the coast are dim, and I never did finish my logbook. There is a radish or two in the greenhouse that ought to be ripe. Start there. The rest of the sea can wait until you have eaten.”</p><p class="sig">Grandpa Wren</p>`,
+      `<h2>A letter on the helm</h2>${POSTBAG.LETTERS.helm.text()}<p class="sig">Grandpa Wren</p>`,
       null,
       'Step aboard',
     );
@@ -1417,6 +1422,7 @@ const DAY = (() => {
     trios,
     GIANT,
     today,
+    chores,
     dawn,
     sowing,
     chosen: name => chosen[name],

@@ -1379,7 +1379,7 @@ Setelah 2a++, sebelum 2b. Pemain hampir tidak melihat bedanya.
 
 **Gambar titiannya sudah jadi dan dipakai apa adanya**, tidak dilukis ulang; yang dibangun hanya ketukannya. Bahan contohnya ada di patch yang sama dengan A4. Di contoh, titian baru sudah dicoba dengan satu ketukan dan bekerja; pembagian dengan kemudi **belum** dibuat.
 
-### A6. Kotak surat yang berguna 🔨
+### A7. Kotak surat yang berguna ✅ dibangun, menunggu diperiksa
 
 *(Ardy, 25 Desember 2026: "mailboxnya harusnya kalau diklik isonya bisa baca filter dan menu lebih useful termasuk yang udah ada dan mungkin to do list". Rilis kecil sendiri sesudah tahap A, diperiksa sendiri. Bentuknya, dua tab dengan jurnal yang tetap, dipilih oleh kita, bukan jawaban Ardy; mudah diubah.)*
 
