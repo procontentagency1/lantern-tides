@@ -1,387 +1,989 @@
-/* The page around FLOW (flow.js): pictures, fingers, sounds, and the seven small wishes that hand out the pieces */
+/* The page around FLOW (flow.js): pictures, fingers, sounds, and panels. FLOW decides at once what happens; here it is only shown */
 'use strict';
 {
   const IMG = '../img/',
-    U = 44, // one place
-    X0 = -256, // the left end of column 0, in the units of the boat's picture
-    DECK = 591,
-    BELOW = 603,
-    KEEL = BELOW + 3 * U,
-    WATER = 651;
+    K = FLOW.KINDS,
+    CW = 46, // one column
+    DAY = 16; // seconds
+  /* rows, from the top of the upper gutter lane */
+  const Y = { lane1: 0, floor1: 36, boards: 92, lane0: 100, floor0: 136, deck: 192, under: 206, water: 218, end: 286 };
+  const GUT = [124, 24], // the trough of each floor's lane
+    BASE = [192, 92], // what things on each floor stand on
+    WORLD = FLOW.COLS * CW;
   const $ = id => document.getElementById(id),
     canvas = $('c'),
-    c = canvas.getContext('2d'),
+    g0 = canvas.getContext('2d'),
     calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let c = g0; // the brush in use (the tray cards borrow it)
   const W = FLOW.make();
-  const px = x => X0 + x * U,
-    py = y => (y < FLOW.DECK_ROW ? DECK - (FLOW.DECK_ROW - y) * U : BELOW + (y - FLOW.DECK_ROW) * U);
+  let now = 0,
+    clock = 0, // time of day
+    muted = false,
+    tipAt = 0,
+    hand = null,
+    whole = false,
+    spin = 0,
+    flash = 0;
+  const past = [];
+  let flights = [],
+    drops = [],
+    words = [];
 
-  /* ---------- pictures ---------- */
+  /* ---------- pictures: the game's own, and those painted for the toy with the same kit (lab/flow_art.py) ---------- */
   const pictures = {};
+  let trayDue = 0;
   for (const [n, f] of Object.entries({
     items: IMG + 'items.webp',
     plants: IMG + 'plants.webp',
     raft: IMG + 'raft.webp',
+    wreck: IMG + 'raft_wreck.webp',
+    coop: IMG + 'raft_coop.webp',
+    crank: IMG + 'raft_crank.webp',
+    hen: IMG + 'hen.webp',
     crate: IMG + 'crate.webp',
-    pump: IMG + 'town_pump.webp',
     bell: IMG + 'windbell.webp',
+    hut: IMG + 'town_h_mira.webp',
+    seat: IMG + 'town_seat.webp',
+    lamp: IMG + 'town_m_lamp.webp',
+    far: IMG + 'far.webp',
+    wild: IMG + 'wild.webp',
+    moon: IMG + 'moon.webp',
+    weed: IMG + 'lump_weed.webp',
+    plank: IMG + 'lump_plank.webp',
+    shell: IMG + 'lump_shell.webp',
+    net: IMG + 'lump_net.webp',
+    chest: IMG + 'lump_chest.webp',
+    fish0: IMG + 'deep_glassfin.webp',
+    fish1: IMG + 'deep_ribbon.webp',
+    fish2: IMG + 'deep_puffcod.webp',
+    reed1: IMG + 'deep_weed1.webp',
+    reed2: IMG + 'deep_weed2.webp',
     boat: 'flow_boat.webp',
-    cl1: IMG + 'cl1.webp',
+    art: 'flow_art.webp',
+    folk: 'flow_folk.webp',
+    cl4: IMG + 'cl4.webp',
+    cl6: IMG + 'cl6.webp',
     cl2: IMG + 'cl2.webp',
-    cl5: IMG + 'cl5.webp',
+    cl8: IMG + 'cl8.webp',
   })) {
     pictures[n] = new Image();
-    pictures[n].onload = () => tray();
+    pictures[n].onload = () => {
+      clearTimeout(trayDue);
+      trayDue = setTimeout(() => tray(), 60);
+    };
     pictures[n].src = f;
   }
   const ok = p => p.complete && p.naturalWidth;
-  const ICON = {
-    wood: 0,
-    kelp: 1,
-    clam: 5,
-    radish: 6,
-    potato: 8,
-    soup: 13,
-    chowder: 16,
-    feast: 64,
-    glassfin: 30,
-    ribbon: 32,
-    coin: 17,
-    dew: 55,
-  };
-  const icon = (g, k, x, y, z, a = 0) => {
-    if (!ok(pictures.items)) return;
-    g.save();
-    g.translate(x, y);
-    if (a) g.rotate(a);
-    g.drawImage(pictures.items, ICON[k] * 96, 0, 96, 96, -z / 2, -z / 2, z, z);
-    g.restore();
-  };
+  const ICON = { wood: 0, kelp: 1, clam: 5, radish: 6, potato: 8, soup: 13, chowder: 16, coin: 17, heart: 21, egg: 53, custard: 54, dew: 55, flour: 61 };
   const INK = '#4a2814';
-  function box(g, x, y, w, h, fill, r = 3, line = 2) {
-    g.beginPath();
-    g.roundRect(x, y, w, h, r);
-    g.fillStyle = fill;
-    g.fill();
+  const TAU = Math.PI * 2;
+  function box(x, y, w, h, fill, r = 3, line = 2) {
+    c.beginPath();
+    c.roundRect(x, y, w, h, r);
+    c.fillStyle = fill;
+    c.fill();
     if (line) {
-      g.strokeStyle = INK;
-      g.lineWidth = line;
-      g.stroke();
+      c.strokeStyle = INK;
+      c.lineWidth = line;
+      c.stroke();
     }
   }
-  const wood = (g, x, y, w, h) => {
-    box(g, x, y, w, h, '#a9662f');
-    g.fillStyle = '#d29450';
-    g.fillRect(x + 1.5, y + 1.5, w - 3, Math.min(4, h * 0.3));
+  const disc = (x, y, r, fill, line = 0) => {
+    c.beginPath();
+    c.arc(x, y, r, 0, 7);
+    c.fillStyle = fill;
+    c.fill();
+    if (line) ((c.strokeStyle = INK), (c.lineWidth = line), c.stroke());
   };
-  /* each piece, drawn into a square of U by U with its top left at 0, 0 */
-  const DRAW = {
-    bed(g, p) {
-      wood(g, 1, 28, 42, 15);
-      g.fillStyle = p.wet > 0.05 ? '#2f1d22' : '#94694a';
-      g.beginPath();
-      g.ellipse(22, 29, 18, 3.4, 0, 0, 7);
-      g.fill();
-      if (!ok(pictures.plants)) return;
-      const s = p.g >= 1 ? 3 : p.g > 0.55 ? 2 : p.g > 0.15 ? 1 : 0;
-      g.save();
-      g.translate(22, 30);
-      g.rotate(calm ? 0 : Math.sin(now * 1.3 + p.c) * 0.025);
-      if (p.g >= 1) g.scale(1 + Math.sin(now * 5) * 0.03, 1 - Math.sin(now * 5) * 0.03);
-      g.drawImage(pictures.plants, s * 72, (p.bed === 'radish' ? 0 : 2) * 132, 72, 132, -15, -53, 30, 55);
-      g.restore();
-      if (p.wet < 0.05 && p.g < 1) {
-        icon(g, 'dew', 34, 10 + Math.sin(now * 3) * 1.5, 17); // it is thirsty
-      }
-    },
-    gutter(g, p) {
-      const d = p.d;
-      g.save();
-      g.translate(22, 24);
-      g.fillStyle = '#7d4a22';
-      g.fillRect(-23, -5, 46, 13);
-      g.fillStyle = p.w > 0 ? '#58bdea' : '#5c3517';
-      g.fillRect(-23, -4, 46, 5);
-      if (p.w > 0) {
-        g.fillStyle = '#d5f3ff';
-        for (let i = 0; i < 2; i++) g.fillRect(((((now * 60 * d + i * 23) % 46) + 46) % 46) - 23, -3.4, 9, 1.8);
-      }
-      g.fillStyle = '#c98645';
-      g.fillRect(-23, 1, 46, 6);
-      g.strokeStyle = INK;
-      g.lineWidth = 1.8;
-      g.beginPath();
-      g.moveTo(-23, 1);
-      g.lineTo(23, 1);
-      g.moveTo(-23, 8);
-      g.lineTo(23, 8);
-      g.stroke();
-      g.strokeStyle = '#7d4a22';
-      g.beginPath();
-      g.moveTo(-3 * d, 2.4);
-      g.lineTo(2 * d, 4.5);
-      g.lineTo(-3 * d, 6.6);
-      g.stroke();
-      g.restore();
-    },
-    sieve(g, p) {
-      DRAW.gutter(g, p);
-      g.fillStyle = '#46525c';
-      for (let i = 0; i < 4; i++) g.fillRect(9 + i * 7, 26, 4, 5);
-      box(g, 11, 33, 22, 11, '#fbeed0', 3, 1.5);
-      icon(g, p.pick, 22, 38, 15);
-    },
-    seesaw(g, p) {
-      g.beginPath();
-      g.moveTo(22, 24);
-      g.lineTo(32, 42);
-      g.lineTo(12, 42);
-      g.closePath();
-      g.fillStyle = '#2e7d80';
-      g.fill();
-      g.strokeStyle = INK;
-      g.lineWidth = 2;
-      g.stroke();
-      g.save();
-      g.translate(22, 24);
-      g.rotate((p.a = (p.a || 0) + (p.d * 0.3 - (p.a || 0)) * 0.2));
-      wood(g, -21, -3, 42, 7);
-      g.restore();
-    },
-    pump(g, p) {
-      const a = calm ? 0 : now * (W.sail ? 5 : 2.4);
-      g.save();
-      g.translate(22, 24);
-      g.rotate(a);
-      for (let i = 0; i < 6; i++) {
-        g.rotate(Math.PI / 3);
-        box(g, -3, 4, 6, 14, '#c98645', 2, 1.6);
-        box(g, -7, 13, 14, 6, '#e2a65c', 2, 1.6);
-      }
-      g.beginPath();
-      g.arc(0, 0, 6, 0, 7);
-      g.fillStyle = '#2e7d80';
-      g.fill();
-      g.strokeStyle = INK;
-      g.lineWidth = 2;
-      g.stroke();
-      g.restore();
-    },
-    tank(g, p) {
-      box(g, 3, 3, 38, 40, '#a9662f', 9, 2.4);
-      const h = 32 * Math.min(1, (p.fill || 0) / 24);
-      box(g, 14, 7, 16, 32, '#35241c', 5, 1.6);
-      g.fillStyle = '#58bdea';
-      g.fillRect(15, 38 - h, 14, h);
-      g.fillStyle = '#5b6771';
-      g.fillRect(3, 10, 10.5, 4);
-      g.fillRect(30.5, 10, 10.5, 4);
-      g.fillRect(3, 32, 10.5, 4);
-      g.fillRect(30.5, 32, 10.5, 4);
-    },
-    crate(g, p) {
-      if (!ok(pictures.crate)) return;
-      const j = Math.sin((p.t || 0) * 9) * (p.t || 0) * 2;
-      g.drawImage(pictures.crate, 0 - j / 2, 10 + j, 44 + j, 34 - j);
-    },
-    lift(g, p) {
-      g.fillStyle = '#6e4120';
-      g.fillRect(4, 0, 4, 44);
-      g.fillRect(36, 0, 4, 44);
-      const m = calm ? 0 : (now * 1.9 * U) % 22;
-      g.save();
-      g.beginPath();
-      g.rect(0, 0, 44, 44);
-      g.clip();
-      for (let y = 44 - m; y > -14; y -= 22) box(g, 9, y, 26, 6, '#e2a65c', 2, 1.6);
-      for (let y = 66 - m; y > 30; y -= 22) box(g, 9, y, 26, 6, '#e2a65c', 2, 1.6);
-      g.restore();
-      g.strokeStyle = INK;
-      g.lineWidth = 1.4;
-      for (const x of [4, 8, 36, 40]) {
-        g.beginPath();
-        g.moveTo(x, 0);
-        g.lineTo(x, 44);
-        g.stroke();
-      }
-    },
-    rope(g, p, k) {
-      const s = calm ? 0 : Math.sin(now + p.c) * 2;
-      g.strokeStyle = '#d9b778';
-      g.lineWidth = 3;
-      g.beginPath();
-      g.moveTo(22, -6);
-      g.quadraticCurveTo(22 + s, 18, 22, 42);
-      g.stroke();
-      const z = 0.55 + 0.45 * Math.min(1, p.t || 1);
-      icon(g, k, 15 + s, 13, 24);
-      icon(g, k, 29 + s, 30, 26 * z);
-    },
-    pot(g, p, k) {
-      const busy = p.t > 0,
-        j = busy && !calm ? Math.sin(now * 22) * 0.8 : 0;
-      box(g, 5, 35, 34, 8, '#8d99a3', 2);
-      g.fillStyle = busy ? '#ff9a3d' : '#5b3a2a';
-      g.fillRect(12, 38, 20, 3);
-      box(g, 5 + j, 13, 34, 22, k === 'soup' ? '#c4472f' : k === 'chowder' ? '#6b4a86' : '#b98542', 9, 2.4);
-      box(g, 2 + j, 10, 40, 6, '#e9d3a2', 3, 2);
-      g.beginPath();
-      g.arc(22 + j, 25, 9, 0, 7);
-      g.fillStyle = '#fbeed0';
-      g.fill();
-      icon(g, k, 22 + j, 24.5, 17);
-      const of = FLOW.POTS[k].of;
-      of.forEach((q, i) => {
-        g.globalAlpha = p.has?.[q] ? 1 : 0.4; // what it still waits for is pale
-        icon(g, q, 12 + i * 20, 4, 16);
-        g.globalAlpha = 1;
-      });
-    },
-    chime(g, p) {
-      if (!ok(pictures.bell)) return;
-      g.save();
-      g.translate(22, 0);
-      g.rotate(Math.sin(now * 14) * 0.35 * (p.t || 0) + (calm ? 0 : Math.sin(now + p.c) * 0.04));
-      g.drawImage(pictures.bell, ((p.c + p.r) % 3) * 78, 0, 78, 132, -13, 0, 26, 44);
-      g.restore();
-    },
+  const line = (x, y, x2, y2, col, w = 2) => {
+    c.beginPath();
+    c.moveTo(x, y);
+    c.lineTo(x2, y2);
+    c.strokeStyle = col;
+    c.lineWidth = w;
+    c.stroke();
   };
-  function piece(g, p) {
-    const k = p.k;
-    if (k.startsWith('bed_')) DRAW.bed(g, { g: 0, wet: 0, bed: k.slice(4), ...p });
-    else if (k.startsWith('rope_')) DRAW.rope(g, p, k.slice(5));
-    else if (k.startsWith('pot_')) DRAW.pot(g, p, k.slice(4));
-    else DRAW[k](g, p);
+  function words_(s, x, y, size = 12, fill = '#fff3d2') {
+    c.font = `700 ${size}px Georgia,serif`;
+    c.textAlign = 'center';
+    c.lineWidth = 4;
+    c.lineJoin = 'round';
+    c.strokeStyle = '#3a2415';
+    c.strokeText(s, x, y);
+    c.fillStyle = fill;
+    c.fillText(s, x, y);
+  }
+  /* a piece of flow_art.webp, its own 0, 0 at x, y. cut: [from, to] in its units across, to lay a row of any length */
+  function art(n, x, y, { z = 1, a = 0, flip = 0, cut = null, tall = 1 } = {}) {
+    const p = pictures.art;
+    if (!ok(p)) return;
+    const [sx, sy, x0, y0, x1, y1] = FLOW_ART[n],
+      [f, t] = cut || [x0, x1];
+    if (!a && !flip && z === 1 && tall === 1) return c.drawImage(p, sx + (f - x0) * 3, sy, (t - f) * 3, (y1 - y0) * 3, x + (cut ? 0 : x0), y + y0, t - f, y1 - y0);
+    c.save();
+    c.translate(x, y);
+    if (a) c.rotate(a);
+    c.scale(flip ? -z : z, z * tall);
+    c.drawImage(p, sx + (f - x0) * 3, sy, (t - f) * 3, (y1 - y0) * 3, cut ? 0 : x0, y0, t - f, y1 - y0);
+    c.restore();
+  }
+  /* one of three pieces in a row: open where a neighbour goes on */
+  const span = (n, x, y, left, right, tall = 1) => {
+    if (left && right) art(n, x, y, { cut: [46, 92], tall });
+    else if (left) art(n, x, y, { cut: [92, 138], tall });
+    else if (right) art(n, x, y, { cut: [0, 46], tall });
+    else (art(n, x, y, { cut: [0, 23], tall }), art(n, x + 23, y, { cut: [115, 138], tall }));
+  };
+  /* a picture of the game, its foot at x, y; w: how wide it is here */
+  function pic(n, x, y, w, { flip = 0, sx = 0, sw = 0, a = 0 } = {}) {
+    const p = pictures[n];
+    if (!ok(p)) return;
+    const W_ = sw || p.naturalWidth,
+      h = (w * p.naturalHeight) / W_;
+    c.save();
+    c.translate(x, y);
+    if (a) c.rotate(a);
+    if (flip) c.scale(-1, 1);
+    c.drawImage(p, sx, 0, W_, p.naturalHeight, -w / 2, -h, w, h);
+    c.restore();
+  }
+  const shade = (x, y, w, a = 0.22) => {
+    c.beginPath();
+    c.ellipse(x, y, w, 2.2, 0, 0, 7);
+    c.fillStyle = `rgba(42,22,34,${a})`;
+    c.fill();
+  };
+  function glow(x, y, r, col = '255,208,106', a = 0.5) {
+    const g = c.createRadialGradient(x, y, 1, x, y, r);
+    g.addColorStop(0, `rgba(${col},${a})`);
+    g.addColorStop(1, `rgba(${col},0)`);
+    c.fillStyle = g;
+    c.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  /* goods, drawn around x, y */
+  function icon(k, x, y, z, a = 0) {
+    if (k in ICON) {
+      if (!ok(pictures.items)) return;
+      if (!a) return c.drawImage(pictures.items, ICON[k] * 96, 0, 96, 96, x - z / 2, y - z / 2, z, z);
+      c.save();
+      c.translate(x, y);
+      c.rotate(a);
+      c.drawImage(pictures.items, ICON[k] * 96, 0, 96, 96, -z / 2, -z / 2, z, z);
+      c.restore();
+    } else if (FLOW_ART['i_' + k]) art('i_' + k, x, y, { z: z / 32, a });
+    else if (ok(pictures[k])) pic(k, x, y + z * 0.35, z * 1.2, { a });
   }
 
-  /* ---------- the wishes, and what each hands out ---------- */
-  const PIECES = {
-    bed_radish: 'Radish',
-    pump: 'Pump',
-    tank: 'Barrel',
-    gutter: 'Gutter',
-    crate: 'Crate',
-    rope_kelp: 'Kelp',
-    lift: 'Chain',
-    pot_soup: 'Soup',
-    bed_potato: 'Potato',
-    rope_clam: 'Clams',
-    pot_chowder: 'Chowder',
-    seesaw: 'Seesaw',
-    sieve: 'Sieve',
-    pot_feast: 'Feast',
-    chime: 'Chime',
+  /* ---------- water: everything that runs, falls, and drips ---------- */
+  const wave = x => (calm ? 0 : Math.sin((x + gone * 4) / 21 + now * 2) * 1.8 + Math.sin((x + gone * 4) / 9.5 - now * 2.7) * 0.6);
+  /* a fall of water from y to y2: a body that wavers, bright strands that run down in it, and foam where it lands */
+  function fall(x, y, y2, w = 7, foam = true) {
+    if (y2 - y < 3) return;
+    const h = y2 - y,
+      edge = (t, s) => x + s * w * (0.36 + 0.16 * t) + (calm ? 0 : Math.sin(now * 9 + t * 7 + s + x) * 0.55);
+    c.beginPath();
+    c.moveTo(edge(0, -1), y);
+    for (let i = 1; i <= 6; i++) c.lineTo(edge(i / 6, -1), y + (h * i) / 6);
+    for (let i = 6; i >= 0; i--) c.lineTo(edge(i / 6, 1), y + (h * i) / 6);
+    c.closePath();
+    const g = c.createLinearGradient(x - w / 2, 0, x + w / 2, 0);
+    g.addColorStop(0, '#3f9fd2');
+    g.addColorStop(0.55, '#8bdcf6');
+    g.addColorStop(1, '#4fb0dc');
+    c.globalAlpha *= 0.92;
+    c.fillStyle = g;
+    c.fill();
+    const was = c.globalAlpha;
+    c.lineCap = 'round';
+    for (let i = 0; i < 4; i++) {
+      const t = (now * (1.5 + i * 0.13) * (90 / Math.max(40, h)) + i * 0.27) % 1,
+        q = y + t * h,
+        l = Math.min(12, h * 0.3);
+      line(x + (i - 1.5) * w * 0.17, q, x + (i - 1.5) * w * 0.19, Math.min(y2, q + l), i % 2 ? '#ffffffcc' : '#d5f6ffcc', 1.3);
+    }
+    c.globalAlpha = was / 0.92;
+    if (foam)
+      for (let i = 0; i < 6; i++) {
+        const t = (now * 1.9 + i / 6) % 1;
+        disc(x + (i % 2 ? 1 : -1) * t * (4 + i * 1.3), y2 - Math.sin(t * Math.PI) * (3 + (i % 3) * 2), 2.1 * (1 - t) + 0.5, '#f2fdff');
+      }
+  }
+  /* drops from the hole over a bed: slow, round, and each one ends in the soil */
+  function drip(x, y, y2, n) {
+    for (let i = 0; i < 3; i++) {
+      const t = (now * 0.95 + i / 3 + n * 0.37) % 1,
+        q = y + (y2 - y) * t * t;
+      if (t < 0.93) {
+        c.beginPath();
+        c.moveTo(x + (i - 1) * 7, q - 4.6);
+        c.quadraticCurveTo(x + (i - 1) * 7 + 2.9, q + 1.6, x + (i - 1) * 7, q + 2);
+        c.quadraticCurveTo(x + (i - 1) * 7 - 2.9, q + 1.6, x + (i - 1) * 7, q - 4.6);
+        c.fillStyle = '#7fd6f6';
+        c.fill();
+        disc(x + (i - 1) * 7 + 0.6, q - 0.4, 0.7, '#fff');
+      } else {
+        c.beginPath();
+        c.ellipse(x + (i - 1) * 7, y2, (t - 0.93) * 80, (t - 0.93) * 18, 0, 0, 7);
+        c.strokeStyle = '#c9f1ffaa';
+        c.lineWidth = 1;
+        c.stroke();
+      }
+    }
+  }
+  /* copper pipes; a light runs along the glass in them */
+  function pipe(pts, on) {
+    const go = () => {
+      c.beginPath();
+      pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p)));
+      c.stroke();
+    };
+    c.save();
+    c.lineJoin = 'round';
+    c.lineCap = 'butt';
+    for (const [col, w, d] of [
+      [INK, 7.4, 0],
+      ['#a9583a', 5.8, 0],
+      ['#e39a6c', 2, -1],
+    ]) {
+      c.save();
+      c.translate(-d * 1.1, d * 1.1);
+      c.strokeStyle = col;
+      c.lineWidth = w;
+      go();
+      c.restore();
+    }
+    for (const [x, y] of pts.slice(1, -1)) (disc(x, y, 5, '#c98a3e', 1.2), disc(x + 1.2, y - 1.4, 1.4, '#ffe9a8'));
+    if (on) {
+      c.setLineDash([5, 13]);
+      c.lineDashOffset = -now * 46;
+      c.strokeStyle = '#a5e8ff';
+      c.lineWidth = 2.6;
+      go();
+    }
+    c.restore();
+  }
+
+  /* ---------- the things, drawn with x at the left of their column and y at their floor ---------- */
+  const bump = {}; // when something fell into a thing, by its number
+  const jolt = t => Math.max(0, 1 - (now - (bump[t.id] ?? -9)) / 0.35);
+  function plant(k, s, x, y) {
+    if (k === 'wheat' || k === 'sunflower') return art(`${k}_${s}`, x, y, { z: 0.82 });
+    if (ok(pictures.plants)) c.drawImage(pictures.plants, s * 72, (k === 'radish' ? 0 : 2) * 132, 72, 132, x - 15, y - 53, 30, 55);
+  }
+  /* what was let go stays where it grew until its own moment comes */
+  const held = (t, row) => t.id >= 0 && flights.some(f => f.wait > 0 && f.from === row + t.c);
+  function bed(t, x, y, left, right) {
+    const nights = K[t.k].nights,
+      going = t.s === 1 && held(t, 'f1'),
+      full = t.age >= nights || going;
+    if (!left && !right) shade(x + 23, y, 22);
+    span('bed', x, y, left, right);
+    art('soil_' + (t.wet ? 'wet' : 'dry'), x, y);
+    if (t.wet && !calm) disc(x + 13 + ((t.c * 7) % 20), y - 16.6, 1 + Math.sin(now * 2 + t.c) * 0.4, '#bfe9ff88');
+    const wind = calm ? 0 : Math.sin(now * 1.3 + t.c * 0.55) * 0.03 + Math.sin(now * 0.37 + t.c * 0.2) * 0.025,
+      eager = full && !calm ? (going ? Math.sin(now * 38 + t.c) * 0.07 : Math.sin(now * 4.4 + t.c * 1.7) * 0.045) : 0,
+      s = full ? 3 : t.age > 0 ? 2 : t.wet ? 1 : 0,
+      b = jolt(t);
+    c.save();
+    c.translate(x + CW / 2, y - 15);
+    c.rotate(wind + eager);
+    c.scale(1 + b * 0.16 - eager * 0.4, 1 - b * 0.2 + eager * 0.4);
+    plant(t.k, s, 0, 0);
+    c.restore();
+    if (!t.wet && !full) {
+      const by = y - 46 + (calm ? 0 : Math.sin(now * 3 + t.c) * 1.6);
+      icon('dew', x + 35, by, 17);
+    }
+    if (full && !calm) {
+      const q = (now * 0.6 + t.c * 0.31) % 1;
+      star(x + 9 + ((t.c * 13) % 26), y - 30 - q * 22, 3.6 * Math.sin(q * Math.PI));
+    }
+  }
+  /* a small glint with four points */
+  function star(x, y, r, col = '#fff6c8') {
+    if (r < 0.3) return;
+    c.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4,
+        q = i % 2 ? r * 0.28 : r;
+      c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q);
+    }
+    c.closePath();
+    c.fillStyle = col;
+    c.fill();
+  }
+  function trough(x, y, fed, s, left, right, col) {
+    if (col % 2 === 0 || !right) {
+      const h = BASE[s] - y - 10;
+      if (ok(pictures.art)) {
+        const [sx, sy, x0] = FLOW_ART.gut_post;
+        c.drawImage(pictures.art, sx, sy, 30, Math.min(70, h) * 3, x + (right || col % 2 === 0 ? 0 : 44) + x0 + 1, y + 10, 10, h);
+      }
+    }
+    span('gut_back', x, y, left, right);
+    if (fed?.by === 'water') {
+      const g = c.createLinearGradient(0, y - 5, 0, y + 4),
+        l = left ? 0 : 2,
+        r = right ? CW : CW - 2;
+      g.addColorStop(0, '#a4e6fa');
+      g.addColorStop(0.45, '#4fb6e2');
+      g.addColorStop(1, '#2d86bd');
+      c.fillStyle = g;
+      c.beginPath();
+      c.moveTo(x + l, y + 5);
+      for (let q = l; ; q = Math.min(r, q + 4)) {
+        c.lineTo(x + q, y - 4.6 + (calm ? 0 : Math.sin((x + q) / 7 - now * 7 * fed.dir) * 0.7));
+        if (q >= r) break;
+      }
+      c.lineTo(x + r, y + 5);
+      c.fill();
+      if (!calm) {
+        c.save();
+        c.beginPath();
+        c.rect(x + l, y - 6, r - l, 10);
+        c.clip();
+        /* light on the water; it runs through the whole line, not from piece to piece */
+        for (const [v, w, gap, dy, a] of [
+          [62, 15, 41, -3.2, 'ee'],
+          [48, 8, 29, -1, '99'],
+          [70, 11, 53, 1, '66'],
+        ]) {
+          const off = (((now * v * fed.dir) % gap) + gap) % gap;
+          for (let q = Math.floor((x - off) / gap) * gap + off - gap; q < x + CW + gap; q += gap) line(q, y + dy, q + w, y + dy, '#f0fcff' + a, 1.2);
+        }
+        c.restore();
+      }
+    }
+    span('gut_front', x, y + 4.4, left, right, 0.7); // its board stands low, so that one sees the water run
+    if (fed) {
+      const m = x + CW / 2,
+        d = fed.dir;
+      c.lineCap = 'round';
+      line(m - 3 * d, y + 5.4, m + 2 * d, y + 7.8, '#f1cf95cc', 1.6);
+      line(m + 2 * d, y + 7.8, m - 3 * d, y + 10.2, '#f1cf95cc', 1.6);
+    }
+  }
+  function drawBoards(t) {
+    art('boards', t.c * CW, Y.boards);
+    if ((t.c / 4) % 2 < 1) art('vine', t.c * CW + 12, Y.boards + 3, { z: 0.8 });
+    else art('vine', (t.c + 4) * CW - 12, Y.boards + 3, { z: 0.8, flip: 1 });
+  }
+  function lantern(x, y) {
+    glow(x, y + 7, 60, '255,206,104', 0.62);
+    if (ok(pictures.lamp)) c.drawImage(pictures.lamp, x - 7, y - 2, 14, 16);
+  }
+  function barrel(t, x, y, ready) {
+    const on = W.level && !W.off.pump,
+      h = on ? 17 + (calm ? 0 : Math.sin(now * 1.4 + t.c) * 1.2) : 3;
+    shade(x + 46, y, 40);
+    c.fillStyle = '#2a1a20';
+    c.fillRect(x + 40, y - 80, 12, 24);
+    const g = c.createLinearGradient(0, y - 57 - h, 0, y - 57);
+    g.addColorStop(0, '#9fe6fb');
+    g.addColorStop(0.2, '#4fb4e0');
+    g.addColorStop(1, '#2878ae');
+    c.fillStyle = g;
+    c.fillRect(x + 41, y - 56 - h, 10, h + 0.5);
+    if (on && !calm)
+      for (let i = 0; i < 3; i++) {
+        const q = (now * 0.7 + i / 3) % 1;
+        disc(x + 43 + i * 3, y - 57 - q * (h - 2), 0.9, '#ffffffbb');
+      }
+    art('tank', x, y);
+    if (W.level >= 2) {
+      const pull = t.pulled > now ? Math.sin(((t.pulled - now) / 0.35) * Math.PI) : 0,
+        a = -0.55 + pull * 1.35 + (ready && !calm ? Math.sin(now * 5) * 0.05 : 0),
+        px = x + 46,
+        py = y - 10;
+      if (ready) glow(px + Math.sin(a) * 30, py - Math.cos(a) * 30, 24 + Math.sin(now * 5) * 4, '255,240,150', 0.95);
+      art('lever_foot', px, py);
+      art('lever', px, py, { a });
+    }
+  }
+  const badge = (n, x, y) => {
+    if (!n) return;
+    disc(x, y, 8.4, '#c9432f', 1.4);
+    disc(x, y, 6.8, '#dd5a41');
+    words_(n, x, y + 3.8, 10.5);
   };
-  const WISH = [
-    [
-      'Tap the beds to water them. Tap again when they are ripe.',
-      ['bed_radish'],
-      () => W.by.hand >= 3 || W.got.radish >= 3,
-    ],
-    [
-      'Tired of watering? Pump into a barrel up high, and lead a gutter over the beds.',
-      ['pump', 'tank', 'gutter'],
-      () => W.by.water >= 8,
-    ],
-    ['Put a gutter under the beds. What is ripe drops in. Lead it to a crate.', ['crate'], () => W.got.radish >= 3],
-    [
-      'There is room under the raft. Kelp floats up; a chain lifts it into the hold.',
-      ['rope_kelp', 'lift'],
-      () => W.got.kelp >= 2,
-    ],
-    ['Radish and kelp in one pot make soup. Bring them together.', ['pot_soup'], () => W.got.soup >= 1],
-    [
-      'Potato and clam make chowder. Find room for a second line.',
-      ['bed_potato', 'rope_clam', 'pot_chowder', 'seesaw', 'sieve'],
-      () => W.got.chowder >= 1,
-    ],
-    ['Soup and chowder in one basket: a feast for the harbor.', ['pot_feast'], () => W.got.feast >= 1],
-    ['Hang chimes where things fall. Your works can play a tune.', ['chime'], () => W.by.ring >= 12],
-    ['It runs by itself now. Make it yours.', [], () => false],
+  /* what lies in an open thing: a small heap */
+  const heap = (k, n, x, y, z = 19) => {
+    for (let i = Math.min(5, n) - 1; i >= 0; i--) icon(k, x + [0, -9, 9, -4, 5][i], y - (i > 2 ? 8 : 0), z, [-0.15, -0.5, 0.4, 0.2, -0.3][i]);
+  };
+  function crateBox(t, x, y, n, k) {
+    const b = jolt(t);
+    shade(x + 23, y, 22);
+    if (n) heap(k, n, x + 23, y - 33 + b * 3);
+    if (ok(pictures.crate)) c.drawImage(pictures.crate, x + 1 - b * 1.5, y - 34 + b * 3, CW - 2 + b * 3, 34.5 - b * 3);
+    badge(n, x + CW - 6, y - 34);
+  }
+  function steam(x, y, n = 3) {
+    if (calm) return;
+    for (let i = 0; i < n; i++) {
+      const t = (now * 0.42 + i / n) % 1;
+      disc(x + Math.sin(now * 1.4 + i * 2 + t * 3) * 4 + (i - 1) * 5, y - t * 26, 2 + t * 5, `rgba(255,255,255,${0.42 * Math.sin(t * Math.PI)})`);
+    }
+  }
+  function pot(t, x, y, n) {
+    const b = jolt(t),
+      hot = n > 0 || Object.values(t.has || {}).some(Boolean);
+    glow(x + 22, y - 5, 17 + (calm ? 0 : Math.sin(now * 11) * 2 + Math.sin(now * 17) * 1.4), '255,150,50', 0.55);
+    c.save();
+    c.translate(x + 23, y);
+    c.scale(1 + b * 0.05, 1 - b * 0.08);
+    art('pot_' + t.k, -23, 0);
+    c.restore();
+    icon(t.k, x + CW / 2, y - 23, 14);
+    if (hot) steam(x + 23, y - 38);
+    K[t.k].of.forEach((q, i) => {
+      const has = t.has?.[q],
+        up = calm ? 0 : Math.sin(now * 2 + i * 2) * 1.2;
+      c.globalAlpha *= has ? 1 : 0.5;
+      disc(x + 12 + i * 22, y - 51 + up, 9.5, '#fbeed0', 1.4);
+      icon(q, x + 12 + i * 22, y - 51 + up, 14);
+      c.globalAlpha /= has ? 1 : 0.5;
+    });
+    if (n) (icon(t.k, x + 38, y - 37, 20), badge(n, x + CW - 1, y - 45));
+  }
+  const SIGN = { garden: 'radish', animals: 'egg', sea: 'kelp', kitchen: 'soup' };
+  /* the post crates grow a tier with every part of the Great Wheel; the signs light up for what is inside */
+  function postBox(t, x, y) {
+    const n = Math.max(1, W.crates()),
+      b = jolt(t);
+    shade(x + 46, y, 44);
+    for (let i = 0; i < n; i++) art('chest', x + 2 + (i % 2) * 3, y - i * 19 + b * (i + 1) * 0.8);
+    const have = W.lit(t),
+      may = W.open4(),
+      top = y - 12 - n * 19;
+    line(x + 5, top + 10, x + 87, top + 10, INK, 3);
+    ['garden', 'animals', 'sea', 'kitchen'].forEach((o, i) => {
+      const q = x + 13 + i * 22,
+        on = have.includes(o),
+        was = c.globalAlpha;
+      if (on) glow(q, top, 20, '255,214,90', 0.7);
+      c.globalAlpha = was * (on ? 1 : may.includes(o) ? 0.9 : 0.4);
+      art(on ? 'sign_lit' : 'sign', q, top);
+      c.globalAlpha = was * (on ? 1 : may.includes(o) ? 0.55 : 0.25);
+      icon(SIGN[o], q, top, 13);
+      c.globalAlpha = was;
+    });
+    badge(Math.floor(Math.max(0, t.inside.length - flying(t.id)) / 4), x + 86, y - 14);
+  }
+  function machine(t, x, y) {
+    /* stands in the gutter line; y is the trough */
+    const m = x + CW / 2;
+    if (t.k === 'mill') {
+      art('mill_frame', m, y);
+      art('mill_stone', m, y - 11, { a: spin * 2 });
+      if (W.level && !calm)
+        for (let i = 0; i < 3; i++) {
+          const q = (now * 0.8 + i / 3) % 1;
+          disc(m - 10 + i * 9 + Math.sin(now + i) * 2, y + 4 - q * 8, 1.3, `rgba(255,248,224,${1 - q})`);
+        }
+    } else if (t.k === 'presser') {
+      art('press_plate', m, y - 13 + (calm ? 0 : Math.abs(Math.sin(spin * 1.6)) * 10));
+      art('press_frame', m, y);
+    }
+  }
+  function tree(t, x, y) {
+    const m = x + 1.5 * CW,
+      s = calm ? 0 : Math.sin(now * 0.8 + t.c) * 0.011 + Math.sin(now * 1.9) * 0.004,
+      b = jolt(t);
+    shade(m, y, 34);
+    c.save();
+    c.translate(m, y - 20);
+    c.rotate(s + b * 0.012);
+    art('tree', 0, 0, { z: 0.86 });
+    for (let i = 0; i < 8; i++)
+      if (i < W.figs / 3 || t.id < 0) icon('fig', -58 + ((i * 37) % 118), -122 + ((i * 41) % 62), 14, Math.sin(now * 1.6 + i) * (calm ? 0 : 0.12));
+    c.restore();
+    art('tub', m, y);
+    if (!calm)
+      for (let i = 0; i < 2; i++) {
+        const q = (now * 0.11 + i * 0.5) % 1;
+        c.save();
+        c.translate(m - 40 + i * 70 + Math.sin(now * 1.3 + i) * 12, y - 100 + q * 98);
+        c.rotate(now * 1.2 + i);
+        c.fillStyle = '#7fbf4d';
+        c.globalAlpha *= Math.min(1, (1 - q) * 5);
+        c.beginPath();
+        c.ellipse(0, 0, 3, 1.4, 0, 0, 7);
+        c.fill();
+        c.restore();
+      }
+  }
+  function rope(t, x, y) {
+    const m = x + CW / 2,
+      s = (calm ? 0 : Math.sin(now * 0.9 + t.c) * 0.05) + (W.sail ? 0.13 : 0),
+      full = t.age >= K[t.k].nights || held(t, 'u'),
+      young = t.age > 0;
+    c.save();
+    c.translate(m, y + 2);
+    c.rotate(s);
+    c.lineCap = 'round';
+    line(0, -3, 0, t.k === 'kelp' ? 14 : 36, INK, 3.4);
+    line(0, -3, 0, t.k === 'kelp' ? 14 : 36, '#cba66d', 2.2);
+    if (t.k === 'kelp') {
+      c.translate(0, 6);
+      c.rotate(s * 0.7);
+      art('kelp_' + (full ? 2 : young ? 1 : 0), 0, 0, { z: 0.95 });
+      if (full) glow(0, 34, 26, '255,230,120', 0.25 + (calm ? 0 : Math.sin(now * 3 + t.c) * 0.08));
+    } else art('clam_' + (full ? 1 : 0), 0, 32);
+    c.restore();
+    art('buoy', m, y + 4 + wave(m) * 0.4);
+    if (full && !calm) star(m + 9, y - 1, 3 + Math.sin(now * 4 + t.c) * 1.5);
+  }
+  function chain(t, x, y) {
+    const m = x + CW / 2,
+      top = Y.lane0 + 10,
+      foot = y + 64,
+      run = W.level >= 2 && !W.off.chain && !calm ? (spin * 22) % 26 : 0;
+    c.strokeStyle = INK;
+    c.lineWidth = 2;
+    for (const d of [-9, 9]) {
+      c.setLineDash([]);
+      line(m + d, top, m + d, foot, '#2f2a35', 2.6);
+      c.setLineDash([3, 3]);
+      c.lineDashOffset = d < 0 ? run : -run;
+      line(m + d, top, m + d, foot, '#b9b4b8', 1.6);
+      c.setLineDash([]);
+    }
+    for (let q = foot - run; q > top + 4; q -= 26) (art('bucket', m - 9, q, { z: 0.86 }), q < Y.water + 4 && !calm && disc(m - 9 + Math.sin(q) * 5, q + 9 + (run % 9), 1.1, '#a5e8ff'));
+    for (let q = top + 10 + run; q < foot - 4; q += 26) {
+      c.save();
+      c.translate(m + 9, q);
+      c.scale(0.86, -0.86);
+      art('bucket', 0, 0);
+      c.restore();
+    }
+    art('gear', m, top, { a: spin * 1.4, z: 1.05 });
+    art('gear', m, foot, { a: spin * 1.4, z: 1.05 });
+  }
+  const wheelMid = () => [24 * CW, Y.water + 24];
+  function wheel() {
+    if (W.raft !== 'whole') return;
+    const [x, y] = wheelMid();
+    if (!W.level) {
+      c.globalAlpha = 0.32 + (calm ? 0 : Math.sin(now * 2.4) * 0.1);
+      art('wheel', x, y);
+      c.globalAlpha = 1;
+      words_('Water wheel', x, y - 3, 13);
+      words_(`${FLOW.WHEEL[1].price} coins`, x, y + 15, 12, '#ffd257');
+      return;
+    }
+    if (W.level >= 4) {
+      c.save();
+      c.translate(WORLD + 10, Y.deck);
+      c.scale(1, 1 + (calm ? 0 : Math.sin(now * 2.1) * 0.02));
+      art('vane', 0, 0, { z: W.sail ? 1.1 : 1 });
+      c.restore();
+    }
+    if (W.level >= 5) glow(x, y, 74, '255,214,110', 0.3);
+    art(W.level >= 3 ? 'wheel_copper' : 'wheel', x, y, { a: spin });
+    for (let i = 0; i < W.level; i++) star(x - (W.level - 1) * 6 + i * 12, y + 54, 5, '#ffd257');
+    if (calm) return;
+    /* it lifts water on one side and throws it off on the other */
+    for (let i = 0; i < 10; i++) {
+      const t = (now * 0.9 + i / 10) % 1,
+        a = i * 1.9;
+      disc(x + 40 + Math.sin(a) * 6 + t * 13, y - 20 - Math.sin(t * Math.PI) * (13 + (i % 3) * 5) + t * 16, 1.8 * (1 - t * 0.5), '#d9f6ffdd');
+      if (i < 7) disc(x - 36 - t * 26 - i, y + 8 + Math.sin(a) * 16 - t * 16, 1 + (i % 3) * 0.6, '#eafcff77');
+    }
+  }
+  /* what the wheel drives: a copper pipe to every barrel, and a belt to every machine; a shared belt turns slower, and that is all one needs to see */
+  function drive() {
+    if (!W.level) return;
+    const [x, y] = wheelMid(),
+      low = Y.deck + 9;
+    const belt = (tx, ty, on) => {
+      c.lineJoin = 'round';
+      for (const [col, w] of [
+        [INK, 5],
+        ['#8f6a4a', 3.4],
+      ]) {
+        c.beginPath();
+        c.moveTo(x, y);
+        c.lineTo(x, low);
+        c.lineTo(tx, low);
+        c.lineTo(tx, ty);
+        c.strokeStyle = col;
+        c.lineWidth = w;
+        c.stroke();
+      }
+      if (!on) return;
+      c.setLineDash([4, 9]);
+      c.lineDashOffset = -spin * 22;
+      c.strokeStyle = '#f3dcab';
+      c.lineWidth = 1.6;
+      c.stroke();
+      c.setLineDash([]);
+    };
+    for (const t of W.things) {
+      if (t.k === 'tank')
+        pipe(
+          [
+            [x, y],
+            [x, low],
+            [t.c * CW + 30, low],
+            [t.c * CW + 30, BASE[t.s] - 46],
+          ],
+          !W.off.pump,
+        );
+      else if (t.k === 'chain') belt(t.c * CW + CW / 2, low, !W.off.chain);
+      else if (t.k === 'mill' || t.k === 'presser' || t.k === 'post') belt(t.c * CW + 5, t.k === 'post' ? Y.deck : GUT[0], !(t.k === 'mill' && W.off.mill));
+    }
+    if (W.parts.shaft) {
+      line(2 * CW, low, x, low, INK, 9);
+      line(2 * CW, low, x, low, '#8d6238', 6.6);
+      line(2 * CW, low - 1.8, x, low - 1.8, '#d29a5c', 1.6);
+      for (let q = 3; q < 23; q += 4) art('gear', q * CW, low, { a: spin * (q % 8 === 3 ? 2 : -2), z: 1.15 });
+    }
+  }
+
+  /* ---------- the farm ---------- */
+  /* the Puffhen of the game, joined from the same parts and in the same way (js/hen.js) */
+  const BOX = 56;
+  const henPart = (n, x = 0, y = 0, turn = 0, px = 0, py = 0) => {
+    c.save();
+    c.translate(x + px, y + py);
+    c.rotate(turn);
+    c.drawImage(pictures.hen, n * BOX * 3, 0, BOX * 3, BOX * 3, -px, -py, BOX, BOX);
+    c.restore();
+  };
+  function eye(x, y, glad) {
+    c.strokeStyle = '#2a1a22';
+    c.lineWidth = 1.2;
+    c.lineCap = 'round';
+    if (glad || (now * 0.31) % 1 < 0.03) {
+      c.beginPath();
+      if (glad) c.arc(x, y + 1.2, 2.3, Math.PI * 1.1, Math.PI * 1.9);
+      else c.arc(x, y - 0.6, 2.2, Math.PI * 0.1, Math.PI * 0.9);
+      c.stroke();
+      return;
+    }
+    disc(x, y, 1.95, '#2a1a22');
+    disc(x + 0.7, y - 0.8, 0.7, '#fffaf0');
+  }
+  function hen(x, y, dir, walk, glad) {
+    if (!ok(pictures.hen)) return;
+    const step = calm ? 0 : now * 9,
+      s = Math.sin(step) * walk,
+      peck = !walk && !calm ? Math.max(0, Math.sin(now * 1.1)) ** 6 * (0.5 + 0.5 * Math.sin(now * 13)) : 0,
+      breath = calm ? 0 : Math.sin(now * 2.6) * 0.4;
+    c.save();
+    c.translate(x, y);
+    c.scale(dir * 0.74, 0.74);
+    c.translate(-27, -52);
+    for (const [q, w] of [
+      [3, 1],
+      [-4, -1],
+    ])
+      henPart(4, q, 19 - Math.max(0, s * w) * 2.5, -s * w * 0.55, 28, 20);
+    if (glad) {
+      henPart(2, -1, -10.5 + breath);
+      henPart(1, 0, breath * 0.6);
+      c.fillStyle = '#f0913c';
+      c.strokeStyle = '#7a3c1c';
+      c.lineWidth = 1.2;
+      c.beginPath();
+      c.ellipse(47, 27.4, 3.9, 2.3, 0.1, 0, 7);
+      c.fill();
+      c.stroke();
+      eye(38.6, 24, true);
+      return c.restore();
+    }
+    c.translate(27, 40);
+    c.rotate(peck * 0.3 + 0.05 * s);
+    c.translate(-27, -40 - Math.abs(Math.cos(step)) * walk * 1.6 + breath);
+    henPart(0);
+    c.save();
+    c.translate(33.5 + walk * 1.8 * Math.sin(step * 2), 33);
+    c.rotate(peck * 1.15);
+    c.translate(-26, -42);
+    henPart(2);
+    eye(31.5, 27, false);
+    c.restore();
+    henPart(3, -4, 2, -0.1 * Math.abs(s) + breath * 0.03, 34, 22);
+    c.restore();
+  }
+  function goat(x, y, dir, walk, glad) {
+    const s = calm ? 0 : Math.sin(now * 7) * walk,
+      chew = calm ? 0 : Math.sin(now * 5) * 0.03,
+      nod = walk || calm ? 0 : Math.max(0, Math.sin(now * 0.7)) ** 4 * 0.5;
+    c.save();
+    c.translate(x, y);
+    c.scale(dir * 1.12, 1.12);
+    for (const [q, w] of [
+      [-11, 1],
+      [9, -1],
+      [-15, -1],
+      [13, 1],
+    ])
+      art('goat_leg', q, -16, { a: s * w * 0.4 });
+    art('goat_body', 0, -4 - Math.abs(s) * 1.2);
+    art('goat_head', 14, -27 - Math.abs(s) * 1.2, { a: chew + nod + (glad ? -0.12 : 0) });
+    c.restore();
+  }
+  function snail(x, y, dir, walk, glad) {
+    const s = calm ? 0 : Math.sin(now * 2.2);
+    c.save();
+    c.translate(x, y);
+    c.scale(dir * (1.05 + s * 0.04 * walk), 1.05 - s * 0.03 * walk);
+    art('snail_body', 0, 0);
+    art('snail_shell', -4, -4, { a: s * 0.04 + (glad ? Math.sin(now * 4) * 0.06 : 0) });
+    c.restore();
+  }
+  function rabbit(x, y, dir, walk, glad) {
+    const q = calm ? 0 : Math.max(0, Math.sin(now * 5.5)) * walk,
+      twitch = calm ? 0 : Math.max(0, Math.sin(now * 1.7)) ** 12 * Math.sin(now * 30) * 0.05;
+    c.save();
+    c.translate(x, y - q * 9);
+    c.scale(dir * 1.12, 1.12);
+    c.rotate(-Math.cos(now * 5.5) * 0.12 * walk);
+    art('rabbit_body', 0, 0, { tall: 1 + q * 0.06 });
+    art('rabbit_head', 10, -20, { a: twitch + (glad ? -0.1 : 0) });
+    c.restore();
+  }
+  const DOES = [null, hen, goat, snail, rabbit];
+  /* each walks a little and stands a little: where it is, which way it looks, and whether it walks */
+  const HOME = [0, [22, 20], [150, 22], [204, 11], [246, 13]];
+  function stroll(l) {
+    const [m, r] = HOME[l],
+      u = (now * [0, 0.09, 0.07, 0.035, 0.08][l] + l * 0.31) % 1,
+      leg = u < 0.32 ? u / 0.32 : u < 0.5 ? 1 : u < 0.82 ? 1 - (u - 0.5) / 0.32 : 0;
+    if (calm) return { x: m, dir: 1, walk: 0 };
+    return { x: m - r + 2 * r * leg, dir: u < 0.5 ? 1 : -1, walk: (u < 0.32 || (u >= 0.5 && u < 0.82)) && !W.animals[l] ? 1 : 0.0001 };
+  }
+  const animalX = (t, l) => t.c * CW + stroll(l).x;
+  function coopBox(t, x, y) {
+    /* the house of the game, without its churn: the churn is a thing of its own here */
+    if (ok(pictures.coop)) {
+      const z = 0.72;
+      shade(x + 52, y, 48);
+      c.drawImage(pictures.coop, 0, 0, 146 * 3, 450, x - 6, y - 146 * z, 146 * z, 150 * z);
+    }
+    if (W.house >= 2) art('pen', x + 102, y - 2);
+    if (W.house >= 5) lantern(x + 60, y - 76);
+    for (let i = 0; i < Math.min(5, Math.floor(W.hearts / 4)); i++) icon('heart', x + 27 + i * 11, y - 112, 12);
+    for (let l = Math.min(4, W.house); l >= 1; l--) {
+      const s = stroll(l),
+        q = x + s.x,
+        glad = W.animals[l];
+      shade(q, y + 0.5, 17);
+      DOES[l](q, y + (l === 1 ? 1 : 0), s.dir, s.walk >= 1 ? 1 : 0, glad);
+      if (!glad) {
+        /* she would like to be petted */
+        const by = y - [0, 50, 64, 50, 62][l] + (calm ? 0 : Math.sin(now * 2.6 + l) * 1.6);
+        disc(q, by, 8, '#fff6e2ee', 1.2);
+        icon('heart', q, by + 0.4, 11);
+      }
+    }
+  }
+  function machineBox(t, x, y) {
+    const inside = t.inside.length,
+      work = inside && !calm,
+      done = Math.max(0, t.n - flying(t.id)),
+      b = jolt(t);
+    shade(x + 23, y, 20);
+    c.save();
+    c.translate(x + 23, y);
+    c.scale(1 + b * 0.05, 1 - b * 0.08);
+    c.rotate(work && t.k !== 'loom' ? Math.sin(now * 9) * 0.012 : 0);
+    if (t.k === 'churn') {
+      if (ok(pictures.coop)) {
+        c.drawImage(pictures.coop, 148 * 3, 72 * 3, 84 * 3, 78 * 3, -24, -42, 48, 44.6);
+        c.save();
+        c.translate(4, -21.6);
+        c.scale(0.62, 0.62);
+        c.rotate(work ? now * 4 : 0.5);
+        if (ok(pictures.crank)) c.drawImage(pictures.crank, -6, -20, 26, 26);
+        c.restore();
+      }
+    } else if (t.k === 'jar') art(inside || done ? 'jar_full' : 'jar', -23, 0);
+    else if (t.k === 'soap') {
+      art('soap', -23, 0);
+      if (work)
+        for (let i = 0; i < 4; i++) {
+          const q = (now * 0.5 + i / 4) % 1;
+          disc(-12 + i * 8 + Math.sin(now * 2 + i) * 3, -34 - q * 20, 3 - q, `rgba(236,226,255,${0.9 * (1 - q)})`, 0);
+        }
+    } else art(inside || done ? 'loom_full' : 'loom', -23, 0);
+    c.restore();
+    for (let i = 0; i < inside; i++) (disc(x + 10 + i * 13, y - 54, 7.6, '#fbeed0', 1.2), icon(t.inside[i].k, x + 10 + i * 13, y - 54, 12));
+    if (done) {
+      icon(t.last, x + 32, y - 42, 23);
+      badge(done, x + 43, y - 52);
+      if (!calm) star(x + 23, y - 52, 3 + Math.sin(now * 4) * 1.6);
+    }
+  }
+  function person(row, x, y, dir, walk, a = 1) {
+    const p = pictures.folk;
+    if (!ok(p) || a <= 0) return;
+    const f = walk && !calm ? 1 + (Math.floor(now * 10) % 6) : 0,
+      z = 0.66;
+    c.save();
+    c.globalAlpha *= Math.min(1, a);
+    shade(x, y, 14);
+    c.translate(x, y);
+    c.scale(dir, 1);
+    c.drawImage(p, f * 124, row * 256, 124, 256, -31 * z, -122 * z, 62 * z, 128 * z);
+    c.restore();
+  }
+  function stallBox(t, x, y) {
+    shade(x + 46, y, 46);
+    art('stall', x, y);
+    t.inside.slice(0, Math.max(0, t.inside.length - flying(t.id))).forEach((g, i) => icon(g.k, x + 17 + (i % 3) * 29, y - 38 - (i > 2 ? 13 : 0), 20));
+    if (W.night) lights.push([x + 22, y - 54, 44], [x + 70, y - 54, 44]);
+    for (const q of [22, 70]) (glow(x + q, y - 54, 16, '255,214,120', 0.4), ok(pictures.lamp) && c.drawImage(pictures.lamp, x + q - 5, y - 61, 10, 11.4));
+  }
+  /* somebody comes along the raft, takes a thing, and walks on */
+  function guests() {
+    if (!visitor) return;
+    const s = now - visitor.at,
+      x = visitor.x;
+    if (s > 3.4) return (visitor = null);
+    if (s < 1.2) person(visitor.who, x + 96 * (1 - s / 1.2), BASE[0] + 3, -1, true, s * 4);
+    else if (s < 2.1) (person(visitor.who, x, BASE[0] + 3, 1, false), icon(visitor.k, x + 14, BASE[0] - 44 - Math.sin((s - 1.2) * 3.4) * 9, 18));
+    else (person(visitor.who, x - 96 * ((s - 2.1) / 1.3), BASE[0] + 3, -1, true, (3.4 - s) * 4), icon(visitor.k, x - 96 * ((s - 2.1) / 1.3) - 9, BASE[0] - 26, 15));
+  }
+  function hutBox(t, x, y) {
+    const roof = [2, 3].some(q => W.boards(t.c + q)), // under an upper floor it stays low
+      w = roof ? 100 : 136;
+    shade(x + 140, y, 92);
+    pic('seat', x + 42, y + 1, 56);
+    pic('hut', x + 146, y + 2, w);
+    c.save();
+    c.translate(x + 232, y);
+    span('bed', -23, 0, false, false);
+    art('soil_wet', -23, 0);
+    plant('sunflower', 3, 0, -15);
+    c.restore();
+    if (W.night) lights.push([x + 168, y - 36, 46], [x + 144, y - 52, 26]);
+    const s = W.hutName,
+      l = Math.max(56, s.length * 7.4 + 14);
+    box(x + 146 - l / 2, y - (roof ? 98 : 128), l, 17, '#c98f55', 4, 1.8);
+    words_(s, x + 146, y - (roof ? 85.5 : 115.5), 11.5);
+    badge(Math.max(0, t.n - flying(t.id)), x + 206, y - 24);
+  }
+  function wreck() {
+    for (const q of W.lumps()) {
+      const x = (q.c + 0.5) * CW,
+        easy = W.loose(q.i),
+        j = shaken.c === q.c && shaken.t > now ? Math.sin(now * 40) * 0.09 : 0,
+        w = { weed: 54, plank: 60, shell: 48, net: 60, chest: 56 }[q.k];
+      pic(q.k, x, BASE[0] + 5, w, { a: j });
+      if (easy && !calm) star(x + 14, BASE[0] - 32 + Math.sin(now * 3 + q.c) * 2, 4 + Math.sin(now * 5 + q.c) * 2);
+      else if (easy) star(x + 14, BASE[0] - 32, 5);
+    }
+    if (W.raft === 'tobi') person(0, 25.4 * CW, BASE[0] + 3, -1, false);
+  }
+  let visitor = null,
+    shaken = { c: -1, t: 0 };
+
+  /* ---------- the tray ---------- */
+  const GROUPS = [
+    ['Garden', ['radish', 'potato', 'wheat', 'sunflower', 'crate', 'tree']],
+    ['Farm', ['coop', 'churn', 'jar', 'soap', 'loom']],
+    ['Water', ['boards', 'tank', 'gutter']],
+    ['Below', ['kelp', 'clam', 'chain']],
+    ['Town', ['stall', 'hut', 'soup', 'chowder']],
+    ['Machines', ['mill', 'presser', 'post']],
   ];
-  let step = 0,
-    every = false,
-    hand = 'bed_radish',
-    ghosts = 0,
-    muted = false,
-    now = 0;
-  const past = [],
-    fresh = new Set();
-  const owned = () => Object.keys(PIECES).filter(k => every || WISH.slice(0, step + 1).some(w => w[1].includes(k)));
+  /* a piece for a card or for a shadow, its left top near 0, 0 in a square of CW */
+  function sample(k) {
+    const t = { id: -1, k, c: 0, s: 0, age: K[k].nights || 0, wet: true, has: {}, n: 0, inside: [] };
+    const small = (z, x, y, f) => (c.save(), c.translate(x, y), c.scale(z, z), f(), c.restore());
+    if (k === 'coop') small(0.5, 6, 50, () => ok(pictures.coop) && c.drawImage(pictures.coop, 0, 0, 438, 450, -10, -98, 98, 101));
+    else if (['churn', 'jar', 'soap', 'loom'].includes(k)) small(0.98, 0, 48, () => machineBox(t, 0, 0));
+    else if (k === 'stall') small(0.5, 0, 48, () => art('stall', 0, 0));
+    else if (k === 'hut') pic('hut', 23, 50, 48);
+    else if (K[k].bed) small(k === 'wheat' || k === 'sunflower' ? 0.86 : 0.94, 2, 50, () => bed(t, 0, 0, false, false));
+    else if (k === 'boards') small(0.26, -1, 20, () => art('boards', 0, 0));
+    else if (k === 'tank') small(0.52, -1, 49, () => barrel(t, 0, 0, 0));
+    else if (k === 'gutter') small(1, 0, 24, () => (span('gut_back', 0, 0, false, false), (c.fillStyle = '#58bdea'), c.fillRect(2, -3.4, 42, 5), span('gut_front', 0, 0, false, false)));
+    else if (k === 'crate') crateBox(t, 0, 42, 0);
+    else if (k === 'soup' || k === 'chowder') small(0.82, 4, 47, () => (art('pot_' + k, 0, 0), icon(k, 23, -23, 14)));
+    else if (k === 'kelp' || k === 'clam') small(k === 'kelp' ? 0.62 : 0.74, k === 'kelp' ? 9 : 6, 2, () => rope(t, 0, 2));
+    else if (k === 'chain') for (const q of [6, 24, 42]) (line(23, q - 18, 23, q - 6, '#5a5563', 2.4), art('bucket', 23, q, { z: 1.1 }));
+    else if (k === 'tree') small(0.32, 23, 49, () => (art('tree', 0, -20, { z: 0.86 }), art('tub', 0, 0)));
+    else if (k === 'post') small(0.5, 1, 46, () => (art('chest', 0, 0), art('chest', 3, -19), art('chest', 0, -38)));
+    else if (k === 'mill') art('mill_stone', 23, 25, { z: 1.25 });
+    else small(1, 23, 40, () => (art('press_plate', 0, -10), art('press_frame', 0, 0)));
+  }
+  /* why a card is pale, in one or two words */
+  const locked = k =>
+    W.raft !== 'whole'
+      ? 'wreck'
+      : !W.opened(K[k].day)
+        ? 'day ' + K[k].day
+        : k === 'churn' && !W.house
+          ? 'coop'
+          : K[k].level && W.level < K[k].level
+            ? 'wheel ' + K[k].level
+            : K[k].part && !W.parts[K[k].part]
+              ? 'great'
+              : '';
   function tray() {
-    const el = $('tray');
+    const el = $('bar'),
+      was = el.scrollLeft;
     el.replaceChildren();
-    const card = (k, name, draw) => {
+    const card = (k, name, under, draw) => {
       const b = document.createElement('button'),
-        g = document.createElement('canvas');
-      g.width = g.height = 108;
-      const q = g.getContext('2d');
-      q.scale(108 / 50, 108 / 50);
-      q.translate(3, 3);
-      draw(q);
-      b.append(g, name);
+        cv = document.createElement('canvas');
+      cv.width = cv.height = 90;
+      const back = c;
+      c = cv.getContext('2d');
+      c.scale(90 / 56, 90 / 56);
+      c.translate(5, 0);
+      draw();
+      c = back;
+      b.append(cv, name, document.createElement('br'), under);
       b.setAttribute('aria-pressed', hand === k);
-      if (fresh.has(k)) b.className = 'new';
       b.onclick = () => {
+        const no = k !== 'away' && locked(k);
+        if (no)
+          return note(
+            no === 'wreck' ? 'First the wreck: tap what lies on it.' : no === 'coop' ? 'The churn comes with the coop.' : no === 'great' ? 'A part of the Great Wheel. Tap the water wheel.' : no.startsWith('day') ? `The game offers this on ${no}. The menu can jump there.` : W.level ? `Needs the water wheel at level ${K[k].level}.` : 'Build the water wheel first (under the raft).',
+          );
         hand = hand === k ? null : k;
-        fresh.delete(k);
+        if (hand === 'gutter') note('Draw along the raft. Water runs away from the barrel by itself.');
+        else if (hand === 'boards') note('A second floor. What grows up there can drop into a gutter below.');
+        else if (hand === 'tank') note('A barrel is two wide. Set it upstairs to water both floors.');
+        else if (hand === 'chain') note('Beside a rope. It lifts what hangs next to it.');
+        else if (hand && K[hand]?.layer === 'under') note('Under the raft.');
+        else if (hand === 'away') note('Tap what should go. You get your coins back.');
         tray();
-        if (hand === 'gutter') note('Draw a line. It flows the way you draw.');
-        if (hand === 'lift') note('Draw upwards, out of the water.');
-        if (hand === 'sieve') note('Tap it to choose what falls through.');
       };
       el.append(b);
     };
-    card('away', 'Remove', q => {
-      q.strokeStyle = '#b8391f';
-      q.lineWidth = 7;
-      q.lineCap = 'round';
-      q.beginPath();
-      q.moveTo(11, 11);
-      q.lineTo(33, 33);
-      q.moveTo(33, 11);
-      q.lineTo(11, 33);
-      q.stroke();
+    card('away', 'Remove', '', () => {
+      c.lineCap = 'round';
+      line(11, 11, 33, 33, '#b8391f', 7);
+      line(33, 11, 11, 33, '#b8391f', 7);
     });
-    for (const k of owned())
-      card(k, PIECES[k], q =>
-        piece(q, { k, c: 0, r: 0, d: 1, fill: 16, wet: 1, g: k.startsWith('bed') ? 1 : 0, pick: 'radish' }),
-      );
-  }
-  let noted = 0;
-  function note(s) {
-    $('note').textContent = s;
-    $('note').style.opacity = 1;
-    noted = now + 3;
-  }
-  const wish = () => ($('ask').textContent = WISH[step][0]);
-  function next() {
-    step++;
-    ghosts = 0;
-    for (const k of WISH[step][1]) if (!every) fresh.add(k);
-    wish();
-    tray();
-    tune([0, 4, 7, 12]);
-    for (let i = 0; i < 26; i++)
-      drops.push({
-        x: 2 + Math.random() * 14,
-        y: 1 + Math.random() * 2,
-        vx: Math.random() * 3 - 1.5,
-        vy: -2 - Math.random() * 3,
-        t: 1.4,
-        k: 'star',
-      });
-    keep();
+    for (const [title, list] of GROUPS) {
+      const h = document.createElement('b');
+      h.textContent = title;
+      el.append(h);
+      for (const k of list) {
+        card(k, K[k].n, locked(k) || (K[k].price && !W.free ? K[k].price : ''), () => sample(k));
+        if (locked(k)) el.lastChild.className = 'locked';
+      }
+    }
+    el.scrollLeft = was;
+    $('done').disabled = !hand;
+    $('done').style.opacity = hand ? 1 : 0.4;
   }
 
-  /* ---------- sound, all of it made here ---------- */
-  let ear = null;
+  /* ---------- sound ---------- */
+  let ear = null,
+    guest = 0;
   const SCALE = [0, 2, 4, 7, 9];
-  function tone(f, len, v, type = 'sine') {
+  function tone(f, len, v, type = 'sine', after = 0) {
     if (!ear || muted) return;
     const o = ear.createOscillator(),
       a = ear.createGain(),
-      t = ear.currentTime;
+      t = ear.currentTime + after;
     o.type = type;
     o.frequency.value = f;
     a.gain.setValueAtTime(0, t);
@@ -391,524 +993,1190 @@
     o.start(t);
     o.stop(t + len);
   }
-  const ring = n => {
-    const f = 261.6 * 2 ** ((SCALE[n % 5] + 12 * Math.floor(n / 5)) / 12 - 1);
-    tone(f, 1.4, 0.09);
-    tone(f * 2.76, 0.5, 0.025);
-  };
-  const tune = l => l.forEach((n, i) => setTimeout(() => tone(392 * 2 ** (n / 12), 0.7, 0.07, 'triangle'), i * 110));
+  const pitch = n => 261.6 * 2 ** (SCALE[n % 5] / 12 + Math.floor(n / 5) - 1);
+  const tok = col => tone(pitch(5 + (col % 10)), 0.16, 0.08, 'triangle');
+  const coin = () => (tone(880, 0.1, 0.04, 'triangle'), tone(1318, 0.18, 0.03, 'triangle', 0.06));
 
-  /* ---------- fingers ---------- */
-  let cam = { s: 1, x: 0, y: 0, w: 0, h: 0 },
-    grab = null;
-  const place = e => {
-    const b = canvas.getBoundingClientRect(),
-      x = (e.clientX - b.left) / cam.s + cam.x,
-      y = (e.clientY - b.top) / cam.s + cam.y;
-    const col = Math.floor((x - X0) / U),
-      row = y < DECK + 6 ? Math.min(4, Math.floor((y - DECK) / U) + 5) : Math.max(5, Math.floor((y - BELOW) / U) + 5);
-    return { c: col, r: row, x, y };
-  };
-  const remember = () => {
-    past.push(JSON.stringify(W.save()));
-    if (past.length > 60) past.shift();
-  };
-  const WHY = k =>
-    ['pump', 'rope_kelp', 'rope_clam'].includes(k)
-      ? 'This one belongs in the water, under the raft.'
-      : 'Only pumps, ropes, and the chain can stand in the water.';
-  function lay(q, first) {
-    if (hand === 'away') {
-      if (W.at(q.c, q.r)) (W.take(q.c, q.r), tone(180, 0.12, 0.08, 'triangle'));
-      return;
+  /* ---------- what FLOW says happened ---------- */
+  const spot = p => [(p.c + 0.5) * CW, { f1: BASE[1] - 34, g0: GUT[0] - 7, f0: BASE[0] - 22, u: Y.under + 46 }[p.row]];
+  function hear() {
+    let n = 0;
+    const list = W.events.splice(0),
+      many = list.filter(e => e.e === 'fly').length;
+    for (const e of list) {
+      if (e.e === 'fly') {
+        const pts = e.path.map(p => ({ at: spot(p), k: p.k }));
+        flights.push({ pts, k: e.cooked ? e.k : e.path.find(p => p.k)?.k === e.k ? e.k : e.k, i: 0, wait: n++ * Math.min(0.14, 5 / many) + (e.cooked ? 1.4 : 0), x: pts[0].at[0], y: pts[0].at[1], v: 0, into: e.into, sold: e.sold, from: e.cooked ? '' : e.path[0].row + e.path[0].c });
+      } else if (e.e === 'customer') {
+        visitor = { at: now, who: 1 + (guest++ % 4), x: (e.c + 1) * CW, k: e.k };
+        setTimeout(() => (words.push({ s: '+' + e.v, k: e.k, x: (e.c + 1) * CW, y: BASE[0] - 84, t: 1.4 }), coin()), 1300);
+      } else if (e.e === 'post') {
+        note(`The post boat took ${e.n} crate${e.n > 1 ? 's' : ''}: +${fmt(e.sum)} (${e.met.join(', ') || 'no sign'}).`);
+        words.push({ s: '+' + fmt(e.sum), x: (e.c + 1) * CW, y: BASE[0] - 110, t: 2, size: 20 });
+        coin();
+      } else if (e.e === 'whole') {
+        note('Tobi worked all night. Eight beds, and the raft is yours.');
+        hand = null;
+        tray();
+      } else if (e.e === 'dawn') {
+        if (e.fresh?.length) (note('New today: ' + e.fresh.join(', ') + '.'), tray());
+        flash = 1;
+        words.push({ s: `Morning ${W.day}`, x: cam.x + cam.w / 2, y: 60, t: 1.6, size: 24 });
+        const F = W.solve();
+        let i = 0;
+        for (const t of W.things)
+          if (K[t.k].bed && t.wet && F.fed.size) {
+            const after = 0.2 + i++ * 0.06;
+            for (let d = 0; d < 6; d++) drops.push({ x: (t.c + 0.5) * CW + d * 5 - 12, y: GUT[t.s] + 11, vy: 20, t: 0.45, wait: after + (d % 3) * 0.05, r: 1.8 });
+            tone(pitch(8 + (t.c % 5)), 0.2, 0.025, 'sine', after);
+          }
+      }
     }
-    if (W.at(q.c, q.r)) return;
-    if (!FLOW.may(hand, q.c, q.r)) return first && FLOW.zone(q.c, q.r) ? note(WHY(hand)) : 0;
-    W.put(
-      hand,
-      q.c,
-      q.r,
-      hand === 'gutter' || hand === 'sieve'
-        ? { d: grab?.d || W.at(q.c - 1, q.r)?.d || W.at(q.c + 1, q.r)?.d || 1 }
-        : {},
-    );
-    tone(300 + Math.random() * 60, 0.09, 0.1, 'triangle');
   }
-  canvas.addEventListener('pointerdown', e => {
-    ear ??= new (window.AudioContext || window.webkitAudioContext)();
-    ear.resume?.();
-    $('more').classList.remove('open');
-    if (grab) return;
-    canvas.setPointerCapture(e.pointerId);
-    const q = place(e),
-      p = W.at(q.c, q.r);
-    grab = {
-      id: e.pointerId,
-      q,
-      last: q,
-      at: { x: e.clientX, y: e.clientY },
-      p: hand === 'away' ? null : p,
-      far: false,
-      d: 0,
-    };
-    if (!p || hand === 'away') {
-      const b = W.bits.find(b => b.m === 'rest' && Math.hypot(px(b.x) - q.x, py(b.y) - q.y) < 30); // something lies here: pick it up
-      if (b) {
-        b.m = 'gone';
-        W.coins += FLOW.GOODS[b.k];
-        W.news.push({ e: 'coin', x: b.x, y: b.y, k: b.k });
-        return (grab.p = { none: 1 });
-      }
-      if (hand) (remember(), lay(q, true), (grab.drew = true));
-    }
-  });
-  canvas.addEventListener('pointermove', e => {
-    if (grab?.id !== e.pointerId) return;
-    const q = place(e),
-      l = grab.last;
-    if (Math.hypot(e.clientX - grab.at.x, e.clientY - grab.at.y) > 10) grab.far = true;
-    if (grab.drew && (q.c !== l.c || q.r !== l.r)) {
-      if (q.c !== l.c) {
-        grab.d = Math.sign(q.c - l.c);
-        const p = W.at(l.c, l.r);
-        if (hand === 'gutter' && p?.k === 'gutter') p.d = grab.d;
-      }
-      /* no gaps when the finger is fast */
-      const n = Math.max(Math.abs(q.c - l.c), Math.abs(q.r - l.r));
-      for (let i = 1; i <= n; i++)
-        lay({ c: Math.round(l.c + ((q.c - l.c) * i) / n), r: Math.round(l.r + ((q.r - l.r) * i) / n) });
-    }
-    grab.last = q;
-  });
-  const up = e => {
-    if (grab?.id !== e.pointerId) return;
-    const { p, q, last, far } = grab;
-    if (p && !p.none) {
-      if (!far) {
-        if (['turn'].includes(turns(p))) remember();
-        W.touch(p.c, p.r);
-        tone(p.bed ? 520 : 340, 0.1, 0.07, 'triangle');
-      } else if (e.type === 'pointerup' && (last.c !== p.c || last.r !== p.r)) {
-        remember();
-        if (!W.move(p, last.c, last.r)) (past.pop(), note(W.at(last.c, last.r) ? 'Something stands there.' : WHY(p.k)));
-        else tone(320, 0.1, 0.1, 'triangle');
-      }
-    }
-    grab = null;
-    keep();
+  /* a few leaves come off with what falls */
+  const leaves = (x, y) => {
+    for (let i = 0; i < 6; i++) drops.push({ x: x + Math.random() * 16 - 8, y: y - 6, vx: Math.random() * 70 - 35, vy: -50 - Math.random() * 40, t: 0.7, leaf: Math.random() * 6, col: i % 2 ? '#7fbf4d' : '#4d9150' });
   };
-  const turns = p => (['gutter', 'sieve', 'seesaw'].includes(p.k) ? 'turn' : '');
-  canvas.addEventListener('pointerup', up);
-  canvas.addEventListener('pointercancel', up);
-
-  $('undo').onclick = () => (past.length ? (W.load(JSON.parse(past.pop())), keep()) : note('Nothing to undo.'));
-  $('sail').onclick = () => {
-    W.sail = !W.sail;
-    $('sail').setAttribute('aria-pressed', W.sail);
-    $('sail').textContent = W.sail ? 'Anchor' : 'Sail';
-    note(W.sail ? 'Under way: the pumps turn twice as fast.' : 'At anchor.');
-  };
-  $('show').onclick = () => {
-    ghosts = ghosts ? 0 : Math.min(8, step + 1);
-    note(ghosts ? 'One way to do it. There are many others.' : 'Find your own way.');
-  };
-  $('menu').onclick = () => $('more').classList.toggle('open');
-  $('all').onclick = () => ((every = true), tray(), $('more').classList.remove('open'), keep());
-  $('whole').onclick = () => (
-    remember(),
-    W.load(FLOW.example(8)),
-    (every = true),
-    tray(),
-    $('more').classList.remove('open'),
-    note('Undo brings yours back.'),
-    keep()
-  );
-  $('mute').onclick = () => ((muted = !muted), ($('mute').textContent = 'Sound: ' + (muted ? 'off' : 'on')));
-  $('clear').onclick = () => (
-    remember(),
-    W.load([]),
-    $('more').classList.remove('open'),
-    note('Undo brings it back.'),
-    keep()
-  );
-
-  /* ---------- keeping ---------- */
-  const NAME = 'lantern-works-1',
-    state = () => ({ list: W.save(), step, every, coins: W.coins, got: W.got, by: W.by });
-  const keep = () => {
-    try {
-      localStorage.setItem(NAME, JSON.stringify(state()));
-    } catch {}
-  };
-  function wake(s) {
-    try {
-      s ??= JSON.parse(localStorage.getItem(NAME));
-    } catch {}
-    if (s?.list) {
-      W.load(s.list);
-      Object.assign(W, { coins: s.coins || 0, got: s.got || {}, by: { ...W.by, ...s.by } });
-      step = Math.min(WISH.length - 1, s.step || 0);
-      every = !!s.every;
-    } else W.load([2, 3, 4].map(q => ({ k: 'bed_radish', c: q, r: 1 })));
-    wish();
-    tray();
-    if (innerWidth < innerHeight) note('Turn the phone on its side: everything gets twice as large.');
+  /* wind bells hang under the lower gutter at every fourth place: what rolls past makes them ring, each in its own tone */
+  const rung = {};
+  const bellAt = q => q % 4 === 2 && W.at('lane', q, 0) && W.at('lane', q - 1, 0);
+  function chime(x) {
+    const q = Math.floor(x / CW);
+    if (!bellAt(q) || now - (rung[q] ?? -9) < 0.12) return;
+    rung[q] = now;
+    const f = pitch(5 + ((q / 2) % 10));
+    tone(f, 1.3, 0.05);
+    tone(f * 2.76, 0.5, 0.014);
   }
+  function bells() {
+    if (!ok(pictures.bell)) return;
+    for (let q = 2; q < FLOW.COLS; q += 4) {
+      if (!bellAt(q)) continue;
+      const s = Math.max(0, 1 - (now - (rung[q] ?? -9)) / 1.4);
+      c.save();
+      c.translate(q * CW, GUT[0] + 10);
+      c.rotate((calm ? 0 : Math.sin(now * 1.3 + q) * 0.06) + Math.sin(now * 13) * 0.42 * s);
+      if (s > 0.1) glow(0, 12, 22, '255,240,170', s * 0.6);
+      c.drawImage(pictures.bell, ((q >> 2) % 3) * 78, 0, 78, 132, -7.5, 0, 15, 25.4);
+      c.restore();
+    }
+  }
+  function fly(dt) {
+    for (const f of flights) {
+      if (f.wait > 0) {
+        f.wait -= dt;
+        continue;
+      }
+      const to = f.pts[f.i + 1];
+      if (!to) {
+        f.done = true;
+        if (f.into) bump[f.into] = now;
+        for (let i = 0; i < 6; i++) drops.push({ x: f.x, y: f.y + 6, vx: Math.random() * 90 - 45, vy: -50 - Math.random() * 60, t: 0.42, col: i % 2 ? '#fff0b8' : '#e9c58a', r: 1.6 });
+        if (f.sold) (words.push({ s: '+' + f.sold, x: f.x, y: f.y - 20, t: 1 }), coin());
+        else tok(Math.floor(f.x / CW));
+        continue;
+      }
+      const [tx, ty] = to.at,
+        dx = tx - f.x,
+        dy = ty - f.y,
+        d = Math.hypot(dx, dy);
+      if (dy > 6 && !f.v && f.i === 0) leaves(f.x, f.y);
+      f.v = dy > 6 ? Math.min(400, f.v + 620 * dt) : 165;
+      const step = Math.max(f.v, dy > 6 ? 40 : 150) * dt;
+      if (d <= step) {
+        if (f.v > 200 && f.y < ty) {
+          /* it falls into the water of the gutter */
+          for (let i = 0; i < 7; i++) drops.push({ x: tx, y: ty + 3, vx: Math.random() * 110 - 55, vy: -70 - Math.random() * 70, t: 0.4, r: 1.7 });
+          tone(pitch(3 + (Math.floor(tx / CW) % 5)), 0.09, 0.05, 'triangle');
+        }
+        if (f.i) f.bob = now;
+        ((f.x = tx), (f.y = ty), f.i++, chime(tx));
+        if (to.k && to.k !== f.k) {
+          f.k = to.k;
+          tone(pitch(12), 0.2, 0.05);
+          for (let i = 0; i < 5; i++) drops.push({ x: tx, y: ty, vx: Math.random() * 80 - 40, vy: -60 - Math.random() * 40, t: 0.4, col: '#ffe9a8' });
+        }
+      } else ((f.x += (dx / d) * step), (f.y += (dy / d) * step));
+    }
+    flights = flights.filter(f => !f.done);
+  }
+  const flying = id => flights.filter(f => f.into === id).length;
 
   /* ---------- the picture ---------- */
-  const drops = [];
-  let gone = 0; // how far she has sailed
+  const cam = { x: 12 * CW, z: 1, w: 600, h: 300, top: 0, k: 1 };
+  const harbor = () => (cam.x = Math.max(12 * CW, WORLD + 196 - cam.w)), // the first look: the beds beside the boat, and the boat
+    clampCam = () => (cam.x = Math.max(-30, Math.min(WORLD + 330 - cam.w, cam.x)));
   function size() {
     const b = $('sea').getBoundingClientRect(),
       k = Math.min(2.5, devicePixelRatio || 1);
     canvas.width = Math.round(b.width * k);
     canvas.height = Math.round(b.height * k);
-    const w = FLOW.COLS * U + 24,
-      top = DECK - 5 * U - 10,
-      h = KEEL + 12 - top;
-    cam.s = Math.min(b.width / w, b.height / h);
-    cam.w = b.width / cam.s;
-    cam.h = b.height / cam.s;
-    cam.x = X0 - 10 - (cam.w - w) / 2;
-    cam.y = top - (cam.h - h) * 0.75;
     cam.k = k;
+    cam.z = whole ? Math.min(b.width / (WORLD + 210), b.height / 320) : Math.min(1.9, b.height / (b.height < 280 ? 336 : 318)); // on a low screen the signs need more sky
+    cam.w = b.width / cam.z;
+    cam.h = b.height / cam.z;
+    cam.top = Y.end - cam.h;
+    if (cam.h > 340) cam.top = -((cam.h - Y.end) * 0.55);
+    if (whole) cam.x = -30 - Math.max(0, cam.w - WORLD - 210) / 2;
+    else clampCam();
   }
-  const hills = (y, h, color, f, seed) => {
-    c.fillStyle = color;
-    c.beginPath();
-    c.moveTo(cam.x, WATER + 4);
-    for (let x = cam.x; x <= cam.x + cam.w + 16; x += 16) {
-      const q = x + gone * f;
-      c.lineTo(x, y - Math.sin(q / 170 + seed) * h - Math.sin(q / 67 + seed * 2) * h * 0.35);
-    }
-    c.lineTo(cam.x + cam.w + 16, WATER + 4);
-    c.fill();
-  };
+  let gone = 0;
+  const mod = (a, n) => ((a % n) + n) % n;
+  function clouds(n, y, w, v, i, x0) {
+    const p = pictures[n],
+      l = cam.x,
+      r = cam.w + w + 60;
+    if (ok(p)) c.drawImage(p, l + mod(x0 - gone * v * 3 - now * v * 12 - l * v, r) - w - 30, y, w, (w * p.naturalHeight) / p.naturalWidth);
+  }
+  /* a strip that repeats, farther away than the raft */
+  function strip(n, y, h, v, a = 1) {
+    const p = pictures[n];
+    if (!ok(p)) return;
+    const w = (h * p.naturalWidth) / p.naturalHeight,
+      from = cam.x - mod(cam.x * v + gone * v * 6, w);
+    c.globalAlpha = a;
+    for (let x = from; x < cam.x + cam.w; x += w) c.drawImage(p, x, y - h, w + 0.6, h);
+    c.globalAlpha = 1;
+  }
+  const WILD = { up: 0, down: 1, glide: 2, dolphin: 5, turtle: 6, sail: 7 };
+  function creature(n, x, y, w, flip = 0, a = 0) {
+    const p = pictures.wild;
+    if (!ok(p)) return;
+    c.save();
+    c.translate(x, y);
+    c.scale(flip ? -1 : 1, 1);
+    c.rotate(a);
+    c.drawImage(p, WILD[n] * 360, 0, 360, 210, -w / 2, -w * 0.29, w, w * 0.583);
+    c.restore();
+  }
+  function fish(i, x, y, w, dir, k = 1) {
+    const p = pictures['fish' + i];
+    if (!ok(p)) return;
+    c.save();
+    c.translate(x, y);
+    c.scale(-dir, 1);
+    c.rotate(calm ? 0 : Math.sin(now * 5 * k + i + x * 0.02) * 0.07);
+    c.scale(1 + (calm ? 0 : Math.sin(now * 8 * k + i) * 0.04), 1);
+    c.drawImage(p, -w / 2, -w / 2, w, w);
+    c.restore();
+  }
   function world() {
     const l = cam.x,
       w = cam.w,
-      sky = c.createLinearGradient(0, cam.y, 0, WATER);
-    sky.addColorStop(0, '#2e9fe6');
-    sky.addColorStop(1, '#a9e3f2');
+      top = cam.top,
+      sky = c.createLinearGradient(0, top, 0, Y.water),
+      dark = W.night;
+    sky.addColorStop(0, dark ? '#13234a' : '#3c9fe0');
+    sky.addColorStop(0.6, dark ? '#2f4a7c' : '#93d3ee');
+    sky.addColorStop(1, dark ? '#4a6796' : '#e6f3df');
     c.fillStyle = sky;
-    c.fillRect(l, cam.y, w, cam.h);
-    [
-      ['cl2', 0, 0],
-      ['cl5', 420, 26],
-      ['cl1', 760, -14],
-    ].forEach(([n, x, y]) => {
-      const p = pictures[n];
-      if (!ok(p)) return;
-      const z = 200,
-        q = ((((x - gone * 0.05 - now * 2) % (w + 300)) + w + 300) % (w + 300)) - 220;
-      c.drawImage(p, l + q, DECK - 5 * U - 5 + y, z, (z * p.naturalHeight) / p.naturalWidth);
-    });
-    hills(505, 26, '#8fd0cf', 0.1, 1);
-    hills(560, 22, '#63b7b9', 0.22, 4);
-    hills(610, 14, '#449ea4', 0.4, 7);
-    /* the sea, seen from the side */
-    const sea = c.createLinearGradient(0, WATER, 0, cam.y + cam.h);
-    sea.addColorStop(0, '#2f9db0');
-    sea.addColorStop(1, '#125064');
-    c.fillStyle = sea;
-    c.fillRect(l, WATER, w, cam.y + cam.h - WATER);
-    c.fillStyle = '#ffffff12';
-    for (let i = 0; i < 6; i++) {
-      const x = l + ((((i * 190 - gone * 0.6) % (w + 200)) + w + 200) % (w + 200)) - 100;
+    c.fillRect(l, top, w, cam.h);
+    if (dark) {
+      for (let i = 0; i < 46; i++) {
+        c.globalAlpha = 0.45 + (calm ? 0 : Math.sin(now * 1.7 + i * 2.3) * 0.35);
+        disc(l + mod(i * 137.5 - l * 0.03, w), top + ((i * 61) % 120), i % 5 ? 0.8 : 1.4, '#fff6d8');
+      }
+      c.globalAlpha = 1;
+      glow(l + w * 0.66, top + 60, 90, '214,232,255', 0.5);
+      if (ok(pictures.moon)) c.drawImage(pictures.moon, l + w * 0.66 - 22, top + 38, 44, 44);
+    } else glow(l + w * 0.8, top + 24, 190, '255,246,205', 0.62);
+    c.globalAlpha = dark ? 0.25 : 1;
+    strip('cl8', 150, 96, 0.05, dark ? 0.2 : 0.85);
+    c.globalAlpha = dark ? 0.25 : 1;
+    clouds('cl6', top + 16, 210, 0.16, 0, 90);
+    clouds('cl4', top + 58, 118, 0.22, 1, 520);
+    clouds('cl2', top + 34, 96, 0.3, 2, 760);
+    c.globalAlpha = 1;
+    strip('far', Y.water + 6, 92, 0.12, dark ? 0.75 : 1);
+    if (dark) {
+      const g = c.createLinearGradient(0, 90, 0, Y.water);
+      g.addColorStop(0, '#16294f00');
+      g.addColorStop(0.6, '#16294f88');
+      g.addColorStop(1, '#16294f88');
+      c.fillStyle = g;
+      c.fillRect(l, 90, w, Y.water - 90);
+    }
+    /* the far water, up to where the raft floats: light on every small wave */
+    const near = c.createLinearGradient(0, 178, 0, Y.water + 4);
+    near.addColorStop(0, dark ? '#2d5a86' : '#7cc9d4');
+    near.addColorStop(1, dark ? '#1f4f70' : '#3aa3b8');
+    c.fillStyle = near;
+    c.fillRect(l, 178, w, Y.water - 172);
+    const s = l + mod(now * 5 + 200 - gone * 2 - l * 0.6, w + 160) - 80;
+    if (!dark) (creature('sail', s, 176 + Math.sin(now * 1.2) * 0.8, 58), (c.globalAlpha = 1));
+    c.lineCap = 'round';
+    for (let i = 0; i < 34; i++) {
+      const y = 182 + ((i * 11) % 34),
+        x = l + mod(i * 97 - gone * (1 + (y - 178) / 14) - l * 0.7 - now * 3, w + 60) - 30,
+        a = calm ? 0.5 : 0.5 + Math.sin(now * 2.2 + i * 1.7) * 0.5;
+      c.globalAlpha = a * 0.75;
+      line(x, y, x + 6 + (y - 178) * 0.5, y, '#f4fdf4', 1.1);
+    }
+    c.globalAlpha = 1;
+    /* gulls: a few beats, then a glide */
+    if (!dark && !calm)
+      for (let i = 0; i < 3; i++) {
+        const x = l + mod(now * (22 + i * 3) + i * 260 - l * 0.4, w + 240) - 120,
+          beat = Math.sin(now * 0.9 + i * 2) > -0.1;
+        creature(beat ? (Math.sin(now * 10 + i) > 0 ? 'up' : 'down') : 'glide', x - i * 18, top + 62 + i * 19 + Math.sin(now * 0.7 + i) * 8, 46 - i * 6);
+      }
+    depths();
+  }
+  /* the skin of the water between two places */
+  function skin(from, right) {
+    if (right <= from) return;
+    c.beginPath();
+    c.moveTo(from, cam.top + cam.h);
+    for (let x = from; x < right; x += 6) c.lineTo(x, Y.water + wave(x));
+    c.lineTo(right, Y.water + wave(right));
+    c.lineTo(right, cam.top + cam.h);
+    const g = c.createLinearGradient(0, Y.water, 0, Y.end);
+    g.addColorStop(0, '#5fd0d640');
+    g.addColorStop(1, '#1d6f8a5c');
+    c.fillStyle = g;
+    c.fill();
+    for (const [dy, col, wd] of [
+      [3.4, '#a9ecf055', 3],
+      [0, '#effdfa', 1.8],
+    ]) {
       c.beginPath();
-      c.moveTo(x, WATER);
-      c.lineTo(x + 46, WATER);
-      c.lineTo(x - 10, cam.y + cam.h);
-      c.lineTo(x - 80, cam.y + cam.h);
+      for (let x = from; x < right; x += 6) x === from ? c.moveTo(x, Y.water + dy + wave(x)) : c.lineTo(x, Y.water + dy + wave(x));
+      c.strokeStyle = col;
+      c.lineWidth = wd;
+      c.stroke();
+    }
+  }
+  /* the sea, cut open under the raft */
+  function depths() {
+    const l = cam.x,
+      w = cam.w,
+      end = cam.top + cam.h,
+      sea = c.createLinearGradient(0, Y.water, 0, Math.max(end, Y.end));
+    sea.addColorStop(0, W.night ? '#1d5d78' : '#3fb1be');
+    sea.addColorStop(0.35, W.night ? '#184c66' : '#2689a0');
+    sea.addColorStop(1, W.night ? '#0c2c42' : '#0f4c63');
+    c.fillStyle = sea;
+    c.beginPath();
+    c.moveTo(l, end);
+    for (let x = l; x <= l + w + 8; x += 8) c.lineTo(x, Y.water + wave(x));
+    c.lineTo(l + w + 8, end);
+    c.fill();
+    /* sunlight comes down in shafts */
+    c.save();
+    c.beginPath();
+    c.rect(l, Y.water, w, end - Y.water);
+    c.clip();
+    for (let i = 0; i < 7; i++) {
+      const x = l + mod(i * 171 - gone * 3 - l, w + 220) - 90,
+        b = 26 + (i % 3) * 16,
+        d = end - Y.water,
+        g = c.createLinearGradient(0, Y.water, 0, end);
+      const a = (W.night ? 0.05 : 0.17) + (calm ? 0 : Math.sin(now * 0.8 + i * 1.9) * 0.05);
+      g.addColorStop(0, `rgba(226,255,240,${a})`);
+      g.addColorStop(1, 'rgba(226,255,240,0)');
+      c.fillStyle = g;
+      c.beginPath();
+      c.moveTo(x, Y.water);
+      c.lineTo(x + b, Y.water);
+      c.lineTo(x + b - d * 0.45 + 12, end);
+      c.lineTo(x - d * 0.45 - 12, end);
       c.fill();
     }
-    for (let i = 0; i < 3; i++) {
-      const x = l + w - ((now * (14 + i * 5) + i * 300 + gone * 0.7) % (w + 80));
+    /* weed far below sways; the raft floats over it */
+    for (let i = 0; i < 13; i++) {
+      const x = l + mod(i * 113 - gone * 3.4 - l, w + 160) - 80,
+        p = pictures[i % 3 ? 'reed2' : 'reed1'],
+        z = 34 + ((i * 17) % 22);
+      if (!ok(p)) continue;
       c.save();
-      c.globalAlpha = 0.55;
-      c.translate(x, WATER + 34 + i * 26 + Math.sin(now + i) * 4);
-      c.scale(-1, 1);
-      icon(c, i % 2 ? 'glassfin' : 'ribbon', 0, 0, 22);
+      c.globalAlpha = 0.5;
+      c.translate(x, Math.max(end, Y.end) + 6);
+      c.transform(1, 0, calm ? 0 : Math.sin(now * 0.9 + i) * 0.12 + (W.sail ? 0.2 : 0), 1, 0, 0);
+      c.drawImage(p, -z * 0.36, -z, z * 0.72, z);
       c.restore();
+    }
+    /* fish: two shoals and a few that are on their own */
+    for (let i = 0; i < 11; i++) {
+      const shoal = i < 7,
+        dir = i < 4 || i === 8 ? 1 : -1,
+        v = i < 4 ? 17 : i < 7 ? 13 : 9 + i,
+        x = l + mod(dir * now * v + (i < 4 ? i * 24 : i < 7 ? 380 + i * 21 : i * 190) - gone * 4 - l, w + 160) - 80,
+        y = Y.water + (i < 4 ? 40 + (i % 2) * 9 : i < 7 ? 60 - (i % 2) * 8 : 24 + ((i * 23) % 40)) + (calm ? 0 : Math.sin(now * 0.8 + i) * 4);
+      c.globalAlpha = shoal ? 0.6 : 0.82;
+      fish(i < 4 ? 0 : i < 7 ? 1 : i % 3, x, y, shoal ? 19 : 26 + (i % 2) * 5, dir);
+    }
+    /* bubbles */
+    if (!calm)
+      for (let i = 0; i < 16; i++) {
+        const t = (now * (0.12 + (i % 4) * 0.03) + i * 0.19) % 1,
+          x = l + mod(i * 83 - gone * 4 - l, w) + Math.sin(now * 2 + i) * 3;
+        c.globalAlpha = 0.55 * Math.sin(t * Math.PI);
+        c.beginPath();
+        c.arc(x, end - t * (end - Y.water - 6), 1.2 + (i % 3) * 0.8, 0, 7);
+        c.strokeStyle = '#dffaff';
+        c.lineWidth = 0.9;
+        c.stroke();
+      }
+    c.restore();
+    c.globalAlpha = 1;
+    skin(Math.max(cam.x, WORLD + 6), cam.x + cam.w); // behind the boat; before the raft it comes last
+  }
+  /* the raft of the game, made as long as this one: its left end with the lamp, its middle again and again, and the end that is tied to the boat */
+  const AB = [-448, 344];
+  function painted(n, x0, high) {
+    const p = pictures[n];
+    if (!ok(p)) return;
+    /* cut where a post hides the seam, and on the wreck between two barrels */
+    const parts = n === 'raft' ? [[-448, -90], [30, 150], [-90, 30], [30, 150], [-90, 30], [-90, 344]] : [[-448, 136.5], [-242, -52.5], [-147, 344]], // prettier-ignore
+      z = (WORLD + 14) / parts.reduce((sum, [a, b]) => sum + b - a, 0);
+    let x = -10;
+    for (const [a, b] of parts) {
+      const w = (b - a) * z;
+      if (x + w > cam.x && x < cam.x + cam.w) c.drawImage(p, (a - AB[0]) * 3, 0, (b - a) * 3, high * 3, x, Y.deck - (591 - x0) * 0.98 + 1, w + 0.5, high * 0.98);
+      if (n === 'raft' && x > 0) line(x, Y.deck + 1.6, x, Y.deck + 13, INK, 1.1); // where two boards meet
+      x += w;
+    }
+  }
+  function floats() {
+    for (let q = 1; q < FLOW.COLS; q += 4) {
+      const x = q * CW + 6 + (q > 20 && q < 26 ? 60 : 0);
+      art('float', x, Y.water - 12 + (calm ? 0 : Math.sin(now * 1.1 + q) * 0.7), { z: 0.62 });
     }
   }
   function boat() {
-    const b = pictures.boat;
-    if (ok(b)) c.drawImage(b, 0, 0, 1400, 1066, 300, 60, 700, 533);
-    if (cam.x + cam.w > 1000) {
-      // the house goes on beyond the picture's edge: a wall of boards
-      c.fillStyle = '#c98645';
-      c.fillRect(998, DECK - 6, cam.x + cam.w - 998, 12);
-    }
-    /* the hold, cut open */
-    const x = px(FLOW.HULL) - 12,
-      r = Math.max(px(FLOW.COLS) + 12, cam.x + cam.w + 20);
-    c.beginPath();
-    c.moveTo(x - 16, DECK);
-    c.lineTo(r, DECK);
-    c.lineTo(r, KEEL + 14);
-    c.lineTo(x + 20, KEEL + 14);
-    c.quadraticCurveTo(x - 2, KEEL, x - 16, DECK);
-    c.fillStyle = '#e8c993';
-    c.fill();
-    c.strokeStyle = INK;
-    c.lineWidth = 3;
-    c.stroke();
-    c.fillStyle = '#b5402f';
-    c.fillRect(x + 5, KEEL + 1, r - x, 12);
-    box(c, x + 10, BELOW - 2, px(FLOW.COLS) - x - 8, 3 * U + 3, '#5a3a22', 4, 3);
-    c.fillStyle = '#6a4629';
-    for (let y = BELOW + 2; y < KEEL; y += 22) c.fillRect(x + 12, y, px(FLOW.COLS) - x - 12, 18);
-    c.fillStyle = '#7d5533';
-    for (let q = FLOW.HULL; q <= FLOW.COLS; q += 3) c.fillRect(px(q) - 3, BELOW, 6, 3 * U);
-    /* two windows to the sea: a taste of the glass room (docs/BUILD.md, 6d) */
-    for (const [i, q] of [15.5, 18.5].entries()) {
-      const wx = px(q),
-        wy = py(6.55);
+    const x = WORLD + 4,
+      b = pictures.boat;
+    /* the sea behind her round windows */
+    for (const q of [116, 224]) {
+      const wx = x + q * 0.94,
+        wy = Y.deck + 2 + 42 * 0.94;
+      if (wx < cam.x - 40 || wx > cam.x + cam.w + 40) continue;
       c.save();
       c.beginPath();
-      c.arc(wx, wy, 42, 0, 7);
-      c.fillStyle = '#2b90a6';
+      c.arc(wx, wy, 19, 0, 7);
+      const g = c.createLinearGradient(0, wy - 19, 0, wy + 19);
+      g.addColorStop(0, '#5cc4cb');
+      g.addColorStop(1, '#1b6f8c');
+      c.fillStyle = g;
       c.fill();
       c.clip();
-      for (let f = 0; f < 3; f++)
-        icon(
-          c,
-          f % 2 ? 'ribbon' : 'glassfin',
-          wx + 60 - ((now * (9 + f * 4) + f * 47 + i * 30 + gone * 0.5) % 125),
-          wy - 22 + f * 20,
-          24,
-        );
-      c.fillStyle = '#ffffff1f';
-      c.fillRect(wx - 26, wy - 42, 12, 84);
+      for (let i = 0; i < 3; i++) fish(i, wx + 34 - mod(now * (8 + i * 4) + i * 37 + q, 72), wy - 9 + i * 9, 17, -1);
       c.restore();
-      c.beginPath();
-      c.arc(wx, wy, 42, 0, 7);
-      c.strokeStyle = '#c99a4a';
-      c.lineWidth = 6;
-      c.stroke();
     }
-    const glow = c.createRadialGradient(px(17), BELOW + 8, 4, px(17), BELOW + 8, 130);
-    glow.addColorStop(0, '#ffcf6b66');
-    glow.addColorStop(1, '#ffcf6b00');
-    c.fillStyle = glow;
-    c.fillRect(px(14), BELOW, 6 * U, 3 * U);
+    if (ok(b)) c.drawImage(b, x - 24, Y.deck - 400 * 0.98 + 3, 525, 400);
+    art('hold', x, Y.deck + 2, { z: 0.94 });
+    if (W.night) for (const [wx, wy, wr] of WINDOWS) lights.push([x + wx, Y.deck + wy, wr]);
+    if (!calm) for (const q of [44, 170]) glow(x + q * 0.94, Y.deck + 34, 27 + Math.sin(now * 7 + q) * 1.5, '255,200,104', 0.3);
+    /* what was harvested last lies in her hold */
+    stock.forEach((k, i) => icon(k, x + 40 + (i % 13) * 21.5, Y.deck + 66 - Math.floor(i / 13) * 13, 20, ((i * 7) % 5) * 0.12 - 0.24));
   }
+  const WINDOWS = [[100, -38, 58], [100, -152, 54], [196, -38, 50], [196, -152, 50], [41, 32, 40], [160, 32, 40]]; // prettier-ignore
+  let lights = []; // lights of this picture, laid over the dark of the night
+  const stock = [];
+  const stow = k => {
+    if (!k) return;
+    stock.push(k);
+    if (stock.length > 22) stock.shift();
+  };
   function raft() {
-    const l = X0 - 8,
-      r = px(FLOW.HULL) - 14;
-    /* a frame at the back, on which everything hangs */
-    for (let q = 0; q <= FLOW.HULL; q += 2) {
-      c.fillStyle = '#8a5a2ecc';
-      c.fillRect(Math.min(px(q), r) - 3, py(0) - 4, 6, 5 * U);
-      c.fillRect(Math.min(px(q), r) - 3, BELOW, 6, 2.2 * U);
-    }
-    c.fillStyle = '#a8733fcc';
-    for (let y = 0; y < 5; y++) c.fillRect(l, py(y) - 3, r - l, 4);
-    if (ok(pictures.raft)) {
-      const x = l + 448;
-      c.drawImage(pictures.raft, x * 3, 60, (r - l) * 3, 250, l, 520, r - l, 83);
-    }
-    c.fillStyle = '#00000022';
-    c.fillRect(l, BELOW, r - l, WATER - BELOW);
-    for (const x of [l - 2, r - 32]) {
-      box(c, x, WATER - 14, 34, 34, '#94602f', 9, 2.4);
-      c.fillStyle = '#4d5a64';
-      c.fillRect(x + 1, WATER - 8, 32, 4);
-      c.fillRect(x + 1, WATER + 10, 32, 4);
+    boat();
+    const old = W.raft !== 'whole';
+    if (old) painted('wreck', 534, 156);
+    else (floats(), painted('raft', 500, 106));
+    /* faint places while building */
+    if (hand || grab?.far) {
+      for (let q = 0; q < FLOW.COLS; q++) {
+        c.fillStyle = q % 2 ? '#ffffff14' : '#ffffff2b';
+        c.fillRect(q * CW, Y.lane0, CW, Y.deck - Y.lane0);
+        if (W.boards(q)) c.fillRect(q * CW, Y.lane1, CW, Y.boards - Y.lane1);
+      }
     }
   }
-  /* boards open where a chute or a chain goes through */
-  function hatches() {
-    for (let q = 0; q < FLOW.HULL; q++)
-      if (W.at(q, 5)) {
-        c.fillStyle = '#2b1a10';
-        c.fillRect(px(q) + 6, DECK - 1, U - 12, 13);
-        c.strokeStyle = '#d29450';
-        c.lineWidth = 2;
-        c.strokeRect(px(q) + 6, DECK - 1, U - 12, 13);
+  /* where the water of a line goes when the gutter ends, and out of the barrels into the lines */
+  function falls(F) {
+    if (!W.level || W.off.pump) return;
+    for (const t of W.things)
+      if (t.k === 'tank') {
+        const y = GUT[t.s] - 1;
+        if (W.at('lane', t.c - 1, t.s)) fall(t.c * CW + 1, BASE[t.s] - 64, y + 2, 6);
+        if (W.at('lane', t.c + 2, t.s)) fall((t.c + 2) * CW - 1, BASE[t.s] - 64, y + 2, 6);
+        if (t.s === 1 && (W.at('lane', t.c, 0) || W.at('lane', t.c + 1, 0))) fall(t.c * CW + (W.at('lane', t.c, 0) ? 30 : 62), Y.boards + 8, GUT[0] - 1, 7);
       }
-    if (W.at(13, 5) && W.at(14, 5)) {
-      c.fillStyle = '#2b1a10';
+    for (const [key, v] of F.fed) {
+      if (v.by !== 'water') continue;
+      const [s, q] = key.split(',').map(Number),
+        n = q + v.dir;
+      if (W.at('lane', n, s)) continue;
+      const x = v.dir > 0 ? (q + 1) * CW + 3 : q * CW - 3,
+        inside = n >= 0 && n < FLOW.COLS;
+      if (s === 1) {
+        if (!inside || W.boards(n) || W.at('floor', n, 1)) continue;
+        fall(x, GUT[1] + 1, W.at('lane', n, 0) ? GUT[0] - 1 : BASE[0] - 16, 7);
+      } else if (!inside) fall(x, GUT[0] + 1, Y.water, 7);
+      else if (!W.at('floor', n, 0)) (fall(x, GUT[0] + 1, BASE[0], 7), fall(x, Y.deck + 12, Y.water + 1, 6));
+    }
+  }
+  /* where water and harvest will go; `extra` is the piece under the finger */
+  function shadows(extra) {
+    if (extra) W.things.push(extra);
+    const F = W.solve();
+    c.setLineDash([7, 6]);
+    c.lineDashOffset = -now * 24;
+    const poly = (pts, col) => {
       c.beginPath();
-      c.ellipse(px(14) - 2, py(5) + 24, 13, 15, 0, 0, 7);
-      c.fill();
-      c.strokeStyle = '#e0a83e';
+      pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p)));
+      c.strokeStyle = '#17414dcc';
+      c.lineWidth = 5.5;
+      c.stroke();
+      c.strokeStyle = col;
       c.lineWidth = 3;
       c.stroke();
+    };
+    /* water: along the fed gutters, and down into the beds */
+    for (const t of W.things) {
+      if (!K[t.k].bed) continue;
+      const fed = F.fed.get(t.s + ',' + t.c),
+        fell = t.s === 0 && F.drip.has('0,' + t.c);
+      if (fed?.by !== 'water' && !fell) continue;
+      const x = (t.c + 0.5) * CW - 8;
+      poly([[x, GUT[fell ? 1 : t.s]], [x, BASE[t.s] - 16]], '#8be4ff');
     }
-  }
-  function pipes() {
-    for (const p of W.grid.values())
-      if (p.k === 'pump' && p.to >= 0) {
-        const x = px(p.c) + 18;
-        box(c, x, py(p.to) + 30, 8, py(p.r) - py(p.to) - 14, '#c77b3c', 2, 1.8);
-        c.fillStyle = '#f0b26b';
-        c.fillRect(x + 1.5, py(p.to) + 32, 2, py(p.r) - py(p.to) - 20);
-      }
-  }
-  function bits() {
-    for (const b of W.bits) {
-      const x = px(b.x),
-        y = py(b.y);
-      if (b.k === 'water') {
-        if (b.m === 'pipe' || b.m === 'roll') continue; // inside the pipe; in the gutter it is a stream
-        c.fillStyle = '#6fd0f5';
-        c.beginPath();
-        c.ellipse(x, y, 2.6, 3.5 + b.v * 0.7, 0, 0, 7);
-        c.fill();
-        c.fillStyle = '#ffffffb0';
-        c.fillRect(x - 1, y - 3, 1.4, 3);
-      } else {
-        const z = b.m === 'rest' ? 26 : 25,
-          bob = b.m === 'float' && !calm ? Math.sin(now * 3 + b.a) * 2 : 0;
-        const a = calm ? 0 : b.m === 'roll' && !FLOW.POTS[b.k] ? b.x * 3.4 : Math.sin(now * 2 + b.a) * 0.12;
-        icon(c, b.k, x, y + bob - (b.m === 'roll' ? 9 : b.m === 'lift' ? 6 : 0), z, a);
-      }
+    for (const [key, v] of F.fed) {
+      if (v.by !== 'water') continue;
+      const [s, q] = key.split(',').map(Number);
+      poly([[q * CW + (v.dir > 0 ? 0 : CW), GUT[s] - 5], [q * CW + (v.dir > 0 ? CW : 0), GUT[s] - 5]], '#8be4ff');
     }
-  }
-  function shadow(k, q, a) {
-    c.save();
-    c.globalAlpha = a;
-    c.translate(px(q.c), py(q.r));
-    piece(c, { d: 1, wet: 1, pick: 'radish', ...q, k });
-    c.restore();
-  }
-  function paint() {
-    c.setTransform(cam.s * cam.k, 0, 0, cam.s * cam.k, -cam.x * cam.s * cam.k, -cam.y * cam.s * cam.k);
-    world();
-    boat();
-    raft();
-    hatches();
-    pipes();
-    /* where the thing in the hand may stand */
-    if (hand && hand !== 'away') {
-      c.fillStyle = '#ffffff';
-      for (let r = 0; r < FLOW.ROWS; r++)
-        for (let q = 0; q < FLOW.COLS; q++)
-          if (FLOW.may(hand, q, r) && !W.at(q, r)) {
-            c.globalAlpha = 0.13;
-            c.beginPath();
-            c.roundRect(px(q) + 3, py(r) + 3, U - 6, U - 6, 6);
-            c.fill();
+    /* harvest: from each upper bed, and from each chain, to the end of the line */
+    const way = (from, path) => poly([from, ...path.map(p => spot(p))], '#ffb347');
+    if (W.level >= 2 || extra) {
+      const chains = W.things.filter(t => t.k === 'chain');
+      for (const t of W.things)
+        if (W.drops(t, F)) {
+          const r = W.roll(t.k, FLOW.VALUE[t.k], t.c, F, true);
+          way(spot({ c: t.c, row: 'f1' }), r.path);
+          arrow(r.to);
+        }
+      for (const ch of chains) {
+        const kinds = new Set(W.below(ch).map(r => r.k)),
+          out = W.chainOut(ch.c),
+          x = (ch.c + 0.5) * CW;
+        for (const k of kinds) {
+          if (!out) (poly([[x, Y.under + 46], [x, BASE[0] - 8]], '#ffb347'), arrow(ch.c));
+          else {
+            const r = W.roll(k, FLOW.VALUE[k], out.c, F, true);
+            poly([[x, Y.under + 46], [x, GUT[0] - 7], ...r.path.map(p => spot(p))], '#ffb347');
+            arrow(r.to);
           }
-      c.globalAlpha = 1;
-    }
-    const moving = grab?.far && grab.p && !grab.p.none ? grab.p : null;
-    for (const p of W.grid.values()) {
-      c.save();
-      c.translate(px(p.c), py(p.r));
-      if (p === moving) c.globalAlpha = 0.3;
-      piece(c, p);
-      c.restore();
-    }
-    if (ghosts)
-      for (const g of FLOW.example(ghosts)) {
-        const p = W.at(g.c, g.r);
-        if (p?.k === g.k && (!g.d || g.d === p.d)) continue;
-        c.strokeStyle = '#ffd257';
-        c.lineWidth = 2;
-        c.strokeRect(px(g.c) + 2, py(g.r) + 2, U - 4, U - 4);
-        shadow(g.k, g, 0.5 + Math.sin(now * 4) * 0.12);
+        }
       }
-    bits();
-    if (moving) {
-      const q = grab.last;
-      c.fillStyle =
-        FLOW.may(moving.k, q.c, q.r) && (!W.at(q.c, q.r) || W.at(q.c, q.r) === moving) ? '#fff6' : '#e2502f77';
-      c.fillRect(px(q.c), py(q.r), U, U);
-      shadow(moving.k, { ...moving, c: q.c, r: q.r }, 0.95);
     }
-    /* the skin of the water, before everything under the raft */
-    c.fillStyle = '#2f9db02e';
-    c.fillRect(cam.x, WATER, px(FLOW.HULL) - 18 - cam.x, cam.y + cam.h - WATER);
-    c.strokeStyle = '#d9f6ff';
-    c.lineWidth = 2;
+    c.setLineDash([]);
+    if (extra) W.things.pop();
+  }
+  function arrow(q) {
+    const x = (q + 0.5) * CW,
+      y = BASE[0] - 4 + Math.sin(now * 5) * 2;
     c.beginPath();
-    for (let x = cam.x; x < px(FLOW.HULL) - 14; x += 6) {
-      const y = WATER + (calm ? 0 : Math.sin((x + gone) / 21 + now * 2) * 1.8);
-      x === cam.x ? c.moveTo(x, y) : c.lineTo(x, y);
+    c.moveTo(x - 7, y - 9);
+    c.lineTo(x + 7, y - 9);
+    c.lineTo(x, y);
+    c.closePath();
+    c.fillStyle = '#ffb347';
+    c.fill();
+  }
+  const ghostOf = (k, col, s) => ({ id: -1, k, c: col, s, age: K[k].nights || 0, wet: true, has: {}, n: 0, inside: [] });
+  function drawThing(t, F, power, ready) {
+    const x = t.c * CW,
+      y = BASE[t.s];
+    if (K[t.k].bed) {
+      const near = d => {
+        const o = W.at('floor', t.c + d, t.s);
+        return o && K[o.k].bed;
+      };
+      bed(t, x, y, near(-1), near(1));
+      const fed = F.fed.get(t.s + ',' + t.c);
+      if (fed?.by === 'water' && !calm) drip(x + CW / 2, GUT[t.s] + 12, y - 16, t.c);
+    } else if (t.k === 'boards') drawBoards(t);
+    else if (t.k === 'tank') barrel(t, x, y, ready);
+    else if (t.k === 'gutter') trough(x, GUT[t.s], F.fed.get(t.s + ',' + t.c), t.s, !!W.at('lane', t.c - 1, t.s), !!W.at('lane', t.c + 1, t.s), t.c);
+    else if (t.k === 'crate') crateBox(t, x, y, Math.max(0, t.n - flying(t.id)), t.last);
+    else if (t.k === 'soup' || t.k === 'chowder') pot(t, x, y, Math.max(0, t.n - flying(t.id)));
+    else if (t.k === 'post') postBox(t, x, y);
+    else if (t.k === 'tree') tree(t, x, y);
+    else if (t.k === 'coop') coopBox(t, x, y);
+    else if (['churn', 'jar', 'soap', 'loom'].includes(t.k)) machineBox(t, x, y);
+    else if (t.k === 'stall') stallBox(t, x, y);
+    else if (t.k === 'hut') hutBox(t, x, y);
+    else if (t.k === 'kelp' || t.k === 'clam') rope(t, x, Y.under);
+    else if (t.k === 'chain') chain(t, x, Y.under, power);
+    else {
+      trough(x, GUT[0], F.fed.get('0,' + t.c), 0, !!W.at('lane', t.c - 1, 0), !!W.at('lane', t.c + 1, 0), t.c);
+      machine(t, x, GUT[0]);
     }
-    c.stroke();
+  }
+  const ORDER = ['tree', 'boards', 'hut', 'coop', 'post', 'stall', 'churn', 'jar', 'soap', 'loom', 'bed', 'tank', 'crate', 'soup', 'chowder', 'gutter', 'mill', 'presser', 'kelp', 'clam', 'chain'];
+  const rank = t => ORDER.indexOf(K[t.k].bed ? 'bed' : t.k);
+  function paint(dt) {
+    const s = cam.z * cam.k;
+    c.setTransform(s, 0, 0, s, -cam.x * s, -cam.top * s);
+    const F = W.solve(),
+      power = W.power(),
+      ready = W.waiting();
+    world();
+    raft(F);
+    drive();
+    wheel();
+    const moving = grab?.far && grab.t ? grab.t : null;
+    for (const t of [...W.things].sort((a, b) => rank(a) - rank(b))) {
+      c.globalAlpha = t === moving ? 0.25 : 1;
+      drawThing(t, F, power, ready);
+    }
+    c.globalAlpha = 1;
+    falls(F);
+    bells();
+    guests();
+    for (const [col, p] of Object.entries(W.piles)) {
+      const x = (+col + 0.5) * CW;
+      for (let i = 0; i < Math.min(4, p.n); i++) icon(p.k, x + ((i * 13) % 26) - 13, BASE[0] - 8 - (i > 2 ? 9 : 0), 19);
+      badge(p.n, x + 15, BASE[0] - 24);
+    }
+    wreck();
+    /* what the animals left, and the egg she hid */
+    W.finds.forEach((f, i) => {
+      const x = (f.c + 0.5) * CW + ((i % 3) - 1) * 8;
+      glow(x, BASE[0] - 10, 20, '255,246,200', 0.9);
+      icon(f.k, x, BASE[0] - 10, 22);
+    });
+    if (W.egg !== null) {
+      const x = (W.egg + 0.5) * CW + 14;
+      icon('egg', x, BASE[0] - 8, 15, 0.4);
+      if (W.animals[1] || Math.sin(now * 2.4) > 0.9) star(x + 6, BASE[0] - 16, 4 + Math.sin(now * 5) * 2);
+    }
+    /* the skin of the water, over everything that hangs below */
+    skin(cam.x, Math.min(cam.x + cam.w, WORLD + 6));
+    if (W.night) {
+      c.fillStyle = '#0c1a3a55';
+      c.fillRect(cam.x, cam.top, cam.w, cam.h);
+      const lit = Math.floor((now - W.nightAt) * 5);
+      let i = 0;
+      for (const t of W.things.filter(t => t.k === 'boards').sort((a, b) => a.c - b.c)) if (i++ < lit) lantern((t.c + 2) * CW, Y.boards + 8);
+      for (const t of W.things.filter(t => t.k === 'tank')) if (i++ < lit) lantern((t.c + 1) * CW, BASE[t.s] - 112);
+      if (i++ < lit) lantern(WORLD - 6, Y.lane0);
+      c.globalCompositeOperation = 'lighter';
+      if (lit > 1) for (const [x, y, w] of lights) glow(x, y, w, '255,170,70', 0.5 + (calm ? 0 : Math.sin(now * 5 + x) * 0.02));
+      c.globalCompositeOperation = 'source-over';
+      lights = [];
+    }
+    /* what is in the hand */
+    if (hand && hand !== 'away' && hover && !grab?.t) {
+      const t = ghostOf(hand, hover.c, hover.s),
+        no = W.why(hand, t.c, t.s);
+      shadows(no ? null : t);
+      if (!no) ((c.globalAlpha = 0.55), drawThing(t, W.solve(), power, 0), (c.globalAlpha = 1));
+    } else if (moving) {
+      const q = grab.over,
+        no = q.c === moving.c && q.s === moving.s ? '' : W.why(moving.k, q.c, q.s, moving);
+      const old = [moving.c, moving.s];
+      if (!no) [moving.c, moving.s] = [q.c, q.s];
+      shadows(null);
+      [moving.c, moving.s] = old;
+      const m = { ...moving, c: q.c, s: q.s },
+        k = K[moving.k];
+      const y = k.layer === 'under' ? Y.under : k.layer === 'boards' ? Y.boards : BASE[m.s] - 56;
+      c.fillStyle = no && !(k.bed && K[W.at('floor', q.c, q.s)?.k]?.bed) ? '#e2502f55' : '#fff5';
+      c.fillRect(q.c * CW, y, CW * (k.w || 1), 56);
+      c.save();
+      c.translate(0, -14); // above the finger
+      drawThing(m, W.solve(), power, 0);
+      c.restore();
+    } else if (hand && hand !== 'away') shadows(null);
+    for (const f of flights) {
+      if (f.wait > 0) continue;
+      const rolls = f.i > 0 && Math.abs(f.y - GUT[0] + 7) < 3,
+        b = f.bob ? Math.exp(-(now - f.bob) * 9) * Math.sin((now - f.bob) * 30) : 0;
+      if (rolls && !calm && Math.random() < 0.3) drops.push({ x: f.x + Math.random() * 8 - 4, y: f.y + 6, vx: Math.random() * 40 - 20, vy: -45, t: 0.22, r: 1.2 });
+      icon(f.k, f.x, f.y + (rolls ? b * 1.6 : 0), 25, calm ? 0 : f.x / 13 + (f.y > GUT[0] ? 0 : f.y / 60));
+    }
     for (const d of drops) {
-      c.globalAlpha = Math.min(1, d.t * 2.5);
-      if (d.k === 'star') {
-        c.fillStyle = ['#ffd257', '#fff6d8', '#ff9a5c'][Math.floor(d.x * 7) % 3];
-        c.fillRect(px(d.x) - 3, py(d.y) - 3, 6, 6);
-      } else if (d.say) {
-        c.font = '700 15px Georgia,serif';
-        c.textAlign = 'center';
-        c.lineWidth = 4;
-        c.strokeStyle = '#3a2415';
-        c.strokeText(d.say, px(d.x), py(d.y));
-        c.fillStyle = '#ffe28a';
-        c.fillText(d.say, px(d.x), py(d.y));
-      } else {
-        c.fillStyle = '#c9f0ff';
+      if (d.wait > 0) continue;
+      if (d.leaf) {
+        c.save();
+        c.translate(d.x, d.y);
+        c.rotate(d.leaf + d.t * 9);
+        c.fillStyle = d.col;
         c.beginPath();
-        c.arc(px(d.x), py(d.y), 1.8, 0, 7);
+        c.ellipse(0, 0, 4, 1.9, 0, 0, 7);
         c.fill();
-      }
+        c.restore();
+      } else disc(d.x, d.y, d.r || 2, d.col || '#c9f0ff');
+    }
+    for (const w of words) {
+      c.globalAlpha = Math.min(1, w.t * 3);
+      if (w.k) icon(w.k, w.x - 24, w.y - 5, 20);
+      if (w.s === '♥') icon('heart', w.x, w.y, w.size || 16);
+      else words_(w.s, w.x, w.y, w.size || 14, '#ffe28a');
       c.globalAlpha = 1;
     }
-  }
-  let bell = 0;
-  function hear() {
-    for (const n of W.news) {
-      if (n.e === 'coin') {
-        drops.push({ x: n.x, y: n.y, vx: 0, vy: -1.3, t: 1, say: '+' + FLOW.GOODS[n.k] });
-        tone(880, 0.12, 0.03, 'triangle');
-      } else if (n.e === 'splash' || n.e === 'drink')
-        for (let i = 0; i < 3 && drops.length < 160; i++)
-          drops.push({
-            x: n.x,
-            y: n.y + (n.e === 'drink' ? 0.6 : 0),
-            vx: Math.random() * 2 - 1,
-            vy: -1.5 - Math.random(),
-            t: 0.4,
-          });
-      else if (n.e === 'ring') ring(n.k % 15);
-      else if (n.e === 'done') (tone(523, 0.3, 0.05), tone(659, 0.4, 0.04));
-      else if (n.e === 'ripe' && now > bell) (tone(700, 0.08, 0.025, 'triangle'), (bell = now + 0.3));
+    if (flash > 0) {
+      c.fillStyle = `rgba(255,214,140,${flash * 0.3})`;
+      c.fillRect(cam.x, cam.top, cam.w, cam.h);
     }
-    W.news.length = 0;
   }
+
+  /* ---------- notes, tips, and panels ---------- */
+  let noted = 0;
+  function note(s) {
+    $('note').textContent = s;
+    $('note').style.opacity = 1;
+    noted = now + 3.4;
+  }
+  const beds = () => W.things.filter(t => K[t.k].bed);
+  const TIPS = [
+    ['Grandpa’s old raft. Tap what lies on it. What shimmers comes off at once; the rest takes three pulls.', () => W.raft !== 'wreck' || !W.lumps().length],
+    ['Bare boards. Press “Tobi: make her whole”, then sleep.', () => W.raft === 'whole'],
+    ['Your first garden. Tap a bed with a drop to water it, and tap the sun to sleep.', () => W.stats.watered >= 4],
+    ['Tap a ripe crop to sell it. “Radish” below adds a bed; drag a bed to move it.', () => W.stats.picked >= 3],
+    ['From day 8: tap the dashed ring under the raft to build the water wheel.', () => W.level >= 1],
+    ['Set a barrel, then draw gutters over your beds. Water does the rest.', () => W.level >= 1 && W.count('tank') && beds().some(t => W.solve().fed.has(t.s + ',' + t.c))],
+    ['From day 10: a Puffhen coop (under Farm). Pet her every day.', () => W.house >= 1 && W.hearts >= 1],
+    ['The morning after petting, she hides an egg. Find it, and add a churn for custard.', () => W.stats.eggs >= 1],
+    ['From day 11: ropes under the raft, and the wheel to level 2 for the lever and the chain.', () => W.level >= 2],
+    ['Upstairs: beds up there, a gutter below them, a crate at its end. Then pull the lever.', () => W.stats.fell >= 1],
+    ['It is yours now: jam, goat, stall, hut, and later the Great Wheel. The menu jumps to any day.', () => false],
+  ];
+  function tips() {
+    while (tipAt < TIPS.length - 1 && TIPS[tipAt][1]()) (tipAt++, tone(pitch(10), 0.3, 0.05), tone(pitch(12), 0.4, 0.05, 'sine', 0.1));
+    $('tip').textContent = TIPS[tipAt][0];
+  }
+  const fmt = n => Math.floor(n).toLocaleString('en-US');
+  function hud() {
+    $('coins').textContent = W.free ? '∞' : fmt(W.coins);
+    $('day').textContent = `☀ Day ${W.day} ` + '●'.repeat(1 + Math.floor((clock / DAY) * 4)).padEnd(4, '○') + '  Sleep';
+    const tobi = W.raft === 'wreck' && !W.lumps().length;
+    $('lever').textContent = tobi ? 'Tobi: make her whole' : 'Pull the lever';
+    $('lever').style.display = tobi || (W.waiting() && !W.hooked()) ? 'block' : 'none';
+  }
+  let open = null; // which panel
+  function panel(name) {
+    open = name;
+    const el = $('card');
+    $('panel').classList.toggle('open', !!name);
+    if (!name) return;
+    const btn = (id, text, extra = '') => `<button data-do="${id}" ${extra}>${text}</button>`;
+    if (name === 'coins')
+      el.innerHTML = `<h2>Your coins</h2><p>Set whatever you like.</p>
+        <div class="row"><input id="amount" type="number" inputmode="numeric" min="0" max="99999999" value="${Math.floor(W.coins)}" aria-label="Coins" />${btn('set', 'Set')}</div>
+        <div class="row">${[0, 1000, 10000, 100000].map(n => btn('coins:' + n, fmt(n))).join('')}</div>
+        <div class="row">${btn('free', 'Never runs out', `aria-pressed="${W.free}"`)}${btn('close', 'Back')}</div>`;
+    else if (name === 'wheel') {
+      const next = FLOW.WHEEL[W.level + 1],
+        part = FLOW.PARTS.find(p => !W.parts[p.k]);
+      let h = `<h2>Water wheel${W.level ? ', level ' + W.level : ''}</h2>`;
+      const later = d => (W.opened(d) ? '' : ` <small>The game offers it on day ${d}.</small>`);
+      if (W.level) h += `<p>${FLOW.WHEEL[W.level].gives}</p>`;
+      if (next) h += `<p><b>Level ${W.level + 1}:</b> ${next.gives}${later(next.day)}</p><div class="row">${btn('up', `${W.level ? 'Upgrade' : 'Build'} for ${fmt(next.price)}`)}</div>`;
+      else if (part) h += `<p><b>Great Wheel, ${part.n}:</b> ${part.gives}${later(part.day)}</p><div class="row">${btn('part', `Buy for ${fmt(part.price)}`)}</div>`;
+      else h += `<p>The Great Wheel is complete.</p>`;
+      const sw = [];
+      if (W.parts.shaft) sw.push(btn('hook', 'Lever hook: falls by itself', `aria-pressed="${W.hook}"`));
+      if (W.level >= 5) {
+        for (const [k, n] of [
+          ['pump', 'Water'],
+          ['chain', 'Chain'],
+          ['mill', 'Millstone'],
+        ])
+          sw.push(btn('run:' + k, n + (W.off[k] ? ' resting' : ' running'), `aria-pressed="${!W.off[k]}"`));
+        sw.push(btn('night', W.night ? 'Wake up' : 'Light the lamps', `aria-pressed="${!!W.night}"`));
+      }
+      el.innerHTML = h + `<div class="row">${sw.join('')}${btn('close', 'Back')}</div>`;
+    } else if (name === 'house') {
+      const next = FLOW.HOUSE[W.house + 1],
+        who = FLOW.HOUSE.slice(1, W.house + 1).map(l => l.who).join(', ');
+      el.innerHTML = `<h2>Animal house, level ${W.house}</h2><p>Living here: ${who}. Pet each one every day; the next morning they leave you something.</p>
+        ${next ? `<p><b>Level ${W.house + 1}:</b> ${next.who}${W.opened(next.day) ? '' : ` <small>The game offers it on day ${next.day}.</small>`}</p><div class="row">${btn('house', `Add for ${fmt(next.price)}`)}${btn('close', 'Back')}</div>` : `<div class="row">${btn('close', 'Back')}</div>`}`;
+    } else if (name === 'hut')
+      el.innerHTML = `<h2>A hut of your own</h2><p>What is it for? Give it a name.</p>
+        <div class="row"><input id="hutname" maxlength="18" value="${W.hutName.replace(/[<>&"]/g, '')}" aria-label="Name of the hut" />${btn('name', 'Set')}${btn('close', 'Back')}</div>`;
+    else if (name === 'menu')
+      el.innerHTML = `<h2>The works</h2>
+        <div class="row">${btn('small', 'Show me a working raft')}${btn('big', 'Show me the biggest one')}</div>
+        <small>Your coins stay. Undo brings your own raft back.</small>
+        <div class="row">Jump ahead to day ${[8, 10, 13, 24, 43, 91, 110].map(d => btn('jump:' + d, d, W.day >= d ? 'disabled' : '')).join('')}</div>
+        <div class="row">${btn('open', 'Open everything', `aria-pressed="${W.open}"`)}${btn('mute', 'Sound: ' + (muted ? 'off' : 'on'))}${btn('hold', W.hold ? 'Days: stopped' : 'Days: running', `aria-pressed="${!!W.hold}"`)}</div>
+        <div class="row">${btn('reset', 'Start over')}${btn('close', 'Back')}</div>
+        <small>Start over empties the raft and forgets everything here.</small>`;
+  }
+  function act(id, b) {
+    const [what, arg] = id.split(':');
+    if (what === 'close') return panel(null);
+    if (what === 'set') {
+      const n = Math.max(0, Math.min(99999999, Math.floor(+$('amount').value || 0)));
+      W.coins = n;
+      W.free = false;
+      note(`You have ${fmt(n)} coins.`);
+    } else if (what === 'coins') ((W.coins = +arg), (W.free = false));
+    else if (what === 'free') W.free = !W.free;
+    else if (what === 'up') {
+      const price = W.free ? 0 : FLOW.WHEEL[W.level + 1].price,
+        r = W.upgrade();
+      if (r.no) return note(r.no);
+      past.push([() => (W.level--, (W.coins += price), W.water())]);
+      [0, 4, 7, 12].forEach((n, i) => tone(392 * 2 ** (n / 12), 0.6, 0.07, 'triangle', i * 0.11));
+    } else if (what === 'part') {
+      const paid = W.free ? 0 : FLOW.PARTS.find(p => !W.parts[p.k])?.price,
+        r = W.buyPart();
+      if (r.no) return note(r.no);
+      past.push([
+        () => {
+          delete W.parts[r.part.k];
+          if (r.part.k === 'shaft') W.hook = false;
+          W.coins += paid;
+        },
+      ]);
+      [0, 4, 7, 12, 16].forEach((n, i) => tone(330 * 2 ** (n / 12), 0.8, 0.07, 'triangle', i * 0.12));
+    } else if (what === 'house') {
+      const paid = W.free ? 0 : FLOW.HOUSE[W.house + 1]?.price,
+        r = W.upgradeHouse();
+      if (r.no) return note(r.no);
+      past.push([() => (W.house--, delete W.animals[W.house + 1], (W.coins += paid))]);
+      note(`${r.who} moved in.`);
+      [0, 4, 7].forEach((n, i) => tone(392 * 2 ** (n / 12), 0.6, 0.07, 'triangle', i * 0.11));
+    } else if (what === 'name') {
+      W.hutName = $('hutname').value.replace(/[<>&"]/g, '').trim().slice(0, 18) || 'The hut';
+      panel(null);
+    } else if (what === 'open') W.open = !W.open;
+    else if (what === 'jump') {
+      if (W.raft !== 'whole') W.makeWhole();
+      W.day = +arg - 1;
+      clock = 0;
+      tipAt = Math.max(tipAt, 2);
+      panel(null);
+      night();
+    } else if (what === 'hook') W.hook = !W.hook;
+    else if (what === 'run') ((W.off[arg] = !W.off[arg]), W.water());
+    else if (what === 'night') ((W.night = !W.night), (W.nightAt = now), panel(null));
+    else if (what === 'mute') muted = !muted;
+    else if (what === 'hold') W.hold = !W.hold;
+    else if (what === 'small' || what === 'big') {
+      const tip = tipAt;
+      tipAt = what === 'big' ? TIPS.length - 1 : TIPS.length - 2;
+      const before = W.save(); // a ready raft comes with the whole boards and every crop
+      past.push([() => ((tipAt = tip), W.load({ ...before, coins: W.coins, free: W.free }))]);
+      FLOW.example(W, what === 'big');
+      flights = [];
+      hand = null;
+      if (what === 'big') cam.x = 0;
+      else harbor();
+      clampCam();
+      panel(null);
+      note(what === 'big' ? 'The hook is on: watch them fall one by one. Undo brings your raft back.' : 'Everything is ripe. Pull the lever. Undo brings your raft back.');
+    } else if (what === 'reset') {
+      if (b.dataset.sure) return reset();
+      b.dataset.sure = 1;
+      b.textContent = 'Tap again: erase everything';
+      return;
+    }
+    if (open) panel(open);
+    tray();
+    hud();
+    keep();
+  }
+  $('card').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) act(b.dataset.do, b);
+  });
+  $('panel').addEventListener('click', e => e.target === $('panel') && panel(null));
+
+  /* ---------- fingers ---------- */
+  let grab = null,
+    hover = null,
+    pans = new Map(); // fingers on the picture
+  const at = e => {
+    const b = canvas.getBoundingClientRect();
+    return { x: (e.clientX - b.left) / cam.z + cam.x, y: (e.clientY - b.top) / cam.z + cam.top };
+  };
+  /* the place a finger means, for a piece of this kind: forgiving, so that a whole floor counts */
+  function place(p, k) {
+    const col = Math.floor(p.x / CW),
+      w = K[k]?.w || 1,
+      c0 = Math.max(0, Math.min(FLOW.COLS - w, col - Math.floor((w - 1) / 2)));
+    const l = K[k]?.layer;
+    return { c: col >= 0 && col < FLOW.COLS ? c0 : col, s: l === 'under' || K[k]?.low ? 0 : p.y < Y.boards + 4 || l === 'boards' ? 1 : 0 };
+  }
+  /* what stands under the finger */
+  function under(p) {
+    const col = Math.floor(p.x / CW),
+      find = (layer, s) => (col >= 0 && col < FLOW.COLS ? W.at(layer, col, s) : null);
+    if (p.y >= Y.under) return find('under');
+    const s = p.y < Y.boards ? 1 : 0;
+    if (p.y >= Y.boards - 2 && p.y < Y.lane0 + 2) return find('boards') || find('lane', 0) || find('floor', 1);
+    const lane = p.y < (s ? Y.floor1 : Y.floor0);
+    const hit = lane ? find('lane', s) || find('floor', s) : find('floor', s) || find('lane', s);
+    if (hit) return hit;
+    /* a tree reaches up high */
+    const t = find('floor', 0);
+    return ['tree', 'coop', 'hut', 'stall'].includes(t?.k) ? t : null;
+  }
+  const onWheel = p => {
+    const [x, y] = wheelMid();
+    return Math.hypot(p.x - x, p.y - y) < 52;
+  };
+  function lay(k, q) {
+    const r = W.place(k, q.c, q.s);
+    if (r.no) return r.no;
+    grab.done.push(() => W.remove(r.t));
+    tone(300 + Math.random() * 60, 0.09, 0.1, 'triangle');
+    for (let i = 0; i < 4; i++) drops.push({ x: (r.t.c + 0.5) * CW, y: K[k].layer === 'under' ? Y.water : BASE[r.t.s], vx: Math.random() * 60 - 30, vy: -40, t: 0.3, col: '#f2dcae' });
+  }
+  function erase(p) {
+    const t = under(p);
+    if (!t) return;
+    const r = W.remove(t);
+    if (r.no) return note(r.no);
+    grab.done.push(() => W.restore(t));
+    tone(180, 0.12, 0.08, 'triangle');
+  }
+  canvas.addEventListener('pointerdown', e => {
+    ear ??= new (window.AudioContext || window.webkitAudioContext)();
+    ear.resume?.();
+    pans.set(e.pointerId, e.clientX);
+    canvas.setPointerCapture(e.pointerId);
+    if (pans.size > 1) {
+      if (grab) ((grab.two = true), (grab.t = null));
+      return;
+    }
+    const p = at(e),
+      pile = p.y > Y.floor0 && p.y < Y.under && W.piles[Math.floor(p.x / CW)];
+    grab = { id: e.pointerId, p, over: null, sx: e.clientX, sy: e.clientY, last: e.clientX, far: false, done: [], t: null };
+    if (W.raft !== 'whole' && !onWheel(p)) {
+      grab.wreck = Math.floor(p.x / CW);
+      return;
+    }
+    if (hand === 'away') return erase(p);
+    const low = p.y > Y.lane0 && p.y < Y.under;
+    if (!hand && low) {
+      /* the egg, what an animal left, and the animals themselves come before what stands there */
+      const h = W.coop();
+      if (W.egg !== null && Math.abs(p.x - (W.egg + 0.5) * CW - 14) < 22) return (grab.egg = true);
+      const i = W.finds.findIndex((f, i) => Math.abs(p.x - (f.c + 0.5) * CW - ((i % 3) - 1) * 8) < 20);
+      if (i >= 0) return (grab.find = i);
+      for (let l = 1; h && l <= Math.min(4, W.house); l++) if (p.y > BASE[0] - 34 && Math.abs(p.x - animalX(h, l)) < 26) return (grab.pet = l);
+    }
+    if (hand) {
+      const q = place(p, hand),
+        mine = W.at(K[hand].layer, q.c, q.s);
+      if (mine) grab.t = under(p) || mine;
+      else if (onWheel(p)) grab.wheel = true;
+      else {
+        const no = lay(hand, q);
+        if (no) note(no);
+        else grab.drew = q;
+      }
+    } else if (onWheel(p)) grab.wheel = true;
+    else if (pile) grab.pile = Math.floor(p.x / CW);
+    else grab.t = under(p);
+    if (grab.t) grab.over = { c: grab.t.c, s: grab.t.s };
+  });
+  canvas.addEventListener('pointermove', e => {
+    const p = at(e);
+    if (e.pointerType === 'mouse' && hand && hand !== 'away') hover = place(p, hand);
+    if (!pans.has(e.pointerId)) return;
+    const dx = e.clientX - pans.get(e.pointerId);
+    pans.set(e.pointerId, e.clientX);
+    if (pans.size > 1) {
+      cam.x -= dx / pans.size / cam.z;
+      return clampCam();
+    }
+    if (grab?.id !== e.pointerId || grab.two) return;
+    if (Math.hypot(e.clientX - grab.sx, e.clientY - grab.sy) > 10) grab.far = true;
+    grab.screen = e.clientX;
+    if (hand === 'away') return erase(p);
+    if (grab.drew) {
+      /* draw a row, with no gaps when the finger is fast */
+      const q = place(p, hand),
+        from = grab.drew;
+      if (q.s !== from.s && K[hand].layer !== 'under') return;
+      const step = K[hand].w || 1,
+        d = Math.sign(q.c - from.c);
+      for (let col = from.c + d * step; d && (q.c - col) * d >= 0; col += d * step) {
+        if (!W.why(hand, col, from.s)) lay(hand, { c: col, s: from.s });
+        grab.drew = { c: col, s: from.s };
+      }
+    } else if (grab.t && grab.far) grab.over = place(p, grab.t.k);
+    else if (!grab.t && !hand && grab.far && !grab.wheel) {
+      cam.x -= dx / cam.z;
+      clampCam();
+    }
+  });
+  const up = e => {
+    pans.delete(e.pointerId);
+    if (e.pointerType !== 'mouse') hover = null;
+    if (grab?.id !== e.pointerId) return;
+    const { t, far, over, done, p } = grab;
+    if (e.type === 'pointerup' && !grab.two) {
+      const sold = r => r && (r.sold ? (words.push({ s: '+' + r.sold, k: r.k, x: p.x, y: p.y - 20, t: 1.2 }), stow(r.k), coin()) : (tok(Math.floor(p.x / CW)), words.push({ s: 'into the ' + K[r.into.k].n.toLowerCase(), x: p.x, y: p.y - 24, t: 1.1, size: 12 })));
+      if (grab.wreck !== undefined && !far) {
+        const r = W.clear(grab.wreck);
+        if (r?.got) (words.push({ s: '+' + r.got, x: p.x, y: p.y - 24, t: 1 }), coin(), r.k === 'chest' && note('Under the moss, a chest. Sea glass, and a note in Grandpa’s hand.'));
+        else if (r?.stuck) ((shaken = { c: grab.wreck, t: now + 0.4 }), tone(150, 0.12, 0.1, 'square'));
+      } else if (grab.egg && !far) sold(W.findEgg());
+      else if (grab.find !== undefined && !far) sold(W.collect(grab.find));
+      else if (grab.pet && !far) {
+        const r = W.pet(grab.pet);
+        tone(pitch(9 + grab.pet), 0.25, 0.07);
+        if (!r.again) words.push({ s: '♥', x: p.x, y: p.y - 30, t: 1, size: 20 });
+        else note('Petted already today.');
+      } else if (grab.wheel && !far) panel('wheel');
+      else if (grab.pile !== undefined && !far) {
+        const kind = W.piles[grab.pile]?.k,
+          v = W.take(grab.pile);
+        if (v) (words.push({ s: '+' + v, k: kind, x: p.x, y: p.y - 20, t: 1.2 }), stow(kind), coin());
+      } else if (t && !far) tap(t, p);
+      else if (t && far && over) {
+        const from = { c: t.c, s: t.s };
+        const r = W.move(t, over.c, over.s);
+        if (r.no) note(r.no);
+        else if (!r.same) (done.push(() => W.move(t, from.c, from.s)), tone(320, 0.1, 0.1, 'triangle'));
+      }
+    }
+    if (done.length) (past.push(done), past.length > 30 && past.shift(), W.water());
+    grab = null;
+    tray();
+    hud();
+    keep();
+  };
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('pointerleave', e => e.pointerType === 'mouse' && (hover = null));
+  function tap(t, p) {
+    const pop = (v, k = t.last) => (words.push({ s: '+' + v, k, x: p.x, y: p.y - 20, t: 1.2 }), stow(k), coin());
+    if (K[t.k].bed || t.k === 'kelp' || t.k === 'clam') {
+      const r = W.tend(t);
+      if (r.got) (pop(r.got, t.k), K[t.k].bed && leaves((t.c + 0.5) * CW, BASE[t.s] - 26), (bump[t.id] = now));
+      else if (r.wet) {
+        tone(520, 0.1, 0.07, 'triangle');
+        for (let i = 0; i < 14; i++) drops.push({ x: (t.c + 0.5) * CW + Math.random() * 28 - 14, y: BASE[t.s] - 52 - Math.random() * 16, vy: 20, t: 0.36, r: 1.8 });
+      } else note(K[t.k].bed ? 'Watered. It grows overnight.' : 'Still growing under there.');
+    } else if (t.n !== undefined && (t.k === 'crate' || t.k === 'soup' || t.k === 'chowder')) {
+      const v = W.sell(t);
+      if (v) pop(v);
+      else note(t.k === 'crate' ? 'Empty. What rolls off the end of a gutter lands here.' : `Waiting for ${K[t.k].of.filter(q => !t.has[q]).join(' and ')}.`);
+    } else if (t.k === 'tank') {
+      if (W.level < 2) note('The lever comes with the wheel at level 2.');
+      else if (W.hooked()) note('The hook is on: ripe things fall one by one. Tap the wheel to take it off.');
+      else pull();
+    } else if (t.k === 'coop') panel('house');
+    else if (['churn', 'jar', 'soap', 'loom'].includes(t.k)) {
+      const r = W.gather(t);
+      if (r.sold) pop(r.sold);
+      else if (r.posted) (tok(t.c), note('Into the post crates.'));
+      else note(t.inside.length ? 'Ready in the morning.' : { churn: 'Eggs and milk go in, by themselves.', jar: 'Let a gutter end here: radish, potato, or fig become jam overnight.', soap: 'Slime from the snail goes in.', loom: 'Wool from the rabbit goes in.' }[t.k]);
+    } else if (t.k === 'post') note(t.inside.length ? `${t.inside.length} inside. Full crates of four leave in the morning; a lit sign pays more.` : 'End a gutter here. Four make a crate; the post boat takes it in the morning.');
+    else if (t.k === 'stall') note(t.inside.length ? 'Somebody will come by and buy.' : 'Let a gutter end here. People pass and buy, a little dearer.');
+    else if (t.k === 'hut') {
+      const v = W.sell(t);
+      if (v) pop(v);
+      else panel('hut');
+    } else if (t.k === 'gutter') note(W.solve().fed.has(t.s + ',' + t.c) ? 'Water runs away from the barrel.' : 'The water does not reach this one.');
+    else if (t.k === 'chain') note('It lifts when the lever is pulled.');
+    else if (t.k === 'tree') note('Figs fall all day, into the gutter below.');
+  }
+  function pull() {
+    for (const t of W.things) if (t.k === 'tank') t.pulled = now + 0.35;
+    tone(150, 0.1, 0.16, 'square');
+    if (!W.lever()) note('Nothing is ready to fall yet.');
+  }
+  $('lever').onclick = () => {
+    if (W.raft === 'wreck') {
+      W.raft = 'tobi';
+      note('Tobi will work tonight. Tap the sun to sleep.');
+    } else pull();
+    hud();
+    keep();
+  };
+
+  $('undo').onclick = () => {
+    const steps = past.pop();
+    if (!steps) return note('Nothing to undo.');
+    for (const f of steps.reverse()) f();
+    flights = [];
+    tray();
+    hud();
+    keep();
+    note('Undone.');
+  };
+  $('done').onclick = () => ((hand = null), (hover = null), tray());
+  $('sail').onclick = () => {
+    W.sail = !W.sail;
+    $('sail').setAttribute('aria-pressed', W.sail);
+    $('sail').textContent = W.sail ? 'Anchor' : 'Sail';
+    note(W.sail ? 'Under way: the wheel turns twice as fast.' : 'At anchor.');
+    keep();
+  };
+  $('whole').onclick = () => {
+    whole = !whole;
+    $('whole').setAttribute('aria-pressed', whole);
+    const mid = cam.x + cam.w / 2;
+    size();
+    if (!whole) ((cam.x = mid - cam.w / 2), clampCam());
+  };
+  let panning = 0;
+  for (const [id, d] of [
+    ['left', -1],
+    ['right', 1],
+  ]) {
+    $(id).addEventListener('pointerdown', () => (panning = d));
+    for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) $(id).addEventListener(ev, () => (panning = 0));
+  }
+  addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return e.key === 'Enter' && act('set');
+    if (e.key === 'ArrowLeft') cam.x -= CW * 2;
+    if (e.key === 'ArrowRight') cam.x += CW * 2;
+    if (e.key === 'Escape') ((hand = null), panel(null), tray());
+    clampCam();
+  });
+  $('coins').onclick = () => panel('coins');
+  $('menu').onclick = () => panel('menu');
+  $('day').onclick = () => night();
+  $('tip').onclick = () => ((tipAt = (tipAt + 1) % TIPS.length), ($('tip').textContent = TIPS[tipAt][0]));
+
+  /* ---------- time ---------- */
+  function night() {
+    clock = 0;
+    W.dawn();
+    hear();
+    tone(pitch(3), 0.5, 0.05);
+    hud();
+    keep();
+  }
+
+  /* ---------- keeping ---------- */
+  const NAME = 'lantern-works-3';
+  const state = () => ({ w: W.save(), tipAt, clock, muted, x: cam.x });
+  let erased = false;
+  const keep = () => {
+    if (erased) return;
+    try {
+      localStorage.setItem(NAME, JSON.stringify(state()));
+    } catch {}
+  };
+  function reset() {
+    W.load(FLOW.make().save());
+    W.night = W.hold = false;
+    past.length = 0;
+    flights = [];
+    words = [];
+    drops = [];
+    hand = null;
+    tipAt = 0;
+    clock = 0;
+    harbor();
+    if (whole) $('whole').click();
+    clampCam();
+    $('sail').setAttribute('aria-pressed', false);
+    $('sail').textContent = 'Sail';
+    panel(null);
+    tray();
+    hud();
+    tips();
+    keep();
+    note('A fresh, empty raft.');
+  }
+  function wake(s) {
+    let seen = false;
+    try {
+      s ??= JSON.parse(localStorage.getItem(NAME));
+    } catch {}
+    if (s?.w) {
+      W.load(s.w);
+      tipAt = s.tipAt || 0;
+      clock = s.clock || 0;
+      muted = !!s.muted;
+      cam.x = s.x ?? cam.x;
+      seen = s.x !== undefined;
+      $('sail').setAttribute('aria-pressed', W.sail);
+      $('sail').textContent = W.sail ? 'Anchor' : 'Sail';
+    }
+    size();
+    if (!seen) (harbor(), clampCam());
+    tray();
+    hud();
+    tips();
+    if (innerWidth < innerHeight) note('Turn the phone on its side: there is much more room.');
+  }
+
+  /* ---------- the loop ---------- */
   let was = 0,
-    late = 0,
-    kept = 0;
+    hooked = 0,
+    buyer = 0,
+    fig = 0,
+    second = 0;
   function frame(ms) {
     const dt = Math.min(0.1, (ms - was) / 1000 || 0);
     was = ms;
     now += dt;
-    for (late += dt; late > 1 / 60; late -= 1 / 60) W.step(1 / 60);
-    gone += dt * (W.sail ? 90 : 0);
-    hear();
-    for (const d of drops) ((d.t -= dt), (d.x += d.vx * dt), (d.y += d.vy * dt), d.say || (d.vy += 8 * dt));
-    for (let i = drops.length; i--; ) if (drops[i].t <= 0) drops.splice(i, 1);
-    if (WISH[step][2]()) next();
-    if (now > noted) $('note').style.opacity = 0;
-    if (now > kept) {
-      kept = now + 1;
-      const m = W.minute();
-      $('purse').textContent = `${W.coins} coins` + (m ? `, ${m} a minute` : '');
+    const power = W.power();
+    spin += calm || !W.level ? 0 : dt * 1.6 * power.speed;
+    if (W.sail) gone += dt * 20;
+    if (!open && !W.hold && !grab) {
+      clock += dt;
+      if (clock >= DAY) night();
+      for (fig += dt; fig >= DAY / FLOW.FRUIT; fig -= DAY / FLOW.FRUIT) W.fruit();
+      /* the hook: what is ripe falls one at a time, spread over what is left of the day */
+      hooked += dt;
+      const left = W.hooked() ? W.waiting() : 0;
+      if (left && hooked >= Math.max(0.5, (DAY - clock) / (left + 1))) {
+        hooked = 0;
+        for (const t of W.things) if (t.k === 'tank') t.pulled = now + 0.35;
+        W.drip();
+      }
+      if ((buyer += dt) > 3.5) ((buyer = 0), W.customer());
     }
-    paint();
+    if (panning) ((cam.x += panning * 420 * dt), clampCam());
+    if (grab?.screen !== undefined && (grab.t || grab.drew) && grab.far) {
+      /* near an edge the view follows */
+      const b = canvas.getBoundingClientRect(),
+        d = grab.screen < b.left + 44 ? -1 : grab.screen > b.right - 44 ? 1 : 0;
+      if (d) ((cam.x += d * 260 * dt), clampCam());
+    }
+    if ((second += dt) > 0.4) {
+      second = 0;
+      hud();
+      tips();
+    }
+    hear();
+    fly(dt);
+    for (const d of drops) {
+      if (d.wait > 0) d.wait -= dt;
+      else ((d.t -= dt), (d.x += (d.vx || 0) * dt), (d.y += d.vy * dt), (d.vy += 300 * dt));
+    }
+    drops = drops.filter(d => d.t > 0);
+    for (const w of words) ((w.t -= dt), (w.y -= 18 * dt));
+    words = words.filter(w => w.t > 0);
+    flash = Math.max(0, flash - dt * 1.4);
+    if (now > noted) $('note').style.opacity = 0;
+    paint(dt);
     requestAnimationFrame(frame);
   }
   new ResizeObserver(size).observe($('sea'));
-  size();
   addEventListener('pagehide', keep);
+  setInterval(keep, 4000);
   window.claude?.hot?.snapshot(state);
-  if (window.claude?.hot?.ready) window.claude.hot.ready(d => wake(d?.list ? d : null));
+  if (window.claude?.hot?.ready) window.claude.hot.ready(d => wake(d?.w ? d : null));
   else wake();
   requestAnimationFrame(frame);
+  /* for trying it out by script */
   window.works = {
     W,
     cam,
-    px,
-    py,
-    get step() {
-      return step;
+    night,
+    screen: (x, y) => {
+      const b = canvas.getBoundingClientRect();
+      return [(x - cam.x) * cam.z + b.left, (y - cam.top) * cam.z + b.top];
     },
-  }; // for trying it out by script
+    CW,
+    BASE,
+    GUT,
+    Y,
+  };
 }

@@ -1,0 +1,241 @@
+/* The rules of the toy against the case tables of docs/PLAN.md, B2a (W), B2b (H), and B2c (C). Run: node lab/flow.test.js */
+'use strict';
+const F = require('./flow.js');
+let bad = 0,
+  all = 0;
+const check = (name, ok, more = '') => {
+  all++;
+  if (!ok) (bad++, console.log('FAIL', name, more));
+};
+function raft(level, list, upTo = 19) {
+  const w = F.make();
+  w.free = true;
+  w.open = true;
+  w.raft = 'whole';
+  w.level = level;
+  for (let c = 4; c + 3 <= upTo; c += 4) w.place('boards', c, 1);
+  for (const [k, s, ...cols] of list)
+    for (const c of cols) {
+      const r = w.place(k, c, s);
+      if (r.no) throw new Error(`${k} ${c} ${s}: ${r.no}`);
+    }
+  return w;
+}
+const wet = w =>
+  w.things
+    .filter(t => F.KINDS[t.k].bed && t.wet)
+    .map(t => t.s + ':' + t.c)
+    .sort()
+    .join(' ');
+const beds = (s, ...cols) => ['radish', s, ...cols];
+const keys = (s, ...cols) =>
+  cols
+    .map(c => s + ':' + c)
+    .sort()
+    .join(' ');
+
+/* W: the beds are placed last and dry, then the water comes */
+const W = [
+  ['W1', 1, [1, 10, 11, 12], [1, 10, 11, 12, 13], keys(1, 10, 11, 12)],
+  ['W2', 1, [0, 9, 10, 11], [0, 9, 10, 11], keys(0, 9, 10, 11)],
+  ['W3', 1, [1, 11, 12], [1, 11, 12], ''],
+  ['W4', 0, [1, 10, 11], [1, 10, 11], ''],
+  ['W5', 1, [1, 7, 10, 11], [1, 7, 10, 11], keys(1, 7, 10, 11)],
+  ['W9', 0, [0, 10, 11], [0, 10, 11], keys(0, 10, 11)],
+  ['W10', 1, null, [1, 10], ''],
+];
+for (const [name, tank, gutters, [s, ...cols], want] of W) {
+  const w = raft(2, [['tank', tank, 8], ...(gutters ? [['gutter', ...gutters]] : []), beds(s, ...cols)]);
+  check(name, wet(w) === want, wet(w));
+}
+for (const [name, upTo, gutters, [s, ...cols], want] of [
+  ['W6', 11, [['gutter', 1, 10, 11], ['gutter', 0, 12, 13]], [0, 12, 13], keys(0, 12, 13)],
+  ['W7', 19, [['gutter', 1, 10, 11], ['gutter', 0, 12, 13]], [0, 12, 13], ''],
+  ['W8', 11, [['gutter', 1, 10, 11]], [0, 12], keys(0, 12)],
+]) {
+  const w = raft(2, [['tank', 1, 8], ...gutters, beds(s, ...cols)], upTo);
+  check(name, wet(w) === want, wet(w));
+}
+
+/* H: every case by the lever, and by one night without it */
+const ripen = w => w.things.forEach(t => F.KINDS[t.k].nights && (t.age = F.KINDS[t.k].nights));
+const span = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+function harvest(name, list, want) {
+  for (const by of ['lever', 'night']) {
+    const w = raft(2, [['tank', 1, 8], ...list]);
+    ripen(w);
+    by === 'lever' ? w.lever() : w.dawn();
+    const crate = w.things.filter(t => t.k === 'crate').map(t => `${t.c}:${t.n}`);
+    const piles = Object.entries(w.piles).map(([c, p]) => `${c}:${p.n}`);
+    const got = `crate ${crate.join()} pile ${piles.join()}`;
+    check(`${name} by ${by}`, got === want, got);
+  }
+}
+harvest('H1', [['radish', 1, 11, 12], ['gutter', 0, ...span(9, 12)], ['crate', 0, 13]], 'crate 13:2 pile ');
+harvest('H2', [['radish', 1, 11, 12], ['gutter', 0, ...span(9, 12)]], 'crate  pile 13:2');
+harvest('H3', [['radish', 1, 15], ['gutter', 0, ...span(9, 12)]], 'crate  pile ');
+harvest('H4', [['radish', 0, 11], ['gutter', 0, ...span(9, 12)]], 'crate  pile ');
+harvest('H7', [['radish', 1, 11], ['gutter', 0, ...span(9, 27)]], 'crate  pile 27:1');
+{
+  const w = raft(2, [['tank', 1, 8], ['radish', 1, 11], ['gutter', 0, ...span(9, 12)], ['crate', 0, 13]]);
+  ripen(w);
+  w.lever();
+  check('H10 twice is once', w.lever() === 0 && w.things.find(t => t.k === 'crate').n === 1);
+}
+
+/* C: ropes and the chain, again by the lever and by a night */
+function lift(name, list, want) {
+  for (const by of ['lever', 'night']) {
+    const w = raft(2, list);
+    ripen(w);
+    by === 'lever' ? w.lever() : w.dawn();
+    const crate = w.things
+      .filter(t => t.k === 'crate' && t.n)
+      .map(t => `${t.c}:${t.n}`);
+    const piles = Object.entries(w.piles).map(([c, p]) => `${c}:${p.n}`);
+    const got = `crate ${crate.join()} pile ${piles.join()}`;
+    check(`${name} by ${by}`, got === want, got);
+  }
+}
+lift('C1', [['kelp', 0, 5]], 'crate  pile ');
+lift('C2', [['kelp', 0, 5, 6], ['chain', 0, 7]], 'crate  pile 7:4');
+lift('C3', [['kelp', 0, 5, 6], ['chain', 0, 7], ['gutter', 0, 8, 9], ['crate', 0, 10]], 'crate 10:4 pile ');
+lift('C4', [['kelp', 0, 4, 6], ['chain', 0, 7], ['gutter', 0, 8, 9], ['crate', 0, 10]], 'crate 10:2 pile ');
+lift('C5', [['clam', 0, 8], ['chain', 0, 7], ['gutter', 0, 6, 5], ['crate', 0, 4]], 'crate 4:1 pile ');
+lift('C6', [['kelp', 0, 6], ['chain', 0, 7], ['gutter', 0, 6, 8], ['crate', 0, 5, 9]], 'crate 9:2 pile ');
+lift('C7', [['kelp', 0, 6], ['chain', 0, 7], ['gutter', 0, 8, 9, 10], ['tank', 0, 11], ['crate', 0, 6]], 'crate  pile 7:2');
+{
+  const w = raft(2, [['kelp', 0, 5, 6], ['chain', 0, 7], ['gutter', 0, 8, 9], ['crate', 0, 10]]);
+  ripen(w);
+  for (let i = 0; i < 3; i++) w.dawn();
+  check('C8', w.things.find(t => t.k === 'crate').n === 12 && w.things.filter(t => t.k === 'kelp').every(t => w.ripe(t)));
+}
+
+/* the two ready rafts stand, and run */
+for (const big of [false, true]) {
+  const w = F.make();
+  const no = F.example(w, big);
+  check('example stands ' + big, !no.length, no.join(' | '));
+  w.lever();
+  for (let i = 0; i < F.FRUIT; i++) w.fruit();
+  for (let i = 0; i < 6; i++) {
+    for (const t of w.things) if (F.KINDS[t.k].bed) w.tend(t);
+    w.dawn();
+  }
+  check('example cooks soup ' + big, w.stats.soup > 0, JSON.stringify(w.stats));
+  if (big) check('great wheel ships', w.stats.shipped > 0, JSON.stringify(w.stats));
+}
+/* money: buying and removing gives everything back; with coins that never run out nothing is paid or paid back */
+{
+  const w = F.make();
+  w.raft = 'whole';
+  const t = w.place('radish', 3, 0).t;
+  check('buy', w.coins === 480);
+  w.remove(t);
+  check('refund', w.coins === 500);
+  w.free = true;
+  w.open = true;
+  w.remove(w.place('tree', 3, 0).t);
+  check('free', w.coins === 500);
+  w.free = w.open = false;
+  check('locked', !!w.place('gutter', 1, 0).no && !!w.place('chain', 1, 0).no && !!w.place('coop', 1, 0).no);
+}
+/* from the start: the wreck, Tobi, eight beds where the game has them */
+{
+  const w = F.make();
+  check('nothing on a wreck', !!w.place('radish', 3, 0).no);
+  for (let i = 0; i < 200 && w.lumps().length; i++) w.clear(w.lumps()[0].c);
+  check('cleared', !w.lumps().length);
+  w.raft = 'tobi';
+  w.dawn();
+  check('whole', w.raft === 'whole' && w.things.length === 8 && w.things.every(t => t.s === 0 && t.c >= 20));
+}
+/* the animals: an egg only after petting; found, it goes to the churn; not found, to the nest or down a gutter (B4a) */
+{
+  const make = () => {
+    const w = F.make();
+    Object.assign(w, { raft: 'whole', open: true, free: true });
+    w.place('coop', 8, 0);
+    return w;
+  };
+  let w = make();
+  w.dawn();
+  check('no egg unpetted', w.egg === null);
+  w.pet(1);
+  w.dawn();
+  check('egg hidden', w.egg !== null);
+  w.place('churn', 16, 0);
+  check('to churn', !!w.findEgg().into);
+  w.dawn();
+  check('custard', w.things.find(t => t.k === 'churn').last === 'custard');
+  w.pet(1);
+  w.dawn();
+  w.dawn();
+  check('N1 nest', w.finds.length === 1 && w.egg === null);
+  w = make();
+  w.level = 2;
+  w.place('gutter', 14, 0);
+  w.place('crate', 15, 0);
+  w.pet(1);
+  w.dawn();
+  w.dawn();
+  check('N2 gutter to crate', w.things.find(t => t.k === 'crate').n === 1);
+  w = make();
+  w.place('jar', 3, 0);
+  w.house = 4;
+  [1, 2, 3, 4].forEach(l => w.pet(l));
+  w.dawn();
+  check('four animals', w.finds.length === 3 && w.egg !== null);
+}
+/* the post crates (BUILD.md, 3c): in full, plus 90, 135, 180, 230 by how many origins meet; a crate that is not full waits */
+{
+  const load = (parts, goods) => {
+    const w = F.make();
+    Object.assign(w, { raft: 'whole', open: true, level: 5, coins: 100000 });
+    F.PARTS.slice(0, parts).forEach(p => (w.parts[p.k] = true));
+    const t = w.place('post', 3, 0).t;
+    t.inside = goods.map(k => ({ k, v: 10 }));
+    const before = w.coins;
+    w.dawn();
+    return [w.coins - before, t.inside.length, w.limit()];
+  };
+  check('one origin', load(1, ['radish', 'radish', 'fig', 'fig'])[0] === 130);
+  check('sea not yet open', load(1, ['radish', 'radish', 'kelp', 'kelp'])[0] === 130);
+  check('two origins', load(2, ['radish', 'egg', 'fig', 'fig'])[0] === 175);
+  check('four origins', load(4, ['radish', 'egg', 'kelp', 'soup'])[0] === 270);
+  check('not full waits', load(1, ['radish'])[0] === 0 && load(1, ['radish'])[1] === 1);
+  check('limits', [1, 2, 3, 4].map(n => load(n, [])[2] / 4).join() === '4,6,8,10');
+}
+/* Undo must hit the right thing, also after a load has replaced every object */
+{
+  const w = F.make();
+  Object.assign(w, { raft: 'whole', open: true });
+  const radish = w.place('radish', 20, 0).t,
+    crate = w.place('crate', 10, 0).t;
+  w.load(w.save());
+  w.remove(crate);
+  check('removes by number', !w.things.some(t => t.k === 'crate') && w.things.length === 1);
+  check('not twice', !!w.remove(crate).no && w.things.length === 1);
+  w.load(w.save());
+  w.move(radish, 5, 0);
+  check('moves by number', w.things[0].c === 5);
+}
+/* the hook: one at a time */
+{
+  const w = F.make();
+  F.example(w, true);
+  const n = w.waiting();
+  w.drip();
+  check('hook is on', w.hooked() && n > 10);
+  check('one by one', w.waiting() === n - 1, `${n} -> ${w.waiting()}`);
+  while (w.drip());
+  check('all in the end', w.waiting() === 0);
+}
+/* the days of the plan */
+{
+  const w = F.make();
+  w.raft = 'whole';
+  check('wheel on day 8', !!w.upgrade().no && ((w.day = 8), !w.upgrade().no));
+}
+console.log(`${all - bad} of ${all} checks passed`);
+process.exit(bad ? 1 : 0);

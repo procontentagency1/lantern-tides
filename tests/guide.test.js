@@ -16,7 +16,7 @@ test(
       'at first the can and the hook; the rod and the axe come when he has them',
     );
     await click('#bBag');
-    ok((await t.page.locator('#belt [data-tool]').count()) === 2, 'the tools stand in a row above the belt');
+    ok((await t.page.locator('#belt [data-tool]').count()) === 2, 'the tools stand beside the things on the belt');
     await wait(300);
     await shot('belt');
     await click('#belt [data-tool="can"]');
@@ -53,6 +53,31 @@ test(
     });
     ok(!wrong.length, 'every place on every card is one where it really is' + (wrong.length ? ': ' + wrong : ''));
     ok(await E(() => Object.keys(DAY.ITEMS).every(k => GUIDE.found(k).length)), 'everything is found somewhere');
+
+    /* four tools, a full bag, every card: nothing is cut off, and every button is large enough for a finger */
+    const tight = await E(() => {
+      const S = DAY.state,
+        was = [S.inv, S.axe, S.energy, S.page],
+        L = [],
+        all = Object.keys(DAY.ITEMS),
+        few = () => [...document.querySelectorAll('#modal button, #belt button')].filter(e => { const q = e.getBoundingClientRect(); return q.width && Math.min(q.width, q.height) < 43.9; }).length; // prettier-ignore
+      Object.assign(S, { axe: 1, page: 1, energy: 40 });
+      for (const k of all) {
+        S.inv = Object.fromEntries([...all.filter(q => q !== k).slice(0, 15), k].map(q => [q, 1]));
+        DAY.bag();
+        document.querySelector(`[data-a="pick ${k}"]`).click();
+        const B = $('mBody');
+        if (B.scrollHeight > B.clientHeight || B.scrollWidth > B.clientWidth || few()) L.push(k);
+      }
+      closeModal();
+      BAG.show();
+      if (few()) L.push('belt');
+      BAG.show(false);
+      [S.inv, S.axe, S.energy, S.page] = was;
+      DAY.bag();
+      return L;
+    });
+    if (process.argv[2] !== 'portrait') ok(!tight.length, 'nothing on the bag page is cut off or too small' + (tight.length ? ': ' + tight : '')); // prettier-ignore
 
     await click('[data-a="pick clam"]');
     await click('#mBody .chip');

@@ -865,7 +865,7 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 
 *(Ardy, 25 Desember 2026: memilih seluruh tahap sekaligus, "yang full dan relatif aman juga", dikerjakan Opus effort low di percakapan Claude Code sendiri. Ini menggantikan jeda sesudah B1 dan Sonnet, **hanya untuk tahap B**.)*
 
-**Sebelum mulai:** A0 sampai A5 sudah ada di `main` ([ROADMAP.md](ROADMAP.md) 4). Kalau belum, berhenti dan katakan itu. Buat cabang `tahap-b` dari `main` terbaru. Baca [AGENTS.md](../AGENTS.md), [HANDOFF.md](../HANDOFF.md), lembar ini sampai habis, lalu [CODE.md](CODE.md) bagian rakit, simpanan, dan panggung, serta [ART.md](ART.md) sebelum melukis.
+**Sebelum mulai:** A0 sampai A5 sudah ada di `main` ([ROADMAP.md](ROADMAP.md) 4), dan bagian "Menaruh, menata, dan meningkatkan" di bawah tidak lagi bertanda 🟡. Kalau belum, berhenti dan katakan itu. Buat cabang `tahap-b` dari `main` terbaru. Baca [AGENTS.md](../AGENTS.md), [HANDOFF.md](../HANDOFF.md), lembar ini sampai habis, lalu [CODE.md](CODE.md) bagian rakit, simpanan, dan panggung, serta [ART.md](ART.md) sebelum melukis.
 
 1. **Urutan tetap, satu per satu:** B1a, B1b, B2a, B2b, B2c, B3, B4a, B4b. Tiap rilis satu commit atau lebih, dan commit penutupnya berjudul kode rilisnya, misalnya `B1a: single beds that can be moved`. Push ke `tahap-b` tiap rilis selesai, supaya tidak ada yang hilang kalau percakapannya terputus.
 2. **Rilis berikutnya baru dimulai kalau yang sekarang utuh:** tabel kasusnya lulus, `node tests/run.js changed` lulus, dan gambarnya dilihat sendiri di HP, HP kecil, dan PC, siang dan malam. Sesudah B1b, B2c, dan B4b: seluruh tes. Tabel W, H, dan C ditulis sebagai tes **sebelum** kodenya, begitu juga contoh simpanan di B4a.
@@ -943,6 +943,23 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 - Kalau sesak: kurangi dulu hiasan bawaan rakit dan tiangnya, lalu tinggi daun. **Jumlah bak tidak dipotong tanpa Ardy.**
 
 **4. Belajar talang.** Tidak ada pelajaran. **Tobi memasang talang pertama sendiri**, dari tong ke satu bak, dan airnya langsung mengalir. Dua talang sisanya ada di laci yang terbuka. Pemain meniru yang sudah terlihat. Kalau ia menaruhnya terpisah, talang itu tampak kering dan ujung yang basah berdenyut sekali di tempat sambungannya. Baru kalau dua pagi berlalu dan talangnya masih kering, satu kalimat muncul saat ia menyentuhnya.
+
+#### Menaruh, menata, dan meningkatkan: harus terlihat tanpa dijelaskan 🟡
+
+*(Dari Ardy sesudah mencoba mainan rakit, 25 Desember 2026: "jujur aga bingung bro cara naruh nata dsb waktu main". **Sementara:** cara barunya dicoba dulu di `lab/flow.html`. Kalau Ardy menyukainya, bagian ini diganti dengan cara itu persis. **Selama tanda 🟡 masih ada, tahap B belum boleh dimulai.**)*
+
+**Lembar ini diperiksa untuk masalah yang sama:**
+
+| | Yang kurang di lembar | Usul sementara |
+|---|---|---|
+| P1 | Tertulis cara menggeser bak yang sudah berdiri, tetapi tidak cara mengeluarkan benda dari laci. Di Decorate sekarang kartunya diketuk, lalu bendanya muncul sendiri | **Seret dari kartunya langsung ke rakit.** Ketuk kartu, lalu ketuk tempatnya, juga berlaku. Untuk jari yang ragu, kartunya terangkat sedikit saat disentuh |
+| P2 | Yang ditunjukkan hanya tempat yang **salah** (bayangan merah), dan baru sesudah dicoba | Begitu benda dipegang, **semua tempat yang boleh menyala hijau**, dengan tanda isi, bukan warnanya saja. Talang, bak, papan, dan tali punya tempat berbeda, dan itu langsung terlihat |
+| P3 | Kincir 1, Kincir 2, dan gubuk hanya dibeli lewat Tobi. Di rakit tidak ada yang memberi tahu bahwa kincir bisa ditingkatkan | Tombol **Upgrade** selalu terlihat di laci Build: gambar sekarang dan sesudahnya, satu kalimat apa yang didapat, harga, dan yang masih kurang. Tobi tetap yang mengerjakannya dan tetap boleh didatangi |
+| P4 | Memasang sebaris dengan menahan lalu menggeser "di kartu bak" tidak jelas dan tidak akan ditemukan sendiri | Sesudah satu benda ditaruh, benda yang sama tetap terpegang selama persediaan ada, dan tempat hijaunya tetap menyala. **Done** atau ketuk kartunya lagi untuk melepas |
+
+**Cermin Stardew:** di sana benda yang dipegang langsung memperlihatkan kotak hijau atau merah di tanah, dan bangunan ditingkatkan dari satu menu tukang kayu. Di P1 dan P2 kita harus setara dulu. Yang bisa melebihi: semua tempat yang boleh terlihat sekaligus, dan ke mana air akan mengalir terlihat sebelum dilepas.
+
+**Syarat lulus tambahan untuk B1a, B2a, dan B4b:** orang yang belum pernah melihatnya menaruh satu benda, memindahkannya, dan menemukan cara meningkatkan kincir, tanpa satu kata pun dari kita.
 
 #### Yang tidak boleh berubah
 

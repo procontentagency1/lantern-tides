@@ -38,6 +38,16 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 **Yang sering dikira lama, padahal tetap berlaku:** Refit dengan pilihan A atau B, ruangan custom dengan lima tambahannya, Kincir dengan tenaga yang dibagi, dan lima toko.
 
+## 25 Desember 2026: mainan percobaan `lab/flow.html`
+
+Keputusan model saat membangun ulang mainan atas permintaan Ardy. Hanya berlaku di mainan, bukan di game.
+
+| Keputusan | Kenapa |
+|---|---|
+| Mulai dari rakit berisi puing, hari mengikuti kalender, tetapi bisa dilompati atau dibuka semua dari Menu | Ardy ingin merasakan alurnya dari kosong, tanpa harus menunggu 110 hari |
+| Satu hari 16 detik, tanaman tumbuh lagi sendiri, koin bisa diatur | Supaya serunya terasa dalam hitungan menit |
+| Harga kambing, siput, kelinci, barangnya, panci, dan tanaman gandum serta bunga matahari adalah angka mainan | Belum ada di rencana |
+
 ## 23 Desember 2026
 
 | Keputusan | Alasan |

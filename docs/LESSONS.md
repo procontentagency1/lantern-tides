@@ -178,6 +178,7 @@ Yang bertentangan dengan nilai game ini, seperti alkohol dan judi, tidak pernah 
 | K20 | Skor "tidak kewalahan" rendah, lalu saya langsung memangkas banyak sistem sebelum menjelaskannya. Ardy menghentikannya | Mengira kewalahan datang dari banyaknya isi, dan mengira "boleh membongkar" berarti "potong saja" | Kewalahan datang dari yang **bersamaan**. Atur waktunya, satukan caranya, gabungkan yang tugasnya sama. Yang mau dibuang dijelaskan dulu: apa, kenapa, dan apa ruginya |
 | K21 | Mesin termahal hanya menambah 19% dan balik modal sesudah 375 hari | Batas untuk menjaga awal game dipakai juga di akhir game. Angkanya lolos hitungan, tetapi rasanya mengecewakan | Untuk tiap benda mahal tanyakan dulu: besok pagi, apakah pemain merasa lebih kaya? |
 | K22 | Mainan percobaan dibangun ulang: aturannya benar, 62 tes lolos, tetapi jauh lebih jelek dari yang lama. Pemeriksa kita pun tidak membandingkannya | Yang diperiksa hanya aturan dan tombolnya | Gambar lama dan baru dijejerkan dulu, sebelum tes dibaca. Kalau lebih jelek, tidak lulus |
+| K23 | Ardy bingung cara menaruh, menata, dan meningkatkan di mainan rakit, padahal pemeriksanya sudah meluluskannya | Pemeriksa sudah hafal caranya. Yang diuji "apakah bisa", bukan "apakah ditemukan sendiri" | Untuk tiap hal yang bisa dilakukan, tanyakan: apa di layar yang mengatakannya **sebelum** disentuh? Tempat yang boleh harus menyala, dan peningkatan punya tombol yang selalu terlihat |
 
 ## 4. Sebelum mengusulkan ide baru
 
