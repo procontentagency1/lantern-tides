@@ -936,5 +936,184 @@ for (const { id, steps } of F.RAFTS) {
   y.load(old);
   check('N1s an old save', y.craftOf('net').lvl === 0 && y.scoop(false) === 'bream');
 }
+/* ---------- N3: feeding by hand, compost, and the trough ---------- */
+{
+  const animals = (house = 2, lvl = 3) => {
+      const w = F.make();
+      Object.assign(w, { raft: 'whole', level: 2, day: 20, coins: 5000, bag: {}, mats: { w: 20, l: 5, c: 5 } });
+      w.free = w.open = true;
+      check('N3 coop', !w.place('coop', 0, 0).no);
+      w.house = house;
+      if (lvl) check('N3 trough', !w.place('trough', 10, 0).no);
+      w.free = w.open = false;
+      if (lvl) w.craftOf('trough').lvl = lvl;
+      return w;
+    },
+    trough = w => w.things.find(t => t.k === 'trough'),
+    set = (w, L) => {
+      w.free = w.open = true;
+      for (const q of L) check('N3 set ' + q, !w.place(...q).no, w.why(...q));
+      w.free = w.open = false;
+    },
+    fill = (w, n, k = 'wheat') => ((w.bag[k] = { n, v: n * F.VALUE[k] }), w.give(trough(w)));
+  let w = animals();
+  check('N3a three go in, a fourth does not', fill(w, 4) === 3 && w.bag.wheat.n === 1);
+  w.pet(1);
+  w.pet(2);
+  w.dawn();
+  check('N3a three sacks in the morning', trough(w).sacks === 3 && !trough(w).inside.length);
+  check('N3a into the bag', w.takeSacks(trough(w)) === 3 && w.bag.compost.n === 3 && w.bag.compost.v === 60 && !trough(w).sacks);
+  w = animals();
+  fill(w, 3);
+  w.pet(1);
+  w.dawn();
+  check('N3b one animal eats two', trough(w).sacks === 2 && trough(w).inside.length === 1);
+  w = animals();
+  fill(w, 3);
+  w.dawn();
+  check('N3b nobody petted, nobody eats', !trough(w).sacks && trough(w).inside.length === 3);
+  /* the sacks go on by themselves, where water runs away from the trough */
+  w = animals();
+  set(w, [['tank', 14, 0], ['gutter', 13, 0], ['gutter', 12, 0]]);
+  fill(w, 3);
+  w.pet(1);
+  w.pet(2);
+  w.dawn();
+  check('N3c water that runs towards the trough takes nothing away', trough(w).sacks === 3);
+  /* a barrel upstairs, its line over the trough, falling into the gutter behind it */
+  const beyond = end => {
+    const w = animals();
+    set(w, [['boards', 8, 1], ['tank', 8, 1], ['gutter', 10, 1], ['gutter', 11, 1], ...[12, 13, 14].map(c => ['gutter', c, 0]), ['radish', 12, 0], ['radish', 13, 0]]);
+    if (end) set(w, [['crate', 15, 0]]);
+    fill(w, 3);
+    w.pet(1);
+    w.pet(2);
+    w.dawn();
+    return w;
+  };
+  w = beyond(true);
+  const bed = (w, c, s = 0) => w.at('floor', c, s);
+  check('N3c the first two beds', bed(w, 12).rich && bed(w, 13).rich && !trough(w).sacks);
+  check('N3c the third goes to the end', bed(w, 15).mix.compost.n === 1);
+  w = beyond(false);
+  check('N3c with nothing at the end it waits', trough(w).sacks === 1 && !Object.keys(w.piles).length);
+  w.craftOf('trough').lvl = 2;
+  trough(w).sacks = 1;
+  bed(w, 12).rich = false;
+  w.dawn();
+  check('N3c not before level 3', trough(w).sacks === 1 && !bed(w, 12).rich);
+  /* a double harvest, once */
+  w = beyond(true);
+  Object.assign(bed(w, 12), { age: 1 });
+  w.bag = {};
+  check('N3d two by hand', w.tend(bed(w, 12)).n === 2 && w.bag.radish.n === 2 && !bed(w, 12).rich);
+  w = animals(0, 0);
+  w.things = [];
+  set(w, [['boards', 10, 1], ['tank', 10, 1], ['gutter', 12, 1], ['radish', 12, 1], ['gutter', 11, 0], ['gutter', 12, 0], ['crate', 13, 0]]);
+  Object.assign(bed(w, 12, 1), { age: 1, rich: true });
+  check('N3d two by the lever', w.lever() === 2 && bed(w, 13).n === 2 && !bed(w, 12, 1).rich);
+  Object.assign(bed(w, 12, 1), { age: 1, bare: false });
+  check('N3d and one the next time', w.lever() === 1);
+  /* by hand into any bed */
+  w.bag = { compost: { n: 2, v: 40 } };
+  Object.assign(bed(w, 12, 1), { bare: false, wet: true, age: 0 });
+  check('N3d by hand, also upstairs', w.tend(bed(w, 12, 1)).spread && bed(w, 12, 1).rich && w.bag.compost.n === 1);
+  check('N3d one sack a bed', !w.spread(bed(w, 12, 1)) && w.bag.compost.n === 1);
+  w.remove(bed(w, 12, 1));
+  check('N3d a bed that goes gives it back', w.bag.compost.n === 2);
+  /* by hand first */
+  w = animals(1, 0);
+  check('N3e not offered', !w.craftOf('trough').open && !!w.first('trough', w.next('trough')));
+  w.day = 100;
+  check('N3e not on day 100 either', !!w.first('trough', w.next('trough')) && !!w.why('trough', 12, 0));
+  w.bag = { radish: { n: 9, v: 270 }, wheat: { n: 1, v: 14 } };
+  check('N3f only who was petted', !w.feed(1).ate && w.bag.wheat.n === 1);
+  w.pet(1);
+  check('N3f the cheapest first', w.feed(1).ate === 'wheat' && !w.bag.wheat);
+  check('N3f once a day', !w.feed(1).ate && w.bag.radish.n === 9);
+  w.dawn();
+  check('N3f one sack in the morning', w.finds.filter(f => f.k === 'compost').length === 1);
+  w.collect(w.finds.findIndex(f => f.k === 'compost'));
+  check('N3f into the bag', w.bag.compost.n === 1);
+  w.pet(1);
+  w.feed(1);
+  check('N3f two days: not yet', !w.craftOf('trough').open);
+  w.dawn();
+  w.pet(1);
+  const coins = w.coins;
+  w.feed(1);
+  check('N3f three days', w.craftOf('trough').open && w.coins === coins && !w.first('trough', w.next('trough')));
+  const again = F.make();
+  again.load(w.save());
+  check('N3f and it stays open', again.craftOf('trough').open && !again.first('trough', again.next('trough')) && again.meals[1] === 1);
+  /* two on one day: the second in the morning */
+  w = animals(1, 0);
+  for (let d = 0; d < 3; d++) {
+    if (d) w.dawn();
+    w.bag = { radish: { n: 3, v: 90 } };
+    w.pet(1);
+    w.scoop(false);
+    w.feed(1);
+  }
+  check('N3f one idea at a time', w.craftOf('net').open && !w.craftOf('trough').open);
+  w.dawn();
+  check('N3f the other one tomorrow', w.craftOf('trough').open);
+  /* fed by hand, then the trough */
+  w = animals(1);
+  w.pet(1);
+  w.bag = { radish: { n: 1, v: 30 } };
+  w.feed(1);
+  fill(w, 3);
+  w.dawn();
+  check('N3g one more that night', trough(w).inside.length === 2 && trough(w).sacks === 1);
+  /* what they give stays the same */
+  const gifts = feed => {
+    const w = animals(4);
+    if (feed) fill(w, 3);
+    for (let l = 1; l < 5; l++) w.pet(l);
+    w.dawn();
+    return w.finds.map(f => f.k).join() + w.egg;
+  };
+  check('N3h the same gifts', gifts(false) === gifts(true), gifts(true));
+  /* levels */
+  for (const lvl of [1, 2]) {
+    w = animals(1, lvl);
+    set(w, [['tank', 5 + 9, 0], ['gutter', 13, 0], ['gutter', 12, 0], ['crate', 9, 0]]);
+    const F0 = w.solve(),
+      r = w.roll('wheat', 14, 13, F0);
+    check('Nd level ' + lvl + ' lets it pass', r.take?.k === 'crate' && r.to === 9, JSON.stringify(r.to));
+    check('Nd out of the bag', fill(w, 5) === (lvl === 1 ? 1 : 3));
+  }
+  w.craftOf('trough').lvl = 3;
+  check('Ne what is in it stays', trough(w).inside.length === 3 && w.roll('wheat', 14, 13, w.solve()).take?.k === 'crate');
+  trough(w).inside.pop();
+  check('Ne level 3 catches', w.roll('wheat', 14, 13, w.solve()).take === trough(w) && w.roll('flour', 40, 13, w.solve()).take?.k === 'crate');
+  w = animals(1, 1);
+  w.craftOf('trough').used = [18, 19];
+  check('Nf one more day', w.first('trough', w.next('trough')) === 'Use it on 1 more day.' && !!w.ask('trough').no);
+  /* the third machine */
+  w = animals(1);
+  set(w, [['net', 4, 0]]);
+  w.craftOf('net').lvl = 3;
+  w.pass(1);
+  const was = JSON.stringify(w.save()),
+    net = w.things.find(t => t.k === 'net');
+  check('N1e a third has no room', w.why('net', 14, 0) !== '' && JSON.stringify(w.save()) === was);
+  check('N1e one rests, with what is in it', !w.rest(net, () => w.place('trough', 14, 0)).no && w.shed[0] === net && net.inside.length === 1 && w.standing().length === 2 && w.coins === 4100);
+  const stands = () => w.things.map(t => t.id).sort().join(),
+    before = stands() + w.coins;
+  check('N1e nothing happens when it does not fit', !!w.rest(trough(w), () => w.place('net', 26, 0)).no && stands() + w.coins === before);
+  /* the ready rafts */
+  for (const id of ['grower', 'grower-angler']) {
+    const w = F.make();
+    check('N3 raft ' + id, !F.example(w, id).length);
+    w.lever();
+    for (let l = 1; l < 5; l++) w.pet(l);
+    w.dawn();
+    check('N3 the circle closes ' + id, w.things.filter(t => t.rich).length >= 3 && !Object.keys(w.piles).length);
+  }
+  const all4 = ['grower', 'angler', 'grower-angler'].map(id => F.income(id));
+  check('Na so far', Math.max(...all4) / Math.min(...all4) <= 1.2, all4.join());
+}
 console.log(`${all - bad} of ${all} checks passed`);
 process.exit(bad ? 1 : 0);
