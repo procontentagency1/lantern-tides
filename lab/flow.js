@@ -147,6 +147,7 @@ const FLOW = (() => {
       mats: {}, // materials, by the letters of MATS
       gift: {}, // pieces that came with the wheel and are not set yet
       order: null, // Tobi's one job: { k, to, c, paid, need, done }. Done: he worked last night, and the tarp still hangs over it
+      best: null, // the pull of the lever that brought most: { v, day }
       hutName: 'The hut',
       layouts: [null, null, null], // arrangements he kept: { n: name, L: [[kind, column, floor], …] }
       shed: [], // pieces that are his but stand nowhere now, whole, with their age and what is in them
@@ -551,11 +552,15 @@ const FLOW = (() => {
       q.n++;
       q.v += v;
     }
+    let tally = null; // while the lever is pulled: { n, v, pots }, what came down and what it is worth where it ends
+    const count1 = v => tally && (tally.n++, (tally.v += v));
     /* put a thing where its way ends */
     function deliver(r, flight) {
       if (r.take && !wants(r.take, r.k)) r.take = null; // filled up by the one before
       const t = r.take;
       flight.to = r.to;
+      if (!t || !KINDS[t.k].of) count1(r.v);
+      else if (tally) tally.pots.set(t, { ...tally.pots.get(t), [r.k]: (tally.pots.get(t)?.[r.k] || 0) + 1 });
       if (!t && r.hold) return (put(W.pantry, r.k, r.v), (flight.into = 'shelf'), say(flight));
       if (!t) return (pile(r.to, r.k, r.v), say(flight));
       flight.into = t.id;
@@ -585,6 +590,7 @@ const FLOW = (() => {
           row = low ? 'h0' : 'f0',
           flight = { e: 'fly', k, path: [{ c: p.c, row }, { c: beside ? beside.c : low ? SHELF : p.c, row }], cooked: true, pot: p.id };
         p.dish = k;
+        count1(VALUE[k]);
         if (!W.dishes[k] && !W.guest && !W.stage) ((W.dishes[k] = true), (flight.fresh = true));
         if (beside && beside.k !== 'crate') (beside.inside.push({ k, v: VALUE[k] }), (flight.into = beside.id));
         else {
@@ -775,6 +781,7 @@ const FLOW = (() => {
               const start = [{ c: r.c, row: 'u' }, { c: ch.c, row: 'u' }, ...(out ? [{ c: ch.c, row: 'g0' }] : [])];
               if (!out) {
                 pile(ch.c, r.k, VALUE[r.k]);
+                count1(VALUE[r.k]);
                 say({ e: 'fly', k: r.k, path: [...start, { c: ch.c, row: 'f0' }], to: ch.c });
               } else {
                 const res = roll(r.k, VALUE[r.k], out.c, F);
@@ -800,11 +807,27 @@ const FLOW = (() => {
       }
       return n;
     }
-    /* one pull: first what comes from below, then what comes from above */
-    function lever() {
+    /* one pull: first what comes from below, then what comes from above. What was forgotten falls at night by itself, and that is nobody's pull */
+    function lever(night) {
       if (W.level < 2) return 0;
       const F = solve();
-      return liftRopes(F) + fallHarvest(F);
+      if (night) return liftRopes(F) + fallHarvest(F);
+      const before = W.stats.pulls;
+      tally = { n: 0, v: 0, pots: new Map() };
+      const fell = liftRopes(F) + fallHarvest(F);
+      /* what came into a pot and still waits there counts as itself; what waited before does not */
+      for (const [p, came] of tally.pots) for (const [k, q] of Object.entries(came)) for (let i = Math.min(q, p.has[k]); i > 0; i--) count1(VALUE[k]);
+      const { n, v } = tally;
+      tally = null;
+      W.pulled = null;
+      if (!fell) return 0;
+      W.stats.pulls = (W.stats.pulls || 0) + 1;
+      /* only on his own raft, and not while coins never run out */
+      const own = !W.guest && !W.stage && !W.free,
+        more = own && v > (W.best?.v || 0);
+      W.pulled = { n, v, kind: !more ? '' : W.best ? 'best' : before ? '' : 'first' };
+      if (more) W.best = { v, day: W.day };
+      return fell;
     }
     /* with the hook on, the next one only: from below first, else from above */
     function drip() {
@@ -1090,7 +1113,7 @@ const FLOW = (() => {
       W.energy = late ? Math.round(ENERGY * 0.75) : ENERGY;
       keeper();
       ship();
-      const n = lever();
+      const n = lever(true);
       morning();
       const F = solve();
       for (const t of W.things) {
@@ -1242,7 +1265,7 @@ const FLOW = (() => {
       return { need, supply, share, speed: share * (W.sail ? 2 : 1) };
     }
 
-    const KEEP = ['coins', 'free', 'level', 'parts', 'hook', 'sail', 'off', 'day', 'things', 'piles', 'seq', 'figs', 'stats', 'open', 'raft', 'cleared', 'tugs', 'house', 'animals', 'hearts', 'egg', 'finds', 'hutName', 'shop', 'want', 'mats', 'gift', 'order', 'bag', 'chest', 'energy', 'pantry', 'dishes', 'guest', 'layouts', 'shed'];
+    const KEEP = ['coins', 'free', 'level', 'parts', 'hook', 'sail', 'off', 'day', 'things', 'piles', 'seq', 'figs', 'stats', 'open', 'raft', 'cleared', 'tugs', 'house', 'animals', 'hearts', 'egg', 'finds', 'hutName', 'shop', 'want', 'mats', 'gift', 'order', 'bag', 'chest', 'energy', 'pantry', 'dishes', 'guest', 'layouts', 'shed', 'best'];
     const save = () => JSON.parse(JSON.stringify(Object.fromEntries(KEEP.map(k => [k, W[k]]))));
     const load = s => {
       for (const k of KEEP) if (s[k] !== undefined) W[k] = JSON.parse(JSON.stringify(s[k]));
@@ -1254,6 +1277,8 @@ const FLOW = (() => {
       if (s.guest === undefined) W.guest = false;
       if (!s.layouts) W.layouts = [null, null, null]; // kept before there were arrangements
       if (!s.shed) W.shed = [];
+      if (!s.best) W.best = null;
+      if (s.best === undefined && W.stats.fell) W.stats.pulls ??= 1; // kept before pulls were counted: his first is long past
       if (s.shop === undefined) W.shop = count('stall') ? 2 : 0; // kept before the stall had levels
       W.events = [];
     };
