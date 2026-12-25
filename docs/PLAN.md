@@ -1379,7 +1379,7 @@ Setelah 2a++, sebelum 2b. Pemain hampir tidak melihat bedanya.
 
 **Gambar titiannya sudah jadi dan dipakai apa adanya**, tidak dilukis ulang; yang dibangun hanya ketukannya. Bahan contohnya ada di patch yang sama dengan A4. Di contoh, titian baru sudah dicoba dengan satu ketukan dan bekerja; pembagian dengan kemudi **belum** dibuat.
 
-### A6. Upgrade tanpa menunggu hari ✅ dibangun, menunggu diperiksa
+### A6. Upgrade tanpa menunggu hari ✅ live (lolos periksa 25 Desember 2026)
 
 *(Ardy, 25 Desember 2026, menyetujui: hari hanya mengundang, tidak pernah mengunci upgrade. Rilis kecil, menyusul tahap A. **Seluruhnya logika dan tes, dibuat Sonnet.** Tidak ada gambar atau tombol baru.)*
 

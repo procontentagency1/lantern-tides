@@ -73,6 +73,7 @@ test(
       BEACON.guild();
     });
     ok(/writes you a card. 2\/3/.test(await E(() => $('mBody').textContent)) && !(await E(() => !!$('mBody').querySelector('[data-a="tab path"]'))), 'the Guild says how far the card is'); // prettier-ignore
+    ok(/your card 2\/3/.test(await E(() => $('mBody').querySelector('h2').textContent)), 'and the heading says it, where it is seen'); // prettier-ignore
     await shot('two-of-three');
     await click('#modal [data-a="put garden-2"]');
     ok(await E(() => BEACON.mayChoose() && !!$('mBody').querySelector('[data-a="tab path"]') && !/writes you a card/.test($('mBody').textContent)), 'the third place filled: the card at once'); // prettier-ignore

@@ -104,7 +104,7 @@ const BEACON = (() => {
         if (!DAY.chosen('guild tab')) DAY.choose('guild tab', first);
         const at = DAY.tab('guild', T);
         const card = path() || mayChoose() ? '' : `<p>Three places filled, and the Guild writes you a card. <b>${filled()}/${PATH_PLACES}</b></p>`; // prettier-ignore
-        return `<h2>Beacon Guild · ${lit() ? 'every light has its page' : `${pages()} of ${PAGES_NEEDED} pages`}</h2>${DAY.tabs('guild', T)}${at === 'path' ? paths() : page(at, true) + card}`; // prettier-ignore
+        return `<h2>Beacon Guild · ${lit() ? 'every light has its page' : `${pages()} of ${PAGES_NEEDED} pages`}${card && ` · your card ${filled()}/${PATH_PLACES}`}</h2>${DAY.tabs('guild', T)}${at === 'path' ? paths() : page(at, true) + card}`; // prettier-ignore
       },
       (v, k) => {
         if (v === 'put') put(...k.split('-').map((q, i) => (i ? +q : q)));
