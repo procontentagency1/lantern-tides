@@ -1088,6 +1088,84 @@ def _(L):
         L.stroke(f'M9 {y - 3}Q12 {y - 4} 11 {y - 1.400}', m, 0.1, 0.8, 0.8)
 
 
+# ---------- the long table of a Cook, in three levels, measured from the middle of its three places: chairs behind, then the guests, then the table ----------
+def chair(L, x):
+    """seen from the front, over the edge of the table: two posts and a slat"""
+    L.shade(oval(x, 0, 12, 1.8), 1.2, 0.35)
+    for s in (-1, 1):
+        plank(L, x + s * 10 - 1.7, -48, 3.4, 49, 'walnut', 0.44, line=0.65)
+        L.shape(oval(x + s * 10, -48.6, 2.3, 1.9), 'oak_light', 0.62, form='dome', line=0.45)
+    plank(L, x - 9, -45, 18, 5, 'oak', 0.54, line=0.6)
+    plank(L, x - 9, -36, 18, 4, 'oak', 0.48, line=0.6)
+    L.shape(f'M{x - 12} -19H{x + 12}L{x + 10} -15.5H{x - 10}Z', 'oak', 0.56, line=0.6)
+
+
+def checks(L, x0, x1, y0, drop, seed_edge=6):
+    """a cloth in red and white squares, hanging in soft points"""
+    n = max(2, round((x1 - x0) / 13))
+    w = (x1 - x0) / n
+    d = f'M{x0} {y0}H{x1}V{y0 + drop}' + ''.join(f'Q{x1 - (i + 0.5) * w} {y0 + drop + 5} {x1 - (i + 1) * w} {y0 + drop}' for i in range(n)) + 'Z'
+    L.shape(d, 'linen', 0.8, line=0.75)
+    k = L.mask(d)
+    q = 6.5
+    i = 0
+    x = x0
+    while x < x1:
+        L.shape(rect(x, y0, q, drop + 6), 'red_cloth', 0.56, line=0, a=0.62, clip=k)
+        x += q * 2
+    for j in range(int(drop / q) + 1):
+        if j % 2 == 0:
+            L.shape(rect(x0, y0 + j * q * 0.8, x1 - x0, q * 0.8), 'red_cloth', 0.56, line=0, a=0.62, clip=k)
+    L.shade(rect(x0 - 2, y0 - 1, x1 - x0 + 4, 3.6), 1.4, 0.35, clip=k)
+
+
+@pic('long1_back', -72, -56, 72, 3, 111)
+def _(L):
+    chair(L, -6)
+
+
+@pic('long1_front', -72, -56, 72, 3, 112)
+def _(L):
+    """one small table, one chair"""
+    L.shade(oval(0, 0, 27, 2.2), 1.5, 0.4)
+    for x in (-24, 20):
+        plank(L, x, -22, 4.6, 23, 'oak', 0.5, line=0.75)
+    plank(L, -29, -26, 58, 5.4, 'oak_light', 0.64, line=0.85)
+    checks(L, -15, 15, -26.6, 15)
+
+
+for n in (2, 3):
+
+    @pic(f'long{n}_back', -72, -100, 72, 3, 113)
+    def _(L, n=n):
+        for x in (-47, -6, 35):
+            chair(L, x)
+        if n == 3:
+            # two posts for the lanterns, and the copper hood of a cook on each
+            for s in (-1, 1):
+                plank(L, s * 66 - 2.2, -90, 4.4, 91, 'walnut', 0.5, line=0.75)
+                L.shape(f'M{s * 66 - 5} -90L{s * 66} -97L{s * 66 + 5} -90Z', 'copper', 0.6, line=0.7)
+
+    @pic(f'long{n}_front', -72, -100, 72, 3, 114)
+    def _(L, n=n):
+        L.shade(oval(0, 0, 64, 2.4), 1.6, 0.4)
+        for a, b in ((-58, -44), (-44, -58), (44, 58), (58, 44)):
+            L.stroke(f'M{a} -23L{b} -1', 'walnut', 0.12, 5.4, 1, False)
+            L.stroke(f'M{a} -23L{b} -1', 'oak', 0.52, 3.8, 1)
+        L.stroke('M-51 -9H51', 'walnut', 0.12, 4.6, 1, False)
+        L.stroke('M-51 -9H51', 'oak', 0.46, 3.2, 1)
+        plank(L, -66, -26, 70, 5.6, 'oak_light', 0.64, line=0.85)
+        plank(L, 3, -26, 63, 5.6, 'pine', 0.62, line=0.85)
+        if n == 2:
+            for x in (-47, -6, 35):
+                checks(L, x - 11, x + 11, -26.6, 13)
+        else:
+            checks(L, -60, 60, -26.6, 15)
+            # a copper tray at each end, held out to the pots
+            for s in (-1, 1):
+                L.shape(f'M{s * 57} -30H{s * 71}Q{s * 71} -26 {s * 67} -25.5H{s * 60}Q{s * 57} -26 {s * 57} -30Z', 'copper', 0.58, form='roll', line=0.75)
+
+
 # ---------- what a building grows, and what Tobi asks for ----------
 @pic('table', -4, -62, 96, 2, 80)
 def _(L):

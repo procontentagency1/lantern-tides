@@ -43,6 +43,7 @@ const FLOW = (() => {
     /* the machines of the ways to live (docs/PLAN.md, N1 to N6). Each one takes over what he did by hand before; the price is that of a second one */
     net: { n: 'Net', layer: 'under', price: 900, w: 3, max: 2, craft: 'Angler' },
     trough: { n: 'Trough', layer: 'floor', price: 900, w: 2, max: 2, low: 1, craft: 'Grower' },
+    table: { n: 'Long table', layer: 'floor', price: 900, w: 3, max: 2, low: 1, craft: 'Cook' },
   };
   const DAYS = { wheat: 43, sunflower: 43, pot: 20, kelp: 11, clam: 11, tree: 106, boards: 8, mill: 43, chain: 11, presser: 108 };
   for (const [k, d] of Object.entries(DAYS)) KINDS[k].day = d;
@@ -126,6 +127,13 @@ const FLOW = (() => {
     { price: 500, need: 'l1', room: 3, gives: 'Room for three. Every crop they eat is a sack of compost in the morning.' },
     { price: 700, need: 'l1 c1', room: 3, wheel: 2, gives: 'It takes crops from the gutter, and the compost rolls on to the beds behind it.' },
   ];
+  const MENU = [...DISHES.map(d => d.k), 'custard']; // what a guest sits down for
+  CRAFT.table = [
+    null,
+    { price: 300, need: 'w4', room: 1, gives: 'A small table with one chair. Put a dish from your bag on it; a guest comes in the evening and pays half as much again.' },
+    { price: 500, need: 'l1', room: 3, gives: 'Three chairs. A dish nobody else is having pays half as much again, the same one twice only a little more.' },
+    { price: 700, need: 'l1 c1', room: 3, wheel: 2, gives: 'A pot beside it serves its dishes by itself. You only choose what grows.' },
+  ];
   const SCOOPS = 2; // fish a day with the small hand net
   /* what comes with a level of the wheel, to be set for nothing */
   const GIFTS = [null, { tank: 1, gutter: 3 }, { chain: 1 }, { mill: 1 }];
@@ -181,6 +189,9 @@ const FLOW = (() => {
       tide: 0, // quarters of this day that are over: at the end of each a fish swims in
       scoops: 0, // fish he took by hand today
       meals: {}, // what the animals ate out of his hand today, by level
+      menu: {}, // the dishes guests have had this evening: how many of each, at the tables and out of his hand
+      lamps: false, // the lamps are lit: from now on guests come
+      hosted: false, // he has served somebody by hand today
       offered: 0, // the day on which Tobi last had an idea: he has one at a time
       level: 0,
       parts: {},
@@ -295,7 +306,7 @@ const FLOW = (() => {
       if (gift) t.gift = true;
       if (K.bed) Object.assign(t, { age: 0, wet: false });
       if (K.nights && K.layer === 'under') t.age = 0;
-      if (['crate', 'pot', 'hut', 'churn', 'jar', 'soap', 'loom', 'stall', 'post', 'net', 'trough'].includes(k)) Object.assign(t, { n: 0, v: 0, has: {}, inside: [] });
+      if (['crate', 'pot', 'hut', 'churn', 'jar', 'soap', 'loom', 'stall', 'post', 'net', 'trough', 'table'].includes(k)) Object.assign(t, { n: 0, v: 0, has: {}, inside: [] });
       W.things.push(t);
       if (K.craft && !craft(k).lvl) craft(k).lvl = 3; // only where everything may be had
       if (k === 'coop') W.house = Math.max(W.house, 1);
@@ -565,7 +576,7 @@ const FLOW = (() => {
     const wants = (t, k) =>
       !!t &&
       (k !== 'compost' || t.k === 'crate' || t.k === 'hut') &&
-      ((t.k === 'trough' && FEED.includes(k) && t.inside.length < room(t)) || t.k === 'crate' || t.k === 'hut' || (t.k === 'post' && t.inside.length < limit()) || (KINDS[t.k].of?.includes(k) && (FISH.includes(k) ? FISH : [k]).reduce((a, q) => a + (t.has[q] || 0), 0) < POT_HOLDS) || (KINDS[t.k].holds?.includes(k) && t.inside.length < KINDS[t.k].room) || (t.k === 'stall' && t.inside.length < STALL[W.shop].room));
+      ((t.k === 'table' && MENU.includes(k) && t.inside.length < room(t)) || (t.k === 'trough' && FEED.includes(k) && t.inside.length < room(t)) || t.k === 'crate' || t.k === 'hut' || (t.k === 'post' && t.inside.length < limit()) || (KINDS[t.k].of?.includes(k) && (FISH.includes(k) ? FISH : [k]).reduce((a, q) => a + (t.has[q] || 0), 0) < POT_HOLDS) || (KINDS[t.k].holds?.includes(k) && t.inside.length < KINDS[t.k].room) || (t.k === 'stall' && t.inside.length < STALL[W.shop].room));
     /* the same for what rolls in by itself: a machine of the ways to live has to be at level 3 for that */
     const catches = (t, k) => wants(t, k) && (!KINDS[t.k].craft || craft(t.k).lvl > 2);
     /* roll along the lower lane from column c. `dry` only traces (for the ghost lines) */
@@ -586,16 +597,15 @@ const FLOW = (() => {
         }
         q = n;
       }
-      /* the next column takes it; a pot that does not want it lets it go one further */
+      /* the next column takes it. A pot that does not want it lets it go one further, if something stands there to go to; a machine of the ways to live lets it pass */
       let take = at('floor', q, 0);
-      if (!catches(take, k) && KINDS[take?.k]?.of) {
-        const next = at('floor', q + d, 0);
-        if (next && (catches(next, k) || KINDS[next.k].of)) ((q += d), (take = next));
-      }
-      /* past a trough that does not take it, onto whatever comes behind */
-      if (take?.k === 'trough' && !catches(take, k)) {
-        const n = d > 0 ? take.c + width('trough') : take.c - 1;
-        if (n >= 0 && n < COLS) ((q = n), (take = at('floor', q, 0)));
+      for (;;) {
+        const K = KINDS[take?.k];
+        if (catches(take, k) || !(K?.of || K?.craft)) break;
+        const n = !K.craft ? q + d : d > 0 ? take.c + width(take.k) : take.c - 1,
+          next = at('floor', n, 0);
+        if (n < 0 || n >= COLS || (K.of && !(catches(next, k) || KINDS[next?.k]?.of || KINDS[next?.k]?.craft))) break;
+        ((q = n), (take = next));
       }
       path.push({ c: q, row: 'f0' });
       return { k, v, to: q, take: catches(take, k) ? take : null, path };
@@ -635,7 +645,7 @@ const FLOW = (() => {
       flight.into = t.id;
       say(flight);
       if (r.bed) return void (t.rich = true);
-      if (KINDS[t.k].holds || t.k === 'stall' || t.k === 'post' || t.k === 'trough') return t.inside.push({ k: r.k, v: r.v });
+      if (KINDS[t.k].holds || t.k === 'stall' || t.k === 'post' || KINDS[t.k].craft) return t.inside.push({ k: r.k, v: r.v });
       if (t.k === 'crate' || t.k === 'hut') {
         put(t, r.k, r.v);
         return;
@@ -648,8 +658,10 @@ const FLOW = (() => {
       p.has[k] = (p.has[k] || 0) + 1;
       p.came = (p.came || []).filter(q => q !== k).concat(k);
     }
-    /* what beside a pot takes its dishes */
-    const besidePot = (p, k) => [p.c + 1, p.c - 1].map(c => at('floor', c, 0)).find(t => t && inHold(t.c) === inHold(p.c) && (t.k === 'crate' || wants(t, k)));
+    /* what beside a pot takes its dishes: a long table before a crate */
+    const besidePot = (p, k) => [p.c + 1, p.c - 1].map(c => at('floor', c, 0)).sort((a, b) => (b?.k === 'table') - (a?.k === 'table')).find(t => t && inHold(t.c) === inHold(p.c) && (t.k === 'crate' || catches(t, k)));
+    /* a long table takes one of each dish at once. A second one waits in the pot until the evening shows whether a chair stays empty */
+    const twice = (t, k) => t?.k === 'table' && t.inside.some(g => g.k === k);
     function cook(p) {
       const part = q => (q === 'fish' ? FISH : [q]).find(f => p.has[f] > 0); // of the fish the cheapest first
       for (let dish; (dish = DISHES.find(d => d.of.every(part))); ) {
@@ -657,7 +669,8 @@ const FLOW = (() => {
           used = dish.of.map(part);
         used.forEach(q => p.has[q]--);
         W.stats[k] = (W.stats[k] || 0) + 1;
-        const beside = besidePot(p, k),
+        const next = besidePot(p, k),
+          beside = twice(next, k) ? undefined : next,
           low = inHold(p.c),
           row = low ? 'h0' : 'f0',
           flight = { e: 'fly', k, path: [{ c: p.c, row }, { c: beside ? beside.c : low ? SHELF : p.c, row }], cooked: true, pot: p.id, used };
@@ -726,6 +739,7 @@ const FLOW = (() => {
       let n = 0;
       const list = Object.keys(W.bag || {});
       if (t.k === 'trough') list.sort((a, b) => VALUE[a] - VALUE[b]); // the cheapest first
+      if (t.k === 'table') return setTable(t);
       for (const k of list)
         for (let q; (q = W.bag[k]) && t.k !== 'crate' && t.k !== 'hut' && wants(t, k); n++) {
           const v = Math.round(q.v / q.n);
@@ -737,6 +751,82 @@ const FLOW = (() => {
       if (n && K.of) cook(t);
       return n;
     }
+    /* ---------- guests (N4): in the evening each dish on a long table seats one of them ---------- */
+    /* what one pays: half as much again for a dish nobody has had this evening, a tenth more for the others */
+    const tip = k => Math.round(VALUE[k] * (W.menu[k] ? 1.1 : 1.5));
+    function seat(k) {
+      const v = tip(k);
+      W.menu[k] = (W.menu[k] || 0) + 1;
+      earn('guest', v);
+      return v;
+    }
+    /* one dish out of his bag. Returns what it is worth */
+    function dishUp(k) {
+      const q = W.bag[k],
+        v = Math.round(q.v / q.n);
+      q.v -= v;
+      if (!--q.n) delete W.bag[k];
+      return v;
+    }
+    /* the dishes in his bag, the best choice first: what is not on the menu yet, then the dearest */
+    const servable = (had = W.menu) => MENU.filter(k => W.bag?.[k]?.n > 0).sort((a, b) => !!had[a] - !!had[b] || VALUE[b] - VALUE[a]);
+    /* from his bag onto the table, as many different ones as there are */
+    function setTable(t) {
+      const on = { ...W.menu };
+      for (const q of standing().filter(q => q.k === 'table')) for (const g of q.inside) on[g.k] = 1;
+      let n = 0;
+      for (let k; t.inside.length < room(t) && (k = servable(on)[0]); n++) {
+        t.inside.push({ k, v: dishUp(k) });
+        on[k] = 1;
+      }
+      return n;
+    }
+    /* somebody comes by in the evening, once he has a dish to be known for */
+    const caller = () => W.lamps && !W.hosted && W.raft === 'whole' && !W.stage && (Object.keys(W.dishes).length > 0 || servable().length > 0);
+    /* out of his hand: once an evening. Returns { k, v } or null */
+    function serve() {
+      const k = caller() && servable()[0];
+      if (!k) return null;
+      dishUp(k);
+      W.hosted = true;
+      const v = seat(k);
+      practice('table', 'hand');
+      return { k, v };
+    }
+    /* chairs that are still empty: what the pots beside the table have kept goes there, another dish first */
+    function fillUp(t) {
+      if (craft('table').lvl < 3) return;
+      const pots = [t.c - 1, t.c + width('table')].map(c => at('floor', c, 0)).filter(p => KINDS[p?.k]?.of && p.n);
+      for (let free = room(t) - (t.sat || 0) - t.inside.length; free > 0; free--) {
+        const L = pots.flatMap(p => Object.keys(p.mix).filter(k => p.mix[k].n && MENU.includes(k)).map(k => ({ p, k, had: twice(t, k) || !!W.menu[k] }))),
+          q = L.sort((a, b) => a.had - b.had || VALUE[b.k] - VALUE[a.k])[0];
+        if (!q) return;
+        const m = q.p.mix[q.k],
+          v = Math.round(m.v / m.n);
+        m.v -= v;
+        q.p.v -= v;
+        q.p.n--;
+        if (!--m.n) delete q.p.mix[q.k];
+        t.inside.push({ k: q.k, v });
+        say({ e: 'fly', k: q.k, path: [{ c: q.p.c, row: 'f0' }, { c: t.c + 1, row: 'f0' }], into: t.id });
+      }
+    }
+    /* once the lamps are lit: one guest for every dish, and no more in an evening than there are chairs */
+    function dine() {
+      if (!W.lamps) return 0;
+      let all = 0;
+      for (const t of W.things.filter(t => t.k === 'table').sort((a, b) => a.c - b.c)) {
+        fillUp(t);
+        const ate = t.inside.splice(0, Math.max(0, room(t) - (t.sat || 0))).map(g => ({ k: g.k, v: seat(g.k) }));
+        if (!ate.length) continue;
+        say({ e: 'dine', id: t.id, from: t.sat || 0, ate });
+        t.sat = (t.sat || 0) + ate.length;
+        all += ate.length;
+        practice('table', 'used');
+      }
+      return all;
+    }
+    const light = () => ((W.lamps = true), dine());
     /* work asks for strength; false: he is too tired */
     function spend(n) {
       if (!W.bag || W.free) return true;
@@ -879,6 +969,7 @@ const FLOW = (() => {
         const k = swims(W.tide > 1);
         for (const t of W.things) if (t.k === 'net' && t.inside.length < room(t)) (t.inside.push({ k, v: VALUE[k] }), say({ e: 'swim', k, id: t.id }));
       }
+      if (quarters > 2 && !W.lamps) light();
     }
     /* above which of its three columns there is a gutter in which things roll */
     const over = (t, F) => [t.c + 1, t.c, t.c + 2].find(c => F.fed.has('0,' + c));
@@ -1067,6 +1158,7 @@ const FLOW = (() => {
       const row = t => (inHold(t.c) ? 'h0' : 'f0'),
         mid = t => t.c + (width(t.k) - 1) / 2,
         by = (k, a, b, hand) => L.push({ k, was: k, start: a.id, end: b ? b.id : 'shelf', via: [], hand, path: [{ c: mid(a), row: row(a) }, { c: b ? mid(b) : SHELF, row: row(b || a) }] });
+      const laid = W.things.find(t => t.k === 'table');
       for (const p of W.things.filter(t => KINDS[t.k].of)) {
         /* the dishes that can be made of what comes here; where only half of one comes, his bag brings the other */
         const come = new Set(L.filter(w => w.end === p.id).map(w => as(w.k))),
@@ -1074,6 +1166,7 @@ const FLOW = (() => {
         for (const { k } of sure.length ? sure : DISHES.filter(d => d.of.some(q => come.has(q)))) {
           const b = besidePot(p, k);
           if (b || inHold(p.c)) by(k, p, b);
+          else if (laid) by(k, p, laid, true);
         }
       }
       const h = coop(),
@@ -1246,7 +1339,7 @@ const FLOW = (() => {
         l = part || { wheel: WHEEL, house: HOUSE, stall: STALL, hut: HUT, ...CRAFT }[k][at + 1];
       return l ? { ...l, to: part ? 5 + crates() + 1 : at + 1, part: part ? part.k : null, need: needs(l) } : null;
     }
-    const KIND = { house: 'coop', stall: 'stall', hut: 'hut', net: 'net', trough: 'trough' };
+    const KIND = { house: 'coop', stall: 'stall', hut: 'hut', net: 'net', trough: 'trough', table: 'table' };
     /* a building that does not stand yet needs a place */
     const unplaced = k => !!KIND[k] && !(CRAFT[k] ? craft(k).lvl : count(KIND[k]));
     const lacks = l => (W.free ? [] : l.need.map(([m, n]) => [m, n - (W.mats[m] || 0)]).filter(q => q[1] > 0));
@@ -1319,8 +1412,12 @@ const FLOW = (() => {
       if (W.stage) return; // a lesson knows no night
       if (W.stats.watered) W.stats.slept = 1; // the first lesson is learned
       pass(4); // what swims by while he sleeps
+      light(); // and whoever has not eaten yet
       feast();
       W.tide = W.scoops = 0;
+      W.menu = {};
+      W.hosted = W.lamps = false;
+      for (const t of W.things) if (t.sat) t.sat = 0;
       W.day++;
       if (W.raft === 'tobi') makeWhole();
       if (W.order && !W.order.done) {
@@ -1487,7 +1584,7 @@ const FLOW = (() => {
       return { need, supply, share, speed: share * (W.sail ? 2 : 1) };
     }
 
-    const KEEP = ['coins', 'free', 'level', 'parts', 'hook', 'sail', 'off', 'day', 'things', 'piles', 'seq', 'figs', 'stats', 'open', 'raft', 'cleared', 'tugs', 'house', 'animals', 'hearts', 'egg', 'finds', 'hutName', 'shop', 'want', 'mats', 'gift', 'order', 'bag', 'chest', 'energy', 'pantry', 'dishes', 'guest', 'layouts', 'shed', 'best', 'craft', 'tide', 'scoops', 'meals', 'offered'];
+    const KEEP = ['coins', 'free', 'level', 'parts', 'hook', 'sail', 'off', 'day', 'things', 'piles', 'seq', 'figs', 'stats', 'open', 'raft', 'cleared', 'tugs', 'house', 'animals', 'hearts', 'egg', 'finds', 'hutName', 'shop', 'want', 'mats', 'gift', 'order', 'bag', 'chest', 'energy', 'pantry', 'dishes', 'guest', 'layouts', 'shed', 'best', 'craft', 'tide', 'scoops', 'meals', 'offered', 'menu', 'hosted', 'lamps'];
     const save = () => JSON.parse(JSON.stringify(Object.fromEntries(KEEP.map(k => [k, W[k]]))));
     const load = s => {
       for (const k of KEEP) if (s[k] !== undefined) W[k] = JSON.parse(JSON.stringify(s[k]));
@@ -1502,11 +1599,12 @@ const FLOW = (() => {
       if (!s.best) W.best = null;
       if (!s.craft) Object.assign(W, { craft: {}, tide: 0, scoops: 0 }); // kept before the machines of the ways to live
       if (!s.meals) Object.assign(W, { meals: {}, offered: 0 });
+      if (!s.menu) Object.assign(W, { menu: {}, hosted: false, lamps: false });
       if (s.best === undefined && W.stats.fell) W.stats.pulls ??= 1; // kept before pulls were counted: his first is long past
       if (s.shop === undefined) W.shop = count('stall') ? 2 : 0; // kept before the stall had levels
       W.events = [];
     };
-    return Object.assign(W, { craftOf: craft, room, standing, pass, swims, liftNet, lifts, scoop, crop, feed, spread, takeSacks, strews, rest, gaps, fits, give, stow, unstow, worth, eat, wanted, next, unplaced, lacks, ask, cancel, unveil, drip, below, chainOut, gather, lit, limit, open4, crates, lock, first, links, ways, waits, takeOut, unshelve, lumps, loose, clear, makeWhole, pet, upgradeHouse, collect, findEgg, customer, empty, coop, at, boards, count, why, place, remove, restore, shelve, layoutNo, keepLayout, nameLayout, useLayout, move, solve, water, roll, drops, ripe, lever, waiting, hooked, dawn, fruit, sell, take, tend, upgrade, buyPart, power, save, load });
+    return Object.assign(W, { craftOf: craft, room, standing, pass, swims, liftNet, lifts, scoop, tip, servable, caller, serve, dine, light, crop, feed, spread, takeSacks, strews, rest, gaps, fits, give, stow, unstow, worth, eat, wanted, next, unplaced, lacks, ask, cancel, unveil, drip, below, chainOut, gather, lit, limit, open4, crates, lock, first, links, ways, waits, takeOut, unshelve, lumps, loose, clear, makeWhole, pet, upgradeHouse, collect, findEgg, customer, empty, coop, at, boards, count, why, place, remove, restore, shelve, layoutNo, keepLayout, nameLayout, useLayout, move, solve, water, roll, drops, ripe, lever, waiting, hooked, dawn, fruit, sell, take, tend, upgrade, buyPart, power, save, load });
   }
 
   /* ---------- ready rafts, to see it run: [kind, column, floor, how many in a row] ---------- */
@@ -1578,6 +1676,37 @@ const FLOW = (() => {
         ...row('gutter', 8, 0, 13), ['pot', 21, 0], ['crate', 22, 0], ...row('potato', 14, 0, 6),
         ['net', 10, 0], ['net', 14, 0], ['clam', 18, 0], ['chain', 19, 0], ['clam', 20, 0],
       ],
+    },
+    {
+      id: 'cook', when: 'Ways', n: 'Cook', day: 64, level: 4, house: 0, x: 7,
+      line: 'Two pots, one long table. Every evening somebody sits down.',
+      steps: ['Pull the lever. The left pot makes radish soup and chowder, the right one golden potatoes, and one of each lands on the table.', 'Wait until the lamps are lit. Every dish seats one guest, and a dish nobody else is having pays half as much again.', 'What a pot has left waits for tomorrow. Sow something else, and the menu changes.'],
+      list: [
+        ...row('boards', 4, 1, 6), ['tank', 4, 1], ...row('gutter', 6, 1, 7), ...row('radish', 6, 1, 2), ...row('potato', 8, 1, 5), ['tank', 25, 1], ...row('gutter', 18, 1, 7), ...row('sunflower', 18, 1, 2), ...row('potato', 20, 1, 5),
+        ...row('gutter', 5, 0, 8), ['pot', 13, 0], ['table', 14, 0], ['pot', 17, 0], ['mill', 18, 0], ...row('gutter', 19, 0, 7),
+        ...row('potato', 6, 0, 6), ['crate', 12, 0], ['crate', 18, 0], ...row('potato', 19, 0, 6), ['clam', 8, 0], ['chain', 9, 0], ['kelp', 10, 0],
+      ],
+    },
+    {
+      id: 'cook-angler', when: 'Ways', n: 'Cook and Angler', day: 64, level: 4, house: 0, x: 7,
+      line: 'What swims in decides what is on the table.',
+      steps: ['Pull the lever by day: the fish meet the potatoes, and the left pot makes a stew.', 'Stew, soup, and golden potatoes: three guests, three dishes, and each pays half as much again.', 'Pull once more after dark. That fish waits in the pot for the next potatoes.'],
+      list: [
+        ...row('boards', 4, 1, 6), ['tank', 4, 1], ...row('gutter', 6, 1, 5), ...row('radish', 6, 1, 2), ...row('potato', 8, 1, 3), ['tank', 25, 1], ...row('gutter', 18, 1, 5), ...row('potato', 18, 1, 3), ...row('sunflower', 21, 1, 2),
+        ...row('gutter', 5, 0, 8), ['pot', 13, 0], ['table', 14, 0], ['pot', 17, 0], ['mill', 18, 0], ...row('gutter', 19, 0, 7),
+        ...row('potato', 6, 0, 6), ['crate', 12, 0], ['crate', 18, 0], ...row('potato', 19, 0, 6), ['kelp', 7, 0], ['chain', 8, 0], ['net', 9, 0],
+      ],
+    },
+    {
+      id: 'cook-grower', when: 'Ways', n: 'Grower and Cook', day: 64, level: 4, house: 3, x: 6,
+      line: 'The garden feeds the animals and the table.',
+      steps: ['Pull the lever. On the left the wheat rolls into the trough; on the right it becomes flour for the pot.', 'Pet the animals. An egg you do not find rolls into the pot at night, and becomes pancakes.', 'In the morning carry the compost to the potatoes. In the evening look who sits down.'],
+      list: [
+        ...row('boards', 0, 1, 2), ['tank', 0, 1], ...row('gutter', 2, 1, 3), ...row('wheat', 2, 1, 3), ...row('gutter', 1, 0, 4), ...row('potato', 1, 0, 4), ['trough', 5, 0], ['crate', 7, 0], ['coop', 8, 0],
+        ...row('boards', 12, 1, 4), ['tank', 13, 1], ...row('gutter', 15, 1, 3), ...row('wheat', 15, 1, 2), ['radish', 17, 1], ...row('gutter', 14, 0, 3), ['mill', 17, 0], ...row('potato', 14, 0, 3), ['crate', 17, 0],
+        ['pot', 18, 0], ['table', 19, 0], ['pot', 22, 0], ['mill', 23, 0], ...row('gutter', 24, 0, 3), ['tank', 26, 1], ...row('gutter', 23, 1, 3), ...row('potato', 23, 1, 2), ['sunflower', 25, 1], ['crate', 23, 0], ...row('potato', 24, 0, 3), ['kelp', 16, 0], ['chain', 17, 0],
+      ],
+      hint: 'Tap the animals to pet them.',
     },
     {
       id: 'grower-angler', when: 'Ways', n: 'Grower and Angler', day: 50, level: 3, house: 2, shop: 3, x: 4,
@@ -1884,7 +2013,7 @@ const FLOW = (() => {
     for (let d = -3; d < days; d++) {
       if (!d) from = W.stats.earned || 0;
       if (W.level > 1) W.lever();
-      if (W.count('net')) (W.pass(2), W.lever(), W.pass(3)); // he comes by at noon and after dark
+      if (W.count('net') || W.count('table')) (W.pass(2), W.lever(), W.light(), W.pass(3)); // he comes by at noon and after dark
       while (W.figs) W.fruit();
       W.findEgg();
       while (W.finds.length) W.collect(0);
@@ -1894,7 +2023,7 @@ const FLOW = (() => {
         for (let b; t.sacks && (b = W.things.filter(q => KINDS[q.k].bed && !q.rich).sort((p, q) => VALUE[q.k] / KINDS[q.k].nights - VALUE[p.k] / KINDS[p.k].nights)[0]); t.sacks--) b.rich = true;
       for (const t of W.things) {
         if (KINDS[t.k].bed && t.s === 0) (W.ripe(t) && W.tend(t), W.tend(t));
-        if (t.n) W.gather(t);
+        if (t.n && !(t.n < 4 && KINDS[t.k].of && [t.c - 1, t.c + 1].some(c => W.at('floor', c, 0)?.k === 'table'))) W.gather(t); // a few dishes stay for tomorrow's guests
       }
       for (let i = 0; i < 4; i++) W.customer();
       for (const c of Object.keys(W.piles)) W.take(c);
@@ -1903,6 +2032,6 @@ const FLOW = (() => {
     }
     return Math.round(((W.stats.earned || 0) - from) / days / 10) * 10;
   }
-  return { DISHES, ENERGY, EAT, COLS, HOLD, SHELF, HOLD_IS_OPEN, WHEEL_AT, KINDS, FISH, FEED, MEALS, CRAFT, CARRIES, SCOOPS, MATS, FOUND, VALUE, WHEEL, STALL, HUT, PARTS, BONUS, ORIGIN, FRUIT, HOUSE, WRECK, make, RAFTS, example, LESSONS, lesson, rehearse, income };
+  return { DISHES, ENERGY, EAT, COLS, HOLD, SHELF, HOLD_IS_OPEN, WHEEL_AT, KINDS, FISH, FEED, MEALS, MENU, CRAFT, CARRIES, SCOOPS, MATS, FOUND, VALUE, WHEEL, STALL, HUT, PARTS, BONUS, ORIGIN, FRUIT, HOUSE, WRECK, make, RAFTS, example, LESSONS, lesson, rehearse, income };
 })();
 if (typeof module !== 'undefined') module.exports = FLOW;
