@@ -32,12 +32,12 @@ function openPanel(html, f, close) {
     title = () => m.querySelector('h2')?.textContent.slice(0, 6),
     keep = !$('modal').hidden && title(),
     y = m.scrollTop,
-    y2 = m.querySelector('.slots')?.scrollTop;
+    y2 = m.querySelector('.slots, .envs')?.scrollTop;
   openModal(html, close);
   if (keep && keep === title()) {
     // the same page drawn again: stay where the reader was
     m.scrollTop = y;
-    if (y2) m.querySelector('.slots').scrollTop = y2;
+    if (y2) m.querySelector('.slots, .envs').scrollTop = y2;
     m.parentElement.style.animation = 'none';
   } else m.parentElement.style.animation = '';
   const row = m.querySelector('.tabs'),
