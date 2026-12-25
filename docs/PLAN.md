@@ -821,6 +821,8 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 4. Mengetuknya membuka halaman "Shipping crate" yang sama seperti sekarang ✅.
 5. Turun ke darat: kota kembali berwarna penuh dalam sekitar setengah detik. Naik lagi: memucat lagi.
 
+**Siapa mengerjakan apa** *(25 Desember 2026)*: semua gambar dan animasinya oleh Opus, logika dan tesnya oleh Sonnet. Sudah jadi dari contoh keempat: kotak surat dan kotak jual dalam satu keadaan, serambi, bunga, dan atap. **Belum dilukis:** bendera terpisah (naik, turun, bergoyang), kotak jual kosong, berisi, dan tutupnya terbuka, dan pohon yang memucat bersama kota.
+
 **Aturan gambar:** warna paling kuat hanya untuk yang bisa dipakai. **Kedua kotak setinggi dada tokohnya atau lebih** (kotak jual sekitar 68 x 71, kotak surat 40 x 92 termasuk tiang dan bendera, dalam ukuran dunia). **Bunga tetap ada** di atap dan sepanjang genteng, dalam rumpun merah dan kuning. Rambatan tidak menutupi pintu, jendela, lampu, atau kotak. Kota memucat sekitar seperlima ke biru langit; **orangnya tidak**, karena mereka bisa disapa. Lampu buritan menerangi kedua kotak di malam hari.
 
 **Tidak boleh berubah:** harga, isi kotak jual, simpanan lama, jam Penny, dan surat pertama Kakek di kemudi (itu pembuka cerita). Surat yang menunggu saat simpanan lama dibuka masuk ke kotak surat. Tidak ada surat yang bisa terlewat, dan ★ menunjuk kotak surat kalau suratnya memulai cerita.
@@ -854,9 +856,28 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 
 ### Tahap B. Rumah yang ditata sendiri: lembar kerja 🔨
 
-**Ditulis 25 Desember 2026 oleh model yang lebih kuat, untuk dikerjakan model lain. Belum dibangun; menunggu Ardy mencoba Tahap A dan bilang "mulai".** Arah: [BUILD.md](BUILD.md) 3 dan 8, [BUILDINGS.md](BUILDINGS.md) 2 dan 4. Kalau lembar ini dan dokumen itu berbeda soal *apa yang dibangun di tahap B*, lembar ini yang berlaku. Nama berkas dan fungsi baru di bawah adalah saran; perilakunya tidak.
+**Ditulis 25 Desember 2026. Belum dibangun; dimulai sesudah Tahap A live dan Ardy memulainya.** Arah: [BUILD.md](BUILD.md) 3 dan 8, [BUILDINGS.md](BUILDINGS.md) 2 dan 4. Kalau lembar ini dan dokumen itu berbeda soal *apa yang dibangun di tahap B*, lembar ini yang berlaku. Nama berkas dan fungsi baru di bawah adalah saran; perilakunya tidak.
 
 **Tujuan satu kalimat:** pemain menggeser satu bak karena ingin, lalu tidak sadar setengah jam lewat, dan besoknya bangun untuk melihat airnya mengalir.
+
+#### Cara tahap ini dikerjakan: sekali jalan, di cabang `tahap-b`
+
+*(Ardy, 25 Desember 2026: memilih seluruh tahap sekaligus, "yang full dan relatif aman juga", dikerjakan Opus effort low di percakapan Claude Code sendiri. Ini menggantikan jeda sesudah B1 dan Sonnet, **hanya untuk tahap B**.)*
+
+**Sebelum mulai:** A0 sampai A5 sudah ada di `main` ([ROADMAP.md](ROADMAP.md) 4). Kalau belum, berhenti dan katakan itu. Buat cabang `tahap-b` dari `main` terbaru. Baca [AGENTS.md](../AGENTS.md), [HANDOFF.md](../HANDOFF.md), lembar ini sampai habis, lalu [CODE.md](CODE.md) bagian rakit, simpanan, dan panggung, serta [ART.md](ART.md) sebelum melukis.
+
+1. **Urutan tetap, satu per satu:** B1a, B1b, B2a, B2b, B2c, B3, B4a, B4b. Tiap rilis satu commit atau lebih, dan commit penutupnya berjudul kode rilisnya, misalnya `B1a: single beds that can be moved`. Push ke `tahap-b` tiap rilis selesai, supaya tidak ada yang hilang kalau percakapannya terputus.
+2. **Rilis berikutnya baru dimulai kalau yang sekarang utuh:** tabel kasusnya lulus, `node tests/run.js changed` lulus, dan gambarnya dilihat sendiri di HP, HP kecil, dan PC, siang dan malam. Sesudah B1b, B2c, dan B4b: seluruh tes. Tabel W, H, dan C ditulis sebagai tes **sebelum** kodenya, begitu juga contoh simpanan di B4a.
+3. **Tidak pernah push ke `main`**, juga kalau semuanya lulus. `main` adalah game yang dimainkan orang.
+4. **Yang tidak jelas diputuskan sendiri,** dengan pilihan yang paling mudah dibatalkan, lalu ditulis di `docs/CHECK-B.md`. Tidak boleh diputuskan sendiri: pernikahan, agama, menghapus sesuatu yang sudah disetujui, dan mengubah simpanan di luar tabel B4a.
+5. **Kalau satu syarat tidak tercapai sesudah tiga cara yang berbeda:** catat apa adanya di `docs/CHECK-B.md` dan lanjutkan rilis yang tidak bergantung padanya. **Berhenti sepenuhnya** kalau yang gagal itu simpanan lama, hasil air dan panen, atau tes yang tadinya lulus. Tes tidak pernah dilemahkan supaya lulus.
+6. **Melanjutkan di percakapan baru:** baca `docs/CHECK-B.md` dan `git log`, lalu teruskan dari rilis pertama yang belum ditutup.
+
+**`docs/CHECK-B.md` sudah ada, masih kosong,** dan diisi tiap rilis menurut daftar "Yang diserahkan ke pemeriksa" di akhir lembar ini. Gambarnya disimpan di `docs/img/check-b/`, kecil saja, dan dihapus lagi sesudah lulus.
+
+**Sesudah B4b:** push, lalu katakan ke Ardy bahwa cabangnya siap diperiksa. Pemeriksa (bukan pembangunnya) membaca seluruh perubahan per rilis, melihat gambarnya, menjalankan tesnya, dan membuka sendiri simpanan lama. Lulus: digabung ke `main`. Belum: daftar perbaikannya dikerjakan di cabang yang sama.
+
+**Risiko yang diterima:** rasa menggeser bak (B1) baru dicoba Ardy di akhir. Karena itu ukuran jarinya di "Empat hal yang belum terbukti" nomor 1 **diukur dengan tes sentuh**, sepuluh seretan di dua ukuran HP, dan bagian yang bisa disetel (jarak pegang, waktu tahan, lebar pandangan) dikumpulkan sebagai angka di satu tempat supaya mudah diperbaiki tanpa membongkar B2 sampai B4.
 
 #### Urutannya: delapan rilis kecil
 
@@ -864,16 +885,15 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 |---|---|---|
 | **B1a** | Bak satuan yang bisa digeser, laci Garden | Sandbox |
 | **B1b** | Lantai atas dan tangga | Sandbox |
-| **⚑ Berhenti** | **Ardy mencoba kebun bebasnya di HP, sekitar sepuluh menit.** B2a baru dimulai sesudah jawabannya | |
 | **B2a** | Kincir 1: satu tong, tiga talang | Sandbox |
-| **B2b** | Kincir 2: tong dan talang ditambah, panen jatuh ke talang | Sandbox |
+| **B2b** | Kincir 2: tong dan talang ditambah, panen jatuh ke talang saat tuas ditarik | Sandbox |
 | **B2c** | Bawah rakit: tali kelp, tali kerang, dan rantai naik | Sandbox |
 | **B3** | Gubuk kecil di rakit dengan nama dan lubang talang | Sandbox |
 | **B4a** | Kandang dan pengaduk bisa digeser; simpanan lama pindah | Sandbox, lalu tes simpanan |
 | **B4b** | Semuanya masuk game biasa dengan harga dan hari | **Game biasa** |
 
-- Tiap rilis naik ke `main` sendiri sesudah diperiksa ([AGENTS.md](../AGENTS.md), "Who builds, who checks"). Sampai B4b, pemain biasa tidak melihat perubahan apa pun: kebun bebas hanya hidup kalau simpanan punya `spots` (di bawah), dan hanya sandbox yang membuatnya.
-- **B2a sampai B2c (aliran) dan B4a (simpanan) paling mahal kalau salah,** jadi dikerjakan model yang lebih kuat ([AGENTS.md](../AGENTS.md)). Tabel kasusnya ditulis sebagai tes **lebih dulu**, sebelum kodenya.
+- Semuanya naik ke `main` bersama, sesudah diperiksa. Selama belum B4b, game biasa di cabang itu tidak boleh berubah apa pun: kebun bebas hanya hidup kalau simpanan punya `spots` (di bawah), dan hanya sandbox yang membuatnya.
+- **B2a sampai B2c (aliran) dan B4a (simpanan) paling mahal kalau salah,** jadi dikerjakan dengan paling hati-hati. Tabel kasusnya ditulis sebagai tes **lebih dulu**, sebelum kodenya.
 
 #### Kisi: satu ukuran untuk semuanya
 
@@ -992,7 +1012,7 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 
 **Lulus kalau** rakit penuh dengan dua lantai masih enak dilihat di HP Ardy pada siang dan malam. 
 
-**⚑ Tahap B berhenti di sini, satu kali** (usul yang disetujui Ardy, 25 Desember 2026). Kebun bebasnya sudah di sandbox game live. Tiga hal untuk dicoba di HP: geser satu bak, pasang sebaris bak dengan menahan dan menggeser, lalu bangun lantai atas dan panen di sana. Satu pertanyaan: *kamu merombaknya lagi tanpa disuruh?* Kalau tidak, menggesernya diperbaiki dulu; air dan rantai tidak dibangun di atas rasa yang belum enak.
+**Tidak berhenti di sini** (diganti Ardy, 25 Desember 2026; lihat "Cara tahap ini dikerjakan"). Tiga hal ini dicoba Ardy di akhir tahap: geser satu bak, pasang sebaris bak dengan menahan dan menggeser, lalu bangun lantai atas dan panen di sana. Satu pertanyaan: *kamu merombaknya lagi tanpa disuruh?*
 
 ---
 
@@ -1015,6 +1035,22 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 5. Air tidak pernah naik.
 6. Kalau dua tong bertemu di satu jalur, tiap talang ikut tong yang lebih dekat; sama jauh, ikut yang kiri.
 
+**Garis bayangan** *(disetujui Ardy, 25 Desember 2026)*. Selama bak, talang, tong, peti, papan, atau rantai diseret, terlihat **ke mana semuanya akan pergi kalau dilepas di sini**, sebelum dilepas:
+- **Air:** garis biru tipis putus-putus dari tong sampai tempat terakhir, dan bak yang akan basah bertepi biru. **Panen** (sejak B2b): garis kuning dari bak yang akan ikut jatuh sampai peti atau tumpukannya. **Rantai** (sejak B2c): garis yang sama, dari talinya naik ke talang.
+- Yang digambar hanya jalur yang **berubah atau tersentuh** oleh benda yang diseret, bukan seluruh rakit. Jadi layar tetap tenang.
+- **Menjawab "kenapa yang bawah tidak ikut jatuh?":** bak di lantai 0 yang diseret tidak pernah punya garis kuning; bak yang sama di atas talang langsung punya. Tidak perlu kalimat. Kalau bak matang di lantai 0 diketuk di Build, kartunya menulis `Only what grows upstairs can fall.`
+- Dua garis dibedakan juga oleh bentuknya, bukan warnanya saja: air putus-putus, panen titik-titik bulat.
+- **Fungsinya sama persis dengan yang menghitung fajar dan tuas**, dipanggil dengan susunan percobaan. Jangan menulis hitungan kedua: bayangan yang berbeda dari kenyataan lebih buruk daripada tidak ada. Dihitung ulang hanya saat kolom tujuannya berubah.
+- Hilang begitu dilepas atau Build ditutup.
+
+| | Yang diseret | Garisnya |
+|---|---|---|
+| G1 | Talang ke kolom yang menyambung (W1 tanpa 12, lalu diseret ke 12) | Biru sampai 12, bak 12 bertepi biru |
+| G2 | Talang ke kolom yang tidak menyambung (W3) | Tidak ada garis, talangnya tampak kering |
+| G3 | Tiap susunan W, dengan benda terakhir sedang diseret | Bak bertepi biru sama dengan kolom Basah |
+| G4 | Tiap susunan H1 sampai H7 dan C2 sampai C7, dengan cara yang sama | Ujung garis kuning sama dengan tempat hasilnya |
+| G5 | Diseret keluar rakit atau ke tempat terisi | Garis kembali ke keadaan sebelum diangkat |
+
 **Tabel kasus. Tulis sebagai tes sebelum kodenya.** Papan atas menutup kolom 4 sampai 19 kecuali disebut lain; `T1(8)` artinya tong di lantai 1, kolom 8 dan 9.
 
 | | Tong | Talang | Bak | Basah |
@@ -1030,7 +1066,7 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 | W9 | T0(8) | jalur 0: 10, 11 | lantai 0: 10, 11 | keduanya |
 | W10 | T1(8) | tidak ada | lantai 1: 10 | tidak ada |
 
-**Gambar:** kincir kayu dan tembaga sebagian di bawah air, tong dua kolom dengan garis tinggi air, talang bambu dengan ujung kiri, tengah, kanan, dan tiang kecil. Airnya terang dan tipis, paling banyak 24 titik sekaligus; dengan reduced motion (`calm`) cukup kilau diam. Kincir berputar dua kali lebih cepat saat kapal jalan. **Hanya rupa:** hasil airnya sama.
+**Gambar:** kincir kayu dan tembaga sebagian di bawah air, tong dua kolom dengan garis tinggi air, talang bambu dengan ujung kiri, tengah, kanan, dan tiang kecil. Airnya terang dan tipis, paling banyak 24 titik sekaligus; dengan reduced motion (`calm`) cukup kilau diam. Kincir berputar dua kali lebih cepat saat kapal jalan. **Hanya rupa:** hasil airnya sama. **Kecepatan putarnya nanti juga menunjukkan tenaga yang dibagi** ([BUILDINGS.md](BUILDINGS.md), "Kincir"), jadi simpan sebagai satu angka yang bisa diatur. Di tahap B tenaganya selalu cukup dan kincir tidak pernah melambat karena mesin.
 
 **Suara:** deguk tong sekali, tetes yang nadanya sedikit berbeda tiap bak. Pelan, dan hanya kalau rakit terlihat.
 
@@ -1044,9 +1080,26 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 
 #### B2b. Kincir 2: panen ikut jatuh
 
-**Yang baru:** tong dan talang boleh ditambah sebanyak yang dimiliki, dan **panen matang di lantai atas jatuh sendiri** ke talang yang tepat di bawahnya, lalu menggelinding ke peti.
+**Yang baru:** tong dan talang boleh ditambah sebanyak yang dimiliki, dan **panen matang di lantai atas jatuh ke talang** yang tepat di bawahnya, lalu menggelinding ke peti. **Pertunjukannya menunggu pemain** (disetujui Ardy, 25 Desember 2026: "tapi kadang kan player ga terus menerus melihat waktu panen").
 
-**Yang dilihat pemain:** pagi itu, sesudah airnya, dua lobak lepas dari bak atas, jatuh *tok, tok* ke talang di bawah, menggelinding, dan masuk ke peti yang terbuka. Peti yang berisi sedikit bergoyang dan bisa diketuk: **Take all**.
+**Yang dilihat pemain:**
+1. Pagi itu dua lobak di bak atas sudah matang. Mereka **bergoyang pelan** di tangkainya dan belum jatuh. Di tong ada **tuas** kayu dengan gagang merah; pada pagi pertama ia berkilau sekali.
+2. Ia mengetuk tuas: orangnya berjalan ke sana dan menariknya. *Klak.* Yang matang lepas **berurutan**, dari yang paling dekat tong, *tok, tok, tok* ke talang, menggelinding, dan masuk ke peti yang terbuka.
+3. Peti yang berisi sedikit bergoyang dan bisa diketuk: **Take all**.
+4. Hari lain ia lupa. Besok paginya, saat ia pertama kali melihat rakit, yang tertinggal kemarin jatuh sendiri. Ia tetap menontonnya.
+
+**Tuas:**
+- Datang bersama Kincir 2, menempel di tong pertama, tidak memakai kolom. Kalau tongnya di lantai atas, talinya menjuntai ke papan bawah, jadi ia tidak perlu memanjat. **Satu tuas untuk seluruh rakit**, berapa pun tongnya.
+- Boleh ditarik kapan saja dan berapa kali saja sehari. Tanpa tenaga. Tidak ada yang siap: *klak* kecil, setetes air, dan satu kalimat.
+- Tidak ada tombol tetap baru: tuasnya sendiri yang diketuk, dan tandanya muncul saat dekat seperti benda lain.
+
+**Yang lupa tidak rugi:** semua yang siap dan tidak ditarik **jatuh sendiri pada fajar berikutnya, sebelum tanaman tumbuh**. Jadi yang berbuah lagi tidak kehilangan satu malam pun; hanya bak yang harus ditanam ulang kosong sehari lebih lambat. Kalau tidak ada yang perlu dijatuhkan, tidak ada tanda atau teguran.
+
+**Hasil dulu, gambarnya menyusul** (sama seperti air di B2a). Saat tuas ditarik atau fajar datang, isi peti dan bak **langsung** berubah dan disimpan. Yang dilihat pemain hanya tayangan dari yang sudah terjadi:
+- Paling lama enam detik. Banyak yang jatuh berarti jaraknya makin rapat, bukan makin lama.
+- Ia bebas berjalan dan bekerja selama itu. Bak atau peti yang disentuh sebelum tayangannya selesai langsung menunjukkan keadaan sebenarnya.
+- Tayangan fajar **menunggu sampai rakit pertama kali terlihat hari itu**: air lebih dulu, lalu panen. Pergi beberapa hari: yang ditayangkan paling banyak delapan buah dari fajar terakhir, dan petinya sudah penuh sejak awal.
+- Tidur, berlayar, atau menutup game di tengahnya tidak mengubah hasil apa pun. Dengan `calm`: isi peti bertambah satu per satu tanpa benda yang terbang.
 
 **Aturan panen jatuh:**
 1. Hanya bak di **lantai 1** yang kolomnya punya talang di **jalur 0**. Bak di lantai 0 tetap dipetik tangan sampai ada ruang di bawah rakit.
@@ -1057,7 +1110,9 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 6. Menanam lagi tetap dengan tangan.
 7. Sesudah bintang ada (C0): yang jatuh paling tinggi perak.
 
-**Urutan fajar:** kejutan kebun (`wonders`) ✅, tumbuh ✅, panen jatuh, lalu air. Satu kali tiap malam.
+**Urutan fajar:** panen yang sudah siap kemarin jatuh, kejutan kebun (`wonders`) ✅, tumbuh ✅, lalu air. Satu kali tiap malam. Tuas menjalankan langkah pertama itu saja, dengan fungsi yang sama.
+
+**H1 sampai H7 dites dua kali:** dengan menarik tuas, dan dengan tidur satu malam tanpa menariknya. Isi petinya harus sama.
 
 | | Susunan (tong T1(8), papan 4–19) | Hasil |
 |---|---|---|
@@ -1069,14 +1124,21 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 | H6 | Raksasa di lantai 1 kolom 10–12; jalur 0: 9–12 | Tetap di bak |
 | H7 | Jalur 0: 9–27, radish matang di lantai 1 kolom 11 | Tumpukan di kolom 27 |
 | H8 | Dua malam tanpa diambil | Peti memuat keduanya |
+| H9 | H1 tepat sesudah fajar saat radish baru matang, tuas belum ditarik | Tetap di bak, bergoyang |
+| H10 | Tuas ditarik dua kali berturut-turut | Sekali panen saja, yang kedua hanya *klak* |
+| H11 | Tuas ditarik, lalu game ditutup setengah detik kemudian | Sesudah dibuka: peti +2, bak kosong |
+| H12 | H5 ditarik siang ini, dan H5 yang jatuh fajar besok | Sea pea berbuah lagi pada malam yang sama |
+| H13 | Tiga hari di kota, lalu naik kapal | Semua isi peti benar, tayangan paling lama enam detik |
 
-**Kalimat:** `Harvest crate` · `Take all` · tas penuh memakai kalimat tas yang sudah ada ✅ · pagi pertama `Two radishes let themselves down.` (jumlah dan nama menyesuaikan)
+**Kalimat:** `Harvest crate` · `Take all` · tas penuh memakai kalimat tas yang sudah ada ✅ · tanda tuas `Let it fall` · tidak ada yang siap `Nothing is ready to fall yet.` · pertama kali jatuh sendiri `Two radishes let themselves down.` (jumlah dan nama menyesuaikan)
 
 **Sengaja tidak di sini:** rantai naik (B2c), batu giling, sisipan, saringan, lonceng, dan mengapung.
 
-**Sandbox:** "It lets itself down": dua lantai, kincir 2, delapan bak matang di atas, peti di ujung. Tidur sekali.
+**Sandbox:** "It lets itself down": dua lantai, kincir 2, delapan bak matang di atas, peti di ujung, dan tuas yang siap ditarik. Lalu "While you were away": sama, tetapi baru pulang sesudah tiga hari.
 
-**Lulus kalau** Ardy mengubah susunannya sesudah melihat panen pertama jatuh.
+**Gerakan menarik tuas** diperiksa alat gerak dari A0: tangan benar-benar sampai di gagang, badan ikut turun.
+
+**Lulus kalau** Ardy mengubah susunannya sesudah melihat panen pertama jatuh, dan menarik tuas lagi besoknya karena ingin, bukan karena takut rugi.
 
 ---
 
@@ -1089,7 +1151,7 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 2. Ia menyeret **Kelp rope** ke bawah papan. Talinya jatuh, basah, lalu bergoyang mengikuti arus.
 3. Besok pagi daunnya penuh. Di tepi papan, tepat di atas tali itu, ada simpul yang ikut bergoyang; **simpul itulah yang diketuk** di luar Build. Orangnya membungkuk, menarik dua tarikan, dan kelp masuk ke tas. Tanpa tenaga.
 4. **Clam rope** sama, dengan keranjang kecil. Lebih jarang, lebih mahal.
-5. Dengan Kincir 2, **rantai** ikut datang. Ditaruh di sebelah sebaris tali, ia berputar pelan, dan tiap pagi mengangkat isinya: keranjang naik, terbalik di atas, *tok*, lalu menggelinding di talang ke peti yang sama dengan lobak dari atas.
+5. Dengan Kincir 2, **rantai** ikut datang. Ditaruh di sebelah sebaris tali, ia berputar pelan, dan **saat tuas ditarik** mengangkat isinya (lupa ditarik: fajar berikutnya, seperti panen): keranjang naik, terbalik di atas, *tok*, lalu menggelinding di talang ke peti yang sama dengan lobak dari atas.
 
 **Angka awal** (diputuskan model, boleh diubah Ardy; dicatat di [ECONOMY.md](ECONOMY.md) saat dibangun):
 
@@ -1108,11 +1170,11 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 3. Di atas, isinya jatuh ke talang jalur 0 yang menempel di kolom rantai. Dua sisi bertalang: ke kanan. Tanpa talang: tumpukan kecil di kaki rantai, di papan.
 4. Talang yang hanya tersambung ke rantai mengalir menjauhi rantai. Kalau juga tersambung ke tong, **arah airnya yang menang**. Setelah itu berlaku aturan panen jatuh nomor 3.
 5. Kelp dan kerang tidak ikut hitungan panen kebun.
-6. **Urutan fajar yang lengkap:** kejutan kebun, tumbuh (tanaman dan tali), rantai, panen jatuh, lalu air.
+6. **Urutan fajar yang lengkap:** rantai mengangkat tali yang siap sejak kemarin, panen yang siap sejak kemarin jatuh, kejutan kebun, tumbuh (tanaman dan tali), lalu air. **Satu tuas untuk rantai dan panen sekaligus:** yang dari bawah naik lebih dulu, lalu yang dari atas turun, dan keduanya bertemu di talang yang sama.
 
 **Tabel kasus. Tulis sebagai tes sebelum kodenya.** Semua di jalur bawah dan jalur 0, tanpa tong kecuali disebut, semua tali siap.
 
-| | Susunan | Hasil pagi |
+| | Susunan | Hasil sesudah tuas, atau sesudah satu fajar tanpa tuas |
 |---|---|---|
 | C1 | Kelp di 5, tanpa rantai | Tali siap, tidak ada yang berpindah |
 | C2 | Kelp di 5 dan 6, rantai di 7, tanpa talang | Tumpukan 4 kelp di kolom 7 |
@@ -1121,9 +1183,9 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 | C5 | Kerang di 8, rantai di 7, jalur 0: 6, 5, peti di 4 | Peti +1 clam |
 | C6 | Kelp di 6, rantai di 7, jalur 0: 6 dan 8, peti di 5 dan 9 | Peti di 9 yang terisi |
 | C7 | Kelp di 6, rantai di 7, jalur 0: 8, 9, 10, tong T0(11), peti di 6 | Air mengalir ke kiri dari tong, jadi kelp ikut turun ke kaki rantai: tumpukan di kolom 7 |
-| C8 | Seperti C3, tiga malam tanpa diambil | Peti +12 kelp, karena talinya kosong lagi tiap pagi |
+| C8 | Seperti C3, tiga fajar tanpa tuas dan tanpa mengambil | Peti +12 kelp, dan talinya penuh lagi |
 
-**Gambar, satu contoh dulu:** jendela air bening, satu tali kelp, satu tali kerang, dan rantai, dinilai Ardy bersama hasil B2b sebelum dilukis lengkap. Ini gaya baru. Tali paling panjang 110, jadi masih terlihat tanpa menurunkan kamera. Di luar Build airnya tetap seperti sekarang, dengan bayangan tali yang samar. Percobaan 2a+f (`js/deep.js`, `js/deep-art.js`) sudah punya air dan tanaman laut yang bisa dipakai lagi. Gerakan menarik diperiksa alat gerak dari A0.
+**Gambar, satu contoh dulu:** jendela air bening, satu tali kelp, satu tali kerang, dan rantai, dilihat di sebelah tokoh dan rakit sebelum sisanya dilukis. Ini gaya baru, jadi gambarnya masuk `docs/CHECK-B.md` paling atas supaya Ardy bisa menilainya. Tali paling panjang 110, jadi masih terlihat tanpa menurunkan kamera. Di luar Build airnya tetap seperti sekarang, dengan bayangan tali yang samar. Percobaan 2a+f (`js/deep.js`, `js/deep-art.js`) sudah punya air dan tanaman laut yang bisa dipakai lagi. Gerakan menarik diperiksa alat gerak dari A0.
 
 **Yang mudah terlewat:** bayangan cermin rakit tidak menutupi jendela bening · kapal yang sedang berlayar membuat tali condong ke belakang · di Shell Islet saat surut tali tetap di air · simpul harus tetap bisa diketuk di belakang bak.
 
@@ -1131,7 +1193,7 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 
 **Sengaja tidak di sini:** tiram, jaring, taman karang, lampu ikan malam (tahap G) · panci yang memasak sendiri · rantai sampai lantai atas.
 
-**Sandbox:** "What hangs below": enam tali dan rantai di laci, kincir 2, satu peti, lobak matang di atas. Tidur sekali.
+**Sandbox:** "What hangs below": enam tali dan rantai di laci, kincir 2, satu peti, lobak matang di atas. Tarik tuasnya.
 
 **Lulus kalau** Ardy membuka tab Below lagi keesokan harinya untuk melihatnya, dan satu orang lain menaruh rantai di sebelah tali tanpa dijelaskan.
 
@@ -1164,6 +1226,8 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 #### B4a. Kandang bebas dan simpanan lama
 
 - **Kandang dan pengaduk** bisa digeser seperti bak; kandang 6 kolom, pengaduk 2. Di `js/hen.js` tempatnya sekarang angka tetap (`COOP`, `DOOR`, `CHURN`, `LANES`, `FOOT`, `HIDES`): semuanya menjadi hitungan dari tempat kandang. Puffhen yang sedang di luar berjalan ke pintu barunya, tidak meloncat. Telur dan custard yang sedang jadi ikut.
+- **Telur menunggu dilihat juga** (disetujui Ardy, 25 Desember 2026). Mencari telur yang disembunyikan ✅ **tidak berubah**: itu permainannya, bukan pekerjaan. Yang baru hanya untuk telur yang **tidak ditemukan**, yang hari ini diam-diam pindah ke sarang ✅: saat pemain pertama kali lewat, ia melihatnya menggelinding masuk ke sarang. Kalau ada talang jalur 0 yang menempel di dinding kandang, telur itu menggelinding terus ke peti, dengan aturan arah dan tumpukan yang sama seperti panen. Talang yang tersambung ke tong ikut arah airnya; kalau tidak, menjauhi kandang.
+  - Kasus: N1 tanpa talang, telur kemarin ada di sarang · N2 talang di sebelah kandang dan peti di ujungnya, peti +1 telur · N3 talang tanpa peti, tumpukan 1 telur · N4 telur hari ini yang masih tersembunyi tidak pernah ikut · N5 tiga hari pergi, jumlahnya sama dengan sekarang · N6 air mengalir ke arah kandang, telur tetap di sarang.
 - Kandang baru yang dibeli di Tobi muncul di tempat bebas terdekat dari tempat lamanya. Kalau penuh, ia menunggu di laci, dan pagi mengatakannya.
 
 **Memindahkan simpanan lama**, sekali, saat dimuat, di `js/save.js` atau `DAY.load`:
@@ -1234,7 +1298,7 @@ Cara menilainya di [LESSONS.md](LESSONS.md) 4b. **Semuanya masih di atas kertas*
 | **B1a** | Tanaman yang sudah ditanam tidak bisa dipindah; mencangkulnya berarti kehilangan. Salah taruh dibongkar satu-satu | Bak digeser bersama tanamannya, dan ada Undo | **Bebas:** salah menanam tidak pernah merugikan | **Enak dipakai:** petak Stardew tepat dan pasti. Seretan jari kita harus sama pastinya |
 | **B1b** | Ladangnya rata; ruang bertambah ke samping | Kebun bertingkat dengan tangga | **Indah dan bebas:** ruang bertambah ke atas | **Enak dipakai:** satu lantai lebih sederhana. Satu ketukan harus tetap cukup |
 | **B2a** | Penyiram membasahi 4, 8, atau 24 petak di sekitarnya, diam-diam tiap pagi. Pemain menghafal susunan terbaik | Air terlihat berjalan dari tong ke bak | **Puas dan dalam:** jalurnya dirangkai sendiri dan ditonton | **Mudah dipahami:** penyiram cukup ditaruh. Talang harus sama jelasnya, karena itu Tobi memasang yang pertama |
-| **B2b** | Gubuk Junimo memanen sendiri di sekitarnya, tetapi baru sangat jauh di permainan | Panen jatuh ke talang mulai musim semi pertama | **Puas:** terlihat jatuh dan menggelinding | **Mudah dipahami:** hanya bak atas yang bertalang yang jatuh. Kalau orang bertanya kenapa, petunjuknya kurang |
+| **B2b** | Gubuk Junimo memanen sendiri di sekitarnya, tetapi baru sangat jauh di permainan | Panen matang menunggu di tangkainya; satu tarikan tuas menjatuhkan semuanya ke talang | **Puas:** pemain yang memulainya, dan selalu melihatnya | **Mudah dipahami:** hanya bak atas yang bertalang yang jatuh. Garis bayangan menunjukkannya sebelum dilepas; kalau orang masih bertanya kenapa, petunjuknya kurang |
 | **B2c** | Perangkap kepiting diambil satu-satu, dan umumnya perlu umpan tiap kali | Tali terisi sendiri, rantai mengangkat yang bersebelahan | **Indah dan hidup:** kebun kedua di bawah kakimu | **Mudah dipahami:** tiga jalur sekaligus. Tab Below tidak boleh muncul sebelum pemain memakai talang |
 | **B3** | Gudang yang bisa dihias bebas, tetapi berdiri sendiri | Gubuk dengan nama pilihanmu, dan panen masuk lewat lubangnya | **Bebas:** ruangannya tersambung dengan kebun | **Banyak perabot:** Stardew jauh lebih banyak. Diterima, menyusul di tahap E |
 | **B4** | Bangunan baru dipesan lewat menu tukang kayu di rumahnya | Kartu di laci, bayangannya ditaruh dulu, lalu dibayar | **Enak dipakai:** lihat dulu, bayar kemudian, bisa dibatalkan | **Ingin besok:** di Stardew orang menunggu bangunannya jadi. Di sini bak langsung ada, tetapi Kincir dan gubuk tetap menunggu pagi |
@@ -1291,7 +1355,7 @@ Setelah 2a++, sebelum 2b. Pemain hampir tidak melihat bedanya.
 
 **Dibangun 25 Desember 2026:** `tests/gangplank.test.js` (T1 sampai T3 dan T6) dan `tests/ashore.test.js` (T4, T5). Jarak kapal boleh merapat sengaja tidak diubah, supaya kapal di simpanan lama tidak bergeser; hanya titiannya yang menjulur lebih jauh ke dermaga. Gambarnya dari pemeriksa (`gangplank.webp`), bukan cat ulang pembangun.
 
-Bahan contohnya ada di patch yang sama dengan A4. Di contoh, titian baru sudah dicoba dengan satu ketukan dan bekerja; pembagian dengan kemudi **belum** dibuat.
+**Gambar titiannya sudah jadi dan dipakai apa adanya**, tidak dilukis ulang; yang dibangun hanya ketukannya. Bahan contohnya ada di patch yang sama dengan A4. Di contoh, titian baru sudah dicoba dengan satu ketukan dan bekerja; pembagian dengan kemudi **belum** dibuat.
 
 ## Turun ke darat: layar sendiri
 

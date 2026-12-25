@@ -42,6 +42,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | Shapes, names, recipes, past mistakes in the code | `docs/CODE.md` | The code's shapes change |
 | Pictures, people, movement, light | `docs/ART.md` | The kit or the style changes |
 | Everything on the screen that is not the world: signs, pages, icons | `docs/UI.md` | A sign or page is added or changes |
+| What the builder of stage B hands to the checker, release by release | `docs/CHECK-B.md` (Indonesian) | At the end of every release of stage B; it goes away once stage B is live |
 | What changed for players | `CHANGELOG.md` | In the same commit as the change |
 
 | Task | Read besides the two above |
@@ -220,15 +221,16 @@ node tests/speed.js ../old     not a test: what a frame costs, beside another ve
 
 ## Who builds, who checks
 
-Ardy, 25 December 2026: quality matters more than speed, and this runs by itself, without asking him each time. **Hard decisions are made by the strongest model at hand (now Opus); a lighter one (now Sonnet) builds what they say.**
+Ardy, 25 December 2026: quality matters more than speed, and this runs by itself, without asking him each time. **Hard decisions are made by the strongest model at hand (now Opus); a lighter one (now Sonnet) builds what they say.** **Everything that can be seen is made by the stronger model:** pictures, animation, light, effects, and the look of pages. The lighter one makes logic, data, and tests (Ardy, 25 December 2026: "Setuju bro", after a toy built by the lighter one came back uglier than the old one).
 
 1. **A sheet before every stage.** The stronger model writes it in `docs/PLAN.md` before the stage starts: what the player sees and touches, in order; the words on the screen; what must not change; cases for the tests; what counts as good. **It starts from Stardew** (Ardy, 25 December 2026): for each release, what Stardew does there, what we do, where we must be beyond it, and where we could fall below (`docs/LESSONS.md`, 4b). A release that cannot name what it does better is designed again before it is built. A builder who has to guess about taste, or finds the sheet wrong, asks the checker, not Ardy, and writes the answer into the sheet.
 2. **A check before `main`.** A small stage (A) is checked once, at its end, as a whole; a large one (B, C, and what is as large) after every release, because its parts stand on each other (Ardy, 25 December 2026). The builder pushes the release to its own branch and gives the checker: branch and commit, test results as they are, pictures (phone, small phone, PC; day and night; before and after), what differs from the sheet, what was not checked. The checker runs or reads the tests, **looks at the pictures**, reads the change beside the sheet, and answers "passed" or a list of what to repair. **Without "passed", nothing goes to `main`.** Passed: the builder pushes at once, without waiting for Ardy. While waiting, the builder may prepare the next release.
+   **Pictures are judged first, side by side with what was there before** and with the sample Ardy approved (Ardy, 25 December 2026, after a toy came back uglier than the old one). Less beautiful or less alive than either: not passed, however many tests pass.
    **Every check compares what the release touches with Stardew,** openly and by name, through the seven glasses in `docs/LESSONS.md`, 4b (Ardy, 25 December 2026). Easy to understand and pleasant to use may never be below Stardew; at least one glass must be beyond it, in one sentence a player can see. Say what the evidence is: played by a person, seen in the game, or only on paper.
 3. **Whoever built it does not check it.**
-4. **One feature, one release.** Two large things in one sheet are two releases.
+4. **One feature, one release.** Two large things in one sheet are two releases. The sheet says for each part who makes it. Pictures are finished first; the lighter model puts them in and does not repaint them.
 5. **One example first** for pictures of a new kind: Ardy judges it, then the others follow it.
-6. **Built by the stronger model as well:** movement of the body, the flow of water and goods, how a blow feels in the cave, and saves. Their cases in the sheet become tests before the code.
+6. **Built by the stronger model as well**, besides everything that can be seen: movement of the body, the flow of water and goods, how a blow feels in the cave, and saves. Their cases in the sheet become tests before the code.
 7. **At the end of a stage Ardy plays it on the phone,** about ten minutes. Give him three things to try, and one question.
 
 **What we decide without asking** (Ardy, 25 December 2026: "langsung saya percayain sama kamu", and the same for dialogue and characters): prices, names of creatures, what The Deep holds, the style of pictures, which model builds what, lines and the depth of people, small repairs. Write each in `docs/DECISIONS.md` with its reason and tell Ardy at the end of the stage; he may change any of it. Within a stage nothing is asked; it runs until it is live.
@@ -236,7 +238,8 @@ Ardy, 25 December 2026: quality matters more than speed, and this runs by itself
 **Where we still stop:**
 - **after every stage:** it goes live, Ardy plays it, and the next one starts only when Ardy says "mulai" (Ardy, 25 December 2026: "tiap tahap selesai dipush dulu saya biar coba dulu bro di live gamenya")
 - marriage, and every line or thing that touches faith: always ask
-- once inside stage B, after B1 (the free garden), for Ardy to try it on the phone; and the whole first spring is judged after stage C with D1 and D2. We can check that the game is right, not that it is fun
+- **stage B is the exception to "who builds" and "after every release"** (Ardy, 25 December 2026): Opus builds all of it in one run on the branch `tahap-b`, without a stop after B1, and never pushes to `main`; it is checked whole, release by release, before `main` (`docs/PLAN.md`, "Tahap B")
+- the whole first spring is judged after stage C with D1 and D2. We can check that the game is right, not that it is fun
 - when Ardy says stop. And nothing agreed with Ardy is cut without explaining it first
 
 ## Git and publishing

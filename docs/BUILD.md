@@ -93,7 +93,9 @@ Ardy, 24 Desember 2026: *otomatisasi dan menata letak adalah kepuasan tersendiri
 | Di rantai | Barang **naik** |
 | Di perut kapal | Kering, jadi jatuh lagi, masuk ke panci dan peti |
 
-Satu talang membawa air **dan** panen. Sayur matang yang di bawahnya ada talang akan jatuh sendiri ke sana.
+Satu talang membawa air **dan** panen. Sayur matang yang di bawahnya ada talang jatuh ke sana.
+
+**Pertunjukannya menunggu pemain** (Ardy, 25 Desember 2026). Orang tidak selalu ada di rakit saat panen jatuh, dan tontonan yang tidak dilihat percuma. Jadi yang matang bergoyang di tangkainya sampai **tuas** di tong ditarik: satu tarikan untuk seluruh rakit. Lupa menarik tidak merugikan: besok paginya semua jatuh sendiri, dan itu pun menunggu sampai rakitnya terlihat. Hasilnya selalu dihitung lebih dulu, jadi tidak ada yang hilang kalau tidak ditonton. Rinciannya di [PLAN.md](PLAN.md), B2b.
 
 **Tidak pernah macet.** Yang tidak diterima satu panci lewat begitu saja ke bawah. Yang jatuh ke lantai tinggal diambil. Kesalahan menghasilkan pemandangan lucu, bukan kerugian.
 
@@ -115,12 +117,61 @@ Mainan terpisah, bukan bagian dari game: tiga lantai di atas, bagian bawah rakit
 
 **Menyambungkan lebih berharga daripada memperbanyak.** Itu yang membuat orang ingin merombak lagi.
 
-**Kecepatannya untuk mencoba, bukan untuk game.** Di game, tanaman tetap tumbuh per malam, jadi rangkaian bekerja sekali setiap pagi, sekitar satu menit yang enak ditonton. Harganya dihitung ulang sebelum masuk game.
+**Kecepatannya untuk mencoba, bukan untuk game.** Di game, tanaman tetap tumbuh per malam, jadi rangkaian bekerja sekali sehari, saat tuasnya ditarik, beberapa detik yang enak ditonton. Harganya dihitung ulang sebelum masuk game.
 
 **Kritik terhadap ide ini:**
 - Kalau semua otomatis, tidak ada lagi yang dikerjakan tangan. Karena itu **memasak sendiri dan memetik sendiri menghasilkan mutu yang lebih baik** (usulan: yang jatuh ke talang paling tinggi perak), dan rangkaian menang di jumlah.
 - Penggemar cozy bisa takut melihat pabrik. Karena itu bahannya kayu, tembaga, dan tali; tidak ada layar angka, dan **tidak ada tujuan yang mewajibkannya**.
 - Kisi kotaknya terlihat seperti papan percobaan. Di game ia harus menjadi rangka kayu yang cantik.
+
+## 3c. Puncaknya: pohon everfig dan Kincir Raya 🔨
+
+*(ide Ardy, disetujui 25 Desember 2026: "semacam superfruit dan mesin super yang sering berbuah konstan? Jadi animasinya selalu ada?")* **Tahun kedua, tahap K**, sesudah talang dan kincir biasa terbukti seru. Nama dan angkanya usulan kita.
+
+**Yang diimpikan:** sore di tahun kedua. Kamu duduk di haluan, dan di belakangmu rumahnya bekerja: buah jatuh, menggelinding, diperas, bertemu keju dari kandang dan kerang dari bawah rakit, lalu naik ke menara peti. Tidak pernah berhenti, dan semuanya kamu yang menyusun.
+
+**Pohon everfig.**
+- **Hasil cangkokan, bukan sihir.** Tiga ranting dari tiga pohon ara tua: teras teh ibu Nell di Fernwick, bangkai kapal di Saltmarrow, dan pulau kecil di Kelp Cathedral. Nell mengajari menyambungnya ke satu batang muda. Dicangkok di musim semi tahun kedua, dan berbuah mulai sekitar hari 106, sesudah puncak cerita.
+- **Malamnya dua puluh empat buah kecil siap, siangnya jatuh satu demi satu.** Satu hari kita 12 menit, jadi satu pohon menjatuhkan satu buah tiap setengah menit, dua pohon tiap seperempat menit. Tiap buah berjalan sekitar dua puluh detik lewat talang dan mesin, jadi dengan dua pohon hampir tidak pernah kosong. Jadi aturan "tanaman tumbuh per malam" tetap berlaku, tetapi selalu ada yang bergerak. Ia tidak menunggu tuas: ini satu-satunya yang jatuh sepanjang hari sejak awal.
+- **Tidak ada di musim dingin?** Tetap berbuah. Itu yang membuatnya istimewa, dan rumah tetap hidup di musim yang sepi.
+- **Paling banyak dua pohon**, masing-masing 3 kolom. Pohon kedua dari cangkokan pohon pertama, mulai sekitar hari 126.
+- Yang jatuh paling tinggi perak. **Yang dipetik sendiri dari dahannya bisa emas atau ungu**, untuk hadiah dan masakan.
+
+**Kincir Raya membuatmu kaya, kalau kamu pandai menyambungkannya** *(diperbarui 25 Desember 2026; Ardy: "Kaya rayanya tidak secepat stardew tapi jangan terlalu pelit bro")*. Mesinnya mengisi **peti berangkat**: empat barang apa saja dari talang, dikirim kapal pos ke kota jauh keesokan paginya. Isinya dibayar penuh, lalu ditambah menurut **berapa asal yang bertemu di dalamnya**: kebun, kandang, laut, dan dapur.
+
+| Asal di dalam satu peti | Tambahan di atas harga isinya |
+|---|---|
+| Satu, misalnya everfig saja | 90 |
+| Dua | 135 |
+| Tiga | 180 |
+| **Keempatnya** | **230** |
+
+Dibeli satu per satu, tiap bagian berdiri besok pagi dan **langsung terasa di penghasilan pagi sesudahnya**:
+
+| Bagian | Koin | Peti sehari | Yang baru bisa disambungkan |
+|---|---|---|---|
+| **Poros besar** | 6.000 | 4 | Kebun. Tuas juga punya kait: dipasang, panen jatuh satu demi satu sepanjang hari; dilepas, menunggu ditarik seperti biasa |
+| **Pemeras** | 10.000 | 6 | Kandang: telur, susu, dan wol ikut masuk peti. Buah boleh diperas dulu |
+| **Pembotol** | 14.000 | 8 | Laut: hasil bawah rakit |
+| **Menara peti** | 20.000 | 10 | Dapur: masakan dari panci. Barang lebihnya dipilah ke kotak jual, kulkas, atau peti pilihanmu |
+
+- **Tidak ada susunan yang benar.** Yang dihitung hanya apa yang sampai ke dalam peti, bukan letaknya di rakit. Jadi ini bukan bonus bertetangga ([RULES.md](RULES.md) D7).
+- **Terlihat sebelum dibeli dan sebelum disambung:** tiap asal punya lambang di sisi peti. Lambang yang belum menyala adalah undangan untuk merombak lagi.
+- **Kebun, kandang, laut, dan dapur tetap perlu.** Mesin tanpa isi hanya berputar. Peti yang kurang isi menunggu besok, tidak pernah hilang.
+- **Panen mahal dan yang berbintang emas** tetap paling untung dijual sendiri, disajikan di kedai, atau dijadikan hadiah, karena tambahan peti jumlahnya tetap.
+
+**Untuk orang kaya** ([ECONOMY.md](ECONOMY.md) 5b): kapal termegah, rumah singgah di tiap pelabuhan, suar emas di atap, dan pesta untuk seluruh pelabuhan.
+
+**Yang dijaga:**
+1. **Hasilnya dihitung dari jam, bukan dari yang ditonton.** Di gua, tidur, atau di kota: petinya sama. Kembali di tengah hari, kamu langsung melihat yang berikutnya jatuh.
+2. **Tetap nyaman didengar.** Nadanya lembut, berganti-ganti, makin pelan saat kamu menjauh, dan ada pengaturnya sendiri di Settings. Malam hari hampir diam.
+3. **Paling banyak dua belas benda bergerak sekaligus**, lebih sedikit di pengaturan efek rendah. Diukur dengan `node tests/card.js` dan di HP Ardy sebelum naik.
+4. **Tidak wajib.** Tidak ada cerita, suar, atau proyek kota yang memintanya. Kait dan tiap bagian bisa dimatikan.
+5. **Kayu, tembaga, dan tali**, bukan pabrik.
+
+**Dibanding Stardew:** di sana satu rumah kaca berisi buah kuno yang dijadikan anggur sudah membuat uang tidak berarti, dan caranya selalu sama. Di sini kaya datang dari menyambungkan empat bagian rumahmu, sekitar dua kali pendapatan sebelumnya, dan prosesnya terlihat. Yang bisa jatuh di bawah: mesin Stardew cukup ditaruh. Karena itu poros pertama sudah menghasilkan dengan satu asal saja.
+
+**Hitungannya:** [ECONOMY.md](ECONOMY.md) 5b. **Lulus kalau** Ardy berdiri menontonnya tanpa sedang mengerjakan apa pun, dan masih memetik kebunnya dengan tangan minggu berikutnya.
 
 ## 4. Hewan
 

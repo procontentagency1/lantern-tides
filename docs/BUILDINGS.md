@@ -162,7 +162,7 @@ Dulu perpustakaan. Buku-bukunya ✅ tetap ada.
 | **1** | Harga di peti selalu sama | Meja lipat: tiga barang, harga lebih baik, dan kamu melihat siapa yang membeli |
 | **2** | Orang bertanya barang yang tidak kamu bawa | Atap dan rak enam barang. **Pesanan untuk besok** |
 | **3** | Barang yang laku di satu kota tidak laku di kota lain | Selera tiap pelabuhan terbaca: **satu papan di tiap dermaga** menulis satu barang yang dicari. Berlayar membawa barang yang tepat |
-| **4** | Kalau berjualan, kamu tidak bisa memancing | **Pegawai** menjaga kedai selagi kamu pergi ([SYSTEMS.md](SYSTEMS.md) 7b) |
+| **4** | Kalau berjualan, kamu tidak bisa memancing | **Pegawai** menjaga kedai selagi kamu pergi, dan Nell menyimpan kabar untukmu ([SYSTEMS.md](SYSTEMS.md) 7b) |
 | **5** | Pasar bulan purnama hanya sekali seminggu | **Pasar malam di geladakmu:** pedagang lain menyewa tempat, dan kamu yang menata lapaknya |
 
 **Yang membuatnya dalam:** barang yang kamu pajang di depan mengundang orang yang berbeda. Bunga memanggil Marisol, ikan asap memanggil nelayan. Pembeli membawa kabar dan potongan peta.
@@ -187,6 +187,8 @@ Tempatnya di bawah rakit.
 **Yang membuatnya dalam:** tenaganya terbatas. Pompa, rantai, dan batu giling berbagi putaran yang sama. Tidak pernah berhenti, hanya lebih pelan.
 
 - **Pembagiannya harus terlihat:** dari poros ada tali ke tiap mesin, dan tali yang berbagi berputar lebih pelan. Tanpa itu pemain hanya melihat semuanya melambat dan tidak tahu kenapa.
+- **Tanpa angka** (disetujui Ardy, 25 Desember 2026): kincirnya sendiri berputar lebih berat dan pelan begitu mesin ketiga menyala, dan ringan lagi begitu satu dilepas. Pemain melihat sebab dan akibatnya dalam satu detik, karena perubahannya langsung, bukan besok. Saat mesin baru diseret di Build, putarannya sudah ikut melambat sebagai bayangan.
+- **Garis bayangan** menunjukkan ke mana air dan panen akan pergi selama sesuatu diseret, sebelum dilepas ([PLAN.md](PLAN.md), B2a).
 - **Tingkat 1 dan 2 tenaganya selalu cukup.** Teka-teki membagi baru datang di tingkat 3, saat memang ada tiga mesin.
 - **Kincirnya hanya satu.** Nama kincir angin dan kincir air di dokumen lama berarti bangunan ini (Ardy, 24 Desember 2026).
 
@@ -270,7 +272,7 @@ Dengan itu olahan menjadi 19% pendapatan, kebun 40%, laut 17%, hewan 18%, kedai 
 ### Waktu pagi: tadinya terlalu penuh
 
 Dengan semua bangunan, urusan rumah memakan **41%** hari. Batas kita 35%. Sesudah diperbaiki paling tinggi 34%, sekitar hari 63, lalu turun ke 28%:
-- Kincir tidak hanya menyiram. **Panen yang matang ikut jatuh ke talang**, seperti di mainan percobaan.
+- Kincir tidak hanya menyiram. **Panen yang matang ikut jatuh ke talang** saat tuasnya ditarik, atau sendiri keesokan paginya ([BUILD.md](BUILD.md) 3b).
 - Hewan tingkat 4 ke atas makan sendiri. Yang tersisa hanya elusan.
 
 ### Bahan: lima di atas tanah

@@ -4,7 +4,7 @@
 
 Ditulis untuk AI yang membangun, dan bisa dibaca Ardy. Isi tiap sistem ada di dokumen rumahnya; di sini hanya **urutan, ukuran, dan kapan boleh lanjut**. Urutan lama di dokumen lain (bagian 9) sekarang menjadi langkah rinci di dalam tahap di bawah.
 
-**Tahap A dimulai 25 Desember 2026.** **Tiap tahap naik ke game live, lalu berhenti sampai Ardy mencobanya dan bilang "mulai" untuk tahap berikutnya** (Ardy, 25 Desember 2026). Di dalam satu tahap semuanya dikerjakan penuh tanpa bertanya; hanya tahap B berhenti sekali di tengah, sesudah B1.
+**Tahap A dimulai 25 Desember 2026.** **Tiap tahap naik ke game live, lalu berhenti sampai Ardy mencobanya dan bilang "mulai" untuk tahap berikutnya** (Ardy, 25 Desember 2026). Di dalam satu tahap semuanya dikerjakan penuh tanpa bertanya. Tahap B dibangun sekali jalan di cabang `tahap-b` dan diperiksa sebelum `main`.
 
 ## 1. Apa itu versi 1
 
@@ -84,7 +84,7 @@ Semua yang sudah ada menjadi mudah dipahami, sebelum ada yang baru.
 
 ### Tahap B. Rumah yang ditata sendiri · L
 
-**Lembar kerjanya sudah ditulis:** [PLAN.md](PLAN.md), "Tahap B". Di sana dipecah menjadi delapan rilis kecil. **⚑ Berhenti sekali sesudah B1:** Ardy mencoba kebun bebas di HP.
+**Lembar kerjanya sudah ditulis:** [PLAN.md](PLAN.md), "Tahap B". Di sana dipecah menjadi delapan rilis kecil. Dibangun sekali jalan oleh Opus di cabang `tahap-b`, tanpa jeda sesudah B1, lalu diperiksa sebelum `main`.
 
 | Rilis | Isinya | Dokumen | Lulus kalau |
 |---|---|---|---|
@@ -200,9 +200,12 @@ Isi The Deep kita putuskan lalu laporkan.
 |---|---|---|---|
 | K1 | **Enam impian rumah**, dicicil, pemain memilih urutannya | [ECONOMY.md](ECONOMY.md) 5 | Ia menabung untuk impian kesukaannya |
 | K2 | **Bintang ungu**, katalog musim, barang langka Moon Market dan Auntie Ondo, jamuan | [ECONOMY.md](ECONOMY.md) 4 | Uang tidak menganggur lebih dari lima hari |
-| K3 | Bangunan tingkat 4 dan 5, anak tangga 4: pesanan besar, pegawai dan cabang kedai ([SYSTEMS.md](SYSTEMS.md) 7b) | [BUILDINGS.md](BUILDINGS.md), [ECONOMY.md](ECONOMY.md) 4 | – |
+| K3 | Bangunan tingkat 4 dan 5, anak tangga 4: pesanan besar, pegawai (Nell jadi tuan rumah kedai) dan cabang kedai ([SYSTEMS.md](SYSTEMS.md) 7b) | [BUILDINGS.md](BUILDINGS.md), [ECONOMY.md](ECONOMY.md) 4 | – |
 | K4 | Kota yang berubah sendiri: satu kabar kota tiap musim, bantuan sahabat | [PEOPLE.md](PEOPLE.md) 8, P4 dan P5 | – |
 | K5 | Kalimat tahun kedua untuk semua orang | [PEOPLE.md](PEOPLE.md) 8 | – |
+| K6 | **Pohon everfig:** tiga ranting, mencangkok bersama Nell, buah yang jatuh sepanjang hari | [BUILD.md](BUILD.md) 3c | Ia berhenti sejenak untuk melihat buahnya lewat |
+| K7 | **Kincir Raya**, empat bagian yang dibeli satu per satu. Diukur di HP Ardy | [BUILD.md](BUILD.md) 3c, [ECONOMY.md](ECONOMY.md) 5b | Kebun tangan tetap dipakai minggu berikutnya, dan HP tidak melambat |
+| K8 | **Kemewahan:** pesta seluruh pelabuhan, rumah singgah, kapal termegah, suar emas. Satu per satu; yang belum sempat menyusul sesudah versi 1 | [ECONOMY.md](ECONOMY.md) 5b | Ia memamerkannya kepada orang lain |
 
 ### Tahap L. Poles dan versi 1 · M
 

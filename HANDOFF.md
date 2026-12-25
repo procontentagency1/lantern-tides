@@ -6,11 +6,12 @@
 
 ## Now
 
+- **25 December 2026, plan only: what automation grows into** (Ardy finds it the most fun part). A lever lets the harvest fall when the player looks (stage B, `docs/PLAN.md` B2b); the everfig and the Great Wheel crown it in the second year (K6, K7; `docs/BUILD.md` 3c, counted by `docs/calc/super.js`). The end of the game may make one rich, by connecting garden, animals, sea, and kitchen (`docs/ECONOMY.md` 5b, agreed with Ardy). Machines tend goods, people tend people: Nell hosts the stall (`docs/SYSTEMS.md` 7b).
 - **25 December 2026: A5 joins stage A, an easier way ashore** (`docs/PLAN.md`, "A5"): a larger gangplank that no longer fights with the helm for the finger. The fourth sample is the reference for A4: fewer flowers at the left, prettier boxes.
 - **25 December 2026: A4 joins stage A, a boat one can read** (`docs/PLAN.md`, "A4"): a mailbox with a flag, a selling box one can see, fewer vines, a paler town while aboard. Ardy judged the sample picture: larger boxes, flowers stay but cover nothing. It is built after A3 and goes live on its own. Also agreed: all beacon pages visible from the start (C6c) and the first music (C9).
 - **25 December 2026, plan only: five town projects, one after each beacon**, instead of twelve in the second year; six dreams for the house take their place as a goal for coins (`docs/ECONOMY.md` 5, `docs/calc/year2.js`). The storm night moves to the quay and is played, not watched (`docs/STORY.md` 4). What is expansive waits for a DLC or update (`docs/ROADMAP.md` 8).
 - **25 December 2026, plan only: the main story is whole** (`docs/STORY.md`, agreed with Ardy in its direction): Wren built the houseboat for his own family and never dared to knock; the player finishes it. It mends four holes in the old story. Act 1 belongs to stage C. The line that mentions Wren’s death is shown to Ardy first.
-- **25 December 2026: a stronger model writes the sheets and checks every release before `main`** (`AGENTS.md`, "Who builds, who checks"). The sheet of stage B is written (`docs/PLAN.md`, "Tahap B"); stage B waits until Ardy has played stage A live and says "mulai", and stops once after B1.
+- **25 December 2026: a stronger model writes the sheets and checks every release before `main`** (`AGENTS.md`, "Who builds, who checks"). The sheet of stage B is written (`docs/PLAN.md`, "Tahap B"); stage B starts when stage A is live and Ardy starts it. **It is built in one run by Opus on the branch `tahap-b`, without a stop after B1, never to `main`; it is checked before `main`.**
 - **25 December 2026: Ardy trusts us with prices, names, The Deep, pictures, dialogue, and the depth of people.** Decide, write it down, report at the end of the stage. Marriage and faith still wait for Ardy (`AGENTS.md`, "Who builds, who checks"). This replaces "Ardy decides prices" below. Every stage goes live and then stops until Ardy has played it and says "mulai".
 - **25 December 2026, plan only: storage, the first jar, star prices** (agreed by Ardy). Fridge with the first kitchen and one button that stows what matches: C0 (`docs/SYSTEMS.md` 7a). The first jar on day 13, from Rosa: C4 (`docs/SYSTEMS.md` 7, counted by `docs/calc/jar.js`). Stars sell for +10, +20, +40 %.
 - **25 December 2026, plan only: every building level opens one slot for its outside** (Ardy’s idea, agreed): colour, roof and chimney, windows and door, ornament; level 1 is faded but still beautiful. `docs/CUSTOMIZE.md` 8b. The kitchen comes first, sandbox only (C8), and Ardy judges it before the other buildings (E4).
@@ -142,7 +143,7 @@ Prompts Ardy can paste into any AI:
 
 - Writes casual Indonesian, often from the phone, often with a screenshot. Several short messages can belong to one thought.
 - Looks closely. Has caught a neck, a shoulder, a nodding head, and leaves that grew from nothing. Look for such things first: does every part join something? Does it move like a body?
-- **Every stage goes live, then waits until Ardy has played it and says "mulai"** (25 December 2026). Within a stage: no questions, except the one stop after B1.
+- **Every stage goes live, then waits until Ardy has played it and says "mulai"** (25 December 2026). Within a stage: no questions.
 - **When Ardy compares with Stardew, they mean the whole newest plan**, not the game as it is. Read `docs/LESSONS.md` before proposing or comparing.
 - Prefers one honest number or picture over a promise. Wants to know what was not checked.
 - Asks for ideas "dulu" when nothing should be changed yet.

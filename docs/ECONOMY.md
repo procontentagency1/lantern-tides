@@ -99,7 +99,7 @@ Pendapatan naik bertahap. **Tiap anak tangga punya tiga atau empat jalan yang sa
 | **1. Tangan sendiri** | Musim semi | Ikan segar, lobak dan kacang, barang hanyut | Ratusan |
 | **2. Olahan** | Musim panas | Keju dan selai di lambung, ikan asap, roti Farro, kedai | Sekitar dua kali lipat |
 | **3. Langka** | Musim gugur | Mutiara, tanaman langka dari Nell, kaca berwarna, ikan badai, barang rusak yang diperbaiki | Dua kali lagi |
-| **4. Pesanan besar** | Tahun kedua | Pesanan kota lain lewat Trader, barter Tidefolk, cabang kedai, tanaman bintang | Naik pelan, tidak meledak |
+| **4. Pesanan besar** | Tahun kedua | Pesanan kota lain lewat Trader, barter Tidefolk, cabang kedai, tanaman bintang, lalu **Kincir Raya** (5b) | Naik pelan, lalu sekitar dua kali lipat sesudah mesinnya lengkap |
 
 **Kenapa tidak ada satu jawaban terbaik:** **pasar kenyang per jenis**, seperti ikan sekarang ✅. **Satu aturan untuk semua dokumen:**
 
@@ -126,7 +126,7 @@ Menjual satu barang terbaik saja malah rugi, dan **cara paling cuan adalah menca
 
 ### Supaya tidak parah
 
-1. **Uang menganggur paling banyak sekitar lima hari pendapatan**, diperiksa dengan hitungan sampai akhir tahun kedua.
+1. **Uang menganggur paling banyak sekitar lima hari pendapatan**, diperiksa dengan hitungan sampai akhir tahun kedua. **Di akhir game pemain boleh kaya raya** (5b).
 2. **Tiap anak tangga baru paling banyak dua kali anak tangga sebelumnya.**
 3. **Tidak ada satu barang yang lebih dari seperempat pendapatan semusim** (3.4).
 4. **Uang dan barang pemain tidak pernah dikurangi diam-diam**, dan harga tidak naik karena pemain kaya ([FARM.md](FARM.md) 8).
@@ -184,9 +184,59 @@ Permintaan Ardy, 24 Desember 2026: *"wajib selalu pastikan intuitif dan mudah di
 | **Rajin** | 5, hari 19 sampai 106 | 6 dari 6, selesai hari 154 | **15,6 hari, di atas batas lima hari** | 34 ribu |
 
 - **Pemain santai sekarang ikut melihat kotanya berubah,** dan itu tujuan perubahan ini.
-- **Pemain rajin kehabisan tujuan dua minggu sebelum akhir tahun kedua.** Belum ditutup. Diperiksa lagi di tahap K, dan isi sesudah versi 1 adalah jawabannya.
+- **Pemain rajin kehabisan tujuan dua minggu sebelum akhir tahun kedua.** Kincir Raya dan empat kemewahan (5b) memberi tujuan sampai tahun ketiga. Diperiksa lagi di tahap K.
 - **Hitungannya memakai pembelian bangunan yang sudah jadi,** lalu mengurangi proyek kota. Uangnya sempat kurang sampai sekitar 1.600 koin, artinya sebagian bangunan tertunda beberapa hari. Tanggal suar juga tebakan.
 - **Belum dihitung:** bahan untuk proyek kota dan impian, dan aturan seperempat per tanaman (3.4).
+
+## 5b. Akhir game: boleh kaya raya, dengan merangkai
+
+*(Ardy, 25 Desember 2026: "Lalu gunanya apa invest mahal2 bro kalau ga kaya", lalu "Kaya rayanya tidak secepat stardew tapi jangan terlalu pelit bro". Rancangannya di [BUILD.md](BUILD.md) 3c.)* `node docs/calc/super.js`
+
+**Hitungan pertama kami terlalu pelit:** mesin 72.000 koin yang menambah 19% dan balik modal sesudah 375 hari. Diganti.
+
+**Angkanya:** Kincir Raya empat bagian, 50.000 koin. Paling banyak sepuluh peti berangkat sehari, masing-masing + 90 sampai + 230 koin menurut asal isinya. Everfig 8 koin, dua puluh empat tiap pohon sehari, paling banyak dua pohon: 384 koin, **untung sedang saja**.
+
+| Bagian | Koin | Tambahan sehari kalau semua asalnya tersambung | Balik modal |
+|---|---|---|---|
+| Poros besar | 6.000 | 360 | 17 hari |
+| Pemeras | 10.000 | 450 | 22 hari |
+| Pembotol | 14.000 | 630 | 22 hari |
+| Menara peti | 20.000 | 860 | 23 hari |
+
+| Pemain | Sebelum mesin | Sesudah mesin dan pohon | Mesin lengkap balik modal | Lengkap pada |
+|---|---|---|---|---|
+| **Santai**, dua asal | 2.110 sehari | **3.570**, 1,7 kali | 46 hari | 3 dari 4 bagian di hari 168 |
+| **Biasa**, tiga asal | 2.260 sehari | **4.260**, 1,9 kali | 31 hari | hari 130 |
+| **Rajin**, empat asal | 2.260 sehari | **4.950**, 2,2 kali | 22 hari | hari 119 |
+
+- **Merangkai yang membuat kaya:** mesin lengkap dengan satu asal memberi 900 sehari, dengan empat asal 2.300.
+- **Dibanding Stardew:** satu rumah kaca berisi sekitar 120 buah kuno, dijadikan anggur dengan profesi Artisan, memberi sekitar [277 ribu tiap minggu](https://www.switchbladegaming.com/stardew-valley/ancient-fruit-guide/), hampir 40 ribu sehari. Angka koinnya tidak bisa dibandingkan langsung karena harga barangnya berbeda. Yang bisa: di sana satu tanaman mengalahkan semua yang lain; di sini pendapatan kira-kira berlipat dua, bukan berlipat puluhan.
+
+**Untuk dibeli orang kaya**, sesudah enam impian rumah. Harganya usulan, dan tiap benda melakukan sesuatu:
+
+| Kemewahan | Koin | Yang berubah |
+|---|---|---|
+| **Pesta seluruh pelabuhan** | 40.000, boleh lagi tiap musim | Semua warga dari semua kota di satu dermaga, semalam. Lagunya kamu pilih |
+| **Rumah singgah di tiap pelabuhan** | 90.000 | Kamarmu sendiri di tiap kota: menginap, menyimpan, dan warga mampir |
+| **Kapal termegah** | 120.000 | Buritan bertingkat dan layar besar. Semua orang di dermaga menoleh |
+| **Suar emas di atap** | 150.000 | Padanan jam emas. Terlihat dari semua pelabuhan: warga sudah menunggu di dermaga saat kamu datang, dan kabut tidak pernah menutup jalan pulang |
+
+Seluruhnya 400.000 koin. Sesudah hari 168 pemain biasa butuh sekitar 117 hari lagi, pemain rajin sekitar 90. Jadi tahun ketiga punya tujuan.
+
+**Aturan yang berubah, mulai Kincir Raya berdiri:**
+
+| Aturan | Sekarang |
+|---|---|
+| Tambahan paling banyak seperlima | **Hanya untuk selisih antar cara hidup.** Mesinnya sama untuk semua cara hidup, jadi selisih 20% malah mengecil menjadi 12%. Total pendapatan boleh sekitar dua kali lipat |
+| Penghasilan yang datang sendiri paling banyak seperempat | Tetap untuk everfig mentah, pegawai, dan cabang. **Peti berangkat tidak dihitung pasif**, karena isinya harus dihasilkan dan disambungkan pemain |
+| Tiap anak tangga paling banyak dua kali sebelumnya | Tetap, dengan sedikit kelonggaran untuk pemain rajin (2,2) |
+| Uang menganggur paling banyak lima hari | Berlaku sampai impian dan kemewahan habis dibeli. Sesudah itu **uang boleh menumpuk**. Pemain rajin sempat 6,3 hari di sekitar hari 107, sedikit di atas batas |
+| Pasar kenyang | Peti berangkat tidak terkena, karena pergi ke kota jauh dan jumlahnya sudah dibatasi sepuluh |
+
+**Belum pasti:**
+- Hitungannya memberi pemain santai pendapatan dasar yang hampir sama dengan pemain biasa, karena yang dibedakan terutama cara membelanjakan, bukan rajinnya bermain. Yang sebenarnya kemungkinan lebih rendah.
+- Sepuluh peti butuh empat puluh barang sehari dari empat asal. Kandang dan laut belum tentu sebanyak itu. Diperiksa dengan `tests/play.js` di K7.
+- Musim dingin dan bahan untuk membangun belum dihitung.
 
 ## 6. Dihitung: bintang mutu
 

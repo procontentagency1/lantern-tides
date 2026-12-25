@@ -35,7 +35,7 @@ Satu tahun 84 hari, empat musim, masing-masing 21 hari ([SEASONS.md](SEASONS.md)
 - **Musim gugur: Saltmarrow dan Teacup.** Kuburan kapal yang dijalani saat surut, dan kapal selam kecil Teacup untuk turun ke titik selam dalam, dengan torpedo cahayanya. Di bengkel kamu mulai membuat cincin.
 - **Musim dingin: Kelp Cathedral.** Anak paus menuntunmu menembus kabut ke desa Tidefolk di bawah laut.
 - **Tiap suar yang menyala mengubah kota.** Satu warga berani punya mimpi, dan kamu membantunya: panggung musik, oven roti, derek laut, tiang radio, lalu festival ([ECONOMY.md](ECONOMY.md) 5).
-- **Tahun kedua:** pegawai, dan impian besar untuk rumahmu sendiri, misalnya cabang kedai, rakit keempat, atau kapal kecil kedua.
+- **Tahun kedua:** pegawai, dan impian besar untuk rumahmu sendiri, misalnya cabang kedai, rakit keempat, atau kapal kecil kedua. Puncaknya **pohon everfig dan Kincir Raya**: buah jatuh satu demi satu sepanjang hari, bertemu hasil kandang, laut, dan dapur di satu mesin besar, dan kamu akhirnya kaya raya karena pandai menyambungkannya.
 - **Akhir cerita:** suar kelima dan badai besar. Seisi pelabuhan berbaris di dermaga mengoper ember untuk anak paus, rumahmu menyala di sebelahnya, dan Ibu datang. Anak paus dilepas pulang ke keluarganya, lalu kembali menyapa tiap musim. Game berlanjut tanpa batas.
 
 ## Rumahmu
