@@ -714,6 +714,111 @@ def _(L):
         L.stroke(f'M9 {y - 3}Q12 {y - 4} 11 {y - 1.400}', m, 0.1, 0.8, 0.8)
 
 
+# ---------- what a building grows, and what Tobi asks for ----------
+@pic('table', -4, -62, 96, 2, 80)
+def _(L):
+    """the stall at level 1: a folding table with a cloth"""
+    L.shade(oval(46, 0, 42, 2.2), 1.6, 0.4)
+    for a, b in ((14, 34), (34, 14), (58, 78), (78, 58)):
+        L.stroke(f'M{a} -27L{b} -1', 'walnut', 0.12, 5.4, 1, False)
+        L.stroke(f'M{a} -27L{b} -1', 'oak', 0.52, 3.8, 1)
+    plank(L, 0, -31, 92, 6, 'oak_light', 0.64, line=0.85)
+    d = 'M20 -32H72V-13Q66 -9 61 -13Q56 -9 51 -13Q46 -9 41 -13Q36 -9 31 -13Q26 -9 20 -13Z'
+    L.shape(d, 'linen', 0.62, line=0.75)
+    k = L.mask(d)
+    for x in (26, 40, 54, 68):
+        L.shape(rect(x - 2.500, -32, 5, 24), 'red_cloth', 0.6, line=0, clip=k)
+    L.shade(rect(18, -33, 56, 5), 1.6, 0.35, clip=k)
+
+
+@pic('board', -18, -50, 18, 2, 81)
+def _(L):
+    """the board of a harbour: one thing that is wanted there (the page puts it on)"""
+    L.shade(oval(0, 0, 15, 2), 1.2, 0.4)
+    for a, b in ((-9, -14), (9, 14)):
+        L.stroke(f'M{a} -40L{b} -1', 'walnut', 0.12, 5, 1, False)
+        L.stroke(f'M{a} -40L{b} -1', 'oak', 0.52, 3.4, 1)
+    L.shape(rect(-16, -46, 32, 32), 'oak_light', 0.6, form='roll', line=0.85)
+    L.shape(rect(-12.500, -42.500, 25, 25), 'slate', 0.24, line=0.6)
+    L.shape(rect(-17, -13, 34, 3.500), 'oak', 0.6, line=0.6)
+    L.shape(rect(3, -14.800, 7, 2.2), 'cloud', 0.9, line=0.35)
+
+
+@pic('moss', -28, -30, 28, 3, 82)
+def _(L):
+    """the moss garden: a wet stone trough where a sea snail likes to live"""
+    L.shade(oval(0, 0, 26, 2.2), 1.4, 0.4)
+    d = hewn('M-26 -13H26L23 0Q0 3 -23 0Z', 0.08, 0.3)
+    L.shape(d, 'stone', 0.5, line=0.85)
+    L.shape(oval(0, -13, 25, 4), 'sea', 0.56, line=0.5)
+    for x, y, rx, ry in ((-14, -16, 11, 6), (4, -18, 12, 8), (17, -15, 8, 5)):
+        L.shape(oval(x, y, rx, ry), 'leaf_green', 0.5, form='dome', line=0.7)
+    for i in range(46):
+        a, r = R(L, 0, 6.28), R(L, 0, 1)
+        L.shape(oval(1 + math.cos(a) * 22 * r, -16 + math.sin(a) * 5 * r, 1.5, 1.2), 'leaf_green', R(L, 0.55, 0.9), line=0)
+    for x, h, b in ((-20, 12, -4), (-16, 14, 3), (12, 11, 4), (20, 9, 5)):
+        L.stroke(f'M{x} -15Q{x} {-15 - h * 0.7} {x + b} {-15 - h}', 'leaf_green', 0.42, 1.8, 1)
+
+
+@pic('hutch', -26, -84, 26, 2, 83)
+def _(L):
+    """the rabbit's loft: a small house on legs, with a ramp"""
+    L.shade(oval(0, 0, 22, 2.2), 1.4, 0.4)
+    for x in (-18, 13):
+        plank(L, x, -40, 5, 41, 'walnut', 0.5, line=0.7)
+    for i, x in enumerate(range(-20, 20, 8)):
+        plank(L, x, -62, 8, 25, 'cream', 0.62 + 0.05 * (i % 2), line=0.6)
+    L.shape('M-9 -37V-49Q-9 -56 0 -56Q9 -56 9 -49V-37Z', 'walnut', 0.18, line=0.8)
+    for x in range(-7, 8, 5):
+        L.stroke(f'M{x} -37Q{x + 2} -41 {x + 3} -42', 'yellow', 0.7, 1.3, 1)
+    plank(L, -24, -39, 48, 5, 'oak_light', 0.62, line=0.8)
+    L.shape('M-26 -60L0 -83L26 -60L21 -56.500L0 -74L-21 -56.500Z', 'red_cloth', 0.54, form='roll', line=0.9)
+    L.shape(oval(0, -64, 3.4, 3.4), 'sky', 0.6, form='dome', line=0.7)
+
+
+@pic('stack', -36, -30, 36, 3, 84)
+def _(L):
+    """what Tobi will need, lying ready the evening before"""
+    L.shade(oval(0, 0, 32, 2.4), 1.6, 0.42)
+    for x, y in ((-24, -6), (-11, -6), (2, -6), (-17.500, -17), (-4.500, -17)):
+        L.shape(oval(x, y, 6.8, 6.4), 'oak_light', 0.66, form='dome', line=0.85)
+        L.stroke(oval(x, y, 3.8, 3.6), 'oak', 0.4, 0.8, 0.9)
+        L.shape(oval(x, y, 1.1, 1.1), 'oak', 0.4, line=0)
+    for i in range(3):
+        plank(L, 9 + i, -5.500 - i * 5.500, 24 - i * 2, 5.200, 'pine' if i % 2 else 'oak_light', 0.6, line=0.7)
+    d = 'M12 -17H28L27 -25H13Z'
+    L.shape(d, 'red_cloth', 0.56, form='roll', line=0.8)
+    L.stroke('M15 -25Q20 -33 25 -25', 'iron', 0.5, 1.8, 1, False)
+
+
+def bar(L, m, v):
+    """a cast bar, seen from above its long side"""
+    L.shape('M-15 9L-10 -2H11L15 9V12H-15Z', m, v - 0.12, form='roll', line=0.85)
+    L.shape('M-10 -2L-7 -8H8L11 -2Z', m, v + 0.2, line=0.75)
+    L.shape('M-15 9L-10 -2H11L15 9Z', m, v, line=0.7)
+    L.stroke('M-8 1H5', 'cloud', 0.95, 1.4, 0.7)
+
+
+for n, m, v in (('copper', 'copper', 0.6), ('iron', 'iron', 0.56), ('silver', 'cloud', 0.62)):
+    good(n)(lambda L, m=m, v=v: bar(L, m, v))
+
+
+@good('stone')
+def _(L):
+    for x, y, w, h, v in ((-6, 12, 18, 14, 0.5), (8, 13, 15, 11, 0.42), (1, 2, 16, 12, 0.6)):
+        L.shape(hewn(f'M{x - w / 2} {y}L{x - w * 0.42} {y - h * 0.7}L{x - w * 0.1} {y - h}L{x + w * 0.36} {y - h * 0.8}L{x + w / 2} {y - h * 0.1}L{x + w * 0.4} {y}Z', 0.08, 0.25), 'stone', v, form='dome', line=0.85)
+        L.stroke(f'M{x - w * 0.3} {y - h * 0.62}L{x - w * 0.05} {y - h * 0.84}', 'cloud', 0.9, 1, 0.6)
+
+
+@good('gem')
+def _(L):
+    L.shape('M-9 -10H9L14 -3L0 13L-14 -3Z', 'blossom', 0.5, line=0.9)
+    L.shape('M-9 -10H9L5 -3H-5Z', 'blossom', 0.82, line=0.5)
+    L.shape('M-5 -3H5L0 13Z', 'blossom', 0.66, line=0.5)
+    L.shape('M-14 -3L-9 -10L-5 -3Z', 'blossom', 0.7, line=0.5)
+    L.stroke('M-7 -7.500H1', 'cloud', 1, 1.3, 0.9)
+
+
 # ---------- the hold of the boat, cut open; the two round windows are holes, the page paints the sea behind them ----------
 @pic('hold', -4, -2, 344, 104, 70)
 def _(L):

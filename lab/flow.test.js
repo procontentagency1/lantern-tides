@@ -111,26 +111,117 @@ lift('C7', [['kelp', 0, 6], ['chain', 0, 7], ['gutter', 0, 8, 9, 10], ['tank', 0
   check('C8', w.things.find(t => t.k === 'crate').n === 12 && w.things.filter(t => t.k === 'kelp').every(t => w.ripe(t)));
 }
 
-/* the two ready rafts stand, and run */
-for (const big of [false, true]) {
+/* every ready raft stands, runs for eight days without anything left lying about, and asks no more of the wheel than it gives */
+for (const { id, steps } of F.RAFTS) {
   const w = F.make();
-  const no = F.example(w, big);
-  check('example stands ' + big, !no.length, no.join(' | '));
-  w.lever();
-  for (let i = 0; i < F.FRUIT; i++) w.fruit();
-  for (let i = 0; i < 6; i++) {
+  const no = F.example(w, id);
+  check(id + ' stands', !no.length, no.join(' | '));
+  check(id + ' says how it works', steps.length === 3 && steps.every(q => q.length < 150));
+  const p = w.power();
+  check(id + ' has power', p.need <= p.supply, JSON.stringify(p));
+  let lost = 0;
+  for (let d = 0; d < 8; d++) {
+    w.lever();
+    while (w.figs) w.fruit();
+    for (let l = 1; l <= Math.min(4, w.house); l++) w.pet(l);
+    while (w.finds.length) w.collect(0);
     for (const t of w.things) if (F.KINDS[t.k].bed) w.tend(t);
+    for (let i = 0; i < 4; i++) w.customer();
+    lost += Object.keys(w.piles).length;
     w.dawn();
   }
-  check('example cooks soup ' + big, w.stats.soup > 0, JSON.stringify(w.stats));
-  if (big) check('great wheel ships', w.stats.shipped > 0, JSON.stringify(w.stats));
+  check(id + ' leaves nothing on the boards', !lost, JSON.stringify(w.piles));
+  if (['first', 'kitchens', 'river', 'signs', 'biggest'].includes(id)) check(id + ' cooks soup', w.stats.soup > 0, JSON.stringify(w.stats));
+  if (['kitchens', 'mill', 'signs'].includes(id)) check(id + ' cooks chowder', w.stats.chowder > 0, JSON.stringify(w.stats));
+  if (['orchard', 'signs', 'biggest'].includes(id)) check(id + ' ships', w.stats.shipped > 0, JSON.stringify(w.stats));
 }
+{
+  const earns = when => F.RAFTS.filter(r => r.when === when).map(r => F.income(r.id));
+  check('the end of the game earns more than its middle', Math.min(...earns('Late')) > Math.max(...earns('Middle')), JSON.stringify([earns('Early'), earns('Middle'), earns('Late')]));
+}
+/* T: Tobi. Ordered today, built tonight, uncovered tomorrow; one job at a time; called off only before the night */
+{
+  const w = F.make();
+  Object.assign(w, { raft: 'whole', day: 8, coins: 2000, mats: { w: 8, k: 3 } });
+  check('T1 material is missing', w.ask('wheel').lack?.join() === 'k,1' && !w.order && w.coins === 2000);
+  w.mats.k = 4;
+  check('T2 ordered', w.ask('wheel').order && w.coins === 1700 && !w.mats.w && !w.mats.k && w.level === 0);
+  check('T3 one job', /one job/.test(w.ask('wheel').no));
+  check('T4 called off', w.cancel() && w.coins === 2000 && w.mats.w === 8 && w.mats.k === 4 && !w.order);
+  w.ask('wheel');
+  const kept = F.make();
+  kept.load(w.save());
+  check('T5 kept', kept.order.k === 'wheel');
+  w.dawn();
+  check('T6 under the tarp', w.order.done && w.level === 0 && !w.cancel() && /tarp/.test(w.ask('wheel').no));
+  w.dawn();
+  check('T7 the tarp waits', w.order.done && w.level === 0);
+  w.unveil();
+  check('T8 uncovered', w.level === 1 && !w.order && w.gift.tank === 1 && w.gift.gutter === 3);
+  const coins = w.coins,
+    t = w.place('tank', 5, 0).t;
+  check('T9 the barrel came with it', w.coins === coins && !w.gift.tank);
+  w.remove(t);
+  check('T10 and goes back', w.coins === coins && w.gift.tank === 1);
+  Object.assign(w, { day: 10, mats: { w: 6 } });
+  check('T11 the coop wants a place', w.ask('house').no && w.ask('house', 24).no && w.ask('house', 8).order.c === 8);
+  check('T12 the place is kept free', /Tobi/.test(w.place('crate', 10, 0).no) && !w.place('crate', 14, 0).no);
+  w.dawn();
+  check('T13 no coop under the tarp', !w.coop());
+  w.unveil();
+  check('T14 the coop stands', w.coop().c === 8 && w.house === 1 && !!w.remove(w.coop()).no);
+}
+/* every step of every building can be bought, in order, and ends */
+{
+  const w = F.make();
+  Object.assign(w, { raft: 'whole', open: true, free: true });
+  const at = { house: 0, stall: 8, hut: 12 };
+  let n = 0;
+  for (const k of ['wheel', 'house', 'stall', 'hut'])
+    while (w.next(k)) {
+      const q = w.ask(k, at[k]);
+      if (q.no) throw new Error(k + ': ' + q.no);
+      w.dawn();
+      w.unveil();
+      n++;
+    }
+  check('T15 all steps', n === 20 && w.level === 5 && w.house === 5 && w.shop === 5 && w.crates() === 4, n);
+}
+/* S: the stall. Three goods on a table, six under a roof; what is ordered pays more; the keeper sells at night */
+{
+  const w = raft(2, []);
+  w.day = 30;
+  const t = w.place('stall', 22, 0).t,
+    put = (...l) => (t.inside = l.map(k => ({ k, v: 100 })));
+  check('S1', w.shop === 1 && w.want === null);
+  put('jam', 'soup');
+  check('S2', w.customer() === 115);
+  w.shop = 2;
+  w.want = 'soup';
+  put('jam', 'soup', 'soup');
+  check('S3 the order goes first', w.customer() === 150 && w.want === null && w.customer() === 115);
+  w.shop = 3;
+  w.want = 'soup';
+  put('soup', 'soup');
+  check('S4 the taste of the harbour', w.customer() === 133 && w.customer() === 133);
+  put('jam');
+  w.dawn();
+  check('S5', t.inside.length === 1);
+  w.shop = 4;
+  w.dawn();
+  check('S6 the keeper', !t.inside.length);
+  const old = w.save();
+  delete old.shop;
+  w.load(old);
+  check('S7 an old save', w.shop === 2);
+}
+
 /* money: buying and removing gives everything back; with coins that never run out nothing is paid or paid back */
 {
   const w = F.make();
   w.raft = 'whole';
   const t = w.place('radish', 3, 0).t;
-  check('buy', w.coins === 480);
+  check('buy', w.coins === 420);
   w.remove(t);
   check('refund', w.coins === 500);
   w.free = true;
@@ -223,7 +314,7 @@ for (const big of [false, true]) {
 /* the hook: one at a time */
 {
   const w = F.make();
-  F.example(w, true);
+  F.example(w, 'biggest');
   const n = w.waiting();
   w.drip();
   check('hook is on', w.hooked() && n > 10);
@@ -236,6 +327,16 @@ for (const big of [false, true]) {
   const w = F.make();
   w.raft = 'whole';
   check('wheel on day 8', !!w.upgrade().no && ((w.day = 8), !w.upgrade().no));
+}
+/* the first lesson, watering and sleeping, is learned once */
+{
+  const w = F.make();
+  w.makeWhole();
+  w.dawn();
+  check('a night without watering teaches nothing', !w.stats.slept);
+  w.tend(w.things.find(t => F.KINDS[t.k].bed));
+  w.dawn();
+  check('watered and slept', !!w.stats.slept);
 }
 console.log(`${all - bad} of ${all} checks passed`);
 process.exit(bad ? 1 : 0);

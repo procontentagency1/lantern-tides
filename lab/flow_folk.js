@@ -22,7 +22,7 @@ const ROOT = path.join(__dirname, '..'),
   await page.goto(`http://localhost:${server.address().port}/?gl=off`);
   await page.waitForFunction(() => window.game && document.getElementById('load').classList.contains('off'));
   const url = await page.evaluate(() => {
-    const who = ['tobi', 'marisol', 'mira', 'bas', 'percy'],
+    const who = ['tobi', 'marisol', 'mira', 'bas', 'percy', 'ivy'],
       K = 2,
       W = 62,
       H = 128,
