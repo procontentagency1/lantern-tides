@@ -700,5 +700,76 @@ for (const { id, steps } of F.RAFTS) {
   w.guest = true;
   check('S11 not on a ready raft', !!w.useLayout(0).no);
 }
+/* ---------- M3: the best pull ---------- */
+{
+  const mk = () => {
+      const w = raft(2, [['tank', 1, 8], ['gutter', 1, 10, 11, 12, 13], beds(1, 10, 11, 12, 13), ['gutter', 0, 9, 10, 11, 12, 13], ['pot', 0, 14], ['crate', 0, 15]]); // prettier-ignore
+      w.free = false;
+      w.bag = {};
+      return w;
+    },
+    ripen = (w, n = 9) => w.things.filter(t => F.KINDS[t.k].nights).forEach((t, i) => (t.age = i < n ? 9 : 0)),
+    all_ = w => {
+      let n = 0,
+        v = 0;
+      for (const t of w.things) {
+        for (const q of Object.values(t.mix || {})) ((n += q.n), (v += q.v));
+        for (const [k, q] of Object.entries(t.has || {})) ((n += q), (v += q * F.VALUE[k]));
+        for (const g of t.inside || []) (n++, (v += g.v));
+      }
+      for (const p of [...Object.values(w.piles), w.pantry]) ((n += p.n), (v += p.v));
+      return [n, v].join();
+    };
+  let w = mk();
+  const pot = w.things.find(t => t.k === 'pot');
+  ripen(w);
+  w.lever();
+  check('R1 what the line says is what landed', [w.pulled.n, w.pulled.v].join() === all_(w), JSON.stringify(w.pulled) + all_(w));
+  check('R1 the first pull', w.pulled.kind === 'first' && w.best.v === w.pulled.v && w.best.day === w.day);
+  w = mk();
+  const p2 = w.things.find(t => t.k === 'pot');
+  p2.has = { kelp: 2 };
+  p2.came = ['kelp'];
+  ripen(w);
+  w.lever();
+  check('R1 a soup counts as soup, what waited does not', w.pulled.n === 4 && w.pulled.v === 2 * F.VALUE.soup + 2 * F.VALUE.radish, JSON.stringify(w.pulled));
+  w = mk();
+  ripen(w);
+  w.lever();
+  const best = JSON.stringify(w.best),
+    v1 = w.best.v;
+  w.day += 3;
+  ripen(w, 2);
+  w.lever();
+  check('R2 a smaller one leaves it', JSON.stringify(w.best) === best && w.pulled.kind === '' && w.pulled.v < v1);
+  ripen(w);
+  w.lever();
+  check('R4 the same is no new best', w.pulled.v === v1 && JSON.stringify(w.best) === best && w.pulled.kind === '', JSON.stringify([w.pulled, best]));
+  w.best = { v: v1 - 1, day: 2 };
+  ripen(w);
+  w.lever();
+  check('R3 a better one', w.pulled.kind === 'best' && w.best.v === v1 && w.best.day === w.day);
+  check('R8 nothing falls, nothing is said', w.lever() === 0 && w.pulled === null);
+  const x = F.make();
+  x.load(w.save());
+  check('R6 kept, and not counted twice', x.best.v === v1 && x.lever() === 0 && x.best.v === v1 && all_(x) === all_(w));
+  w.keepLayout(0);
+  w.useLayout(0);
+  check('R7 it belongs to the raft', w.best.v === v1);
+  for (const [name, set] of [['a ready raft', q => (q.guest = true)], ['endless coins', q => (q.free = true)], ['a puzzle', q => (q.stage = 'soup')]]) {
+    const q = mk();
+    set(q);
+    ripen(q);
+    q.lever();
+    check(`R5 no record on ${name}`, q.best === null && q.pulled.kind === '' && q.pulled.n === 4);
+  }
+  const back = w.save();
+  F.rehearse(w);
+  check('R5 trying changes nothing', JSON.stringify(w.save()) === JSON.stringify(back));
+  const o = w.save();
+  delete o.best;
+  x.load(o);
+  check('R9 a save from before', x.best === null);
+}
 console.log(`${all - bad} of ${all} checks passed`);
 process.exit(bad ? 1 : 0);

@@ -44,6 +44,7 @@
     flash = 0;
   const past = [];
   let flights = [],
+    pulls = [], // pulls of the lever that are still coming down, and what will be said of them
     drops = [],
     words = [];
 
@@ -1662,6 +1663,7 @@
       } else ((f.x += (dx / d) * step), (f.y += (dy / d) * step));
     }
     flights = flights.filter(f => !f.done);
+    if (pulls.length) sayPull();
   }
   let shelved = -9; // when something came onto the shelf
   const flying = id => flights.filter(f => f.into === id).length;
@@ -2459,7 +2461,7 @@
       set = L => [...new Set(L)],
       list = L => set(L.map(k => called(k).toLowerCase())).join(', '),
       place = i => (i === 'shelf' ? 'the shelf in the hold' : i === null ? 'the bare deck' : 'the ' + K[byId(i).k].n.toLowerCase());
-    if (t.k === 'tank') return q.water.length ? `It waters ${q.water.length} beds.` : 'Its water reaches no bed yet.';
+    if (t.k === 'tank') return (q.water.length ? `It waters ${q.water.length} beds.` : 'Its water reaches no bed yet.') + (W.best && !W.guest && !W.stage ? ` Best pull: ${fmt(W.best.v)} coins, on day ${W.best.day}.` : '');
     if (!q.ways.length) return '';
     const pass = q.ways.filter(w => w.start !== t.id && w.end !== t.id),
       into = q.ways.filter(w => w.end === t.id).concat(pass),
@@ -3028,6 +3030,7 @@
     W.stage = null;
     past.length = 0;
     flights = [];
+    pulls = [];
     lacking_ = [];
     tobi = fallen = site = asking = visitor = null;
   }
@@ -3110,6 +3113,7 @@
     [, cam.x, cam.top] = view;
     clampCam();
     flights = [];
+    pulls = [];
     W.load(back);
     gapKey = '';
     hud();
@@ -3388,6 +3392,7 @@
       FLOW.example(W, arg);
       guide = { n: plan.n, steps: plan.steps, i: 0 };
       flights = [];
+      pulls = [];
       hand = null;
       clock = 0;
       build(false);
@@ -3780,12 +3785,25 @@
     },
     { passive: false },
   );
+  /* one line once the last thing of a pull has landed: what the raft as it stands brings in one go */
+  function sayPull() {
+    const p = pulls.find(q => q.falling.every(f => f.done));
+    if (!p) return;
+    pulls.splice(pulls.indexOf(p), 1);
+    const dish = p.falling.filter(f => f.pot && f.fresh).map(f => called(f.k)),
+      sum = `${fmt(p.n)} ${p.n === 1 ? 'thing' : 'things'}, worth ${fmt(p.v)} coins.`;
+    note((dish.length ? `New dish: ${dish.join(', ')}. ` : '') + { first: 'First pull: ', best: 'Your best pull yet: ', '': '' }[p.kind] + sum);
+    noted = Math.max(noted, now + 4);
+    if (p.kind === 'best' && !dish.length) SOUND.play('goal', { vol: 0.4 });
+  }
   function pull() {
     for (const t of W.things) if (t.k === 'tank') t.pulled = now + 0.35;
     tone(150, 0.1, 0.16, 'square');
     traced = null;
     if (!W.lever()) return note('Nothing is ready to fall yet.');
+    const old = new Set(flights);
     hear();
+    if (W.pulled && !trial && !W.stage && !W.hooked()) pulls.push({ ...W.pulled, falling: flights.filter(f => !old.has(f)) });
     watchHarvest();
   }
   $('lever').onclick = () => {
@@ -3807,6 +3825,7 @@
     slides.clear();
     for (const f of steps.reverse()) f();
     flights = [];
+    pulls = [];
     sel = last = null;
     offer(null);
     W.water();
@@ -3909,6 +3928,7 @@
     W.night = W.hold = false;
     past.length = 0;
     flights = [];
+    pulls = [];
     words = [];
     drops = [];
     hand = null;
