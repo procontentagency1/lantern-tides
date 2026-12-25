@@ -2580,7 +2580,13 @@
       if (W.hooked()) return note('The hook is on: ripe things fall one by one. Tap the wheel to take it off.');
       return toLever(t);
     }
-    if (t.k === 'gutter') return W.solve().fed.has(t.s + ',' + t.c) || W.links(t).ways.length ? nudge() : note('The water does not reach this one. Press Build to change it.');
+    if (t.k === 'gutter') {
+      const h = W.coop(),
+        eggs = h && !t.s && t.c >= h.c - 1 && t.c <= h.c + (K.coop.w || 1) + 1; // the ones at the coop are not for water
+      if (W.solve().fed.has(t.s + ',' + t.c) || W.links(t).ways.length || eggs || said.has(t.k)) return nudge();
+      said.add(t.k);
+      return note('The water does not reach this one. Press Build to change it.');
+    }
     if (['chain', 'tree', 'mill', 'presser'].includes(t.k)) return nudge(); // they work by themselves
     he.reach(
       x,
