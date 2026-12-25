@@ -328,5 +328,15 @@ for (const { id, steps } of F.RAFTS) {
   w.raft = 'whole';
   check('wheel on day 8', !!w.upgrade().no && ((w.day = 8), !w.upgrade().no));
 }
+/* the first lesson, watering and sleeping, is learned once */
+{
+  const w = F.make();
+  w.makeWhole();
+  w.dawn();
+  check('a night without watering teaches nothing', !w.stats.slept);
+  w.tend(w.things.find(t => F.KINDS[t.k].bed));
+  w.dawn();
+  check('watered and slept', !!w.stats.slept);
+}
 console.log(`${all - bad} of ${all} checks passed`);
 process.exit(bad ? 1 : 0);

@@ -738,8 +738,7 @@
       art('wheel', x, y);
       c.globalAlpha = 1;
       if (W.order) return;
-      words_('Water wheel', x, y - 3, 13);
-      words_(`${FLOW.WHEEL[1].price} coins`, x, y + 15, 12, '#ffd257');
+      words_(`Water wheel, ${FLOW.WHEEL[1].price} coins`, x, y - 8, 13); // one line, so that the note below never covers the price
       return;
     }
     if (W.level >= 4) {
@@ -2032,8 +2031,8 @@
   const TIPS = [
     ['Grandpa’s old raft. Tap what lies on it. What shimmers comes off at once; the rest takes three pulls.', () => W.raft !== 'wreck' || !W.lumps().length],
     ['Bare boards. Press “Tobi: make her whole”, then sleep.', () => W.raft === 'whole'],
-    ['Your first garden. Tap a bed with a drop to water it, and tap the sun to sleep.', () => W.stats.watered >= 4],
-    ['Tap a ripe crop to sell it. For a new bed, drag “Radish” up onto a green place.', () => W.stats.picked >= 3],
+    ['Your first garden. Tap a bed with a drop to water it, and tap the sun to sleep.', () => W.stats.watered >= 4 || W.stats.slept || W.day >= 8],
+    ['Tap a ripe crop to sell it. For a new bed, drag “Radish” up onto a green place.', () => W.stats.picked >= 3 || W.day >= 8 || W.level >= 1],
     ['From day 8: tap Upgrade, choose the water wheel, and ask Tobi.', () => W.level >= 1 || !!W.order],
     ['Tobi builds at night. Sleep, then pull off the tarp in the morning.', () => W.level >= 1],
     ['Drag a barrel up (Water), then draw gutters over your beds. Water does the rest.', () => W.level >= 1 && W.count('tank') && beds().some(t => W.solve().fed.has(t.s + ',' + t.c))],
@@ -2209,7 +2208,7 @@
         .join('')}</div><div class="row">${btn('close', 'Back')}</div>`;
     } else if (name.startsWith('build:')) el.innerHTML = building(name.slice(6), btn);
     else if (name === 'rafts')
-      el.innerHTML = `<h2>Ready-made rafts</h2><small>Look how they work. Undo brings your own raft back.</small>${['Early', 'Middle', 'Late'].map(w => `<h3>${{ Early: 'Early game', Middle: 'Middle of the game', Late: 'Late game' }[w]}</h3><div class="rafts">${FLOW.RAFTS.filter(q => q.when === w).map(q => btn('raft:' + q.id, `<b>${q.n}</b><span>${q.line}</span><small>Day ${q.day}, about ${fmt((earns[q.id] ??= FLOW.income(q.id)))} coins a day</small>`)).join('')}</div>`).join('')}<div class="row">${btn('close', 'Back')}</div>`;
+      el.innerHTML = `<h2>Ready-made rafts</h2><small>Look how they work. Undo brings your own raft back.</small>${['Early', 'Middle', 'Late'].map(w => `<h3>${{ Early: 'Early game', Middle: 'Middle of the game', Late: 'Late game' }[w]}</h3><div class="rafts">${FLOW.RAFTS.filter(q => q.when === w).map(q => btn('raft:' + q.id, `<b>${q.n}</b><span>${q.line}</span><small>Day ${q.day}</small>`)).join('')}</div>`).join('')}<div class="row">${btn('close', 'Back')}</div>`;
     else if (name === 'menu')
       el.innerHTML = `<h2>The works</h2>
         <div class="row">${btn('rafts', 'Ready-made rafts: early, middle, and late game', 'class="go"')}</div>
@@ -2231,7 +2230,6 @@
       c = back;
     }
   }
-  const earns = {};
   let ordered = null; // the step of Undo that calls Tobi off: gone once he has worked
   const drop = () => past.includes(ordered) && past.splice(past.indexOf(ordered), 1);
   function act(id, b) {

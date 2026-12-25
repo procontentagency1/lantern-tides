@@ -677,6 +677,7 @@ const FLOW = (() => {
 
     /* ---------- a night (B2c, 6): the chain, what was forgotten, growth, then water ---------- */
     function dawn() {
+      if (W.stats.watered) W.stats.slept = 1; // the first lesson is learned
       W.day++;
       if (W.raft === 'tobi') makeWhole();
       if (W.order && !W.order.done) {
