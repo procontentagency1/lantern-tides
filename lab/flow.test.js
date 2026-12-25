@@ -481,7 +481,7 @@ for (const { id, steps } of F.RAFTS) {
     },
     into = (w, t, ...ks) => ks.forEach(k => ((w.bag = { [k]: { n: 1, v: F.VALUE[k] } }), w.give(t))),
     left = t => Object.entries(t.has).filter(q => q[1]).map(q => q.join('')).sort().join(); // prettier-ignore
-  for (const d of F.DISHES)
+  for (const d of F.DISHES.map(d => ({ ...d, of: d.of.map(k => (k === 'fish' ? 'bream' : k)) })))
     for (const pair of [d.of, [...d.of].reverse()]) {
       const { w, t } = fresh();
       into(w, t, ...pair);
@@ -496,7 +496,7 @@ for (const { id, steps } of F.RAFTS) {
   into(w, t, 'kelp');
   check('P3 soup, and the others stay', t.mix.soup.n === 1 && left(t) === 'flour1,potato1');
   into(w, t, 'potato');
-  check('P3 a potato has two partners', w.waits(t).lacks.join() === 'clam,oil');
+  check('P3 a potato has three partners', w.waits(t).lacks.join() === 'clam,fish,oil');
   {
     const w = raft(2, [['tank', 1, 8], ['radish', 1, 10, 11, 12, 13], ['gutter', 0, ...span(9, 14)], ['pot', 0, 15], ['crate', 0, 16]]);
     ripen(w);
@@ -782,6 +782,138 @@ for (const { id, steps } of F.RAFTS) {
   ripen(x);
   x.lever();
   check('R9 its first record is no first pull', x.best && x.pulled.kind === '', JSON.stringify(x.pulled));
+}
+/* ---------- N1: the net, and the small hand net before it ---------- */
+{
+  const mine = (level = 2) => {
+      const w = F.make();
+      Object.assign(w, { raft: 'whole', level, day: 20, coins: 5000, bag: {}, mats: { w: 20, l: 5, c: 5 } });
+      return w;
+    },
+    /* a raft where the net stands, its level, and a line above it that ends in a crate */
+    fishing = (lvl = 3, line = true) => {
+      const w = mine();
+      w.free = w.open = true;
+      w.place('net', 10, 0);
+      if (line) for (const q of [['tank', 8, 0], ...[10, 11, 12, 13].map(c => ['gutter', c, 0]), ['crate', 14, 0]]) check('N1 set ' + q, !w.place(...q).no);
+      w.free = w.open = false;
+      w.craftOf('net').lvl = lvl;
+      return w;
+    },
+    net = w => w.things.find(t => t.k === 'net'),
+    lies = w => net(w).inside.map(g => g.k).join(),
+    crate = w => Object.entries(w.things.find(t => t.k === 'crate').mix || {}).map(([k, q]) => k + q.n).sort().join(); // prettier-ignore
+  let w = fishing();
+  w.pass(4);
+  check('N1a the fourth swims by', lies(w) === 'bream,bream,eel', lies(w));
+  w.lever();
+  check('N1a one pull, three fish', crate(w) === 'bream2,eel1' && !net(w).inside.length && w.pulled.n === 3 && w.pulled.v === 140, crate(w));
+  w = fishing();
+  w.pass(2);
+  w.lever();
+  w.pass(4);
+  w.lever();
+  check('N1b two pulls, four fish', crate(w) === 'bream2,eel2', crate(w));
+  w = fishing();
+  w.sail = true;
+  w.pass(4);
+  check('N1c under way', lies(w) === 'ribbon,ribbon,ribbon', lies(w));
+  w = fishing(3, false);
+  w.pass(3);
+  check('N1d without a gutter they stay', w.lever() === 0 && lies(w) === 'bream,bream,eel');
+  check('N1d and are lifted by hand', w.liftNet(net(w)).length === 3 && w.bag.bream.n === 2 && w.bag.eel.n === 1 && !lies(w));
+  w = fishing();
+  w.free = w.open = true;
+  check('N1e a second one', !w.place('net', 4, 0).no);
+  w.free = false;
+  const coins = w.coins,
+    all3 = JSON.stringify(w.things);
+  check('N1e not a third', /carries two/.test(w.place('net', 15, 0).no) && w.coins === coins && JSON.stringify(w.things) === all3);
+  /* one rests in the shed, with its fish */
+  net(w).inside = [{ k: 'eel', v: 60 }];
+  const id = net(w).id;
+  check('N1f into the shed', w.remove(net(w)).t && w.shed[0].id === id && w.shed[0].inside.length === 1 && w.coins === coins);
+  check('N1f and back by Undo', w.restore(w.shed[0]) && !w.shed.length && w.things.filter(t => t.id === id).length === 1 && net(w).inside.length + w.things.find(t => t.id === id).inside.length >= 1);
+  /* what waits longer than a night stays too, and the night lifts nothing */
+  w = fishing();
+  w.dawn();
+  check('N1g the night fills, and does not lift', lies(w) === 'bream,bream,eel' && !crate(w) && w.tide === 0);
+  /* places */
+  w = fishing();
+  w.free = w.open = true;
+  check('N1h no rope where the net hangs', !!w.place('kelp', 11, 0).no && !!w.place('chain', 12, 0).no && !w.place('kelp', 13, 0).no);
+  check('N1h not under the wheel', !!w.place('net', 20, 0).no && !w.place('net', 19, 0).no);
+  /* by hand first */
+  w = mine();
+  check('N1i nothing to have yet', !!w.lock('net') && !!w.ask('net', 10).no && !w.fits(11, -1).includes('net'));
+  w.day = 100;
+  check('N1i nor on day 100', !!w.ask('net', 10).no);
+  check('N1i two a day', w.scoop(false) === 'bream' && w.scoop(true) === 'eel' && w.scoop(false) === null && w.bag.bream.n === 1 && w.bag.eel.n === 1);
+  w.dawn();
+  w.scoop(false);
+  check('N1i not after two days', !w.craftOf('net').open && !!w.ask('net', 10).no);
+  w.dawn();
+  w.scoop(false);
+  const x = F.make();
+  x.load(w.save());
+  check('N1j open after three, and it stays', x.craftOf('net').open && x.coins === w.coins && x.craftOf('net').lvl === 0);
+  w = x;
+  w.level = 1;
+  const c0 = w.coins;
+  check('N1j Tobi builds it', w.ask('net', 10).order && w.coins === c0 - 300 && w.mats.w === 16);
+  check('N1j the place is kept free', /Tobi/.test(w.place('kelp', 11, 0).no || 'Tobi') && !w.fits(11, -1).includes('kelp'));
+  w.dawn();
+  w.unveil();
+  check('N1j it hangs', net(w)?.c === 10 && w.craftOf('net').lvl === 1);
+  w.pass(4);
+  check('N1k level 1 holds one', lies(w) === 'bream');
+  check('N1k no second one yet', !!w.place('net', 4, 0).no);
+  check('N1l two days are not enough', w.ask('net').no === 'Use it on 3 more days.');
+  for (let i = 0; i < 2; i++) (w.pass(1), w.liftNet(net(w)), w.liftNet(net(w)), w.dawn());
+  check('N1l one more', w.ask('net').no === 'Use it on 1 more day.', w.ask('net').no);
+  w.pass(1);
+  w.liftNet(net(w));
+  w.dawn();
+  check('N1l level 2', w.ask('net').order && w.mats.l === 4);
+  const kept = lies(w);
+  w.dawn();
+  w.unveil();
+  check('N1m what is in it stays', w.craftOf('net').lvl === 2 && lies(w).startsWith(kept) && kept);
+  w.level = 2;
+  w.free = true;
+  for (const q of [['tank', 8, 0], ...[10, 11, 12, 13].map(c => ['gutter', c, 0])]) w.place(...q);
+  w.free = false;
+  check('N1n only level 3 answers the lever', w.lever() === 0 && lies(w));
+  check('N1o a second one, for 900', !w.place('net', 4, 0).no && w.things.filter(t => t.k === 'net').length === 2);
+  w.level = 1;
+  for (let i = 0; i < 3; i++) (w.pass(4), w.liftNet(net(w)), w.dawn());
+  check('N1p level 3 asks for the wheel', /wheel at level 2/.test(w.ask('net').no));
+  w.level = 2;
+  check('N1p level 3', w.ask('net').order);
+  w.dawn();
+  w.unveil();
+  check('N1p both rise', w.things.filter(t => t.k === 'net').every(t => w.room(t) === 3) && w.craftOf('net').lvl === 3);
+  /* the pot: any fish will do, three at most */
+  w = mine();
+  w.free = true;
+  const { t: pot } = w.place('pot', 10, 0);
+  w.bag = { bream: { n: 2, v: 80 }, eel: { n: 2, v: 120 } };
+  check('N1q three fish wait', w.give(pot) === 3 && w.waits(pot).lacks.join() === 'potato');
+  w.bag = { potato: { n: 1, v: 70 } };
+  w.give(pot);
+  check('N1q fish stew, of the cheapest', pot.mix.stew.n === 1 && pot.mix.stew.v === 170 && pot.has.bream === 1 && pot.has.eel === 1);
+  /* arrangements take the net along */
+  w = fishing();
+  w.pass(4);
+  w.keepLayout(0);
+  w.remove(net(w));
+  check('N1r a layout brings it back whole', !w.useLayout(0).no && lies(w) === 'bream,bream,eel' && !w.shed.length);
+  /* a save from before */
+  const old = mine().save();
+  for (const k of ['craft', 'tide', 'scoops']) delete old[k];
+  const y = F.make();
+  y.load(old);
+  check('N1s an old save', y.craftOf('net').lvl === 0 && y.scoop(false) === 'bream');
 }
 console.log(`${all - bad} of ${all} checks passed`);
 process.exit(bad ? 1 : 0);
