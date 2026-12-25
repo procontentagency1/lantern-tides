@@ -1285,6 +1285,7 @@ function signsNow(V) {
       o &&
       !decorZone &&
       !(touch && o.quiet) &&
+      !(o.fish && !FISH.glow()) &&
       !trip &&
       !hold &&
       !HERO.acting &&
@@ -1307,7 +1308,8 @@ function signsNow(V) {
   }
   const path = !DEEP.st && !sign && !busy && !trip && !decorZone && $('modal').hidden && ASHORE.sign();
   if (!busy && !sign && !trip && !speech && !path) return null;
-  const label = sign && labelAt(sign),
+  const glow = o?.fish ? FISH.glow() : 1;
+  const label = sign && { ...labelAt(sign), alpha: glow },
     way = path && labelAt(path),
     words = speech && !arranging && wordsAt(speech, label || way);
   /* labels and the marker need a strip of the screen, the rest needs all of it */
@@ -1329,6 +1331,7 @@ function signsNow(V) {
     key: [
       signTurn,
       sign,
+      glow.toFixed(1),
       label && label.hx.toFixed(1),
       way && way.hx.toFixed(1),
       path,

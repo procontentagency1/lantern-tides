@@ -230,10 +230,11 @@ function drawSpeech({ x, y, who, z, L, w, h, foot, hx }) {
   L.forEach((l, i) => ctx.fillText(l, hx - w / 2 + 12, foot - h + 15.5 + i * 19));
   ctx.restore();
 }
-function drawLabel({ x, y, k, s, z, w, hx, tool }) {
+function drawLabel({ x, y, k, s, z, w, hx, tool, alpha = 1 }) {
   const kw = k ? 24 : 0,
     tw = tool ? 26 : 0;
   ctx.save();
+  ctx.globalAlpha = alpha;
   ctx.translate(x, y);
   ctx.scale(z, z);
   ctx.font = WRITING;

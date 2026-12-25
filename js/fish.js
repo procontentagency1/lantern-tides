@@ -68,7 +68,7 @@ const FISH = (() => {
       if (o.to != null) {
         const d = o.to - o.x;
         o.dir = Math.sign(d) || o.dir;
-        o.x += clamp(d, -34 * dt, 34 * dt);
+        o.x += clamp(d, -(o.rush || 34) * dt, (o.rush || 34) * dt);
       } else {
         o.x += o.dir * o.v * dt * (0.6 + 0.4 * Math.sin(o.t * 1.3));
         if (o.t > o.turn) Object.assign(o, { dir: -o.dir, turn: o.t + 4 + Math.random() * 6 });
@@ -90,13 +90,16 @@ const FISH = (() => {
 
   /* ---------- one cast ---------- */
   const REACH = 250;
-  function cast(o) {
+  /* at: where the float is to fall, when he chose the water and not the fish; the fish then comes to it */
+  function cast(o, at) {
     stopTrip();
-    const x = clamp(o.x, heroX() - REACH, heroX() + REACH);
+    const x = clamp(at ? at.x : o.x, heroX() - REACH, heroX() + REACH);
     player.dir = x < heroX() ? -1 : 1;
     player.vx = 0;
     from = heroX();
-    f = { o, x, y: o.y, t: 0, k: o.k };
+    f = { o, x, y: at ? at.y : o.y, t: 0, k: o.k, called: !!at };
+    hasMoved = true; // a first touch on the water brings the camera in too (js/camera.js)
+    o.rush = at ? Math.max(34, Math.abs(o.x - x) / 3.3) : 0; // never more than a few seconds away
     st = 'cast';
     down = false;
     HERO.act('fish');
@@ -114,8 +117,9 @@ const FISH = (() => {
   function bait(first) {
     st = 'wait';
     f.t = 0;
-    f.left = (first ? 1.6 : 1.1) + Math.random() * (S().float ? 1.4 : 2.8);
-    f.nibbles = Math.floor(Math.random() * 3);
+    /* to open water it bites within seven seconds */
+    f.left = f.called && first ? 1.1 + Math.random() * (S().float ? 0.4 : 0.8) : (first ? 1.6 : 1.1) + Math.random() * (S().float ? 1.4 : 2.8); // prettier-ignore
+    f.nibbles = Math.floor(Math.random() * (f.called && first ? 2 : 3));
     f.dip = 0;
     f.o.to = f.x;
   }
@@ -216,7 +220,7 @@ const FISH = (() => {
   function advice() {
     if (DEEP.trial) return DEEP.advice();
     if (!lesson() || !$('modal').hidden || STORY.talking) return '';
-    if (!st) return can() && shadows.some(o => o.a > 0.3 && !o.st) ? 'Touch a shadow in the water' : '';
+    if (!st) return can() ? 'Touch the water' : '';
     if (st === 'cast' || st === 'wait') return 'Wait until the float goes under';
     if (st === 'bite') return 'Now! Touch anywhere';
     return f.fights ? 'It pulls. Let go!' : 'Hold to reel it in';
@@ -235,6 +239,7 @@ const FISH = (() => {
     if (!DEEP.ready()) swim(dt);
     else shadows.length = 0;
     teach();
+    watch(dt);
     if (!st) return;
     if (HERO.doing !== 'fish' || Math.abs(heroX() - from) > 14 || player.st !== 'walk' || !$('modal').hidden)
       return stop('');
@@ -326,29 +331,63 @@ const FISH = (() => {
     cast(o);
     return true;
   }
-  /* a touch anywhere on the water beside him: the nearest shadow. Where it cannot be, he says why, once in a while */
-  let hinted = -9;
+  /* a cast at the water: the fish that is about comes to the float. With none about, one is called, and it stays when the line is taken in,
+     so casting again and again does not shop for a rarer one */
+  function castAt(x, y) {
+    const [y0, y1] = LEVEL(),
+      at = { x, y: clamp(y, y0 - 40, y1 + 20) };
+    let o = shadows.filter(o => o.a > 0 && !o.st && Math.abs(o.x - heroX()) <= REACH + 130).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0]; // prettier-ignore
+    if (!o) {
+      const side = Math.sign(heroX() - x) || 1; // from his side of the float, so it stays within a later cast
+      o = { k: pick(lesson()), x: x + side * (90 + Math.random() * 30), y: (y0 + y1) / 2, dir: -side, v: 12, t: 0, turn: 5, a: 0.15, st: '' }; // prettier-ignore
+      shadows.push(o);
+    }
+    cast(o, at);
+  }
+  /* a touch anywhere on the water beside him. Where no line can go, he says why, once in a while */
+  let hinted = -99;
   function near(x, y) {
-    if (y < KEEL + 8 || st || DEEP.st || DEEP.ready() || player.room || INDOORS.now() || Math.abs(x - heroX()) > REACH + 60) return false; // prettier-ignore
+    if (y < (land() ? SHORE + 4 : KEEL + 8) || st || DEEP.st || DEEP.ready() || player.room || INDOORS.now() || Math.abs(x - heroX()) > REACH + 60) return false; // prettier-ignore
     const why = s => {
       if (time - hinted < 12) return false;
       hinted = time;
       toast(s, 4);
       return true;
     };
-    if (!rod())
-      return waits() && why('Grandpa’s old rod leans beside the crate, at the stern. Take it, and fish from here.');
-    if (!can()) return player.st === 'walk' && !land() && player.y < DECK - 60 && why('Too high up. Fish from the lower deck, the raft, or a quay.'); // prettier-ignore
-    const o = shadows.filter(o => o.a > 0.3 && !o.st && Math.abs(o.x - heroX()) <= REACH).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0]; // prettier-ignore
-    if (!o) return why('Nothing moves down there yet. Wait a moment.');
-    if (!DAY.tired(PULL)) cast(o);
+    /* on the first day and under way he is only told: the touch goes on to do what it did before, walk him and bring the camera in */
+    if (!rod() && DAY.state.n < 2) return why('Something moves down there. A rod would be nice.') && false;
+    if (!rod()) return why('Grandpa’s old rod leans beside the crate, at the stern. Take it, and fish from here.');
+    if (!can()) {
+      if (land()) return false;
+      if (Math.abs(ship.v) >= 40) return why('Too fast for a line. Stop the boat first.') && false;
+      return player.st === 'walk' && player.y < DECK - 60 && why('Too high up. Fish from the lower deck, the raft, or a quay.'); // prettier-ignore
+    }
+    if (!DAY.tired(PULL)) castAt(x, y);
     return true;
   }
+  /* he stands still by the water: the sign comes, stays a while, and leaves the boat unlabelled again */
+  const SOON = 0.5,
+    LINGER = 4,
+    FADE = 0.6;
+  let still = 0;
+  function watch(dt) {
+    const quiet = can() && !st && !trip && !HERO.acting && !STORY.talking && $('modal').hidden && Math.abs(player.vx) < 5; // prettier-ignore
+    still = quiet ? still + dt : 0;
+  }
+  /* 0 when the sign is not to be seen; before the first fish it does not leave */
+  const glow = () => (still < SOON ? 0 : lesson() ? 1 : clamp((SOON + LINGER - still) / FADE, 0, 1));
   function option() {
-    if (!can() || st || DEEP.st) return null;
-    if (DEEP.ready()) return { x: player.x, y: player.y, quiet: true, s: 'Cast a line', f: () => DEEP.tap(heroX() + player.dir * 150, KEEL + 40) }; // prettier-ignore
-    const o = shadows.filter(o => o.a > 0.5 && !o.st && Math.abs(o.x - heroX()) < 200)[0];
-    return o && { x: player.x, y: player.y, quiet: true, s: 'Cast a line', f: () => DAY.tired(PULL) || cast(o) }; // prettier-ignore
+    if (!can() || st || DEEP.st || STORY.talking) return null;
+    const sign = { x: player.x, y: player.y, fish: true, s: 'Cast a line' };
+    if (DEEP.ready()) return { ...sign, f: () => DEEP.tap(heroX() + player.dir * 150, KEEL + 40) };
+    const f = () => {
+      if (DAY.tired(PULL)) return;
+      const o = shadows.filter(o => o.a > 0.3 && !o.st && Math.abs(o.x - heroX()) < 200).sort((a, b) => Math.abs(a.x - heroX()) - Math.abs(b.x - heroX()))[0]; // prettier-ignore
+      if (o) return cast(o);
+      const [a, b] = LEVEL();
+      castAt(heroX() + player.dir * 110, (a + b) / 2);
+    };
+    return { ...sign, f };
   }
 
   /* ---------- how it looks ---------- */
@@ -497,8 +536,8 @@ const FISH = (() => {
   function page() {
     const B = S().book,
       n = Object.keys(B).length;
-    const how = `<details${n ? '' : ' open'}><summary>How to fish</summary><ol><li>Stand on deck or at the edge of a quay, and touch a shadow in the water.</li><li>Wait until the float goes under, then touch anywhere.</li><li>Hold to reel it in.</li><li>Let go while the line is red. Common fish never break it.</li></ol><p>A catch takes ${PULL} energy. Five of a kind a day sell at the full price, the rest at half.</p></details>`;
-    return `${how}<p>${n ? `${n} of ${Object.keys(KINDS).length} kinds` : 'Nothing yet. Shadows in the water are a good sign.'}</p><div class="fishes">${Object.entries(
+    const how = `<details${n ? '' : ' open'}><summary>How to fish</summary><ol><li>Stand on deck or at the edge of a quay, and touch the water. Touch a shadow, and that one comes.</li><li>Wait until the float goes under, then touch anywhere.</li><li>Hold to reel it in.</li><li>Let go while the line is red. Common fish never break it.</li></ol><p>A catch takes ${PULL} energy. Five of a kind a day sell at the full price, the rest at half.</p></details>`;
+    return `${how}<p>${n ? `${n} of ${Object.keys(KINDS).length} kinds` : 'Nothing yet. Stand by the water and cast.'}</p><div class="fishes">${Object.entries(
       KINDS,
     )
       .map(([k, q]) =>
@@ -509,5 +548,5 @@ const FISH = (() => {
       .join('')}</div>`;
   }
   const give = n => (S().rod = Math.max(S().rod, n));
-  return { KINDS, PULL, S, rod, lamplit, give, take, tapRod, walkToRod, drawRod, goal, advice, waters, bites, shadows, can, cast, stop, press, tap, near, option, update, won, say, tip, draw, box, page, lean, bend, HAND, LONG, get st() { return DEEP.st || st; }, get f() { return f; } }; // prettier-ignore
+  return { KINDS, PULL, S, rod, lamplit, give, take, tapRod, walkToRod, drawRod, goal, advice, waters, bites, shadows, can, cast, stop, press, tap, near, option, glow, update, won, say, tip, draw, box, page, lean, bend, HAND, LONG, get st() { return DEEP.st || st; }, get f() { return f; } }; // prettier-ignore
 })();
