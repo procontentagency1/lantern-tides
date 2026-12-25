@@ -201,7 +201,7 @@ const RAFT = (() => {
     if (!here()) return L;
     if (S().st === 0 && DAY.state.kitchen === 3)
       L.push({ k: 'raft', name: 'Wren’s raft', need: NEED, go: 'Give him the wood', line: 'Whole by tomorrow morning, with a field of eight beds. He asks no coins for it: he owes your grandfather a raft.' }); // prettier-ignore
-    if (whole() && DAY.state.n >= 6 && !DAY.state.can)
+    if (whole() && !DAY.state.can)
       L.push({ k: 'can', name: 'A wide watering can', need: { coins: CAN }, go: `Buy · ${CAN}`, line: 'Waters three beds in one go, for the energy of one.' }); // prettier-ignore
     if (HEN.job()) L.push(HEN.job());
     if (OVEN.job()) L.push(OVEN.job());

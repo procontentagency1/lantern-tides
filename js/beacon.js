@@ -6,7 +6,8 @@ const BEACON = (() => {
   const SEASON = 28,
     ENOUGH = 4,
     PAGES_NEEDED = 3,
-    PATH_FROM = 14;
+    PATH_FROM = 14, // the card comes this day at the latest
+    PATH_PLACES = 3; // or as soon as this many places are filled, on the pages after the first
   /* for each page two lists; a new game draws one of them */
   const PAGES = {
     garden: {
@@ -58,7 +59,9 @@ const BEACON = (() => {
   const season = () => Math.floor((DAY.state.n - 1) / SEASON),
     path = () => S().path || '',
     on = k => path() === k,
-    mayChoose = () => open() && DAY.state.n >= PATH_FROM && (!path() || S().since !== season());
+    filled = () => Object.keys(PAGES).reduce((n, p) => n + full(p), 0),
+    earned = () => DAY.state.n >= PATH_FROM || filled() >= PATH_PLACES,
+    mayChoose = () => open() && (path() ? S().since !== season() : earned());
 
   function put(p, i) {
     const [k, n] = list(p)[i],
@@ -100,7 +103,8 @@ const BEACON = (() => {
           first = Object.keys(PAGES).find(p => !whole(p)) || 'galley';
         if (!DAY.chosen('guild tab')) DAY.choose('guild tab', first);
         const at = DAY.tab('guild', T);
-        return `<h2>Beacon Guild · ${lit() ? 'every light has its page' : `${pages()} of ${PAGES_NEEDED} pages`}</h2>${DAY.tabs('guild', T)}${at === 'path' ? paths() : page(at, true)}`; // prettier-ignore
+        const card = path() || mayChoose() ? '' : `<p>Three places filled, and the Guild writes you a card. <b>${filled()}/${PATH_PLACES}</b></p>`; // prettier-ignore
+        return `<h2>Beacon Guild · ${lit() ? 'every light has its page' : `${pages()} of ${PAGES_NEEDED} pages`}</h2>${DAY.tabs('guild', T)}${at === 'path' ? paths() : page(at, true) + card}`; // prettier-ignore
       },
       (v, k) => {
         if (v === 'put') put(...k.split('-').map((q, i) => (i ? +q : q)));

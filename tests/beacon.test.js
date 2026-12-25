@@ -46,8 +46,38 @@ test(
     await shot('harbor');
 
     /* paths */
-    ok(await E(() => !BEACON.mayChoose()), 'no path before the fourteenth day');
+    /* when the card comes: the third place filled, or day fourteen at the latest */
+    const card = life =>
+      E(life => {
+        const S = BEACON.S(),
+          keep = [S.got, S.done, DAY.state.n];
+        Object.assign(S, { got: life.got || {}, done: {}, path: life.path, since: life.since });
+        DAY.state.n = life.n;
+        DAY.state.page = life.page !== false;
+        const r = BEACON.mayChoose();
+        [S.got, S.done, DAY.state.n] = keep;
+        S.path = S.since = undefined;
+        DAY.state.page = true;
+        return r;
+      }, life);
+    ok(!(await card({ n: 7, got: { garden: [6, 3] } })), 'two places on day 7: no card yet');
+    ok(await card({ n: 7, got: { garden: [6, 3], harbor: [12] } }), 'the third, on whatever page: the card');
+    ok(await card({ n: 14 }), 'nothing filled, on day 14: the card');
+    ok(!(await card({ n: 20, page: false })), 'without the first page no card');
+    ok(!(await card({ n: 15, path: 'cook', since: 0 })) && (await card({ n: 15 })), 'an old voyage keeps its card, or may still choose'); // prettier-ignore
     await E(() => {
+      closeModal();
+      Object.assign(BEACON.S(), { got: { garden: [6, 3, 0, 0, 0] }, done: {} });
+      Object.assign(DAY.state, { n: 7, inv: { pea: 6 } });
+      DAY.choose('guild tab', 'garden');
+      BEACON.guild();
+    });
+    ok(/writes you a card. 2\/3/.test(await E(() => $('mBody').textContent)) && !(await E(() => !!$('mBody').querySelector('[data-a="tab path"]'))), 'the Guild says how far the card is'); // prettier-ignore
+    await shot('two-of-three');
+    await click('#modal [data-a="put garden-2"]');
+    ok(await E(() => BEACON.mayChoose() && !!$('mBody').querySelector('[data-a="tab path"]') && !/writes you a card/.test($('mBody').textContent)), 'the third place filled: the card at once'); // prettier-ignore
+    await E(() => {
+      closeModal();
       DAY.state.n = 14;
       DAY.choose('guild tab', 'path');
       BEACON.guild();

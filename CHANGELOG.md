@@ -4,6 +4,7 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Nothing waits for a day number any more.** Once Wren’s raft is whole, Tobi offers the Puffhen house and the wide watering can the same morning. Your path card comes as soon as three places are filled on the Garden, Sea, and Harbor pages, or on day fourteen at the latest.
 - **The mailbox is worth a visit.** A waiting letter opens alone, as before. With nothing new, the box now opens a page of two leaves: **To do** (what the star says, what waits aboard, the board notes you have read with how many you already have, and the questions still open) and **Letters** (every letter you have opened, to read again, by sender). Grandpa’s letters, Penny’s post and the notes from bottles are all kept, also in older voyages. Reading again pays no coins.
 - **Post waits in the mailbox.** When Penny brings a letter it no longer opens by itself: the yellow flag goes up, the star says so, and one touch from anywhere aboard brings you there.
 - **A chest one can read.** The crate at the stern is a painted market chest now. It is shut when empty, opens as you come near, and shows what lies in it, so you see from anywhere aboard that something waits for Penny. A red mailbox stands beside it.
