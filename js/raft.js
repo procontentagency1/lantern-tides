@@ -51,11 +51,7 @@ const RAFT = (() => {
     for (const [j, [q, n]] of Object.entries(K.gives).entries()) DAY.gain(q, n, x + j * 22, deckAt(x) - 26, 1);
     shipDirty = true;
     if (k === 'chest')
-      DAY.open(
-        `<h2>Under the moss, a chest</h2><p>Sea glass, a twist of paper with seeds in it, and inside the lid, in Grandpa’s hand: “This was going to be a garden. Then one neighbour after the other needed a plank. Finish it for me, will you? Peas like the sea wind.”</p><p class="sig">Grandpa Wren</p>`,
-        null,
-        'I will',
-      );
+      POSTBAG.read('chest', 'I will', '<p>Under the moss, a chest: sea glass, a twist of paper with seeds in it, and words inside the lid.</p>');
     else if (!left().length) toast('Every board is bare. Now she only needs good wood, and Tobi.', 4.5);
     saveGame();
     updateHud();

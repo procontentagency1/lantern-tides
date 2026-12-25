@@ -2261,6 +2261,31 @@
     }
     return traced;
   }
+  /* in Play a tap only works. What a thing is for shows when a finger rests on it, until the next touch */
+  const LOOK = 0.55; // longer than a slow tap
+  const said = new Set();
+  let looked = false;
+  let teach = 0; // 1: a machine was tapped, so say once that a finger may rest on it; 2: said
+  function explain() {
+    const p = grab.p,
+      t = p.x > WORLD ? (FLOW.HOLD_IS_OPEN && p.y > Y.deck - 14 ? W.at('floor', Math.floor(p.x / CW), 0) : null) : under(p);
+    if (!t) return;
+    grab.mode = 'look';
+    teach = 2;
+    looked = true;
+    trace(t, 9);
+    note(`${K[t.k].n}. ${told(t) || (K[t.k].bed ? 'Water it, and it grows overnight.' : ABOUT[t.k] || HOW[t.k] || '')}`);
+    navigator.vibrate?.(18);
+    keep();
+  }
+  function unlook() {
+    if (building || !looked) return;
+    looked = false;
+    if (show_?.look) ((zooming = show_.back), (show_ = null), (following = false));
+    traced = null;
+    noted = now;
+    $('note').style.opacity = 0;
+  }
   /* the same in words: what goes in, and what comes out where */
   function told(t) {
     const q = W.links(t),
@@ -2543,10 +2568,11 @@
     const w = (K[t.k].w || 1) * CW,
       x = below(t) ? LADDER : clamp(p.x, t.c * CW + 14, t.c * CW + w - 14),
       s = t.s;
-    if ((!K[t.k].bed || t.s) && trace(t, 4.2)) note(`${K[t.k].n}. ${told(t)}`);
+    if (!K[t.k].bed) teach ||= 1;
+    const nudge = () => ((bump[t.id] = now), SOUND.play('wood'), he.go(x, s));
     if (K[t.k].bed) return he.row(t);
     if (t.k === 'kelp' || t.k === 'clam') {
-      if (!W.ripe(t)) return note(`Still growing under there. ${told(t)}`);
+      if (!W.ripe(t)) return note(`Still growing under there.`);
       return he.reach((t.c + 0.5) * CW, 0, () => W.ripe(t) && bagged(() => W.tend(t), x, BASE[0] - 44), { move: 'heave', y: BASE[0] + 2, gap: 17 });
     }
     if (t.k === 'tank') {
@@ -2554,11 +2580,14 @@
       if (W.hooked()) return note('The hook is on: ripe things fall one by one. Tap the wheel to take it off.');
       return toLever(t);
     }
-    if (t.k === 'gutter') return note(W.solve().fed.has(t.s + ',' + t.c) ? `Water runs away from the barrel. ${told(t)}` : 'The water does not reach this one. Press Build to change it.');
-    if (t.k === 'chain') return note(`It lifts when the lever is pulled. ${told(t)}`);
-    if (t.k === 'tree') return note(`Figs fall all day, into the gutter below. ${told(t)}`);
-    if (t.k === 'mill') return note(`Wheat becomes flour in it, sunflowers become oil. ${told(t)}`);
-    if (t.k === 'presser') return note(`Fruit becomes juice in it. ${told(t)}`);
+    if (t.k === 'gutter') {
+      const h = W.coop(),
+        eggs = h && !t.s && t.c >= h.c - 1 && t.c <= h.c + (K.coop.w || 1) + 1; // the ones at the coop are not for water
+      if (W.solve().fed.has(t.s + ',' + t.c) || W.links(t).ways.length || eggs || said.has(t.k)) return nudge();
+      said.add(t.k);
+      return note('The water does not reach this one. Press Build to change it.');
+    }
+    if (['chain', 'tree', 'mill', 'presser'].includes(t.k)) return nudge(); // they work by themselves
     he.reach(
       x,
       s,
@@ -2581,6 +2610,11 @@
           return (hud(), keep());
         }
         if (t.k === 'stall' || t.k === 'hut') return panel('build:' + t.k);
+        /* why nothing happened: said once for every kind, and again only after the page was opened anew */
+        bump[t.id] = now;
+        SOUND.play('wood');
+        if (!t.inside?.length && said.has(t.k)) return;
+        said.add(t.k);
         note(
           t.inside?.length && t.k !== 'post'
             ? 'Ready in the morning.'
@@ -3320,6 +3354,7 @@
     chain: 'It lifts the ropes beside it when the lever is pulled.',
     boards: 'A second floor. Clear it before you move it.',
     coop: 'The animal house.',
+    gutter: 'It carries water, or what the lever lets fall.',
     stall: 'People come by and buy.',
     hut: 'Yours, for whatever you like.',
     tank: 'Its water runs both ways, and down into the line below.',
@@ -3438,6 +3473,7 @@
     ear ??= new (window.AudioContext || window.webkitAudioContext)();
     ear.resume?.();
     pans.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    unlook();
     if (show_ && !trial) ((show_ = null), (following = false));
     try {
       canvas.setPointerCapture(e.pointerId);
@@ -3482,6 +3518,7 @@
       else if (building && sel && W.things.includes(sel) && covers(sel, grab.p)) (Object.assign(grab, { mode: 'move', t: sel, over: { c: sel.c, s: sel.s } }), offer(null), (sel = null));
       else ((grab.mode = 'pan'), (glide = zooming = null), (following = false));
     }
+    if (grab.mode === 'look' && Math.hypot(e.clientX - grab.sx, e.clientY - grab.sy) > 24) (unlook(), (glide = zooming = null), (grab.mode = 'pan'));
     grab.screen = e.clientX;
     if (grab.mode === 'pan') {
       cam.x -= dx / cam.z;
@@ -3513,7 +3550,7 @@
     if (grab?.id !== e.pointerId) return;
     const { mode, t, over, done, p } = grab;
     grab = null;
-    if (e.type !== 'pointerup' || mode === 'pan') return;
+    if (e.type !== 'pointerup' || mode === 'pan' || mode === 'look') return;
     if (!building) return playTap(p);
     if (mode === 'move') shift(t, over, done);
     else if (mode === 'draw') again(hand);
@@ -3643,7 +3680,7 @@
 
   /* ---------- keeping ---------- */
   const NAME = 'lantern-works-3';
-  const state = () => ({ w: trial ? trial.back : W.save(), tipAt, clock, muted, x: cam.x, v: 4, pace, zoom: cam.zoom, mine, solved, stage: W.stage || null, guide });
+  const state = () => ({ w: trial ? trial.back : W.save(), tipAt, clock, muted, x: cam.x, v: 4, pace, zoom: cam.zoom, mine, solved, stage: W.stage || null, guide, teach: teach > 1 ? 2 : 0 });
   let erased = false;
   const keep = () => {
     if (erased) return;
@@ -3694,6 +3731,7 @@
       mine = s.mine || null;
       solved = s.solved || {};
       guide = s.guide || null;
+      teach = s.teach || 0;
       cam.zoom = s.zoom || 1;
       cam.x = s.x ?? cam.x;
       seen = s.x !== undefined;
@@ -3747,6 +3785,15 @@
     }
     he.step(dt, still);
     SOUND.mood({ dt, inside: false, speed: W.sail ? 0.5 : 0, night: dusk, shore: 0.3 });
+    if (grab && !building && !grab.mode && now - grab.at > LOOK) {
+      grab.at = Infinity;
+      explain();
+    }
+    if (teach === 1 && !building && !open && !W.stage && !he.going && !flights.length && now > noted) {
+      teach = 2;
+      note('Want to know what a thing is for? Rest your finger on it.');
+      keep();
+    }
     if (grab && building && !grab.mode && now - grab.at > HOLD) {
       grab.at = Infinity;
       lift();

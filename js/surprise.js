@@ -154,18 +154,12 @@ const SURPRISE = (() => {
     met('rainbow');
     return true;
   }
-  /* a note in a bottle: [words, coins] */
-  const LETTERS = [
-    ['“To whoever finds this: I am well, and the soup was too hot. Yours, a stranger with a burnt tongue.”', 15],
-    ['“If you can read this, wave towards Fernwick at four o’clock. I will not see it, but I shall be glad.”', 20],
-    ['“I threw this in to see how far it goes. Please put it back when you are done. P.S. Keep the coins.”', 25],
-    ['“My brother says bottles always sink. Tell him, if you meet him. He has a blue hat.”', 15],
-  ];
+  /* a note in a bottle: the four of js/postbag.js, one after the other */
   function open() {
-    const [s, c] = LETTERS[(S().read = (S().read || 0) + 1) % LETTERS.length];
-    DAY.state.coins += c;
+    const i = (S().read = (S().read || 0) + 1) % POSTBAG.BOTTLES.length;
+    DAY.state.coins += POSTBAG.BOTTLES[i][1];
     met('bottle');
-    DAY.open(`<h2>${DAY.icon('bottle')} A letter in a bottle</h2><p>${s}</p><p class="need ok">${DAY.icon('coin', 24)} +${c}</p>`, null, 'How kind'); // prettier-ignore
+    POSTBAG.read('bottle' + i, 'How kind');
   }
   function update(dt) {
     plan();
@@ -195,7 +189,6 @@ const SURPRISE = (() => {
     bowTop: () => (bow > 0.6 ? [bowAt()[0], bowAt()[1] - bowAt()[2] * 0.6] : null),
     MORNING,
     LATER,
-    LETTERS,
     plan,
     update,
     open,

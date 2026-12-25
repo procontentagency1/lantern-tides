@@ -1,6 +1,6 @@
 /* Not a test: every sign, menu, and panel, at the sizes Ardy plays on, on one sheet per device.
    node tests/ui.js            phone on its side, inside a browser with its bar showing
-   node tests/ui.js tall pc    also upright, and a PC
+   node tests/ui.js tall pc    also upright, and a PC (small: the smallest phone)
    node tests/ui.js flat bag   only the screens whose name contains a word
    The sheets are tests/out/ui_<device>.png */
 'use strict';
@@ -9,7 +9,7 @@ const { chromium } = require('playwright'),
   fs = require('fs'),
   ROOT = path.join(__dirname, '..'),
   OUT = path.join(__dirname, 'out');
-const SIZES = { flat: [720, 290, 2], tall: [360, 670, 2], pc: [1280, 720, 1] },
+const SIZES = { flat: [720, 290, 2], small: [640, 300, 2], tall: [360, 670, 2], pc: [1280, 720, 1] },
   words = process.argv.slice(2),
   devices = words.filter(w => SIZES[w]),
   only = words.filter(w => !SIZES[w]);
@@ -76,6 +76,13 @@ const SCREENS = {
     DAY.landOption(DAY.STALL.x).f();
   },
   crate: () => DAY.crate(),
+  mailtodo: () => window.mailbox('todo'),
+  mailletters: () => window.mailbox('letters'),
+  mailpenny: () => {
+    window.mailbox('letters');
+    document.querySelector('[data-a="from penny"]').click();
+  },
+  mailnew: () => POST.read(window.letters()[4], 'I will have a look'),
   bed: () => USE.sleep().f(),
   arrange: () => setArrange(true),
   decorate: () => {
@@ -84,6 +91,71 @@ const SCREENS = {
     setDecorate(r);
     takeOut('stool');
   },
+};
+/* a full mailbox, on day nine */
+const MAILBOX = () => {
+  const L = (k, from, day, text, sig, coins) => ({ k, from, day, text: `<p>${text}</p>`, sig, coins });
+  window.letters = () => [
+    L('b9', 'salma', 9, '“The soup is on from five. Bring the crab, he may sit on the counter.”', 'Salma'),
+    L(
+      'b1',
+      'bottle',
+      8,
+      '“If you can read this, wave towards Fernwick at four o’clock. I will not see it, but I shall be glad.”',
+      '',
+      20,
+    ),
+    L(
+      'chest',
+      'wren',
+      7,
+      '“This was going to be a garden. Then one neighbour after the other needed a plank. Finish it for me, will you? Peas like the sea wind.”',
+      'Grandpa Wren',
+    ),
+    L(
+      'b0',
+      'bottle',
+      null,
+      '“To whoever finds this: I am well, and the soup was too hot. Yours, a stranger with a burnt tongue.”',
+      '',
+      15,
+    ),
+    L(
+      'penny',
+      'penny',
+      2,
+      '“I carry the mail and the crates. You sleep late, so I leave this here. The harbor used to pin its wishes on the board by the pump. It has been empty since Wren left, and I am tired of looking at one mitten. I pinned up two. Go and read them.”</p><p>“P.S. Tobi mends your kitchen but will not set foot on your boat. Otto has to carry everything. Do not ask me why. Ask him, some day.”',
+      'Penny, mail boat',
+    ),
+    L(
+      'helm',
+      'wren',
+      1,
+      '“Dear Robin, the Merry Kettle is yours now. The stove is cold, the lamps along the coast are dim, and I never did finish my logbook. There is a radish or two in the greenhouse that ought to be ripe. Start there. The rest of the sea can wait until you have eaten.”',
+      'Grandpa Wren',
+    ),
+  ];
+  window.mailbox = tab =>
+    POST.show({
+      tab,
+      letters: window.letters,
+      todo: () => ({
+        now: 'Shell Islet at low tide, from 18:00 or before noon',
+        today: ['3 plants to water', '1 plant ready to harvest'],
+        fresh: true,
+        notes: [
+          { k: 'scrap', n: 8, id: 'tobi', where: PEOPLE.where('tobi'), left: 'last day', pay: 24 },
+          { k: 'clam', n: 2, id: 'marisol', where: PEOPLE.where('marisol'), left: '2 days left', pay: 36 },
+        ],
+        asks: [
+          {
+            ask: 'Where is the other half of the map?',
+            hint: 'At the torn edge there are small shells, drawn one by one, and the words “low tide”.',
+          },
+          { ask: 'What swam under the boat?' },
+        ],
+      }),
+    });
 };
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
@@ -114,6 +186,7 @@ const SCREENS = {
           toastTime = 0.01;
           for (const k in slips) slips[k].t = 0;
         });
+        await p.evaluate(MAILBOX);
         await p.evaluate(SCREENS[n]).catch(e => console.log(d, n, e.message.split('\n')[0]));
         await p.waitForTimeout(1300);
         shots.push([n, (await p.screenshot()).toString('base64')]);

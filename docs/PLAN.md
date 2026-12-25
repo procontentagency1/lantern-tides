@@ -1424,6 +1424,60 @@ Tes lama "from day 8 Tobi offers a coop", "and not before", dan "no path before 
 
 **Untuk pemeriksa:** cabang dan commit, hasil tes apa adanya, tabel `node tests/play.js 28` sebelum dan sesudah, dan dua gambar di HP dan HP kecil: halaman Tobi di pagi pertama rakit utuh dengan uang kurang, dan halaman Guild dengan 1/3.
 
+### A7. Kotak surat yang berguna ✅ live (lolos periksa 25 Desember 2026)
+
+*(Ardy, 25 Desember 2026: "mailboxnya harusnya kalau diklik isonya bisa baca filter dan menu lebih useful termasuk yang udah ada dan mungkin to do list". Rilis kecil sendiri sesudah tahap A, diperiksa sendiri. Bentuknya, dua tab dengan jurnal yang tetap, dipilih oleh kita, bukan jawaban Ardy; mudah diubah.)*
+
+**Yang salah sekarang:** kotak surat hanya berguna saat ada surat. Surat yang sudah ditutup tidak bisa dibaca lagi. Diketuk saat kosong, jawabannya hanya satu kalimat. Pesanan dari papan hanya terbaca kalau berdiri di depan papannya.
+
+**Cermin Stardew** ([wiki, Letters](https://stardewvalleywiki.com/Letters)): surat datang pagi hari ke kotak surat. Sejak versi 1.4 surat lama bisa dibaca lagi, tetapi di tab Collections di menu, bukan di kotak suratnya. Tugas ada di jurnal yang terpisah.
+
+| Kaca | Di Stardew | Di sini | Nilai (baru di atas kertas) |
+|---|---|---|---|
+| Mudah dipahami | Kotak surat berarti surat baru | Sama: surat baru tetap terbuka lebih dulu, tanpa tab | Setara, belum terbukti |
+| Enak dipakai | Surat lama: buka menu, cari tab, cari suratnya | Ketuk kotaknya, ketuk "Letters", ketuk surat; disaring per pengirim dengan satu ketukan | Melebihi |
+| Dalam | Jurnal memuat tugas dan sisa harinya | Tiap pesanan juga memuat sudah punya berapa dan **orangnya sedang di mana**; yang barangnya sudah lengkap naik ke atas dan hijau | Melebihi |
+| Indah | Tiap surat selembar kertas | Tiap pengirim punya prangko, cap hari, dan kertasnya sendiri; orang kota memakai wajahnya | Melebihi |
+| Bisa jatuh di bawah | Jurnalnya bisa dibuka di mana saja | "To do" hanya di kapal. Diterima: ★ dan jurnal tetap bisa dibuka di mana saja | |
+
+**Satu kalimat untuk pemain:** di Stardew kotak surat kosong tidak berguna; di sini ia menunjukkan apa yang bisa diantar hari ini, kepada siapa, dan di mana orangnya.
+
+**Yang dilihat dan disentuh, berurutan:**
+1. **Ada surat:** seperti sekarang. Ia berjalan ke kotak, pintu kecilnya jatuh, dan **surat itu saja** yang terbuka (`POST.read`), judul "A letter from Penny", papan "I will have a look". Bendera turun. Tidak ada tab.
+2. **Tidak ada surat:** halaman "Mailbox" terbuka di tab **To do**. Kalimat "Nothing today. Penny waves from the quay." diganti halaman ini.
+3. **To do:** "Now" (kalimat ★), "Aboard today" (siram, panen, tanam, terpal), "From the board" (pesanan yang sudah ia baca di papan), "Still wondering" (pertanyaan cerita yang belum terjawab). Ini daftar untuk dibaca, tidak ada yang perlu dicentang.
+4. **Letters:** pengirim di atas (All, Grandpa, Penny, Bottles, lalu orang kota), amplop di kiri, suratnya di kanan. Terbaru di atas dan langsung terbuka. Tegak di HP: suratnya di bawah daftar.
+5. Ketuk pengirim: hanya suratnya. Ketuk amplop: suratnya terbuka. X: kembali ke kapal. Tiap kunjungan mulai lagi dari To do dan All.
+
+**Kalimat di layar:** Mailbox · To do · Letters · Now · Aboard today · From the board · Still wondering · For Marisol · Ready · New notes, "On the board, on the square" · "Nobody asks for anything today." · All, Grandpa, Penny, Bottles, "From the sea" · "Day 2" · "No letters yet. When the yellow flag is up, one is waiting."
+
+**Yang disimpan sebagai surat:** surat Kakek di kemudi, catatannya di laci (`js/decor.js`) dan di peti berlumut (`js/raft.js`), surat Penny, dan surat botol. Halaman buku jurnal tetap di jurnal. Surat lain nanti, misalnya resep dari teman ([PEOPLE.md](PEOPLE.md)), cukup satu baris; prangkonya wajah pengirimnya.
+
+**Siapa mengerjakan apa:** tampilannya sudah jadi (Opus): `js/post.js`, gayanya di `style.css`, dan contoh isinya di `tests/ui.js` (`node tests/ui.js flat small tall pc mail`). Tidak digambar ulang. **Yang tinggal dipasang pembangun:**
+- `letters()` dan `todo()` dengan isi yang sebenarnya; bentuk datanya di awal `js/post.js`. Teks tiap surat ditulis **sekali**, dipakai saat dibuka pertama kali dan di sini.
+- `STORY.post`: ada surat, `POST.read`; tidak ada, `POST.show`. Surat botol, laci, dan peti juga memakai `POST.read` dengan papan yang sama seperti sekarang; kalimat di luar tanda kutip (kancing, lilin, benih) tetap tampil di atas suratnya, tetapi tidak ikut disimpan.
+- Harinya dicatat di `DAY.state.post = { nama surat: hari }`. **Simpanan lama:** isinya diturunkan dari yang sudah ada (`seen.letter`, `story.did.penny`, `seen.drawer`, `raft.off`, dan `sur.read`: surat botol terakhir bernomor `read % 4`, paling banyak empat). Yang harinya tidak diketahui tampil tanpa hari, di bawah yang berhari; surat di kemudi selalu hari 1.
+- Pesanan papan: hanya yang sudah terbaca, `board.read >= to - 2`. Yang belum terbaca tidak dibocorkan; `BOARD.fresh()` menjadi baris "New notes". Papan belum dibuka: `notes: null`.
+- "Aboard today" memakai `DAY.today()` tanpa baris papan, kios Salma, dan barang hanyut.
+- Adegan sandbox "A full mailbox", `CHANGELOG.md`, dan tes di bawah.
+
+**Tidak boleh berubah:** jurnal, layar utama (tidak ada tanda baru), surat pertama Kakek di kemudi, hadiah koin (membaca ulang tidak memberi koin lagi), bendera dan panahnya, dan simpanan lama.
+
+| | Kasus tes | Hasilnya |
+|---|---|---|
+| M1 | Ada surat, ketuk kotak | Hanya surat itu terbuka; sesudah ditutup bendera turun dan babnya tercatat |
+| M2 | Ketuk lagi | "Mailbox", tab To do; di Letters surat tadi paling atas dengan harinya |
+| M3 | Saring "Grandpa" | Hanya surat Kakek; jumlah di tombol sama dengan jumlah amplop |
+| M4 | Baca ulang surat botol | Koin tidak bertambah |
+| M5 | Pesanan 2 kerang, punya 1, lalu 2 | "1/2", lalu "Ready" dan di urutan pertama; sesudah diantar hilang |
+| M6 | Catatan baru yang belum dibaca di papan | Hanya baris "New notes"; isinya muncul sesudah papan dibaca |
+| M7 | Pertanyaan cerita terjawab | Hilang dari "Still wondering", tetap di jurnal |
+| M8 | Simpanan lama, hari 9, sudah membaca 2 botol | Surat Kakek, Penny, dan dua botol ada; tidak ada galat |
+| M9 | Hari pertama, belum ada papan | "Now" dan surat Kakek; tidak ada judul yang kosong |
+| M10 | 12 surat, HP 640 x 300 dan tegak 360 x 670: ketuk yang terakhir | Suratnya terlihat tanpa menggulung halaman, daftar tetap di tempatnya, dan semuanya bisa dibaca sampai tanda tangan |
+
+**Lulus kalau:** M1 sampai M10 lolos; gambarnya di HP, HP kecil, tegak, dan PC sama dengan `tests/ui.js`; dan pemain menemukan surat lama Kakek dalam tiga ketukan. **Belum terbukti sampai orang mencobanya:** apakah pemain Stardew menduga ada daftar tugas di dalam kotak surat.
+
 ### Mainan rakit, tiga rilis kecil: M1 satu panci, M2 simpan susunan, M3 rekor tarikan 🔨 siap dibangun
 
 *(Ardy, 25 Desember 2026: "setuju dengan simpan susunan dan rekor tarikan saja", satu panci disetujui di pesan sebelumnya, lalu "Itu tolong dibangun dan nanti segera ditest". Hanya `lab/`, tidak menyentuh game. Dimulai dari 01a9c17, yang sudah lulus.)*

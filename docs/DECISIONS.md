@@ -86,6 +86,9 @@ Keputusan model saat membangun ulang mainan atas permintaan Ardy. Hanya berlaku 
 
 | Keputusan | Alasan |
 |---|---|
+| **Kotak surat berisi dua tab, "To do" dan "Letters"; jurnal tetap** ([PLAN.md](PLAN.md), "A7"). Surat baru tetap terbuka sendirian lebih dulu | Ardy, 25 Desember 2026, meminta surat yang bisa dibaca, disaring, dan "mungkin to do list". Bentuknya diputuskan sendiri: memindahkan jurnal ke kotak surat membuatnya tidak bisa dibuka di darat |
+| **Pesanan di "To do" menyebut di mana orangnya, dan hanya muncul sesudah dibaca di papan** | 25 Desember 2026, diputuskan sendiri. Berguna sebelum turun ke kota, dan papan di alun-alun tetap punya alasan dikunjungi |
+| **Tiap pengirim punya prangko: Kakek bulu pena, Penny layar kapal pos, botol dari laut, orang kota wajahnya sendiri** (`js/post.js`) | 25 Desember 2026, diputuskan sendiri. Pengirim dikenali tanpa membaca, dan surat baru nanti tidak butuh gambar baru |
 | **Kotak jual tertutup kalau kosong, terbuka terus selama ada isinya** (`js/porch.js`), dan yang terlihat adalah gambar barang yang benar-benar ada di dalamnya, paling banyak delapan | 25 Desember 2026, diputuskan sendiri. Dari ujung mana pun di kapal pemain tahu ada yang menunggu Penny; di Stardew isinya tidak terlihat |
 | **Bendera yang turun menggantung di samping tiang**, bukan hilang; kotak surat punya pintu kecil yang jatuh terbuka | 25 Desember 2026, diputuskan sendiri. Naik dan turun harus terbedakan di HP, dan membuka surat terasa di tangan |
 | **Titik tengah kotak jual pindah dari 380 ke 424**, joran Kakek bersandar di sisi kanannya, tiang pendek di buritan dihapus, dan pagar rumah kaca di sudut buritan mulai sesudah kotak | 25 Desember 2026. Di tempat lama semuanya menutupi kotak surat atau kotak jual |
