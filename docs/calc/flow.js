@@ -1,5 +1,20 @@
 'use strict';
-// Rangkaian di lab/flow.html: hasil tiap tahap contoh, berlabuh dan berlayar, empat menit. Untuk docs/BUILD.md, 3b. Jalankan: node docs/calc/flow.js
-const F=require('../../lab/flow.js');
-for(const sail of [false,true]) for(let n=2;n<=8;n++){const w=F.make();w.load(F.example(n));w.sail=sail;let max=0;for(let i=0;i<60*240;i++){w.step(1/60);w.news=[];max=Math.max(max,w.bits.length)}
-console.log(sail,n,JSON.stringify(w.got),'min',w.minute(),JSON.stringify(w.by),'bits',max,'rest',w.bits.filter(b=>b.m=='rest').length, 'float',w.bits.filter(b=>b.m=='float').length)}
+// Dua rakit contoh di lab/flow.html (mainan percobaan): apa yang dihasilkannya dalam dua puluh hari, kalau tuas ditarik dan semua disiram tiap pagi.
+// Angka mainan, bukan angka game. Untuk docs/BUILD.md, 3b. Jalankan: node docs/calc/flow.js. Aturannya diuji dengan node lab/flow.test.js
+const F = require('../../lab/flow.js');
+for (const big of [false, true]) {
+  const w = F.make();
+  F.example(w, big);
+  w.coins = 0;
+  const hand = () => w.things.forEach(t => (F.KINDS[t.k].bed && w.tend(t), (t.k === 'crate' || F.KINDS[t.k].holds) && w.gather(t)));
+  for (let d = 0; d < 20; d++) {
+    w.lever();
+    for (let i = 0; i < F.FRUIT; i++) w.fruit();
+    for (let i = 0; i < 8; i++) w.customer();
+    hand();
+    w.pet(1);
+    w.findEgg();
+    w.dawn();
+  }
+  console.log(big ? 'besar' : 'kecil', 'koin sehari', Math.round(w.coins / 20), JSON.stringify(w.stats));
+}
