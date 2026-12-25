@@ -45,8 +45,8 @@ const FISH = (() => {
     OLD = 0.3; // how much rarer the three great ones come to Wren's old rod
   /* the first fish is a lesson: it says one thing at a time, until it is done, and the fish waits for him */
   const lesson = () => !!rod() && !DAY.state.seen.fish,
-    waits = () => !rod() && DAY.state.n >= 2, // the old rod stands behind the crate
-    ROD = [DAY.CRATE + 8, DAY.CRATE - 24]; // on the boat: its foot, and its tip
+    waits = () => !rod() && DAY.state.n >= 2, // the old rod stands beside the crate
+    ROD = [DAY.CRATE + 50, DAY.CRATE + 38]; // on the boat: its foot, and its tip, on the free side of the chest
   const LEVEL = () => (land() ? [672, 696] : [742, 790]); // where the shadows swim: before the quay, or before the hull
 
   /* ---------- the shadows ---------- */
@@ -76,7 +76,7 @@ const FISH = (() => {
       if (Math.abs(o.x - X) > 640) o.st = 'gone';
       if (lesson() && o.to == null && Math.abs(o.x - X) > 150) o.dir = Math.sign(X - o.x); // it stays where he sees it
     }
-    for (let i = shadows.length; i--; ) if (shadows[i].st === 'gone' && !shadows[i].a) shadows.splice(i, 1);
+    for (let i = shadows.length; i--;) if (shadows[i].st === 'gone' && !shadows[i].a) shadows.splice(i, 1);
     if (lesson() && see && !shadows.some(o => KINDS[o.k].easy && Math.abs(o.x - X) < 190)) {
       const [a, b] = LEVEL();
       shadows.push({ k: pick(true), x: X + 170 * (player.dir || 1), y: (a + b) / 2, dir: -(player.dir || 1), v: 9, t: 0, turn: 99, a: 0, st: '' }); // prettier-ignore
@@ -159,7 +159,7 @@ const FISH = (() => {
     updateHud();
     saveGame();
   }
-  /* from the second day on Wren's old rod stands behind the crate, and he takes it himself; Pell will have a better one (2a2) */
+  /* from the second day on Wren's old rod stands beside the crate, and he takes it himself; Pell will have a better one (2a2) */
   function take() {
     if (!waits()) return;
     give(1);
@@ -208,7 +208,7 @@ const FISH = (() => {
   /* what the star says until the first fish is caught */
   const goal = () =>
     waits()
-      ? 'Take Grandpa’s old rod, behind the crate on deck'
+      ? 'Take Grandpa’s old rod, beside the crate on deck'
       : lesson() && DAY.state.n >= 2
         ? 'Catch your first fish, from the deck or a quay'
         : '';
@@ -337,7 +337,7 @@ const FISH = (() => {
       return true;
     };
     if (!rod())
-      return waits() && why('Grandpa’s old rod leans behind the crate, at the stern. Take it, and fish from here.');
+      return waits() && why('Grandpa’s old rod leans beside the crate, at the stern. Take it, and fish from here.');
     if (!can()) return player.st === 'walk' && !land() && player.y < DECK - 60 && why('Too high up. Fish from the lower deck, the raft, or a quay.'); // prettier-ignore
     const o = shadows.filter(o => o.a > 0.3 && !o.st && Math.abs(o.x - heroX()) <= REACH).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0]; // prettier-ignore
     if (!o) return why('Nothing moves down there yet. Wait a moment.');

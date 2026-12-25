@@ -3,7 +3,7 @@
 'use strict';
 
 const ASHORE = (() => {
-  const LONG = 60, // how far the plank reaches beyond the boat
+  const LONG = 100, // how far the plank reaches beyond the boat
     SEEN = 'plank'; // in DAY.state.seen: he has used one, so it need not shine any more
   let asked = 0; // shakes when someone taps the town from the deck
   const onLand = () => player.on === 'land',
@@ -104,7 +104,7 @@ const ASHORE = (() => {
     if (!p) return false;
     if (onLand()) return Math.abs(wx - p.land) < 30 + slack && y > DECK - 50 && y < SHORE + 40;
     const d = (x - p.x) * p.side;
-    return d > -4 - slack && d < LONG + 14 + slack && y > DECK - 60 && y < DECK + 40;
+    return d > -4 - slack && d < LONG + 14 + slack && y > DECK - 90 && y < DECK + 70;
   }
   /* a finger on the town while he stands on deck */
   function hint() {
@@ -146,7 +146,7 @@ const ASHORE = (() => {
   /* until he has gone ashore once, and whenever someone taps the town from the deck, the plank says what it is for. On the first morning it keeps quiet */
   function sign() {
     const p = !onLand() && !player.room && (asked > 0 || (!seen() && DAY.state.seen.harvest)) && plank();
-    return p && [ship.x + p.x + p.side * 44, DECK - 62, '', 'Go ashore'];
+    return p && [ship.x + p.x + p.side * 44, DECK - 78, '', 'Go ashore'];
   }
   function landingBox() {
     const p = onLand() && plank(),

@@ -179,7 +179,6 @@ function drawRooms(c) {
 function drawShipBody(c) {
   drawRooms(c);
   FISH.drawRod(c);
-  c.drawImage(images.crate, DAY.CRATE - 26, DECK - 39, 52, 40);
   drawPart(c, 'pole', extW());
   drawPart(c, 'helm', helmX() - 6, DECK);
   drawHull(c);
@@ -204,7 +203,7 @@ function vines() {
 /* what stands before the hero: [picture, x, y, does the wind move it]. Each is a sheet of its own, so nothing has to be painted for it */
 function frontParts() {
   const L = [];
-  for (const r of ship.rooms) if (r.t === 'greenhouse') L.push(['rail_greenhouse', roomX(r), roomY(r) - FLOOR]);
+  for (const r of ship.rooms) if (r.t === 'greenhouse') L.push([r.c || r.s ? 'rail_greenhouse' : 'rail_greenhouse_stern', roomX(r), roomY(r) - FLOOR]); // prettier-ignore
   L.push(['porch', 0, 0]);
   for (const q of vines()) L.push([...q, 1]);
   L.push(['rail_bow', extW(), 0]);
@@ -242,6 +241,7 @@ const smallShip = () =>
   kept('small', 900 + extW(), KEEL - SHIP_PIC_Y, c => {
     c.translate(-SHIP_PIC_X, -SHIP_PIC_Y);
     drawShipBody(c);
+    PORCH.drawStill(c);
     drawOnDeck(c);
     for (const q of frontParts()) stampPart(c, ...q);
   });
@@ -259,6 +259,7 @@ function cacheShip(c) {
   shipCtx.drawImage(c.canvas, 0, 0, c.canvas.width / fineness(), c.canvas.height / fineness());
   shipCtx.setTransform(1, 0, 0, 1, -SHIP_PIC_X, -SHIP_PIC_Y);
   shipCtx.imageSmoothingQuality = 'medium';
+  PORCH.drawStill(shipCtx);
   drawOnDeck(shipCtx);
   for (const q of frontParts()) stampPart(shipCtx, ...q);
 }

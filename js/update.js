@@ -22,6 +22,7 @@ function update(dt) {
 
   /* ship */
   ASHORE.update(dt);
+  liftVeil(dt);
   TOWN.update(dt);
   ISLE.update(dt);
   FISH.update(dt);
@@ -32,6 +33,7 @@ function update(dt) {
   VOYAGE.update();
   SAIL.update(dt);
   RAFT.update(dt);
+  PORCH.update(dt);
   STORY.update();
   SURPRISE.update(dt);
   LEAP.update(dt);
@@ -82,7 +84,7 @@ function update(dt) {
         grow: 5,
         soft: 1,
       });
-  for (let i = particles.length; i--; ) {
+  for (let i = particles.length; i--;) {
     const o = particles[i];
     o.t += dt;
     o.vy += o.g * dt;

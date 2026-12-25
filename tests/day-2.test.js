@@ -55,7 +55,7 @@ test('day-2', async (t, open) => {
     game.player.x = 400;
     game.world.hour = 20;
   });
-  await tap(380, 575);
+  await tap(await E(() => DAY.CRATE), 575);
   await idle();
   ok(/crate/i.test(await panel()), 'the shipping crate');
   await click('#mClose');

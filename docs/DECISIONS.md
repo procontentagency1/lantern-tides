@@ -42,6 +42,9 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 
 | Keputusan | Alasan |
 |---|---|
+| **Kotak jual tertutup kalau kosong, terbuka terus selama ada isinya** (`js/porch.js`), dan yang terlihat adalah gambar barang yang benar-benar ada di dalamnya, paling banyak delapan | 25 Desember 2026, diputuskan sendiri. Dari ujung mana pun di kapal pemain tahu ada yang menunggu Penny; di Stardew isinya tidak terlihat |
+| **Bendera yang turun menggantung di samping tiang**, bukan hilang; kotak surat punya pintu kecil yang jatuh terbuka | 25 Desember 2026, diputuskan sendiri. Naik dan turun harus terbedakan di HP, dan membuka surat terasa di tangan |
+| **Titik tengah kotak jual pindah dari 380 ke 424**, joran Kakek bersandar di sisi kanannya, tiang pendek di buritan dihapus, dan pagar rumah kaca di sudut buritan mulai sesudah kotak | 25 Desember 2026. Di tempat lama semuanya menutupi kotak surat atau kotak jual |
 | **Kapal yang terbaca, A4** ([PLAN.md](PLAN.md)): kotak surat merah, kotak jual kuning, bunga dikurangi, kota memucat saat di kapal | Ardy, 25 Desember 2026: "kapalnya aga terlalu rame", lalu "Saya setuju semua bro dengann semua saranmu". Contoh gambarnya dinilai dulu |
 | **Turun ke darat yang gampang, A5** ([PLAN.md](PLAN.md)): titian hampir dua kali lebih panjang, daerah sentuh paling sedikit 48 piksel, roda kemudi sepenuhnya milik kemudi | Ardy, 25 Desember 2026: "terlalu mepet dan kurang besar jadi kadang dipencet aga susah". Diukur: gambarnya 26 piksel dan berebut dengan kemudi |
 | **Tahap B dibangun sekali jalan** oleh Opus effort low di cabang `tahap-b`, tanpa jeda sesudah B1, tidak pernah langsung ke `main` ([PLAN.md](PLAN.md), "Tahap B") | Ardy, 25 Desember 2026: "yang full dan relatif aman juga". Yang membuatnya aman: cabang sendiri, tes tiap rilis, dan pemeriksaan sebelum `main` |

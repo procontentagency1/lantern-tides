@@ -74,7 +74,7 @@ const HELP_TEXT = touch
 <dt>Swipe up</dt><dd>Jump. Again in the air: jump higher.</dd>
 <dt>Pinch</dt><dd>Zoom.</dd>
 <dt>Bag</dt><dd>One tap shows your belt: pick what he holds in his hand. A second tap opens the whole bag.</dd>
-<dt>Fish</dt><dd>Grandpa’s old rod leans behind the crate, at the stern. Then stand on the lower deck, the raft, or a quay, and tap the water.</dd>
+<dt>Fish</dt><dd>Grandpa’s old rod leans beside the crate, at the stern. Then stand on the lower deck, the raft, or a quay, and tap the water.</dd>
 <dt>Helm</dt><dd>Slide the lever left or right. The anchor stops the boat, the boots let go of the helm. She comes to rest where the lantern buoy floats. When its lamp burns, stop, and you are at the quay.</dd>
 <dt>Watch</dt><dd>The sun shows the time. Your energy and coins stand beside it. Tap it for the hour and the day.</dd></dl>`
   : `<h2>How to play</h2><dl>
@@ -84,7 +84,7 @@ const HELP_TEXT = touch
 <dt>Space</dt><dd>Jump. Again in the air: jump higher.</dd>
 <dt>E</dt><dd>Use what is near.</dd>
 <dt>1 to 8</dt><dd>Take a thing from your belt in hand, or put it back. Walk up to somebody to give it.</dd>
-<dt>Fish</dt><dd>Grandpa’s old rod leans behind the crate, at the stern. Then stand on the lower deck, the raft, or a quay, and click the water.</dd>
+<dt>Fish</dt><dd>Grandpa’s old rod leans beside the crate, at the stern. Then stand on the lower deck, the raft, or a quay, and click the water.</dd>
 <dt>I / J / M</dt><dd>Bag, logbook, sea map.</dd>
 <dt>B</dt><dd>Rooms outside, Decorate inside.</dd>
 <dt>Wheel</dt><dd>Zoom.</dd>

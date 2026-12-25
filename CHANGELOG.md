@@ -4,6 +4,10 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **A chest one can read.** The crate at the stern is a painted market chest now. It is shut when empty, opens as you come near, and shows what lies in it, so you see from anywhere aboard that something waits for Penny. A red mailbox stands beside it.
+- **The boat stands out.** While you are aboard, the town behind it is a little paler; ashore its colours come back. Fewer flowers at the stern, and none before a door, a window, or a lamp.
+- **Grandpa’s old rod** leans on the free side of the chest, where it can be seen.
+
 - **Flour can be bought.** Marisol's page stopped as soon as flour was chosen, because it asked when the flour would ripen; so the oven ran out after its first four bags. Found by `tests/play.js`.
 - **The flower cart on market evenings** answers with its own sign and to the E key, also when the boat's plank comes down right in front of it. Before, both offered "Back aboard".
 - **The cat walks and runs like a cat.** Four legs with knees, elbows, and paws; a quiet walk, a trot, and a gallop in which her back bends and stretches. A paw on the ground stays where it is. Before she sits down she stands for a moment.
