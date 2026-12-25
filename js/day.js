@@ -29,7 +29,7 @@ const DAY = (() => {
   } = TABLES;
   const fullPrice = () => (host.beacon.whole('sea') ? FRESHER : FRESH);
   /* ship-local x of the two boxes at the stern, and the line a finger is split at */
-  const MAIL = 351,
+  const MAIL = 356,
     CRATE = 424,
     SPLIT = (MAIL + CRATE) / 2;
 

@@ -1,7 +1,7 @@
 /* The mailbox and the shipping crate at the stern: a letter waits until it is opened, and two fingers' widths never meet. */
 'use strict';
 const { test, REPAIRED } = require('./helpers');
-const FRESH = { n: 2, kitchen: 3, story: { did: {}, told: {} } };
+const FRESH = { n: 2, kitchen: 3, story: { did: { map: 1, shadow: 1 }, told: {} } };
 test(
   'mailbox',
   async t => {
@@ -18,7 +18,7 @@ test(
     await night();
     await until(() => STORY.mail());
     ok(!(await panel()) && !(await E(() => STORY.did('penny'))), 'the letter waits in the mailbox, unopened');
-    ok(/mailbox/.test(await E(() => DAY.objective())), 'and the star says where');
+    ok(/mailbox/.test(await E(() => DAY.goal())), 'and the star says where');
     await night();
     ok(await E(() => STORY.mail()), 'unopened, it is still there the next morning');
 
@@ -26,7 +26,7 @@ test(
     await t.put({ x: 800 });
     await E(() => Object.assign(player, { y: DECK - FLOOR, x: 800 }));
     await t.settle();
-    await tap(351, DECK - 30);
+    await tap(356, 561);
     ok(await until(() => /pinned up two/.test($('mBody').textContent) && !$('modal').hidden, null, 20000), 'he comes down and opens it'); // prettier-ignore
     ok(await E(() => !STORY.mail() && STORY.did('penny')), 'the box is empty and the chapter is written down');
     await shot('letter');
@@ -34,7 +34,7 @@ test(
 
     /* both boxes by a finger, in the middle and fifteen pixels outward, with the whole boat in sight */
     for (const [x, out, what] of [
-      [351, -15, /Nothing today/],
+      [356, -15, /Nothing today/],
       [424, 15, /Shipping crate/],
     ]) {
       for (const d of [0, out]) {
@@ -45,7 +45,7 @@ test(
         });
         await wait(1200);
         await t.settle();
-        const q = await toScreen(x, DECK - 30);
+        const q = await toScreen(x, 561);
         await press([q[0] + d, q[1]]);
         ok(
           await until(([s]) => new RegExp(s).test(document.body.textContent) && !player.path, [what.source], 20000),
@@ -62,7 +62,7 @@ test(
       Object.assign(player, { x: 424, y: DECK, st: 'walk', room: null });
     });
     ok(/old rod/.test(await E(() => nearbyAction()?.s)), 'the rod is still taken by the crate');
-    ok(/mailbox/.test(await E(() => ((player.x = 351), nearbyAction()?.s))), 'and the mailbox still opens');
+    ok(/mailbox/.test(await E(() => ((player.x = 356), nearbyAction()?.s))), 'and the mailbox still opens');
   },
   { save: { ...REPAIRED, life: { ...REPAIRED.life, ...FRESH } } },
 );
