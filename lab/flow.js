@@ -807,11 +807,12 @@ const FLOW = (() => {
       }
       return n;
     }
-    /* one pull: first what comes from below, then what comes from above */
-    function lever() {
+    /* one pull: first what comes from below, then what comes from above. What was forgotten falls at night by itself, and that is nobody's pull */
+    function lever(night) {
       if (W.level < 2) return 0;
-      const F = solve(),
-        before = W.stats.pulls || W.stats.fell;
+      const F = solve();
+      if (night) return liftRopes(F) + fallHarvest(F);
+      const before = W.stats.pulls;
       tally = { n: 0, v: 0, pots: new Map() };
       const fell = liftRopes(F) + fallHarvest(F);
       /* what came into a pot and still waits there counts as itself; what waited before does not */
@@ -1112,7 +1113,7 @@ const FLOW = (() => {
       W.energy = late ? Math.round(ENERGY * 0.75) : ENERGY;
       keeper();
       ship();
-      const n = lever();
+      const n = lever(true);
       morning();
       const F = solve();
       for (const t of W.things) {
@@ -1277,6 +1278,7 @@ const FLOW = (() => {
       if (!s.layouts) W.layouts = [null, null, null]; // kept before there were arrangements
       if (!s.shed) W.shed = [];
       if (!s.best) W.best = null;
+      if (s.best === undefined && W.stats.fell) W.stats.pulls ??= 1; // kept before pulls were counted: his first is long past
       if (s.shop === undefined) W.shop = count('stall') ? 2 : 0; // kept before the stall had levels
       W.events = [];
     };

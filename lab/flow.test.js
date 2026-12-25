@@ -766,10 +766,22 @@ for (const { id, steps } of F.RAFTS) {
   const back = w.save();
   F.rehearse(w);
   check('R5 trying changes nothing', JSON.stringify(w.save()) === JSON.stringify(back));
+  const y = mk();
+  ripen(y);
+  y.dawn();
+  check('R10 what falls at night by itself is no pull', y.best === null && !y.stats.pulls && y.pulled == null, JSON.stringify([y.best, y.stats.pulls]));
+  ripen(y);
+  y.lever();
+  check('R10 the first pull is still his own', y.pulled.kind === 'first', JSON.stringify(y.pulled));
   const o = w.save();
   delete o.best;
   x.load(o);
   check('R9 a save from before', x.best === null);
+  delete o.stats.pulls;
+  x.load(o);
+  ripen(x);
+  x.lever();
+  check('R9 its first record is no first pull', x.best && x.pulled.kind === '', JSON.stringify(x.pulled));
 }
 console.log(`${all - bad} of ${all} checks passed`);
 process.exit(bad ? 1 : 0);
