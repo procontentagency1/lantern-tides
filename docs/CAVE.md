@@ -24,7 +24,7 @@ Dari wikinya: [The Mines](https://stardewvalleywiki.com/The_Mines), [Furnace](ht
 | Tungku datang pagi hari sesudah bijih pertama | Alat muncul tepat saat dibutuhkan | Sama: Bram mengantarnya |
 | Batu yang harus dipecahkan pandai besi, isinya acak | Hadiah yang dibuka nanti | **Knockstone** |
 | Lift tiap 5 lantai, lantai hadiah tiap 10 | Berani turun, boleh pulang | Lift keranjang Kakek |
-| Pandai besi menjual bijih, mahal | Tidak pernah buntu | Bram menjual, paling banyak dua sehari |
+| Pandai besi menjual bijih, mahal | Tidak pernah buntu | Bram menjual, paling banyak dua sehari. Besi sesudah suar kedua, perak dan permata sesudah suar ketiga |
 | 53 mineral untuk museum | Tiap ayunan punya harapan kecil | 12 mineral untuk museum Edda |
 
 **Yang bisa lebih baik daripada mereka:**

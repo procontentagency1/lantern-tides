@@ -77,6 +77,7 @@ Semua yang sudah ada menjadi mudah dipahami, sebelum ada yang baru.
 | A3 | Pasar kenyang terlihat untuk semua hasil kebun, seperti ikan | [ECONOMY.md](ECONOMY.md) 4 | "Apa yang paling laku hari ini?" terjawab dari label harga |
 | A4 | **Kapal yang terbaca:** kotak surat dengan bendera, kotak jual yang jelas, bunga lebih sedikit, dan kota di belakang lebih pucat saat kamu di kapal. Naik terpisah, supaya A1 sampai A3 tidak menunggu | [PLAN.md](PLAN.md), "A4" | Orang baru menunjuk kotak jual dan kotak surat dalam lima detik |
 | A5 | **Turun ke darat yang gampang:** titian lebih besar, dan tidak berebut tempat dengan kemudi | [PLAN.md](PLAN.md), "A5" | Sekali ketuk langsung turun, dan memegang kemudi tidak pernah membuat turun |
+| A6 | **Upgrade tanpa menunggu hari:** kandang, penyiram lebar, dan kartu jalan terbuka karena yang kamu lakukan. Siap dibangun | [PLAN.md](PLAN.md), "A6" | Pemain yang uangnya cukup tidak pernah disuruh menunggu nomor hari |
 
 **Sudah diputuskan untuk A3** ([ECONOMY.md](ECONOMY.md) 3.2, 3.4, 3.6): Puffhen dan kandang 350, harga sea pea tetap dengan pasar kenyang untuk hasil kebun, Cook dan Grower digeser ke tengah. Diperiksa dengan `node tests/play.js` sebelum naik.
 
