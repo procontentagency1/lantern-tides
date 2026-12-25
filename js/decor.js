@@ -605,7 +605,7 @@ const DECOR = (() => {
           S.seen.drawer = 1;
           host.give('coins', 15);
           host.save();
-          return POSTBAG.read('drawer', undefined, '<p>A button, a stub of candle, and fifteen coins wrapped in paper.</p>');
+          return POSTBAG.read('drawer', undefined, '<p>In the drawer: a button, a stub of candle, and fifteen coins wrapped in paper.</p>');
         }
         DO.chest(r, o).f();
       },
