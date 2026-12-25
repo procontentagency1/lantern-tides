@@ -1594,7 +1594,7 @@ Cabang dan commit, hasil `node lab/flow.test.js` apa adanya, gambar di 860x360, 
 
 **Gagasannya dalam satu kalimat:** tiap cara hidup punya satu mesin yang membuat hal baru di rakit, dan rakit hanya kuat menahan dua, jadi pasangan yang kamu pilih adalah ciri rumahmu.
 
-**Kenapa paling banyak dua.** Dihitung di `docs/calc/signature.js`: tanpa batas, memasang keempatnya memberi hampir dua kali lipat dibanding dua mesin sejenis. Semua rakit akhirnya akan sama. Dengan dua, ada empat rakit murni (dua mesin sejenis) dan enam campuran. Selisih yang murni 7 sampai 10%, campuran terbaik paling banyak 6% di atasnya, dan balik modal 5 sampai 8 hari untuk semuanya.
+**Kenapa paling banyak dua.** Dihitung di `docs/calc/signature.js`: tanpa batas, memasang keempatnya memberi hampir dua kali lipat dibanding dua mesin sejenis. Semua rakit akhirnya akan sama. Dengan dua, ada empat rakit murni (dua mesin sejenis) dan enam campuran. Selisih yang murni 7 sampai 10%, campuran terbaik paling banyak 6% di atasnya, dan balik modal 6 sampai 11 hari untuk semuanya, dihitung dari saat keduanya tersambung penuh.
 
 **Bukan kotak tempat.** Mesinnya boleh berdiri di mana saja. Yang dibatasi hanya jumlahnya, dan alasannya terlihat: mesin ini berat, dan dengan dua, garis air di pelampung naik sedikit. Yang ketiga menunggu di gudang, gratis ditukar kapan saja.
 
@@ -1603,7 +1603,7 @@ Cabang dan commit, hasil `node lab/flow.test.js` apa adanya, gambar di 860x360, 
 | | Di Stardew | Di sini | Yang harus melebihi | Yang bisa jatuh di bawah |
 |---|---|---|---|---|
 | Profesi | Pilihan di tingkat 5 dan 10, isinya persen. Mengubahnya 10.000 koin di patung | Sebuah mesin yang bergerak, ditukar gratis | Orang lain bisa **menebak cara hidupmu dari gambar rakitmu** | Stardew punya jauh lebih banyak profesi |
-| Ladang yang jadi | Banyak pemain berakhir dengan susunan yang sama: gudang penuh tong | Dua mesin dari empat, dan empat-empatnya sepadan | Sepuluh rakit yang berbeda rupa dan hasilnya hampir sama | Terasa dibatasi, kalau alasannya tidak terlihat |
+| Ladang yang jadi | Banyak pemain berakhir dengan susunan yang sama: gudang penuh tong | Dua mesin dari empat, tumbuh dari kerja tangan, dan empat-empatnya sepadan | Sepuluh rakit yang berbeda rupa dan hasilnya hampir sama | Terasa dibatasi, kalau alasannya tidak terlihat |
 
 #### Empat mesin
 
@@ -1615,13 +1615,13 @@ Cabang dan commit, hasil `node lab/flow.test.js` apa adanya, gambar di 860x360, 
 | Yang baru di rakit | **Waktu:** kapan tuas ditarik mengubah hasilnya | **Lingkaran:** kebun memberi makan hewan, hewan menyuburkan kebun | **Keragaman:** masakan yang berbeda dibayar lebih | **Penyaring dan pelayaran:** hanya mengambil yang dipesan, dan harus diantar |
 | Kerja tangannya | Menunggu saat yang tepat | Mengelus hewan | Mengganti masakan | Memilih pesanan dan berlayar |
 
-**Tangan dulu, mesin kemudian** *(Ardy, 25 Desember 2026: "Jangan langsung dari awal terbuka otomatisasinya")*. Tiap mesin mengerjakan sesuatu yang sudah pernah dilakukan pemain dengan tangannya. **Yang membukanya adalah melakukannya tiga kali**, bukan nomor hari. Sebelum itu baris Build tidak menampilkannya; sesudah itu Tobi menawarkannya dengan satu kalimat, dan pemain tetap harus membelinya.
+**Tangan dulu, mesin kemudian** *(Ardy, 25 Desember 2026: "Jangan langsung dari awal terbuka otomatisasinya")*. Tiap mesin mengerjakan sesuatu yang sudah pernah dilakukan pemain dengan tangannya. **Yang membukanya adalah melakukannya di tiga hari yang berbeda**, bukan nomor hari. Sebelum itu baris Build tidak menampilkannya; sesudah itu Tobi menawarkannya dengan satu kalimat, dan pemain tetap harus membelinya.
 
 | | Dengan tangan, sejak awal | Terbuka sesudah | Yang diambil alih mesin |
 |---|---|---|---|
-| **Trough** | Pegang satu hasil kebun, ketuk hewan yang sudah dielus. Ia makan dari tanganmu, dan paginya ada satu karung kompos. Bawa karungnya ke satu bak. Satu kali sehari tiap hewan | Tiga kali memberi makan | Memberi makan dan membagi kompos ke bak bawah. **Mengelus tetap dengan tangan** |
-| **Net** | Ketuk bayangan ikan di tepi rakit: serok kecil mengambil satu ikan. Paling banyak dua sehari | Tiga ikan diserok | Menunggu dan mengumpulkan. Memilih jamnya tetap pemain |
-| **Long table** | Sore hari seorang warga mampir. Beri satu masakan dari tas, dan ia membayar setengah lagi | Tiga tamu dijamu | Mengantar masakan, dan ada tiga kursi. Memilih menunya tetap pemain |
+| **Trough** | Pegang satu hasil kebun, ketuk hewan yang sudah dielus. Ia makan dari tanganmu, dan paginya ada satu karung kompos. Bawa karungnya ke satu bak. Satu kali sehari tiap hewan | Memberi makan di tiga hari | Memberi makan dan membagi kompos ke bak bawah. **Mengelus tetap dengan tangan** |
+| **Net** | Ketuk bayangan ikan di tepi rakit: serok kecil mengambil satu ikan. Paling banyak dua sehari | Menyerok di tiga hari | Menunggu dan mengumpulkan. Memilih jamnya tetap pemain |
+| **Long table** | Sore hari seorang warga mampir. Beri satu masakan dari tas, dan ia membayar setengah lagi | Menjamu di tiga sore | Mengantar masakan, dan ada tiga kursi. Memilih menunya tetap pemain |
 | **Cargo boom** | Seorang warga meminta dua barang. Bawa sendiri dari tas, lalu berlayar mengantarnya | Tiga pesanan kecil diantar | Mengumpulkan dan mengangkat, enam sekaligus. Berlayar tetap pemain |
 
 1. **Cara tangan tidak pernah hilang.** Sesudah mesinnya berdiri, hewan tetap boleh diberi makan dari tangan; jatah dua kali makan tiap hewan dihitung bersama.
@@ -1630,7 +1630,20 @@ Cabang dan commit, hasil `node lab/flow.test.js` apa adanya, gambar di 860x360, 
 4. Rakit jadi dan mode tanpa batas menampilkan semua mesin. Yang sudah terbuka tersimpan; mesin yang sudah terbuka tidak pernah tertutup lagi.
 5. Kalimat Tobi: `You feed them by hand every day. I could build you a trough.`, `You keep reaching over the rail. A net would do it.`, `People keep coming to eat. They could use a table.`, `Two in a bag, four trips. I could build you a boom.`
 
-**Sama untuk keempatnya:** 900 koin, delapan driftwood dan dua good log. Yang kedua dari jenis yang sama seharga itu juga. Di baris Build keempatnya satu kelompok, `Ways to live`, yang baru muncul saat mesin pertama terbuka.
+**Mesinnya sendiri juga tumbuh, dan otomatisnya datang terakhir** *(Ardy, 25 Desember 2026: "Dibuat progresnya tetap seru dan ga instan semuanya langsung terlalu mudah")*. Tiga tingkat, dan tiap tingkat menghapus satu kerepotan yang baru saja dirasakan:
+
+| | Tingkat 1: kecil, diisi tangan | Tingkat 2: penuh, masih diisi tangan | Tingkat 3: tersambung |
+|---|---|---|---|
+| **Trough** | Muat satu | Muat tiga | Menerima dari talang, dan karungnya menggelinding sendiri |
+| **Net** | Muat satu ikan, diangkat dengan mengetuk | Muat tiga, dan bayangannya terlihat jenisnya | Terangkat oleh tuas, ikannya jatuh ke talang |
+| **Long table** | Satu kursi, masakan dari tas | Tiga kursi, dan masakan berbeda dibayar lebih | Menerima dari talang dan dari panci di sampingnya |
+| **Cargo boom** | Muat dua, dari tas | Muat enam, pesanannya lebih besar | Mengambil sendiri dari aliran, hanya yang dipesan |
+| **Harga** | 300 koin, 4 driftwood | 500 koin, 1 good log | 700 koin, 1 good log, 1 copper |
+| **Terbuka sesudah** | Tiga hari dengan tangan | Dipakai di tiga hari | Dipakai di tiga hari, dan Kincir 2 |
+
+Jadi satu mesin paling cepat tersambung penuh sekitar hari kesepuluh sejak pertama kali dicoba, dan sepanjang jalan itu pemain sudah memakainya. **Penjelasan tiap mesin di bawah adalah keadaannya di tingkat 3.** Tobi menawarkan paling banyak satu mesin baru pada satu waktu, dan tetap mengerjakan satu pekerjaan semalam. Tiap tingkat terlihat dari jauh.
+
+**Mesin kedua dari jenis yang sama** boleh dibeli sejak tingkat 2, 900 koin, dan tingkatnya selalu sama dengan yang pertama. Di baris Build keempatnya satu kelompok, `Ways to live`, yang baru muncul saat mesin pertama terbuka.
 
 **Aturan yang berlaku untuk semua:**
 1. Menaruh yang ketiga bukan galat. Kalimatnya: `The raft carries two of these. Which one rests in the shed?` dengan dua gambar untuk diketuk, dan `Neither`.
@@ -1697,9 +1710,12 @@ Tiap rilis diperiksa sebelum yang berikutnya. N3 boleh dimulai sambil menunggu A
 | N3c | Karung dengan talang berair di sampingnya, dua bak kosong pupuk | Dua bak pertama dipupuk, karung ketiga ke tempat akhirnya |
 | N3d | Panen dari bak berpupuk, dengan tangan dan dengan tuas | Dua buah, pupuknya habis |
 | N3e | Rakit baru, belum pernah memberi makan | Trough tidak ada di baris; hari ke-100 pun tidak |
-| N3f | Memberi makan dari tangan tiga kali, lalu tutup dan buka lagi | Trough terbuka dan tetap terbuka; koin belum berkurang |
+| N3f | Memberi makan dari tangan di tiga hari berbeda, lalu tutup dan buka lagi (tiga kali di satu hari: belum terbuka) | Trough terbuka dan tetap terbuka; koin belum berkurang |
 | N3g | Hewan diberi makan sekali dari tangan, lalu ada tiga gandum di palung | Ia hanya makan satu lagi malam itu |
 | N3h | Tidak pernah diberi makan, dielus tiap hari | Hadiahnya sama seperti sekarang |
+| Nd | Tingkat 1 dan 2 di ujung talang | Barang lewat; tidak ada yang masuk sendiri. Dari tas: masuk |
+| Ne | Naik ke tingkat 2 dan 3 dengan isi di dalamnya | Isinya tetap; ada dua mesin sejenis: keduanya naik |
+| Nf | Tingkat 1 baru dipakai dua hari | Tingkat 2 terlihat dengan `Use it on 1 more day`, tidak bisa dibeli |
 | Nc | N3e dan N3f untuk Net, Long table, dan Cargo boom | Sama |
 | N4a | Tiga masakan berbeda | Tiga tamu, masing-masing 1,5 kali |
 | N4b | Tiga yang sama | 1,5 sekali, 1,1 dua kali |
@@ -1713,7 +1729,7 @@ Tiap rilis diperiksa sebelum yang berikutnya. N3 boleh dimulai sambil menunggu A
 
 **Na adalah yang paling penting.** `docs/calc/signature.js` baru perkiraan di atas kertas. Kalau rakit sungguhannya berbeda, pembuatnya mengirim angkanya ke pemeriksa, dan pemeriksa yang mengubah harga.
 
-**Tidak termasuk:** rak asap, kapal lain, warga dengan nama dan pesanan pribadi, meja bengkel (kegiatan untuk semua orang, dan menunggu barang rusak ada), tingkat untuk mesin khas, dan apa pun di game sungguhan. **Ke game baru dibicarakan sesudah Ardy mencoba mainannya.**
+**Tidak termasuk:** rak asap, kapal lain, warga dengan nama dan pesanan pribadi, meja bengkel (kegiatan untuk semua orang, dan menunggu barang rusak ada), tingkat keempat dan seterusnya, dan apa pun di game sungguhan. **Ke game baru dibicarakan sesudah Ardy mencoba mainannya.**
 
 ## Turun ke darat: layar sendiri
 

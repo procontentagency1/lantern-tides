@@ -64,7 +64,7 @@ Keputusan model saat membangun ulang mainan atas permintaan Ardy. Hanya berlaku 
 | Benda yang tidak terpakai di sebuah susunan masuk gudang bersama umur dan isinya | Diputuskan sendiri. Berganti susunan tidak boleh menghilangkan tanaman atau barang |
 | Rekor hanya satu baris, tanpa bintang, peringkat, atau selisih | Rakit yang tenang tidak boleh terasa gagal |
 | **Mesin khas: jaring, palung, meja panjang, derek muatan, dan rakit menahan paling banyak dua** ([PLAN.md](PLAN.md), "Empat mesin khas") | Mesinnya diminta Ardy; jenis dan batas duanya diputuskan sendiri. Tanpa batas, memasang keempatnya selalu menang (`docs/calc/signature.js`) |
-| **Tangan dulu, mesin kemudian** ([RULES.md](RULES.md) D13): memberi makan hewan, menyerok ikan, menjamu tamu, dan mengantar pesanan dilakukan sendiri dulu; mesinnya terbuka sesudah tiga kali | Ardy, 25 Desember 2026: "Jangan langsung dari awal terbuka otomatisasinya". Jumlah tiga diputuskan sendiri |
+| **Tangan dulu, mesin kemudian** ([RULES.md](RULES.md) D13): memberi makan hewan, menyerok ikan, menjamu tamu, dan mengantar pesanan dilakukan sendiri dulu; mesinnya terbuka sesudah tiga hari, lalu tumbuh tiga tingkat, dan baru tingkat terakhir yang otomatis | Ardy, 25 Desember 2026: "Jangan langsung dari awal terbuka otomatisasinya" dan "Dibuat progresnya tetap seru dan ga instan". Jumlah hari, tingkat, dan harganya diputuskan sendiri |
 | **Empat cara hidup, bukan enam** ([VARIETY.md](VARIETY.md) 2): beternak masuk Grower, dan kartunya juga berlaku untuk hewan; memperbaiki barang menjadi kegiatan semua orang. Berlaku untuk game, bukan hanya mainan | Ardy, 25 Desember 2026: "Menurut saya aga terlalu banyak", lalu "Iya digabung aja bro". Empat itu kartu yang sudah ada di game |
 
 ## 23 Desember 2026
