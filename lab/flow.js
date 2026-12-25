@@ -858,6 +858,12 @@ const FLOW = (() => {
       }
       return n;
     }
+    /* how many nets are worth a pull of the lever now: a full one lets the next fish swim by, and after dark any fish will do */
+    function lifts(dark) {
+      if (W.level < 2 || craft('net').lvl < 3) return 0;
+      const F = solve();
+      return W.things.filter(t => t.k === 'net' && t.inside.length >= (dark ? 1 : room(t)) && over(t, F) !== undefined).length;
+    }
     /* by hand: everything of the net into the bag. Returns what it was */
     function liftNet(t) {
       const got = t.inside.splice(0);
@@ -1382,7 +1388,7 @@ const FLOW = (() => {
       if (s.shop === undefined) W.shop = count('stall') ? 2 : 0; // kept before the stall had levels
       W.events = [];
     };
-    return Object.assign(W, { craftOf: craft, room, standing, pass, swims, liftNet, scoop, gaps, fits, give, stow, unstow, worth, eat, wanted, next, unplaced, lacks, ask, cancel, unveil, drip, below, chainOut, gather, lit, limit, open4, crates, lock, first, links, ways, waits, takeOut, unshelve, lumps, loose, clear, makeWhole, pet, upgradeHouse, collect, findEgg, customer, empty, coop, at, boards, count, why, place, remove, restore, shelve, layoutNo, keepLayout, nameLayout, useLayout, move, solve, water, roll, drops, ripe, lever, waiting, hooked, dawn, fruit, sell, take, tend, upgrade, buyPart, power, save, load });
+    return Object.assign(W, { craftOf: craft, room, standing, pass, swims, liftNet, lifts, scoop, gaps, fits, give, stow, unstow, worth, eat, wanted, next, unplaced, lacks, ask, cancel, unveil, drip, below, chainOut, gather, lit, limit, open4, crates, lock, first, links, ways, waits, takeOut, unshelve, lumps, loose, clear, makeWhole, pet, upgradeHouse, collect, findEgg, customer, empty, coop, at, boards, count, why, place, remove, restore, shelve, layoutNo, keepLayout, nameLayout, useLayout, move, solve, water, roll, drops, ripe, lever, waiting, hooked, dawn, fruit, sell, take, tend, upgrade, buyPart, power, save, load });
   }
 
   /* ---------- ready rafts, to see it run: [kind, column, floor, how many in a row] ---------- */

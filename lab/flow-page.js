@@ -741,21 +741,47 @@
       swims(W.craftOf('net').lvl > 1 ? q.k : 'any', m + 120 * (1 - e), Y.under + 62 - Math.sin(s * Math.PI) * 26 - e * 6, 30, true, W.craftOf('net').lvl > 1);
     }
   }
-  /* the shadows beside the raft that a small hand net can reach: two a day, in water where nothing hangs */
+  /* the shadows beside the raft that a small hand net can reach: two a day, in water where nothing hangs. One that comes to lie under a button of
+     the screen swims to the nearest water where a finger can reach it */
+  const REACH = 24; // half of what a finger needs, on the screen
+  let shoal = [],
+    shoaled = 0;
   function within() {
     if (W.stage || W.raft !== 'whole' || trial || W.scoops >= FLOW.SCOOPS) return [];
-    const free = [];
-    for (let q = FLOW.COLS - 2; q > 0; q--) if (!W.at('under', q) && !W.at('under', q - 1) && !W.at('under', q + 1) && !FLOW.WHEEL_AT.some(w => Math.abs(w - q) < 2)) free.push(q);
-    return [0, 1]
-      .slice(W.scoops)
-      .map(i => {
-        /* one between the wheel and the boat, where he stands in the morning, and one farther out */
-        const near = !i && !W.at('under', FLOW.COLS - 1) && FLOW.COLS - 1,
-          q = near || free[Math.floor(((i + 0.3) * free.length) / 2)];
-        const a = calm ? i : now * 0.45 + i * 2.6;
-        return q === undefined ? null : { x: (q + 0.5) * CW + Math.sin(a) * (near ? 7 : 20), y: Y.water + 34 + Math.sin(a * 1.9) * 4, left: Math.cos(a) < 0 };
-      })
-      .filter(Boolean);
+    return shoal.slice(0, FLOW.SCOOPS - W.scoops).map((q, i) => {
+      const a = calm ? i : now * 0.45 + i * 2.6;
+      return { i, x: q.x + Math.sin(a) * 7, y: Y.water + 34 + Math.sin(a * 1.9) * 4, left: Math.abs(q.to - q.x) > 4 ? q.to < q.x : Math.cos(a) < 0 };
+    });
+  }
+  /* the columns of water with nothing in them and beside them, from the boat outwards */
+  const openWater = () => {
+    const free = W.at('under', FLOW.COLS - 1) ? [] : [FLOW.COLS - 1];
+    for (let q = FLOW.COLS - 3; q > 0; q--) if (![-1, 0, 1].some(d => W.at('under', q + d)) && !FLOW.WHEEL_AT.some(w => Math.abs(w - q) < 2)) free.push(q);
+    return free.map(q => (q + 0.5) * CW);
+  };
+  function shoalSwims(dt) {
+    if ((shoaled += dt) > 0.25 || !shoal.length) {
+      shoaled = 0;
+      const free = openWater(),
+        sea = $('sea').getBoundingClientRect(),
+        at = x => sea.left + (x - cam.x) * cam.z,
+        deep = sea.top + (Y.water + 34 - cam.top) * cam.z,
+        shut = building ? [] : ['left', 'right', 'closer', 'farther', 'lever'].map(n => $(n).getBoundingClientRect()).filter(b => b.width && b.bottom > deep - REACH && b.top < deep + REACH),
+        hidden = x => shut.some(b => at(x) > b.left - REACH - 7 * cam.z && at(x) < b.right + REACH + 7 * cam.z),
+        seen = x => at(x) > sea.left + REACH && at(x) < sea.right - REACH;
+      if (!shoal.length) shoal = [free[0], free[Math.floor(free.length * 0.65)]].filter(x => x !== undefined).map(x => ({ x, to: x }));
+      shoal.forEach((q, i) => {
+        if (q.wanted && he.going) return; // he is on his way to it
+        q.wanted = false;
+        const other = shoal[1 - i],
+          open = free.filter(x => !other || Math.abs(x - other.to) > CW * 1.5);
+        if (free.includes(q.to) && !hidden(q.to) && (i || seen(q.to) || !open.some(x => seen(x) && !hidden(x)))) return; // the first one keeps where he can see it
+        const far = x => Math.abs(x - q.x) + (hidden(x) ? 1e5 : seen(x) ? 0 : 1e3);
+        q.to = open.sort((a, b) => far(a) - far(b))[0] ?? q.to;
+      });
+      if (!free.length) shoal = [];
+    }
+    for (const q of shoal) q.x += clamp(q.to - q.x, -230 * dt, 230 * dt);
   }
   const night_ = () => dusk > 0.45; // eels come after dark
   function drawShadows() {
@@ -783,6 +809,7 @@
   }
   /* he kneels at the edge and takes one fish with the small net */
   function scoop(q) {
+    shoal[q.i].wanted = true;
     he.reach(
       q.x,
       0,
@@ -790,6 +817,7 @@
         const k = W.scoop(night_());
         if (!k) return;
         dip = { at: now, x: q.x, k };
+        shoal.push(...shoal.splice(q.i, 1)); // the other one stays where it is
         for (let i = 0; i < 14; i++) drops.push({ x: q.x + Math.random() * 26 - 13, y: Y.water, vx: Math.random() * 80 - 40, vy: -60 - Math.random() * 70, t: 0.5, r: 1.8 });
         SOUND.play('pick');
         got(k, 1, q.x, BASE[0] - 44);
@@ -2417,7 +2445,7 @@
     c.setTransform(s, 0, 0, s, -cam.x * s, -cam.top * s);
     const F = W.solve(),
       power = W.power(),
-      ready = W.waiting();
+      ready = W.waiting() + W.lifts(night_());
     world();
     raft(F);
     drive();
@@ -2906,7 +2934,7 @@
     }
     if (t.k === 'tank') {
       if (W.level < 2) return note('The lever comes with the wheel at level 2.');
-      if (W.hooked()) return note('The hook is on: ripe things fall one by one. Tap the wheel to take it off.');
+      if (W.hooked() && !W.lifts(true)) return note('The hook is on: ripe things fall one by one. Tap the wheel to take it off.');
       return toLever(t);
     }
     if (t.k === 'gutter') {
@@ -3079,7 +3107,7 @@
     DAY.state.crate = Object.fromEntries(Object.entries(W.chest).map(([k, q]) => [DAY.ICONS.includes(k) ? k : 'custard', q.n]));
     const bare = W.raft === 'wreck' && !W.lumps().length,
       o = W.order,
-      ripe = W.waiting() && !W.hooked();
+      ripe = (W.waiting() && !W.hooked()) || W.lifts(night_()); // the hook leaves the nets alone, so they still want the lever
     /* one large button for the one thing that waits: the tarp, the lever, or the night */
     main = W.stage || trial ? null : o?.done ? 'haul' : bare ? 'raft' : building ? (o ? 'sleep' : null) : ripe ? 'pull' : o || W.raft === 'tobi' || W.energy < 1 || (pace !== 'fast' && hour() > 20) ? 'sleep' : null;
     $('lever').textContent = { haul: 'Pull off the tarp', raft: 'Tobi: make her whole', pull: 'Pull the lever', sleep: o || W.raft === 'tobi' ? 'Sleep: Tobi builds' : 'Go to bed' }[main] || '';
@@ -3977,7 +4005,7 @@
     if (!W.lever()) return note('Nothing is ready to fall yet.');
     const old = new Set(flights);
     hear();
-    if (W.pulled && !trial && !W.stage && !W.hooked()) pulls.push({ ...W.pulled, falling: flights.filter(f => !old.has(f)) });
+    if (W.pulled && !trial && !W.stage) pulls.push({ ...W.pulled, falling: flights.filter(f => !old.has(f)) });
     watchHarvest();
   }
   $('lever').onclick = () => {
@@ -4191,6 +4219,7 @@
       if ((buyer += dt) > (long() * 3.5) / 16 / (pace === 'fast' ? 1 : 1.5)) ((buyer = 0), W.customer());
     }
     he.step(dt, still);
+    shoalSwims(dt);
     SOUND.mood({ dt, inside: false, speed: W.sail ? 0.5 : 0, night: dusk, shore: 0.3 });
     if (grab && !building && !grab.mode && now - grab.at > LOOK) {
       grab.at = Infinity;
