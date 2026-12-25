@@ -347,7 +347,7 @@ const FISH = (() => {
   /* a touch anywhere on the water beside him. Where no line can go, he says why, once in a while */
   let hinted = -99;
   function near(x, y) {
-    if (y < KEEL + 8 || st || DEEP.st || DEEP.ready() || player.room || INDOORS.now() || Math.abs(x - heroX()) > REACH + 60) return false; // prettier-ignore
+    if (y < (land() ? SHORE + 4 : KEEL + 8) || st || DEEP.st || DEEP.ready() || player.room || INDOORS.now() || Math.abs(x - heroX()) > REACH + 60) return false; // prettier-ignore
     const why = s => {
       if (time - hinted < 12) return false;
       hinted = time;

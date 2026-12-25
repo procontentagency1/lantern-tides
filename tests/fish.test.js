@@ -71,7 +71,7 @@ test(
           }),
         patient,
       );
-    await E(() => playScene('fish'));
+    await E(() => (playScene('fish'), sandGo('guild'))); // the scene begins aboard; this part is fished from the quay
     await until(() => player.on === 'land' && player.ground && FISH.can());
     await E(() => (sandRules.energy = false));
     is('a touch on a shadow casts there', await place('puffcod', 90));
@@ -289,6 +289,19 @@ test(
     ok(s9 === 'Cast a line', 'K9: on a quay the line is offered');
     await E(() => (FISH.shadows.length = 0, FISH.option().f()));
     ok(await E(() => FISH.st === 'cast' && FISH.f.y > SHORE), 'K9: and it lands in the water');
+
+    /* the whole of the water before a quay answers a finger, from just under the stones down */
+    const quayTap = async y => {
+      await E(() => (FISH.stop(''), (FISH.shadows.length = 0), Object.assign(player, { x: PORTS[0].quay[1] - 200, y: DECK, vx: 0, st: 'walk' })));
+      await wait(900);
+      await settle();
+      await press(await toScreen(await E(() => player.x + 90), y, true));
+      await wait(600);
+      return E(() => [!!FISH.st, Math.abs(player.x - (PORTS[0].quay[1] - 200)) > 20]);
+    };
+    for (const y of [660, 680, 700]) ok((await quayTap(y))[0], `K9: a touch on the water at ${y} casts`);
+    const [cast, walked] = await quayTap(630);
+    ok(!cast && walked, `K9: a touch on the stones walks (${cast} ${walked})`);
   },
   { save: REPAIRED },
 );
