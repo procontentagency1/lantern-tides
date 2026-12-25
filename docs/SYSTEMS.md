@@ -123,7 +123,7 @@ Stardew juga punya banyak tujuan, tetapi datangnya bergiliran. Supaya tidak semu
 | **Halaman suar** | Hari 1 ✅ | ★, kalau pemain memilihnya | – |
 | **Papan permintaan** | Sekitar hari 4 | Papan di dermaga saja | Papannya kosong |
 | **Kisah orang** | Minggu kedua, satu berjalan sekaligus | Orangnya sendiri | Mereka hanya mengobrol |
-| **Kartu jalan** | Hari 16 | Beacon Guild | Pintunya terkunci, dengan jam buka |
+| **Kartu jalan** | Sesudah tiga tempat terisi di halaman suar yang baru, paling lambat hari 14 | Beacon Guild | Pintunya terkunci, dengan jam buka |
 | **Pesanan besar** | Musim panas | Papan di dermaga | Tidak ditulis di mana pun |
 | **Impian** | **Hari 23**, musim panas hari kedua | Halaman pertama Logbook | Halamannya kosong. Yang membukanya sendiri boleh mengisi lebih awal |
 

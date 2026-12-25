@@ -44,7 +44,32 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 **Tiga aturannya:**
 1. **Paling banyak satu hal besar tiap dua hari.** Hal besar artinya sesuatu yang harus dipelajari cara pakainya.
 2. **Hari festival hanya festival.**
-3. **Hal kecil tidak dihitung** (resep, ikan, sudut peta, tingkat baru bangunan yang sudah dikenal). Pemain yang memilih kapan, seperti membeli kandang di Stardew. Hari di tabel adalah kapan game **menyodorkannya**; yang punya uang boleh membeli lebih awal.
+3. **Hal kecil tidak dihitung** (resep, ikan, sudut peta, tingkat baru bangunan yang sudah dikenal). Pemain yang memilih kapan, seperti membeli kandang di Stardew. Hari di tabel adalah kapan game **menyodorkannya**, dan tidak pernah menguncinya (Ardy, 25 Desember 2026).
+
+**Apa yang membuka tiap hal, sebagai ganti nomor harinya.** Berlaku juga untuk tabel musim panas di bawah. Undangannya tetap datang satu per satu menurut hari; barangnya sudah bisa dibeli sebelum itu.
+
+| Hal | Diundang | Terbuka begitu |
+|---|---|---|
+| Penyiram lebar | hari 6 | Rakit Kakek utuh |
+| Kincir 1 | hari 8 | Rakit Kakek utuh, bahannya ada |
+| Puffhen | hari 10 | Rakit Kakek utuh, bahannya ada |
+| Tali kelp dan kerang | hari 11 | Rakit Kakek utuh |
+| Kapak tembaga, beliung | hari 12 dan 17 | Uang dan tembaga; beliung sesudah kapak tembaga. **Beliung membuka gua** |
+| Stoples | hari 13 | Hadiah Rosa di malam teh. Yang tidak datang: sesudah satu hati dengan Rosa |
+| Kapal lebih panjang | hari 15 | Uang dan 12 good log |
+| Kartu jalan | hari 14 | Tiga tempat terisi di halaman suar yang baru. Hari 14 tetap membukanya untuk yang belum sampai |
+| Kincir 2 | hari 11 di mainan, sekitar 20 di hitungan | Kincir 1 sudah menyiram satu panen |
+| Suar pertama | hari 18 | Malam sesudah tiga halaman penuh. Kalau malam itu festival, malam berikutnya |
+| Lambung | hari 20 | Kapal lebih panjang |
+| Meja lipat | hari 24 | Dua halaman suar penuh: kota mempercayaimu berdagang |
+| Kambing, siput, kelinci | hari 28, 43, 48 | Rumah hewan tingkat sebelumnya. Panci sabun dan alat tenun terbuka bersama hewannya |
+| Gubuk dan ruangan custom | hari 31 | Gubuk: rakit utuh. Kabin dan bilik: lambung |
+| Ruang laut | sekitar hari 46 | Lambung, dan sudah pernah menyelam |
+| Turbo | hari 38 | Refit Tembaga |
+| Tingkat 3 sampai 5 | – | Bahannya: tembaga dan batu, besi, lalu perak dari The Deep |
+| Kincir Raya | sekitar hari 106 | Kincir 5 dan akhir cerita |
+
+**Bram menjual besi sesudah suar kedua, perak dan permata sesudah suar ketiga.** Tanpa ini pemain yang mengejar satu bangunan sudah punya tingkat 5 di hari 36 ([ECONOMY.md](ECONOMY.md) 7). Dari gua dan The Deep boleh lebih cepat.
 
 | Hari | Yang baru | Besar? |
 |---|---|---|
@@ -59,12 +84,12 @@ Pada Stardew, lingkaran ini berpusat di **ladang dan tambang**. Pada kita, pusat
 | 15 | **Kapal lebih panjang, lalu berlayar ke Breakwater.** Satu momen | Ya |
 | 16 | Hari tenang. Beacon Guild menawarkan **kartu jalan**, boleh ditunda | Tidak |
 | 17 | **Gua** | Ya |
-| 18 | **Suar pertama menyala di malam hari, dan anak paus muncul di teluk Hush** ([DESIGN.md](DESIGN.md) 8). Paling cepat hari ini, dan menunggu kalau tiga halamannya belum penuh | Tidak, ini cerita |
+| 18 | **Suar pertama menyala di malam hari, dan anak paus muncul di teluk Hush** ([DESIGN.md](DESIGN.md) 8). Perkiraan untuk pemain biasa: malam sesudah tiga halaman penuh | Tidak, ini cerita |
 | 19 | Kite Day saja | Festival |
 | 20 | **Lambung** | Ya |
 | 21 | Moon Market, lalu malamnya musim berganti | Tidak |
 
-- **Hari 18 mengikuti pemain.** Kalau tiga halaman sudah penuh lebih awal, Pell terlihat menyiapkan sumbunya sampai malam itu, jadi pemain tahu ada yang datang. Kalau belum penuh, suarnya menyala di malam sesudah halaman ketiga selesai.
+- **Suar pertama mengikuti pemain.** Ia menyala di malam sesudah halaman ketiga selesai, juga kalau itu sebelum hari 18.
 - **Bintang mutu** terlihat sejak panen pertama ([SYSTEMS.md](SYSTEMS.md) 5b). Hal kecil: penyuka Stardew sudah mengenalnya.
 - **Kabut pertama** pindah ke musim panas ([SEASONS.md](SEASONS.md) 3).
 - **Hal besar di hari 8 sampai 21: enam**, dulu sekitar sepuluh, dengan empat hari berisi dua hal sekaligus.

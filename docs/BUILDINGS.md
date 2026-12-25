@@ -223,6 +223,8 @@ Tempatnya di bawah rakit.
 
 ## 6. Harga dan waktu (usulan)
 
+**Hari di hitungan bangunan adalah perkiraan, bukan kunci.** Yang membuka tiap tingkat: tingkat sebelumnya, uang, dan bahannya ([BACKBONE.md](BACKBONE.md) 2).
+
 Harga kandang lama di FARM.md dan SYSTEMS.md diganti oleh tabel ini saat dibangun. Oven yang sudah ada tetap dengan harganya sekarang.
 
 | Koin | 1 | 2 | 3 | 4 | 5 |
