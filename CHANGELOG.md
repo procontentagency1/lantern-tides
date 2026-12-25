@@ -4,6 +4,7 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Post waits in the mailbox.** When Penny brings a letter it no longer opens by itself: the yellow flag goes up, the star says so, and one touch from anywhere aboard brings you there.
 - **A chest one can read.** The crate at the stern is a painted market chest now. It is shut when empty, opens as you come near, and shows what lies in it, so you see from anywhere aboard that something waits for Penny. A red mailbox stands beside it.
 - **The boat stands out.** While you are aboard, the town behind it is a little paler; ashore its colours come back. Fewer flowers at the stern, and none before a door, a window, or a lamp.
 - **Grandpa’s old rod** leans on the free side of the chest, where it can be seen.

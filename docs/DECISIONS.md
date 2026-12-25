@@ -370,3 +370,5 @@ Keputusan model saat membangun ulang mainan atas permintaan Ardy. Hanya berlaku 
 - **Batas 12 berlaku untuk tanaman kebun saja** (lobak sampai pearlberry), bukan telur, custard, masakan, atau barang hanyut. Yang membuat satu jawaban terbaik hanya tanaman.
 - **"Panen berkilau Grower dua kali lebih sering" dibuat sebagai malam kedua** tiap tujuh hari. Game sudah melipatgandakan peluang berkilau untuk Grower, jadi melipatgandakan peluang lagi hampir tidak terasa (diputuskan Claude).
 - **Bak Grower yang berkilau memberi dua moondew.** Simulasi menunjukkan Grower masih paling rendah sesudah malam kedua.
+
+**A4, sentuhan di buritan (25 Desember 2026).** Kedua kotak membagi daerah sentuh tepat di tengah, paling sedikit 44 piksel layar, melebar ke luar, dan menang atas dinding rumah di belakangnya. Dua hal tetap didahulukan: bongkahan bangkai rakit yang benar-benar ada di bawah jari, dan joran Kakek selama belum diambil. Sesudah diambil, joran tidak menghalangi apa pun. Selama pemain berdiri di rakit, kotak surat tidak melebar, supaya bak di ujung rakit tidak tercuri. Tobi berdiri dan memaku sedikit lebih ke kiri, tidak lagi di belakang kotak surat.

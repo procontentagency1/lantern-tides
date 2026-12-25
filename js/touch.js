@@ -142,6 +142,21 @@ function tapAt(cx, cy) {
     if (player.st === 'helm') player.st = 'walk';
     return ASHORE.leave();
   }
+  /* the two boxes at the stern stand close: each takes at least a finger's width, outward from the line between them, and the wall behind them waits */
+  if (!player.room && y > DECK - 92 && y < DECK + 10 && !FISH.tapRod(x, y)) {
+    const w = (44 * screenW) / innerWidth / scale,
+      /* (from the raft the mailbox keeps to itself: the beds beside it are meant) */
+      mail = x <= DAY.SPLIT && !RAFT.lumpAt(x, finger) && x > (player.x < sternX ? DAY.MAIL - 34 : Math.min(DAY.MAIL - 34, DAY.SPLIT - w)),
+      box = x > DAY.SPLIT && x < Math.max(DAY.CRATE + 38, DAY.SPLIT + w);
+    if (mail || box) {
+      if (player.st === 'helm') player.st = 'walk';
+      return travel(
+        mail
+          ? { x: DAY.MAIL + 16, s: 0, y: DECK, f: STORY.post }
+          : { x: DAY.CRATE - 14, s: 0, y: DECK, f: DAY.crate },
+      );
+    }
+  }
   if (HEN.tap(x, y, finger) || RAFT.tap(x, y, finger)) return;
   if (!player.room && tapHouse(x, y)) return;
   if (!player.room && (WILD.tap(wx, y, finger) || AIR.tap(wx, y) || TIDE.tap(wx, y) || FISH.near(wx, y))) return;
@@ -195,14 +210,6 @@ function tapAt(cx, cy) {
         }
       },
     });
-  /* the two boxes at the stern stand close: each takes at least a finger's width, outward from the line between them */
-  if (y > DECK - 92 && y < DECK + 10) {
-    const w = (44 * screenW) / innerWidth / scale;
-    if (x <= DAY.SPLIT && x > Math.max(318, Math.min(DAY.MAIL - 34, DAY.SPLIT - w)))
-      return travel({ x: DAY.MAIL + 16, s: 0, y: DECK, f: STORY.post });
-    if (x > DAY.SPLIT && x < Math.max(DAY.CRATE + 38, DAY.SPLIT + w))
-      return travel({ x: DAY.CRATE - 14, s: 0, y: DECK, f: DAY.crate });
-  }
   if (x < sternX - 8 || x > bowX() + 12) {
     /* the town is a place of its own: first over the gangplank */
     return quayAt(wx) && y > 330 && y < SHORE + 40 ? ASHORE.hint() : walkDeck();

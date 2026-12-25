@@ -164,6 +164,8 @@ const RAFT = (() => {
       return { x: player.x, y: player.y, quiet: true, s: 'A free place', f: spot };
     return null;
   }
+  /* is there a lump of the wreck under the finger? The mailbox, its neighbour, gives way to it */
+  const lumpAt = (x, finger) => here() && x < sternX - 6 && left().some(i => Math.abs(at(i) - x) < 22 + finger);
   /* a touch: true if it was meant for the raft */
   function tap(x, y, finger) {
     if (!here() || player.room || x > sternX - 6 || x < LEFT - 10) return false;
@@ -377,6 +379,7 @@ const RAFT = (() => {
     deckAt,
     option,
     tap,
+    lumpAt,
     plot,
     bedX,
     jobs,

@@ -383,8 +383,10 @@ const STORY = (() => {
     return RAFT.star() || BOARD.goal();
   }
   /* an old voyage, far into the story, gets one chapter a day and not all at once */
-  let last = 0;
+  let last = 0,
+    shut = 0;
   function update() {
+    if (PORCH.open && $('modal').hidden && time > shut) PORCH.open = false;
     if (talk) {
       if (talk.who) Object.assign(talk.who, { pause: Math.max(talk.who.pause, 0.5), face: player });
       const on = pressed.act || pressed.jump;
@@ -411,6 +413,8 @@ const STORY = (() => {
   const mail = () => !!DAY.state.story?.mail;
   function post() {
     const k = S().mail;
+    PORCH.open = true; // its little door; update() shuts it
+    shut = time + 1.2;
     if (!k) return toast('Nothing today. Penny waves from the quay.', 3);
     delete S().mail;
     done(k);
