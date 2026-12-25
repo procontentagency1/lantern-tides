@@ -264,6 +264,14 @@
         gap: 7px;
         margin: 8px 0;
       }
+      /* what can be pressed stays in sight on a low screen */
+      #card .row:last-child {
+        position: sticky;
+        bottom: -12px;
+        margin-bottom: -4px;
+        padding: 6px 0;
+        background: #fbeed0;
+      }
       #card button {
         min-height: 44px;
         padding: 3px 13px;
@@ -276,37 +284,109 @@
       #up.ready {
         background: #8fd36b;
       }
-      .up {
+      #day.ready::before {
+        background: #ffd257;
+      }
+      #bar button[aria-pressed='true'] {
+        transform: translateY(-5px);
+      }
+      #bar button.gift {
+        background: #cdebb0;
+      }
+      #done:not(:disabled) {
+        background: #8fd36b;
+      }
+      /* every building has the same card: now, and what it becomes */
+      .builds {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+        margin-top: 7px;
+      }
+      #card .builds button {
         display: flex;
-        gap: 10px;
+        gap: 8px;
         align-items: center;
-        margin: 8px 0;
-        padding: 7px;
+        padding: 5px;
+        text-align: left;
+        font-size: 13px;
+      }
+      .builds canvas {
+        flex: none;
+        width: 92px;
+        height: 56px;
+      }
+      .builds canvas,
+      .turn canvas {
+        border: 2px solid #5b3517;
+        border-radius: 8px;
+      }
+      #card i {
+        color: #a8642a;
+        font-style: normal;
+        font-size: 12px;
+        letter-spacing: 1px;
+        white-space: nowrap;
+      }
+      #card .go i,
+      #card .go small {
+        color: #3a2415;
+      }
+      .turn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .turn figure {
+        margin: 0;
+        text-align: center;
+        font-size: 12px;
+      }
+      .turn canvas {
+        display: block;
+        width: 132px;
+        height: 80px;
+      }
+      @media (max-height: 345px) {
+        #card {
+          padding: 8px 14px;
+        }
+        #card h2 {
+          margin: 0;
+        }
+        #card p,
+        #card .cost {
+          margin: 3px 0;
+          font-size: 13px;
+        }
+        .turn canvas {
+          width: 99px;
+          height: 60px;
+        }
+      }
+      .cost {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin: 6px 0;
+      }
+      .cost span {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px 2px 4px;
         border: 2px solid #d9b67c;
         border-radius: 12px;
         background: #f7e6bf;
       }
-      .up canvas {
-        flex: none;
-        width: 44px;
-        height: 44px;
+      .cost .lack {
+        border-color: #c8553a;
+        background: #f9d6c4;
       }
-      .up > div:nth-child(2) {
-        flex: 1;
-      }
-      .up > div:last-child {
-        flex: none;
-        max-width: 116px;
-        text-align: center;
-      }
-      .up i {
-        color: #a8642a;
-        font-style: normal;
-        letter-spacing: 1px;
-      }
-      #card .up p {
-        margin: 3px 0 0;
-        font-size: 12.5px;
+      .cost canvas {
+        width: 22px;
+        height: 22px;
       }
       .rafts {
         display: grid;

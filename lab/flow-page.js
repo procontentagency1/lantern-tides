@@ -44,6 +44,7 @@
     bell: IMG + 'windbell.webp',
     hut: IMG + 'town_h_mira.webp',
     seat: IMG + 'town_seat.webp',
+    tarp: IMG + 'tarp.webp',
     lamp: IMG + 'town_m_lamp.webp',
     far: IMG + 'far.webp',
     wild: IMG + 'wild.webp',
@@ -74,7 +75,7 @@
     pictures[n].src = f;
   }
   const ok = p => p.complete && p.naturalWidth;
-  const ICON = { wood: 0, kelp: 1, clam: 5, radish: 6, potato: 8, soup: 13, chowder: 16, coin: 17, heart: 21, egg: 53, custard: 54, dew: 55, flour: 61 };
+  const ICON = { wood: 0, kelp: 1, glass: 3, log: 24, clam: 5, radish: 6, potato: 8, soup: 13, chowder: 16, coin: 17, heart: 21, egg: 53, custard: 54, dew: 55, flour: 61 };
   const INK = '#4a2814';
   const TAU = Math.PI * 2;
   function box(x, y, w, h, fill, r = 3, line = 2) {
@@ -559,11 +560,23 @@
     art('gear', m, top, { a: spin * 1.4, z: 1.05 });
     art('gear', m, foot, { a: spin * 1.4, z: 1.05 });
   }
-  /* the next step of the wheel or of the animal house, and whether it can be had right now */
-  const nextOf = k => (k === 'wheel' ? FLOW.WHEEL[W.level + 1] || FLOW.PARTS.find(p => !W.parts[p.k]) : FLOW.HOUSE[W.house + 1]);
+  /* the buildings Tobi works on; whether the next step can be ordered now (what is missing besides coins, the card says) */
+  const BUILDINGS = { wheel: 'Water wheel', house: 'Animal house', stall: 'Stall', hut: 'Hut' };
   const can = k => {
-    const n = nextOf(k);
-    return !!n && W.raft === 'whole' && (k === 'wheel' || !!W.coop()) && W.opened(n.day) && (W.free || W.coins >= n.price);
+    const n = W.next(k);
+    return !!n && W.raft === 'whole' && !W.order && W.opened(n.day) && (W.free || W.coins >= n.price);
+  };
+  const STANDS = { house: 'coop', stall: 'stall', hut: 'hut' }; // what stands on the raft for it
+  const standing = k => W.things.find(t => t.k === STANDS[k]);
+  /* where a building is, or will be: [left, right, top, bottom] */
+  function plot(k, col) {
+    if (k === 'wheel') return [21.4 * CW, 26.6 * CW, Y.deck + 6, Y.water + 78];
+    const q = col ?? W.order?.c ?? standing(k)?.c ?? 0;
+    return k === 'stall' ? [q * CW - 9, q * CW + 101, BASE[0] - 100, BASE[0] + 3] : [q * CW - 5, q * CW + 281, BASE[0] - (k === 'hut' ? 134 : 116), BASE[0] + 3];
+  }
+  const middle = k => {
+    const [a, b, y, z] = plot(k);
+    return [(a + b) / 2, (y + z) / 2];
   };
   function arrowUp(x, y) {
     const q = y + (calm ? 0 : Math.sin(now * 3.4) * 3);
@@ -576,16 +589,146 @@
     c.fill();
   }
   /* something was made better: look there, and let it shine */
+  const look = k => (glide = middle(k)[0] - cam.w / 2);
   function shine(k) {
-    const h = W.coop(),
-      [x, y] = k === 'wheel' ? wheelMid() : [h.c * CW + 90, BASE[0] - 40];
-    glide = x - cam.w / 2;
+    const [x, y] = middle(k);
+    look(k);
     for (let i = 0; i < 34; i++) {
       const a = i * 2.4,
         v = 60 + (i % 5) * 34;
       drops.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90, t: 0.9 + (i % 4) * 0.12, r: 1.6 + (i % 3), col: ['#ffe28a', '#fff6d8', '#a5e8ff'][i % 3] });
     }
   }
+
+  /* ---------- Tobi ---------- */
+  let tobi = null, // on the raft: { at, from, x, to, say, stay }
+    fallen = null, // a tarp on its way down: { at, plot }
+    dark = 0, // the short night in which he works
+    site = null, // a place chosen for a building, before he is asked: { k, c }
+    asking = null; // whose card opens as soon as the finger is up
+  const SAYS = {
+    wheel: ['Hm. Water wants to help. You only have to let it.', 'Copper. Good. Wood alone would not last the winter.', 'A stone that turns. Your flour will taste of the sea.', 'So she turns at anchor too. Hold on to your hat.', 'A clock for a wheel. Wren would have laughed.'],
+    house: ['A house for something with feathers. Small door, then.', 'A goat? She will eat my plans.', 'Moss. It comes by itself if you leave it alone.', 'High up, dry, one round window. Rabbits are easy.', 'Little ones. I will sand the corners twice.'],
+    stall: ['A table that folds. It wobbles. They all wobble.', 'A roof. People stay longer under a roof.', 'A board, so they can tell you what they want.', 'Somebody to mind it. Good. You look tired.', 'Lamps. The whole quay will come and see.'],
+    hut: ['Four walls. What is it for? No. Do not tell me.'],
+    great: ['That is a lot of wheel. Hm. Yes. Let us.'],
+  };
+  const MORNING = 'Go on, pull it off yourself. That part is yours.';
+  function visit(k, say, there) {
+    const [a, b] = plot(k),
+      x = Math.min((a + b) / 2 + (k === 'wheel' ? 0 : 20), 27 * CW),
+      door = 28.4 * CW;
+    tobi = { at: now, x, door, walk: there ? 0 : Math.min(2.2, Math.max(0.5, (door - x) / 330)), stay: Math.max(2.6, say.length / 14), say };
+  }
+  function bubble(s, x, y) {
+    const lines = [''];
+    c.font = '700 12px Georgia,serif';
+    for (const w of s.split(' ')) c.measureText(lines.at(-1) + w).width > 158 ? lines.push(w + ' ') : (lines[lines.length - 1] += w + ' ');
+    const l = Math.max(...lines.map(q => c.measureText(q).width)) + 18,
+      h = lines.length * 15 + 11,
+      m = Math.max(cam.x + l / 2 + 6, Math.min(cam.x + cam.w - l / 2 - 6, x));
+    box(m - l / 2, y - h, l, h, '#fffaf0', 9, 2);
+    c.beginPath();
+    c.moveTo(x - 6, y - 1.5);
+    c.lineTo(x, y + 8);
+    c.lineTo(x + 6, y - 1.5);
+    c.fillStyle = '#fffaf0';
+    c.fill();
+    c.strokeStyle = INK;
+    c.lineWidth = 2;
+    c.stroke();
+    c.fillStyle = INK;
+    c.textAlign = 'center';
+    lines.forEach((q, i) => c.fillText(q.trim(), m, y - h + 17 + i * 15));
+  }
+  function drawTobi() {
+    if (!tobi) return;
+    const s = now - tobi.at,
+      { walk, stay, x, door } = tobi,
+      go = Math.min(2.2, Math.max(0.5, (door - x) / 330));
+    if (s > walk + stay + go) return (tobi = null);
+    if (s < walk) person(0, door + (x - door) * (s / walk), BASE[0] + 3, -1, true, s * 4);
+    else if (s < walk + stay) (person(0, x, BASE[0] + 3, -1, false), bubble(tobi.say, x, BASE[0] - 92));
+    else person(0, x + (door - x) * ((s - walk - stay) / go), BASE[0] + 3, 1, true, (walk + stay + go - s) * 4);
+  }
+  /* what he will need lies ready in the evening; in the morning the tarp hangs over it */
+  function works() {
+    const o = W.order;
+    if (o && !o.done) {
+      const [a, b, y, z] = plot(o.k, o.c);
+      if (o.kind) {
+        c.setLineDash([7, 6]);
+        c.lineDashOffset = calm ? 0 : -now * 8;
+        c.beginPath();
+        c.roundRect(a + 6, y + 8, b - a - 12, z - y - 9, 8);
+        c.fillStyle = '#fff6d822';
+        c.fill();
+        c.strokeStyle = '#fff6d8';
+        c.lineWidth = 2.4;
+        c.stroke();
+        c.setLineDash([]);
+      }
+      const x = o.k === 'wheel' ? 24 * CW : (a + b) / 2;
+      art('stack', x, BASE[0] + 1, { z: 1.15 });
+      if (!tobi) words_('Tonight', x, BASE[0] - 44, 13);
+    }
+    if (o?.done) tarp(plot(o.k, o.c), 0);
+    if (fallen) {
+      const q = (now - fallen.at) / 0.9;
+      if (q >= 1) fallen = null;
+      else tarp(fallen.plot, q);
+    }
+  }
+  /* the tarp of the game, and its fall (js/day.js) */
+  function tarp([a, b, y, z], q) {
+    if (!ok(pictures.tarp)) return;
+    const w = b - a,
+      h = z - y;
+    if (!q) {
+      for (const x of [a + 5, b - 5]) (line(x, y + 4, x, z, INK, 7), line(x, y + 4, x, z, '#8d6238', 4.4));
+      c.drawImage(pictures.tarp, a - 5, y - h * 0.08, w + 10, h * 1.08);
+      if (tobi) return; // he points at it himself
+      const m = (a + b) / 2,
+        d = calm ? 0 : Math.sin(now * 3.4) * 4;
+      c.beginPath();
+      for (const [u, v] of [[-7, -22], [7, -22], [7, -9], [15, -9], [0, 8], [-15, -9], [-7, -9]]) c.lineTo(m + u, y - 14 + d + v); // prettier-ignore
+      c.closePath();
+      c.fillStyle = '#ffd257';
+      c.fill();
+      c.strokeStyle = INK;
+      c.lineWidth = 2.4;
+      c.stroke();
+      return;
+    }
+    const high = h * (1 - q * 0.8);
+    c.globalAlpha = Math.min(1, (1 - q) * 2.2);
+    c.drawImage(pictures.tarp, 0, 60, 825, 414, a + 6 * q, z - high + 20 * q, w, high - 20 * q);
+    c.globalAlpha = 1;
+  }
+  const onTarp = p => {
+    if (!W.order?.done) return false;
+    const [a, b, y, z] = plot(W.order.k, W.order.c);
+    return p.x > a - 6 && p.x < b + 6 && p.y > y - 40 && p.y < z + 6;
+  };
+  function haul() {
+    const at = plot(W.order.k, W.order.c),
+      o = W.unveil();
+    fallen = { at: now, plot: at };
+    tobi = null;
+    shine(o.k);
+    for (let i = 0; i < 26; i++) drops.push({ x: at[0] + ((at[1] - at[0]) * i) / 26, y: at[3] - 4, vx: Math.random() * 80 - 40, vy: -30 - Math.random() * 50, t: 0.6, r: 2.4, col: '#e8d2a6' });
+    tone(130, 0.35, 0.12, 'triangle');
+    [0, 4, 7, 12].forEach((n, i) => tone(392 * 2 ** (n / 12), 0.6, 0.07, 'triangle', 0.25 + i * 0.11));
+    const list = o.part ? FLOW.PARTS.find(q => q.k === o.part) : { wheel: FLOW.WHEEL, house: FLOW.HOUSE, stall: FLOW.STALL, hut: FLOW.HUT }[o.k][o.to],
+      gifts = Object.entries(W.gift).filter(q => q[1]);
+    if (o.k === 'house' && o.to === 1) visitor = { at: now + 0.6, x: at[0] + 90, who: 2, k: 'heart' }; // Mira brings the Puffhen
+    note(o.k === 'house' ? (o.to === 1 ? 'Mira brings the Puffhen. Tap her every day, and look for her egg in the morning.' : `${list.who} moved in. Pet them every day.`) : (gifts.length ? 'The green cards below came with it: set them on the raft.' : list.gives));
+    if (gifts.length) reveal = gifts[0][0];
+    tray();
+    hud();
+    keep();
+  }
+  let reveal = null; // a card that the tray should bring into sight
   const wheelMid = () => [24 * CW, Y.water + 24];
   function wheel() {
     if (W.raft !== 'whole') return;
@@ -594,6 +737,7 @@
       c.globalAlpha = 0.32 + (calm ? 0 : Math.sin(now * 2.4) * 0.1);
       art('wheel', x, y);
       c.globalAlpha = 1;
+      if (W.order) return;
       words_('Water wheel', x, y - 3, 13);
       words_(`${FLOW.WHEEL[1].price} coins`, x, y + 15, 12, '#ffd257');
       return;
@@ -790,7 +934,19 @@
       c.drawImage(pictures.coop, 0, 0, 146 * 3, 450, x - 6, y - 146 * z, 146 * z, 150 * z);
     }
     if (W.house >= 2) art('pen', x + 102, y - 2);
-    if (W.house >= 5) lantern(x + 60, y - 76);
+    if (W.house >= 3) art('moss', x + 206, y - 1, { z: 0.9 });
+    if (W.house >= 4) art('hutch', x + 249, y - 1);
+    if (W.house >= 5) {
+      lantern(x + 60, y - 76);
+      const s = stroll(1);
+      for (const [d, z] of [[24, 0.5], [40, 0.42]]) { // prettier-ignore
+        c.save();
+        c.translate(x + s.x - s.dir * d, y + 1);
+        c.scale(z, z);
+        hen(0, 0, s.dir, s.walk, true);
+        c.restore();
+      }
+    }
     for (let i = 0; i < Math.min(5, Math.floor(W.hearts / 4)); i++) icon('heart', x + 27 + i * 11, y - 112, 12);
     for (let l = Math.min(4, W.house); l >= 1; l--) {
       const s = stroll(l),
@@ -857,17 +1013,40 @@
     c.restore();
   }
   function stallBox(t, x, y) {
+    const l = W.shop,
+      top = l > 1 ? 38 : 39,
+      goods = t.inside.slice(0, Math.max(0, t.inside.length - flying(t.id)));
     shade(x + 46, y, 46);
-    art('stall', x, y);
-    t.inside.slice(0, Math.max(0, t.inside.length - flying(t.id))).forEach((g, i) => icon(g.k, x + 17 + (i % 3) * 29, y - 38 - (i > 2 ? 13 : 0), 20));
-    if (W.night) lights.push([x + 22, y - 54, 44], [x + 70, y - 54, 44]);
-    for (const q of [22, 70]) (glow(x + q, y - 54, 16, '255,214,120', 0.4), ok(pictures.lamp) && c.drawImage(pictures.lamp, x + q - 5, y - 61, 10, 11.4));
+    art(l > 1 ? 'stall' : 'table', x, y);
+    if (l > 3) person(5, x + 106, y + 2, -1, false); // the keeper
+    goods.forEach((g, i) => icon(g.k, x + 17 + (i % 3) * 29, y - top - (l > 1 ? Math.floor(i / 3) * 12 : 0), 20));
+    if (l > 2) art('board', x - 8, y + 2, { z: 0.86 });
+    if (W.want && l > 1 && t.id >= 0) {
+      if (l > 2) icon(W.want, x - 8, y - 24, 19);
+      else (disc(x + 46, y - 106 + (calm ? 0 : Math.sin(now * 2.6) * 1.6), 12, '#fff6e2ee', 1.4), icon(W.want, x + 46, y - 106, 18));
+    }
+    const lamps = l > 4 ? [-14, 16, 46, 76, 106] : l > 1 ? [22, 70] : [];
+    if (l > 4) {
+      c.beginPath();
+      c.moveTo(x - 22, y - 104);
+      c.quadraticCurveTo(x + 46, y - 84, x + 114, y - 104);
+      c.strokeStyle = INK;
+      c.lineWidth = 1.6;
+      c.stroke();
+    }
+    for (const q of lamps) {
+      const h = l > 4 ? y - 94 - Math.abs(q - 46) * 0.09 : y - 54;
+      if (W.night) lights.push([x + q, h + 4, 44]);
+      glow(x + q, h, 16, '255,214,120', 0.4);
+      if (ok(pictures.lamp)) c.drawImage(pictures.lamp, x + q - 5, h - 7 + (l > 4 ? 6 : 0), 10, 11.4);
+    }
   }
   /* somebody comes along the raft, takes a thing, and walks on */
   function guests() {
     if (!visitor) return;
     const s = now - visitor.at,
       x = visitor.x;
+    if (s < 0) return;
     if (s > 3.4) return (visitor = null);
     if (s < 1.2) person(visitor.who, x + 96 * (1 - s / 1.2), BASE[0] + 3, -1, true, s * 4);
     else if (s < 2.1) (person(visitor.who, x, BASE[0] + 3, 1, false), icon(visitor.k, x + 14, BASE[0] - 44 - Math.sin((s - 1.2) * 3.4) * 9, 18));
@@ -922,7 +1101,7 @@
     const small = (z, x, y, f) => (c.save(), c.translate(x, y), c.scale(z, z), f(), c.restore());
     if (k === 'coop') small(0.5, 6, 50, () => ok(pictures.coop) && c.drawImage(pictures.coop, 0, 0, 438, 450, -10, -98, 98, 101));
     else if (['churn', 'jar', 'soap', 'loom'].includes(k)) small(0.98, 0, 48, () => machineBox(t, 0, 0));
-    else if (k === 'stall') small(0.5, 0, 48, () => art('stall', 0, 0));
+    else if (k === 'stall') small(0.5, 0, 44, () => art('table', 0, 0));
     else if (k === 'hut') pic('hut', 23, 50, 48);
     else if (K[k].bed) small(k === 'wheat' || k === 'sunflower' ? 0.86 : 0.94, 2, 50, () => bed(t, 0, 0, false, false));
     else if (k === 'boards') small(0.26, -1, 20, () => art('boards', 0, 0));
@@ -936,6 +1115,17 @@
     else if (k === 'post') small(0.5, 1, 46, () => (art('chest', 0, 0), art('chest', 3, -19), art('chest', 0, -38)));
     else if (k === 'mill') art('mill_stone', 23, 25, { z: 1.25 });
     else small(1, 23, 40, () => (art('press_plate', 0, -10), art('press_frame', 0, 0)));
+  }
+  const price = k => (W.free || W.gift[k] > 0 ? 0 : K[k].price);
+  const afford = k => W.coins >= price(k);
+  /* the small word under a card: the price, what is left of a gift, or what became of a building */
+  function tag(k) {
+    if (locked(k)) return locked(k);
+    const b = K[k].tobi;
+    if (b && W.order?.kind === k) return W.order.done ? 'tarp' : 'tonight';
+    if (b && standing(b)) return b === 'hut' ? 'yours' : 'level ' + { house: W.house, stall: W.shop }[b];
+    if (W.gift[k] > 0) return `free × ${W.gift[k]}`;
+    return b ? 'by Tobi' : W.free || !K[k].price ? '' : K[k].price;
   }
   /* why a card is pale, in one or two words */
   const locked = k =>
@@ -994,6 +1184,9 @@
   function pick(k) {
     hand = k;
     hover = null;
+    const own = K[k]?.tobi;
+    if (own && (standing(own) || W.order?.kind === k)) return ((hand = null), tray(), panel('build:' + own));
+    if (own && W.order) return ((hand = null), tray(), note(W.order.done ? 'First pull off the tarp.' : 'Tobi does one job at a time. Sleep, and he is free again.'));
     if (k === 'away') note('Tap what should go. You get your coins back.');
     else if (k) {
       const list = spots(k);
@@ -1002,7 +1195,7 @@
         note(no[0] || 'No room for it now. Move or remove something first.');
         hand = null;
       } else {
-        note('Tap a green place, or drag the card there. ' + (HOW[k] || ''));
+        note((own ? 'Where should it stand? Tap a green place. Then ask Tobi.' : 'Tap a green place, or drag the card there. ') + (HOW[k] || ''));
         show(list, k);
       }
     }
@@ -1021,13 +1214,16 @@
     b.addEventListener('pointermove', e => {
       if (!from) return;
       if (!drag) {
-        const up = from.y - e.clientY;
+        const up = from.y - e.clientY,
+          own = K[k].tobi;
         if (up < 9 || up < Math.abs(e.clientX - from.x) || locked(k)) return;
+        if (own && (standing(own) || W.order)) return ((from = null), pick(k));
         const list = spots(k);
         if (!list.length) return ((from = null), pick(k));
         b.setPointerCapture(e.pointerId);
         hand = null;
         drag = { k };
+        for (const q of $('bar').querySelectorAll('button')) q.setAttribute('aria-pressed', q === b);
         note(HOW[k] || 'Let go on a green place.');
         show(list, k);
       }
@@ -1045,17 +1241,31 @@
       if (e.type === 'pointerup' && q && y < $('bar').getBoundingClientRect().top) {
         const no = lay(k, q, done);
         if (no) note(no);
-        else if (k === 'gutter') ((hand = k), note('Go on: draw along the green places. Then tap Done.'));
+        else again(k);
         if (done.length) (past.push(done), W.water());
       }
       tray();
       hud();
       keep();
+      ask();
     };
     b.addEventListener('pointerup', end);
     b.addEventListener('pointercancel', end);
   }
-  /* the green places themselves; places side by side are one */
+  /* what comes in rows stays in the hand as long as there is money and room for another; the rest is put down after one */
+  const ROWS = ['boards', 'gutter', 'kelp', 'clam'];
+  function again(k) {
+    hand = (K[k].bed || ROWS.includes(k)) && afford(k) && spots(k).length ? k : null;
+    if (hand) note(k === 'gutter' ? 'Go on: draw along the green places. “Done” puts it down.' : 'Another one? Tap a green place. “Done” puts it down.');
+  }
+  /* a place was chosen for something that Tobi builds: his card opens once the finger is up */
+  function ask() {
+    if (!asking) return;
+    const k = asking;
+    asking = null;
+    panel('build:' + k);
+  }
+  /* the green places themselves, each with a plus, so that it does not hang on the colour alone */
   function greens(k, self) {
     const list = spots(k, self),
       w = K[k].w || 1,
@@ -1073,12 +1283,19 @@
         c.strokeStyle = `rgba(226,255,190,${0.65 + beat * 0.35})`;
         c.lineWidth = 2;
         c.stroke();
+        const x = (q + 0.5) * CW,
+          m = y + h / 2,
+          d = Math.min(7, h / 2 - 4);
+        c.lineCap = 'round';
+        for (const [col, t] of [['#2f6b2ecc', 6.4], ['#fffbe6', 3]]) (line(x - d, m, x + d, m, col, t), line(x, m - d, x, m + d, col, t)); // prettier-ignore
+        c.lineCap = 'butt';
       }
     }
   }
   function tray() {
     const el = $('bar'),
       was = el.scrollLeft;
+    let seen = null;
     el.replaceChildren();
     const card = (k, name, under, draw) => {
       const b = document.createElement('button'),
@@ -1114,11 +1331,14 @@
       h.textContent = title;
       el.append(h);
       for (const k of list) {
-        card(k, K[k].n, locked(k) || (K[k].price && !W.free ? K[k].price : ''), () => sample(k));
+        card(k, K[k].n, tag(k), () => sample(k));
         if (locked(k)) el.lastChild.className = 'locked';
+        else if (W.gift[k] > 0) el.lastChild.className = 'gift';
+        if (reveal === k) seen = el.lastChild;
       }
     }
-    el.scrollLeft = was;
+    el.scrollLeft = seen ? seen.offsetLeft - el.clientWidth / 2 : was;
+    reveal = null;
     $('done').disabled = !hand;
     $('done').style.opacity = hand ? 1 : 0.4;
     $('done').setAttribute('aria-pressed', !!hand);
@@ -1158,7 +1378,13 @@
         flights.push({ pts, k: e.cooked ? e.k : e.path.find(p => p.k)?.k === e.k ? e.k : e.k, i: 0, wait: n++ * Math.min(0.14, 5 / many) + (e.cooked ? 1.4 : 0), x: pts[0].at[0], y: pts[0].at[1], v: 0, into: e.into, sold: e.sold, from: e.cooked ? '' : e.path[0].row + e.path[0].c });
       } else if (e.e === 'customer') {
         visitor = { at: now, who: 1 + (guest++ % 4), x: (e.c + 1) * CW, k: e.k };
-        setTimeout(() => (words.push({ s: '+' + e.v, k: e.k, x: (e.c + 1) * CW, y: BASE[0] - 84, t: 1.4 }), coin()), 1300);
+        setTimeout(() => (words.push({ s: '+' + e.v + (e.liked ? ' ♥' : ''), k: e.k, x: (e.c + 1) * CW, y: BASE[0] - 84, t: 1.4 }), coin()), 1300);
+      } else if (e.e === 'keeper') {
+        words.push({ s: '+' + e.v, k: 'coin', x: (e.c + 1) * CW, y: BASE[0] - 84, t: 2 });
+      } else if (e.e === 'built') {
+        visit(e.order.k, MORNING, true);
+        look(e.order.k);
+        note('Tobi is done. Tap the tarp to pull it off.');
       } else if (e.e === 'post') {
         note(`The post boat took ${e.n} crate${e.n > 1 ? 's' : ''}: +${fmt(e.sum)} (${e.met.join(', ') || 'no sign'}).`);
         words.push({ s: '+' + fmt(e.sum), x: (e.c + 1) * CW, y: BASE[0] - 110, t: 2, size: 20 });
@@ -1168,7 +1394,7 @@
         hand = null;
         tray();
       } else if (e.e === 'dawn') {
-        if (e.fresh?.length) (note('New today: ' + e.fresh.join(', ') + '.'), tray());
+        if (e.fresh?.length) (W.order || note('New today: ' + e.fresh.join(', ') + '.'), tray());
         flash = 1;
         words.push({ s: `Morning ${W.day}`, x: cam.x + cam.w / 2, y: 60, t: 1.6, size: 24 });
         const F = W.solve();
@@ -1682,12 +1908,16 @@
       badge(p.n, x + 15, BASE[0] - 24);
     }
     wreck();
+    works();
+    drawTobi();
     if (W.raft === 'whole' && !hand && !drag) {
       /* a green arrow stands over what can be made better now */
       const [wx, wy] = wheelMid(),
-        h = W.coop();
+        h = W.coop(),
+        shop = standing('stall');
       if (can('wheel')) arrowUp(wx, wy - (W.level ? 18 : 40));
       if (h && can('house')) arrowUp(h.c * CW + 52, BASE[0] - 124);
+      if (shop && can('stall')) arrowUp(shop.c * CW + (W.shop > 1 ? 82 : 46), BASE[0] - (W.shop > 1 ? 106 : 70));
     }
     /* what the animals left, and the egg she hid */
     W.finds.forEach((f, i) => {
@@ -1776,6 +2006,15 @@
       else words_(w.s, w.x, w.y, w.size || 14, '#ffe28a');
       c.globalAlpha = 1;
     }
+    if (site && open) {
+      c.globalAlpha = 0.7;
+      drawThing(ghostOf(STANDS[site.k], site.c, 0), F, power, 0);
+      c.globalAlpha = 1;
+    }
+    if (dark > 0) {
+      c.fillStyle = `rgba(10,22,52,${Math.min(0.86, dark * 0.9)})`;
+      c.fillRect(cam.x, cam.top, cam.w, cam.h);
+    }
     if (flash > 0) {
       c.fillStyle = `rgba(255,214,140,${flash * 0.3})`;
       c.fillRect(cam.x, cam.top, cam.w, cam.h);
@@ -1795,11 +2034,12 @@
     ['Bare boards. Press “Tobi: make her whole”, then sleep.', () => W.raft === 'whole'],
     ['Your first garden. Tap a bed with a drop to water it, and tap the sun to sleep.', () => W.stats.watered >= 4],
     ['Tap a ripe crop to sell it. For a new bed, drag “Radish” up onto a green place.', () => W.stats.picked >= 3],
-    ['From day 8: tap Upgrade on the right to build the water wheel.', () => W.level >= 1],
+    ['From day 8: tap Upgrade, choose the water wheel, and ask Tobi.', () => W.level >= 1 || !!W.order],
+    ['Tobi builds at night. Sleep, then pull off the tarp in the morning.', () => W.level >= 1],
     ['Drag a barrel up (Water), then draw gutters over your beds. Water does the rest.', () => W.level >= 1 && W.count('tank') && beds().some(t => W.solve().fed.has(t.s + ',' + t.c))],
-    ['From day 10: drag the coop up (Farm). Pet the Puffhen every day.', () => W.house >= 1 && W.hearts >= 1],
+    ['From day 10: drag the coop up (Farm) and ask Tobi. Pet the Puffhen every day.', () => W.house >= 1 && W.hearts >= 1],
     ['The morning after petting, she hides an egg. Find it, and add a churn for custard.', () => W.stats.eggs >= 1],
-    ['From day 11: tap Upgrade again for the lever and the chain, and hang ropes under the raft.', () => W.level >= 2],
+    ['From day 11: Upgrade again brings the lever and the chain. Hang ropes under the raft.', () => W.level >= 2],
     ['Upstairs: beds up there, a gutter below them, a crate at its end. Then pull the lever.', () => W.stats.fell >= 1],
     ['It is yours now: jam, goat, stall, hut, and later the Great Wheel. The menu jumps to any day.', () => false],
   ];
@@ -1813,35 +2053,141 @@
   function hud() {
     $('coins').textContent = W.free ? '∞' : fmt(W.coins);
     $('day').textContent = `☀ Day ${W.day} ` + '●'.repeat(1 + Math.floor((clock / DAY) * 4)).padEnd(4, '○') + '  Sleep';
-    const tobi = W.raft === 'wreck' && !W.lumps().length;
-    $('lever').textContent = tobi ? 'Tobi: make her whole' : 'Pull the lever';
-    $('up').classList.toggle('ready', can('wheel') || can('house'));
-    $('lever').style.display = tobi || (W.waiting() && !W.hooked()) ? 'block' : 'none';
+    const bare = W.raft === 'wreck' && !W.lumps().length,
+      o = W.order,
+      ripe = W.waiting() && !W.hooked();
+    /* one large button for the one thing that waits: the tarp, the lever, or the night in which Tobi works */
+    main = o?.done ? 'haul' : bare ? 'raft' : ripe ? 'pull' : o || W.raft === 'tobi' ? 'sleep' : null;
+    $('lever').textContent = { haul: 'Pull off the tarp', raft: 'Tobi: make her whole', pull: 'Pull the lever', sleep: 'Sleep: Tobi builds' }[main] || '';
+    $('lever').style.display = main ? 'block' : 'none';
+    $('up').classList.toggle('ready', Object.keys(BUILDINGS).some(can));
+    $('day').classList.toggle('ready', !!o && !o.done);
   }
-  /* one line of the upgrade page: what it is now, what comes next, and the one thing to press */
-  function step(k, btn) {
-    const n = nextOf(k),
-      level = k === 'wheel' ? W.level : W.house,
-      parts = k === 'wheel' && level === 5,
-      name = k === 'wheel' ? (parts ? 'Great Wheel' : 'Water wheel') : 'Animal house',
-      have = parts ? W.crates() : level,
-      all = parts ? 4 : 5;
-    const press = !n
-      ? ''
-      : W.raft !== 'whole'
-        ? '<small>First the wreck.</small>'
-        : !W.opened(n.day)
-          ? btn('jump:' + n.day, `Skip to day ${n.day}`)
-          : k === 'house' && !W.coop()
-            ? btn('get:coop', 'Place the coop')
-            : can(k)
-              ? btn(k === 'house' ? 'house' : parts ? 'part' : 'up', `${level ? 'Upgrade' : 'Build'}<br>${W.free ? 'free' : fmt(n.price) + ' coins'}`, 'class="go"')
-              : `<small>${fmt(n.price)} coins.<br>${fmt(n.price - W.coins)} more to go.</small>`;
-    return `<div class="up"><canvas width="132" height="132" data-pic="${k}"></canvas><div><b>${name}</b> <i>${'●'.repeat(have)}${'○'.repeat(all - have)}</i><p>${n ? (k === 'house' ? `Next: ${n.who} moves in${n.gives ? `, and leaves you ${{ egg: 'an egg', milk: 'milk', slime: 'slime', wool: 'wool' }[n.gives]} after a day with a pat` : ''}.` : `Next: ${n.gives}`) : 'Complete.'}</p></div><div>${press}</div></div>`;
+  let main = null; // what the large button does now
+
+  /* ---------- the cards of the buildings: one shape for all (docs/BUILDINGS.md, 9) ---------- */
+  const levelOf = k => ({ wheel: W.level, house: W.house, stall: W.shop, hut: standing('hut') ? 1 : 0 })[k];
+  const dots = k => {
+    if (k === 'hut') return '';
+    const l = levelOf(k),
+      great = k === 'wheel' && l === 5;
+    return `<i>${'●'.repeat(great ? W.crates() : l)}${'○'.repeat(great ? 4 - W.crates() : 5 - l)}</i>`;
+  };
+  const named = k => (k === 'wheel' && W.level === 5 ? 'Great Wheel' : BUILDINGS[k]);
+  const MAT = { w: 'wood', k: 'kelp', l: 'log', c: 'copper', g: 'glass', t: 'stone', i: 'iron', v: 'silver', m: 'gem' }; // their pictures
+  const chip = (k, have, n, name) => `<span class="${have < n ? 'lack' : ''}"><canvas width="66" height="66" data-icon="${k}"></canvas>${fmt(n)}<small>${have < n ? `you have ${fmt(have)}` : name}</small></span>`;
+  /* why it can not be ordered now, in few words, or '' */
+  function wait(k, n) {
+    if (W.raft !== 'whole') return 'First the wreck';
+    if (W.order) return W.order.k !== k ? 'After Tobi’s work' : W.order.done ? 'Under the tarp' : 'Tobi builds tonight';
+    if (!n) return k === 'hut' ? 'Yours' : 'Complete';
+    if (!W.opened(n.day)) return `From day ${n.day}`;
+    if (!W.free && W.coins < n.price) return `${fmt(n.price)} coins, ${fmt(n.price - W.coins)} more to go`;
+    return '';
+  }
+  /* the switches of a building */
+  function extras(k, btn) {
+    const sw = [];
+    if (k === 'wheel') {
+      if (W.parts.shaft) sw.push(btn('hook', 'Lever hook: falls by itself', `aria-pressed="${W.hook}"`));
+      if (W.level >= 5) {
+        for (const [q, n] of [
+          ['pump', 'Water'],
+          ['chain', 'Chain'],
+          ['mill', 'Millstone'],
+        ])
+          sw.push(btn('run:' + q, n + (W.off[q] ? ' resting' : ' running'), `aria-pressed="${!W.off[q]}"`));
+        sw.push(btn('night', W.night ? 'Wake up' : 'Light the lamps', `aria-pressed="${!!W.night}"`));
+      }
+    }
+    if (k === 'hut' && standing('hut')) sw.push(`<input id="hutname" maxlength="18" value="${W.hutName.replace(/[<>&"]/g, '')}" aria-label="Name of the hut" />${btn('name', 'Name it')}`);
+    return sw.join('');
+  }
+  /* what stands there now, in a sentence or two */
+  function today(k) {
+    if (!levelOf(k)) return '';
+    if (k === 'wheel') return FLOW.WHEEL[W.level].gives;
+    if (k === 'house') return `Living here: ${FLOW.HOUSE.slice(1, W.house + 1).map(l => l.who).join(', ')}. Pet each one every day; the next morning they leave you something.`;
+    if (k === 'stall') return `${standing('stall')?.inside.length || 0} of ${FLOW.STALL[W.shop].room} goods on it. Gutters and machines bring more.${W.want ? ` Wanted today: ${W.want}.` : ''}`;
+    return 'It has no levels: what goes on in it is up to you. In the full game it can be widened, joined, and get a wall of glass.';
+  }
+  const GIVES = { egg: 'an egg', milk: 'milk', slime: 'slime', wool: 'wool' };
+  const gain = (k, n) => (k !== 'house' ? n.gives : n.gives ? `${n.who} moves in, and leaves you ${GIVES[n.gives]} after a day with a pat.` : 'A nursery: little ones in new colours.');
+  function building(k, btn) {
+    const n = W.next(k),
+      why = wait(k, n),
+      o = W.order,
+      mine = o?.k === k,
+      lack = n && !why ? W.lacks(n) : [],
+      go = 'class="go"',
+      face = (l, part, name) => `<figure><canvas width="396" height="240" data-build="${k}:${l}:${part}"></canvas><figcaption>${name}</figcaption></figure>`;
+    let h = `<h2>${named(k)} ${dots(k)}</h2>`,
+      tell = '',
+      press = '';
+    if (today(k)) h += `<p>${today(k)}</p>`;
+    if (n) {
+      const have = Object.keys(W.parts).length ? FLOW.PARTS[W.crates() - 1].k : '';
+      h += `<div class="turn">${face(levelOf(k), have, 'Now')}<b>➜</b>${face(n.part ? 5 : n.to, n.part || '', n.part ? n.n : k === 'hut' ? 'Your hut' : 'Level ' + n.to)}</div><p>${gain(k, n)}</p>`;
+      if (!mine) h += `<div class="cost">${chip('coin', W.free ? Infinity : W.coins, n.price, 'coins')}${n.need.map(([m, q]) => chip(MAT[m], W.free ? Infinity : W.mats[m] || 0, q, FLOW.MATS[m].n.toLowerCase())).join('')}</div>`;
+    }
+    if (mine) {
+      tell = o.done ? 'Tobi is done.' : 'Tobi builds tonight. In the morning a tarp hangs over it, and you pull it off.';
+      press = o.done ? btn('haul', 'Pull off the tarp', go) : btn('sleep', 'Sleep until morning', go) + btn('cancel', 'Call it off');
+    } else if (n && !o && W.raft === 'whole' && !W.opened(n.day)) {
+      tell = `The game offers this from day ${n.day}.`;
+      press = btn('jump:' + n.day, `Skip to day ${n.day}`, go);
+    } else if (why) tell = n ? why + '.' : '';
+    else if (lack.length) {
+      tell = lack.map(([m]) => `${FLOW.MATS[m].n}: ${FLOW.MATS[m].from}.`).join(' ') + ' This toy has no islands, so it can bring them to you.';
+      press = btn('bring:' + k, 'Bring what is missing', go);
+    } else if (W.unplaced(k) && site?.k !== k) {
+      tell = 'First choose where it stands.';
+      press = btn('get:' + STANDS[k], 'Choose a place', go);
+    } else {
+      tell = 'You pay today, he builds tonight, and tomorrow you pull off the tarp.';
+      press = btn('order:' + k, 'Ask Tobi to build it', go);
+    }
+    return h + (tell ? `<small>${tell}</small>` : '') + `<div class="row">${press}${extras(k, btn)}${btn('up', 'All buildings')}${btn('close', 'Back')}</div>`;
+  }
+  /* a building as it looks at a level, for its card; 0: only where it will be */
+  function portrait(k, l, part, w, h) {
+    const kept = [W.house, W.shop, W.want],
+      one = k === 'house' && !W.house && l < 2, // the coop alone, larger
+      z = one ? 0.62 : { wheel: 0.62, house: 0.44, stall: 0.55, hut: 0.44 }[k],
+      sea = k === 'wheel';
+    c.save();
+    c.fillStyle = sea ? '#4fa6b4' : '#bfe3e6';
+    c.fillRect(0, 0, w, h);
+    c.fillStyle = '#c98f55';
+    c.fillRect(0, sea ? 0 : h - 13, w, sea ? 12 : 13);
+    c.translate(w / 2, sea ? h / 2 + 6 : h - 11);
+    c.scale(z, z);
+    if (!l) c.globalAlpha = 0.3;
+    l ||= 1;
+    if (sea) {
+      const n = part ? FLOW.PARTS.findIndex(p => p.k === part) + 1 : 0;
+      if (l >= 4) art('vane', 58, 48, { z: 1.2 });
+      if (l >= 5) glow(0, 0, 70, '255,214,110', 0.5);
+      art(l >= 3 ? 'wheel_copper' : 'wheel', 0, 0);
+      if (n) for (const q of [-76, 56, 80]) art('gear', q, -36, { z: 1.2 });
+      for (let i = 0; i < n; i++) art('chest', -98, 50 - i * 19, { z: 0.72 });
+      if (l === 2 || l === 3) for (const q of [-30, -6, 18, 42]) art('bucket', -74, q, { z: 1.2 });
+      if (l === 3) art('mill_stone', 76, 6, { z: 1.3 });
+    } else {
+      [W.house, W.shop, W.want] = [k === 'house' ? l : 0, k === 'stall' ? l : 0, k === 'stall' && l > 1 ? 'jam' : null];
+      const goods = k === 'stall' ? ['radish', 'jam', 'custard', 'potato', 'soup', 'cloth', 'radish', 'soap', 'oil'].slice(0, FLOW.STALL[l].room) : [],
+        t = { id: 0, k: STANDS[k], c: 0, s: 0, n: 0, has: {}, inside: goods.map(q => ({ k: q, v: 1 })) };
+      if (k === 'house') coopBox(t, one ? -52 : -138, 0);
+      else if (k === 'stall') stallBox(t, -46, 0);
+      else hutBox(t, -138, 0);
+    }
+    c.restore();
+    [W.house, W.shop, W.want] = kept;
   }
   let open = null; // which panel
   function panel(name) {
     open = name;
+    if (!name?.startsWith('build:')) site = null;
     const el = $('card');
     $('panel').classList.toggle('open', !!name);
     if (!name) return;
@@ -1851,29 +2197,19 @@
         <div class="row"><input id="amount" type="number" inputmode="numeric" min="0" max="99999999" value="${Math.floor(W.coins)}" aria-label="Coins" />${btn('set', 'Set')}</div>
         <div class="row">${[0, 1000, 10000, 100000].map(n => btn('coins:' + n, fmt(n))).join('')}</div>
         <div class="row">${btn('free', 'Never runs out', `aria-pressed="${W.free}"`)}${btn('close', 'Back')}</div>`;
-    else if (name === 'up') el.innerHTML = `<h2>Upgrade</h2>${step('wheel', btn)}${step('house', btn)}<div class="row">${btn('close', 'Back')}</div>`;
+    else if (name === 'up') {
+      const o = W.order,
+        what = o && named(o.k).toLowerCase();
+      el.innerHTML = `<h2>Upgrade</h2><small>${o ? (o.done ? `The ${what} is ready: pull off the tarp.` : `Tobi builds the ${what} tonight.`) : 'Tobi builds what belongs to the house, one job a night. Choose one.'}</small><div class="builds">${Object.keys(BUILDINGS)
+        .map(k => {
+          const n = W.next(k),
+            why = wait(k, n);
+          return btn('build:' + k, `<canvas width="396" height="240" data-build="${k}:${n?.part ? 5 : n ? n.to : levelOf(k)}:${n?.part || (n || k !== 'wheel' ? '' : 'tower')}"></canvas><span><b>${named(k)}</b> ${dots(k)}<small>${why || fmt(n.price) + ' coins'}</small></span>`, why ? '' : 'class="go"');
+        })
+        .join('')}</div><div class="row">${btn('close', 'Back')}</div>`;
+    } else if (name.startsWith('build:')) el.innerHTML = building(name.slice(6), btn);
     else if (name === 'rafts')
       el.innerHTML = `<h2>Ready-made rafts</h2><small>Look how they work. Undo brings your own raft back.</small>${['Early', 'Middle', 'Late'].map(w => `<h3>${{ Early: 'Early game', Middle: 'Middle of the game', Late: 'Late game' }[w]}</h3><div class="rafts">${FLOW.RAFTS.filter(q => q.when === w).map(q => btn('raft:' + q.id, `<b>${q.n}</b><span>${q.line}</span><small>Day ${q.day}, about ${fmt((earns[q.id] ??= FLOW.income(q.id)))} coins a day</small>`)).join('')}</div>`).join('')}<div class="row">${btn('close', 'Back')}</div>`;
-    else if (name === 'wheel') {
-      let h = `<h2>${W.level ? 'Water wheel, level ' + W.level : 'Water wheel'}</h2>${W.level ? `<p>${FLOW.WHEEL[W.level].gives}</p>` : ''}${step('wheel', btn)}`;
-      const sw = [];
-      if (W.parts.shaft) sw.push(btn('hook', 'Lever hook: falls by itself', `aria-pressed="${W.hook}"`));
-      if (W.level >= 5) {
-        for (const [k, n] of [
-          ['pump', 'Water'],
-          ['chain', 'Chain'],
-          ['mill', 'Millstone'],
-        ])
-          sw.push(btn('run:' + k, n + (W.off[k] ? ' resting' : ' running'), `aria-pressed="${!W.off[k]}"`));
-        sw.push(btn('night', W.night ? 'Wake up' : 'Light the lamps', `aria-pressed="${!!W.night}"`));
-      }
-      el.innerHTML = h + `<div class="row">${sw.join('')}${btn('close', 'Back')}</div>`;
-    } else if (name === 'house') {
-      const who = FLOW.HOUSE.slice(1, W.house + 1).map(l => l.who).join(', ');
-      el.innerHTML = `<h2>Animal house, level ${W.house}</h2><p>Living here: ${who}. Pet each one every day; the next morning they leave you something.</p>${step('house', btn)}<div class="row">${btn('close', 'Back')}</div>`;
-    } else if (name === 'hut')
-      el.innerHTML = `<h2>A hut of your own</h2><p>What is it for? Give it a name.</p>
-        <div class="row"><input id="hutname" maxlength="18" value="${W.hutName.replace(/[<>&"]/g, '')}" aria-label="Name of the hut" />${btn('name', 'Set')}${btn('close', 'Back')}</div>`;
     else if (name === 'menu')
       el.innerHTML = `<h2>The works</h2>
         <div class="row">${btn('rafts', 'Ready-made rafts: early, middle, and late game', 'class="go"')}</div>
@@ -1887,12 +2223,17 @@
       const back = c;
       c = cv.getContext('2d');
       c.scale(3, 3);
-      if (cv.dataset.pic === 'wheel') art(W.level >= 2 ? 'wheel_copper' : 'wheel', 22, 22, { z: 0.42 });
-      else if (ok(pictures.coop)) c.drawImage(pictures.coop, 0, 0, 438, 450, 1, 0, 42, 43);
+      if (cv.dataset.icon) icon(cv.dataset.icon, 11, 11, 22);
+      else {
+        const [k, l, part] = cv.dataset.build.split(':');
+        portrait(k, +l, part, 132, 80);
+      }
       c = back;
     }
   }
   const earns = {};
+  let ordered = null; // the step of Undo that calls Tobi off: gone once he has worked
+  const drop = () => past.includes(ordered) && past.splice(past.indexOf(ordered), 1);
   function act(id, b) {
     const [what, arg] = id.split(':');
     if (what === 'close') return panel(null);
@@ -1905,39 +2246,28 @@
       note(`You have ${fmt(n)} coins.`);
     } else if (what === 'coins') ((W.coins = +arg), (W.free = false));
     else if (what === 'free') W.free = !W.free;
-    else if (what === 'up') {
-      const price = W.free ? 0 : FLOW.WHEEL[W.level + 1].price,
-        r = W.upgrade();
-      if (r.no) return note(r.no);
-      past.push([() => (W.level--, (W.coins += price), W.water())]);
+    else if (what === 'up' || what === 'build') return panel(id);
+    else if (what === 'haul') return (panel(null), haul());
+    else if (what === 'sleep') return (panel(null), night());
+    else if (what === 'cancel') {
+      W.cancel();
+      drop();
+      tobi = null;
+      note('Called off. Everything came back.');
+    } else if (what === 'bring') {
+      for (const [m, n] of W.lacks(W.next(arg))) W.mats[m] = (W.mats[m] || 0) + n;
+      tone(pitch(7), 0.2, 0.06, 'triangle');
+    } else if (what === 'order') {
+      const q = W.ask(arg, site?.c);
+      if (q.no) return note(q.no);
+      ordered = [() => (W.cancel(), (tobi = null))];
+      past.push(ordered);
+      const list = SAYS[W.order.part ? 'great' : arg];
       panel(null);
-      shine('wheel');
-      note(`Wheel level ${W.level}. ${FLOW.WHEEL[W.level].gives}`);
-      [0, 4, 7, 12].forEach((n, i) => tone(392 * 2 ** (n / 12), 0.6, 0.07, 'triangle', i * 0.11));
-    } else if (what === 'part') {
-      const paid = W.free ? 0 : FLOW.PARTS.find(p => !W.parts[p.k])?.price,
-        r = W.buyPart();
-      if (r.no) return note(r.no);
-      past.push([
-        () => {
-          delete W.parts[r.part.k];
-          if (r.part.k === 'shaft') W.hook = false;
-          W.coins += paid;
-        },
-      ]);
-      panel(null);
-      shine('wheel');
-      note(`${r.part.n}. ${r.part.gives}`);
-      [0, 4, 7, 12, 16].forEach((n, i) => tone(330 * 2 ** (n / 12), 0.8, 0.07, 'triangle', i * 0.12));
-    } else if (what === 'house') {
-      const paid = W.free ? 0 : FLOW.HOUSE[W.house + 1]?.price,
-        r = W.upgradeHouse();
-      if (r.no) return note(r.no);
-      past.push([() => (W.house--, delete W.animals[W.house + 1], (W.coins += paid))]);
-      panel(null);
-      shine('house');
-      note(`${r.who} moved in. Pet them every day.`);
-      [0, 4, 7].forEach((n, i) => tone(392 * 2 ** (n / 12), 0.6, 0.07, 'triangle', i * 0.11));
+      look(arg);
+      visit(arg, list[Math.min(list.length, W.order.to) - 1]);
+      note('Tobi builds it tonight. Sleep, and pull off the tarp in the morning.');
+      [0, 5].forEach((n, i) => tone(330 * 2 ** (n / 12), 0.3, 0.07, 'triangle', i * 0.1));
     } else if (what === 'name') {
       W.hutName = $('hutname').value.replace(/[<>&"]/g, '').trim().slice(0, 18) || 'The hut';
       panel(null);
@@ -2025,6 +2355,14 @@
     return Math.hypot(p.x - x, p.y - y) < 52;
   };
   function lay(k, q, done = grab.done) {
+    if (K[k].tobi) {
+      const no = W.why(k, q.c, 0);
+      if (no) return no;
+      site = { k: K[k].tobi, c: q.c };
+      asking = site.k;
+      hand = null;
+      return;
+    }
     const r = W.place(k, q.c, q.s);
     if (r.no) return r.no;
     done.push(() => W.remove(r.t));
@@ -2057,6 +2395,7 @@
       grab.wreck = Math.floor(p.x / CW);
       return;
     }
+    if (onTarp(p)) return (grab.tarp = true);
     if (hand === 'away') return erase(p);
     const low = p.y > Y.lane0 && p.y < Y.under;
     if (!hand && low) {
@@ -2075,7 +2414,7 @@
       else {
         const no = lay(hand, q);
         if (no) note(no);
-        else grab.drew = q;
+        else if (hand) grab.drew = q;
       }
     } else if (onWheel(p)) grab.wheel = true;
     else if (pile) grab.pile = Math.floor(p.x / CW);
@@ -2120,9 +2459,10 @@
     const { t, far, over, done, p } = grab;
     if (e.type === 'pointerup' && !grab.two) {
       const sold = r => r && (r.sold ? (words.push({ s: '+' + r.sold, k: r.k, x: p.x, y: p.y - 20, t: 1.2 }), stow(r.k), coin()) : (tok(Math.floor(p.x / CW)), words.push({ s: 'into the ' + K[r.into.k].n.toLowerCase(), x: p.x, y: p.y - 24, t: 1.1, size: 12 })));
-      if (grab.wreck !== undefined && !far) {
+      if (grab.tarp) haul();
+      else if (grab.wreck !== undefined && !far) {
         const r = W.clear(grab.wreck);
-        if (r?.got) (words.push({ s: '+' + r.got, x: p.x, y: p.y - 24, t: 1 }), coin(), r.k === 'chest' && note('Under the moss, a chest. Sea glass, and a note in Grandpa’s hand.'));
+        if (r?.got) (words.push({ s: '+' + r.got, x: p.x, y: p.y - 24, t: 1 }), coin(), FLOW.FOUND[r.k] && words.push({ s: '+' + FLOW.FOUND[r.k][1], k: MAT[FLOW.FOUND[r.k][0]], x: p.x + 14, y: p.y + 2, t: 1.4 }), r.k === 'chest' && note('Under the moss, a chest. Sea glass, and a note in Grandpa’s hand.'));
         else if (r?.stuck) ((shaken = { c: grab.wreck, t: now + 0.4 }), tone(150, 0.12, 0.1, 'square'));
       } else if (grab.egg && !far) sold(W.findEgg());
       else if (grab.find !== undefined && !far) sold(W.collect(grab.find));
@@ -2131,7 +2471,7 @@
         tone(pitch(9 + grab.pet), 0.25, 0.07);
         if (!r.again) words.push({ s: '♥', x: p.x, y: p.y - 30, t: 1, size: 20 });
         else note('Petted already today.');
-      } else if (grab.wheel && !far) panel('wheel');
+      } else if (grab.wheel && !far) panel('build:wheel');
       else if (grab.pile !== undefined && !far) {
         const kind = W.piles[grab.pile]?.k,
           v = W.take(grab.pile);
@@ -2145,10 +2485,12 @@
       }
     }
     if (done.length) (past.push(done), past.length > 30 && past.shift(), W.water());
+    if (grab.drew) again(hand);
     grab = null;
     tray();
     hud();
     keep();
+    ask();
   };
   canvas.addEventListener('pointerup', up);
   canvas.addEventListener('pointercancel', up);
@@ -2170,18 +2512,18 @@
       if (W.level < 2) note('The lever comes with the wheel at level 2.');
       else if (W.hooked()) note('The hook is on: ripe things fall one by one. Tap the wheel to take it off.');
       else pull();
-    } else if (t.k === 'coop') panel('house');
+    } else if (t.k === 'coop') panel('build:house');
     else if (['churn', 'jar', 'soap', 'loom'].includes(t.k)) {
       const r = W.gather(t);
       if (r.sold) pop(r.sold);
-      else if (r.posted) (tok(t.c), note('Into the post crates.'));
+      else if (r.posted) (tok(t.c), note(r.posted === 'post' ? 'Into the post crates.' : 'Onto the stall.'));
       else note(t.inside.length ? 'Ready in the morning.' : { churn: 'Eggs and milk go in, by themselves.', jar: 'Let a gutter end here: radish, potato, or fig become jam overnight.', soap: 'Slime from the snail goes in.', loom: 'Wool from the rabbit goes in.' }[t.k]);
     } else if (t.k === 'post') note(t.inside.length ? `${t.inside.length} inside. Full crates of four leave in the morning; a lit sign pays more.` : 'End a gutter here. Four make a crate; the post boat takes it in the morning.');
-    else if (t.k === 'stall') note(t.inside.length ? 'Somebody will come by and buy.' : 'Let a gutter end here. People pass and buy, a little dearer.');
+    else if (t.k === 'stall') panel('build:stall');
     else if (t.k === 'hut') {
       const v = W.sell(t);
       if (v) pop(v);
-      else panel('hut');
+      else panel('build:hut');
     } else if (t.k === 'gutter') note(W.solve().fed.has(t.s + ',' + t.c) ? 'Water runs away from the barrel.' : 'The water does not reach this one.');
     else if (t.k === 'chain') note('It lifts when the lever is pulled.');
     else if (t.k === 'tree') note('Figs fall all day, into the gutter below.');
@@ -2192,9 +2534,11 @@
     if (!W.lever()) note('Nothing is ready to fall yet.');
   }
   $('lever').onclick = () => {
-    if (W.raft === 'wreck') {
+    if (main === 'haul') haul();
+    else if (main === 'sleep') night();
+    else if (main === 'raft') {
       W.raft = 'tobi';
-      note('Tobi will work tonight. Tap the sun to sleep.');
+      note('Tobi will work tonight. Sleep, and look in the morning.');
     } else pull();
     hud();
     keep();
@@ -2249,9 +2593,15 @@
   /* ---------- time ---------- */
   function night() {
     clock = 0;
+    const work = W.raft === 'tobi' || (W.order && !W.order.done);
+    if (work) drop(); // what he has built stays built
     W.dawn();
     hear();
-    tone(pitch(3), 0.5, 0.05);
+    if (work) {
+      dark = calm ? 0.6 : 1.7;
+      for (const t of [0.05, 0.27, 0.49, 0.85, 1.07]) tone(210, 0.07, 0.13, 'square', t);
+    }
+    tone(pitch(3), 0.5, 0.05, 'sine', work ? 1.4 : 0);
     hud();
     keep();
   }
@@ -2267,6 +2617,8 @@
     } catch {}
   };
   function reset() {
+    tobi = fallen = site = asking = ordered = visitor = null;
+    dark = 0;
     W.load(FLOW.make().save());
     W.night = W.hold = false;
     past.length = 0;
@@ -2372,7 +2724,8 @@
     drops = drops.filter(d => d.t > 0);
     for (const w of words) ((w.t -= dt), (w.y -= 18 * dt));
     words = words.filter(w => w.t > 0);
-    flash = Math.max(0, flash - dt * 1.4);
+    if (dark > 0) dark = Math.max(0, dark - dt);
+    else flash = Math.max(0, flash - dt * 1.4);
     if (now > noted) $('note').style.opacity = 0;
     paint(dt);
     requestAnimationFrame(frame);

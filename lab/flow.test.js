@@ -139,12 +139,89 @@ for (const { id, steps } of F.RAFTS) {
   const earns = when => F.RAFTS.filter(r => r.when === when).map(r => F.income(r.id));
   check('the end of the game earns more than its middle', Math.min(...earns('Late')) > Math.max(...earns('Middle')), JSON.stringify([earns('Early'), earns('Middle'), earns('Late')]));
 }
+/* T: Tobi. Ordered today, built tonight, uncovered tomorrow; one job at a time; called off only before the night */
+{
+  const w = F.make();
+  Object.assign(w, { raft: 'whole', day: 8, coins: 2000, mats: { w: 8, k: 3 } });
+  check('T1 material is missing', w.ask('wheel').lack?.join() === 'k,1' && !w.order && w.coins === 2000);
+  w.mats.k = 4;
+  check('T2 ordered', w.ask('wheel').order && w.coins === 1700 && !w.mats.w && !w.mats.k && w.level === 0);
+  check('T3 one job', /one job/.test(w.ask('wheel').no));
+  check('T4 called off', w.cancel() && w.coins === 2000 && w.mats.w === 8 && w.mats.k === 4 && !w.order);
+  w.ask('wheel');
+  const kept = F.make();
+  kept.load(w.save());
+  check('T5 kept', kept.order.k === 'wheel');
+  w.dawn();
+  check('T6 under the tarp', w.order.done && w.level === 0 && !w.cancel() && /tarp/.test(w.ask('wheel').no));
+  w.dawn();
+  check('T7 the tarp waits', w.order.done && w.level === 0);
+  w.unveil();
+  check('T8 uncovered', w.level === 1 && !w.order && w.gift.tank === 1 && w.gift.gutter === 3);
+  const coins = w.coins,
+    t = w.place('tank', 5, 0).t;
+  check('T9 the barrel came with it', w.coins === coins && !w.gift.tank);
+  w.remove(t);
+  check('T10 and goes back', w.coins === coins && w.gift.tank === 1);
+  Object.assign(w, { day: 10, mats: { w: 6 } });
+  check('T11 the coop wants a place', w.ask('house').no && w.ask('house', 24).no && w.ask('house', 8).order.c === 8);
+  check('T12 the place is kept free', /Tobi/.test(w.place('crate', 10, 0).no) && !w.place('crate', 14, 0).no);
+  w.dawn();
+  check('T13 no coop under the tarp', !w.coop());
+  w.unveil();
+  check('T14 the coop stands', w.coop().c === 8 && w.house === 1 && !!w.remove(w.coop()).no);
+}
+/* every step of every building can be bought, in order, and ends */
+{
+  const w = F.make();
+  Object.assign(w, { raft: 'whole', open: true, free: true });
+  const at = { house: 0, stall: 8, hut: 12 };
+  let n = 0;
+  for (const k of ['wheel', 'house', 'stall', 'hut'])
+    while (w.next(k)) {
+      const q = w.ask(k, at[k]);
+      if (q.no) throw new Error(k + ': ' + q.no);
+      w.dawn();
+      w.unveil();
+      n++;
+    }
+  check('T15 all steps', n === 20 && w.level === 5 && w.house === 5 && w.shop === 5 && w.crates() === 4, n);
+}
+/* S: the stall. Three goods on a table, six under a roof; what is ordered pays more; the keeper sells at night */
+{
+  const w = raft(2, []);
+  w.day = 30;
+  const t = w.place('stall', 22, 0).t,
+    put = (...l) => (t.inside = l.map(k => ({ k, v: 100 })));
+  check('S1', w.shop === 1 && w.want === null);
+  put('jam', 'soup');
+  check('S2', w.customer() === 115);
+  w.shop = 2;
+  w.want = 'soup';
+  put('jam', 'soup', 'soup');
+  check('S3 the order goes first', w.customer() === 150 && w.want === null && w.customer() === 115);
+  w.shop = 3;
+  w.want = 'soup';
+  put('soup', 'soup');
+  check('S4 the taste of the harbour', w.customer() === 133 && w.customer() === 133);
+  put('jam');
+  w.dawn();
+  check('S5', t.inside.length === 1);
+  w.shop = 4;
+  w.dawn();
+  check('S6 the keeper', !t.inside.length);
+  const old = w.save();
+  delete old.shop;
+  w.load(old);
+  check('S7 an old save', w.shop === 2);
+}
+
 /* money: buying and removing gives everything back; with coins that never run out nothing is paid or paid back */
 {
   const w = F.make();
   w.raft = 'whole';
   const t = w.place('radish', 3, 0).t;
-  check('buy', w.coins === 480);
+  check('buy', w.coins === 420);
   w.remove(t);
   check('refund', w.coins === 500);
   w.free = true;
