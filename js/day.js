@@ -995,7 +995,7 @@ const DAY = (() => {
     const L = everyBed().filter(b => ripe(b) && b.g == null);
     if (!L.length) return [];
     for (const b of L) if (Math.random() < MOONLIT * (host.beacon.on('grower') ? 2 : 1)) b.m = 1;
-    for (let i = host.beacon.on('grower') ? 2 : 1; L.filter(b => b.m).length < Math.min(i, L.length); )
+    for (let i = host.beacon.on('grower') ? 2 : 1; L.filter(b => b.m).length < Math.min(i, L.length);)
       L[(Math.random() * L.length) | 0].m = 1; // there is always one, for a Grower two
     return [['dew', `The moon was ${state.n % 7 ? 'bright' : 'full'}, and something in the beds still shines`]];
   }
@@ -1087,7 +1087,7 @@ const DAY = (() => {
       host.fade(() => dawn(true));
     }
     if (tarp > 0) tarp = Math.max(0, tarp - dt / 0.9);
-    for (let i = drift.length; i--; ) {
+    for (let i = drift.length; i--;) {
       const o = drift[i];
       if (!o.st || !host.stillness()) o.t += dt;
       if (!o.st || o.t < 0) continue;

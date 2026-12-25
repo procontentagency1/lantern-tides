@@ -260,6 +260,7 @@ Look at such a picture small and large, and ask what it looks like to someone wh
 
 - **One picture, one box.** A part is painted around the place it is hung: room fronts and roofs count from the upper left corner of the wall, vines from the corner they grow on. A plant that is cut off by its box looks cut: make the box larger.
 - **Door leaves and window glass must match `ROOMS`** (`leaf`, `panes` in `js/data.js`): the game cuts the door out of the front, and lays the real room behind the glass.
+- **What moves is a picture of its own.** The mailbox is `mail`, `mail_flag` (it turns round 0, 0), `mail_door`, and `mail_letter`; the chest is `salebox_lid`, `salebox_in`, `salebox`, and `salebox_shut`, from back to front. The goods in it are the icons of the bag.
 - **Glass is a hole** with reflections on it. Nothing may be painted there that belongs to the room.
 - **Lanterns are painted unlit.** The light map lights them at night.
 - **The hull grows in the middle.** `hull_section` cuts one more length out of the painted hull and blends its end, so that any number join. Portholes stand 82.5 units apart, half a section.

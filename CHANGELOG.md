@@ -4,6 +4,10 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **A chest one can read.** The crate at the stern is a painted market chest now. It is shut when empty, opens as you come near, and shows what lies in it, so you see from anywhere aboard that something waits for Penny. A red mailbox stands beside it.
+- **The boat stands out.** While you are aboard, the town behind it is a little paler; ashore its colours come back. Fewer flowers at the stern, and none before a door, a window, or a lamp.
+- **Grandpa’s old rod** leans on the free side of the chest, where it can be seen.
+
 - **Going ashore is easy to press.** The gangplank is nearly twice as long, with white posts and yellow knobs, and what it answers to is never narrower than a thumb. The whole wheel beside it is the helm's: reaching for the helm no longer lands him on the quay.
 - **The market likes its greens fresh too.** Twelve of one thing from the garden a day go at the full price, the rest at half; the price label says how many are left today. Mixing what you grow now pays.
 - **A Puffhen house costs 250 and six wood** (was 500), so with Mira’s hundred the hen comes within the first two weeks.
