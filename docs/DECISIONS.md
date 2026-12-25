@@ -52,6 +52,7 @@ Ardy: *"audit sistem misi dan storyline lalu update buat jadi lebih baik dan leb
 | **Kakek menebang untuk dua musim dingin karena akhirnya mau menemui kalian** | Baris itu sudah ada di game live tanpa arti |
 | **Dua puluh kenangan Kakek ditulis,** satu tiap halaman suar | Dijanjikan [DESIGN.md](DESIGN.md) 8, baru tiga yang ada |
 | **Dua belas kisah orang dibagi dua musim** | Satu kisah berjalan sekaligus dan mulai minggu kedua: dua belas tidak muat di satu musim |
+| **Kisah pertama Tobi dan Salma maju dari F4 ke tahap C** (C6e di [ROADMAP.md](ROADMAP.md)) | Ardy, 25 Desember 2026: "Setuju semua". Musim semi pertama dinilai bersama kisah warganya |
 | **Halaman Questions tiga baris** | Pemain HP bermain sepuluh menit dan lupa. Halamannya sudah ada, bentuknya dirapikan |
 
 ## 25 Desember 2026: hari hanya mengundang

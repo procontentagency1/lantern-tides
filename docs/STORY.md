@@ -273,8 +273,8 @@ Dalam game semuanya bahasa Inggris, paling panjang 90 huruf sebaris, dan perasaa
 
 | Tahap | Bagian cerita |
 |---|---|
-| **C** | Babak 1: kematian Kakek disebut dengan tenang, kartu dari Ibu, kursi kedua, tangki Pell, rencana biru dengan dua lipatan, teluk Hush dengan jejak basah (C6), dan halaman **Questions** dengan tiga utas (C6d). **Dinilai Ardy bersama musim semi pertama** |
-| **E, F** | Pensil merah Tobi mengikuti bangunanmu. Petunjuk Vale dan Percy. Dua belas kisah orang ([SYSTEMS.md](SYSTEMS.md) 3) |
+| **C** | Babak 1: kematian Kakek disebut dengan tenang, kartu dari Ibu, kursi kedua, tangki Pell, rencana biru dengan dua lipatan, teluk Hush dengan jejak basah (C6), dan halaman **Questions** dengan tiga utas (C6d). Kisah pertama Tobi dan Salma (C6e). **Dinilai Ardy bersama musim semi pertama** |
+| **E, F** | Pensil merah Tobi mengikuti bangunanmu. Petunjuk Vale dan Percy. Sepuluh kisah orang sisanya ([SYSTEMS.md](SYSTEMS.md) 3) |
 | **G** | Babak 2 |
 | **I** | Babak 3 |
 | **J** | Babak 4 dan 5 |

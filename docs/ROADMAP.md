@@ -112,6 +112,7 @@ Mengikuti kalender di [BACKBONE.md](BACKBONE.md) 2, hari demi hari.
 | C6b | **Panggung dermaga**, proyek kota pertama: warga memintanya sesudah suar menyala, dibayar bahan, dan besoknya ada malam musik | [ECONOMY.md](ECONOMY.md) 5 | Ardy berkata kotanya berubah, tanpa diberi tahu |
 | C6c | **Halaman kelima suar terlihat di Logbook** dan boleh diisi lebih awal. Logbook selalu menawarkan **tiga yang bisa dikejar**: rumah, suar, dan warga atau petualangan | [DESIGN.md](DESIGN.md) 8, "Logbook Wren" | Ardy menyimpan sesuatu untuk halaman yang jauh |
 | C6d | **Cerita yang tidak hilang:** halaman Questions dengan tiga baris (house, sea, family), jejak basah di Hush, dan kenangan Kakek di halaman The Galley. Surat bersambung di papan, dua rangkaian | [SYSTEMS.md](SYSTEMS.md) 3, [STORY.md](STORY.md) 5b dan 5c | Sesudah dua hari tidak bermain, Ardy tahu ceritanya sampai mana dengan satu ketukan |
+| C6e | **Dua kisah orang pertama:** Rusty Knows (Tobi) dan A Taste From Home (Salma), dengan benangnya ke cerita utama. Maju dari F4, disetujui Ardy 25 Desember 2026 | [SYSTEMS.md](SYSTEMS.md) 3 | Ardy bertanya sendiri siapa pemilik resep sup itu |
 | C7 | **Rumah teh Rosa** bisa dimasuki, malam teh, empat bahan liar, tujuh masakan | [FOOD.md](FOOD.md) | Ia duduk lebih dari satu menit tanpa disuruh |
 | C8 | **Contoh dapur, hanya di sandbox:** kelima tingkatnya dari luar, dari pudar tetapi indah sampai istimewa, dengan tiga pilihan di tiap slot. Belum masuk game biasa, supaya satu ruangan tidak pudar sendirian di antara yang lain | [CUSTOMIZE.md](CUSTOMIZE.md) 8b | Gambarnya bisa diurutkan tanpa label, dan Ardy tetap menyebut tingkat 1 indah |
 | C9 | **Musik pertama:** beberapa contoh pendek dulu, Ardy yang memilih, lalu lagu untuk siang, malam, dan berlayar. Lagu Wayfin untuk cerita menyusul dari tema yang sama | [LESSONS.md](LESSONS.md) 1 | Ardy tidak mematikan suaranya |
@@ -152,7 +153,7 @@ Perubahan harga dari E6 kita putuskan dengan hitungannya, lalu laporkan.
 | F1 | Kartu orang dengan keinginan musim ini, kegiatan bersama sekali seminggu | [PEOPLE.md](PEOPLE.md) 8, P3 dan P6 | Ia mengajak seseorang memancing tanpa disuruh |
 | F2 | Kalimat bersyarat gelombang pertama untuk delapan orang pelabuhan dan empat orang Breakwater: sepuluh contoh dinilai Ardy dulu | [PEOPLE.md](PEOPLE.md) 3 dan 8 | Nama ditutup, tetap ketahuan siapa yang bicara |
 | F3 | Adegan hati ke-4 dan ke-6, kabar yang menyebar, ulang tahun | [PEOPLE.md](PEOPLE.md) 2 | Ada kalimat yang diingat sesudah game ditutup |
-| F4 | Dua belas impian (ditawarkan mulai hari 23), kisah orang pertama | [VARIETY.md](VARIETY.md) 11e–f | Pemain bisa menyebut impiannya |
+| F4 | Dua belas impian (ditawarkan mulai hari 23), sepuluh kisah orang berikutnya (dua yang pertama di C6e) | [VARIETY.md](VARIETY.md) 11e–f | Pemain bisa menyebut impiannya |
 
 ### Tahap G. Musim panas: Fernwick dan menyelam · L
 
@@ -230,7 +231,6 @@ Isi The Deep kita putuskan lalu laporkan.
 - **Menulis kalimat:** tiap tahap yang membawa orang baru juga membawa kalimat mereka, mengikuti [PEOPLE.md](PEOPLE.md) 7.
 - **Menghias:** satu gelombang isi tiap tahap sesudah E ([CUSTOMIZE.md](CUSTOMIZE.md) 11).
 - **Cerita utama:** satu babak tiap wilayah, jadwalnya di [STORY.md](STORY.md) 9.
-- 🟡 **Usul, menunggu Ardy:** dua kisah orang (Rusty Knows dan A Taste From Home) maju dari F4 ke tahap C, supaya musim semi pertama yang dinilai Ardy sudah punya kisah warga. Biayanya: tahap C bertambah satu rilis.
 - **Halaman suar:** halaman suar tiap wilayah ditulis bersama wilayahnya ([DESIGN.md](DESIGN.md) 8, Logbook).
 - **Ekonomi diperiksa ulang** tiap kali barang atau bangunan baru masuk.
 - **Paling banyak satu hal besar baru tiap dua hari bermain**, dan paling banyak empat orang baru seminggu ([RULES.md](RULES.md) B8, I8).
