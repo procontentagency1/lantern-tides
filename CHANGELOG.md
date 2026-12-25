@@ -4,6 +4,7 @@ Newest first. Add an entry in the same commit as the change: what the player not
 
 ## Unreleased
 
+- **Going ashore is easy to press.** The gangplank is nearly twice as long, with white posts and yellow knobs, and what it answers to is never narrower than a thumb. The whole wheel beside it is the helm's: reaching for the helm no longer lands him on the quay.
 - **The market likes its greens fresh too.** Twelve of one thing from the garden a day go at the full price, the rest at half; the price label says how many are left today. Mixing what you grow now pays.
 - **A Puffhen house costs 250 and six wood** (was 500), so with Mira’s hundred the hen comes within the first two weeks.
 - **Cook and Grower moved to the middle.** A Cook fills one more bowl for the first dish of a day (was two). A Grower’s beds shine twice a week, not only under the full moon.

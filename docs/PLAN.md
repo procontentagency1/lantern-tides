@@ -1263,7 +1263,7 @@ Setelah 2a++, sebelum 2b. Pemain hampir tidak melihat bedanya.
 | **Dokumen** | Lembar rilis yang selesai dipindah ke arsip, PLAN hanya berisi yang aktif |
 | **Hemat baterai** | Pilihan di Settings, misalnya 30 gambar per detik. Hanya pemain yang memilih, tidak pernah turun sendiri |
 
-### A5. Turun ke darat yang gampang 🔨
+### A5. Turun ke darat yang gampang ✅ dibangun
 
 *(Ardy, 25 Desember 2026: "tangga offshore ... terlalu mepet dan kurang besar jadi kadang dipencet aga susah". Ini memperbaiki yang tidak enak dimainkan, jadi masuk tahap A. Rilis sendiri, diperiksa sendiri.)*
 
@@ -1288,6 +1288,8 @@ Setelah 2a++, sebelum 2b. Pemain hampir tidak melihat bedanya.
 | T4 | Semua pelabuhan, juga dermaga pendek | Titian mendarat di atas dermaga, tokoh berdiri di darat |
 | T5 | Berjalan dengan tombol sampai ujung titian | Turun, seperti sekarang |
 | T6 | Simpanan lama dibuka saat kapal merapat | Tidak ada yang bergeser atau tersangkut |
+
+**Dibangun 25 Desember 2026:** `tests/gangplank.test.js` (T1 sampai T3 dan T6) dan `tests/ashore.test.js` (T4, T5). Jarak kapal boleh merapat sengaja tidak diubah, supaya kapal di simpanan lama tidak bergeser; hanya titiannya yang menjulur lebih jauh ke dermaga. Gambarnya dari pemeriksa (`gangplank.webp`), bukan cat ulang pembangun.
 
 Bahan contohnya ada di patch yang sama dengan A4. Di contoh, titian baru sudah dicoba dengan satu ketukan dan bekerja; pembagian dengan kemudi **belum** dibuat.
 

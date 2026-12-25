@@ -145,7 +145,10 @@ function tapAt(cx, cy) {
   if (HEN.tap(x, y, finger) || RAFT.tap(x, y, finger)) return;
   if (!player.room && tapHouse(x, y)) return;
   if (!player.room && (WILD.tap(wx, y, finger) || AIR.tap(wx, y) || TIDE.tap(wx, y) || FISH.near(wx, y))) return;
-  const helm = Math.abs(x - helmX()) < 34 && y > DECK - 90 && y < DECK + 14;
+  /* the whole picture of the wheel is the helm's, and never less than a thumb: it grows toward the deck, not toward the plank */
+  const right = helmX() + ASHORE.WHEEL,
+    left = Math.min(helmX() - 34, right - (44 * screenW) / innerWidth / scale),
+    helm = x > left && x <= right && y > DECK - 90 && y < DECK + 14;
   if (player.st === 'helm') {
     if (helm || (Math.abs(x - player.x) < 24 && y > DECK - 115 && y < DECK)) {
       player.st = 'walk';

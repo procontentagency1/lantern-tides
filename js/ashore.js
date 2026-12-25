@@ -3,10 +3,13 @@
 'use strict';
 
 const ASHORE = (() => {
-  const LONG = 60, // how far the plank reaches beyond the boat
+  const LONG = 100, // how far the plank reaches beyond the boat
+    REACH = 60, // how near the quay the end of the boat must be; kept as it was, so that no boat at rest moves
+    WHEEL = 49, // how far right of the helm its picture goes: a finger there takes the helm, never the plank
     SEEN = 'plank'; // in DAY.state.seen: he has used one, so it need not shine any more
   let asked = 0; // shakes when someone taps the town from the deck
   const onLand = () => player.on === 'land',
+    onGlass = n => (n * screenW) / innerWidth / scale, // so many pixels of the screen, in the world's units
     seen = () => !!DAY.state.seen[SEEN];
   /* the end of the boat that lies at a quay: { side, x: where the plank begins, port, land: where it ends in the world }. The bow first, there the helm is */
   const plank = () => (docked() ? reaches(ship.x) : null);
@@ -15,9 +18,9 @@ const ASHORE = (() => {
       [1, bowX()],
       [-1, tail()],
     ]) {
-      const port = quayAt(at + x + side * (LONG - 10)),
+      const port = quayAt(at + x + side * (REACH - 10)),
         [a, b] = port ? ISLE.moorings(port) : [];
-      if (port && at + x + side * (LONG - 10) < b)
+      if (port && at + x + side * (REACH - 10) < b)
         return { side, x, port, land: clamp(at + x + side * LONG, a + 60, b - 60) };
     }
     return null;
@@ -28,8 +31,8 @@ const ASHORE = (() => {
     const q = PORTS.find(q => q.quay[0] - 240 < ship.x + bowX() && q.quay[1] + 240 > ship.x + tail());
     if (!q) return;
     const [a, b] = ISLE.moorings(q),
-      bow = b - 80 - bowX() - LONG, // farthest right with the bow still at the quay
-      stern = a + 80 - tail() + LONG,
+      bow = b - 80 - bowX() - REACH, // farthest right with the bow still at the quay
+      stern = a + 80 - tail() + REACH,
       d = Math.abs(bow - ship.x) < Math.abs(stern - ship.x) ? bow - ship.x : stern - ship.x;
     ship.x += Math.sign(d) * Math.min(Math.abs(d), 55 * dt);
   }
@@ -103,8 +106,11 @@ const ASHORE = (() => {
     const p = plank();
     if (!p) return false;
     if (onLand()) return Math.abs(wx - p.land) < 30 + slack && y > DECK - 50 && y < SHORE + 40;
-    const d = (x - p.x) * p.side;
-    return d > -4 - slack && d < LONG + 14 + slack && y > DECK - 60 && y < DECK + 40;
+    const d = (x - p.x) * p.side,
+      /* at the bow it begins past the wheel; and it is never narrower than a thumb, growing toward the town */
+      from = p.side > 0 ? helmX() + WHEEL - p.x : -4 - slack,
+      to = Math.max(LONG + 14 + slack, from + onGlass(48));
+    return d > from && d < to && y > DECK - 90 && y < DECK + 70;
   }
   /* a finger on the town while he stands on deck */
   function hint() {
@@ -141,12 +147,12 @@ const ASHORE = (() => {
     c.rotate(Math.sin(asked * 24) * asked * 0.05);
     c.drawImage(images.gangplank, x0, y0, images.gangplank.width / BOAT_ART.k, images.gangplank.height / BOAT_ART.k);
     c.restore();
-    if (!seen()) DAY.glint(c, p.x + p.side * 42, DECK - 12, time);
+    if (!seen()) DAY.glint(c, p.x + p.side * 62, DECK - 16, time);
   }
   /* until he has gone ashore once, and whenever someone taps the town from the deck, the plank says what it is for. On the first morning it keeps quiet */
   function sign() {
     const p = !onLand() && !player.room && (asked > 0 || (!seen() && DAY.state.seen.harvest)) && plank();
-    return p && [ship.x + p.x + p.side * 44, DECK - 62, '', 'Go ashore'];
+    return p && [ship.x + p.x + p.side * 64, DECK - 78, '', 'Go ashore'];
   }
   function landingBox() {
     const p = onLand() && plank(),
@@ -158,5 +164,5 @@ const ASHORE = (() => {
       [x0, y0] = at('landing');
     if (p) c.drawImage(images.landing, p.land + x0, DECK + y0, images.landing.width / BOAT_ART.k, images.landing.height / BOAT_ART.k); // prettier-ignore
   }
-  return { LONG, through, plank, reaches, leave, home, goAshore, goAboard, option, hit, hint, update, box, draw, sign, landingBox, drawLanding, busy: () => asked > 0 || !seen() }; // prettier-ignore
+  return { LONG, WHEEL, through, plank, reaches, leave, home, goAshore, goAboard, option, hit, hint, update, box, draw, sign, landingBox, drawLanding, busy: () => asked > 0 || !seen() }; // prettier-ignore
 })();
