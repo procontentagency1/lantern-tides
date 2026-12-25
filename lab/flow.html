@@ -784,6 +784,37 @@
       .rafts b {
         font-size: 14px;
       }
+      .orders {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+        margin: 8px 0;
+      }
+      #card .orders button {
+        display: grid;
+        gap: 4px;
+        padding: 7px 8px;
+        text-align: left;
+        font-size: 13px;
+        align-content: start;
+      }
+      .orders .want,
+      .orders .pay {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2px 3px;
+        font-weight: 700;
+      }
+      #card .orders .want i {
+        flex-basis: 60%;
+        font: 11.5px Georgia, serif;
+        letter-spacing: 0;
+      }
+      .orders canvas {
+        width: 24px;
+        height: 24px;
+      }
       .plans {
         display: grid;
         grid-template-columns: repeat(3, 1fr);

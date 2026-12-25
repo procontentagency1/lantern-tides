@@ -1391,7 +1391,7 @@ for (const { id, steps } of F.RAFTS) {
   w.makeWhole();
   Object.assign(w, { bag: {}, day: 100, coins: 0 });
   check('Nc no one asks before he has a harvest', !w.smallOrder());
-  w.stats.picked = 1;
+  w.stats.picked = 8;
   w.free = w.open = true;
   if (!w.count('radish')) w.place('radish', 5, 0);
   w.free = w.open = false;

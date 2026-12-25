@@ -921,7 +921,7 @@ const FLOW = (() => {
     }
     /* somebody asks for two things, once a day, as soon as he has picked something of his own */
     function smallOrder() {
-      if (W.small || W.trip || W.stage || W.raft !== 'whole' || W.brought === W.day || !W.stats.picked) return null;
+      if (W.small || W.trip || W.stage || W.raft !== 'whole' || W.brought === W.day || count('boom') || !(W.stats.picked >= 8)) return null;
       const can = makes().filter(k => k in VALUE);
       return can.length ? (W.small = think(can, 2, 0)) : null;
     }
@@ -956,13 +956,13 @@ const FLOW = (() => {
       for (const o of load) {
         sum += o.pay;
         if (o.mat) W.mats[o.mat] = (W.mats[o.mat] || 0) + 1;
-        practice('boom', o.by === 'hand' ? 'hand' : 'used');
       }
       earn('order', sum);
       W.stats.brought = (W.stats.brought || 0) + load.length;
       for (const t of W.things) if (t.k === 'boom' && !t.order && !t.offers?.length) offers(t);
       const res = { e: 'moored', sum, load };
       say(res);
+      for (const o of load) practice('boom', o.by === 'hand' ? 'hand' : 'used'); // and now Tobi may have an idea
       return res;
     }
     /* work asks for strength; false: he is too tired */
@@ -1758,7 +1758,7 @@ const FLOW = (() => {
       if (s.shop === undefined) W.shop = count('stall') ? 2 : 0; // kept before the stall had levels
       W.events = [];
     };
-    return Object.assign(W, { craftOf: craft, room, standing, pass, swims, liftNet, lifts, scoop, tip, servable, caller, serve, dine, light, makes, offers, doable, pickOrder, dropOrder, lacking, size, full, smallOrder, carries, depart, voyage, crop, feed, spread, takeSacks, strews, rest, gaps, fits, give, stow, unstow, worth, eat, wanted, next, unplaced, lacks, ask, cancel, unveil, drip, below, chainOut, gather, lit, limit, open4, crates, lock, first, links, ways, waits, takeOut, unshelve, lumps, loose, clear, makeWhole, pet, upgradeHouse, collect, findEgg, customer, empty, coop, at, boards, count, why, place, remove, restore, shelve, layoutNo, keepLayout, nameLayout, useLayout, move, solve, water, roll, drops, ripe, lever, waiting, hooked, dawn, fruit, sell, take, tend, upgrade, buyPart, power, save, load });
+    return Object.assign(W, { craftOf: craft, room, standing, pass, swims, liftNet, lifts, scoop, tip, servable, caller, serve, dine, light, makes, falls, offers, doable, pickOrder, dropOrder, lacking, size, full, smallOrder, carries, depart, voyage, crop, feed, spread, takeSacks, strews, rest, gaps, fits, give, stow, unstow, worth, eat, wanted, next, unplaced, lacks, ask, cancel, unveil, drip, below, chainOut, gather, lit, limit, open4, crates, lock, first, links, ways, waits, takeOut, unshelve, lumps, loose, clear, makeWhole, pet, upgradeHouse, collect, findEgg, customer, empty, coop, at, boards, count, why, place, remove, restore, shelve, layoutNo, keepLayout, nameLayout, useLayout, move, solve, water, roll, drops, ripe, lever, waiting, hooked, dawn, fruit, sell, take, tend, upgrade, buyPart, power, save, load });
   }
 
   /* ---------- ready rafts, to see it run: [kind, column, floor, how many in a row] ---------- */
@@ -1846,7 +1846,8 @@ const FLOW = (() => {
       line: 'Two booms, and three towns that ask for things.',
       steps: ['Tap a boom. Three orders: pick one that this raft can fill. Its picture goes up on the flag.', 'Pull the lever. The boom takes only what was ordered, and all the rest rolls on to the pot and the crate.', 'When it is full, sail it over. An order pays more than half as much again, and brings glass, copper, or stone home.'],
       list: [
-        ...row('boards', 2, 1, 4), ['tank', 2, 1], ...row('gutter', 4, 1, 11), ...row('wheat', 4, 1, 3), ...row('sunflower', 7, 1, 3), ...row('potato', 10, 1, 5),
+        ...row('boards', 2, 1, 4), ['tank', 2, 1], ...row('gutter', 4, 1, 11), ...row('wheat', 4, 1, 3), ...row('potato', 7, 1, 8),
+        ['clam', 4, 0], ['chain', 5, 0], ['clam', 6, 0], ['chain', 7, 0], ['clam', 8, 0],
         ...row('gutter', 3, 0, 13), ['mill', 16, 0], ...row('gutter', 17, 0, 5), ...row('potato', 3, 0, 12), ['boom', 17, 0], ['boom', 20, 0], ['pot', 22, 0], ['crate', 23, 0],
       ],
       hint: 'Tap a boom and pick an order.',
