@@ -120,6 +120,10 @@
         font-size: 12px;
         line-height: 1.15;
       }
+      .play #tip {
+        font-size: 11.5px;
+        line-height: 1.1;
+      }
       #lever {
         position: absolute;
         right: 8px;
@@ -129,6 +133,283 @@
         padding: 0 16px;
         background: #ffd257;
         box-shadow: 0 3px 0 #5b3517;
+      }
+      /* the round signs of the game (style.css) */
+      .sg {
+        --z: 30px;
+        display: block;
+        flex: none;
+        width: var(--z);
+        height: var(--z);
+        background: url(../img/signs.webp) calc(var(--z) * -1 * var(--n)) 0 / calc(var(--z) * 29) var(--z) no-repeat;
+      }
+      .disc {
+        position: relative;
+        width: 52px;
+        height: 52px;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        border: 0;
+        background: url(../img/ui_disc.webp) center / 100% 100% no-repeat;
+        filter: drop-shadow(0 2px 2px #0b1f3a55);
+      }
+      .disc b {
+        position: absolute;
+        left: 50%;
+        bottom: -5px;
+        translate: -50% 0;
+        padding: 1px 8px 2px;
+        border: 1.5px solid #5b3517;
+        border-radius: 8px;
+        background: #3c8280;
+        color: #fff8e4;
+        font-size: 12px;
+        line-height: 1.1;
+      }
+      .disc b:empty {
+        display: none;
+      }
+      #build.ready b {
+        background: #58ab48;
+      }
+      #round {
+        position: absolute;
+        right: 8px;
+        top: 6px;
+        display: flex;
+        gap: 8px;
+      }
+      #zoom {
+        position: absolute;
+        right: 10px;
+        top: 74px;
+        display: grid;
+        gap: 6px;
+      }
+      #zoom button {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border-radius: 22px;
+        font-size: 24px;
+        line-height: 1;
+        opacity: 0.9;
+      }
+      #zoom button:disabled {
+        opacity: 0.4;
+      }
+      #cup {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      #cup .sg {
+        --z: 24px;
+      }
+      .bar {
+        display: block;
+        width: 46px;
+        height: 10px;
+        border-radius: 5px;
+        background: #cfae76;
+        box-shadow: inset 0 0 0 1.5px #5b3517;
+        overflow: hidden;
+        text-decoration: none;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        border-radius: 5px;
+        background: linear-gradient(#a6cf62, #6da043);
+        box-shadow: inset 0 0 0 1.5px #5b3517;
+        transition: width 0.3s;
+      }
+      .low .bar i {
+        background: linear-gradient(#e08a68, #b9574e);
+      }
+      /* two ways to look at the raft. While he plays the screen is quiet; while he builds, the drawer and its tools are there and the day stands still */
+      .play #sea {
+        right: 0;
+        bottom: 0;
+      }
+      .play #bar,
+      .play #side,
+      .stage #coins,
+      .stage #day,
+      .building #round,
+      .building #cup {
+        display: none;
+      }
+      .play #hud {
+        right: 190px;
+      }
+      .building #zoom {
+        top: 58px;
+        right: 6px;
+      }
+      .play #lever {
+        bottom: 14px;
+        right: 14px;
+      }
+      .play .pan {
+        top: auto;
+        bottom: 12px;
+        width: 54px;
+      }
+      .play #left {
+        left: 10px;
+      }
+      .play #right {
+        left: 74px;
+        right: auto;
+      }
+      .play #note {
+        left: 136px;
+        right: 200px;
+        bottom: 14px;
+      }
+      .play .pan {
+        opacity: 0.85;
+      }
+      .building .pan {
+        display: none;
+      }
+      #build.no {
+        opacity: 0.55;
+      }
+      /* here is what the tip speaks of */
+      .here {
+        animation: here 1.1s ease-in-out infinite;
+      }
+      @keyframes here {
+        50% {
+          filter: drop-shadow(0 0 9px #ffd257) brightness(1.12);
+          scale: 1.07;
+        }
+      }
+      #bag {
+        animation: nod 0.35s ease-out;
+      }
+      @keyframes nod {
+        40% {
+          scale: 1.18;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .here,
+        #bag {
+          animation: none;
+          filter: drop-shadow(0 0 9px #ffd257);
+        }
+      }
+      /* what fits here, or what can be done with this */
+      #pick {
+        display: none;
+        position: absolute;
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        width: fit-content;
+        max-width: calc(100% - 16px);
+        margin: auto;
+        padding: 6px 8px;
+        gap: 6px;
+        align-items: center;
+        overflow-x: auto;
+        border: 2px solid #5b3517;
+        border-radius: 12px;
+        background: #fbeed0;
+        box-shadow: 0 3px 8px #0b1f3a66;
+        touch-action: pan-x;
+      }
+      .picking #pick {
+        display: flex;
+      }
+      #pick span {
+        flex: 0 1 190px;
+        min-width: 110px;
+        font-size: 13px;
+        line-height: 1.2;
+      }
+      #pick button {
+        flex: none;
+        min-width: 58px;
+        padding: 2px 5px;
+        font-size: 11.5px;
+        line-height: 1.15;
+      }
+      #pick .word {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 3px 11px;
+        font-size: 14px;
+      }
+      #pick canvas {
+        display: block;
+        width: 38px;
+        height: 38px;
+        margin: auto;
+      }
+      #pick .go {
+        background: #8fd36b;
+      }
+      .picking #note {
+        display: none;
+      }
+      @media (max-width: 700px) {
+        .play .chip {
+          padding: 0 7px;
+          font-size: 13px;
+        }
+        .play #tip {
+          padding: 8px;
+          font-size: 11px;
+        }
+        .play #cup .bar {
+          width: 28px;
+        }
+        .play .disc {
+          width: 46px;
+          height: 46px;
+        }
+        .play #hud {
+          right: 164px;
+          gap: 4px;
+        }
+      }
+      /* what is in the bag and in the chest */
+      .goods {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+        gap: 6px;
+      }
+      #card .goods button {
+        display: grid;
+        justify-items: center;
+        gap: 1px;
+        padding: 4px;
+        font-size: 12px;
+      }
+      .goods canvas {
+        width: 34px;
+        height: 34px;
+      }
+      #card ul {
+        margin: 6px 0;
+        padding: 0;
+        list-style: none;
+      }
+      #card li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 4px 0;
+      }
+      #card li canvas {
+        flex: none;
+        width: 26px;
+        height: 26px;
       }
       .pan {
         position: absolute;
@@ -293,7 +574,7 @@
       #bar button.gift {
         background: #cdebb0;
       }
-      #done:not(:disabled) {
+      #done {
         background: #8fd36b;
       }
       /* every building has the same card: now, and what it becomes */
@@ -417,33 +698,53 @@
       }
     </style>
   </head>
-  <body>
+  <body class="play">
     <div id="sea">
       <canvas id="c" aria-label="The raft"></canvas>
       <div id="hud">
         <button class="chip" id="coins" title="Set your coins"></button>
         <button class="chip" id="day" title="Sleep until morning"></button>
+        <button class="chip" id="cup" title="Eat something"><i class="sg" style="--n: 16"></i><u class="bar"><i id="cupBar"></i></u></button>
         <button class="chip" id="tip" title="Next tip"></button>
       </div>
-      <button class="pan" id="left" aria-label="Look left">◀</button>
-      <button class="pan" id="right" aria-label="Look right">▶</button>
+      <button class="pan" id="left" aria-label="Left">◀</button>
+      <button class="pan" id="right" aria-label="Right">▶</button>
+      <div id="round">
+        <button class="disc" id="bag" aria-label="Bag" title="Bag"><i class="sg" style="--n: 0"></i><b id="bagN"></b></button>
+        <button class="disc" id="menu2" aria-label="Menu" title="Menu"><i class="sg" style="--n: 1"></i></button>
+        <button class="disc" id="build" aria-label="Build" title="Build"><i class="sg" style="--n: 4"></i><b>Build</b></button>
+      </div>
+      <div id="zoom">
+        <button id="closer" aria-label="Zoom in" title="Zoom in">+</button>
+        <button id="farther" aria-label="Zoom out" title="Zoom out">−</button>
+      </div>
       <button id="lever">Pull the lever</button>
+      <div id="pick"></div>
       <div id="note" role="status"></div>
     </div>
     <div id="bar"></div>
     <div id="side">
       <button id="up">Upgrade</button>
-      <button id="menu">Menu</button>
-      <button id="sail" aria-pressed="false">Sail</button>
-      <button id="whole" aria-pressed="false">Whole raft</button>
+      <button id="try">Try it</button>
       <button id="undo">Undo</button>
+      <button id="menu">Menu</button>
       <button id="done">Done</button>
     </div>
     <div id="panel">
       <div id="card"></div>
     </div>
+    <!-- the game's own body, cat, boxes, and sounds; flow-world.js tells them what they need to know -->
+    <script src="../js/items.js"></script>
+    <script src="../js/hero-art.js"></script>
+    <script src="../js/boat-art.js"></script>
+    <script src="../js/hero.js"></script>
+    <script src="../js/sound.js"></script>
+    <script src="flow-world.js"></script>
+    <script src="../js/cat.js"></script>
+    <script src="../js/porch.js"></script>
     <script src="flow.js"></script>
     <script src="flow-art.js"></script>
+    <script src="flow-play.js"></script>
     <script src="flow-page.js"></script>
   </body>
 </html>

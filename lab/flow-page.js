@@ -4,7 +4,7 @@
   const IMG = '../img/',
     K = FLOW.KINDS,
     CW = 46, // one column
-    DAY = 16; // seconds
+    LENGTHS = { fast: 16, short: 180, game: 720 }; // seconds a day takes; the last one is the game's
   /* rows, from the top of the upper gutter lane */
   const Y = { lane1: 0, floor1: 36, boards: 92, lane0: 100, floor0: 136, deck: 192, under: 206, water: 218, end: 286 };
   const GUT = [124, 24], // the trough of each floor's lane
@@ -12,16 +12,25 @@
     WORLD = FLOW.COLS * CW;
   const $ = id => document.getElementById(id),
     canvas = $('c'),
-    g0 = canvas.getContext('2d'),
-    calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    g0 = canvas.getContext('2d');
   let c = g0; // the brush in use (the tray cards borrow it)
   const W = FLOW.make();
+  W.bag = {}; // he plays by hand
+  const long = () => LENGTHS[pace],
+    hour = () => 6 + (clock / long()) * 20,
+    /* how far the evening has come, 0 to 1. Days of a few seconds stay bright */
+    evening = () => (W.night ? 1 : pace === 'fast' ? 0 : smooth((hour() - 17.3) / 2.6)),
+    rgb = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)),
+    tint = (day, night) => (dusk <= 0 ? day : `rgb(${rgb(day).map((v, i) => Math.round(lerp(v, rgb(night)[i], dusk)))})`);
+  let dusk = 0,
+    litAt = -99; // when the first lantern was lit
   let now = 0,
     clock = 0, // time of day
     muted = false,
     tipAt = 0,
     hand = null,
-    whole = false,
+    pace = 'short', // which of LENGTHS
+    building = false, // the drawer is open, and the day stands still
     spin = 0,
     flash = 0;
   const past = [];
@@ -74,6 +83,12 @@
     };
     pictures[n].src = f;
   }
+  /* what the game's own files draw with (flow-world.js) */
+  for (const n of ['hero', 'cat', 'items', 'mail', 'mail_flag', 'mail_door', 'mail_letter', 'salebox', 'salebox_lid', 'salebox_in', 'salebox_shut']) {
+    images[n] = new Image();
+    images[n].src = IMG + n + '.webp';
+  }
+  images.hero.onload = () => (HERO.setArt(images.hero), (images.hero.dressed = true));
   const ok = p => p.complete && p.naturalWidth;
   const ICON = { wood: 0, kelp: 1, glass: 3, log: 24, clam: 5, radish: 6, potato: 8, soup: 13, chowder: 16, coin: 17, heart: 21, egg: 53, custard: 54, dew: 55, flour: 61 };
   const INK = '#4a2814';
@@ -276,7 +291,7 @@
   function bed(t, x, y, left, right) {
     const nights = K[t.k].nights,
       going = t.s === 1 && held(t, 'f1'),
-      full = t.age >= nights || going;
+      full = (t.age >= nights && !t.bare) || going;
     if (!left && !right) shade(x + 23, y, 22);
     span('bed', x, y, left, right);
     art('soil_' + (t.wet ? 'wet' : 'dry'), x, y);
@@ -289,9 +304,18 @@
     c.translate(x + CW / 2, y - 15);
     c.rotate(wind + eager);
     c.scale(1 + b * 0.16 - eager * 0.4, 1 - b * 0.2 + eager * 0.4);
-    plant(t.k, s, 0, 0);
+    if (!t.bare || going) plant(t.k, s, 0, 0);
     c.restore();
-    if (!t.wet && !full) {
+    if (t.bare && !going) {
+      /* bare soil: a packet of what grew here waits to be sown */
+      const by = y - 38 + (calm ? 0 : Math.sin(now * 3 + t.c) * 1.6);
+      disc(x + 23, by, 9.5, '#fff6e2ee', 1.2);
+      c.save();
+      c.translate(x + 23, by + 8);
+      c.scale(0.34, 0.34);
+      plant(t.k, 3, 0, 0);
+      c.restore();
+    } else if (!t.wet && !full) {
       const by = y - 46 + (calm ? 0 : Math.sin(now * 3 + t.c) * 1.6);
       icon('dew', x + 35, by, 17);
     }
@@ -741,13 +765,6 @@
       words_(`Water wheel, ${FLOW.WHEEL[1].price} coins`, x, y - 8, 13); // one line, so that the note below never covers the price
       return;
     }
-    if (W.level >= 4) {
-      c.save();
-      c.translate(WORLD + 10, Y.deck);
-      c.scale(1, 1 + (calm ? 0 : Math.sin(now * 2.1) * 0.02));
-      art('vane', 0, 0, { z: W.sail ? 1.1 : 1 });
-      c.restore();
-    }
     if (W.level >= 5) glow(x, y, 74, '255,214,110', 0.3);
     art(W.level >= 3 ? 'wheel_copper' : 'wheel', x, y, { a: spin });
     for (let i = 0; i < W.level; i++) star(x - (W.level - 1) * 6 + i * 12, y + 54, 5, '#ffd257');
@@ -918,6 +935,7 @@
   /* each walks a little and stands a little: where it is, which way it looks, and whether it walks */
   const HOME = [0, [22, 20], [150, 22], [204, 11], [246, 13]];
   function stroll(l) {
+    if (stay.l === l && stay.t > now) return { ...stay.x, walk: 0 };
     const [m, r] = HOME[l],
       u = (now * [0, 0.09, 0.07, 0.035, 0.08][l] + l * 0.31) % 1,
       leg = u < 0.32 ? u / 0.32 : u < 0.5 ? 1 : u < 0.82 ? 1 - (u - 0.5) / 0.32 : 0;
@@ -1035,7 +1053,7 @@
     }
     for (const q of lamps) {
       const h = l > 4 ? y - 94 - Math.abs(q - 46) * 0.09 : y - 54;
-      if (W.night) lights.push([x + q, h + 4, 44]);
+      if (dusk > 0.3) lights.push([x + q, h + 4, 44]);
       glow(x + q, h, 16, '255,214,120', 0.4);
       if (ok(pictures.lamp)) c.drawImage(pictures.lamp, x + q - 5, h - 7 + (l > 4 ? 6 : 0), 10, 11.4);
     }
@@ -1063,7 +1081,7 @@
     art('soil_wet', -23, 0);
     plant('sunflower', 3, 0, -15);
     c.restore();
-    if (W.night) lights.push([x + 168, y - 36, 46], [x + 144, y - 52, 26]);
+    if (dusk > 0.3) lights.push([x + 168, y - 36, 46], [x + 144, y - 52, 26]);
     const s = W.hutName,
       l = Math.max(56, s.length * 7.4 + 14);
     box(x + 146 - l / 2, y - (roof ? 98 : 128), l, 17, '#c98f55', 4, 1.8);
@@ -1123,6 +1141,7 @@
     const b = K[k].tobi;
     if (b && W.order?.kind === k) return W.order.done ? 'tarp' : 'tonight';
     if (b && standing(b)) return b === 'hut' ? 'yours' : 'level ' + { house: W.house, stall: W.shop }[b];
+    if (W.stage) return W.gift[k] > 0 ? `${W.gift[k]} left` : 'none left';
     if (W.gift[k] > 0) return `free × ${W.gift[k]}`;
     return b ? 'by Tobi' : W.free || !K[k].price ? '' : K[k].price;
   }
@@ -1141,7 +1160,7 @@
               : '';
   /* what to do with a card, in one line */
   const HOW = {
-    gutter: 'Draw a line along the green places. Water runs away from the barrel by itself.',
+    gutter: 'Then pull its end along to make it longer. Water runs away from the barrel by itself.',
     boards: 'A second floor. What grows up there can drop into a gutter below.',
     tank: 'A barrel is two wide. Set it upstairs to water both floors.',
     chain: 'Set it beside a rope. It lifts what hangs next to it.',
@@ -1182,6 +1201,8 @@
   /* take a card in the hand: say what to do, and show the nearest place for it */
   function pick(k) {
     hand = k;
+    sel = last = null;
+    offer(null);
     hover = null;
     const own = K[k]?.tobi;
     if (own && (standing(own) || W.order?.kind === k)) return ((hand = null), tray(), panel('build:' + own));
@@ -1194,7 +1215,7 @@
         note(no[0] || 'No room for it now. Move or remove something first.');
         hand = null;
       } else {
-        note((own ? 'Where should it stand? Tap a green place. Then ask Tobi.' : 'Tap a green place, or drag the card there. ') + (HOW[k] || ''));
+        note((own ? 'Where should it stand? Tap a green place. Then ask Tobi.' : 'Tap a green place. ') + (HOW[k] || ''));
         show(list, k);
       }
     }
@@ -1204,7 +1225,7 @@
     const w = (K[k].w || 1) * CW,
       off = q => Math.max(cam.x + 30 - q.c * CW, q.c * CW + w + 30 - cam.x - cam.w, 0),
       best = [...list].sort((a, b) => off(a) - off(b))[0];
-    if (off(best) > 0) glide = best.c * CW + w / 2 - cam.w / 2;
+    if (off(best) > 0 && cam.w < WORLD) glide = best.c * CW + w / 2 - cam.w / 2;
   }
   /* pull a card up out of the tray: it comes along under the finger */
   function pullOut(b, k) {
@@ -1241,7 +1262,7 @@
         const no = lay(k, q, done);
         if (no) note(no);
         else again(k);
-        if (done.length) (past.push(done), W.water());
+        if (done.length) (past.push(done), W.water(), changed());
       }
       tray();
       hud();
@@ -1254,8 +1275,9 @@
   /* what comes in rows stays in the hand as long as there is money and room for another; the rest is put down after one */
   const ROWS = ['boards', 'gutter', 'kelp', 'clam'];
   function again(k) {
-    hand = (K[k].bed || ROWS.includes(k)) && afford(k) && spots(k).length ? k : null;
-    if (hand) note(k === 'gutter' ? 'Go on: draw along the green places. “Done” puts it down.' : 'Another one? Tap a green place. “Done” puts it down.');
+    hand = (K[k].bed || ROWS.includes(k) || W.stage) && afford(k) && spots(k).length ? k : null;
+    if (hand) note(ROWS.includes(k) || K[k].bed ? 'Tap the next place, or pull this one along to make a row. Tap its card again to let go.' : 'Another one? Tap a green place.');
+    else last = null;
   }
   /* a place was chosen for something that Tobi builds: his card opens once the finger is up */
   function ask() {
@@ -1325,7 +1347,7 @@
       line(11, 11, 33, 33, '#b8391f', 7);
       line(33, 11, 11, 33, '#b8391f', 7);
     });
-    for (const [title, list] of GROUPS) {
+    for (const [title, list] of W.stage ? [['Pieces', Object.keys(lessonOf().give)]] : GROUPS) {
       const h = document.createElement('b');
       h.textContent = title;
       el.append(h);
@@ -1338,9 +1360,6 @@
     }
     el.scrollLeft = seen ? seen.offsetLeft - el.clientWidth / 2 : was;
     reveal = null;
-    $('done').disabled = !hand;
-    $('done').style.opacity = hand ? 1 : 0.4;
-    $('done').setAttribute('aria-pressed', !!hand);
   }
 
   /* ---------- sound ---------- */
@@ -1348,7 +1367,7 @@
     guest = 0;
   const SCALE = [0, 2, 4, 7, 9];
   function tone(f, len, v, type = 'sine', after = 0) {
-    if (!ear || muted) return;
+    if (!ear || muted || document.hidden) return;
     const o = ear.createOscillator(),
       a = ear.createGain(),
       t = ear.currentTime + after;
@@ -1477,23 +1496,48 @@
   const flying = id => flights.filter(f => f.into === id).length;
 
   /* ---------- the picture ---------- */
-  const cam = { x: 12 * CW, z: 1, w: 600, h: 300, top: 0, k: 1 };
+  const cam = { x: 12 * CW, z: 1, w: 600, h: 300, top: 0, k: 1, zoom: 1, base: 1, low: 0.4, high: 0 };
+  const CLOSEST = 2.3;
+  let following = true; // the view goes with him, until a finger moves it
   const harbor = () => (cam.x = Math.max(12 * CW, WORLD + 196 - cam.w)), // the first look: the beds beside the boat, and the boat
-    clampCam = () => (cam.x = Math.max(-30, Math.min(WORLD + 330 - cam.w, cam.x)));
+    clampCam = () => {
+      const wide = WORLD + 360;
+      cam.x = cam.w >= wide ? -30 - (cam.w - wide) / 2 : Math.max(-30, Math.min(WORLD + 330 - cam.w, cam.x));
+      cam.top = cam.h > cam.high ? Y.end - cam.h + (cam.h - cam.high) * 0.45 : Math.max(Y.end - cam.high, Math.min(Y.end - cam.h, cam.top));
+    };
   function size() {
     const b = $('sea').getBoundingClientRect(),
       k = Math.min(2.5, devicePixelRatio || 1);
-    canvas.width = Math.round(b.width * k);
-    canvas.height = Math.round(b.height * k);
+    if (!b.width || !b.height) return;
+    if (canvas.width !== Math.round(b.width * k) || canvas.height !== Math.round(b.height * k)) {
+      canvas.width = Math.round(b.width * k);
+      canvas.height = Math.round(b.height * k);
+    }
     cam.k = k;
-    cam.z = whole ? Math.min(b.width / (WORLD + 210), b.height / 320) : Math.min(1.9, b.height / (b.height < 280 ? 336 : 318)); // on a low screen the signs need more sky
+    cam.base = Math.min(1.9, b.height / (b.height < 280 ? 336 : 318)); // on a low screen the signs need more sky
+    cam.low = Math.min(0.8, Math.min(b.width / (WORLD + 210), b.height / 320) / cam.base);
+    cam.zoom = clamp(cam.zoom, cam.low, CLOSEST);
+    cam.z = cam.base * cam.zoom;
     cam.w = b.width / cam.z;
     cam.h = b.height / cam.z;
-    cam.top = Y.end - cam.h;
-    if (cam.h > 340) cam.top = -((cam.h - Y.end) * 0.55);
-    if (whole) cam.x = -30 - Math.max(0, cam.w - WORLD - 210) / 2;
-    else clampCam();
+    cam.high = b.height / cam.base;
+    clampCam();
+    $('closer').disabled = cam.zoom >= CLOSEST - 0.01;
+    $('farther').disabled = cam.zoom <= cam.low + 0.01;
   }
+  /* closer or farther; what lies under (x, y) of the picture, in pixels, stays there */
+  function zoom(to, x, y) {
+    const b = canvas.getBoundingClientRect(),
+      wx = (x ?? b.width / 2) / cam.z + cam.x,
+      wy = (y ?? b.height * 0.7) / cam.z + cam.top;
+    cam.zoom = to;
+    size();
+    cam.x = wx - (x ?? b.width / 2) / cam.z;
+    cam.top = wy - (y ?? b.height * 0.7) / cam.z;
+    clampCam();
+  }
+  let zooming = null; // a button was pressed: { to }
+  const nearer = f => ((zooming = clamp((zooming ?? cam.zoom) * f, cam.low, CLOSEST)), (glide = null));
   let gone = 0;
   const mod = (a, n) => ((a % n) + n) % n;
   function clouds(n, y, w, v, i, x0) {
@@ -1539,45 +1583,51 @@
       w = cam.w,
       top = cam.top,
       sky = c.createLinearGradient(0, top, 0, Y.water),
-      dark = W.night;
-    sky.addColorStop(0, dark ? '#13234a' : '#3c9fe0');
-    sky.addColorStop(0.6, dark ? '#2f4a7c' : '#93d3ee');
-    sky.addColorStop(1, dark ? '#4a6796' : '#e6f3df');
+      dark = dusk;
+    sky.addColorStop(0, tint('#3c9fe0', '#13234a'));
+    sky.addColorStop(0.6, tint('#93d3ee', '#2f4a7c'));
+    sky.addColorStop(1, tint('#e6f3df', '#4a6796'));
     c.fillStyle = sky;
     c.fillRect(l, top, w, cam.h);
-    if (dark) {
+    if (dark > 0) {
       for (let i = 0; i < 46; i++) {
-        c.globalAlpha = 0.45 + (calm ? 0 : Math.sin(now * 1.7 + i * 2.3) * 0.35);
+        c.globalAlpha = dark * (0.45 + (calm ? 0 : Math.sin(now * 1.7 + i * 2.3) * 0.35));
         disc(l + mod(i * 137.5 - l * 0.03, w), top + ((i * 61) % 120), i % 5 ? 0.8 : 1.4, '#fff6d8');
       }
-      c.globalAlpha = 1;
+      c.globalAlpha = dark;
       glow(l + w * 0.66, top + 60, 90, '214,232,255', 0.5);
       if (ok(pictures.moon)) c.drawImage(pictures.moon, l + w * 0.66 - 22, top + 38, 44, 44);
-    } else glow(l + w * 0.8, top + 24, 190, '255,246,205', 0.62);
-    c.globalAlpha = dark ? 0.25 : 1;
-    strip('cl8', 150, 96, 0.05, dark ? 0.2 : 0.85);
-    c.globalAlpha = dark ? 0.25 : 1;
+      c.globalAlpha = 1;
+    }
+    if (dark < 1) glow(l + w * 0.8, top + 24, 190, dark ? '255,206,140' : '255,246,205', 0.62 * (1 - dark));
+    /* the hour before night is warm */
+    if (dark > 0 && dark < 1) glow(l + w * 0.78, 176, 260, '255,170,96', 0.55 * Math.sin(dark * Math.PI));
+    c.globalAlpha = lerp(1, 0.25, dark);
+    strip('cl8', 150, 96, 0.05, lerp(0.85, 0.2, dark));
+    c.globalAlpha = lerp(1, 0.25, dark);
     clouds('cl6', top + 16, 210, 0.16, 0, 90);
     clouds('cl4', top + 58, 118, 0.22, 1, 520);
     clouds('cl2', top + 34, 96, 0.3, 2, 760);
     c.globalAlpha = 1;
-    strip('far', Y.water + 6, 92, 0.12, dark ? 0.75 : 1);
-    if (dark) {
+    strip('far', Y.water + 6, 92, 0.12, lerp(1, 0.75, dark));
+    if (dark > 0) {
+      c.globalAlpha = dark;
       const g = c.createLinearGradient(0, 90, 0, Y.water);
       g.addColorStop(0, '#16294f00');
       g.addColorStop(0.6, '#16294f88');
       g.addColorStop(1, '#16294f88');
       c.fillStyle = g;
       c.fillRect(l, 90, w, Y.water - 90);
+      c.globalAlpha = 1;
     }
     /* the far water, up to where the raft floats: light on every small wave */
     const near = c.createLinearGradient(0, 178, 0, Y.water + 4);
-    near.addColorStop(0, dark ? '#2d5a86' : '#7cc9d4');
-    near.addColorStop(1, dark ? '#1f4f70' : '#3aa3b8');
+    near.addColorStop(0, tint('#7cc9d4', '#2d5a86'));
+    near.addColorStop(1, tint('#3aa3b8', '#1f4f70'));
     c.fillStyle = near;
     c.fillRect(l, 178, w, Y.water - 172);
     const s = l + mod(now * 5 + 200 - gone * 2 - l * 0.6, w + 160) - 80;
-    if (!dark) (creature('sail', s, 176 + Math.sin(now * 1.2) * 0.8, 58), (c.globalAlpha = 1));
+    if (dark < 0.7) (creature('sail', s, 176 + Math.sin(now * 1.2) * 0.8, 58), (c.globalAlpha = 1));
     c.lineCap = 'round';
     for (let i = 0; i < 34; i++) {
       const y = 182 + ((i * 11) % 34),
@@ -1588,7 +1638,7 @@
     }
     c.globalAlpha = 1;
     /* gulls: a few beats, then a glide */
-    if (!dark && !calm)
+    if (dark < 0.4 && !calm)
       for (let i = 0; i < 3; i++) {
         const x = l + mod(now * (22 + i * 3) + i * 260 - l * 0.4, w + 240) - 120,
           beat = Math.sin(now * 0.9 + i * 2) > -0.1;
@@ -1626,9 +1676,9 @@
       w = cam.w,
       end = cam.top + cam.h,
       sea = c.createLinearGradient(0, Y.water, 0, Math.max(end, Y.end));
-    sea.addColorStop(0, W.night ? '#1d5d78' : '#3fb1be');
-    sea.addColorStop(0.35, W.night ? '#184c66' : '#2689a0');
-    sea.addColorStop(1, W.night ? '#0c2c42' : '#0f4c63');
+    sea.addColorStop(0, tint('#3fb1be', '#1d5d78'));
+    sea.addColorStop(0.35, tint('#2689a0', '#184c66'));
+    sea.addColorStop(1, tint('#0f4c63', '#0c2c42'));
     c.fillStyle = sea;
     c.beginPath();
     c.moveTo(l, end);
@@ -1645,7 +1695,7 @@
         b = 26 + (i % 3) * 16,
         d = end - Y.water,
         g = c.createLinearGradient(0, Y.water, 0, end);
-      const a = (W.night ? 0.05 : 0.17) + (calm ? 0 : Math.sin(now * 0.8 + i * 1.9) * 0.05);
+      const a = lerp(0.17, 0.05, dusk) + (calm ? 0 : Math.sin(now * 0.8 + i * 1.9) * 0.05);
       g.addColorStop(0, `rgba(226,255,240,${a})`);
       g.addColorStop(1, 'rgba(226,255,240,0)');
       c.fillStyle = g;
@@ -1717,6 +1767,12 @@
       art('float', x, Y.water - 12 + (calm ? 0 : Math.sin(now * 1.1 + q) * 0.7), { z: 0.62 });
     }
   }
+  /* the boat's own measure (js/boat-art.js) laid over this picture of her (lab/flow_boat.js) */
+  const SHIP = { x0: 299, k: 0.744 },
+    aboard = x => WORLD - 20 + (x - SHIP.x0) * SHIP.k,
+    DOOR = aboard(663),
+    CHEST = aboard(424),
+    MAIL = aboard(356);
   function boat() {
     const x = WORLD + 4,
       b = pictures.boat;
@@ -1738,8 +1794,13 @@
       c.restore();
     }
     if (ok(b)) c.drawImage(b, x - 24, Y.deck - 400 * 0.98 + 3, 525, 400);
+    c.save();
+    c.translate(WORLD - 20 - SHIP.x0 * SHIP.k, Y.deck + 4 - DECK * SHIP.k);
+    c.scale(SHIP.k, SHIP.k);
+    PORCH.draw(c);
+    c.restore();
     art('hold', x, Y.deck + 2, { z: 0.94 });
-    if (W.night) for (const [wx, wy, wr] of WINDOWS) lights.push([x + wx, Y.deck + wy, wr]);
+    if (dusk > 0.3) for (const [wx, wy, wr] of WINDOWS) lights.push([x + wx, Y.deck + wy, wr]);
     if (!calm) for (const q of [44, 170]) glow(x + q * 0.94, Y.deck + 34, 27 + Math.sin(now * 7 + q) * 1.5, '255,200,104', 0.3);
     /* what was harvested last lies in her hold */
     stock.forEach((k, i) => icon(k, x + 40 + (i % 13) * 21.5, Y.deck + 66 - Math.floor(i / 13) * 13, 20, ((i * 7) % 5) * 0.12 - 0.24));
@@ -1753,6 +1814,13 @@
     if (stock.length > 22) stock.shift();
   };
   function raft() {
+    if (W.level >= 4) {
+      c.save();
+      c.translate(WORLD + 2, Y.deck);
+      c.scale(1, 1 + (calm ? 0 : Math.sin(now * 2.1) * 0.02));
+      art('vane', 0, 0, { z: W.sail ? 1.6 : 1.5 });
+      c.restore();
+    }
     boat();
     const old = W.raft !== 'whole';
     if (old) painted('wreck', 534, 156);
@@ -1785,17 +1853,19 @@
   /* where water and harvest will go; `extra` is the piece under the finger */
   function shadows(extra) {
     if (extra) W.things.push(extra);
-    const F = W.solve();
+    const F = W.solve(),
+      quiet = !extra && !hand && grab?.mode !== 'move'; // only to look at: thinner
     c.setLineDash([7, 6]);
+    if (quiet) c.globalAlpha = 0.8;
     c.lineDashOffset = -now * 24;
     const poly = (pts, col) => {
       c.beginPath();
       pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p)));
       c.strokeStyle = '#17414dcc';
-      c.lineWidth = 5.5;
+      c.lineWidth = quiet ? 4 : 5.5;
       c.stroke();
       c.strokeStyle = col;
-      c.lineWidth = 3;
+      c.lineWidth = quiet ? 2.2 : 3;
       c.stroke();
     };
     /* water: along the fed gutters, and down into the beds */
@@ -1837,6 +1907,7 @@
       }
     }
     c.setLineDash([]);
+    c.globalAlpha = 1;
     if (extra) W.things.pop();
   }
   function arrow(q) {
@@ -1892,7 +1963,8 @@
     raft(F);
     drive();
     wheel();
-    const moving = grab?.far && grab.t ? grab.t : null;
+    const moving = grab?.mode === 'move' ? grab.t : null;
+    he.ladders();
     for (const t of [...W.things].sort((a, b) => rank(a) - rank(b))) {
       c.globalAlpha = t === moving ? 0.25 : 1;
       drawThing(t, F, power, ready);
@@ -1909,7 +1981,7 @@
     wreck();
     works();
     drawTobi();
-    if (W.raft === 'whole' && !hand && !drag) {
+    if (W.raft === 'whole' && building && !hand && !drag && !W.stage) {
       /* a green arrow stands over what can be made better now */
       const [wx, wy] = wheelMid(),
         h = W.coop(),
@@ -1929,25 +2001,27 @@
       icon('egg', x, BASE[0] - 8, 15, 0.4);
       if (W.animals[1] || Math.sin(now * 2.4) > 0.9) star(x + 6, BASE[0] - 16, 4 + Math.sin(now * 5) * 2);
     }
+    he.draw(c);
     /* the skin of the water, over everything that hangs below */
     skin(cam.x, Math.min(cam.x + cam.w, WORLD + 6));
-    if (W.night) {
-      c.fillStyle = '#0c1a3a55';
+    if (dusk > 0) {
+      c.fillStyle = `rgba(12,26,58,${0.33 * dusk})`;
       c.fillRect(cam.x, cam.top, cam.w, cam.h);
-      const lit = Math.floor((now - W.nightAt) * 5);
+      const lit = dusk > 0.45 ? Math.floor((now - litAt) * 5) : 0;
       let i = 0;
       for (const t of W.things.filter(t => t.k === 'boards').sort((a, b) => a.c - b.c)) if (i++ < lit) lantern((t.c + 2) * CW, Y.boards + 8);
       for (const t of W.things.filter(t => t.k === 'tank')) if (i++ < lit) lantern((t.c + 1) * CW, BASE[t.s] - 112);
       if (i++ < lit) lantern(WORLD - 6, Y.lane0);
       c.globalCompositeOperation = 'lighter';
-      if (lit > 1) for (const [x, y, w] of lights) glow(x, y, w, '255,170,70', 0.5 + (calm ? 0 : Math.sin(now * 5 + x) * 0.02));
+      if (lit > 1) for (const [x, y, w] of lights) glow(x, y, w, '255,170,70', (0.5 + (calm ? 0 : Math.sin(now * 5 + x) * 0.02)) * dusk);
       c.globalCompositeOperation = 'source-over';
       lights = [];
     }
     /* what is in the hand */
-    const held = drag?.k || (hand !== 'away' && !grab?.t ? hand : null),
+    const held = drag?.k || (hand !== 'away' && !moving ? hand : null),
       to = drag ? drag.q : hover;
     if (held) greens(held);
+    else if (sel && !moving) (greens(sel.k, sel), frameOf(sel));
     else if (moving) greens(moving.k, moving);
     if (held && to) {
       const t = ghostOf(held, to.c, to.s),
@@ -1977,7 +2051,9 @@
       c.translate(0, -14); // above the finger
       drawThing(m, W.solve(), power, 0);
       c.restore();
-    } else if (hand && hand !== 'away') shadows(null);
+    } else if (building && !trial) shadows(null); // while one builds, water and harvest always show their way
+    if (building && !trial) hints(moving || held);
+    else if (!building) point();
     for (const f of flights) {
       if (f.wait > 0) continue;
       const rolls = f.i > 0 && Math.abs(f.y - GUT[0] + 7) < 3,
@@ -2020,6 +2096,281 @@
     }
   }
 
+  /* ---------- the hero (flow-play.js), and what happens when his hand has met a thing ---------- */
+  const NAMES = { egg: 'Egg', milk: 'Milk', slime: 'Slime', wool: 'Wool', custard: 'Custard', butter: 'Butter', soap: 'Soap', cloth: 'Cloth', jam: 'Jam', flour: 'Flour', oil: 'Oil', juice: 'Juice', fig: 'Fig', kelp: 'Kelp', clam: 'Clam', soup: 'Soup' },
+    called = k => NAMES[k] || K[k]?.n || k;
+  const he = PLAY({
+    W,
+    K,
+    CW,
+    WORLD,
+    DOOR,
+    note,
+    art,
+    toShip: x => (x - WORLD + 20) / SHIP.k + SHIP.x0,
+    follow: () => ((following = true), (glide = null)),
+    puff: (x, y, d) => drops.push({ x, y, vx: d * (12 + Math.random() * 16), vy: -16, t: 0.28, r: 1.5, col: '#e8d2a688' }),
+    show(g, k, z) {
+      const back = c;
+      c = g;
+      icon(k, 0, 0, z);
+      c = back;
+    },
+    tired: () => (note('He is tired. Eat something: tap the cup. Or sleep: tap the door of the boat.'), SOUND.play('tap')),
+    tend(t) {
+      const r = W.tend(t),
+        x = (t.c + 0.5) * CW,
+        y = BASE[t.s];
+      if (r.got) {
+        bump[t.id] = now;
+        SOUND.play(K[t.k].bed ? 'pull' : 'pick');
+        if (K[t.k].bed) leaves(x, y - 26);
+        got(t.k, r.n, x, K[t.k].bed ? y - 50 : Y.deck - 30);
+      } else if (r.wet) {
+        SOUND.play('pour');
+        for (let i = 0; i < 14; i++) drops.push({ x: x + Math.random() * 28 - 14, y: y - 40 - Math.random() * 12, vy: 20, t: 0.36, r: 1.8 });
+      } else if (r.sown) {
+        SOUND.play('sow');
+        for (let i = 0; i < 5; i++) drops.push({ x: x + Math.random() * 16 - 8, y: y - 34, vy: 10, t: 0.3, r: 1.3, col: '#7a4a26' });
+      }
+      hud();
+    },
+  });
+  /* something came into the bag: it is said where it happened, and the bag nods */
+  function got(k, n, x, y) {
+    words.push({ s: '+' + n, k, x, y, t: 1.2 });
+    stow(k);
+    const b = $('bag');
+    b.style.animation = 'none';
+    void b.offsetWidth;
+    b.style.animation = '';
+  }
+  const inBag = () => Object.fromEntries(Object.entries(W.bag || {}).map(([k, q]) => [k, q.n]));
+  /* do something that may fill the bag, and show what came */
+  function bagged(f, x, y) {
+    const was = inBag(),
+      r = f();
+    let i = 0;
+    for (const [k, n] of Object.entries(inBag())) if (n > (was[k] || 0)) got(k, n - (was[k] || 0), x, y - 17 * i++);
+    if (i) SOUND.play('crop');
+    hud();
+    keep();
+    return i ? r : null;
+  }
+  const uncover = () => {
+    if (!W.order?.done) return;
+    const [a, b] = plot(W.order.k, W.order.c);
+    he.reach(clamp((a + b) / 2, 30, WORLD), 0, () => W.order?.done && (SOUND.play('tarp'), haul()), { move: 'haul', y: BASE[0] - 40, gap: 20 });
+  };
+  const goSleep = () => {
+    if (building) build(false);
+    he.sleep(() => night(false, true));
+  };
+  /* the lever of the nearest barrel; the one of an upper barrel is pulled from below, with a rope one has to imagine */
+  function toLever(t) {
+    t ??= W.things.filter(t => t.k === 'tank').sort((a, b) => Math.abs(a.c * CW - he.me.x) - Math.abs(b.c * CW - he.me.x))[0];
+    if (!t) return;
+    he.reach((t.c + 1) * CW + 16, t.s && he.upstairs() ? 1 : 0, pull, { y: BASE[t.s] - 30, gap: 13 });
+  }
+  const near = (x, y, w, h, p) => Math.abs(p.x - x) < w && p.y > y - h && p.y < y + 8;
+  /* a finger on the raft while he plays: he goes there and does what one does with it */
+  function playTap(p) {
+    const col = Math.floor(p.x / CW),
+      mid = (col + 0.5) * CW;
+    if (p.x > WORLD + 4) {
+      if (near(CHEST, BASE[0], 24, 56, p)) return he.reach(CHEST, 0, () => (SOUND.play('wood'), panel('chest')), { y: BASE[0] - 30 });
+      if (near(MAIL, BASE[0], 17, 66, p)) return he.reach(MAIL, 0, () => note('No letters today. In the game Mira and the others write to you here.'), { y: BASE[0] - 40 });
+      if (near(DOOR, BASE[0], 26, 100, p)) return goSleep();
+      const at = he.hit(p);
+      return at === 'cat' ? he.pet() : at === 'me' ? he.wave() : he.go(p.x, 0);
+    }
+    if (W.raft !== 'whole') {
+      const lump = W.lumps().find(q => Math.abs((q.c + 0.5) * CW - p.x) < 30 && p.y > Y.floor0);
+      if (!lump) return he.hit(p) === 'cat' ? he.pet() : he.go(p.x, 0);
+      const x = (lump.c + 0.5) * CW,
+        y = BASE[0] - 30;
+      return he.tug(x, () => {
+        const r = W.clear(lump.c);
+        if (r?.stuck) ((shaken = { c: lump.c, t: now + 0.4 }), SOUND.play('tug'));
+        else if (r) {
+          SOUND.play('pull');
+          words.push({ s: '+' + r.got, x, y, t: 1 });
+          const f = FLOW.FOUND[r.k];
+          if (f) words.push({ s: '+' + f[1], k: MAT[f[0]], x: x + 14, y: y + 26, t: 1.4 });
+          if (r.k === 'chest') note('Under the moss, a chest. Sea glass, and a note in Grandpa’s hand.');
+          leaves(x, y);
+        }
+        hud();
+        keep();
+        return !!r?.stuck;
+      });
+    }
+    if (onTarp(p)) return uncover();
+    if (p.y > Y.deck && onWheel(p)) return panel('build:wheel');
+    const low = p.y > Y.lane0 && p.y < Y.under,
+      h = W.coop();
+    if (low) {
+      if (W.egg !== null && Math.abs(p.x - (W.egg + 0.5) * CW - 14) < 22) {
+        const x = (W.egg + 0.5) * CW + 14;
+        HERO.s.show = (g, z) => ((c = g), icon('egg', 0, 0, z * 1.4), (c = g0));
+        return he.reach(x, 0, () => into(W.findEgg(), x, BASE[0] - 40), { move: 'pick', y: BASE[0] - 8 });
+      }
+      const i = W.finds.findIndex((f, i) => Math.abs(p.x - (f.c + 0.5) * CW - ((i % 3) - 1) * 8) < 20);
+      if (i >= 0) {
+        const f = W.finds[i],
+          x = (f.c + 0.5) * CW + ((i % 3) - 1) * 8;
+        return he.reach(x, 0, () => W.finds.includes(f) && into(W.collect(W.finds.indexOf(f)), x, BASE[0] - 40), { move: 'pluck', y: BASE[0] - 10 });
+      }
+      for (let l = 1; h && l <= Math.min(4, W.house); l++)
+        if (p.y > BASE[0] - 34 && Math.abs(p.x - animalX(h, l)) < 26) {
+          stay = { l, x: stroll(l), t: now + 9 };
+          const x = animalX(h, l);
+          return he.reach(
+            x,
+            0,
+            () => {
+              const r = W.pet(l);
+              stay.t = now + 1.6;
+              SOUND.play(l === 1 ? 'cluck' : 'purr');
+              if (!r.again) words.push({ s: '♥', x, y: BASE[0] - 54, t: 1, size: 20 });
+              else note('Petted already today.');
+              keep();
+            },
+            { move: 'pet', y: BASE[0] - 15, gap: 20 },
+          );
+        }
+      if (W.piles[col] && p.y > Y.floor0) return he.reach(mid, 0, () => bagged(() => W.take(col), mid, BASE[0] - 40), { move: 'pluck', y: BASE[0] - 8 });
+    }
+    const t = under(p);
+    if (!t || t.k === 'boards') {
+      const at = he.hit(p);
+      if (at === 'cat') return he.pet();
+      if (at === 'me' && !he.going) return he.wave();
+      return he.go(p.x, p.y < Y.boards + 6 ? 1 : 0);
+    }
+    work(t, p);
+  }
+  /* what came from an animal goes where it belongs, and otherwise into the bag */
+  function into(r, x, y) {
+    if (!r) return;
+    SOUND.play('pick');
+    if (r.sold) got(r.k, 1, x, y);
+    else words.push({ s: 'into the ' + K[r.into.k].n.toLowerCase(), x, y, t: 1.2, size: 12 });
+    hud();
+    keep();
+  }
+  let stay = { l: 0, t: 0 }; // the animal that waits for his hand
+  function work(t, p) {
+    const w = (K[t.k].w || 1) * CW,
+      x = clamp(p.x, t.c * CW + 14, t.c * CW + w - 14),
+      s = t.s;
+    if (K[t.k].bed) return he.row(t);
+    if (t.k === 'kelp' || t.k === 'clam') {
+      if (!W.ripe(t)) return note('Still growing under there.');
+      return he.reach((t.c + 0.5) * CW, 0, () => W.ripe(t) && bagged(() => W.tend(t), x, BASE[0] - 44), { move: 'heave', y: BASE[0] + 2, gap: 17 });
+    }
+    if (t.k === 'tank') {
+      if (W.level < 2) return note('The lever comes with the wheel at level 2.');
+      if (W.hooked()) return note('The hook is on: ripe things fall one by one. Tap the wheel to take it off.');
+      return toLever(t);
+    }
+    if (t.k === 'gutter') return note(W.solve().fed.has(t.s + ',' + t.c) ? 'Water runs away from the barrel.' : 'The water does not reach this one. Press Build to change it.');
+    if (t.k === 'chain') return note('It lifts when the lever is pulled.');
+    if (t.k === 'tree') return note('Figs fall all day, into the gutter below.');
+    if (t.k === 'mill') return note('Wheat becomes flour in it, sunflowers become oil.');
+    if (t.k === 'presser') return note('Fruit becomes juice in it.');
+    he.reach(
+      x,
+      s,
+      () => {
+        if (t.k === 'coop') return panel('build:house');
+        const sell = !t.n ? null : ['churn', 'jar', 'soap', 'loom'].includes(t.k) ? () => W.gather(t) : () => W.sell(t);
+        let r = null;
+        if (sell) {
+          const was = t.n;
+          bagged(() => (r = sell()), x, BASE[s] - 50);
+          if (r?.posted) (SOUND.play('wood'), note(r.posted === 'post' ? 'Into the post crates.' : 'Onto the stall.'));
+          if (t.n !== was) return tray();
+        }
+        const n = W.give(t);
+        hear();
+        if (n) {
+          bump[t.id] = now;
+          SOUND.play('wood');
+          words.push({ s: `${n} from the bag`, x, y: BASE[s] - 56, t: 1.4, size: 12 });
+          return (hud(), keep());
+        }
+        if (t.k === 'stall' || t.k === 'hut') return panel('build:' + t.k);
+        note(
+          t.inside?.length && t.k !== 'post'
+            ? 'Ready in the morning.'
+            : {
+                crate: 'Empty. What rolls off the end of a gutter lands here.',
+                churn: 'Eggs and milk go in. From your bag too.',
+                jar: 'Radish, potato, or fig become jam overnight. From your bag too.',
+                soap: 'Slime from the snail goes in.',
+                loom: 'Wool from the rabbit goes in.',
+                post: `${t.inside?.length || 0} inside. Full crates of four leave in the morning; a lit sign pays more.`,
+              }[t.k] || `Waiting for ${(K[t.k].of || []).filter(q => !t.has[q]).join(' and ')}. A gutter brings it, or your bag.`,
+        );
+      },
+      { y: BASE[s] - 30 },
+    );
+  }
+
+  /* ---------- signs on the raft: where something is missing, and where to go next ---------- */
+  let gapKey = '',
+    gapList = [];
+  function gaps() {
+    const key = W.things.map(t => t.k + t.c + '.' + t.s).join() + W.level + W.day + W.open + JSON.stringify(W.gift);
+    if (key !== gapKey) ((gapKey = key), (gapList = W.gaps().filter(g => !W.stage || g.fits.some(k => W.gift[k] > 0))));
+    return gapList;
+  }
+  const gapAt = g => [(g.c + 0.5) * CW, g.layer === 'lane' ? GUT[g.s] - 2 : g.layer === 'under' ? Y.under + 40 : BASE[g.s] - 25];
+  function hints(busy) {
+    if (busy || drag || sel) return;
+    gaps().forEach((g, i) => {
+      const [x, y] = gapAt(g),
+        b = calm ? 0 : Math.sin(now * 3.6 - i) * 1.5,
+        z = i ? 10 : 13;
+      if (!i) glow(x, y, 34, '255,226,130', 0.7);
+      disc(x, y, z + b, '#ffd257', 2.2);
+      c.lineCap = 'round';
+      line(x - 5, y, x + 5, y, INK, 3);
+      line(x, y - 5, x, y + 5, INK, 3);
+      c.lineCap = 'butt';
+    });
+  }
+  /* a yellow arrow: here */
+  function pointer(m, y) {
+    const d = calm ? 0 : Math.sin(now * 3.4) * 4;
+    c.beginPath();
+    for (const [u, v] of [[-7, -22], [7, -22], [7, -9], [15, -9], [0, 8], [-15, -9], [-7, -9]]) c.lineTo(m + u, y - 14 + d + v); // prettier-ignore
+    c.closePath();
+    c.fillStyle = '#ffd257';
+    c.fill();
+    c.strokeStyle = INK;
+    c.lineWidth = 2.4;
+    c.stroke();
+  }
+  function point() {
+    if (open || guide || he.going) return;
+    const q = TIPS[tipAt]?.[2]?.();
+    if (Array.isArray(q)) pointer(...q);
+  }
+  function frameOf(t) {
+    const l = K[t.k].layer,
+      w = (K[t.k].w || 1) * CW,
+      [y, h] = l === 'under' ? [Y.under - 2, 70] : l === 'boards' ? [Y.boards - 7, 18] : l === 'lane' ? [GUT[t.s] - 12, 26] : [BASE[t.s] - Math.min(92, 56), 58];
+    c.strokeStyle = '#fffbe6';
+    c.lineWidth = 5;
+    c.beginPath();
+    c.roundRect(t.c * CW - 2, y, w + 4, h, 8);
+    c.stroke();
+    c.strokeStyle = '#e2902f';
+    c.lineWidth = 2.6;
+    c.stroke();
+  }
   /* ---------- notes, tips, and panels ---------- */
   let noted = 0;
   function note(s) {
@@ -2028,39 +2379,261 @@
     noted = now + Math.max(3.4, s.length / 15); // long enough to be read
   }
   const beds = () => W.things.filter(t => K[t.k].bed);
+  const above = t => t && [(t.c + (K[t.k].w || 1) / 2) * CW, BASE[t.s] - 50];
+  /* one thing at a time: what to do, when it is done, and where it is: a place on the raft, or the name of a button */
   const TIPS = [
-    ['Grandpa’s old raft. Tap what lies on it. What shimmers comes off at once; the rest takes three pulls.', () => W.raft !== 'wreck' || !W.lumps().length],
-    ['Bare boards. Press “Tobi: make her whole”, then sleep.', () => W.raft === 'whole'],
-    ['Your first garden. Tap a bed with a drop to water it, and tap the sun to sleep.', () => W.stats.watered >= 4 || W.stats.slept || W.day >= 8],
-    ['Tap a ripe crop to sell it. For a new bed, drag “Radish” up onto a green place.', () => W.stats.picked >= 3 || W.day >= 8 || W.level >= 1],
-    ['From day 8: tap Upgrade, choose the water wheel, and ask Tobi.', () => W.level >= 1 || !!W.order],
-    ['Tobi builds at night. Sleep, then pull off the tarp in the morning.', () => W.level >= 1],
-    ['Drag a barrel up (Water), then draw gutters over your beds. Water does the rest.', () => W.level >= 1 && W.count('tank') && beds().some(t => W.solve().fed.has(t.s + ',' + t.c))],
-    ['From day 10: drag the coop up (Farm) and ask Tobi. Pet the Puffhen every day.', () => W.house >= 1 && W.hearts >= 1],
-    ['The morning after petting, she hides an egg. Find it, and add a churn for custard.', () => W.stats.eggs >= 1],
-    ['From day 11: Upgrade again brings the lever and the chain. Hang ropes under the raft.', () => W.level >= 2],
-    ['Upstairs: beds up there, a gutter below them, a crate at its end. Then pull the lever.', () => W.stats.fell >= 1],
-    ['It is yours now: jam, goat, stall, hut, and later the Great Wheel. The menu jumps to any day.', () => false],
+    ['Grandpa’s old raft. Tap what lies on it: he goes there and pulls it loose.', () => W.raft !== 'wreck' || !W.lumps().length, () => { const q = W.lumps().sort((a, b) => Math.abs(a.c * CW - he.me.x) - Math.abs(b.c * CW - he.me.x))[0]; return q && [(q.c + 0.5) * CW, BASE[0] - 34]; }], // prettier-ignore
+    ['Bare boards. Ask Tobi to make her whole, then tap the door of the boat and sleep.', () => W.raft === 'whole', () => (W.raft === 'tobi' ? [DOOR, BASE[0] - 92] : 'lever')],
+    ['Your first garden. Tap a bed with a drop: he waters the whole row.', () => W.stats.watered >= 4 || W.stats.slept || W.day >= 8, () => above(beds().find(t => !t.wet))],
+    ['Enough for one day. Tap the door of the boat to sleep. The plants grow overnight.', () => W.stats.picked >= 1 || W.day >= 8 || beds().some(W.ripe), () => [DOOR, BASE[0] - 92]],
+    ['Something is ripe. Tap it. Then tap the bare bed to sow, and once more to water.', () => (W.stats.picked >= 3 && W.stats.sown >= 1) || W.day >= 8 || W.level >= 1, () => above(beds().find(W.ripe) || beds().find(t => t.bare) || beds().find(t => !t.wet))],
+    ['Now sell it: tap the chest beside the door. It is paid in the morning.', () => W.stats.sold >= 1 || W.day >= 10 || W.level >= 1, () => [CHEST, BASE[0] - 60]],
+    ['From day 8 Tobi can build a water wheel. Press Build, then Upgrade.', () => W.level >= 1 || !!W.order, () => (building ? 'up' : 'build')],
+    ['Tobi builds at night. Sleep, then pull off the tarp in the morning.', () => W.level >= 1, () => (W.order?.done ? null : [DOOR, BASE[0] - 92])],
+    ['Press Build and set the barrel. After that, a yellow plus always shows what is missing next.', () => W.level >= 1 && W.count('tank') && beds().some(t => W.solve().fed.has(t.s + ',' + t.c)), () => 'build'],
+    ['From day 10: in Build, choose the coop (Farm) and ask Tobi. Pet the Puffhen every day.', () => W.house >= 1 && W.hearts >= 1, () => (W.house && W.coop() ? [animalX(W.coop(), 1), BASE[0] - 60] : 'build')],
+    ['The morning after petting, she hides an egg. Find it. A churn makes custard of it.', () => W.stats.eggs >= 1, () => W.egg !== null && [(W.egg + 0.5) * CW + 14, BASE[0] - 18]],
+    ['From day 11: Upgrade again brings the lever and the chain. Hang ropes under the raft.', () => W.level >= 2, () => (building ? 'up' : 'build')],
+    ['Beds upstairs, a gutter below them, a crate at its end. Then pull the lever.', () => W.stats.fell >= 1, () => (W.waiting() ? 'lever' : 'build')],
+    ['It is yours now: jam, goat, stall, hut, and later the Great Wheel. The menu has puzzles and ready rafts.', () => false, () => null],
   ];
   let guide = null; // the three lines that say how a ready raft works
+  const BUTTONS = ['lever', 'build', 'up', 'try'];
   function tips() {
-    if (guide) return void ($('tip').textContent = `${guide.n}, ${guide.i + 1} of 3: ${guide.steps[guide.i]} ▸`);
-    while (tipAt < TIPS.length - 1 && TIPS[tipAt][1]()) (tipAt++, tone(pitch(10), 0.3, 0.05), tone(pitch(12), 0.4, 0.05, 'sine', 0.1));
-    $('tip').textContent = TIPS[tipAt][0];
+    const say = s => $('tip').textContent !== s && ($('tip').textContent = s);
+    let at = null;
+    if (W.stage) {
+      const l = lessonOf(),
+        i = FLOW.LESSONS.indexOf(l);
+      say(`Puzzle ${i + 1} of ${FLOW.LESSONS.length}: ${l.goal} ▸`);
+    } else if (guide) say(`${guide.n}, ${guide.i + 1} of 3: ${guide.steps[guide.i]} ▸`);
+    else {
+      while (tipAt < TIPS.length - 1 && TIPS[tipAt][1]()) (tipAt++, tone(pitch(10), 0.3, 0.05), tone(pitch(12), 0.4, 0.05, 'sine', 0.1));
+      say(TIPS[tipAt][0]);
+      at = TIPS[tipAt][2]();
+    }
+    for (const k of BUTTONS) $(k).classList.toggle('here', at === k);
   }
   const fmt = n => Math.floor(n).toLocaleString('en-US');
+  const clockText = () => {
+    const h = hour() % 24;
+    return `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor((h % 1) * 6) * 10).padStart(2, '0')}`;
+  };
   function hud() {
     $('coins').textContent = W.free ? '∞' : fmt(W.coins);
-    $('day').textContent = `☀ Day ${W.day} ` + '●'.repeat(1 + Math.floor((clock / DAY) * 4)).padEnd(4, '○') + '  Sleep';
+    $('day').textContent = `${dusk > 0.5 ? '☾' : '☀'} Day ${W.day}  ` + (pace === 'fast' ? '●'.repeat(1 + Math.floor((clock / long()) * 4)).padEnd(4, '○') : clockText());
+    $('cupBar').style.width = (W.energy / FLOW.ENERGY) * 100 + '%';
+    $('cup').classList.toggle('low', W.energy < 12);
+    const n = Object.values(W.bag || {}).reduce((a, q) => a + q.n, 0);
+    $('bagN').textContent = n || '';
+    DAY.state.crate = Object.fromEntries(Object.entries(W.chest).map(([k, q]) => [DAY.ICONS.includes(k) ? k : 'custard', q.n]));
     const bare = W.raft === 'wreck' && !W.lumps().length,
       o = W.order,
       ripe = W.waiting() && !W.hooked();
-    /* one large button for the one thing that waits: the tarp, the lever, or the night in which Tobi works */
-    main = o?.done ? 'haul' : bare ? 'raft' : ripe ? 'pull' : o || W.raft === 'tobi' ? 'sleep' : null;
-    $('lever').textContent = { haul: 'Pull off the tarp', raft: 'Tobi: make her whole', pull: 'Pull the lever', sleep: 'Sleep: Tobi builds' }[main] || '';
+    /* one large button for the one thing that waits: the tarp, the lever, or the night */
+    main = W.stage || trial ? null : o?.done ? 'haul' : bare ? 'raft' : building ? (o ? 'sleep' : null) : ripe ? 'pull' : o || W.raft === 'tobi' || W.energy < 1 || (pace !== 'fast' && hour() > 20) ? 'sleep' : null;
+    $('lever').textContent = { haul: 'Pull off the tarp', raft: 'Tobi: make her whole', pull: 'Pull the lever', sleep: o || W.raft === 'tobi' ? 'Sleep: Tobi builds' : 'Go to bed' }[main] || '';
     $('lever').style.display = main ? 'block' : 'none';
-    $('up').classList.toggle('ready', Object.keys(BUILDINGS).some(can));
-    $('day').classList.toggle('ready', !!o && !o.done);
+    const up = Object.keys(BUILDINGS).some(can);
+    $('up').classList.toggle('ready', up);
+    $('build').classList.toggle('ready', up);
+    $('build').classList.toggle('no', W.raft !== 'whole');
+    document.body.classList.toggle('stage', !!W.stage);
+    $('up').style.display = W.stage ? 'none' : '';
+    $('try').style.display = W.level ? '' : 'none';
+    $('try').textContent = trial ? 'Stop' : 'Try it';
+    $('done').textContent = W.stage ? 'Leave' : 'Done';
+  }
+
+  /* ---------- the pages of the game that the toy has too: bag, chest, morning, and its own puzzles ---------- */
+  const goods = (L, what, small) =>
+    `<div class="goods">${Object.entries(L)
+      .map(([k, q]) => `<button data-do="${what}:${k}" ${what === 'eat' && !FLOW.EAT[k] ? 'disabled' : ''}><canvas width="66" height="66" data-icon="${k}"></canvas>${called(k)} × ${q.n}<small>${small(k, q)}</small></button>`)
+      .join('')}</div>`;
+  let dawnOf = null; // what the last night brought
+  function page(name, el, btn) {
+    const full = W.energy >= FLOW.ENERGY,
+      any = Object.keys(W.bag).length;
+    if (name === 'bag')
+      el.innerHTML = `<h2>Bag</h2><small>Energy ${Math.round(W.energy)} of ${FLOW.ENERGY}. ${full ? 'You are not hungry.' : 'Tap something to eat it.'}</small>${any ? goods(W.bag, 'eat', (k, q) => (FLOW.EAT[k] ? `eat: +${FLOW.EAT[k]}` : `worth ${fmt(q.v)}`)) : '<p>Empty. Pick something, or tap a crate.</p>'}<div class="row">${btn('close', 'Back')}</div>`;
+    else if (name === 'chest') {
+      const v = W.worth(W.chest);
+      el.innerHTML = `<h2>Market chest</h2><small>${v ? `Tomorrow morning: +${fmt(v)} coins.` : 'What lies in here is sold overnight.'}</small>
+        <h3>In your bag: tap to put in</h3>${any ? goods(W.bag, 'put', (k, q) => fmt(q.v) + ' coins') : '<p>Your bag is empty.</p>'}
+        ${v ? `<h3>In the chest: tap to take out</h3>${goods(W.chest, 'back', (k, q) => fmt(q.v) + ' coins')}` : ''}
+        <div class="row">${any ? btn('all', 'Put everything in', 'class="go"') : ''}${btn('close', 'Back')}</div>`;
+    } else if (name === 'day')
+      el.innerHTML = `<h2>Day ${W.day}${pace === 'fast' ? '' : ', ' + clockText()}</h2><p>${pace === 'fast' ? 'Days pass by themselves, to watch the raft at work. Beds are sown by themselves too.' : 'The day ends at two in the night. Better be in bed before that.'}</p>
+        <div class="row">${btn('sleep', 'Go to bed now', 'class="go"')}${btn('close', 'Back')}</div>
+        <h3>A day takes</h3><div class="row">${[['fast', '16 seconds, to watch'], ['short', '3 minutes'], ['game', '12 minutes, as in the game']].map(([k, n]) => btn('pace:' + k, n, `aria-pressed="${pace === k}"`)).join('')}</div>`;
+    else if (name === 'morning') {
+      const d = dawnOf,
+        li = (k, s) => `<li><canvas width="66" height="66" data-icon="${k}"></canvas>${s}</li>`,
+        ripe = beds().filter(W.ripe).length,
+        thirst = beds().filter(t => !t.wet && !W.ripe(t) && !t.bare).length;
+      el.innerHTML = `<h2>Good morning. Day ${W.day}</h2><ul>${[
+        d.paid && li('coin', `The chest was sold: ${d.sold.map(([k, q]) => `${q.n} ${called(k).toLowerCase()}`).join(', ')}. <b>+${fmt(d.paid)}</b>`),
+        d.post && li('coin', d.post),
+        W.order?.done && li('wood', 'Tobi is done. A tarp hangs over it.'),
+        W.egg !== null && li('egg', 'The Puffhen has hidden an egg somewhere.'),
+        W.finds.length && li('heart', `${W.finds.length} gift${W.finds.length > 1 ? 's' : ''} from the animals.`),
+        ripe && li('radish', `${ripe} bed${ripe > 1 ? 's are' : ' is'} ripe.`),
+        thirst && li('dew', `${thirst} bed${thirst > 1 ? 's want' : ' wants'} water.`),
+        d.late && li('soup', 'You dozed off on deck. Not quite rested today.'),
+      ].filter(Boolean).join('') || li('kelp', 'A quiet night. The sea is calm.')}</ul><div class="row">${btn('close', 'Start the day', 'class="go"')}</div>`; // prettier-ignore
+    } else if (name === 'lessons')
+      el.innerHTML = `<h2>Learn by building</h2><small>Six small puzzles, a minute each. One piece is missing; the raft shows where. Your own raft is kept.</small><div class="rafts">${FLOW.LESSONS.map((l, i) => btn('lesson:' + l.id, `<b>${i + 1}. ${l.n}${solved[l.id] ? ' ✓' : ''}</b><span>${l.goal}</span>`, FLOW.LESSONS.findIndex(q => !solved[q.id]) === i ? 'class="go"' : '')).join('')}</div><div class="row">${mine ? btn('mine', 'Back to my own raft') : ''}${btn('close', 'Back')}</div>`;
+    else if (name === 'won') {
+      const l = lessonOf(),
+        n = FLOW.LESSONS[FLOW.LESSONS.indexOf(l) + 1];
+      el.innerHTML = `<h2>It works!</h2><p>${l.after}</p><div class="row">${n ? btn('lesson:' + n.id, `Next: ${n.n}`, 'class="go"') : btn('raft:blank', 'Build freely on an open field', 'class="go"')}${btn('mine', 'Back to my own raft', n ? '' : 'class="go"')}${btn('close', 'Look at it a little longer')}</div>`;
+    } else if (name === 'hello')
+      el.innerHTML = `<h2>The works</h2><p>How would you like to begin?</p><div class="rafts">${btn('close', '<b>From the first day</b><span>An old raft, a hero, and a cat. As in the game.</span>', 'class="go"')}${btn('lessons', '<b>Learn by building</b><span>Six small puzzles with water, chains, and pots.</span>')}${btn('rafts', '<b>Ready-made rafts</b><span>Look how it runs in the middle and at the end.</span>')}</div>`;
+  }
+  /* what the buttons on those pages do. true: done, nothing more to do */
+  function does(what, arg) {
+    if (what === 'eat') {
+      const n = W.eat(arg);
+      if (n) ((SOUND.play('pot'), 0), words.push({ s: '+' + n, x: he.me.x, y: he.me.y - 84, t: 1.2, size: 16 }));
+      else note('Not hungry now.');
+    } else if (what === 'put') (W.stow(arg), sale());
+    else if (what === 'back') W.unstow(arg);
+    else if (what === 'all') (Object.keys(W.bag).forEach(W.stow), sale());
+    else if (what === 'pace') {
+      const part = clock / long();
+      pace = arg;
+      clock = part * long();
+      W.auto = pace === 'fast';
+      if (W.auto) for (const t of W.things) t.bare = false;
+    } else if (what === 'sail') ((W.sail = !W.sail), note(W.sail ? 'Under way: the wheel turns twice as fast.' : 'At anchor.'));
+    else if (what === 'mine') return (goHome(), true);
+    else if (what === 'lesson') return (lesson(arg), true);
+    else return false;
+    hud();
+    keep();
+    if (open) panel(open);
+    return true;
+  }
+  const sale = () => ((W.stats.sold = (W.stats.sold || 0) + 1), SOUND.play('coin'));
+
+  /* ---------- his own raft is put away while he looks at another, and comes back as it was ---------- */
+  let mine = null,
+    solved = {},
+    trial = null; // everything ripens for a moment: { back, end, won }
+  const lessonOf = () => FLOW.LESSONS.find(l => l.id === W.stage);
+  function putAway() {
+    if (trial) stopTrial();
+    mine ??= { w: W.save(), tipAt, clock };
+    W.stage = null;
+    past.length = 0;
+    flights = [];
+    tobi = fallen = site = asking = visitor = null;
+  }
+  function goHome() {
+    putAway();
+    W.load(mine.w);
+    ({ tipAt, clock } = mine);
+    mine = guide = null;
+    W.auto = pace === 'fast';
+    panel(null);
+    build(false);
+    he.home();
+    harbor();
+    clampCam();
+    tray();
+    hud();
+    tips();
+    keep();
+    note('Your own raft, as you left it.');
+  }
+  function lesson(id) {
+    putAway();
+    FLOW.lesson(W, id);
+    W.bag ??= {};
+    guide = null;
+    clock = 0;
+    panel(null);
+    build(true);
+    he.home();
+    const l = lessonOf();
+    requestAnimationFrame(() => {
+      size();
+      zoom(Math.max(cam.low, Math.min(1, cam.w / cam.zoom ? (cam.w * cam.zoom) / (13 * CW) : 1)));
+      cam.x = (l.x - 1) * CW;
+      cam.top = Y.end;
+      clampCam();
+    });
+    hint = 0;
+    tray();
+    hud();
+    tips();
+    keep();
+    note(l.steps[0]);
+  }
+  let hint = 0;
+  /* after every change: is the puzzle solved? */
+  function changed() {
+    gapKey = '';
+    if (!W.stage || trial) return;
+    const l = lessonOf();
+    if (l.won(FLOW.rehearse(W))) {
+      solved[W.stage] = true;
+      hand = sel = last = null;
+      offer(null);
+      tray();
+      tryIt(true);
+    }
+  }
+  function tryIt(won = false) {
+    const rep = FLOW.rehearse(W);
+    trial = { back: W.save(), rep, won, end: now + 1.6, view: [cam.zoom, cam.x, cam.top] };
+    if (!W.stage) zooming = Math.max(cam.low, Math.min(cam.zoom, 0.62)); // so that the whole way can be seen
+    hand = sel = last = null;
+    offer(null);
+    tray();
+    W.load(rep.to.save());
+    W.water();
+    for (const t of W.things) if (t.k === 'tank') t.pulled = now + 0.35;
+    tone(150, 0.1, 0.16, 'square');
+    W.lever();
+    for (W.figs = W.count('tree') ? FLOW.FRUIT : 0; W.figs; ) W.fruit();
+    note(won ? 'Watch.' : 'Trying: everything is ripe for a moment. Nothing is spent.');
+    hud();
+  }
+  function stopTrial() {
+    const { back, rep, won, view } = trial;
+    trial = zooming = null;
+    if (!W.stage) (zoom(view[0]), ([, cam.x, cam.top] = view), clampCam());
+    flights = [];
+    W.load(back);
+    gapKey = '';
+    hud();
+    tray();
+    if (won) {
+      [0, 4, 7, 12].forEach((n, i) => tone(392 * 2 ** (n / 12), 0.6, 0.07, 'triangle', i * 0.11));
+      return panel('won');
+    }
+    const made = Object.entries(rep.got).map(([k, n]) => `${n} ${called(k).toLowerCase()}`);
+    note([made.length ? 'Caught: ' + made.join(', ') + '.' : W.level < 2 ? '' : 'Nothing was caught.', rep.lost ? `${rep.lost} landed on the bare deck.` : '', rep.thirsty ? `${rep.thirsty} beds stay dry.` : W.count('tank') ? 'Every bed gets water.' : ''].filter(Boolean).join(' '));
+  }
+  /* the drawer: the day stands still, nobody walks, and things can be set and moved */
+  function build(on) {
+    if (on && W.raft !== 'whole') return note('First the wreck: tap what lies on it. Then Tobi makes the raft whole.');
+    if (trial) stopTrial();
+    hand = sel = last = hover = drag = null;
+    offer(null);
+    if (on !== building) {
+      building = on;
+      document.body.classList.toggle('building', on);
+      document.body.classList.toggle('play', !on);
+      following = !on;
+      he.stop();
+      size();
+      if (on) SOUND.play('wood');
+    }
+    tray();
+    hud();
+    tips();
   }
   let main = null; // what the large button does now
 
@@ -2112,7 +2685,7 @@
   }
   const GIVES = { egg: 'an egg', milk: 'milk', slime: 'slime', wool: 'wool' };
   const gain = (k, n) => (k !== 'house' ? n.gives : n.gives ? `${n.who} moves in, and leaves you ${GIVES[n.gives]} after a day with a pat.` : 'A nursery: little ones in new colours.');
-  function building(k, btn) {
+  function cardOf(k, btn) {
     const n = W.next(k),
       why = wait(k, n),
       o = W.order,
@@ -2206,23 +2779,26 @@
           return btn('build:' + k, `<canvas width="396" height="240" data-build="${k}:${n?.part ? 5 : n ? n.to : levelOf(k)}:${n?.part || (n || k !== 'wheel' ? '' : 'tower')}"></canvas><span><b>${named(k)}</b> ${dots(k)}<small>${why || fmt(n.price) + ' coins'}</small></span>`, why ? '' : 'class="go"');
         })
         .join('')}</div><div class="row">${btn('close', 'Back')}</div>`;
-    } else if (name.startsWith('build:')) el.innerHTML = building(name.slice(6), btn);
+    } else if (name.startsWith('build:')) el.innerHTML = cardOf(name.slice(6), btn);
     else if (name === 'rafts')
-      el.innerHTML = `<h2>Ready-made rafts</h2><small>Look how they work. Undo brings your own raft back.</small>${['Early', 'Middle', 'Late'].map(w => `<h3>${{ Early: 'Early game', Middle: 'Middle of the game', Late: 'Late game' }[w]}</h3><div class="rafts">${FLOW.RAFTS.filter(q => q.when === w).map(q => btn('raft:' + q.id, `<b>${q.n}</b><span>${q.line}</span><small>Day ${q.day}</small>`)).join('')}</div>`).join('')}<div class="row">${btn('close', 'Back')}</div>`;
+      el.innerHTML = `<h2>Ready-made rafts</h2><small>Look how they work, and change them as you like. Your own raft is kept: the menu brings it back.</small>${['Free', 'Early', 'Middle', 'Late'].map(w => `<h3>${{ Free: 'To try things', Early: 'Early game', Middle: 'Middle of the game', Late: 'Late game' }[w]}</h3><div class="rafts">${FLOW.RAFTS.filter(q => q.when === w).map(q => btn('raft:' + q.id, `<b>${q.n}</b><span>${q.line}</span><small>Day ${q.day}</small>`)).join('')}</div>`).join('')}<div class="row">${btn('close', 'Back')}</div>`;
     else if (name === 'menu')
       el.innerHTML = `<h2>The works</h2>
-        <div class="row">${btn('rafts', 'Ready-made rafts: early, middle, and late game', 'class="go"')}</div>
+        <div class="row">${btn('lessons', 'Learn by building: six small puzzles', 'class="go"')}${btn('rafts', 'Ready-made rafts', 'class="go"')}${mine ? btn('mine', 'Back to my own raft', 'class="go"') : ''}</div>
+        <div class="row">A day takes ${[['fast', '16 seconds, to watch'], ['short', '3 minutes'], ['game', '12 minutes, as in the game']].map(([k, n]) => btn('pace:' + k, n, `aria-pressed="${pace === k}"`)).join('')}</div>
         <div class="row">Jump ahead to day ${[8, 10, 13, 24, 43, 91, 110].map(d => btn('jump:' + d, d, W.day >= d ? 'disabled' : '')).join('')}</div>
-        <div class="row">${btn('open', 'Open everything', `aria-pressed="${W.open}"`)}${btn('mute', 'Sound: ' + (muted ? 'off' : 'on'))}${btn('hold', W.hold ? 'Days: stopped' : 'Days: running', `aria-pressed="${!!W.hold}"`)}</div>
+        <div class="row">${btn('open', 'Open everything', `aria-pressed="${W.open}"`)}${btn('mute', 'Sound: ' + (muted ? 'off' : 'on'))}${btn('hold', W.hold ? 'Days: stopped' : 'Days: running', `aria-pressed="${!!W.hold}"`)}${btn('sail', W.sail ? 'Under way' : 'At anchor', `aria-pressed="${!!W.sail}"`)}</div>
         <div class="row">${btn('reset', 'Start over')}${btn('close', 'Back')}</div>
         <small>Start over empties the raft and forgets everything here.</small>`;
+    else page(name, el, btn);
     el.scrollTop = 0;
     /* the pictures on the page */
     for (const cv of el.querySelectorAll('canvas')) {
       const back = c;
       c = cv.getContext('2d');
       c.scale(3, 3);
-      if (cv.dataset.icon) icon(cv.dataset.icon, 11, 11, 22);
+      if (cv.dataset.kind) (c.scale(0.72, 0.72), sample(cv.dataset.kind));
+      else if (cv.dataset.icon) icon(cv.dataset.icon, 11, 11, 22);
       else {
         const [k, l, part] = cv.dataset.build.split(':');
         portrait(k, +l, part, 132, 80);
@@ -2235,8 +2811,9 @@
   function act(id, b) {
     const [what, arg] = id.split(':');
     if (what === 'close') return panel(null);
-    if (what === 'rafts') return panel('rafts');
-    if (what === 'get') return (panel(null), pick(arg));
+    if (['rafts', 'lessons', 'bag', 'chest', 'menu'].includes(what)) return panel(what);
+    if (what === 'get') return (panel(null), build(true), pick(arg));
+    if (does(what, arg)) return;
     if (what === 'set') {
       const n = Math.max(0, Math.min(99999999, Math.floor(+$('amount').value || 0)));
       W.coins = n;
@@ -2245,8 +2822,8 @@
     } else if (what === 'coins') ((W.coins = +arg), (W.free = false));
     else if (what === 'free') W.free = !W.free;
     else if (what === 'up' || what === 'build') return panel(id);
-    else if (what === 'haul') return (panel(null), haul());
-    else if (what === 'sleep') return (panel(null), night());
+    else if (what === 'haul') return (panel(null), build(false), uncover());
+    else if (what === 'sleep') return (panel(null), build(false), goSleep());
     else if (what === 'cancel') {
       W.cancel();
       drop();
@@ -2273,30 +2850,31 @@
     else if (what === 'jump') {
       if (W.raft !== 'whole') W.makeWhole();
       W.day = +arg - 1;
-      clock = 0;
       tipAt = Math.max(tipAt, 2);
       panel(null);
       night();
+      he.home();
     } else if (what === 'hook') W.hook = !W.hook;
     else if (what === 'run') ((W.off[arg] = !W.off[arg]), W.water());
-    else if (what === 'night') ((W.night = !W.night), (W.nightAt = now), panel(null));
-    else if (what === 'mute') muted = !muted;
+    else if (what === 'night') ((W.night = !W.night), panel(null));
+    else if (what === 'mute') ((muted = !muted), SOUND.setLevel(muted ? 'off' : 'full'));
     else if (what === 'hold') W.hold = !W.hold;
     else if (what === 'raft') {
-      const tip = tipAt,
-        old = guide,
-        plan = FLOW.RAFTS.find(q => q.id === arg),
-        before = W.save(); // a ready raft comes with the whole boards and every crop
-      past.push([() => ((tipAt = tip), (guide = old), W.load({ ...before, coins: W.coins, free: W.free }))]);
+      const plan = FLOW.RAFTS.find(q => q.id === arg);
+      putAway(); // his own raft is put away safely
+      W.free = !!mine.w.free;
       FLOW.example(W, arg);
       guide = { n: plan.n, steps: plan.steps, i: 0 };
       flights = [];
       hand = null;
       clock = 0;
-      if (whole) $('whole').click();
+      build(false);
+      he.home();
+      if (cam.zoom < 1 || plan.x !== undefined) zoom(Math.max(cam.low, 0.62)); // first the whole of it
       if (plan.x !== undefined) cam.x = plan.x * CW;
       else harbor();
       if (plan.right) cam.x = Math.min(cam.x, 11 * CW);
+      following = false;
       clampCam();
       tips();
       panel(null);
@@ -2308,6 +2886,7 @@
       return;
     }
     if (open) panel(open);
+    changed();
     tray();
     hud();
     keep();
@@ -2318,10 +2897,15 @@
   });
   $('panel').addEventListener('click', e => e.target === $('panel') && panel(null));
 
-  /* ---------- fingers ---------- */
+  /* ---------- fingers ----------
+     While he plays, a tap is a wish: he goes there. While one builds, a tap chooses or sets something. A finger that slides only ever moves the view, and
+     two fingers only zoom: a thing moves only when it was tapped before, or when the finger rested on it first */
   let grab = null,
     hover = null,
+    sel = null, // the thing that was tapped, ready to be moved
+    last = null, // what was set just now: pulled along, it makes a row
     pans = new Map(); // fingers on the picture
+  const HOLD = 0.34; // seconds a finger rests before it lifts something
   const at = e => {
     const b = canvas.getBoundingClientRect();
     return { x: (e.clientX - b.left) / cam.z + cam.x, y: (e.clientY - b.top) / cam.z + cam.top };
@@ -2352,7 +2936,12 @@
     const [x, y] = wheelMid();
     return Math.hypot(p.x - x, p.y - y) < 52;
   };
-  function lay(k, q, done = grab.done) {
+  const covers = (t, p, more = 8) => {
+    const l = K[t.k].layer,
+      [a, b] = l === 'under' ? [Y.under - 6, Y.end] : l === 'boards' ? [Y.boards - 14, Y.boards + 16] : l === 'lane' ? [GUT[t.s] - 22, GUT[t.s] + 20] : [BASE[t.s] - 66, BASE[t.s] + 10];
+    return p.x > t.c * CW - more && p.x < (t.c + (K[t.k].w || 1)) * CW + more && p.y > a && p.y < b;
+  };
+  function lay(k, q, done) {
     if (K[k].tobi) {
       const no = W.why(k, q.c, 0);
       if (no) return no;
@@ -2362,251 +2951,405 @@
       return;
     }
     const r = W.place(k, q.c, q.s);
-    if (r.no) return r.no;
+    if (r.no) return W.stage && /coins/.test(r.no) ? 'That was the last one. Tap one that stands to move it.' : r.no;
     done.push(() => W.remove(r.t));
+    last = r.t;
     bump[r.t.id] = now;
     tone(300 + Math.random() * 60, 0.09, 0.1, 'triangle');
     for (let i = 0; i < 4; i++) drops.push({ x: (r.t.c + 0.5) * CW, y: K[k].layer === 'under' ? Y.water : BASE[r.t.s], vx: Math.random() * 60 - 30, vy: -40, t: 0.3, col: '#f2dcae' });
   }
-  function erase(p) {
-    const t = under(p);
-    if (!t) return;
+  function erase(t, done) {
     const r = W.remove(t);
     if (r.no) return note(r.no);
-    grab.done.push(() => W.restore(t));
+    done.push(() => W.restore(t));
+    if (last === t) last = null;
     tone(180, 0.12, 0.08, 'triangle');
+  }
+  /* what was done with one finger is one step of Undo */
+  function did(done) {
+    if (done.length) (past.push(done), past.length > 30 && past.shift(), W.water());
+    tray();
+    hud();
+    keep();
+    if (done.length) changed();
+    ask();
+  }
+
+  /* ---------- a small bar over the raft: what fits here, or what can be done with this ---------- */
+  function offer(text, cards = [], buttons = []) {
+    const el = $('pick');
+    el.replaceChildren();
+    document.body.classList.toggle('picking', !!text);
+    if (!text) return;
+    const s = document.createElement('span');
+    s.textContent = text;
+    el.append(s);
+    for (const [k, f] of cards) {
+      const b = document.createElement('button'),
+        cv = document.createElement('canvas'),
+        back = c;
+      cv.width = cv.height = 90;
+      c = cv.getContext('2d');
+      c.scale(90 / 56, 90 / 56);
+      c.translate(5, 0);
+      sample(k);
+      c = back;
+      b.append(cv, K[k].n, document.createElement('br'), String(tag(k)));
+      b.dataset.k = k;
+      b.onclick = f;
+      el.append(b);
+    }
+    for (const [n, f, cls] of buttons) {
+      const b = document.createElement('button');
+      b.textContent = n;
+      b.className = 'word ' + (cls || '');
+      b.onclick = f;
+      el.append(b);
+    }
+    el.scrollLeft = 0;
+  }
+  /* an empty place was touched: everything that may stand there. The place comes first, the piece second */
+  function offerHere(c0, s, text, list) {
+    list = list.filter(k => !locked(k) && (!K[k].tobi || !standing(K[k].tobi)) && (!W.stage || W.gift[k] > 0));
+    if (!list.length) return offer(null);
+    offer(
+      text,
+      list.map(k => [
+        k,
+        () => {
+          const done = [];
+          const q = { c: Math.max(0, Math.min(FLOW.COLS - (K[k].w || 1), c0 - Math.floor(((K[k].w || 1) - 1) / 2))), s: Math.max(0, s) };
+          offer(null);
+          const no = lay(k, q, done);
+          if (no) note(no);
+          else again(k);
+          did(done);
+        },
+      ]),
+      [['✕', () => offer(null)]],
+    );
+  }
+  const ABOUT = {
+    crate: 'What rolls off the end of a gutter lands here.',
+    churn: 'Eggs and milk go in.',
+    jar: 'Radish, potato, and fig become jam overnight.',
+    soap: 'Slime from the snail goes in.',
+    loom: 'Wool from the rabbit goes in.',
+    chain: 'It lifts the ropes beside it when the lever is pulled.',
+    boards: 'A second floor. Clear it before you move it.',
+    coop: 'The animal house.',
+    stall: 'People come by and buy.',
+    hut: 'Yours, for whatever you like.',
+    tank: 'Its water runs both ways, and down into the line below.',
+  };
+  function choose(t) {
+    sel = t;
+    hand = null;
+    const own = K[t.k].tobi,
+      about = t.k === 'gutter' ? (W.solve().fed.has(t.s + ',' + t.c) ? 'Water runs through it.' : 'No water reaches it.') : ABOUT[t.k] || HOW[t.k] || '';
+    const list = [];
+    if (own) list.push(['Upgrade', () => panel('build:' + own), 'go']);
+    else if (!t.fixed)
+      list.push([
+        'Put away',
+        () => {
+          const done = [];
+          erase(t, done);
+          sel = null;
+          offer(null);
+          did(done);
+        },
+      ]);
+    list.push(['✕', () => ((sel = null), offer(null))]);
+    tone(420, 0.07, 0.06, 'triangle');
+    offer(t.fixed ? `${K[t.k].n}. It belongs to the puzzle and stays.` : `${K[t.k].n}. ${about} Drag it, or tap a green place.`, [], list);
+    if (t.fixed) sel = null;
+    tray();
+  }
+  /* a finger on the raft while one builds */
+  function buildTap(p, done) {
+    if (hand === 'away') {
+      const t = under(p);
+      if (t) erase(t, done);
+      return;
+    }
+    if (hand) {
+      const q = snap(p, hand),
+        k = hand,
+        no = lay(k, q, done);
+      if (no) note(no);
+      else again(k);
+      return;
+    }
+    const gap = gaps().find(g => Math.hypot(p.x - gapAt(g)[0], p.y - gapAt(g)[1]) < Math.max(20, 24 / cam.z));
+    if (gap && !sel) {
+      note(gap.say);
+      return offerHere(gap.c, gap.s, gap.say, gap.fits);
+    }
+    if (sel && W.things.includes(sel) && !covers(sel, p, 0)) {
+      const q = place(p, sel.k),
+        other = under(p);
+      if (!W.why(sel.k, q.c, q.s, sel) || (K[sel.k].bed && K[other?.k]?.bed)) return shift(sel, q, done);
+    }
+    const t = under(p);
+    if (t && t !== sel) return choose(t);
+    sel = null;
+    offer(null);
+    if (t) return;
+    if (p.x > WORLD || p.x < 0) return;
+    if (onWheel(p) && p.y > Y.deck) return W.stage || panel('build:wheel');
+    /* an empty place */
+    const col = Math.floor(p.x / CW),
+      s = p.y > Y.under ? -1 : p.y < Y.boards ? 1 : 0,
+      lane = s === 1 ? p.y < Y.floor1 : s === 0 && p.y < Y.floor0;
+    let list = W.fits(col, s);
+    if (s >= 0) list = list.filter(k => (K[k].layer === 'lane') === lane || K[k].layer === 'boards');
+    if (list.length) offerHere(col, s, 'What goes here?', list);
+    else if (s === 1) note('Up here it needs boards first: “Upstairs”.');
+  }
+  function shift(t, q, done) {
+    const from = { c: t.c, s: t.s },
+      r = W.move(t, q.c, q.s);
+    if (r.no) return note(r.no);
+    if (r.same) return;
+    done.push(() => W.move(t, from.c, from.s));
+    tone(320, 0.1, 0.1, 'triangle');
+    bump[t.id] = now;
+    sel = null;
+    offer(null);
+  }
+
+  /* two fingers: the point between them stays between them */
+  const pinch = () => {
+    const [a, b] = [...pans.values()],
+      r = canvas.getBoundingClientRect();
+    return { x: (a.x + b.x) / 2 - r.left, y: (a.y + b.y) / 2 - r.top, d: Math.max(24, Math.hypot(a.x - b.x, a.y - b.y)) };
+  };
+  let two = null;
+  /* a finger that rested on a thing lifts it; with a piece in the hand it begins a row */
+  function lift() {
+    const p = grab.p;
+    if (hand && hand !== 'away') {
+      if (!(ROWS.includes(hand) || K[hand].bed)) return;
+      const q = place(p, hand);
+      if (W.why(hand, q.c, q.s) || lay(hand, q, grab.done)) return;
+      ((grab.mode = 'draw'), (grab.drew = q));
+    } else if (!hand) {
+      const t = under(p);
+      if (!t || t.fixed) return;
+      sel = null;
+      offer(null);
+      Object.assign(grab, { mode: 'move', t, over: { c: t.c, s: t.s } });
+      note('Lifted. Let go on a green place.');
+    } else return;
+    navigator.vibrate?.(18);
+    tone(420, 0.07, 0.07, 'triangle');
   }
   canvas.addEventListener('pointerdown', e => {
     ear ??= new (window.AudioContext || window.webkitAudioContext)();
     ear.resume?.();
-    glide = null;
-    pans.set(e.pointerId, e.clientX);
-    canvas.setPointerCapture(e.pointerId);
+    pans.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try {
+      canvas.setPointerCapture(e.pointerId);
+    } catch {}
     if (pans.size > 1) {
-      if (grab) ((grab.two = true), (grab.t = null));
-      return;
-    }
-    const p = at(e),
-      pile = p.y > Y.floor0 && p.y < Y.under && W.piles[Math.floor(p.x / CW)];
-    grab = { id: e.pointerId, p, over: null, sx: e.clientX, sy: e.clientY, last: e.clientX, far: false, done: [], t: null };
-    if (W.raft !== 'whole' && !onWheel(p)) {
-      grab.wreck = Math.floor(p.x / CW);
-      return;
-    }
-    if (onTarp(p)) return (grab.tarp = true);
-    if (hand === 'away') return erase(p);
-    const low = p.y > Y.lane0 && p.y < Y.under;
-    if (!hand && low) {
-      /* the egg, what an animal left, and the animals themselves come before what stands there */
-      const h = W.coop();
-      if (W.egg !== null && Math.abs(p.x - (W.egg + 0.5) * CW - 14) < 22) return (grab.egg = true);
-      const i = W.finds.findIndex((f, i) => Math.abs(p.x - (f.c + 0.5) * CW - ((i % 3) - 1) * 8) < 20);
-      if (i >= 0) return (grab.find = i);
-      for (let l = 1; h && l <= Math.min(4, W.house); l++) if (p.y > BASE[0] - 34 && Math.abs(p.x - animalX(h, l)) < 26) return (grab.pet = l);
-    }
-    if (hand) {
-      const q = (K[hand].w || 1) > 1 ? snap(p, hand) : place(p, hand),
-        mine = W.at(K[hand].layer, q.c, q.s);
-      if (mine) grab.t = under(p) || mine;
-      else if (onWheel(p)) grab.wheel = true;
-      else {
-        const no = lay(hand, q);
-        if (no) note(no);
-        else if (hand) grab.drew = q;
+      /* a second finger: whatever the first one had begun is taken back */
+      if (grab) {
+        for (const f of grab.done.reverse()) f();
+        if (grab.done.length) W.water();
       }
-    } else if (onWheel(p)) grab.wheel = true;
-    else if (pile) grab.pile = Math.floor(p.x / CW);
-    else grab.t = under(p);
-    if (grab.t) grab.over = { c: grab.t.c, s: grab.t.s };
+      grab = null;
+      glide = zooming = null;
+      following = false;
+      two = { ...pinch(), zoom: cam.zoom };
+      return;
+    }
+    if (trial) return;
+    grab = { id: e.pointerId, p: at(e), sx: e.clientX, sy: e.clientY, at: now, mode: null, t: null, over: null, done: [] };
   });
   canvas.addEventListener('pointermove', e => {
-    const p = at(e);
-    if (e.pointerType === 'mouse' && hand && hand !== 'away') hover = snap(p, hand);
-    if (!pans.has(e.pointerId)) return;
-    const dx = e.clientX - pans.get(e.pointerId);
-    pans.set(e.pointerId, e.clientX);
-    if (pans.size > 1) {
-      cam.x -= dx / pans.size / cam.z;
+    const p = at(e),
+      was = pans.get(e.pointerId);
+    if (building && e.pointerType === 'mouse' && hand && hand !== 'away' && !grab?.mode) hover = snap(p, hand);
+    if (!was) return;
+    const dx = e.clientX - was.x,
+      dy = e.clientY - was.y;
+    pans.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (two) {
+      if (pans.size < 2) return;
+      const q = pinch();
+      zoom(clamp((two.zoom * q.d) / two.d, cam.low, CLOSEST), q.x, q.y);
+      cam.x -= (q.x - two.x) / cam.z;
+      cam.top -= (q.y - two.y) / cam.z;
+      [two.x, two.y] = [q.x, q.y];
       return clampCam();
     }
-    if (grab?.id !== e.pointerId || grab.two) return;
-    if (Math.hypot(e.clientX - grab.sx, e.clientY - grab.sy) > 10) grab.far = true;
+    if (grab?.id !== e.pointerId) return;
+    if (!grab.mode && Math.hypot(e.clientX - grab.sx, e.clientY - grab.sy) > 9) {
+      /* it slides: only what was chosen before comes along, everything else is the view */
+      if (building && hand && last && last.k === hand && W.things.includes(last) && covers(last, grab.p, 4)) ((grab.mode = 'draw'), (grab.drew = { c: last.c, s: last.s }));
+      else if (building && sel && W.things.includes(sel) && covers(sel, grab.p)) (Object.assign(grab, { mode: 'move', t: sel, over: { c: sel.c, s: sel.s } }), offer(null), (sel = null));
+      else ((grab.mode = 'pan'), (glide = zooming = null), (following = false));
+    }
     grab.screen = e.clientX;
-    if (hand === 'away') return erase(p);
-    if (grab.drew) {
-      /* draw a row, with no gaps when the finger is fast */
+    if (grab.mode === 'pan') {
+      cam.x -= dx / cam.z;
+      cam.top -= dy / cam.z;
+      clampCam();
+    } else if (grab.mode === 'draw') {
+      /* a row, with no gaps when the finger is fast */
       const q = place(p, hand),
-        from = grab.drew;
-      if (q.s !== from.s && K[hand].layer !== 'under') return;
-      const step = K[hand].w || 1,
+        from = grab.drew,
+        step = K[hand].w || 1,
         d = Math.sign(q.c - from.c);
       for (let col = from.c + d * step; d && (q.c - col) * d >= 0; col += d * step) {
-        if (!W.why(hand, col, from.s)) lay(hand, { c: col, s: from.s });
+        if (!W.why(hand, col, from.s) && lay(hand, { c: col, s: from.s }, grab.done)) break;
         grab.drew = { c: col, s: from.s };
       }
-    } else if (grab.t && grab.far) grab.over = snap(p, grab.t.k, grab.t);
-    else if (!grab.t && !hand && grab.far && !grab.wheel) {
-      cam.x -= dx / cam.z;
-      clampCam();
+    } else if (grab.mode === 'move') {
+      if (e.pointerType !== 'mouse') p.y -= 22 / cam.z; // above the finger, so that it can be seen
+      grab.over = snap(p, grab.t.k, grab.t);
     }
   });
   const up = e => {
     pans.delete(e.pointerId);
     if (e.pointerType !== 'mouse') hover = null;
-    if (grab?.id !== e.pointerId) return;
-    const { t, far, over, done, p } = grab;
-    if (e.type === 'pointerup' && !grab.two) {
-      const sold = r => r && (r.sold ? (words.push({ s: '+' + r.sold, k: r.k, x: p.x, y: p.y - 20, t: 1.2 }), stow(r.k), coin()) : (tok(Math.floor(p.x / CW)), words.push({ s: 'into the ' + K[r.into.k].n.toLowerCase(), x: p.x, y: p.y - 24, t: 1.1, size: 12 })));
-      if (grab.tarp) haul();
-      else if (grab.wreck !== undefined && !far) {
-        const r = W.clear(grab.wreck);
-        if (r?.got) (words.push({ s: '+' + r.got, x: p.x, y: p.y - 24, t: 1 }), coin(), FLOW.FOUND[r.k] && words.push({ s: '+' + FLOW.FOUND[r.k][1], k: MAT[FLOW.FOUND[r.k][0]], x: p.x + 14, y: p.y + 2, t: 1.4 }), r.k === 'chest' && note('Under the moss, a chest. Sea glass, and a note in Grandpa’s hand.'));
-        else if (r?.stuck) ((shaken = { c: grab.wreck, t: now + 0.4 }), tone(150, 0.12, 0.1, 'square'));
-      } else if (grab.egg && !far) sold(W.findEgg());
-      else if (grab.find !== undefined && !far) sold(W.collect(grab.find));
-      else if (grab.pet && !far) {
-        const r = W.pet(grab.pet);
-        tone(pitch(9 + grab.pet), 0.25, 0.07);
-        if (!r.again) words.push({ s: '♥', x: p.x, y: p.y - 30, t: 1, size: 20 });
-        else note('Petted already today.');
-      } else if (grab.wheel && !far) panel('build:wheel');
-      else if (grab.pile !== undefined && !far) {
-        const kind = W.piles[grab.pile]?.k,
-          v = W.take(grab.pile);
-        if (v) (words.push({ s: '+' + v, k: kind, x: p.x, y: p.y - 20, t: 1.2 }), stow(kind), coin());
-      } else if (t && !far) tap(t, p);
-      else if (t && far && over) {
-        const from = { c: t.c, s: t.s };
-        const r = W.move(t, over.c, over.s);
-        if (r.no) note(r.no);
-        else if (!r.same) (done.push(() => W.move(t, from.c, from.s)), tone(320, 0.1, 0.1, 'triangle'));
-      }
+    if (two) {
+      if (!pans.size) two = null;
+      return;
     }
-    if (done.length) (past.push(done), past.length > 30 && past.shift(), W.water());
-    if (grab.drew) again(hand);
+    if (trial && e.type === 'pointerup' && !grab) return trial.won || stopTrial();
+    if (grab?.id !== e.pointerId) return;
+    const { mode, t, over, done, p } = grab;
     grab = null;
-    tray();
-    hud();
-    keep();
-    ask();
+    if (e.type !== 'pointerup' || mode === 'pan') return;
+    if (!building) return playTap(p);
+    if (mode === 'move') shift(t, over, done);
+    else if (mode === 'draw') again(hand);
+    else buildTap(p, done);
+    did(done);
   };
   canvas.addEventListener('pointerup', up);
   canvas.addEventListener('pointercancel', up);
   canvas.addEventListener('pointerleave', e => e.pointerType === 'mouse' && (hover = null));
-  function tap(t, p) {
-    const pop = (v, k = t.last) => (words.push({ s: '+' + v, k, x: p.x, y: p.y - 20, t: 1.2 }), stow(k), coin());
-    if (K[t.k].bed || t.k === 'kelp' || t.k === 'clam') {
-      const r = W.tend(t);
-      if (r.got) (pop(r.got, t.k), K[t.k].bed && leaves((t.c + 0.5) * CW, BASE[t.s] - 26), (bump[t.id] = now));
-      else if (r.wet) {
-        tone(520, 0.1, 0.07, 'triangle');
-        for (let i = 0; i < 14; i++) drops.push({ x: (t.c + 0.5) * CW + Math.random() * 28 - 14, y: BASE[t.s] - 52 - Math.random() * 16, vy: 20, t: 0.36, r: 1.8 });
-      } else note(K[t.k].bed ? 'Watered. It grows overnight.' : 'Still growing under there.');
-    } else if (t.n !== undefined && (t.k === 'crate' || t.k === 'soup' || t.k === 'chowder')) {
-      const v = W.sell(t);
-      if (v) pop(v);
-      else note(t.k === 'crate' ? 'Empty. What rolls off the end of a gutter lands here.' : `Waiting for ${K[t.k].of.filter(q => !t.has[q]).join(' and ')}.`);
-    } else if (t.k === 'tank') {
-      if (W.level < 2) note('The lever comes with the wheel at level 2.');
-      else if (W.hooked()) note('The hook is on: ripe things fall one by one. Tap the wheel to take it off.');
-      else pull();
-    } else if (t.k === 'coop') panel('build:house');
-    else if (['churn', 'jar', 'soap', 'loom'].includes(t.k)) {
-      const r = W.gather(t);
-      if (r.sold) pop(r.sold);
-      else if (r.posted) (tok(t.c), note(r.posted === 'post' ? 'Into the post crates.' : 'Onto the stall.'));
-      else note(t.inside.length ? 'Ready in the morning.' : { churn: 'Eggs and milk go in, by themselves.', jar: 'Let a gutter end here: radish, potato, or fig become jam overnight.', soap: 'Slime from the snail goes in.', loom: 'Wool from the rabbit goes in.' }[t.k]);
-    } else if (t.k === 'post') note(t.inside.length ? `${t.inside.length} inside. Full crates of four leave in the morning; a lit sign pays more.` : 'End a gutter here. Four make a crate; the post boat takes it in the morning.');
-    else if (t.k === 'stall') panel('build:stall');
-    else if (t.k === 'hut') {
-      const v = W.sell(t);
-      if (v) pop(v);
-      else panel('build:hut');
-    } else if (t.k === 'gutter') note(W.solve().fed.has(t.s + ',' + t.c) ? 'Water runs away from the barrel.' : 'The water does not reach this one.');
-    else if (t.k === 'chain') note('It lifts when the lever is pulled.');
-    else if (t.k === 'tree') note('Figs fall all day, into the gutter below.');
-  }
+  canvas.addEventListener(
+    'wheel',
+    e => {
+      e.preventDefault();
+      const b = canvas.getBoundingClientRect();
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) ((cam.x += e.deltaX / cam.z), (following = false), clampCam());
+      else zoom(clamp(cam.zoom * Math.exp(-e.deltaY * 0.0016), cam.low, CLOSEST), e.clientX - b.left, e.clientY - b.top);
+    },
+    { passive: false },
+  );
   function pull() {
     for (const t of W.things) if (t.k === 'tank') t.pulled = now + 0.35;
     tone(150, 0.1, 0.16, 'square');
     if (!W.lever()) note('Nothing is ready to fall yet.');
   }
   $('lever').onclick = () => {
-    if (main === 'haul') haul();
-    else if (main === 'sleep') night();
+    if (main === 'haul') (build(false), uncover());
+    else if (main === 'sleep') goSleep();
     else if (main === 'raft') {
       W.raft = 'tobi';
-      note('Tobi will work tonight. Sleep, and look in the morning.');
-    } else pull();
+      note('Tobi will work tonight. Tap the door of the boat to sleep.');
+    } else toLever();
     hud();
     keep();
   };
 
   $('undo').onclick = () => {
+    if (trial) return;
     const steps = past.pop();
     if (!steps) return note('Nothing to undo.');
     for (const f of steps.reverse()) f();
     flights = [];
+    sel = last = null;
+    offer(null);
+    W.water();
+    gapKey = '';
     tray();
     hud();
     keep();
     note('Undone.');
   };
-  $('done').onclick = () => ((hand = null), (hover = null), tray());
-  $('sail').onclick = () => {
-    W.sail = !W.sail;
-    $('sail').setAttribute('aria-pressed', W.sail);
-    $('sail').textContent = W.sail ? 'Anchor' : 'Sail';
-    note(W.sail ? 'Under way: the wheel turns twice as fast.' : 'At anchor.');
-    keep();
-  };
-  $('whole').onclick = () => {
-    whole = !whole;
-    $('whole').setAttribute('aria-pressed', whole);
-    const mid = cam.x + cam.w / 2;
-    size();
-    if (!whole) ((cam.x = mid - cam.w / 2), clampCam());
-  };
-  let panning = 0;
+  $('done').onclick = () => (W.stage ? goHome() : build(false));
+  $('build').onclick = () => build(true);
+  $('try').onclick = () => (trial ? trial.won || stopTrial() : tryIt());
+  $('closer').onclick = () => nearer(1.3);
+  $('farther').onclick = () => nearer(1 / 1.3);
   for (const [id, d] of [
     ['left', -1],
     ['right', 1],
   ]) {
-    $(id).addEventListener('pointerdown', () => (panning = d));
-    for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) $(id).addEventListener(ev, () => (panning = 0));
+    $(id).addEventListener('pointerdown', () => he.hold(d));
+    for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) $(id).addEventListener(ev, () => he.hold(0));
   }
+  const WAY = { ArrowLeft: -1, a: -1, A: -1, ArrowRight: 1, d: 1, D: 1 },
+    CLIMB = { ArrowUp: 1, w: 1, W: 1, ArrowDown: -1, s: -1, S: -1 };
   addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT') return e.key === 'Enter' && act('set');
-    if (e.key === 'ArrowLeft') cam.x -= CW * 2;
-    if (e.key === 'ArrowRight') cam.x += CW * 2;
-    if (e.key === 'Escape') ((hand = null), panel(null), tray());
-    clampCam();
+    if (e.key === '+' || e.key === '=') return nearer(1.3);
+    if (e.key === '-') return nearer(1 / 1.3);
+    if (e.key === 'Escape') {
+      if (open) panel(null);
+      else if (hand || sel) ((hand = sel = last = null), offer(null), tray());
+      else if (building && !W.stage) build(false);
+      return;
+    }
+    if (open || e.ctrlKey || e.metaKey) return;
+    if (building) {
+      if (e.key in WAY) ((cam.x += WAY[e.key] * CW * 2), clampCam());
+      return;
+    }
+    if (e.key in WAY) he.hold(WAY[e.key]);
+    else if (e.key in CLIMB) he.pole(CLIMB[e.key]);
+    else if (e.key === ' ') (e.preventDefault(), e.repeat || he.jump());
+    else if ((e.key === 'e' || e.key === 'E' || e.key === 'Enter') && !e.repeat) playTap({ x: he.me.x + he.me.dir * 14, y: he.me.y - 24 });
+    else if (e.key === 'b' || e.key === 'B') build(true);
+  });
+  addEventListener('keyup', e => {
+    if (e.key in WAY) he.hold(0);
+    if (e.key in CLIMB) he.pole(0);
   });
   $('coins').onclick = () => panel('coins');
-  $('menu').onclick = () => panel('menu');
+  $('menu').onclick = $('menu2').onclick = () => panel('menu');
   $('up').onclick = () => panel('up');
-  $('day').onclick = () => night();
-  $('tip').onclick = () => guide ? ((guide.i = (guide.i + 1) % 3), tips()) : ((tipAt = (tipAt + 1) % TIPS.length), ($('tip').textContent = TIPS[tipAt][0]));
-
+  $('bag').onclick = $('cup').onclick = () => panel('bag');
+  $('day').onclick = () => (W.stage ? null : panel('day'));
+  $('tip').onclick = () => {
+    if (W.stage) note(lessonOf().steps[hint++ % 2]);
+    else if (guide) ((guide.i = (guide.i + 1) % 3), tips());
+    else {
+      /* where is it? */
+      const q = TIPS[tipAt][2]();
+      if (Array.isArray(q) && !building) ((glide = q[0] - cam.w / 2), (following = false));
+    }
+  };
   /* ---------- time ---------- */
-  function night() {
+  function night(late = false, slept = false) {
+    if (W.stage) return;
     clock = 0;
     const work = W.raft === 'tobi' || (W.order && !W.order.done);
-    if (work) drop(); // what he has built stays built
-    W.dawn();
+    if (work && ordered) drop(); // what he has built stays built
+    dawnOf = { sold: Object.entries(W.chest), late, post: '' };
+    W.dawn(late);
+    dawnOf.paid = W.paid;
+    const post = W.events.find(e => e.e === 'post');
+    if (post) dawnOf.post = `The post boat took ${post.n} crate${post.n > 1 ? 's' : ''}. <b>+${fmt(post.sum)}</b>`;
     hear();
-    if (work) {
-      dark = calm ? 0.6 : 1.7;
-      for (const t of [0.05, 0.27, 0.49, 0.85, 1.07]) tone(210, 0.07, 0.13, 'square', t);
-    }
-    tone(pitch(3), 0.5, 0.05, 'sine', work ? 1.4 : 0);
+    if (work || slept || late) dark = calm ? 0.6 : 1.7;
+    if (work) for (const t of [0.05, 0.27, 0.49, 0.85, 1.07]) tone(210, 0.07, 0.13, 'square', t);
+    if (slept || late) setTimeout(() => (SOUND.play('morning'), open || building || panel('morning')), 1900);
+    else tone(pitch(3), 0.5, 0.05, 'sine', work ? 1.4 : 0);
+    if (late) he.home();
     hud();
     keep();
   }
 
   /* ---------- keeping ---------- */
   const NAME = 'lantern-works-3';
-  const state = () => ({ w: W.save(), tipAt, clock, muted, x: cam.x });
+  const state = () => ({ w: trial ? trial.back : W.save(), tipAt, clock, muted, x: cam.x, v: 4, pace, zoom: cam.zoom, mine, solved, stage: W.stage || null, guide });
   let erased = false;
   const keep = () => {
     if (erased) return;
@@ -2615,9 +3358,11 @@
     } catch {}
   };
   function reset() {
-    tobi = fallen = site = asking = ordered = visitor = null;
+    if (trial) stopTrial();
+    tobi = fallen = site = asking = ordered = visitor = mine = null;
     dark = 0;
-    W.load(FLOW.make().save());
+    W.stage = null;
+    W.load({ ...FLOW.make().save(), bag: {}, chest: {} });
     W.night = W.hold = false;
     past.length = 0;
     flights = [];
@@ -2628,12 +3373,13 @@
     guide = null;
     glide = null;
     clock = 0;
-    harbor();
-    if (whole) $('whole').click();
-    clampCam();
-    $('sail').setAttribute('aria-pressed', false);
-    $('sail').textContent = 'Sail';
+    solved = {};
     panel(null);
+    build(false);
+    he.home();
+    zoom(1);
+    harbor();
+    clampCam();
     tray();
     hud();
     tips();
@@ -2647,20 +3393,29 @@
     } catch {}
     if (s?.w) {
       W.load(s.w);
-      tipAt = s.tipAt || 0;
-      clock = s.clock || 0;
+      if (s.v >= 4) tipAt = Math.min(s.tipAt || 0, TIPS.length - 1); // the lines were others before
+      if (s.v >= 4 && s.pace in LENGTHS) pace = s.pace;
+      clock = s.v >= 4 ? s.clock || 0 : 0;
       muted = !!s.muted;
+      mine = s.mine || null;
+      solved = s.solved || {};
+      guide = s.guide || null;
+      cam.zoom = s.zoom || 1;
       cam.x = s.x ?? cam.x;
       seen = s.x !== undefined;
-      $('sail').setAttribute('aria-pressed', W.sail);
-      $('sail').textContent = W.sail ? 'Anchor' : 'Sail';
     }
+    W.bag ||= {};
+    W.chest ||= {};
+    W.auto = pace === 'fast';
+    SOUND.setLevel(muted ? 'off' : 'full');
     size();
     if (!seen) (harbor(), clampCam());
+    if (s?.stage && FLOW.LESSONS.some(l => l.id === s.stage)) ((W.stage = s.stage), build(true));
     tray();
     hud();
     tips();
     if (innerWidth < innerHeight) note('Turn the phone on its side: there is much more room.');
+    if (!s?.w) panel('hello');
   }
 
   /* ---------- the loop ---------- */
@@ -2673,36 +3428,59 @@
     const dt = Math.min(0.1, (ms - was) / 1000 || 0);
     was = ms;
     now += dt;
-    const power = W.power();
+    time += dt;
+    world.hour = hour();
+    const wasDusk = dusk;
+    dusk = evening();
+    if (dusk > 0.45 && wasDusk <= 0.45) litAt = now;
+    const power = W.power(),
+      still = !!open || building;
     spin += calm || !W.level ? 0 : dt * 1.6 * power.speed;
     if (W.sail) gone += dt * 20;
-    if (!open && !W.hold && !grab) {
+    if (!still && !W.hold && !W.stage && dark <= 0) {
       clock += dt;
-      if (clock >= DAY) night();
-      for (fig += dt; fig >= DAY / FLOW.FRUIT; fig -= DAY / FLOW.FRUIT) W.fruit();
-      /* the hook: what is ripe falls one at a time, spread over what is left of the day */
+      if (clock >= long()) night(pace !== 'fast');
+      for (fig += dt; fig >= long() / FLOW.FRUIT; fig -= long() / FLOW.FRUIT) W.fruit();
+      /* the hook: what is ripe falls one at a time, spread over what is left of the day, but never so slowly that nothing seems to happen */
       hooked += dt;
       const left = W.hooked() ? W.waiting() : 0;
-      if (left && hooked >= Math.max(0.5, (DAY - clock) / (left + 1))) {
+      if (left && hooked >= clamp((long() - clock) / (left + 1), 0.5, 2.2)) {
         hooked = 0;
         for (const t of W.things) if (t.k === 'tank') t.pulled = now + 0.35;
         W.drip();
       }
-      if ((buyer += dt) > 3.5) ((buyer = 0), W.customer());
+      if ((buyer += dt) > (long() * 3.5) / 16 / (pace === 'fast' ? 1 : 1.5)) ((buyer = 0), W.customer());
+    }
+    he.step(dt, still);
+    SOUND.mood({ dt, inside: false, speed: W.sail ? 0.5 : 0, night: dusk, shore: 0.3 });
+    if (grab && building && !grab.mode && now - grab.at > HOLD) {
+      grab.at = Infinity;
+      lift();
+    }
+    if (zooming !== null) {
+      const d = zooming - cam.zoom,
+        b = canvas.getBoundingClientRect(),
+        on = !building && following;
+      zoom(Math.abs(d) < 0.004 || calm ? zooming : cam.zoom + d * Math.min(1, dt * 10), on ? clamp((he.me.x - cam.x) * cam.z, 0, b.width) : undefined, on ? clamp((he.me.y - 30 - cam.top) * cam.z, 0, b.height) : undefined);
+      if (Math.abs(d) < 0.004 || calm) zooming = null;
     }
     if (glide !== null) {
       const before = cam.x;
       cam.x += (glide - cam.x) * Math.min(1, dt * 6);
       clampCam();
-      if (Math.abs(cam.x - before) < 0.2 || whole) glide = null;
+      if (Math.abs(cam.x - before) < 0.2) glide = null;
+    } else if (following && !building && !zooming) {
+      const k = calm ? 1 : 1 - Math.exp(-dt * 3.2);
+      cam.x += (he.me.x + he.me.dir * Math.min(70, cam.w * 0.1) - cam.w / 2 - cam.x) * k;
+      cam.top += (he.me.y - cam.h * 0.66 - cam.top) * k;
+      clampCam();
     }
     if (drag) {
       const b = canvas.getBoundingClientRect(),
         d = drag.x < b.left + 44 ? -1 : drag.x > b.right - 44 ? 1 : 0;
       if (d) ((glide = null), (cam.x += d * 260 * dt), clampCam());
     }
-    if (panning) ((glide = null), (cam.x += panning * 420 * dt), clampCam());
-    if (grab?.screen !== undefined && (grab.t || grab.drew) && grab.far) {
+    if (grab?.screen !== undefined && (grab.mode === 'move' || grab.mode === 'draw')) {
       /* near an edge the view follows */
       const b = canvas.getBoundingClientRect(),
         d = grab.screen < b.left + 44 ? -1 : grab.screen > b.right - 44 ? 1 : 0;
@@ -2715,6 +3493,7 @@
     }
     hear();
     fly(dt);
+    if (trial && now > trial.end && !flights.length && !W.events.length) stopTrial();
     for (const d of drops) {
       if (d.wait > 0) d.wait -= dt;
       else ((d.t -= dt), (d.x += (d.vx || 0) * dt), (d.y += d.vy * dt), (d.vy += 300 * dt));
@@ -2739,7 +3518,15 @@
   window.works = {
     W,
     cam,
+    PLAY: he,
     night,
+    build,
+    zoom,
+    at: h => (clock = ((h - 6) / 20) * long()),
+    play: (x, y) => playTap({ x, y }),
+    get busy() {
+      return he.going || flights.length > 0;
+    },
     screen: (x, y) => {
       const b = canvas.getBoundingClientRect();
       return [(x - cam.x) * cam.z + b.left, (y - cam.top) * cam.z + b.top];

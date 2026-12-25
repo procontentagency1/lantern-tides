@@ -109,6 +109,20 @@ def _(L):
         tail(L, -18 + i * 9, 4, (16, 30, 12, 24, 15)[i], 6, 0)
 
 
+# ---------- the way upstairs ----------
+@pic('ladder', -17, -124, 17, 3, 77)
+def _(L):
+    for y in range(-8, -112, -13):  # rungs, each a little different
+        t = R(L, -0.7, 0.7)
+        L.shape(f'M-11 {y - 2.3 + t}L11 {y - 2.3 - t}L11 {y + 2.1 - t}L-11 {y + 2.1 + t}Z', 'oak_light', R(L, 0.52, 0.62), line=0.7, grain=0)
+    for s in (-1, 1):
+        L.shape(f'M{s * 13.8 - 2.6} -119Q{s * 13.8} -123 {s * 13.8 + 2.6} -119L{s * 13.8 + 2.9} 1H{s * 13.8 - 2.9}Z', 'oak', 0.52, form='column', line=0.9, grain=90)
+        for y in (-86, -34):
+            L.shape(rect(s * 13.8 - 3.4, y, 6.8, 5), 'linen', 0.5, line=0.55)
+            for i in (1.6, 3.3):
+                L.stroke(f'M{s * 13.8 - 3.2} {y + i}H{s * 13.8 + 3.2}', 'walnut', 0.3, 0.45, 0.7, False)
+
+
 # ---------- water: barrel, lever, wheel ----------
 @pic('tank', -3, -96, 95, 2, 18)
 def _(L):

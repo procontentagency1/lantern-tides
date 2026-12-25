@@ -136,7 +136,7 @@ for (const { id, steps } of F.RAFTS) {
   if (['orchard', 'signs', 'biggest'].includes(id)) check(id + ' ships', w.stats.shipped > 0, JSON.stringify(w.stats));
 }
 {
-  const earns = when => F.RAFTS.filter(r => r.when === when).map(r => F.income(r.id));
+  const earns = when => F.RAFTS.filter(r => r.when === when && r.id !== 'home').map(r => F.income(r.id));
   check('the end of the game earns more than its middle', Math.min(...earns('Late')) > Math.max(...earns('Middle')), JSON.stringify([earns('Early'), earns('Middle'), earns('Late')]));
 }
 /* T: Tobi. Ordered today, built tonight, uncovered tomorrow; one job at a time; called off only before the night */
@@ -337,6 +337,86 @@ for (const { id, steps } of F.RAFTS) {
   w.tend(w.things.find(t => F.KINDS[t.k].bed));
   w.dawn();
   check('watered and slept', !!w.stats.slept);
+}
+/* played by hand: bag, chest, strength, and sowing */
+{
+  const w = F.make();
+  w.makeWhole();
+  w.bag = {};
+  const [a, b] = w.things,
+    coins = w.coins;
+  a.age = 9;
+  check('B1 the harvest goes into the bag', w.tend(a).n === 1 && w.bag.radish.n === 1 && w.coins === coins);
+  check('B2 the bed is bare', a.bare && !w.ripe(a));
+  a.wet = true;
+  w.dawn();
+  check('B3 nothing grows in a bare bed', a.age === 0);
+  check('B4 sown again by hand', w.tend(a).sown && !a.bare && w.energy === F.ENERGY - 1);
+  check('B5 then watered', w.tend(a).wet && w.energy === F.ENERGY - 2);
+  w.energy = 0;
+  check('B6 too tired to water', w.tend(b).tired && !b.wet);
+  check('B7 a radish gives strength', w.eat('radish') === F.EAT.radish && !w.bag.radish && w.eat('radish') === 0);
+  w.bag = { soup: { n: 2, v: 184 } };
+  w.energy = F.ENERGY;
+  check('B8 nobody eats when full', w.eat('soup') === 0 && w.bag.soup.n === 2);
+  check('B9 into the chest and back', w.stow('soup') === 2 && !w.bag.soup && w.unstow('soup') === 2 && w.stow('soup') === 2 && w.coins === coins);
+  const kept = w.save();
+  w.dawn();
+  check('B10 the chest pays in the morning', w.coins === coins + 184 && w.paid === 184 && !w.worth(w.chest));
+  check('B11 rested after a night', w.energy === F.ENERGY);
+  w.dawn(true);
+  check('B12 less so after dozing off', w.energy === F.ENERGY * 0.75 && w.paid === 0);
+  const v = F.make();
+  v.load(JSON.parse(JSON.stringify(kept)));
+  check('B13 bag, chest, and bare beds are kept', v.chest.soup.n === 2 && v.bag && v.energy === F.ENERGY);
+}
+/* a mixed crate comes out kind by kind; the lever leaves bare beds behind */
+{
+  const w = F.make();
+  w.bag = {};
+  F.example(w, 'biggest');
+  w.lever();
+  while (w.drip());
+  const fell = w.things.filter(t => F.KINDS[t.k].bed && t.s === 1 && t.bare).length;
+  check('B14 what fell has to be sown again', fell > 0);
+  const piles = Object.keys(w.piles),
+    boxes = w.things.filter(t => t.k === 'crate' && t.n);
+  const n = boxes.reduce((a, t) => a + t.n, 0) + piles.reduce((a, q) => a + w.piles[q].n, 0),
+    v = boxes.reduce((a, t) => a + t.v, 0) + piles.reduce((a, q) => a + w.piles[q].v, 0);
+  boxes.forEach(w.sell);
+  piles.forEach(w.take);
+  const L = Object.values(w.bag);
+  check('B15 every kind is counted', n > 0 && L.reduce((a, q) => a + q.n, 0) === n && w.worth(w.bag) === v);
+}
+/* the lessons: not solved at the start, solved by the pieces they give */
+{
+  const DO = {
+    water: [['gutter', 16, 0], ['gutter', 17, 0], ['gutter', 18, 0]],
+    floors: [['tank', 14, 1], ...[16, 17, 18].flatMap(q => [['gutter', q, 1], ['gutter', q, 0]]), ['gutter', 14, 0], ['gutter', 15, 0]],
+    fall: [['crate', 20, 0]],
+    soup: [['soup', 20, 0], ['kelp', 14, 0], ['chain', 15, 0]],
+    flour: [['mill', 19, 0], ['crate', 21, 0]],
+    both: [['chowder', 11, 0], ['crate', 10, 0], ['soup', 21, 0], ['crate', 22, 0], ['chain', 14, 0], ['chain', 17, 0]],
+  }; // prettier-ignore
+  for (const l of F.LESSONS) {
+    const w = F.make(),
+      no = F.lesson(w, l.id);
+    check(`L ${l.id}: it stands`, !no.length, no);
+    check(`L ${l.id}: not solved yet`, !l.won(F.rehearse(w)));
+    check(`L ${l.id}: something is shown to be missing`, w.gaps().length > 0);
+    const bad = DO[l.id].map(q => w.place(...q).no).filter(Boolean);
+    check(`L ${l.id}: its pieces are enough`, !bad.length, bad);
+    check(`L ${l.id}: solved`, l.won(F.rehearse(w)), JSON.stringify(F.rehearse(w)));
+    if (l.id !== 'floors') check(`L ${l.id}: nothing missing any more`, !w.gaps().length, JSON.stringify(w.gaps()));
+  }
+  const w = F.make();
+  F.example(w, 'kitchens');
+  const was = JSON.stringify(w.save());
+  F.rehearse(w);
+  check('L a rehearsal changes nothing', JSON.stringify(w.save()) === was);
+  w.bag = { radish: { n: 5, v: 75 } };
+  const jar = w.things.find(t => t.k === 'jar');
+  check('L three radishes by hand into the jar', w.give(jar) === 3 && w.bag.radish.n === 2 && jar.inside.length === 3);
 }
 console.log(`${all - bad} of ${all} checks passed`);
 process.exit(bad ? 1 : 0);
