@@ -807,7 +807,7 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 - **Hasil simulasi 28 hari (koin per hari, rata-rata tiga permainan):** Grower 433, Cook 519, Angler 545 (sebelumnya 428, 592, 565). Cook sudah di tengah. Grower masih sekitar seperlima di bawah Angler: di simulasi ia tidak memancing sejak hari pertama, jadi selisihnya bukan hanya dari kartunya.
 - **Dibanding Stardew:** di Stardew harga tidak pernah turun, jadi satu tanaman terbaik ditanam terus. Di sini mencampur selalu lebih untung, dan batasnya tertulis di label harga sehingga tidak perlu ditebak.
 
-### A4. Kapal yang terbaca 🔨
+### A4. Kapal yang terbaca ✅
 
 *(disetujui Ardy, 25 Desember 2026: "game kita kapalnya aga terlalu rame sampe kadang kebungungan sendiri". Contoh pertama dinilai Ardy, lalu diperbaiki menurut kata-katanya: "Pastikan tetap indah ... lebih keliatan dan besar untuk kotak jualan dan kotak inboxnya. Bunga2nya juga tetap ada gapapa yang penting ga berlebihan dan engga sampe menutupi bagian yang penting". Sesudah contoh kedua: "Itu udah bagus yang kamu buat". Lalu: "bunganya aga dikurangi aja bro kalau bagian kiri ternyata nutupin", dan kedua kotak "diperindah dan tetap stands out". **Contoh keempat adalah acuannya:** tanaman di sudut kiri tinggal satu rumpun di atap dan sulur pendek di atas; kotak jual berupa peti pasar kuning dengan tutup bergaris, bunga lukisan, koin utuh, dan panen kebun yang terlihat; kotak surat berupa rumah kecil merah beratap genteng rumah, dengan amplop di depan dan bendera di sisi buritan, supaya tidak tertutup tiang.)* Naik sendiri sesudah A1 sampai A3, dan diperiksa sendiri.
 
