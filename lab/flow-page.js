@@ -559,6 +559,33 @@
     art('gear', m, top, { a: spin * 1.4, z: 1.05 });
     art('gear', m, foot, { a: spin * 1.4, z: 1.05 });
   }
+  /* the next step of the wheel or of the animal house, and whether it can be had right now */
+  const nextOf = k => (k === 'wheel' ? FLOW.WHEEL[W.level + 1] || FLOW.PARTS.find(p => !W.parts[p.k]) : FLOW.HOUSE[W.house + 1]);
+  const can = k => {
+    const n = nextOf(k);
+    return !!n && W.raft === 'whole' && (k === 'wheel' || !!W.coop()) && W.opened(n.day) && (W.free || W.coins >= n.price);
+  };
+  function arrowUp(x, y) {
+    const q = y + (calm ? 0 : Math.sin(now * 3.4) * 3);
+    disc(x, q, 13, '#58ab48', 2);
+    disc(x, q - 1.5, 10, '#7fce5f');
+    c.beginPath();
+    for (const [a, b] of [[0, -7.5], [7, 0.5], [2.8, 0.5], [2.8, 6.5], [-2.8, 6.5], [-2.8, 0.5], [-7, 0.5]]) c.lineTo(x + a, q - 0.5 + b); // prettier-ignore
+    c.closePath();
+    c.fillStyle = '#fffbe6';
+    c.fill();
+  }
+  /* something was made better: look there, and let it shine */
+  function shine(k) {
+    const h = W.coop(),
+      [x, y] = k === 'wheel' ? wheelMid() : [h.c * CW + 90, BASE[0] - 40];
+    glide = x - cam.w / 2;
+    for (let i = 0; i < 34; i++) {
+      const a = i * 2.4,
+        v = 60 + (i % 5) * 34;
+      drops.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 90, t: 0.9 + (i % 4) * 0.12, r: 1.6 + (i % 3), col: ['#ffe28a', '#fff6d8', '#a5e8ff'][i % 3] });
+    }
+  }
   const wheelMid = () => [24 * CW, Y.water + 24];
   function wheel() {
     if (W.raft !== 'whole') return;
@@ -923,6 +950,132 @@
             : K[k].part && !W.parts[K[k].part]
               ? 'great'
               : '';
+  /* what to do with a card, in one line */
+  const HOW = {
+    gutter: 'Draw a line along the green places. Water runs away from the barrel by itself.',
+    boards: 'A second floor. What grows up there can drop into a gutter below.',
+    tank: 'A barrel is two wide. Set it upstairs to water both floors.',
+    chain: 'Set it beside a rope. It lifts what hangs next to it.',
+    kelp: 'It hangs under the raft.',
+    clam: 'It hangs under the raft.',
+    crate: 'Set it where a gutter ends. What rolls off lands inside.',
+    soup: 'Set it where a gutter ends. It wants radish and kelp.',
+    chowder: 'Set it where a gutter ends. It wants potato and clam.',
+    jar: 'Set it where a gutter ends. Radish, potato, and fig become jam overnight.',
+    stall: 'Set it where a gutter ends. People come by and buy.',
+    post: 'Set it where a gutter ends. The boat takes full crates in the morning.',
+    mill: 'It sits in the lower gutter line. Wheat becomes flour, sunflowers oil.',
+    presser: 'It sits in the lower gutter line. Fruit becomes juice.',
+    tree: 'It wants a gutter with water below its branches.',
+  };
+  let drag = null, // a card on its way to the raft: { k, p, q }
+    dragged = -9,
+    glide = null; // where the view is going by itself
+  /* every place where a thing of this kind may stand: the green ones */
+  let known = { key: '' };
+  function spots(k, self) {
+    const key = k + (self?.id ?? '') + W.things.map(t => t.id + '.' + t.c + '.' + t.s).join() + W.level + W.day + W.open;
+    if (known.key === key) return known.list;
+    const list = [];
+    for (const s of K[k].layer === 'under' || K[k].low ? [0] : K[k].layer === 'boards' ? [1] : [1, 0]) for (let q = 0; q + (K[k].w || 1) <= FLOW.COLS; q++) if (!W.why(k, q, s, self)) list.push({ c: q, s });
+    known = { key, list };
+    return list;
+  }
+  /* the place meant by the finger, or the nearest good one beside it */
+  function snap(p, k, self) {
+    const q = place(p, k);
+    if (!W.why(k, q.c, q.s, self)) return q;
+    const near = spots(k, self)
+      .map(o => ({ o, d: Math.abs(o.c - q.c) + (o.s === q.s ? 0 : 1.5) }))
+      .sort((a, b) => a.d - b.d)[0];
+    return near && near.d <= 2.5 ? near.o : q;
+  }
+  /* take a card in the hand: say what to do, and show the nearest place for it */
+  function pick(k) {
+    hand = k;
+    hover = null;
+    if (k === 'away') note('Tap what should go. You get your coins back.');
+    else if (k) {
+      const list = spots(k);
+      if (!list.length) {
+        const no = [0, 1].flatMap(s => Array.from({ length: FLOW.COLS }, (_, q) => W.why(k, q, s))).filter(q => !/off the edge|stands there|wheel turns|lower floor/.test(q));
+        note(no[0] || 'No room for it now. Move or remove something first.');
+        hand = null;
+      } else {
+        note('Tap a green place, or drag the card there. ' + (HOW[k] || ''));
+        show(list, k);
+      }
+    }
+    tray();
+  }
+  function show(list, k) {
+    const w = (K[k].w || 1) * CW,
+      off = q => Math.max(cam.x + 30 - q.c * CW, q.c * CW + w + 30 - cam.x - cam.w, 0),
+      best = [...list].sort((a, b) => off(a) - off(b))[0];
+    if (off(best) > 0) glide = best.c * CW + w / 2 - cam.w / 2;
+  }
+  /* pull a card up out of the tray: it comes along under the finger */
+  function pullOut(b, k) {
+    let from = null;
+    b.addEventListener('pointerdown', e => (from = { x: e.clientX, y: e.clientY }));
+    b.addEventListener('pointermove', e => {
+      if (!from) return;
+      if (!drag) {
+        const up = from.y - e.clientY;
+        if (up < 9 || up < Math.abs(e.clientX - from.x) || locked(k)) return;
+        const list = spots(k);
+        if (!list.length) return ((from = null), pick(k));
+        b.setPointerCapture(e.pointerId);
+        hand = null;
+        drag = { k };
+        note(HOW[k] || 'Let go on a green place.');
+        show(list, k);
+      }
+      const p = at(e);
+      p.y -= e.pointerType === 'mouse' ? 0 : 26 / cam.z; // above the finger, so that it can be seen
+      Object.assign(drag, { x: e.clientX, y: e.clientY, p, q: snap(p, k) });
+    });
+    const end = e => {
+      from = null;
+      if (!drag) return;
+      const { q, y } = drag,
+        done = [];
+      drag = null;
+      dragged = now;
+      if (e.type === 'pointerup' && q && y < $('bar').getBoundingClientRect().top) {
+        const no = lay(k, q, done);
+        if (no) note(no);
+        else if (k === 'gutter') ((hand = k), note('Go on: draw along the green places. Then tap Done.'));
+        if (done.length) (past.push(done), W.water());
+      }
+      tray();
+      hud();
+      keep();
+    };
+    b.addEventListener('pointerup', end);
+    b.addEventListener('pointercancel', end);
+  }
+  /* the green places themselves; places side by side are one */
+  function greens(k, self) {
+    const list = spots(k, self),
+      w = K[k].w || 1,
+      l = K[k].layer,
+      beat = calm ? 0.5 : 0.5 + Math.sin(now * 4) * 0.5;
+    for (const s of [0, 1]) {
+      const on = new Set(list.filter(q => q.s === s).flatMap(q => Array.from({ length: w }, (_, i) => q.c + i))),
+        [y, h] = l === 'under' ? [Y.under + 4, 62] : l === 'boards' ? [Y.boards - 9, 20] : l === 'lane' ? [GUT[s] - 8, 24] : [BASE[s] - 52, 52];
+      for (let q = 0; q < FLOW.COLS; q++) {
+        if (!on.has(q)) continue;
+        c.fillStyle = `rgba(104,214,96,${0.3 + beat * 0.16})`;
+        c.beginPath();
+        c.roundRect(q * CW + 1.5, y, CW - 3, h, 7);
+        c.fill();
+        c.strokeStyle = `rgba(226,255,190,${0.65 + beat * 0.35})`;
+        c.lineWidth = 2;
+        c.stroke();
+      }
+    }
+  }
   function tray() {
     const el = $('bar'),
       was = el.scrollLeft;
@@ -940,20 +1093,15 @@
       b.append(cv, name, document.createElement('br'), under);
       b.setAttribute('aria-pressed', hand === k);
       b.onclick = () => {
+        if (now - dragged < 0.3) return; // that was the end of a drag
         const no = k !== 'away' && locked(k);
         if (no)
           return note(
-            no === 'wreck' ? 'First the wreck: tap what lies on it.' : no === 'coop' ? 'The churn comes with the coop.' : no === 'great' ? 'A part of the Great Wheel. Tap the water wheel.' : no.startsWith('day') ? `The game offers this on ${no}. The menu can jump there.` : W.level ? `Needs the water wheel at level ${K[k].level}.` : 'Build the water wheel first (under the raft).',
+            no === 'wreck' ? 'First the wreck: tap what lies on it.' : no === 'coop' ? 'The churn comes with the coop.' : no === 'great' ? 'A part of the Great Wheel. Tap Upgrade.' : no.startsWith('day') ? `The game offers this on ${no}. The menu can jump there.` : W.level ? `Needs the water wheel at level ${K[k].level}.` : 'Tap Upgrade and build the water wheel first.',
           );
-        hand = hand === k ? null : k;
-        if (hand === 'gutter') note('Draw along the raft. Water runs away from the barrel by itself.');
-        else if (hand === 'boards') note('A second floor. What grows up there can drop into a gutter below.');
-        else if (hand === 'tank') note('A barrel is two wide. Set it upstairs to water both floors.');
-        else if (hand === 'chain') note('Beside a rope. It lifts what hangs next to it.');
-        else if (hand && K[hand]?.layer === 'under') note('Under the raft.');
-        else if (hand === 'away') note('Tap what should go. You get your coins back.');
-        tray();
+        pick(hand === k ? null : k);
       };
+      if (k !== 'away') pullOut(b, k);
       el.append(b);
     };
     card('away', 'Remove', '', () => {
@@ -973,6 +1121,7 @@
     el.scrollLeft = was;
     $('done').disabled = !hand;
     $('done').style.opacity = hand ? 1 : 0.4;
+    $('done').setAttribute('aria-pressed', !!hand);
   }
 
   /* ---------- sound ---------- */
@@ -1383,14 +1532,6 @@
     const old = W.raft !== 'whole';
     if (old) painted('wreck', 534, 156);
     else (floats(), painted('raft', 500, 106));
-    /* faint places while building */
-    if (hand || grab?.far) {
-      for (let q = 0; q < FLOW.COLS; q++) {
-        c.fillStyle = q % 2 ? '#ffffff14' : '#ffffff2b';
-        c.fillRect(q * CW, Y.lane0, CW, Y.deck - Y.lane0);
-        if (W.boards(q)) c.fillRect(q * CW, Y.lane1, CW, Y.boards - Y.lane1);
-      }
-    }
   }
   /* where the water of a line goes when the gutter ends, and out of the barrels into the lines */
   function falls(F) {
@@ -1541,6 +1682,13 @@
       badge(p.n, x + 15, BASE[0] - 24);
     }
     wreck();
+    if (W.raft === 'whole' && !hand && !drag) {
+      /* a green arrow stands over what can be made better now */
+      const [wx, wy] = wheelMid(),
+        h = W.coop();
+      if (can('wheel')) arrowUp(wx, wy - (W.level ? 18 : 40));
+      if (h && can('house')) arrowUp(h.c * CW + 52, BASE[0] - 124);
+    }
     /* what the animals left, and the egg she hid */
     W.finds.forEach((f, i) => {
       const x = (f.c + 0.5) * CW + ((i % 3) - 1) * 8;
@@ -1568,11 +1716,22 @@
       lights = [];
     }
     /* what is in the hand */
-    if (hand && hand !== 'away' && hover && !grab?.t) {
-      const t = ghostOf(hand, hover.c, hover.s),
-        no = W.why(hand, t.c, t.s);
+    const held = drag?.k || (hand !== 'away' && !grab?.t ? hand : null),
+      to = drag ? drag.q : hover;
+    if (held) greens(held);
+    else if (moving) greens(moving.k, moving);
+    if (held && to) {
+      const t = ghostOf(held, to.c, to.s),
+        no = W.why(held, t.c, t.s);
       shadows(no ? null : t);
-      if (!no) ((c.globalAlpha = 0.55), drawThing(t, W.solve(), power, 0), (c.globalAlpha = 1));
+      if (no && drag) {
+        /* not here: it hangs at the finger, pale */
+        c.save();
+        c.globalAlpha = 0.5;
+        c.translate(drag.p.x - (t.c + (K[held].w || 1) / 2) * CW, drag.p.y + 20 - BASE[t.s]);
+        drawThing(t, W.solve(), power, 0);
+        c.restore();
+      } else if (!no) ((c.globalAlpha = drag ? 0.85 : 0.6), drawThing(t, W.solve(), power, 0), (c.globalAlpha = 1));
     } else if (moving) {
       const q = grab.over,
         no = q.c === moving.c && q.s === moving.s ? '' : W.why(moving.k, q.c, q.s, moving);
@@ -1628,23 +1787,25 @@
   function note(s) {
     $('note').textContent = s;
     $('note').style.opacity = 1;
-    noted = now + 3.4;
+    noted = now + Math.max(3.4, s.length / 15); // long enough to be read
   }
   const beds = () => W.things.filter(t => K[t.k].bed);
   const TIPS = [
     ['Grandpa’s old raft. Tap what lies on it. What shimmers comes off at once; the rest takes three pulls.', () => W.raft !== 'wreck' || !W.lumps().length],
     ['Bare boards. Press “Tobi: make her whole”, then sleep.', () => W.raft === 'whole'],
     ['Your first garden. Tap a bed with a drop to water it, and tap the sun to sleep.', () => W.stats.watered >= 4],
-    ['Tap a ripe crop to sell it. “Radish” below adds a bed; drag a bed to move it.', () => W.stats.picked >= 3],
-    ['From day 8: tap the dashed ring under the raft to build the water wheel.', () => W.level >= 1],
-    ['Set a barrel, then draw gutters over your beds. Water does the rest.', () => W.level >= 1 && W.count('tank') && beds().some(t => W.solve().fed.has(t.s + ',' + t.c))],
-    ['From day 10: a Puffhen coop (under Farm). Pet her every day.', () => W.house >= 1 && W.hearts >= 1],
+    ['Tap a ripe crop to sell it. For a new bed, drag “Radish” up onto a green place.', () => W.stats.picked >= 3],
+    ['From day 8: tap Upgrade on the right to build the water wheel.', () => W.level >= 1],
+    ['Drag a barrel up (Water), then draw gutters over your beds. Water does the rest.', () => W.level >= 1 && W.count('tank') && beds().some(t => W.solve().fed.has(t.s + ',' + t.c))],
+    ['From day 10: drag the coop up (Farm). Pet the Puffhen every day.', () => W.house >= 1 && W.hearts >= 1],
     ['The morning after petting, she hides an egg. Find it, and add a churn for custard.', () => W.stats.eggs >= 1],
-    ['From day 11: ropes under the raft, and the wheel to level 2 for the lever and the chain.', () => W.level >= 2],
+    ['From day 11: tap Upgrade again for the lever and the chain, and hang ropes under the raft.', () => W.level >= 2],
     ['Upstairs: beds up there, a gutter below them, a crate at its end. Then pull the lever.', () => W.stats.fell >= 1],
     ['It is yours now: jam, goat, stall, hut, and later the Great Wheel. The menu jumps to any day.', () => false],
   ];
+  let guide = null; // the three lines that say how a ready raft works
   function tips() {
+    if (guide) return void ($('tip').textContent = `${guide.n}, ${guide.i + 1} of 3: ${guide.steps[guide.i]} ▸`);
     while (tipAt < TIPS.length - 1 && TIPS[tipAt][1]()) (tipAt++, tone(pitch(10), 0.3, 0.05), tone(pitch(12), 0.4, 0.05, 'sine', 0.1));
     $('tip').textContent = TIPS[tipAt][0];
   }
@@ -1654,7 +1815,29 @@
     $('day').textContent = `☀ Day ${W.day} ` + '●'.repeat(1 + Math.floor((clock / DAY) * 4)).padEnd(4, '○') + '  Sleep';
     const tobi = W.raft === 'wreck' && !W.lumps().length;
     $('lever').textContent = tobi ? 'Tobi: make her whole' : 'Pull the lever';
+    $('up').classList.toggle('ready', can('wheel') || can('house'));
     $('lever').style.display = tobi || (W.waiting() && !W.hooked()) ? 'block' : 'none';
+  }
+  /* one line of the upgrade page: what it is now, what comes next, and the one thing to press */
+  function step(k, btn) {
+    const n = nextOf(k),
+      level = k === 'wheel' ? W.level : W.house,
+      parts = k === 'wheel' && level === 5,
+      name = k === 'wheel' ? (parts ? 'Great Wheel' : 'Water wheel') : 'Animal house',
+      have = parts ? W.crates() : level,
+      all = parts ? 4 : 5;
+    const press = !n
+      ? ''
+      : W.raft !== 'whole'
+        ? '<small>First the wreck.</small>'
+        : !W.opened(n.day)
+          ? btn('jump:' + n.day, `Skip to day ${n.day}`)
+          : k === 'house' && !W.coop()
+            ? btn('get:coop', 'Place the coop')
+            : can(k)
+              ? btn(k === 'house' ? 'house' : parts ? 'part' : 'up', `${level ? 'Upgrade' : 'Build'}<br>${W.free ? 'free' : fmt(n.price) + ' coins'}`, 'class="go"')
+              : `<small>${fmt(n.price)} coins.<br>${fmt(n.price - W.coins)} more to go.</small>`;
+    return `<div class="up"><canvas width="132" height="132" data-pic="${k}"></canvas><div><b>${name}</b> <i>${'●'.repeat(have)}${'○'.repeat(all - have)}</i><p>${n ? (k === 'house' ? `Next: ${n.who} moves in${n.gives ? `, and leaves you ${{ egg: 'an egg', milk: 'milk', slime: 'slime', wool: 'wool' }[n.gives]} after a day with a pat` : ''}.` : `Next: ${n.gives}`) : 'Complete.'}</p></div><div>${press}</div></div>`;
   }
   let open = null; // which panel
   function panel(name) {
@@ -1668,15 +1851,11 @@
         <div class="row"><input id="amount" type="number" inputmode="numeric" min="0" max="99999999" value="${Math.floor(W.coins)}" aria-label="Coins" />${btn('set', 'Set')}</div>
         <div class="row">${[0, 1000, 10000, 100000].map(n => btn('coins:' + n, fmt(n))).join('')}</div>
         <div class="row">${btn('free', 'Never runs out', `aria-pressed="${W.free}"`)}${btn('close', 'Back')}</div>`;
+    else if (name === 'up') el.innerHTML = `<h2>Upgrade</h2>${step('wheel', btn)}${step('house', btn)}<div class="row">${btn('close', 'Back')}</div>`;
+    else if (name === 'rafts')
+      el.innerHTML = `<h2>Ready-made rafts</h2><small>Look how they work. Undo brings your own raft back.</small>${['Early', 'Middle', 'Late'].map(w => `<h3>${{ Early: 'Early game', Middle: 'Middle of the game', Late: 'Late game' }[w]}</h3><div class="rafts">${FLOW.RAFTS.filter(q => q.when === w).map(q => btn('raft:' + q.id, `<b>${q.n}</b><span>${q.line}</span><small>Day ${q.day}, about ${fmt((earns[q.id] ??= FLOW.income(q.id)))} coins a day</small>`)).join('')}</div>`).join('')}<div class="row">${btn('close', 'Back')}</div>`;
     else if (name === 'wheel') {
-      const next = FLOW.WHEEL[W.level + 1],
-        part = FLOW.PARTS.find(p => !W.parts[p.k]);
-      let h = `<h2>Water wheel${W.level ? ', level ' + W.level : ''}</h2>`;
-      const later = d => (W.opened(d) ? '' : ` <small>The game offers it on day ${d}.</small>`);
-      if (W.level) h += `<p>${FLOW.WHEEL[W.level].gives}</p>`;
-      if (next) h += `<p><b>Level ${W.level + 1}:</b> ${next.gives}${later(next.day)}</p><div class="row">${btn('up', `${W.level ? 'Upgrade' : 'Build'} for ${fmt(next.price)}`)}</div>`;
-      else if (part) h += `<p><b>Great Wheel, ${part.n}:</b> ${part.gives}${later(part.day)}</p><div class="row">${btn('part', `Buy for ${fmt(part.price)}`)}</div>`;
-      else h += `<p>The Great Wheel is complete.</p>`;
+      let h = `<h2>${W.level ? 'Water wheel, level ' + W.level : 'Water wheel'}</h2>${W.level ? `<p>${FLOW.WHEEL[W.level].gives}</p>` : ''}${step('wheel', btn)}`;
       const sw = [];
       if (W.parts.shaft) sw.push(btn('hook', 'Lever hook: falls by itself', `aria-pressed="${W.hook}"`));
       if (W.level >= 5) {
@@ -1690,25 +1869,35 @@
       }
       el.innerHTML = h + `<div class="row">${sw.join('')}${btn('close', 'Back')}</div>`;
     } else if (name === 'house') {
-      const next = FLOW.HOUSE[W.house + 1],
-        who = FLOW.HOUSE.slice(1, W.house + 1).map(l => l.who).join(', ');
-      el.innerHTML = `<h2>Animal house, level ${W.house}</h2><p>Living here: ${who}. Pet each one every day; the next morning they leave you something.</p>
-        ${next ? `<p><b>Level ${W.house + 1}:</b> ${next.who}${W.opened(next.day) ? '' : ` <small>The game offers it on day ${next.day}.</small>`}</p><div class="row">${btn('house', `Add for ${fmt(next.price)}`)}${btn('close', 'Back')}</div>` : `<div class="row">${btn('close', 'Back')}</div>`}`;
+      const who = FLOW.HOUSE.slice(1, W.house + 1).map(l => l.who).join(', ');
+      el.innerHTML = `<h2>Animal house, level ${W.house}</h2><p>Living here: ${who}. Pet each one every day; the next morning they leave you something.</p>${step('house', btn)}<div class="row">${btn('close', 'Back')}</div>`;
     } else if (name === 'hut')
       el.innerHTML = `<h2>A hut of your own</h2><p>What is it for? Give it a name.</p>
         <div class="row"><input id="hutname" maxlength="18" value="${W.hutName.replace(/[<>&"]/g, '')}" aria-label="Name of the hut" />${btn('name', 'Set')}${btn('close', 'Back')}</div>`;
     else if (name === 'menu')
       el.innerHTML = `<h2>The works</h2>
-        <div class="row">${btn('small', 'Show me a working raft')}${btn('big', 'Show me the biggest one')}</div>
-        <small>Your coins stay. Undo brings your own raft back.</small>
+        <div class="row">${btn('rafts', 'Ready-made rafts: early, middle, and late game', 'class="go"')}</div>
         <div class="row">Jump ahead to day ${[8, 10, 13, 24, 43, 91, 110].map(d => btn('jump:' + d, d, W.day >= d ? 'disabled' : '')).join('')}</div>
         <div class="row">${btn('open', 'Open everything', `aria-pressed="${W.open}"`)}${btn('mute', 'Sound: ' + (muted ? 'off' : 'on'))}${btn('hold', W.hold ? 'Days: stopped' : 'Days: running', `aria-pressed="${!!W.hold}"`)}</div>
         <div class="row">${btn('reset', 'Start over')}${btn('close', 'Back')}</div>
         <small>Start over empties the raft and forgets everything here.</small>`;
+    el.scrollTop = 0;
+    /* the pictures on the page */
+    for (const cv of el.querySelectorAll('canvas')) {
+      const back = c;
+      c = cv.getContext('2d');
+      c.scale(3, 3);
+      if (cv.dataset.pic === 'wheel') art(W.level >= 2 ? 'wheel_copper' : 'wheel', 22, 22, { z: 0.42 });
+      else if (ok(pictures.coop)) c.drawImage(pictures.coop, 0, 0, 438, 450, 1, 0, 42, 43);
+      c = back;
+    }
   }
+  const earns = {};
   function act(id, b) {
     const [what, arg] = id.split(':');
     if (what === 'close') return panel(null);
+    if (what === 'rafts') return panel('rafts');
+    if (what === 'get') return (panel(null), pick(arg));
     if (what === 'set') {
       const n = Math.max(0, Math.min(99999999, Math.floor(+$('amount').value || 0)));
       W.coins = n;
@@ -1721,6 +1910,9 @@
         r = W.upgrade();
       if (r.no) return note(r.no);
       past.push([() => (W.level--, (W.coins += price), W.water())]);
+      panel(null);
+      shine('wheel');
+      note(`Wheel level ${W.level}. ${FLOW.WHEEL[W.level].gives}`);
       [0, 4, 7, 12].forEach((n, i) => tone(392 * 2 ** (n / 12), 0.6, 0.07, 'triangle', i * 0.11));
     } else if (what === 'part') {
       const paid = W.free ? 0 : FLOW.PARTS.find(p => !W.parts[p.k])?.price,
@@ -1733,13 +1925,18 @@
           W.coins += paid;
         },
       ]);
+      panel(null);
+      shine('wheel');
+      note(`${r.part.n}. ${r.part.gives}`);
       [0, 4, 7, 12, 16].forEach((n, i) => tone(330 * 2 ** (n / 12), 0.8, 0.07, 'triangle', i * 0.12));
     } else if (what === 'house') {
       const paid = W.free ? 0 : FLOW.HOUSE[W.house + 1]?.price,
         r = W.upgradeHouse();
       if (r.no) return note(r.no);
       past.push([() => (W.house--, delete W.animals[W.house + 1], (W.coins += paid))]);
-      note(`${r.who} moved in.`);
+      panel(null);
+      shine('house');
+      note(`${r.who} moved in. Pet them every day.`);
       [0, 4, 7].forEach((n, i) => tone(392 * 2 ** (n / 12), 0.6, 0.07, 'triangle', i * 0.11));
     } else if (what === 'name') {
       W.hutName = $('hutname').value.replace(/[<>&"]/g, '').trim().slice(0, 18) || 'The hut';
@@ -1757,19 +1954,25 @@
     else if (what === 'night') ((W.night = !W.night), (W.nightAt = now), panel(null));
     else if (what === 'mute') muted = !muted;
     else if (what === 'hold') W.hold = !W.hold;
-    else if (what === 'small' || what === 'big') {
-      const tip = tipAt;
-      tipAt = what === 'big' ? TIPS.length - 1 : TIPS.length - 2;
-      const before = W.save(); // a ready raft comes with the whole boards and every crop
-      past.push([() => ((tipAt = tip), W.load({ ...before, coins: W.coins, free: W.free }))]);
-      FLOW.example(W, what === 'big');
+    else if (what === 'raft') {
+      const tip = tipAt,
+        old = guide,
+        plan = FLOW.RAFTS.find(q => q.id === arg),
+        before = W.save(); // a ready raft comes with the whole boards and every crop
+      past.push([() => ((tipAt = tip), (guide = old), W.load({ ...before, coins: W.coins, free: W.free }))]);
+      FLOW.example(W, arg);
+      guide = { n: plan.n, steps: plan.steps, i: 0 };
       flights = [];
       hand = null;
-      if (what === 'big') cam.x = 0;
+      clock = 0;
+      if (whole) $('whole').click();
+      if (plan.x !== undefined) cam.x = plan.x * CW;
       else harbor();
+      if (plan.right) cam.x = Math.min(cam.x, 11 * CW);
       clampCam();
+      tips();
       panel(null);
-      note(what === 'big' ? 'The hook is on: watch them fall one by one. Undo brings your raft back.' : 'Everything is ripe. Pull the lever. Undo brings your raft back.');
+      note(plan.hint || (W.hooked() ? 'Watch: it all runs by itself.' : W.waiting() ? 'Everything is ripe. Pull the lever.' : 'Watch: it runs by itself.'));
     } else if (what === 'reset') {
       if (b.dataset.sure) return reset();
       b.dataset.sure = 1;
@@ -1821,10 +2024,11 @@
     const [x, y] = wheelMid();
     return Math.hypot(p.x - x, p.y - y) < 52;
   };
-  function lay(k, q) {
+  function lay(k, q, done = grab.done) {
     const r = W.place(k, q.c, q.s);
     if (r.no) return r.no;
-    grab.done.push(() => W.remove(r.t));
+    done.push(() => W.remove(r.t));
+    bump[r.t.id] = now;
     tone(300 + Math.random() * 60, 0.09, 0.1, 'triangle');
     for (let i = 0; i < 4; i++) drops.push({ x: (r.t.c + 0.5) * CW, y: K[k].layer === 'under' ? Y.water : BASE[r.t.s], vx: Math.random() * 60 - 30, vy: -40, t: 0.3, col: '#f2dcae' });
   }
@@ -1839,6 +2043,7 @@
   canvas.addEventListener('pointerdown', e => {
     ear ??= new (window.AudioContext || window.webkitAudioContext)();
     ear.resume?.();
+    glide = null;
     pans.set(e.pointerId, e.clientX);
     canvas.setPointerCapture(e.pointerId);
     if (pans.size > 1) {
@@ -1863,7 +2068,7 @@
       for (let l = 1; h && l <= Math.min(4, W.house); l++) if (p.y > BASE[0] - 34 && Math.abs(p.x - animalX(h, l)) < 26) return (grab.pet = l);
     }
     if (hand) {
-      const q = place(p, hand),
+      const q = (K[hand].w || 1) > 1 ? snap(p, hand) : place(p, hand),
         mine = W.at(K[hand].layer, q.c, q.s);
       if (mine) grab.t = under(p) || mine;
       else if (onWheel(p)) grab.wheel = true;
@@ -1879,7 +2084,7 @@
   });
   canvas.addEventListener('pointermove', e => {
     const p = at(e);
-    if (e.pointerType === 'mouse' && hand && hand !== 'away') hover = place(p, hand);
+    if (e.pointerType === 'mouse' && hand && hand !== 'away') hover = snap(p, hand);
     if (!pans.has(e.pointerId)) return;
     const dx = e.clientX - pans.get(e.pointerId);
     pans.set(e.pointerId, e.clientX);
@@ -1902,7 +2107,7 @@
         if (!W.why(hand, col, from.s)) lay(hand, { c: col, s: from.s });
         grab.drew = { c: col, s: from.s };
       }
-    } else if (grab.t && grab.far) grab.over = place(p, grab.t.k);
+    } else if (grab.t && grab.far) grab.over = snap(p, grab.t.k, grab.t);
     else if (!grab.t && !hand && grab.far && !grab.wheel) {
       cam.x -= dx / cam.z;
       clampCam();
@@ -2037,8 +2242,9 @@
   });
   $('coins').onclick = () => panel('coins');
   $('menu').onclick = () => panel('menu');
+  $('up').onclick = () => panel('up');
   $('day').onclick = () => night();
-  $('tip').onclick = () => ((tipAt = (tipAt + 1) % TIPS.length), ($('tip').textContent = TIPS[tipAt][0]));
+  $('tip').onclick = () => guide ? ((guide.i = (guide.i + 1) % 3), tips()) : ((tipAt = (tipAt + 1) % TIPS.length), ($('tip').textContent = TIPS[tipAt][0]));
 
   /* ---------- time ---------- */
   function night() {
@@ -2069,6 +2275,8 @@
     drops = [];
     hand = null;
     tipAt = 0;
+    guide = null;
+    glide = null;
     clock = 0;
     harbor();
     if (whole) $('whole').click();
@@ -2132,7 +2340,18 @@
       }
       if ((buyer += dt) > 3.5) ((buyer = 0), W.customer());
     }
-    if (panning) ((cam.x += panning * 420 * dt), clampCam());
+    if (glide !== null) {
+      const before = cam.x;
+      cam.x += (glide - cam.x) * Math.min(1, dt * 6);
+      clampCam();
+      if (Math.abs(cam.x - before) < 0.2 || whole) glide = null;
+    }
+    if (drag) {
+      const b = canvas.getBoundingClientRect(),
+        d = drag.x < b.left + 44 ? -1 : drag.x > b.right - 44 ? 1 : 0;
+      if (d) ((glide = null), (cam.x += d * 260 * dt), clampCam());
+    }
+    if (panning) ((glide = null), (cam.x += panning * 420 * dt), clampCam());
     if (grab?.screen !== undefined && (grab.t || grab.drew) && grab.far) {
       /* near an edge the view follows */
       const b = canvas.getBoundingClientRect(),

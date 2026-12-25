@@ -220,6 +220,9 @@
         background: #7a4522;
         border-left: 3px solid #4a2814;
       }
+      #side #up {
+        font-size: 11px;
+      }
       #side button {
         flex: 1;
         max-height: 56px;
@@ -265,6 +268,62 @@
         min-height: 44px;
         padding: 3px 13px;
       }
+      #card h3 {
+        margin: 10px 0 5px;
+        font-size: 14px;
+      }
+      #card .go,
+      #up.ready {
+        background: #8fd36b;
+      }
+      .up {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin: 8px 0;
+        padding: 7px;
+        border: 2px solid #d9b67c;
+        border-radius: 12px;
+        background: #f7e6bf;
+      }
+      .up canvas {
+        flex: none;
+        width: 44px;
+        height: 44px;
+      }
+      .up > div:nth-child(2) {
+        flex: 1;
+      }
+      .up > div:last-child {
+        flex: none;
+        max-width: 116px;
+        text-align: center;
+      }
+      .up i {
+        color: #a8642a;
+        font-style: normal;
+        letter-spacing: 1px;
+      }
+      #card .up p {
+        margin: 3px 0 0;
+        font-size: 12.5px;
+      }
+      .rafts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      #card .rafts button {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 7px 10px;
+        text-align: left;
+        font-size: 12.5px;
+      }
+      .rafts b {
+        font-size: 14px;
+      }
       #card input {
         width: 150px;
         min-height: 44px;
@@ -293,11 +352,12 @@
     </div>
     <div id="bar"></div>
     <div id="side">
+      <button id="up">Upgrade</button>
       <button id="menu">Menu</button>
       <button id="sail" aria-pressed="false">Sail</button>
       <button id="whole" aria-pressed="false">Whole raft</button>
       <button id="undo">Undo</button>
-      <button id="done">Put down</button>
+      <button id="done">Done</button>
     </div>
     <div id="panel">
       <div id="card"></div>

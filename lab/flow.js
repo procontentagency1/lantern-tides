@@ -130,8 +130,8 @@ const FLOW = (() => {
       if (self) return '';
       if (!opened(K.day)) return `The game offers this on day ${K.day}. (Menu can jump there.)`;
       if (k === 'churn' && !W.house) return 'The churn comes with the coop.';
-      if (K.level && W.level < K.level) return K.level === 1 ? 'Build the water wheel first (tap it, under the raft).' : `This needs the water wheel at level ${K.level}.`;
-      if (K.part && !W.parts[K.part]) return 'Buy this part of the Great Wheel first (tap the wheel).';
+      if (K.level && W.level < K.level) return K.level === 1 ? 'Build the water wheel first: tap Upgrade.' : `This needs the water wheel at level ${K.level}.`;
+      if (K.part && !W.parts[K.part]) return 'Buy this part of the Great Wheel first: tap Upgrade.';
       if (K.max && count(k) >= K.max) return `Only ${K.max} of these.`;
       if (W.level === 1 && k === 'gutter' && count('gutter') >= 3) return 'Level 1 has three gutters. Upgrade the wheel for more.';
       if (W.level === 1 && k === 'tank' && count('tank') >= 1) return 'Level 1 fills one barrel. Upgrade the wheel for more.';
@@ -683,7 +683,7 @@ const FLOW = (() => {
     return Object.assign(W, { drip, below, chainOut, gather, lit, limit, open4, crates, opened, lumps, loose, clear, makeWhole, pet, upgradeHouse, collect, findEgg, customer, empty, coop, at, boards, count, why, place, remove, restore, move, solve, water, roll, drops, ripe, lever, waiting, hooked, dawn, fruit, sell, take, tend, upgrade, buyPart, power, save, load });
   }
 
-  /* ---------- two ready rafts, to see it run: [kind, column, floor, how many in a row] ---------- */
+  /* ---------- ready rafts, to see it run: [kind, column, floor, how many in a row] ---------- */
   const row = (k, c, s, n = 1) => Array.from({ length: n }, (_, i) => [k, c + i * (k === 'boards' ? 4 : 1), s]);
   const SMALL = [
     ...row('boards', 8, 1, 3),
@@ -726,29 +726,143 @@ const FLOW = (() => {
     ['churn', 0, 0],
     ['jar', 1, 0],
   ];
+  /* rafts of the middle and the end of the game, each living from something else. `steps` say how it works, in the order one sees it */
+  // prettier-ignore
+  const RAFTS = [
+    {
+      id: 'first', when: 'Early', n: 'First machine', day: 11, level: 2, house: 0, list: BESIDE,
+      line: 'Radishes fall into the soup.',
+      steps: ['The wheel pumps water into the barrel, and the barrel waters both floors.', 'Pull the lever: the radishes drop into the gutter and the chain lifts the kelp. Both roll to the pot.', 'Radish and kelp make soup. It lands in the crate; tap the crate to sell.'],
+    },
+    {
+      id: 'kitchens', when: 'Middle', n: 'Two kitchens', day: 24, level: 2, house: 1, right: 1,
+      line: 'One barrel in the middle, a pot at either end.',
+      steps: ['One barrel in the middle: its water runs left and right.', 'Pull the lever. Radishes roll right and meet kelp: soup. Potatoes roll left and meet clams: chowder.', 'What a pot cannot use hops into the crate behind it. The beds below are watered too; pick them by hand.'],
+      list: [
+        ...row('boards', 12, 1, 3), ['tank', 18, 1],
+        ...row('gutter', 13, 1, 5), ...row('potato', 13, 1, 5), ...row('gutter', 20, 1, 4), ...row('radish', 20, 1, 4),
+        ...row('gutter', 13, 0, 6), ...row('gutter', 19, 0, 6),
+        ['chowder', 12, 0], ['crate', 11, 0], ['soup', 25, 0], ['crate', 26, 0],
+        ...row('clam', 13, 0, 2), ['chain', 15, 0], ...row('clam', 16, 0, 2), ...row('kelp', 19, 0, 2), ['chain', 21, 0],
+        ...row('radish', 13, 0, 5), ...row('potato', 19, 0, 6), ['coop', 2, 0], ['churn', 9, 0], ['jar', 10, 0],
+      ],
+    },
+    {
+      id: 'mill', when: 'Middle', n: 'Mill and stall', day: 45, level: 3, house: 2, right: 1,
+      line: 'Wheat becomes flour on its way to the stall.',
+      steps: ['Pull the lever. On the right, wheat rolls through the millstone and comes out as flour.', 'The gutter ends in the stall. People come by, buy one thing at a time, and pay 15 % more.', 'Barrel, chain, and millstone are all a level 3 wheel can turn. One more machine, and everything slows down.'],
+      list: [
+        ...row('boards', 12, 1, 3), ['tank', 18, 1],
+        ...row('gutter', 13, 1, 5), ...row('potato', 13, 1, 5), ...row('gutter', 20, 1, 4), ...row('wheat', 20, 1, 4),
+        ...row('gutter', 13, 0, 11), ['mill', 24, 0], ['stall', 25, 0], ['chowder', 12, 0], ['crate', 11, 0],
+        ...row('clam', 13, 0, 2), ['chain', 15, 0], ...row('clam', 16, 0, 2), ...row('potato', 13, 0, 5), ...row('potato', 19, 0, 6),
+        ['coop', 2, 0], ['churn', 9, 0], ['jar', 10, 0],
+      ],
+    },
+    {
+      id: 'farmyard', when: 'Middle', n: 'Farmyard', day: 50, level: 3, house: 4, right: 1,
+      line: 'Four animals, and a machine for each gift.',
+      steps: ['Pet every animal today. Tomorrow each one leaves you something: tap it.', 'Eggs and milk go into the churn, slime into the soap pot, wool into the loom. They work overnight.', 'An egg you miss rolls along its own little gutter into the churn. Pull the lever, and radishes fall into the jam jar.'],
+      list: [
+        ['hut', 0, 0], ...row('boards', 4, 1, 2), ['tank', 6, 1], ...row('gutter', 8, 1, 3), ...row('radish', 8, 1, 3), ...row('gutter', 7, 0, 4), ['jar', 11, 0],
+        ...row('potato', 7, 0, 4), ['coop', 13, 0], ...row('gutter', 19, 0, 2), ['churn', 21, 0], ['soap', 22, 0], ['loom', 23, 0], ['stall', 24, 0], ...row('potato', 26, 0, 2),
+      ],
+      hint: 'Tap the animals to pet them.',
+      stall: ['custard', 'jam', 'butter', 'soap', 'cloth'],
+    },
+    {
+      id: 'river', when: 'Late', n: 'The long river', day: 91, level: 5, house: 0, x: 0,
+      line: 'One gutter as long as the raft.',
+      steps: ['One barrel at the far end. Its water runs the whole raft, on both floors.', 'Pull the lever, then follow the harvest: wheat turns to flour on the way, and kelp joins in the middle.', 'All of it arrives beside the boat. Radish and kelp become soup, everything else fills the crate.'],
+      list: [
+        ...row('boards', 0, 1, 7), ['tank', 0, 1], ...row('gutter', 2, 1, 24),
+        ...row('wheat', 2, 1, 6), ...row('sunflower', 8, 1, 4), ...row('potato', 12, 1, 7), ...row('radish', 19, 1, 7),
+        ...row('gutter', 1, 0, 12), ['mill', 13, 0], ...row('gutter', 14, 0, 12), ['soup', 26, 0], ['crate', 27, 0],
+        ...row('kelp', 16, 0, 3), ['chain', 19, 0], ...row('kelp', 20, 0, 2),
+        ...row('potato', 2, 0, 5), ...row('sunflower', 7, 0, 5), ...row('radish', 12, 0, 5), ...row('potato', 17, 0, 9),
+      ],
+    },
+    {
+      id: 'orchard', when: 'Late', n: 'The orchard', day: 109, level: 5, parts: 3, house: 4, x: 0,
+      line: 'Two everfigs give fruit all day, with no lever.',
+      steps: ['The everfigs drop fruit all day long. No lever, no hook.', 'The left tree’s figs roll through the presser and reach the post crates as juice. The right tree fills a plain crate.', 'What the animals give goes into the post crates as well. Two kinds in one crate pay more: watch the round signs light up.'],
+      list: [
+        ['coop', 22, 0], ['churn', 0, 0], ['soap', 1, 0], ['loom', 2, 0], ['post', 3, 0], ...row('gutter', 5, 0, 1), ['presser', 6, 0], ...row('gutter', 7, 0, 6), ['tank', 13, 0], ...row('gutter', 15, 0, 5),
+        ['tree', 8, 0], ['tree', 16, 0], ['crate', 20, 0], ...row('sunflower', 5, 0, 3), ...row('sunflower', 11, 0, 2), ['wheat', 15, 0], ['wheat', 19, 0],
+      ],
+    },
+    {
+      id: 'signs', when: 'Late', n: 'Four signs', day: 110, level: 5, parts: 4, house: 4, x: 0,
+      line: 'Garden, animals, sea, and kitchen in one crate.',
+      steps: ['The hook lets everything fall by itself, one after the other, all day.', 'Garden, animals, sea, and kitchen all end in the post crates. Each sign that lights up adds to the price.', 'The boat takes the full crates in the morning. On the right, a second line cooks chowder for the plain crate.'],
+      list: [
+        ['coop', 0, 0], ...row('gutter', 6, 0, 2), ['post', 8, 0], ['soup', 10, 0], ['churn', 6, 0], ['jar', 7, 0],
+        ...row('boards', 12, 1, 4), ['tank', 20, 1], ...row('gutter', 12, 1, 8), ...row('radish', 12, 1, 4), ...row('wheat', 16, 1, 4), ...row('gutter', 22, 1, 4), ...row('potato', 22, 1, 4),
+        ['gutter', 11, 0], ['mill', 12, 0], ...row('gutter', 13, 0, 8), ...row('gutter', 21, 0, 5), ['chowder', 26, 0], ['crate', 27, 0],
+        ...row('kelp', 12, 0, 2), ['chain', 14, 0], ...row('kelp', 15, 0, 2), ...row('clam', 19, 0, 2), ['chain', 21, 0],
+        ...row('potato', 12, 0, 8), ...row('radish', 20, 0, 6),
+      ],
+    },
+    {
+      id: 'biggest', when: 'Late', n: 'Everything at once', day: 110, level: 5, parts: 4, house: 1, x: 0, list: BIG,
+      line: 'Every machine on one raft.',
+      steps: ['The hook lets everything fall by itself, one after the other, all day.', 'Figs and wheat go left to right through presser and millstone into the post crates.', 'Radish and kelp still meet in the soup pot on the right.'],
+    },
+  ];
   /* build one of them on an empty raft, without paying */
-  function example(W, big) {
-    const coins = W.coins,
-      free = W.free;
-    const open = W.open;
-    W.load({ ...make().save(), coins, free, open, day: Math.max(W.day, big ? 110 : 11), raft: 'whole' });
+  function example(W, id) {
+    const r = RAFTS.find(q => q.id === id),
+      { coins, free, open } = W;
+    W.load({ ...make().save(), coins, free, open, day: r.day, raft: 'whole' });
     W.free = true;
     W.open = true;
-    W.level = big ? 5 : 2;
-    if (big) PARTS.forEach(p => (W.parts[p.k] = true));
-    W.hook = !!big;
+    W.level = r.level;
+    PARTS.slice(0, r.parts || 0).forEach(p => (W.parts[p.k] = true));
+    W.hook = !!r.parts;
     const no = [];
-    for (const [k, c, s] of big ? BIG : BESIDE) {
-      const r = W.place(k, c, s);
-      if (r.no) no.push(k + ' ' + c + ' ' + s + ': ' + r.no);
+    for (const [k, c, s] of r.list) {
+      const q = W.place(k, c, s);
+      if (q.no) no.push(k + ' ' + c + ' ' + s + ': ' + q.no);
     }
-    for (const t of W.things) if (KINDS[t.k].nights) t.age = KINDS[t.k].nights; // ready, so that the lever can be tried at once
+    /* ready, so that the lever can be tried at once, and with the gifts of this morning */
+    for (const t of W.things) if (KINDS[t.k].nights) t.age = KINDS[t.k].nights;
+    W.house = r.house;
+    const h = W.coop();
+    if (h) {
+      W.hearts = 12;
+      W.egg = h.c + 6 < COLS ? h.c + 6 : h.c - 1;
+      for (let l = 2; l <= Math.min(4, W.house); l++) W.finds.push({ k: HOUSE[l].gives, c: h.c + l });
+    }
+    const stall = W.things.find(t => t.k === 'stall');
+    for (const k of r.stall || []) stall.inside.push({ k, v: k === 'jam' ? VALUE.radish + JAM : Object.values(MADE).find(m => m[0] === k)[1] });
     W.water();
-    W.figs = big ? FRUIT : 0;
+    W.figs = W.count('tree') ? FRUIT : 0;
     W.free = free;
     W.open = open;
     return no;
   }
-  return { COLS, WHEEL_AT, KINDS, VALUE, WHEEL, PARTS, BONUS, ORIGIN, FRUIT, HOUSE, WRECK, make, example };
+  /* what such a raft earns in a day, once it runs: somebody waters, pets, picks, and sells everything, and four people come to the stall */
+  function income(id, days = 8) {
+    const W = make();
+    example(W, id);
+    let from = 0;
+    for (let d = -3; d < days; d++) {
+      if (!d) from = W.stats.earned || 0;
+      if (W.level > 1) W.lever();
+      while (W.figs) W.fruit();
+      W.findEgg();
+      while (W.finds.length) W.collect(0);
+      for (let l = 1; l <= Math.min(4, W.house); l++) W.pet(l);
+      for (const t of W.things) {
+        if (KINDS[t.k].bed && t.s === 0) (W.ripe(t) && W.tend(t), W.tend(t));
+        if (t.n) W.gather(t);
+      }
+      for (let i = 0; i < 4; i++) W.customer();
+      for (const c of Object.keys(W.piles)) W.take(c);
+      W.dawn();
+    }
+    return Math.round(((W.stats.earned || 0) - from) / days / 10) * 10;
+  }
+  return { COLS, WHEEL_AT, KINDS, VALUE, WHEEL, PARTS, BONUS, ORIGIN, FRUIT, HOUSE, WRECK, make, RAFTS, example, income };
 })();
 if (typeof module !== 'undefined') module.exports = FLOW;

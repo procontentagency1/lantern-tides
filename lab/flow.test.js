@@ -111,19 +111,33 @@ lift('C7', [['kelp', 0, 6], ['chain', 0, 7], ['gutter', 0, 8, 9, 10], ['tank', 0
   check('C8', w.things.find(t => t.k === 'crate').n === 12 && w.things.filter(t => t.k === 'kelp').every(t => w.ripe(t)));
 }
 
-/* the two ready rafts stand, and run */
-for (const big of [false, true]) {
+/* every ready raft stands, runs for eight days without anything left lying about, and asks no more of the wheel than it gives */
+for (const { id, steps } of F.RAFTS) {
   const w = F.make();
-  const no = F.example(w, big);
-  check('example stands ' + big, !no.length, no.join(' | '));
-  w.lever();
-  for (let i = 0; i < F.FRUIT; i++) w.fruit();
-  for (let i = 0; i < 6; i++) {
+  const no = F.example(w, id);
+  check(id + ' stands', !no.length, no.join(' | '));
+  check(id + ' says how it works', steps.length === 3 && steps.every(q => q.length < 150));
+  const p = w.power();
+  check(id + ' has power', p.need <= p.supply, JSON.stringify(p));
+  let lost = 0;
+  for (let d = 0; d < 8; d++) {
+    w.lever();
+    while (w.figs) w.fruit();
+    for (let l = 1; l <= Math.min(4, w.house); l++) w.pet(l);
+    while (w.finds.length) w.collect(0);
     for (const t of w.things) if (F.KINDS[t.k].bed) w.tend(t);
+    for (let i = 0; i < 4; i++) w.customer();
+    lost += Object.keys(w.piles).length;
     w.dawn();
   }
-  check('example cooks soup ' + big, w.stats.soup > 0, JSON.stringify(w.stats));
-  if (big) check('great wheel ships', w.stats.shipped > 0, JSON.stringify(w.stats));
+  check(id + ' leaves nothing on the boards', !lost, JSON.stringify(w.piles));
+  if (['first', 'kitchens', 'river', 'signs', 'biggest'].includes(id)) check(id + ' cooks soup', w.stats.soup > 0, JSON.stringify(w.stats));
+  if (['kitchens', 'mill', 'signs'].includes(id)) check(id + ' cooks chowder', w.stats.chowder > 0, JSON.stringify(w.stats));
+  if (['orchard', 'signs', 'biggest'].includes(id)) check(id + ' ships', w.stats.shipped > 0, JSON.stringify(w.stats));
+}
+{
+  const earns = when => F.RAFTS.filter(r => r.when === when).map(r => F.income(r.id));
+  check('the end of the game earns more than its middle', Math.min(...earns('Late')) > Math.max(...earns('Middle')), JSON.stringify([earns('Early'), earns('Middle'), earns('Late')]));
 }
 /* money: buying and removing gives everything back; with coins that never run out nothing is paid or paid back */
 {
@@ -223,7 +237,7 @@ for (const big of [false, true]) {
 /* the hook: one at a time */
 {
   const w = F.make();
-  F.example(w, true);
+  F.example(w, 'biggest');
   const n = w.waiting();
   w.drip();
   check('hook is on', w.hooked() && n > 10);
