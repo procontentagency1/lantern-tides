@@ -105,17 +105,11 @@ Satu talang membawa air **dan** panen. Sayur matang yang di bawahnya ada talang 
 
 ### Sudah bisa dicoba: `lab/flow.html`
 
-Mainan terpisah, bukan bagian dari game: tiga lantai di atas, bagian bawah rakit, dan perut kapal. Otaknya (`lab/flow.js`) sengaja dipisah dari layarnya, supaya bisa dipindah ke game. Diukur empat menit per tahap dengan contoh rangkaian yang disediakan (`node docs/calc/flow.js`):
+*(dibangun ulang 25 Desember 2026, atas permintaan Ardy)* Mainan terpisah, bukan bagian dari game: **seluruh isi rakit dari nol**, yaitu puing, delapan bak, siram tangan, kincir, talang, tuas, lantai atas, tali dan rantai, kandang dan telur, stoples, kedai, gubuk, sampai Kincir Raya dan peti berangkat. Hari-harinya mengikuti kalender ([BACKBONE.md](BACKBONE.md) 2) dan bisa dilompati, koinnya bisa diatur, dan bisa diulang dari awal. Aturan air, panen, rantai, dan peti berangkat diuji dengan `node lab/flow.test.js`.
 
-| Yang dirangkai | Koin semenit di mainan |
-|---|---|
-| Lobak ke peti | 768 |
-| Ditambah kelp dari bawah rakit | 888 |
-| Lobak dan kelp bertemu jadi sup | 1.988 |
-| Ditambah kentang dan kerang jadi chowder | 3.288 |
-| Sup dan chowder jadi satu hidangan pesta | 4.312 |
+**Yang berbeda dari rencana, sengaja atau belum:** satu hari hanya 16 detik; tanaman tumbuh lagi sendiri sesudah dipanen; tidak ada bahan bangunan, tokoh, tangga, atau tas; kambing, siput, dan kelinci, serta harga barangnya, masih angka mainan; panci sup dan chowder belum ada di rencana mana pun.
 
-**Menyambungkan lebih berharga daripada memperbanyak.** Itu yang membuat orang ingin merombak lagi.
+`node docs/calc/flow.js` menghitung dua rakit contohnya.
 
 **Kecepatannya untuk mencoba, bukan untuk game.** Di game, tanaman tetap tumbuh per malam, jadi rangkaian bekerja sekali sehari, saat tuasnya ditarik, beberapa detik yang enak ditonton. Harganya dihitung ulang sebelum masuk game.
 
