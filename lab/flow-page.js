@@ -292,8 +292,8 @@
   const bump = {}; // when something fell into a thing, by its number
   const jolt = t => Math.max(0, 1 - (now - (bump[t.id] ?? -9)) / 0.35);
   function plant(k, s, x, y) {
-    if (k === 'wheat' || k === 'sunflower') return art(`${k}_${s}`, x, y, { z: 0.82 });
-    if (ok(pictures.plants)) c.drawImage(pictures.plants, s * 72, (k === 'radish' ? 0 : 2) * 132, 72, 132, x - 15, y - 53, 30, 55);
+    if (k === 'wheat' || k === 'sunflower') return art(`${k}_${s}`, x, y, { z: 0.76 });
+    if (ok(pictures.plants)) c.drawImage(pictures.plants, s * 72, (k === 'radish' ? 0 : 2) * 132, 72, 132, x - 13, y - 45.4, 26, 47.2);
   }
   /* what was let go stays where it grew until its own moment comes */
   const held = (t, row) => t.id >= 0 && flights.some(f => f.wait > 0 && f.from === row + t.c);
@@ -399,8 +399,10 @@
   }
   function drawBoards(t) {
     art('boards', t.c * CW, Y.boards);
-    if ((t.c / 4) % 2 < 1) art('vine', t.c * CW + 12, Y.boards + 3, { z: 0.8 });
-    else art('vine', (t.c + 4) * CW - 12, Y.boards + 3, { z: 0.8, flip: 1 });
+    /* where something works below, the leaves are so short that they end above it */
+    const z = [0, 1, 2, 3].some(q => W.at('floor', t.c + q, 0) || W.at('lane', t.c + q, 0)) ? 0.36 : 0.7;
+    if ((t.c / 4) % 2 < 1) art('vine', t.c * CW + 12, Y.boards + 3, { z });
+    else art('vine', (t.c + 4) * CW - 12, Y.boards + 3, { z, flip: 1 });
   }
   function lantern(x, y) {
     glow(x, y + 7, 60, '255,206,104', 0.62);
@@ -558,10 +560,10 @@
     const n = Math.max(1, W.crates()),
       b = jolt(t);
     shade(x + 46, y, 44);
-    for (let i = 0; i < n; i++) art('chest', x + 2 + (i % 2) * 3, y - i * 19 + b * (i + 1) * 0.8);
+    for (let i = 0; i < n; i++) art('chest', x + 10 + (i % 2) * 3, y - i * 15 + b * (i + 1) * 0.8, { z: 0.8 });
     const have = W.lit(t),
       may = W.open4(),
-      top = y - 12 - n * 19;
+      top = y - 12 - n * 15;
     line(x + 5, top + 10, x + 87, top + 10, INK, 3);
     ['garden', 'animals', 'sea', 'kitchen'].forEach((o, i) => {
       const q = x + 13 + i * 22,
@@ -637,16 +639,22 @@
       c.rotate(s * 0.7);
       art('kelp_' + (full ? 2 : young ? 1 : 0), 0, 0, { z: 0.95 });
       if (full) glow(0, 34, 26, '255,230,120', 0.25 + (calm ? 0 : Math.sin(now * 3 + t.c) * 0.08));
-    } else art('clam_' + (full ? 1 : 0), 0, 32);
+    } else art('clam_' + (full ? 1 : 0), 0, 32, { z: 0.8 });
     c.restore();
     art('buoy', m, y + 4 + wave(m) * 0.4);
     if (full && !calm) star(m + 9, y - 1, 3 + Math.sin(now * 4 + t.c) * 1.5);
   }
-  function chain(t, x, y) {
+  /* over the deck the chain runs behind the plants, and only below it in front */
+  function chain(t, x, y, front) {
     const m = x + CW / 2,
       top = Y.lane0 + 10,
       foot = y + 64,
       run = W.level >= 2 && !W.off.chain && !calm ? (spin * 22) % 26 : 0;
+    c.save();
+    c.beginPath();
+    if (front) c.rect(x - 9, Y.deck, CW + 18, 200);
+    else c.rect(x - 9, top - 20, CW + 18, Y.deck - top + 20);
+    c.clip();
     c.strokeStyle = INK;
     c.lineWidth = 2;
     for (const d of [-9, 9]) {
@@ -665,8 +673,9 @@
       art('bucket', 0, 0);
       c.restore();
     }
-    art('gear', m, top, { a: spin * 1.4, z: 1.05 });
     art('gear', m, foot, { a: spin * 1.4, z: 1.05 });
+    c.restore();
+    if (front) art('gear', m, top, { a: spin * 1.4, z: 0.9 });
   }
   /* the buildings Tobi works on; whether the next step can be ordered now (what is missing besides coins, the card says) */
   const BUILDINGS = { wheel: 'Water wheel', house: 'Animal house', stall: 'Stall', hut: 'Hut' };
@@ -943,7 +952,7 @@
       breath = calm ? 0 : Math.sin(now * 2.6) * 0.4;
     c.save();
     c.translate(x, y);
-    c.scale(dir * 0.74, 0.74);
+    c.scale(dir * 0.5, 0.5); // she reaches the goat's knee
     c.translate(-27, -52);
     for (const [q, w] of [
       [3, 1],
@@ -983,7 +992,7 @@
       nod = walk || calm ? 0 : Math.max(0, Math.sin(now * 0.7)) ** 4 * 0.5;
     c.save();
     c.translate(x, y);
-    c.scale(dir * 0.9, 0.9);
+    c.scale(dir * 0.94, 0.94);
     for (const [q, w] of [
       [-11, 1],
       [9, -1],
@@ -999,7 +1008,7 @@
     const s = calm ? 0 : Math.sin(now * 2.2);
     c.save();
     c.translate(x, y);
-    c.scale(dir * (0.79 + s * 0.03 * walk), 0.79 - s * 0.024 * walk);
+    c.scale(dir * (0.6 + s * 0.024 * walk), 0.6 - s * 0.02 * walk);
     art('snail_body', 0, 0);
     art('snail_shell', -4, -4, { a: s * 0.04 + (glad ? Math.sin(now * 4) * 0.06 : 0) });
     c.restore();
@@ -1009,7 +1018,7 @@
       twitch = calm ? 0 : Math.max(0, Math.sin(now * 1.7)) ** 12 * Math.sin(now * 30) * 0.05;
     c.save();
     c.translate(x, y - q * 5);
-    c.scale(dir * 0.58, 0.58);
+    c.scale(dir * 0.45, 0.45);
     c.rotate(-Math.cos(now * 5.5) * 0.12 * walk);
     art('rabbit_body', 0, 0, { tall: 1 + q * 0.06 });
     art('rabbit_head', 10, -20, { a: twitch + (glad ? -0.1 : 0) });
@@ -1018,7 +1027,7 @@
   const DOES = [null, hen, goat, snail, rabbit];
   /* each walks a little and stands a little: where it is, which way it looks, and whether it walks */
   const HOME = [0, [20, 14], [136, 7], [194, 4], [246, 8]],
-    TOP = [0, 52, 68, 48, 50]; // how high over each its sign floats
+    TOP = [0, 40, 70, 40, 42]; // how high over each its sign floats
   /* what the animals left: { x, y, k, n, f }. It floats over the one who gave it, and only when it is taken she asks for her pat */
   function gifts() {
     const h = W.coop(),
@@ -1045,16 +1054,16 @@
   function coopBox(t, x, y) {
     /* the house of the game, without its churn: the churn is a thing of its own here */
     if (ok(pictures.coop)) {
-      const z = 0.72;
-      shade(x + 52, y, 48);
-      c.drawImage(pictures.coop, 0, 0, 146 * 3, 450, x - 6, y - 146 * z, 146 * z, 150 * z);
+      const z = 0.6;
+      shade(x + 48, y, 42);
+      c.drawImage(pictures.coop, 0, 0, 146 * 3, 450, x + 2, y - 146 * z, 146 * z, 150 * z);
     }
     /* each has a home of its own: the goat under thatch, the snail at the basin, the rabbit under its loft */
-    if (W.house >= 2) (art('goat_home', x + 136, y - 1, { z: 0.86 }), art('gate', x + 102, y));
-    if (W.house >= 3) (art('moss', x + 196, y - 1, { z: 0.84 }), art('gate', x + 171, y));
-    if (W.house >= 4) (art('hutch', x + 251, y - 1, { z: 0.9 }), art('gate', x + 222, y));
+    if (W.house >= 2) (art('goat_home', x + 136, y - 1, { z: 0.98 }), art('gate', x + 102, y));
+    if (W.house >= 3) (art('moss', x + 196, y - 1, { z: 0.72 }), art('gate', x + 171, y));
+    if (W.house >= 4) (art('hutch', x + 251, y - 1, { z: 0.78 }), art('gate', x + 222, y));
     if (W.house >= 5) {
-      lantern(x + 60, y - 76);
+      lantern(x + 57, y - 64);
       const s = stroll(1);
       for (const [d, z] of [[24, 0.5], [40, 0.42]]) { // prettier-ignore
         c.save();
@@ -1064,12 +1073,12 @@
         c.restore();
       }
     }
-    for (let i = 0; i < Math.min(5, Math.floor(W.hearts / 4)); i++) icon('heart', x + 27 + i * 11, y - 112, 12);
+    for (let i = 0; i < Math.min(5, Math.floor(W.hearts / 4)); i++) icon('heart', x + 24 + i * 11, y - 96, 12);
     for (let l = Math.min(4, W.house); l >= 1; l--) {
       const s = stroll(l),
         q = x + s.x,
         glad = W.animals[l];
-      shade(q, y + 0.5, 17);
+      shade(q, y + 0.5, [0, 10, 20, 15, 10][l]);
       DOES[l](q, y + (l === 1 ? 1 : 0), s.dir, s.walk >= 1 ? 1 : 0, glad);
       if (!glad && !W.finds.some(f => f.k === FLOW.HOUSE[l].gives)) wants(q, y - TOP[l], ['heart'], 0.9); // a pat, please
     }
@@ -1095,7 +1104,7 @@
         if (ok(pictures.crank)) c.drawImage(pictures.crank, -6, -20, 26, 26);
         c.restore();
       }
-    } else if (t.k === 'jar') art(inside || done ? 'jar_full' : 'jar', -23, 0);
+    } else if (t.k === 'jar') (c.scale(0.78, 0.78), art(inside || done ? 'jar_full' : 'jar', -23, 0));
     else if (t.k === 'soap') {
       art('soap', -23, 0);
       if (work)
@@ -1552,7 +1561,7 @@
       c.translate(q * CW, GUT[0] + 10);
       c.rotate((calm ? 0 : Math.sin(now * 1.3 + q) * 0.06) + Math.sin(now * 13) * 0.42 * s);
       if (s > 0.1) glow(0, 12, 22, '255,240,170', s * 0.6);
-      c.drawImage(pictures.bell, ((q >> 2) % 3) * 78, 0, 78, 132, -7.5, 0, 15, 25.4);
+      c.drawImage(pictures.bell, ((q >> 2) % 3) * 78, 0, 78, 132, -5, 0, 10, 17);
       c.restore();
     }
   }
@@ -1619,7 +1628,7 @@
       canvas.height = Math.round(b.height * k);
     }
     cam.k = k;
-    cam.base = Math.min(1.9, b.height / (b.height < 280 ? 336 : 318)); // on a low screen the signs need more sky
+    cam.base = Math.min(1.9, b.height / ((b.height < 280 ? 336 : 318) + (W.things.some(t => t.k === 'boards') ? 27 : 0))); // on a low screen the signs need more sky, and so does an upper floor: its barrels stand clear of the bar
     cam.low = Math.min(0.8, Math.min(b.width / (WORLD + 210), b.height / 320) / cam.base);
     cam.zoom = clamp(cam.zoom, cam.low, CLOSEST);
     cam.z = cam.base * cam.zoom;
@@ -2082,7 +2091,10 @@
     else if (t.k === 'stall') stallBox(t, x, y);
     else if (t.k === 'hut') hutBox(t, x, y);
     else if (t.k === 'kelp' || t.k === 'clam') rope(t, x, Y.under);
-    else if (t.k === 'chain') chain(t, x, Y.under, power);
+    else if (t.k === 'chain') {
+      if (t.id < 0) chain(t, x, Y.under, false);
+      chain(t, x, Y.under, true);
+    }
     else {
       trough(x, GUT[0], F.fed.get('0,' + t.c), 0, !!W.at('lane', t.c - 1, 0), !!W.at('lane', t.c + 1, 0), t.c);
       machine(t, x, GUT[0]);
@@ -2108,6 +2120,7 @@
     const moving = grab?.mode === 'move' ? grab.t : null;
     he.ladders();
     over = [];
+    for (const t of W.things) if (t.k === 'chain' && t !== moving) chain(t, t.c * CW, Y.under, false);
     for (const t of [...W.things].sort((a, b) => rank(a) - rank(b))) {
       c.globalAlpha = t === moving ? 0.25 : 1;
       drawThing(t, F, power, ready);
@@ -2139,8 +2152,8 @@
     for (const g of gifts()) ready_(g.x, g.y, g.k, g.n, 0.95);
     if (W.egg !== null) {
       const x = (W.egg + 0.5) * CW + 14;
-      icon('egg', x, BASE[0] - 8, 15, 0.4);
-      if (W.animals[1] || Math.sin(now * 2.4) > 0.9) star(x + 6, BASE[0] - 16, 4 + Math.sin(now * 5) * 2);
+      icon('egg', x, BASE[0] - 5, 10, 0.4);
+      if (W.animals[1] || Math.sin(now * 2.4) > 0.9) star(x + 5, BASE[0] - 12, 4 + Math.sin(now * 5) * 2);
     }
     lightUp(F, power, ready);
     he.draw(c);
@@ -2522,11 +2535,11 @@
         HERO.s.show = (g, z) => ((c = g), icon('egg', 0, 0, z * 1.4), (c = g0));
         return he.reach(x, 0, () => into(W.findEgg(), x, BASE[0] - 40), { move: 'pick', y: BASE[0] - 8 });
       }
-      const g = gifts().find(g => Math.abs(p.x - g.x) < 22 && p.y > g.y - 16);
+      const g = gifts().find(g => Math.abs(p.x - g.x) < 24 && p.y > g.y - 16);
       if (g && g.l) stay = { l: g.l, x: stroll(g.l), t: now + 9 };
       if (g) return he.reach(g.x, 0, () => W.finds.includes(g.f) && into(W.collect(W.finds.indexOf(g.f)), g.x, BASE[0] - 40), { move: 'pluck', y: BASE[0] - 10 });
       for (let l = 1; h && l <= Math.min(4, W.house); l++)
-        if (p.y > BASE[0] - 62 && Math.abs(p.x - animalX(h, l)) < 22) {
+        if (p.y > BASE[0] - 62 && Math.abs(p.x - animalX(h, l)) < 24) {
           stay = { l, x: stroll(l), t: now + 9 };
           const x = animalX(h, l);
           return he.reach(
@@ -3846,6 +3859,12 @@
     if (dark > 0) dark = Math.max(0, dark - dt);
     else flash = Math.max(0, flash - dt * 1.4);
     /* with a piece in the hand nothing on the screen may stand before a green place */
+    /* when the hold is in the picture, the lever's button steps aside from it */
+    const wide = canvas.clientWidth,
+      aside = !building && FLOW.HOLD_IS_OPEN && cam.x + cam.w > WORLD + 30 ? Math.min(wide - $('lever').offsetWidth - $('right').offsetLeft - $('right').offsetWidth - 7, Math.round((cam.x + cam.w - WORLD) * cam.z + 8)) : 0;
+    document.body.classList.toggle('inhold', aside > 0);
+    $('lever').style.right = aside > 0 ? `${aside}px` : '';
+    document.body.classList.toggle('noting', now < noted);
     document.body.classList.toggle('tracing', !!traced && !building);
     document.body.classList.toggle('holding', building && !!(hand || sel || drag || grab?.mode === 'move'));
     if (now > noted) $('note').style.opacity = 0;
