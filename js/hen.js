@@ -6,7 +6,6 @@
 const HEN = (() => {
   const PRICE = 100,
     NEED = { coins: 250, wood: 6 },
-    FROM = 8, // the day Tobi offers the coop
     MOST = 5,
     HEART = 4, // so many petted days for one heart
     TWO = 0.35, // with a full heart: how often there are two
@@ -258,7 +257,7 @@ const HEN = (() => {
 
   /* ---------- Tobi builds, Mira sells ---------- */
   const job = () =>
-    RAFT.whole() && !S() && DAY.state.n >= FROM
+    RAFT.whole() && !S()
       ? { k: 'coop', name: 'A coop and a churn', need: NEED, go: 'Have it built', line: 'On the raft by tomorrow morning. A round door, dry straw, and a churn for custard.' } // prettier-ignore
       : null;
   function hire() {
