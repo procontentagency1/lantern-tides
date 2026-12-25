@@ -590,7 +590,8 @@
       fire = pan.find(f => f.after.every(q => q.done)),
       has = {},
       up = below(t) ? RAIL - 8 : y - 50,
-      z = below(t) ? 0.82 : 1;
+      z = below(t) ? 0.82 : 1,
+      out = t.id < 0 || below(t) ? 0 : W.at('floor', t.c + 1, 0)?.k === 'table' ? -1 : W.at('floor', t.c - 1, 0)?.k === 'table' ? 1 : 0; // its signs keep clear of whoever sits beside it
     for (const q of K.pot.of) has[q] = (t.has?.[q] || 0) + pan.reduce((a, f) => a + (f.used || DISH[f.k].of).filter(u => u === q).length, 0) - flights.filter(f => f.into === t.id && f.last === q).length;
     const inIt = (t.came || Object.keys(has)).filter(q => has[q] > 0).slice(-3),
       dish = fire?.k || (n || !inIt.length ? t.dish : null);
@@ -612,9 +613,9 @@
     if (fire) works_(x + 23, up, fire.k, 1 - fire.wait / COOKS, z * 1.1);
     else {
       const w = W.waits({ has, came: t.came });
-      if (w) lacking(x + (n ? 12 : 23), up, w.has, w.lacks, z);
+      if (w) lacking(x + (out ? 23 + out * (w.lacks.length * 13 - 3) : n ? 12 : 23), up, w.has, w.lacks, z);
     }
-    if (n) ready_(x + 42, y - 36, t.last || t.dish, n, 0.86);
+    if (n) ready_(x + (out < 0 ? 4 : 42), y - 36, t.last || t.dish, n, 0.86);
   }
   const SIGN = { garden: 'radish', animals: 'egg', sea: 'kelp', kitchen: 'soup' };
   /* the post crates grow a tier with every part of the Great Wheel; the signs light up for what is inside */
@@ -891,7 +892,7 @@
     if (front) art('gear', m, top, { a: spin * 1.4, z: 0.9 });
   }
   /* the buildings Tobi works on; whether the next step can be ordered now (what is missing besides coins, the card says) */
-  const BUILDINGS = { wheel: 'Water wheel', house: 'Animal house', stall: 'Stall', hut: 'Hut', trough: 'Trough', net: 'Net' };
+  const BUILDINGS = { wheel: 'Water wheel', house: 'Animal house', stall: 'Stall', hut: 'Hut', trough: 'Trough', net: 'Net', table: 'Long table' };
   /* the machines of the ways to live show up once he has done their work by hand on three days */
   const met = k => !K[k]?.craft || W.open || W.guest || W.craftOf(k).open,
     built = () => Object.keys(BUILDINGS).filter(met);
@@ -904,7 +905,7 @@
     const n = W.next(k);
     return !!n && W.raft === 'whole' && !W.order && !W.first(k, n) && (W.free || W.coins >= n.price);
   };
-  const STANDS = { house: 'coop', stall: 'stall', hut: 'hut', trough: 'trough', net: 'net' }; // what stands on the raft for it
+  const STANDS = { house: 'coop', stall: 'stall', hut: 'hut', trough: 'trough', net: 'net', table: 'table' }; // what stands on the raft for it
   const standing = k => W.things.find(t => t.k === STANDS[k]);
   /* where a building is, or will be: [left, right, top, bottom] */
   function plot(k, col) {
@@ -912,6 +913,7 @@
     const q = col ?? W.order?.c ?? standing(k)?.c ?? 0;
     if (k === 'net') return [q * CW - 5, q * CW + 143, Y.deck + 8, Y.water + 58];
     if (k === 'trough') return [q * CW - 4, q * CW + 96, BASE[0] - 66, BASE[0] + 3];
+    if (k === 'table') return [q * CW - 4, q * CW + 142, BASE[0] - 98, BASE[0] + 3];
     return k === 'stall' ? [q * CW - 9, q * CW + 101, BASE[0] - 100, BASE[0] + 3] : [q * CW - 5, q * CW + 281, BASE[0] - (k === 'hut' ? 134 : 116), BASE[0] + 3];
   }
   const middle = k => {
@@ -953,6 +955,7 @@
     hut: ['Four walls. What is it for? No. Do not tell me.'],
     trough: ['You feed them by hand every day. I could build you a trough.', 'Longer. They will stand in a row, you will see.', 'A mouth for the gutter, a loft for the sacks. You only pet them now.'],
     net: ['You keep reaching over the rail. A net would do it.', 'Three at once. Then you want to see what they are.', 'Iron, a hoop, two chains. Pull your lever, and up it comes.'],
+    table: ['People keep coming to eat. They could use a table.', 'Three chairs. Now they will talk to each other.', 'Copper trays for the pots, and lanterns. You cook, they find it.'],
     great: ['That is a lot of wheel. Hm. Yes. Let us.'],
   };
   const MORNING = 'Go on, pull it off yourself. That part is yours.';
@@ -1448,10 +1451,11 @@
       if (inside > 1) over?.push(() => badge(inside, x + 23 + 10 * z, up + 8 * z));
     } else if (t.id >= 0) wants(x + 23, up, [may[Math.floor(now / 2.4) % may.length]], z);
   }
-  function person(row, x, y, dir, walk, a = 1) {
+  const POSES = { sit: 7, low: 8, bite: 9 };
+  function person(row, x, y, dir, walk, a = 1, pose) {
     const p = pictures.folk;
     if (!ok(p) || a <= 0) return;
-    const f = walk && !calm ? 1 + (Math.floor(now * 10) % 6) : 0,
+    const f = pose ? POSES[pose] : walk && !calm ? 1 + (Math.floor(now * 10) % 6) : 0,
       z = 0.66;
     c.save();
     c.globalAlpha *= Math.min(1, a);
@@ -1460,6 +1464,131 @@
     c.scale(dir, 1);
     c.drawImage(p, f * 124, row * 256, 124, 256, -31 * z, -122 * z, 62 * z, 128 * z);
     c.restore();
+  }
+  /* ---------- the long table: FLOW has counted who eats what; here they come, sit down, eat, pay, and go ---------- */
+  const SEATS = [-47, -6, 35], // the chairs, from the middle of the table
+    COME = 1.7,
+    MEAL = 5.2,
+    LEAVE = 1.5;
+  let diners = [], // { id, seat, k, v, first, who, at, up }: up is when they rise again
+    host_ = null; // whoever stands on the raft in the evening and would like a dish: { x, at, who, k, fed }
+  const seatOf = (t, i) => (W.room(t) < 2 ? 1 : i % 3);
+  function sitDown(e) {
+    const t = byId(e.id);
+    if (!t) return;
+    const wait = flights.filter(f => f.into === e.id).length ? 1.1 : 0.2,
+      many = e.ate.length + e.from,
+      warm = new Set([...diners.filter(d => d.id === e.id).map(d => d.k), ...e.ate.map(g => g.k)]).size > 2;
+    e.ate.forEach((g, i) => {
+      const at = now + wait + i * 0.8;
+      diners.push({ id: e.id, seat: seatOf(t, e.from + i), k: g.k, v: g.v, first: g.v > FLOW.VALUE[g.k] * 1.3, who: 1 + (guest++ % 4), at, up: at + COME + MEAL + (warm ? 5 + (many - i) * 0.4 : 0), warm });
+    });
+    if (warm) for (const d of diners) if (d.id === e.id && d.up > now) ((d.warm = true), (d.up = Math.max(d.up, now + wait + COME + MEAL + 4)));
+    if (!W.stats.dined) ((W.stats.dined = 1), note('The lamps are lit, and somebody sits down at your table.'));
+  }
+  function dining() {
+    diners = diners.filter(d => now < d.up + LEAVE && byId(d.id));
+    for (const d of diners)
+      if (!d.paid && now > d.at + COME + MEAL) {
+        d.paid = true;
+        const x = (byId(d.id).c + 1.5) * CW + SEATS[d.seat];
+        words.push({ s: '+' + d.v + (d.first ? ' ♥' : ''), k: d.k, x, y: BASE[0] - 84, t: 1.6 });
+        coin();
+      }
+  }
+  function longTable(t, x, y) {
+    const l = W.craftOf('table').lvl || 1,
+      m = x + 1.5 * CW,
+      b = t.id < 0 ? 0 : jolt(t),
+      here = t.id < 0 ? [] : diners.filter(d => d.id === t.id),
+      late = t.id < 0 ? 0 : Math.min(t.inside.length, flying(t.id)),
+      list = t.inside.slice(0, t.inside.length - late).map(g => g.k),
+      warm = here.some(d => d.warm && now > d.at + COME),
+      free = [0, 1, 2].slice(l < 2 ? 1 : 0, l < 2 ? 2 : 3).filter(i => !here.some(d => d.seat === i && now < d.at + COME + MEAL)),
+      top = y - 26 + b * 2;
+    art(`long${l}_back`, m, y);
+    if (l > 2) {
+      c.beginPath();
+      c.moveTo(m - 66, y - 88);
+      c.quadraticCurveTo(m, y - 74, m + 66, y - 88);
+      c.strokeStyle = INK;
+      c.lineWidth = 1.4;
+      c.stroke();
+    }
+    for (const d of here) {
+      const s = now - d.at,
+        q = m + SEATS[d.seat] + 5,
+        away = now - d.up;
+      if (s < 0) continue;
+      if (calm ? s < COME : s < COME) person(d.who, q + (calm ? 0 : 118 * (1 - s / COME)), y - 1, -1, true, s * 3);
+      else if (away > 0) person(d.who, q - (calm ? 0 : 105 * (away / LEAVE)), y - 1, -1, true, (LEAVE - away) * 3);
+      else person(d.who, q, y - (d.who === 3 ? 19 : 7), 1, false, 1, now > d.at + COME + MEAL || calm ? 'sit' : (s - COME) % 1.05 > 0.55 ? 'bite' : 'low');
+    }
+    art(`long${l}_front`, m, y);
+    /* what stands before each of them grows less with every bite */
+    for (const d of here) {
+      const e = (now - d.at - COME) / MEAL;
+      if (e < 1) icon(d.k, m + SEATS[d.seat] + 15, top - 4, 18 * (e < 0 ? 1 : 1 - 0.4 * e));
+      if (e > 0 && e < 1 && !calm) warmth(m + SEATS[d.seat] + 15, top - 12, d.seat, 1 - e);
+    }
+    list.slice(0, free.length).forEach((k, i) => icon(k, m + SEATS[free[i]] + 4, top - 5, 20));
+    const lamps = l > 2 ? [[-44, -76], [0, -72], [44, -76]] : [[l < 2 ? 22 : 56, -32]]; // prettier-ignore
+    for (const [a, h] of lamps) {
+      if (dusk > 0.3) lights.push([m + a, y + h + 4, warm ? 40 : 26]);
+      glow(m + a, y + h, warm ? 24 : 15, '255,214,120', warm ? 0.6 : 0.35);
+      if (ok(pictures.lamp)) c.drawImage(pictures.lamp, m + a - 5, y + h - 6, 10, 11.4);
+    }
+    if (t.id >= 0 && !list.length && !late && !here.length) wants(m - 6, y - 60, [FLOW.MENU[Math.floor(now / 2.4) % FLOW.MENU.length]], 0.9);
+  }
+  function warmth(x, y, i, a) {
+    c.strokeStyle = `rgba(255,255,255,${0.5 * a})`;
+    c.lineWidth = 1.6;
+    c.beginPath();
+    for (let q = 0; q < 7; q++) c.lineTo(x + Math.sin(now * 3 + q * 0.9 + i) * 2.4, y - q * 2.2);
+    c.stroke();
+  }
+  /* somebody who comes by in the evening and has no table yet. A dish out of his hand, once an evening */
+  function caller_() {
+    if (!host_) {
+      if (!W.caller() || building || trial || dark > 0) return;
+      const clear = q => !W.at('floor', q, 0) || K[W.at('floor', q, 0).k].bed,
+        q = Array.from({ length: 9 }, (_, i) => 24 - i).find(clear) ?? 24;
+      host_ = { x: (q + 0.5) * CW, at: now, who: 1 + (guest++ % 4) };
+      if (!W.stats.hosted) note('Somebody is hungry. Carry a dish over, and they pay half as much again.');
+    }
+    const h = host_,
+      s = now - h.at,
+      y = BASE[0] + 3;
+    if (h.fed) {
+      const e = now - h.fed;
+      if (e > 3.6) return (host_ = null);
+      if (e < 2.1) (person(h.who, h.x, y, h.dir, false), icon(h.k, h.x + h.dir * 13, y - 45 - Math.abs(Math.sin(e * 4)) * 5, 18 * (1 - e * 0.25)));
+      else person(h.who, h.x - 90 * ((e - 2.1) / 1.5), y, -1, true, (3.6 - e) * 3);
+      return;
+    }
+    if (!W.caller()) return (host_ = null);
+    if (s < 1.6 && !calm) return person(h.who, h.x + 110 * (1 - s / 1.6), y, -1, true, s * 3);
+    h.dir = Math.sign(he.me.x - h.x) || 1;
+    person(h.who, h.x, y, h.dir, false);
+    const L = W.servable();
+    wants(h.x, y - 92, [L[0] || FLOW.MENU[Math.floor(now / 2.4) % 5]], 1);
+  }
+  const callerAt = p => host_ && !host_.fed && now - host_.at > 0.6 && Math.abs(p.x - host_.x) < 24 && p.y > BASE[0] - 104 && p.y < BASE[0] + 8;
+  function serveIt() {
+    const h = host_,
+      k = W.servable()[0];
+    if (!k) return note('They would like a dish. A pot makes one of two things; carry it here in your bag.');
+    HERO.s.show = (g, z) => ((c = g), icon(k, 0, 0, z * 1.5), (c = g0));
+    he.reach(h.x, 0, () => {
+      const r = host_ === h && !h.fed && W.serve();
+      if (!r) return;
+      Object.assign(h, { fed: now, k: r.k });
+      W.stats.hosted = (W.stats.hosted || 0) + 1;
+      words.push({ s: `+${r.v} ♥`, k: r.k, x: h.x, y: BASE[0] - 84, t: 1.6 });
+      coin();
+      hud();
+      keep();
+    }, { move: 'offer', y: BASE[0] - 34, gap: 24 }); // prettier-ignore
   }
   function stallBox(t, x, y) {
     const l = W.shop,
@@ -1541,7 +1670,7 @@
     ['Farm', ['coop', 'churn', 'jar', 'soap', 'loom']],
     ['Water', ['boards', 'tank', 'gutter']],
     ['Below', ['kelp', 'clam', 'chain']],
-    ['Ways to live', ['trough', 'net']],
+    ['Ways to live', ['trough', 'net', 'table']],
     ['Town', ['stall', 'hut', 'pot']],
     ['Machines', ['mill', 'presser', 'post']],
   ];
@@ -1562,6 +1691,7 @@
     else if (k === 'kelp' || k === 'clam') small(k === 'kelp' ? 0.62 : 0.74, k === 'kelp' ? 9 : 6, 2, () => rope(t, 0, 2));
     else if (k === 'chain') for (const q of [6, 24, 42]) (line(23, q - 18, 23, q - 6, '#5a5563', 2.4), art('bucket', 23, q, { z: 1.1 }));
     else if (k === 'trough') small(0.56, 23, 46, () => feeder(t, -46, 0));
+    else if (k === 'table') small(0.34, 23, 44, () => longTable({ ...t, inside: ['stew', 'soup', 'chowder'].slice(0, W.room(t)).map(q => ({ k: q })) }, -69, 0));
     else if (k === 'net') small(0.34, 23, 20, () => netBox({ ...t, inside: [] }, -69, -14));
     else if (k === 'tree') small(0.32, 23, 49, () => (art('tree', 0, -20, { z: 0.86 }), art('tub', 0, 0)));
     else if (k === 'post') small(0.5, 1, 46, () => (art('chest', 0, 0), art('chest', 3, -19), art('chest', 0, -38)));
@@ -1611,6 +1741,7 @@
     presser: 'It sits in the lower gutter line. Fruit becomes juice.',
     tree: 'It wants a gutter with water below its branches.',
     trough: 'Best where a gutter ends, near the animals.',
+    table: 'Best with a pot beside it. In the evening every dish on it seats one guest.',
     net: 'It hangs under the raft, below the gutter. What swims in depends on the hour.',
   };
   let drag = null, // a card on its way to the raft: { k, p, q }
@@ -1846,6 +1977,8 @@
       } else if (e.e === 'customer') {
         visitor = { at: now, who: 1 + (guest++ % 4), x: (e.c + 1) * CW, k: e.k };
         setTimeout(() => (words.push({ s: '+' + e.v + (e.liked ? ' ♥' : ''), k: e.k, x: (e.c + 1) * CW, y: BASE[0] - 84, t: 1.4 }), coin()), 1300);
+      } else if (e.e === 'dine') {
+        sitDown(e);
       } else if (e.e === 'keeper') {
         words.push({ s: '+' + e.v, k: 'coin', x: (e.c + 1) * CW, y: BASE[0] - 84, t: 2 });
       } else if (e.e === 'swim') {
@@ -2540,6 +2673,7 @@
     else if (t.k === 'kelp' || t.k === 'clam') rope(t, x, Y.under);
     else if (t.k === 'net') netBox(t, x, Y.under);
     else if (t.k === 'trough') feeder(t, x, y);
+    else if (t.k === 'table') longTable(t, x, y);
     else if (t.k === 'chain') {
       if (t.id < 0) chain(t, x, Y.under, false);
       chain(t, x, Y.under, true);
@@ -2549,7 +2683,7 @@
       machine(t, x, GUT[0]);
     }
   }
-  const ORDER = ['tree', 'boards', 'hut', 'coop', 'post', 'stall', 'churn', 'jar', 'soap', 'loom', 'bed', 'tank', 'crate', 'pot', 'trough', 'gutter', 'mill', 'presser', 'kelp', 'clam', 'net', 'chain'];
+  const ORDER = ['tree', 'boards', 'hut', 'coop', 'post', 'stall', 'churn', 'jar', 'soap', 'loom', 'bed', 'tank', 'crate', 'pot', 'trough', 'table', 'gutter', 'mill', 'presser', 'kelp', 'clam', 'net', 'chain'];
   const rank = t => ORDER.indexOf(K[t.k].bed ? 'bed' : t.k);
   const signs = () => {
     const L = over || [];
@@ -2583,6 +2717,7 @@
     falls(F);
     if (home()) art('chute', CHUTE, GUT[0] - 1, { z: 0.8, tall: 1.26 });
     bells();
+    caller_();
     signs();
     guests();
     for (const [col, p] of Object.entries(W.piles)) {
@@ -2592,6 +2727,7 @@
     }
     wreck();
     eating(dt);
+    dining();
     swimIn();
     drawShadows();
     works();
@@ -2607,6 +2743,8 @@
       if (net && can('net')) arrowUp((net.c + 1.5) * CW, Y.under + 40);
       const eats = standing('trough');
       if (eats && can('trough')) arrowUp((eats.c + 1) * CW, BASE[0] - 74);
+      const laid = standing('table');
+      if (laid && can('table')) arrowUp((laid.c + 1.5) * CW, BASE[0] - 74);
       if (shop && can('stall')) arrowUp(shop.c * CW + (W.shop > 1 ? 82 : 46), BASE[0] - (W.shop > 1 ? 106 : 70));
     }
     /* what the animals left, and the egg she hid */
@@ -2999,6 +3137,7 @@
     if (p.y > Y.deck && onWheel(p)) return panel('build:wheel');
     const low = p.y > Y.lane0 && p.y < Y.under,
       h = W.coop();
+    if (callerAt(p)) return serveIt();
     if (low) {
       if (W.egg !== null && Math.abs(p.x - (W.egg + 0.5) * CW - 14) < 22) {
         const x = (W.egg + 0.5) * CW + 14;
@@ -3098,6 +3237,16 @@
         if (n && !Object.keys(W.animals).length) return note('Now pet the animals: only those you petted come and eat tonight.');
         if (!n && !said.has(t.k)) (said.add(t.k), note(t.inside.length >= W.room(t) ? 'Full. Tonight the animals you petted eat from it.' : W.coop() ? 'Any crop goes in. From your bag too.' : 'Nobody here eats from it yet. A Puffhen would.'));
       }, { y: BASE[0] - 24 });
+    }
+    if (t.k === 'table') {
+      const m = (t.c + 1.5) * CW; // from the end that is nearer, so that he stands before nobody
+      return he.reach(m + (he.me.x < m ? -58 : 58), 0, () => {
+        bump[t.id] = now;
+        const n = W.give(t);
+        SOUND.play('wood');
+        if (n) (words.push({ s: `${n} from the bag`, x: (t.c + 1.5) * CW, y: BASE[0] - 60, t: 1.4, size: 12 }), hud(), keep());
+        if (n ? !W.stats.dined && !W.lamps : !said.has(t.k)) (said.add(t.k), note(t.inside.length ? 'It is laid. Guests come when the lamps are lit.' : 'Dishes from a pot go here, and custard. Nothing raw.'));
+      }, { y: BASE[0] - 28 }); // prettier-ignore
     }
     if (t.k === 'net') {
       if (!t.inside.length) return note('Nothing in it yet. Something swims in every few hours.');
@@ -3337,6 +3486,7 @@
       el.innerHTML = `<h2>Good morning. Day ${W.day}</h2><ul>${[
         d.paid && li('coin', `The chest was sold: ${d.sold.map(([k, q]) => `${q.n} ${called(k).toLowerCase()}`).join(', ')}. <b>+${fmt(d.paid)}</b>`),
         d.post && li('coin', d.post),
+        d.ate && li('soup', d.ate),
         W.order?.done && li('wood', 'Tobi is done. A tarp hangs over it.'),
         W.egg !== null && li('egg', 'The Puffhen has hidden an egg somewhere.'),
         d.sacks && li('compost', `${d.sacks} sack${d.sacks > 1 ? 's' : ''} of compost from the animals.`),
@@ -3401,7 +3551,8 @@
     flights = [];
     pulls = [];
     lacking_ = [];
-    tobi = fallen = site = asking = visitor = null;
+    tobi = fallen = site = asking = visitor = host_ = null;
+    diners = [];
   }
   function goHome() {
     putAway();
@@ -3603,7 +3754,7 @@
   function portrait(k, l, part, w, h) {
     const kept = [W.house, W.shop, W.want],
       one = k === 'house' && !W.house && l < 2, // the coop alone, larger
-      z = one ? 0.62 : { wheel: 0.62, house: 0.44, stall: 0.55, hut: 0.44, trough: 0.8, net: 0.78 }[k],
+      z = one ? 0.62 : { wheel: 0.62, house: 0.44, stall: 0.55, hut: 0.44, trough: 0.8, net: 0.78, table: 0.72 }[k],
       sea = k === 'wheel' || k === 'net';
     c.save();
     c.fillStyle = sea ? '#4fa6b4' : '#bfe3e6';
@@ -3633,6 +3784,11 @@
       W.craft.trough = { ...W.craftOf('trough'), lvl: l };
       feeder({ id: -1, k, c: 0, s: 0, sacks: Math.min(l, 2), inside: ['radish', 'wheat', 'potato'].slice(0, FLOW.CRAFT.trough[l].room).map(q => ({ k: q })) }, -46, 0);
       W.craft.trough = was;
+    } else if (k === 'table') {
+      const was = W.craft.table;
+      W.craft.table = { ...W.craftOf('table'), lvl: l };
+      longTable({ id: -1, k, c: 0, s: 0, inside: ['stew', 'soup', 'chowder'].slice(0, FLOW.CRAFT.table[l].room).map(q => ({ k: q })) }, -69, 0);
+      W.craft.table = was;
     } else {
       [W.house, W.shop, W.want] = [k === 'house' ? l : 0, k === 'stall' ? l : 0, k === 'stall' && l > 1 ? 'jam' : null];
       const goods = k === 'stall' ? ['radish', 'jam', 'custard', 'potato', 'soup', 'cloth', 'radish', 'soap', 'oil'].slice(0, FLOW.STALL[l].room) : [],
@@ -3969,6 +4125,7 @@
     stall: 'People come by and buy.',
     hut: 'Yours, for whatever you like.',
     trough: 'What rolls in feeds the animals you petted. In the morning they leave compost: one more harvest.',
+    table: 'Every dish seats one guest in the evening. A dish nobody else is having pays half as much again.',
     tank: 'Its water runs both ways, and down into the line below.',
   };
   function choose(t) {
@@ -4299,6 +4456,12 @@
     if (post) dawnOf.post = `The post boat took ${post.n} crate${post.n > 1 ? 's' : ''}. <b>+${fmt(post.sum)}</b>`;
     const meals = W.events.filter(e => e.e === 'feast');
     dawnOf.sacks = meals.reduce((a, e) => a + e.ate.length, 0) + W.finds.filter(f => f.k === 'compost').length;
+    /* whoever came while he slept has eaten already: the morning tells of it */
+    const ate = W.events.filter(e => e.e === 'dine').flatMap(e => e.ate);
+    dawnOf.ate = ate.length ? `${ate.length === 1 ? 'A guest' : ate.length + ' guests'} ate at your table. <b>+${fmt(ate.reduce((a, g) => a + g.v, 0))}</b>` : '';
+    W.events = W.events.filter(e => e.e !== 'dine');
+    diners = [];
+    host_ = null;
     hear();
     /* the first nights one looks on: they eat, the sacks roll into the beds, and only then the morning is told */
     if (meals.length && slept && watched < 3 && !calm && !building) {
@@ -4331,7 +4494,8 @@
   };
   function reset() {
     if (trial) stopTrial();
-    tobi = fallen = site = asking = ordered = visitor = mine = null;
+    tobi = fallen = site = asking = ordered = visitor = mine = host_ = null;
+    diners = [];
     dark = 0;
     W.stage = null;
     W.load({ ...FLOW.make().save(), bag: {}, chest: {} });
@@ -4415,6 +4579,8 @@
       clock += dt;
       if (clock >= long()) night(pace !== 'fast');
       if (W.raft === 'whole') W.pass(Math.min(3, Math.floor((clock / long()) * 4)));
+      /* guests sit down once the lamps are lit, and once what rolls to the table lies on it */
+      if (W.raft === 'whole' && (dusk > 0.45 || W.lamps) && !W.things.some(t => t.k === 'table' && flying(t.id))) W.lamps ? W.dine() : W.light();
       for (fig += dt; fig >= long() / FLOW.FRUIT; fig -= long() / FLOW.FRUIT) W.fruit();
       /* the hook: what is ripe falls one at a time, spread over what is left of the day, but never so slowly that nothing seems to happen */
       hooked += dt;
@@ -4523,6 +4689,7 @@
     /* the middle of every green place, on the screen */
     shadows: within,
     animalX: l => animalX(W.coop(), l),
+    callerX: () => host_?.x,
     greens: () =>
       spots(hand || sel?.k, sel).map(q => {
         const k = hand || sel.k,

@@ -1132,8 +1132,126 @@ for (const { id, steps } of F.RAFTS) {
     w.dawn();
     check('N3 the circle closes ' + id, w.things.filter(t => t.rich).length >= 3 && !Object.keys(w.piles).length);
   }
-  const all4 = ['grower', 'angler', 'grower-angler'].map(id => F.income(id));
-  check('Na so far', Math.max(...all4) / Math.min(...all4) <= 1.2, all4.join());
+  const pure = ['grower', 'angler', 'cook'].map(id => F.income(id)),
+    mixed = ['grower-angler', 'cook-angler', 'cook-grower'].map(id => F.income(id));
+  check('Na the pure ones', Math.max(...pure) / Math.min(...pure) <= 1.2, pure.join());
+  check('Na the best mixture', Math.max(...mixed) <= Math.max(...pure) * 1.1, mixed.join());
+}
+/* ---------- N4: a guest by hand, then the long table ---------- */
+{
+  const V = F.VALUE;
+  const inn = (lvl = 3) => {
+    const w = F.make();
+    w.makeWhole();
+    w.things = [];
+    w.piles = {};
+    Object.assign(w, { free: true, open: true, level: 3, bag: {} });
+    w.place('table', 10, 0);
+    w.craftOf('table').lvl = lvl;
+    w.open = w.free = false;
+    w.coins = 0;
+    return w;
+  };
+  const table = w => w.things.find(t => t.k === 'table'),
+    put = (w, ...L) => (L.forEach(k => (w.bag[k] = { n: (w.bag[k]?.n || 0) + 1, v: (w.bag[k]?.v || 0) + V[k] })), w.give(table(w))),
+    guests = w => w.events.filter(e => e.e === 'dine').flatMap(e => e.ate);
+  let w = inn();
+  check('N4a three on the table', put(w, 'soup', 'stew', 'chowder') === 3 && !Object.keys(w.bag).length);
+  w.pass(2);
+  check('N4a nobody before the lamps', !guests(w).length && table(w).inside.length === 3);
+  w.light();
+  check('N4a three guests at half as much again', guests(w).length === 3 && w.coins === V.soup * 1.5 + V.stew * 1.5 + V.chowder * 1.5 && !table(w).inside.length, w.coins);
+  w = inn();
+  put(w, 'soup', 'soup', 'soup');
+  w.light();
+  check('N4b once and a half, twice a tenth', guests(w).map(g => g.v).join() === [135, 99, 99].join(), guests(w).map(g => g.v).join());
+  put(w, 'stew');
+  w.pass(4);
+  check('N4b no more guests than chairs', guests(w).length === 3 && table(w).inside.length === 1);
+  w.dawn();
+  check('N4b what was left stays for tomorrow', table(w).inside.length === 1);
+  w.light();
+  check('N4b and then it counts as the first again', guests(w).at(-1).v === 255);
+  /* only dishes */
+  w = inn();
+  w.free = w.open = true;
+  for (const [k, c, s] of [['boards', 13, 1], ['tank', 15, 1], ['gutter', 14, 0], ['gutter', 13, 0], ['gutter', 15, 0], ['crate', 9, 0]]) w.place(k, c, s);
+  w.free = w.open = false;
+  let r = w.roll('radish', 30, 14, w.solve());
+  check('N4c a raw radish goes past', r.take?.k === 'crate' && r.to === 9, JSON.stringify(r.to));
+  check('N4c nor out of the bag', put(w, 'radish', 'jam') === 0 && put(w, 'custard') === 1);
+  /* different ones first, and two tables share one evening */
+  w = inn();
+  put(w, 'stew', 'stew', 'stew', 'soup', 'chowder');
+  check('N4 as many different ones as there are', table(w).inside.map(g => g.k).sort().join() === 'chowder,soup,stew' && w.bag.stew.n === 2);
+  w = inn();
+  w.free = w.open = true;
+  w.place('table', 2, 0);
+  w.free = w.open = false;
+  for (const t of w.things) t.inside.push({ k: 'soup', v: V.soup });
+  w.light();
+  check('N4 two tables, one evening', guests(w).map(g => g.v).join() === '135,99');
+  /* the pot beside it */
+  const beside = lvl => {
+    const w = inn(lvl);
+    w.free = w.open = true;
+    w.place('pot', 9, 0);
+    w.free = w.open = false;
+    w.bag = { radish: { n: 3, v: 90 }, kelp: { n: 3, v: 15 } };
+    w.give(w.at('floor', 9, 0));
+    return w;
+  };
+  w = beside(3);
+  check('N4 one of each from the pot', table(w).inside.length === 1 && w.at('floor', 9, 0).n === 2);
+  w.light();
+  check('N4 the others fill the empty chairs', guests(w).length === 3 && !w.at('floor', 9, 0).n && !w.at('floor', 9, 0).v);
+  for (const l of [1, 2]) {
+    w = beside(l);
+    w.light();
+    check('Nd level ' + l + ': the pot keeps its own', !guests(w).length && w.at('floor', 9, 0).n === 3 && put(w, 'soup', 'stew', 'stew') === (l === 1 ? 1 : 3));
+  }
+  /* by hand first */
+  w = F.make();
+  w.makeWhole();
+  Object.assign(w, { bag: {}, day: 100 });
+  w.light();
+  check('Nc not offered', !w.craftOf('table').open && !!w.first('table', w.next('table')) && !w.caller() && !w.serve());
+  for (let d = 0; d < 3; d++) {
+    w.dawn();
+    w.bag = { soup: { n: 2, v: 180 }, stew: { n: 1, v: 170 } };
+    check('Nc not by day', !w.serve());
+    w.light();
+    const coins = w.coins,
+      got = w.serve();
+    check('Nc the dearest dish, half as much again', got.k === 'stew' && w.coins - coins === 255 && !w.bag.stew);
+    check('Nc one an evening', !w.serve() && w.bag.soup.n === 2);
+    check('Nc open after three evenings ' + d, w.craftOf('table').open === (d === 2));
+  }
+  const again = F.make();
+  again.load(w.save());
+  check('Nc and it stays open', again.craftOf('table').open && !again.first('table', again.next('table')) && again.hosted && again.menu.stew === 1);
+  /* it grows by being used */
+  w = inn(1);
+  for (let d = 0; d < 3; d++) {
+    check('Nf not yet ' + d, !!w.first('table', w.next('table')));
+    put(w, 'soup');
+    w.dawn();
+  }
+  check('Nf after three days', !w.first('table', w.next('table')));
+  /* the ready rafts */
+  for (const id of ['cook', 'cook-angler', 'cook-grower']) {
+    const w = F.make();
+    check('N4 raft ' + id, !F.example(w, id).length);
+    let best = 0;
+    for (let d = 0; d < 3; d++) {
+      w.lever();
+      w.pet(1);
+      w.light();
+      best = Math.max(best, Object.keys(w.menu).length);
+      w.dawn();
+    }
+    check('N4 its evenings are varied ' + id, best >= (id === 'cook-grower' ? 2 : 3) && !Object.keys(w.piles).length, best + JSON.stringify(w.piles));
+  }
 }
 console.log(`${all - bad} of ${all} checks passed`);
 process.exit(bad ? 1 : 0);
