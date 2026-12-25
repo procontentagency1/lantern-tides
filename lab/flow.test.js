@@ -1103,6 +1103,26 @@ for (const { id, steps } of F.RAFTS) {
   const stands = () => w.things.map(t => t.id).sort().join(),
     before = stands() + w.coins;
   check('N1e nothing happens when it does not fit', !!w.rest(trough(w), () => w.place('net', 26, 0)).no && stands() + w.coins === before);
+  /* a machine that made room for what Tobi builds comes back when he is called off */
+  {
+    const w = F.make();
+    w.makeWhole();
+    w.open = true;
+    w.level = 2;
+    w.free = true;
+    w.place('net', 2, 0);
+    w.place('net', 8, 0);
+    w.open = w.free = false;
+    Object.assign(w, { coins: 1000, mats: { w: 9 } });
+    w.craftOf('trough').open = true;
+    w.craftOf('trough').lvl = 0;
+    const old = w.things.find(t => t.k === 'net');
+    old.inside = [{ k: 'eel', v: 60 }];
+    const go = () => w.ask('trough', w.things.length && [...Array(26).keys()].find(c => !w.why('trough', c, 0, old)));
+    check('N1e Tobi builds the third while one rests', !!go().no && !w.rest(old, go).no && w.standing().length === 1 && w.coins === 700);
+    w.order.rests = old.id;
+    check('N1e called off: it is back with its fish', w.cancel() && w.standing().length === 2 && !w.shed.length && old.inside.length === 1 && w.coins === 1000);
+  }
   /* the ready rafts */
   for (const id of ['grower', 'grower-angler']) {
     const w = F.make();

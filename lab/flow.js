@@ -724,7 +724,9 @@ const FLOW = (() => {
     function give(t) {
       const K = KINDS[t.k];
       let n = 0;
-      for (const k of Object.keys(W.bag || {}))
+      const list = Object.keys(W.bag || {});
+      if (t.k === 'trough') list.sort((a, b) => VALUE[a] - VALUE[b]); // the cheapest first
+      for (const k of list)
         for (let q; (q = W.bag[k]) && t.k !== 'crate' && t.k !== 'hut' && wants(t, k); n++) {
           const v = Math.round(q.v / q.n);
           q.v -= v;
@@ -967,18 +969,19 @@ const FLOW = (() => {
       const side = [[t.c + width('trough'), 1], [t.c - 1, -1]].find(([c, d]) => F.fed.get('0,' + c)?.by === 'water' && F.fed.get('0,' + c).dir === d); // prettier-ignore
       if (!side || craft('trough').lvl < 3) return null;
       const [c, d] = side,
-        path = [];
+        path = [],
+        from = { c: t.c + 0.5 + d * 0.6, row: 'g0' }; // the loft over the trough
       for (let q = c; at('lane', q, 0) && F.fed.get('0,' + q)?.dir === d; q += d) {
         path.push({ c: q, row: 'g0' });
         const b = at('floor', q, 0);
-        if (b && KINDS[b.k].bed && !b.rich) return { k: 'compost', v: VALUE.compost, to: q, take: b, bed: true, path: [...path, { c: q, row: 'f0' }] };
+        if (b && KINDS[b.k].bed && !b.rich) return { from, k: 'compost', v: VALUE.compost, to: q, take: b, bed: true, path: [...path, { c: q, row: 'f0' }] };
       }
       const r = roll('compost', VALUE.compost, c, F);
-      return r.take || r.hold ? r : null; // rather than onto the bare deck: it waits beside the trough
+      return r.take || r.hold ? { ...r, from } : null; // rather than onto the bare deck: it waits beside the trough
     }
     function strew(F) {
       for (const t of W.things.filter(t => t.k === 'trough' && t.sacks))
-        for (let res; t.sacks && (res = strews(t, F)); t.sacks--) deliver(res, { e: 'fly', k: 'compost', trough: t.id, path: [{ c: t.c + 0.5, row: 'f0' }, ...res.path] });
+        for (let res; t.sacks && (res = strews(t, F)); t.sacks--) deliver(res, { e: 'fly', k: 'compost', trough: t.id, path: [res.from, ...res.path] });
     }
     /* can the upper crop in this bed fall? only into a water-fed gutter right below (B2b, 1 and 2) */
     const drops = (t, F) => KINDS[t.k].bed && t.s === 1 && F.fed.get('0,' + t.c)?.by === 'water';
@@ -1141,7 +1144,7 @@ const FLOW = (() => {
     }
     /* a find goes into the machine that wants it, or is sold as it is */
     function into(k) {
-      if (k === 'compost') return (gain(k, VALUE[k]), {});
+      if (k === 'compost') return (gain(k, VALUE[k]), { sold: VALUE[k] });
       const m = W.things.find(t => KINDS[t.k].holds?.includes(k) && t.inside.length < KINDS[t.k].room);
       if (!m) {
         const post = postRoom();
@@ -1190,7 +1193,7 @@ const FLOW = (() => {
           W.egg = spots[W.day % spots.length];
         } else if (W.finds.length < 12) W.finds.push({ k: HOUSE[l].gives, c: h.c + l });
       }
-      for (const l of Object.keys(W.meals)) W.finds.push({ k: 'compost', c: h.c + +l });
+      for (const l of Object.keys(W.meals)) W.finds.push({ k: 'compost', c: h.c + 6 < COLS ? h.c + 6 : h.c - 1 }); // beside the coop
       W.animals = {};
       W.meals = {};
     }
@@ -1284,6 +1287,8 @@ const FLOW = (() => {
       W.coins += o.paid;
       for (const [m, n] of o.need) W.mats[m] = (W.mats[m] || 0) + n;
       W.order = null;
+      const rested = o.rests !== undefined && W.shed.find(q => q.id === o.rests); // the machine that made room for it comes back too
+      if (rested) restore(rested);
       return true;
     }
     /* the morning after: the player pulls off the tarp, and only then it works */

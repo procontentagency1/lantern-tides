@@ -460,6 +460,110 @@ def _(L):
         glass_float(L, x, -7, 5)
 
 
+# ---------- the trough of a Grower, in three levels, measured from the middle of its two places; the goods come from the right, the sacks go to the left ----------
+def trough_legs(L, xs):
+    for x in xs:
+        for s in (-1, 1):
+            L.shape(f'M{x - s * 7 - 2} -17H{x - s * 7 + 2.4}L{x + s * 7 + 2.4} 1H{x + s * 7 - 2}Z', 'walnut' if s < 0 else 'oak', 0.5, line=0.65)
+        nail(L, x, -8)
+
+
+@pic('trough1_back', -47, -50, 47, 3, 101)
+def _(L):
+    """half a small log on two crossed legs"""
+    L.shade(oval(12, 0, 24, 2), 1.4, 0.4)
+    trough_legs(L, (0, 24))
+    L.shape('M-9 -22Q12 -26 33 -22L31 -14Q12 -11 -7 -14Z', 'walnut', 0.26, line=0.75)
+
+
+@pic('trough1_front', -47, -50, 47, 3, 102)
+def _(L):
+    d = 'M-11 -20Q12 -15.600 35 -20Q35 -11 28 -8.400Q12 -5.600 -4 -8.400Q-11 -11 -11 -20Z'
+    L.shape(d, 'oak', 0.54, form='roll', line=0.9, grain=0)
+    k = L.mask(d)
+    for y in (-15, -12):
+        L.stroke(f'M-9 {y}Q12 {y + 4.400} 33 {y}', 'walnut', 0.24, 0.6, 0.6, False)
+    L.shape(oval(12, -11.400, 2.6, 1.6), 'walnut', 0.36, line=0.4, clip=k)
+    L.stroke('M-10.600 -20Q12 -15.600 34.600 -20', 'oak_light', 0.8, 1.7, 1, False)
+
+
+def trough_long(L, band):
+    d = 'M-15 -21H45L41 -6.600H-11Z'
+    for i in range(2):
+        plank(L, -14 + i * 1.8, -21 + i * 7.2, 58 - i * 3.6, 7.6, 'pine' if i else 'oak_light', 0.56, line=0.75)
+    k = L.mask(d)
+    for x in (-13, 5, 24, 38):
+        L.shape(rect(x, -22, 4.6, 16), band, 0.56, form='roll', line=0.55, clip=k)
+        nail(L, x + 2.3, -17.6, 0.8)
+        nail(L, x + 2.3, -10.4, 0.8)
+    plank(L, -16.5, -23, 63, 3.6, 'oak_light', 0.7, line=0.7)
+
+
+for n, band in ((2, 'iron'), (3, 'copper')):
+
+    @pic(f'trough{n}_back', -47, -92, 47, 3, 103)
+    def _(L, n=n):
+        """a long one of boards, room for three; the third stands under a loft for the sacks, and a copper mouth catches what rolls in"""
+        L.shade(oval(14, 0, 30, 2.2), 1.6, 0.4)
+        trough_legs(L, (-3, 32))
+        L.shape('M-14 -27H44L45 -20H-15Z', 'walnut', 0.26, line=0.75)
+        for x in (4, 24):
+            L.shape(rect(x, -27.5, 2.6, 7), 'oak', 0.46, line=0.4)
+        if n == 3:
+            L.shade(oval(-28, 0, 17, 2), 1.4, 0.4)
+            for x in (-43, -15):
+                plank(L, x, -64, 5, 65, 'oak', 0.52, line=0.75)
+            for a, b in ((-40, -16), (-16, -40)):
+                L.stroke(f'M{a} -56L{b} -34', 'walnut', 0.16, 4, 1, False)
+                L.stroke(f'M{a} -56L{b} -34', 'oak', 0.54, 2.6, 1)
+
+    @pic(f'trough{n}_front', -47, -92, 47, 3, 104)
+    def _(L, n=n, band=band):
+        trough_long(L, band)
+        if n == 3:
+            # the loft: boards that lean a little towards the gutter, straw hanging over the edge
+            L.shape('M-47 -62L-7 -66V-61L-47 -56.600Z', 'oak_light', 0.62, line=0.8, grain=0)
+            L.stroke('M-46 -59.600L-8 -63.800', 'walnut', 0.3, 0.6, 0.6, False)
+            for _ in range(34):
+                x = R(L, -44, -10)
+                y = -62 - (x + 47) * 0.1
+                L.stroke(f'M{x} {y}q{R(L, -2, 2)} {R(L, 3, 5)} {R(L, -4, 4)} {R(L, 6, 11)}', 'yellow', R(L, 0.45, 0.9), 0.95, 0.95)
+            # the mouth
+            m = 'M10 -58Q23 -54.500 36 -58L29 -43V-36H17V-43Z'
+            L.shape(m, 'copper', 0.56, form='column', line=0.9)
+            L.shape(oval(23, -58, 13.4, 3.2), 'copper', 0.8, line=0.7)
+            L.shape(oval(23, -57.7, 11, 2.2), 'walnut', 0.2, line=0.3)
+            L.stroke('M17 -41.500H29', 'copper', 0.86, 1.2, 0.9, False)
+            L.stroke('M-12 -52L15 -47', 'iron', 0.4, 1.8, 1)
+
+
+def sack(L, x, y, k):
+    d = f'M{x - 3.4 * k} {y - 9.6 * k}Q{x - 9.6 * k} {y - 5 * k} {x - 9.4 * k} {y + 4 * k}Q{x - 9 * k} {y + 10 * k} {x} {y + 10 * k}Q{x + 9 * k} {y + 10 * k} {x + 9.4 * k} {y + 4 * k}Q{x + 9.6 * k} {y - 5 * k} {x + 3.4 * k} {y - 9.6 * k}Z'
+    for a in (-34, -14, 10, 30):
+        q = math.radians(a)
+        L.stroke(f'M{x} {y - 9 * k}l{math.sin(q) * 7 * k} {-math.cos(q) * 7 * k}', 'yellow', 0.8, 1.2 * k, 1)
+    L.shape(d, 'linen', 0.46, form='dome', line=0.85)
+    m = L.mask(d)
+    for i in (-5, 0, 5):
+        L.shade(f'M{x + i * 0.4 * k} {y - 9 * k}Q{x + i * 1.3 * k} {y} {x + i * k} {y + 9 * k}', 0.4, 0.4, width=0.7, clip=m)
+    plump(L, d, x, y, 10 * k, '#ffe9b8', 0.5)
+    L.shape(oval(x, y + 2.4 * k, 5 * k, 4.4 * k), 'soil', 0.3, line=0.4, clip=m)
+    leaf(L, x, y + 5 * k, 7 * k, -32, 'lettuce', 0.66, 0.5)
+    leaf(L, x, y + 5 * k, 7 * k, 34, 'leaf_green', 0.6, 0.5)
+    rope(L, f'M{x - 4 * k} {y - 8.6 * k}Q{x} {y - 6.6 * k} {x + 4 * k} {y - 8.6 * k}', 2.4 * k)
+
+
+@pic('strewn', 0, -26, 46, -10, 105)
+def _(L):
+    """compost and golden straw over the soil of a bed: its next harvest is double"""
+    for _ in range(26):
+        L.shape(oval(R(L, 5, 41), R(L, -18.6, -14.4), R(L, 1.4, 2.7), R(L, 0.9, 1.4)), 'walnut', R(L, 0.08, 0.26), line=0.2)
+    for _ in range(34):
+        x, y = R(L, 4, 42), R(L, -18.4, -14)
+        a = R(L, -1.25, 1.25)
+        L.stroke(f'M{x} {y}l{math.sin(a) * 7} {-abs(math.cos(a)) * 4.4}', 'yellow', R(L, 0.6, 0.98), 1.15, 1)
+
+
 # ---------- the two dishes that only the toy has ----------
 def dish(n):
     return pic('i_' + n, -16, -16, 16, 16, 60, 1.22)
@@ -827,6 +931,9 @@ def sunflower(L, x, y, k):
 # ---------- goods, as large as the icons of the game (32 units) ----------
 def good(n):
     return pic('i_' + n, -16, -16, 16, 16, 60, 1.22)
+
+
+good('compost')(lambda L: sack(L, 0, 3, 1.18))
 
 
 @good('wheat')

@@ -188,6 +188,13 @@
   }
   /* goods, drawn around x, y */
   function icon(k, x, y, z, a = 0) {
+    if (k === 'puffhen') {
+      c.save();
+      c.translate(x, y + z * 0.44);
+      c.scale(z / 32, z / 32);
+      hen(0, 0, 1, 0);
+      return c.restore();
+    }
     if (k in ICON) {
       if (!ok(pictures.items)) return;
       if (!a) return c.drawImage(pictures.items, ICON[k] * 96, 0, 96, 96, x - z / 2, y - z / 2, z, z);
@@ -305,6 +312,7 @@
     if (!left && !right) shade(x + 23, y, 22);
     span('bed', x, y, left, right);
     art('soil_' + (t.wet ? 'wet' : 'dry'), x, y);
+    if (t.rich && !flights.some(f => f.k === 'compost' && f.into === t.id && !f.done)) art('strewn', x, y);
     if (t.wet && !calm) disc(x + 13 + ((t.c * 7) % 20), y - 16.6, 1 + Math.sin(now * 2 + t.c) * 0.4, '#bfe9ff88');
     const wind = calm ? 0 : Math.sin(now * 1.3 + t.c * 0.55) * 0.03 + Math.sin(now * 0.37 + t.c * 0.2) * 0.025,
       eager = full && !calm ? (going ? Math.sin(now * 38 + t.c) * 0.07 : Math.sin(now * 4.4 + t.c * 1.7) * 0.045) : 0,
@@ -883,24 +891,27 @@
     if (front) art('gear', m, top, { a: spin * 1.4, z: 0.9 });
   }
   /* the buildings Tobi works on; whether the next step can be ordered now (what is missing besides coins, the card says) */
-  const BUILDINGS = { wheel: 'Water wheel', house: 'Animal house', stall: 'Stall', hut: 'Hut', net: 'Net' };
+  const BUILDINGS = { wheel: 'Water wheel', house: 'Animal house', stall: 'Stall', hut: 'Hut', trough: 'Trough', net: 'Net' };
   /* the machines of the ways to live show up once he has done their work by hand on three days */
   const met = k => !K[k]?.craft || W.open || W.guest || W.craftOf(k).open,
     built = () => Object.keys(BUILDINGS).filter(met);
   /* whom Tobi has to be asked for: the buildings, and the first machine of a way to live */
   const tobis = k => K[k]?.tobi || (K[k]?.craft && !W.open && !W.guest && !W.craftOf(k).lvl ? k : undefined);
-  const whyNot = (k, c, s, self) => W.why(k, c, s, self ?? (K[k].craft && tobis(k) ? {} : undefined));
+  let resting = null; // the raft carries two of these: { k: the new one, t: which one rests in the shed for it }
+  const forIt = k => (resting?.k === k && W.things.includes(resting.t) ? resting.t : undefined);
+  const whyNot = (k, c, s, self) => W.why(k, c, s, self ?? forIt(k) ?? (K[k].craft && tobis(k) ? {} : undefined));
   const can = k => {
     const n = W.next(k);
     return !!n && W.raft === 'whole' && !W.order && !W.first(k, n) && (W.free || W.coins >= n.price);
   };
-  const STANDS = { house: 'coop', stall: 'stall', hut: 'hut', net: 'net' }; // what stands on the raft for it
+  const STANDS = { house: 'coop', stall: 'stall', hut: 'hut', trough: 'trough', net: 'net' }; // what stands on the raft for it
   const standing = k => W.things.find(t => t.k === STANDS[k]);
   /* where a building is, or will be: [left, right, top, bottom] */
   function plot(k, col) {
     if (k === 'wheel') return [21.4 * CW, 26.6 * CW, Y.deck + 6, Y.water + 78];
     const q = col ?? W.order?.c ?? standing(k)?.c ?? 0;
     if (k === 'net') return [q * CW - 5, q * CW + 143, Y.deck + 8, Y.water + 58];
+    if (k === 'trough') return [q * CW - 4, q * CW + 96, BASE[0] - 66, BASE[0] + 3];
     return k === 'stall' ? [q * CW - 9, q * CW + 101, BASE[0] - 100, BASE[0] + 3] : [q * CW - 5, q * CW + 281, BASE[0] - (k === 'hut' ? 134 : 116), BASE[0] + 3];
   }
   const middle = k => {
@@ -940,6 +951,7 @@
     house: ['A house for something with feathers. Small door, then.', 'A goat? She will eat my plans.', 'Moss. It comes by itself if you leave it alone.', 'High up, dry, one round window. Rabbits are easy.', 'Little ones. I will sand the corners twice.'],
     stall: ['A table that folds. It wobbles. They all wobble.', 'A roof. People stay longer under a roof.', 'A board, so they can tell you what they want.', 'Somebody to mind it. Good. You look tired.', 'Lamps. The whole quay will come and see.'],
     hut: ['Four walls. What is it for? No. Do not tell me.'],
+    trough: ['You feed them by hand every day. I could build you a trough.', 'Longer. They will stand in a row, you will see.', 'A mouth for the gutter, a loft for the sacks. You only pet them now.'],
     net: ['You keep reaching over the rail. A net would do it.', 'Three at once. Then you want to see what they are.', 'Iron, a hoop, two chains. Pull your lever, and up it comes.'],
     great: ['That is a lot of wheel. Hm. Yes. Let us.'],
   };
@@ -1264,7 +1276,102 @@
     if (calm) return { x: m, dir: 1, walk: 0 };
     return { x: m - r + 2 * r * leg, dir: u < 0.5 ? 1 : -1, walk: (u < 0.32 || (u >= 0.5 && u < 0.82)) && !W.animals[l] ? 1 : 0.0001 };
   }
-  const animalX = (t, l) => t.c * CW + stroll(l).x;
+  const animalX = (t, l) => guests_[l]?.x ?? t.c * CW + stroll(l).x;
+  /* ---------- the night's meal: whoever was petted stands at the trough in the first light and eats, a sack drops for every bite, and then they walk home.
+     FLOW has counted it all already; here it is only shown ---------- */
+  const BITE = 0.75; // seconds for one of them
+  let guests_ = {}, // who is not at home: l → { x, dir, walk, to, until }
+    feasts = [], // { id, n, ate, at }: at a trough, from this moment on
+    munch = null; // who eats out of his hand: { l, k, t }
+  const MOUTH = [0, [13, 17], [22, 24], [17, 6], [9, 14]]; // from the feet of each to its mouth
+  const FED = f => f.at + f.ate.length * BITE;
+  function feastFrom(e) {
+    const t = byId(e.id),
+      h = W.coop();
+    if (!t || !h) return 0;
+    const at = now + (dark > 0 || W.day > 0 ? (calm ? 0.2 : 1.1) : 0),
+      s = Math.sign(h.c + 3 - t.c - 1) || 1,
+      edge = (t.c + (s > 0 ? 2 : 0)) * CW - (sacksTo(t) === s ? s * 30 : 0); // the trough itself stands away from the sacks
+    feasts.push({ id: e.id, ate: e.ate, who: e.who, at });
+    [...new Set(e.who)].forEach((l, i) => {
+      if (guests_[l]) return;
+      const stop = edge + s * (i * 25 - 8);
+      guests_[l] = { x: stop, dir: -s, walk: 0, s, at: e.id, until: at + e.ate.length * BITE + 0.5 };
+    });
+    return at - now + e.ate.length * BITE + 0.35;
+  }
+  function eating(dt) {
+    feasts = feasts.filter(f => now < FED(f) + 0.2 && byId(f.id));
+    const h = W.coop();
+    for (const [l, q] of Object.entries(guests_)) {
+      if (now < q.until) continue;
+      if (!h) {
+        delete guests_[l];
+        continue;
+      }
+      const to = h.c * CW + stroll(+l).x,
+        d = to - q.x;
+      q.walk = 1;
+      q.dir = Math.sign(d) || 1;
+      q.x += clamp(d, -120 * dt, 120 * dt);
+      if (Math.abs(d) < 3 || calm) delete guests_[l];
+    }
+    if (munch && now > munch.t) munch = null;
+  }
+  /* what still lies in the trough, and how many sacks stand there by now */
+  const eaten = t => {
+    const f = feasts.find(f => f.id === t.id);
+    return f ? { left: f.ate.slice(clamp(Math.floor((now - f.at) / BITE) + 1, 0, f.ate.length)), gone: clamp(Math.floor((now - f.at) / BITE + 0.35), 0, f.ate.length), f } : { left: [], gone: 0 };
+  };
+  const animal = (l, x, dir, walk, glad) => (shade(x, BASE[0] + 0.5, [0, 10, 20, 15, 10][l]), DOES[l](x, BASE[0] + (l === 1 ? 1 : 0), dir, walk, glad));
+  /* a bite at its mouth, smaller and smaller, and crumbs */
+  function bite(l, x, dir, k, part) {
+    const [a, b] = MOUTH[l];
+    icon(k, x + dir * a, BASE[0] - b, 15 * (1 - part * 0.75));
+    if (!calm) for (let i = 0; i < 3; i++) disc(x + dir * a + Math.sin(i * 2.4 + now * 3) * 5, BASE[0] - b + 4 + ((part * 3 + i / 3) % 1) * 12, 1.1, '#f0c860');
+  }
+  function drawGuests() {
+    for (const [l, q] of Object.entries(guests_)) {
+      const f = feasts.find(f => f.id === q.at),
+        i = f ? Math.floor((now - f.at) / BITE) : -1,
+        eats = f && now >= f.at && f.who[i] === +l;
+      animal(+l, q.x, q.dir, q.walk && !calm ? 1 : 0, true);
+      if (eats) bite(+l, q.x, q.dir, f.ate[i], ((now - f.at) / BITE) % 1);
+    }
+  }
+  /* where the sacks are: 1 to the right, -1 to the left. At level 3 on the side of the gutter that leads away, before that on the far side of the animals */
+  function sacksTo(t) {
+    if (t.id < 0) return -1;
+    const h = W.coop(),
+      far = h && h.c + 3 < t.c + 1 ? 1 : -1,
+      F = W.solve();
+    if (W.craftOf('trough').lvl < 3) return far;
+    for (const [d, q] of [[-1, t.c - 1], [1, t.c + 2]]) { // prettier-ignore
+      const g = F.fed.get('0,' + q);
+      if (g?.by === 'water') return g.dir === d ? d : -d;
+    }
+    return far;
+  }
+  /* the trough of a Grower: small, long, and at last with a mouth for the gutter and a loft for the sacks */
+  function feeder(t, x, y) {
+    const l = W.craftOf('trough').lvl || 1,
+      m = x + CW,
+      d = sacksTo(t),
+      flip = d > 0,
+      b = jolt(t),
+      e = eaten(t),
+      wait = t.id < 0 ? 0 : flights.filter(f => f.trough === t.id && f.wait > 0).length,
+      sacks = Math.max(0, (t.sacks || 0) + wait - (e.f ? e.f.ate.length - e.gone : 0)),
+      list = [...e.left, ...t.inside.slice(0, Math.max(0, t.inside.length - (t.id < 0 ? 0 : flying(t.id)))).map(g => g.k)].slice(0, 3),
+      side = q => m - d * q; // the goods' side is plus
+    art(`trough${l}_back`, m, y, { flip });
+    list.forEach((k, i) => icon(k, side(l < 2 ? 12 : [0, 15, 30][i]), y - (l < 2 ? 24 : 27) + b * 3, 19, [-0.2, 0.25, 0.1][i]));
+    art(`trough${l}_front`, m, y, { flip });
+    for (let i = 0; i < Math.min(3, sacks); i++) l > 2 ? icon('compost', side(-28 + (i - 1) * 11), y - 74 + i * 0.8, 19) : icon('compost', side(-30 + (i === 1 ? 11 : 0)), y - 10 - (i > 1 ? 13 : 0), 21);
+    if (t.id < 0) return;
+    if (sacks && !wait && !e.f) ready_(side(-29), y - (l > 2 ? 96 : 38), 'compost', sacks, 0.8);
+    if (!list.length && !e.f && !sacks) wants(side(l < 2 ? 12 : 15), y - (l > 2 ? 76 : 46), W.coop() ? [FLOW.FEED[Math.floor(now / 2.4) % FLOW.FEED.length]] : ['puffhen'], 0.9);
+  }
   function coopBox(t, x, y) {
     /* the house of the game, without its churn: the churn is a thing of its own here */
     if (ok(pictures.coop)) {
@@ -1292,8 +1399,12 @@
       const s = stroll(l),
         q = x + s.x,
         glad = W.animals[l];
+      if (t.id >= 0 && guests_[l]) continue; // at the trough
       shade(q, y + 0.5, [0, 10, 20, 15, 10][l]);
       DOES[l](q, y + (l === 1 ? 1 : 0), s.dir, s.walk >= 1 ? 1 : 0, glad);
+      if (t.id >= 0 && munch?.l === l) bite(l, q, s.dir, munch.k, 1 - (munch.t - now) / 1.3);
+      /* once he has petted it he may feed it: shown until he has done it for the first time */
+      else if (t.id >= 0 && glad && !W.stats.fed && !W.guest && !W.stage) wants(q, y - TOP[l], [W.crop() || 'radish'], 0.9);
       if (!glad && !W.finds.some(f => f.k === FLOW.HOUSE[l].gives)) wants(q, y - TOP[l], ['heart'], 0.9); // a pat, please
     }
   }
@@ -1430,7 +1541,7 @@
     ['Farm', ['coop', 'churn', 'jar', 'soap', 'loom']],
     ['Water', ['boards', 'tank', 'gutter']],
     ['Below', ['kelp', 'clam', 'chain']],
-    ['Ways to live', ['net']],
+    ['Ways to live', ['trough', 'net']],
     ['Town', ['stall', 'hut', 'pot']],
     ['Machines', ['mill', 'presser', 'post']],
   ];
@@ -1450,6 +1561,7 @@
     else if (k === 'pot') small(0.82, 4, 47, () => art('pot', 0, 0));
     else if (k === 'kelp' || k === 'clam') small(k === 'kelp' ? 0.62 : 0.74, k === 'kelp' ? 9 : 6, 2, () => rope(t, 0, 2));
     else if (k === 'chain') for (const q of [6, 24, 42]) (line(23, q - 18, 23, q - 6, '#5a5563', 2.4), art('bucket', 23, q, { z: 1.1 }));
+    else if (k === 'trough') small(0.56, 23, 46, () => feeder(t, -46, 0));
     else if (k === 'net') small(0.34, 23, 20, () => netBox({ ...t, inside: [] }, -69, -14));
     else if (k === 'tree') small(0.32, 23, 49, () => (art('tree', 0, -20, { z: 0.86 }), art('tub', 0, 0)));
     else if (k === 'post') small(0.5, 1, 46, () => (art('chest', 0, 0), art('chest', 3, -19), art('chest', 0, -38)));
@@ -1498,6 +1610,7 @@
     mill: 'It sits in the lower gutter line. Wheat becomes flour, sunflowers oil.',
     presser: 'It sits in the lower gutter line. Fruit becomes juice.',
     tree: 'It wants a gutter with water below its branches.',
+    trough: 'Best where a gutter ends, near the animals.',
     net: 'It hangs under the raft, below the gutter. What swims in depends on the hour.',
   };
   let drag = null, // a card on its way to the raft: { k, p, q }
@@ -1506,7 +1619,7 @@
   /* every place where a thing of this kind may stand: the green ones */
   let known = { key: '' };
   function spots(k, self) {
-    const key = k + (self?.id ?? '') + W.things.map(t => t.id + '.' + t.c + '.' + t.s).join() + W.level + W.house + W.open;
+    const key = k + (self?.id ?? forIt(k)?.id ?? '') + W.things.map(t => t.id + '.' + t.c + '.' + t.s).join() + W.level + W.house + W.open;
     if (known.key === key) return known.list;
     const list = [];
     for (const s of K[k].layer === 'under' || K[k].low ? [0] : K[k].layer === 'boards' ? [1] : [1, 0]) for (let q = 0; q + (K[k].w || 1) <= FLOW.COLS; q++) if (!whyNot(k, q, s, self)) list.push({ c: q, s });
@@ -1524,7 +1637,8 @@
     return near && near.d <= 2.5 ? near.o : q;
   }
   /* take a card in the hand: say what to do, and show the nearest place for it */
-  function pick(k) {
+  function pick(k, old) {
+    resting = old ? { k, t: old } : null;
     hand = k;
     sel = last = null;
     offer(null);
@@ -1532,12 +1646,13 @@
     const own = tobis(k);
     if (own && (standing(own) || W.order?.kind === k)) return ((hand = null), tray(), panel('build:' + own));
     if (own && W.order) return ((hand = null), tray(), note(W.order.done ? 'First pull off the tarp.' : 'Tobi does one job at a time. Sleep, and he is free again.'));
+    if (K[k]?.craft && !old && W.standing().length >= FLOW.CARRIES) return ((hand = null), tray(), panel('rests:' + k));
     if (k === 'away') note('Tap what should go. You get your coins back.');
     else if (k) {
       const list = spots(k);
       if (!list.length) {
         const no = [0, 1].flatMap(s => Array.from({ length: FLOW.COLS }, (_, q) => whyNot(k, q, s))).filter(q => !/off the edge|stands there|wheel turns|lower floor|carries two/.test(q));
-        note((K[k].craft && W.standing().length >= FLOW.CARRIES && 'These machines are heavy, and the raft carries two of them. Drag one to move it, or put one away.') || no[0] || 'No room for it now. Move or remove something first.');
+        note(no[0] || 'No room for it now. Move or remove something first.');
         hand = null;
       } else {
         note((own ? 'Where should it stand? Tap a green place. Then ask Tobi. ' : 'Tap a green place. ') + (HOW[k] || ''));
@@ -1718,13 +1833,16 @@
   /* down the chute first, then through the hole */
   const track = path => path.flatMap(p => (p.row === 'rail' && p.c === FLOW.COLS ? [{ at: [CHUTE, HOLE[1]] }, { at: HOLE }, { at: [HOLE[0] + 15, RAIL] }] : [{ at: spot(p), k: p.k }]));
   function hear() {
-    let n = 0;
+    let n = 0,
+      fed = 0; // how long they eat, before the first sack rolls
     const list = W.events.splice(0),
       many = list.filter(e => e.e === 'fly').length;
     for (const e of list) {
       if (e.e === 'fly') {
         const pts = track(e.path);
-        flights.push({ pts, k: e.cooked ? e.k : e.path.find(p => p.k)?.k === e.k ? e.k : e.k, i: 0, fresh: e.fresh, used: e.used, wait: e.cooked ? COOKS : n++ * Math.min(0.14, 5 / many), pot: e.pot, net: e.net, last: e.path.findLast(p => p.k)?.k || e.k, after: e.cooked ? flights.filter(f => f.into === e.pot || f.pot === e.pot) : [], x: pts[0].at[0], y: pts[0].at[1], v: 0, into: e.into, sold: e.sold, from: e.cooked ? '' : e.path[0].row + e.path[0].c });
+        flights.push({ pts, k: e.cooked ? e.k : e.path.find(p => p.k)?.k === e.k ? e.k : e.k, i: 0, fresh: e.fresh, used: e.used, wait: e.cooked ? COOKS : e.trough !== undefined ? fed + n++ * 0.3 : n++ * Math.min(0.14, 5 / many), trough: e.trough, pot: e.pot, net: e.net, last: e.path.findLast(p => p.k)?.k || e.k, after: e.cooked ? flights.filter(f => f.into === e.pot || f.pot === e.pot) : [], x: pts[0].at[0], y: pts[0].at[1], v: 0, into: e.into, sold: e.sold, from: e.cooked ? '' : e.path[0].row + e.path[0].c });
+      } else if (e.e === 'feast') {
+        fed = Math.max(fed, feastFrom(e));
       } else if (e.e === 'customer') {
         visitor = { at: now, who: 1 + (guest++ % 4), x: (e.c + 1) * CW, k: e.k };
         setTimeout(() => (words.push({ s: '+' + e.v + (e.liked ? ' ♥' : ''), k: e.k, x: (e.c + 1) * CW, y: BASE[0] - 84, t: 1.4 }), coin()), 1300);
@@ -1896,7 +2014,7 @@
     const q = show_,
       go = flights.filter(f => f.wait <= 0),
       k = calm ? 1 : 1 - Math.exp(-dt * 3.4);
-    if (q.look ? traced !== q.look : !flights.length && !q.end) q.end = now + (q.look ? 0 : 1.6); // one look at what has become of it
+    if (q.look ? traced !== q.look : (q.meal === undefined ? !flights.length : !feasts.some(f => f.id === q.meal) && !flights.some(f => f.trough === q.meal && !f.done)) && !q.end) q.end = now + (q.look ? 0 : 1.6); // one look at what has become of it
     if (q.end && now >= q.end) {
       show_ = null;
       if (!trial) ((zooming = q.back), (following = !building));
@@ -1904,7 +2022,7 @@
     }
     const wide = cam.w * cam.zoom, // what is seen at zoom 1
       need = q.r - q.l + 170,
-      to = clamp(wide / need, Math.max(cam.low, Math.min(q.back, 0.6)), q.back);
+      to = clamp(wide / need, Math.max(cam.low, Math.min(q.back, 0.6)), q.near || q.back);
     zoom(cam.zoom + (to - cam.zoom) * k);
     /* too long for one look: go with what rolls in front */
     const last = go.length ? go.reduce((a, f) => a + f.x, 0) / go.length : null;
@@ -2421,6 +2539,7 @@
     else if (t.k === 'hut') hutBox(t, x, y);
     else if (t.k === 'kelp' || t.k === 'clam') rope(t, x, Y.under);
     else if (t.k === 'net') netBox(t, x, Y.under);
+    else if (t.k === 'trough') feeder(t, x, y);
     else if (t.k === 'chain') {
       if (t.id < 0) chain(t, x, Y.under, false);
       chain(t, x, Y.under, true);
@@ -2430,7 +2549,7 @@
       machine(t, x, GUT[0]);
     }
   }
-  const ORDER = ['tree', 'boards', 'hut', 'coop', 'post', 'stall', 'churn', 'jar', 'soap', 'loom', 'bed', 'tank', 'crate', 'pot', 'gutter', 'mill', 'presser', 'kelp', 'clam', 'net', 'chain'];
+  const ORDER = ['tree', 'boards', 'hut', 'coop', 'post', 'stall', 'churn', 'jar', 'soap', 'loom', 'bed', 'tank', 'crate', 'pot', 'trough', 'gutter', 'mill', 'presser', 'kelp', 'clam', 'net', 'chain'];
   const rank = t => ORDER.indexOf(K[t.k].bed ? 'bed' : t.k);
   const signs = () => {
     const L = over || [];
@@ -2459,6 +2578,7 @@
       drawThing(t, F, power, ready);
     }
     c.globalAlpha = 1;
+    drawGuests();
     outlines();
     falls(F);
     if (home()) art('chute', CHUTE, GUT[0] - 1, { z: 0.8, tall: 1.26 });
@@ -2471,6 +2591,7 @@
       badge(p.n, x + 15, BASE[0] - 24);
     }
     wreck();
+    eating(dt);
     swimIn();
     drawShadows();
     works();
@@ -2484,10 +2605,16 @@
       if (h && can('house')) arrowUp(h.c * CW + 52, BASE[0] - 124);
       const net = standing('net');
       if (net && can('net')) arrowUp((net.c + 1.5) * CW, Y.under + 40);
+      const eats = standing('trough');
+      if (eats && can('trough')) arrowUp((eats.c + 1) * CW, BASE[0] - 74);
       if (shop && can('stall')) arrowUp(shop.c * CW + (W.shop > 1 ? 82 : 46), BASE[0] - (W.shop > 1 ? 106 : 70));
     }
     /* what the animals left, and the egg she hid */
-    for (const g of gifts()) ready_(g.x, g.y, g.k, g.n, 0.95);
+    for (const g of gifts()) {
+      if (g.l && guests_[g.l]) continue;
+      if (g.k === 'compost') for (let i = 0; i < Math.min(3, g.n); i++) icon('compost', g.x + [0, -11, 6][i], BASE[0] - 10 - (i > 1 ? 13 : 0), 21);
+      ready_(g.x, g.y - (g.k === 'compost' ? 27 : 0), g.k, g.n, 0.95);
+    }
     if (W.egg !== null) {
       const x = (W.egg + 0.5) * CW + 14;
       icon('egg', x, BASE[0] - 5, 10, 0.4);
@@ -2740,7 +2867,7 @@
   }
 
   /* ---------- the hero (flow-play.js), and what happens when his hand has met a thing ---------- */
-  const NAMES = { egg: 'Egg', milk: 'Milk', slime: 'Slime', wool: 'Wool', custard: 'Custard', butter: 'Butter', soap: 'Soap', cloth: 'Cloth', jam: 'Jam', flour: 'Flour', oil: 'Oil', juice: 'Juice', fig: 'Fig', kelp: 'Kelp', clam: 'Clam', bream: 'Bream', eel: 'Eel', ribbon: 'Ribbon fish', fish: 'Fish', ...Object.fromEntries(FLOW.DISHES.map(d => [d.k, d.n])) },
+  const NAMES = { egg: 'Egg', milk: 'Milk', slime: 'Slime', wool: 'Wool', custard: 'Custard', compost: 'Compost', butter: 'Butter', soap: 'Soap', cloth: 'Cloth', jam: 'Jam', flour: 'Flour', oil: 'Oil', juice: 'Juice', fig: 'Fig', kelp: 'Kelp', clam: 'Clam', bream: 'Bream', eel: 'Eel', ribbon: 'Ribbon fish', fish: 'Fish', ...Object.fromEntries(FLOW.DISHES.map(d => [d.k, d.n])) },
     called = k => NAMES[k] || K[k]?.n || k;
   const he = PLAY({
     W,
@@ -2772,6 +2899,11 @@
       } else if (r.wet) {
         SOUND.play('pour');
         for (let i = 0; i < 14; i++) drops.push({ x: x + Math.random() * 28 - 14, y: y - 40 - Math.random() * 12, vy: 20, t: 0.36, r: 1.8 });
+      } else if (r.spread) {
+        SOUND.play('sow');
+        bump[t.id] = now;
+        words.push({ s: 'next harvest × 2', x, y: y - 50, t: 1.6, size: 12 });
+        for (let i = 0; i < 16; i++) drops.push({ x: x + Math.random() * 24 - 12, y: y - 40, vx: Math.random() * 50 - 25, vy: -10, t: 0.42, r: 1.4, col: i % 3 ? '#f0c860' : '#5a3a24' });
       } else if (r.sown) {
         SOUND.play('sow');
         for (let i = 0; i < 5; i++) drops.push({ x: x + Math.random() * 16 - 8, y: y - 34, vy: 10, t: 0.3, r: 1.3, col: '#7a4a26' });
@@ -2875,11 +3007,22 @@
       }
       const g = gifts().find(g => Math.abs(p.x - g.x) < 24 && p.y > g.y - 16);
       if (g && g.l) stay = { l: g.l, x: stroll(g.l), t: now + 9 };
+      if (g?.k === 'compost')
+        return he.reach(g.x, 0, () => {
+          bagged(() => { for (let i; (i = W.finds.findIndex(f => f.k === 'compost')) >= 0; ) W.collect(i); }, g.x, BASE[0] - 40); // prettier-ignore
+          sackNote();
+        }, { move: 'pluck', y: BASE[0] - 10 });
       if (g) return he.reach(g.x, 0, () => W.finds.includes(g.f) && into(W.collect(W.finds.indexOf(g.f)), g.x, BASE[0] - 40), { move: 'pluck', y: BASE[0] - 10 });
       for (let l = 1; h && l <= Math.min(4, W.house); l++)
         if (p.y > BASE[0] - 62 && Math.abs(p.x - animalX(h, l)) < 24) {
+          if (guests_[l]) return; // it is eating
           stay = { l, x: stroll(l), t: now + 9 };
           const x = animalX(h, l);
+          if (W.animals[l] && !W.meals[l] && W.crop()) {
+            const k = W.crop();
+            HERO.s.show = (g, z) => ((c = g), icon(k, 0, 0, z * 1.4), (c = g0));
+            return he.reach(x, 0, () => feedIt(l, x), { move: 'offer', y: BASE[0] - 15, gap: 22 });
+          }
           return he.reach(
             x,
             0,
@@ -2888,7 +3031,7 @@
               stay.t = now + 1.6;
               SOUND.play(l === 1 ? 'cluck' : 'purr');
               if (!r.again) words.push({ s: '♥', x, y: BASE[0] - 54, t: 1, size: 20 });
-              else note('Petted already today.');
+              else note(W.meals[l] ? 'Petted and fed today.' : 'Petted already today. It would also eat a crop from your bag.');
               keep();
             },
             { move: 'pet', y: BASE[0] - 15, gap: 20 },
@@ -2907,12 +3050,27 @@
     }
     work(t, p);
   }
+  /* what to do with the first sacks */
+  const sackNote = () => W.stats.spread || note('Compost. Tap a bed that has its water: its next harvest is double.');
   /* what came from an animal goes where it belongs, and otherwise into the bag */
   function into(r, x, y) {
     if (!r) return;
     SOUND.play('pick');
     if (r.sold) got(r.k, 1, x, y);
     else words.push({ s: 'into the ' + K[r.into.k].n.toLowerCase(), x, y, t: 1.2, size: 12 });
+    hud();
+    keep();
+  }
+  /* out of his hand: once a day for each of them, and in the morning there is a sack of compost */
+  function feedIt(l, x) {
+    const first = !W.stats.fed,
+      r = W.feed(l);
+    if (!r.ate) return;
+    stay.t = now + 2;
+    munch = { l, k: r.ate, t: now + 1.3 };
+    SOUND.play(l === 1 ? 'cluck' : 'purr');
+    words.push({ s: '♥', x, y: BASE[0] - 54, t: 1, size: 20 });
+    if (first) note('It eats from your hand. Look beside the coop in the morning.');
     hud();
     keep();
   }
@@ -2927,6 +3085,19 @@
     if (t.k === 'kelp' || t.k === 'clam') {
       if (!W.ripe(t)) return note(`Still growing under there.`);
       return he.reach((t.c + 0.5) * CW, 0, () => W.ripe(t) && bagged(() => W.tend(t), x, BASE[0] - 44), { move: 'heave', y: BASE[0] + 2, gap: 17 });
+    }
+    if (t.k === 'trough') {
+      const m = (t.c + 1) * CW;
+      if (feasts.some(f => f.id === t.id)) return;
+      return he.reach(p.x, 0, () => {
+        bump[t.id] = now;
+        if (t.sacks) return (bagged(() => W.takeSacks(t), m, BASE[0] - 50), sackNote());
+        const n = W.give(t);
+        SOUND.play('wood');
+        if (n) (words.push({ s: `${n} from the bag`, x: m, y: BASE[0] - 56, t: 1.4, size: 12 }), hud(), keep());
+        if (n && !Object.keys(W.animals).length) return note('Now pet the animals: only those you petted come and eat tonight.');
+        if (!n && !said.has(t.k)) (said.add(t.k), note(t.inside.length >= W.room(t) ? 'Full. Tonight the animals you petted eat from it.' : W.coop() ? 'Any crop goes in. From your bag too.' : 'Nobody here eats from it yet. A Puffhen would.'));
+      }, { y: BASE[0] - 24 });
     }
     if (t.k === 'net') {
       if (!t.inside.length) return note('Nothing in it yet. Something swims in every few hours.');
@@ -3052,8 +3223,9 @@
     const box = $('note').getBoundingClientRect(),
       from = cam.x + (box.left - $('sea').getBoundingClientRect().left) / cam.z,
       to = from + box.width / cam.z,
-      hides = c => c * CW < to && (c + 3) * CW > from;
-    $('note').classList.toggle('high', K[hand]?.craft || (W.order?.done && K[W.order.k]?.craft && hides(W.order.c)) || W.things.some(t => K[t.k].craft && hides(t.c)) || false);
+      hides = c => c * CW < to && (c + 3) * CW > from,
+      hangs = k => !!K[k]?.craft && K[k].layer === 'under';
+    $('note').classList.toggle('high', hangs(hand) || (W.order?.done && hangs(W.order.k) && hides(W.order.c)) || W.things.some(t => hangs(t.k) && hides(t.c)));
     noted = now + Math.max(3.4, s.length / 15); // long enough to be read
   }
   const beds = () => W.things.filter(t => K[t.k].bed);
@@ -3128,6 +3300,7 @@
     `<div class="goods">${Object.entries(L)
       .map(([k, q]) => `<button data-do="${what}:${k}" ${what === 'eat' && !FLOW.EAT[k] ? 'disabled' : ''}><canvas width="66" height="66" data-icon="${k}"></canvas>${called(k)} × ${q.n}<small>${small(k, q)}</small></button>`)
       .join('')}</div>`;
+  let watched = 0; // nights he has looked on while they ate
   let dawnOf = null; // what the last night brought
   function page(name, el, btn) {
     const full = W.energy >= FLOW.ENERGY,
@@ -3159,13 +3332,15 @@
       const d = dawnOf,
         li = (k, s) => `<li><canvas width="66" height="66" data-icon="${k}"></canvas>${s}</li>`,
         ripe = beds().filter(W.ripe).length,
+        gave = W.finds.filter(f => f.k !== 'compost').length,
         thirst = beds().filter(t => !t.wet && !W.ripe(t) && !t.bare).length;
       el.innerHTML = `<h2>Good morning. Day ${W.day}</h2><ul>${[
         d.paid && li('coin', `The chest was sold: ${d.sold.map(([k, q]) => `${q.n} ${called(k).toLowerCase()}`).join(', ')}. <b>+${fmt(d.paid)}</b>`),
         d.post && li('coin', d.post),
         W.order?.done && li('wood', 'Tobi is done. A tarp hangs over it.'),
         W.egg !== null && li('egg', 'The Puffhen has hidden an egg somewhere.'),
-        W.finds.length && li('heart', `${W.finds.length} gift${W.finds.length > 1 ? 's' : ''} from the animals.`),
+        d.sacks && li('compost', `${d.sacks} sack${d.sacks > 1 ? 's' : ''} of compost from the animals.`),
+        gave && li('heart', `${gave} gift${gave > 1 ? 's' : ''} from the animals.`),
         ripe && li('radish', `${ripe} bed${ripe > 1 ? 's are' : ' is'} ripe.`),
         thirst && li('dew', `${thirst} bed${thirst > 1 ? 's want' : ' wants'} water.`),
         d.late && li('soup', 'You dozed off on deck. Not quite rested today.'),
@@ -3428,7 +3603,7 @@
   function portrait(k, l, part, w, h) {
     const kept = [W.house, W.shop, W.want],
       one = k === 'house' && !W.house && l < 2, // the coop alone, larger
-      z = one ? 0.62 : { wheel: 0.62, house: 0.44, stall: 0.55, hut: 0.44, net: 0.78 }[k],
+      z = one ? 0.62 : { wheel: 0.62, house: 0.44, stall: 0.55, hut: 0.44, trough: 0.8, net: 0.78 }[k],
       sea = k === 'wheel' || k === 'net';
     c.save();
     c.fillStyle = sea ? '#4fa6b4' : '#bfe3e6';
@@ -3453,6 +3628,11 @@
       for (let i = 0; i < n; i++) art('chest', -98, 50 - i * 19, { z: 0.72 });
       if (l === 2 || l === 3) for (const q of [-30, -6, 18, 42]) art('bucket', -74, q, { z: 1.2 });
       if (l === 3) art('mill_stone', 76, 6, { z: 1.3 });
+    } else if (k === 'trough') {
+      const was = W.craft.trough;
+      W.craft.trough = { ...W.craftOf('trough'), lvl: l };
+      feeder({ id: -1, k, c: 0, s: 0, sacks: Math.min(l, 2), inside: ['radish', 'wheat', 'potato'].slice(0, FLOW.CRAFT.trough[l].room).map(q => ({ k: q })) }, -46, 0);
+      W.craft.trough = was;
     } else {
       [W.house, W.shop, W.want] = [k === 'house' ? l : 0, k === 'stall' ? l : 0, k === 'stall' && l > 1 ? 'jam' : null];
       const goods = k === 'stall' ? ['radish', 'jam', 'custard', 'potato', 'soup', 'cloth', 'radish', 'soap', 'oil'].slice(0, FLOW.STALL[l].room) : [],
@@ -3488,6 +3668,14 @@
         })
         .join('')}</div><div class="row">${btn('close', 'Back')}</div>`;
     } else if (name.startsWith('build:')) el.innerHTML = cardOf(name.slice(6), btn);
+    else if (name.startsWith('rests:')) {
+      const k = name.slice(6);
+      el.innerHTML = `<h2>The raft carries two of these</h2><p>Which one rests in the shed?</p><div class="builds">${W.standing()
+        .filter(t => t.k !== k)
+        .sort((a, b) => a.c - b.c)
+        .map((t, i, L) => btn('rests:' + k, `<canvas width="396" height="240" data-build="${t.k}:${levelOf(t.k)}:"></canvas><span><b>${K[t.k].n}</b><small>${L.length > 1 && L[0].k === L[1].k ? (i ? 'The one on the right' : 'The one on the left') : 'It keeps what is in it'}</small></span>`, `data-id="${t.id}" class="go"`))
+        .join('')}</div><div class="row">${btn('close', 'Neither')}</div>`;
+    }
     else if (name === 'rafts')
       el.innerHTML = `<h2>Ready-made rafts</h2><small>Look how they work, and change them as you like. Your own raft is kept: the menu brings it back.</small>${['Ways', 'Free', 'Early', 'Middle', 'Late'].map(w => `<h3>${{ Ways: 'Ways to live', Free: 'To try things', Early: 'Early game', Middle: 'Middle of the game', Late: 'Late game' }[w]}</h3><div class="rafts">${FLOW.RAFTS.filter(q => q.when === w).map(q => btn('raft:' + q.id, `<b>${q.n}</b><span>${q.line}</span><small>About day ${q.day}</small>`)).join('')}</div>`).join('')}<div class="row">${btn('close', 'Back')}</div>`;
     else if (name === 'menu')
@@ -3531,6 +3719,7 @@
     if (['rafts', 'lessons', 'bag', 'chest', 'menu', 'layouts'].includes(what)) return panel(what);
     if (what === 'get') return (panel(null), build(true), pick(arg));
     if (does(what, arg)) return;
+    if (what === 'rests') return (panel(null), build(true), pick(arg, byId(+b.dataset.id)));
     if (what === 'set') {
       const n = Math.max(0, Math.min(99999999, Math.floor(+$('amount').value || 0)));
       W.coins = n;
@@ -3550,8 +3739,11 @@
       for (const [m, n] of W.lacks(W.next(arg))) W.mats[m] = (W.mats[m] || 0) + n;
       tone(pitch(7), 0.2, 0.06, 'triangle');
     } else if (what === 'order') {
-      const q = W.ask(arg, site?.c);
+      const old = forIt(arg),
+        go = () => W.ask(arg, site?.c),
+        q = old ? W.rest(old, go) : go();
       if (q.no) return note(q.no);
+      if (old) ((W.order.rests = old.id), (resting = null));
       ordered = [() => (W.cancel(), (tobi = null))];
       past.push(ordered);
       const list = SAYS[W.order.part ? 'great' : arg];
@@ -3679,9 +3871,12 @@
       hand = null;
       return;
     }
-    const r = W.place(k, q.c, q.s);
+    const old = forIt(k),
+      set = () => W.place(k, q.c, q.s),
+      r = old ? W.rest(old, set) : set();
     if (r.no) return W.stage && /coins/.test(r.no) ? 'That was the last one. Tap one that stands to move it.' : r.no;
-    done.push(() => (r.shed ? W.shelve(r.t) : W.remove(r.t)));
+    done.push(() => ((r.shed ? W.shelve(r.t) : W.remove(r.t)), old && W.restore(old)));
+    if (old) (note(`The ${K[old.k].n.toLowerCase()} rests in the shed, with all that is in it.`), (resting = null));
     last = r.t;
     bump[r.t.id] = now;
     tone(300 + Math.random() * 60, 0.09, 0.1, 'triangle');
@@ -3692,7 +3887,7 @@
     if (r.no) return note(r.no);
     done.push(() => W.restore(t));
     if (last === t) last = null;
-    if (K[t.k].craft) note('It rests in the shed. Tap its card to hang it up again.');
+    if (K[t.k].craft) note(`It rests in the shed. Tap its card to ${K[t.k].layer === 'under' ? 'hang it up' : 'set it up'} again.`);
     tone(180, 0.12, 0.08, 'triangle');
   }
   /* what was done with one finger is one step of Undo */
@@ -3773,6 +3968,7 @@
     gutter: 'It carries water, or what the lever lets fall.',
     stall: 'People come by and buy.',
     hut: 'Yours, for whatever you like.',
+    trough: 'What rolls in feeds the animals you petted. In the morning they leave compost: one more harvest.',
     tank: 'Its water runs both ways, and down into the line below.',
   };
   function choose(t) {
@@ -4101,10 +4297,22 @@
     dawnOf.paid = W.paid;
     const post = W.events.find(e => e.e === 'post');
     if (post) dawnOf.post = `The post boat took ${post.n} crate${post.n > 1 ? 's' : ''}. <b>+${fmt(post.sum)}</b>`;
+    const meals = W.events.filter(e => e.e === 'feast');
+    dawnOf.sacks = meals.reduce((a, e) => a + e.ate.length, 0) + W.finds.filter(f => f.k === 'compost').length;
     hear();
+    /* the first nights one looks on: they eat, the sacks roll into the beds, and only then the morning is told */
+    if (meals.length && slept && watched < 3 && !calm && !building) {
+      watched++;
+      const id = meals[0].id,
+        c = byId(id).c,
+        x = [c * CW - 30, (c + 2) * CW + 30, ...Object.values(guests_).filter(q => q.at === id).map(q => q.x), ...flights.filter(f => f.trough === id).flatMap(f => f.pts.map(p => p.at[0]))];
+      show_ = { back: cam.zoom, near: Math.min(CLOSEST, 1.6), l: Math.min(...x), r: Math.max(...x), end: 0, meal: id };
+      zooming = glide = null;
+    }
     if (work || slept || late) dark = calm ? 0.6 : 1.7;
     if (work) for (const t of [0.05, 0.27, 0.49, 0.85, 1.07]) tone(210, 0.07, 0.13, 'square', t);
-    if (slept || late) setTimeout(() => (SOUND.play('morning'), open || building || panel('morning')), 1900);
+    const tell = () => (show_?.meal !== undefined ? setTimeout(tell, 200) : (SOUND.play('morning'), open || building || panel('morning'))); // a finger on the picture ends the looking
+    if (slept || late) setTimeout(tell, 1900);
     else tone(pitch(3), 0.5, 0.05, 'sine', work ? 1.4 : 0);
     if (late) he.home();
     hud();
@@ -4314,6 +4522,7 @@
     zoom,
     /* the middle of every green place, on the screen */
     shadows: within,
+    animalX: l => animalX(W.coop(), l),
     greens: () =>
       spots(hand || sel?.k, sel).map(q => {
         const k = hand || sel.k,
