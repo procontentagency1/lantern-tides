@@ -908,6 +908,27 @@ for (const { id, steps } of F.RAFTS) {
   w.keepLayout(0);
   w.remove(net(w));
   check('N1r a layout brings it back whole', !w.useLayout(0).no && lies(w) === 'bream,bream,eel' && !w.shed.length);
+  /* the second pull of the day: a full net at noon, any fish after dark, and never behind the hook's back */
+  w = fishing();
+  w.pass(1);
+  check('N1t one fish at noon waits', w.lifts(false) === 0 && w.lifts(true) === 1);
+  w.pass(3);
+  check('N1t a full net wants the lever', w.lifts(false) === 1);
+  w.lever();
+  check('N1t once lifted, it is time for bed', w.lifts(true) === 0);
+  w.pass(4);
+  check('N1t in the evening again', w.lifts(false) === 0 && w.lifts(true) === 1 && w.lever() === 1 && w.lifts(true) === 0);
+  w = fishing(3, false);
+  w.pass(4);
+  check('N1t without a gutter the lever does nothing', w.lifts(true) === 0);
+  w = fishing(2);
+  w.pass(4);
+  check('N1t level 2 is lifted by hand', w.lifts(true) === 0);
+  w = fishing();
+  w.parts.shaft = w.hook = true;
+  w.pass(4);
+  check('N1u the hook leaves the net', w.hooked() && w.drip() === 0 && w.lifts(true) === 1);
+  check('N1u the lever still lifts it', w.lever() === 3 && w.lifts(true) === 0);
   /* a save from before */
   const old = mine().save();
   for (const k of ['craft', 'tide', 'scoops']) delete old[k];
