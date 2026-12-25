@@ -23,25 +23,24 @@ Bukan karena jumlah bendanya saja. Tiga hal bekerja bersama:
 
 **Kita tidak bisa menang dengan jumlah. Kita bisa menang dengan tempat yang terbatas.** Ladang Stardew punya ribuan petak, jadi pemain lama akhirnya memiliki semuanya. Rakit kita hanya punya beberapa tempat. Karena itu tiap rumah perahu harus memilih, dan pilihannya langsung terlihat dari jauh.
 
-## 2. Enam cara hidup 🔨
+## 2. Empat cara hidup 🔨
 
-**Cara membangunnya berubah ([BUILD.md](BUILD.md)):** tidak ada kotak tempat. Pemain menaruh bak, kandang, meja, dan mesin satu per satu, dan cara hidupnya muncul dari situ. Hitungan di bawah hanya perbandingan kasar.
+**Dulu enam. Dilebur menjadi empat oleh Ardy, 25 Desember 2026** ("Menurut saya aga terlalu banyak", lalu "Iya digabung aja bro"). Stardew menunjukkan dua pilihan sekali muncul; kita menyodorkan enam sekaligus, dan tiap pilihan membawa mesin, rupa kapal, dan orangnya sendiri. Empat yang tersisa persis kartu yang sudah ada di game, jadi simpanan lama tidak berubah.
 
-Dua rakit di musim pertama punya **enam tempat**; hitungannya memakai lima yang sudah terisi di akhir musim. Tiap tempat diisi satu hal, boleh ditukar gratis kapan saja di Tobi. **Tidak ada yang dikunci; semuanya boleh dicampur.**
+**Cara membangunnya ([BUILD.md](BUILD.md)):** tidak ada kotak tempat. Pemain menaruh bak, kandang, meja, dan mesin satu per satu, dan cara hidupnya muncul dari situ. **Tidak ada yang dikunci; semuanya boleh dicampur.**
 
-| Cara hidup | Yang dibangun di rakit | Harinya terasa seperti | Bahan dan mesinnya | Orangnya |
+| Cara hidup | Yang dibangun di rakit | Harinya terasa seperti | Mesin khasnya | Orangnya |
 |---|---|---|---|---|
-| **Grower** ✅ kartunya | Ladang | Pagi yang panjang, menunggu panen besar | Benih, stoples | Marisol |
-| **Keeper** | Kandang | Mencari telur, menyayangi, memberi nama | Pakan, pengaduk | Mira |
-| **Angler** ✅ kartunya | **Jaring dan rak asap** | Mengejar jam, tempat, dan cahaya bulan | Umpan, pengasap | Pell |
-| **Cook** ✅ kartunya | **Meja makan di luar** | Belanja pagi, memasak, orang datang makan | Panen, ikan, telur | Salma |
-| **Mender** | **Meja bengkel terbuka** | Mencari barang rusak, memperbaiki, memberinya cerita | Besi tua, kaca, tembaga | Tobi dan Edda |
-| **Trader** ✅ kartunya | **Gudang dan bendera dagang** | Membaca siapa butuh apa, lalu berlayar | Barang dari semua tempat | Otto |
+| **Grower** ✅ kartunya | Kebun, kandang, atau keduanya | Pagi yang panjang: memanen, mencari telur, mengelus | **Palung:** hasil kebun jadi pakan, hewan memberi kompos | Marisol dan Mira |
+| **Angler** ✅ kartunya | Tali laut dan jaring | Mengejar jam, tempat, dan cahaya bulan | **Jaring:** isinya menurut jam | Pell |
+| **Cook** ✅ kartunya | Panci dan meja makan di luar | Belanja pagi, memasak, orang datang makan | **Meja panjang:** masakan yang berbeda dibayar lebih | Salma |
+| **Trader** ✅ kartunya | Gudang dan bendera dagang | Membaca siapa butuh apa, lalu berlayar | **Derek muatan:** hanya mengambil yang dipesan | Otto |
 
-- **Yang baru dan penting: geladak kerja,** sekarang berupa benda yang ditaruh bebas: jaring, meja makan, meja bengkel, gudang. Di rancangan lama hanya petani dan peternak yang punya sesuatu untuk dibangun. Nelayan, juru masak, dan pedagang tertinggal, dan rumah mereka tampak sama.
-- **Kartu di Beacon Guild** ✅ berisi empat pilihan; Keeper dan Mender ditambahkan. Kartu diganti tiap musim.
+- **Mesin khas dicoba di mainan dulu** ([PLAN.md](PLAN.md), "Empat mesin khas"). Rakit menahan paling banyak dua, jadi ada empat rakit murni dan enam campuran.
+- **Pencinta hewan (dulu Keeper) hidup penuh di dalam Grower.** Tidak harus menanam. Tujuannya sendiri: impian **Everybody Has a Name**. **Kartu Grower juga berlaku untuk hewan:** pagi sesudah malam bulan, dua kali seminggu seperti untuk kebunnya, tiap hewan yang dielus meninggalkan dua hadiah. Dibangun bersama rumah hewan (C4); kalimat kartunya diperbarui saat itu, bukan sebelumnya.
+- **Memperbaiki barang rusak (dulu Mender) menjadi kegiatan untuk semua orang,** bukan kartu. Jam rusak dari bangkai perahu, diperbaiki dua hari di meja bengkel, lalu dijual, dipajang, disumbangkan, atau **dikembalikan ke pemiliknya**. Tobi dan Edda yang mengajarkannya, impiannya tetap *Nothing Is Scrap*. Stardew tidak punya ini, jadi sayang kalau hanya untuk satu profesi.
 - **Meja makan bukan warung.** Tidak ada pegawai atau gaji. Tiap sore satu sampai tiga warga duduk, dan masakannya dibayar.
-- **Mender adalah milik kita sendiri.** Jam rusak dari bangkai perahu, diperbaiki dua hari, lalu dijual, dipajang, disumbangkan, atau **dikembalikan ke pemiliknya**. Stardew tidak punya cara hidup ini.
+- **Kartu di Beacon Guild** ✅ berisi empat pilihan, diganti tiap musim. Tidak ada kartu baru.
 
 **Isi, tingkat, dan pasangan tiap tempat ada di [FIELD.md](FIELD.md).**
 
@@ -51,7 +50,7 @@ Dua rakit di musim pertama punya **enam tempat**; hitungannya memakai lima yang 
 
 | | Rancangan lama | Usulan ini |
 |---|---|---|
-| Selisih cara hidup terbaik dan terburuk | **81%** | **12%** |
+| Selisih cara hidup terbaik dan terburuk | **81%** | **13%**, dengan empat cara |
 | Susunan terbaik | Semua ladang kembang kol, masuk pemeras | Lima ladang cepat, sebagian masuk stoples. Hanya 7% di atas cara murni terbaik |
 | Kombinasi yang mencapai 80% dari yang terbaik | **1%** | **32%** |
 | Keuntungan campuran terbaik di atas cara murni terbaik | 6% | 7% |
@@ -69,7 +68,7 @@ Dua rakit di musim pertama punya **enam tempat**; hitungannya memakai lima yang 
 | Pilihan | Berapa | Kapan | Bisa diganti? | Yang berubah |
 |---|---|---|---|---|
 | **Isi rakit** | Bebas | Mulai hari 5 | Kapan saja, gratis | Kerja harian dan rupa rumah |
-| **Kartu** | Enam | Sekitar hari 16 | Tiap musim | Satu keunggulan |
+| **Kartu** | Empat | Sekitar hari 16 | Tiap musim | Satu keunggulan |
 | **Bangunan yang dinaikkan dulu** | Sepuluh | Setelah kapal panjang | Urutannya bebas | Yang bisa dibuat tiap hari |
 | **Siapa yang didekati** | Sekitar sepuluh | Sejak hari 1 | Bebas | Resep, cerita, bantuan |
 | **Pasangan** | Dua, lalu enam | Musim panas | Tidak | Hidup di rumah |
@@ -138,7 +137,7 @@ Sekarang hanya ada satu simpanan. Itu menghalangi orang mencoba hidup yang lain.
 | **Wren's boat** | Seperti sekarang | Semua |
 | **The Netmaker** | Satu geladak jaring, rumah kaca lebih kecil | Angler |
 | **The Old Ferry** | Lebih panjang, tetapi dapurnya belum ada | Trader, Cook |
-| **The Ark** | Kandang dan seekor Puffhen, tanpa oven sampai musim panas | Keeper |
+| **The Ark** | Kandang dan seekor Puffhen, tanpa oven sampai musim panas | Grower yang suka hewan |
 
 3. **Isi yang teracak dengan sopan:** halaman suar mengambil permintaannya dari kumpulan yang lebih besar, bangkai perahu dan museum dibuka dengan urutan lain, dan penumpang serta tamunya berbeda.
 4. **Janji pribadi, kalau mau:** "tanpa membeli benih", "hanya dari laut", "tidak menjual ikan". Dicatat di sampul logbook, bisa dibatalkan, tanpa hukuman.
@@ -158,7 +157,7 @@ Sekarang hanya ada satu simpanan. Itu menghalangi orang mencoba hidup yang lain.
 | Kisah warga | – | 4 adegan | 12 kisah |
 | Festival | 12, tiga di musim semi | 0; ada pasar bulan dan lomba mancing | Flower Festival |
 | Impian | – | 0 | 0; dua belas mulai musim panas |
-| Cara hidup yang lengkap | – | 4 kartu | 6, dengan geladaknya |
+| Cara hidup yang lengkap | – | 4 kartu | 4, dengan mesin khasnya |
 
 ### Yang sudah ada, dibuat saling menyapa
 
@@ -220,7 +219,7 @@ Nilai 0 sampai 10, pendapat kami, bukan pengukuran. Baru terbukti kalau dimainka
 | **Musim pertama, keseluruhan** | **9** | **4** | **6** | **8,5** |
 | **Setahun penuh, keseluruhan** | **9,5** | **2,5** | **4** | **5,5** |
 
-**Yang bisa melebihi:** rumah yang bercerita, impian yang didukung permainannya, Mender, hidup setelah menikah, dan mudah dipahami.
+**Yang bisa melebihi:** rumah yang bercerita, impian yang didukung permainannya, barang rusak yang kembali ke pemiliknya, hidup setelah menikah, dan mudah dipahami.
 **Yang tidak akan terkejar dalam waktu dekat:** isi setahun penuh. Tiga musim lain, gua, dan wilayah kedua belum ada. Stardew sudah dikerjakan bertahun-tahun.
 
 ## 10. Supaya tetap terawat
@@ -228,7 +227,7 @@ Nilai 0 sampai 10, pendapat kami, bukan pengukuran. Baru terbukti kalau dimainka
 - **Satu hal baru tiap satu atau dua hari.** Yang belum waktunya tidak ditampilkan.
 - **Paling banyak dua cara hidup diperkenalkan dalam seminggu**, masing-masing oleh orangnya.
 - **Tiap isi baru punya guna di dua kegiatan.** Yang tidak, masuk kotak ide.
-- **Selisih keenam cara paling banyak 20%.** `docs/calc/styles.js` dan `tests/play.js` memeriksanya tiap kali harga berubah. Dua pemain otomatis baru ditambahkan: Keeper dan Mender.
+- **Selisih keempat cara paling banyak 20%.** `docs/calc/styles.js` dan `tests/play.js` memeriksanya tiap kali harga berubah. Pemain otomatis Grower dipecah dua saat rumah hewan ada: yang berkebun dan yang beternak.
 - **Ditunda di musim semi:** keahlian Crafting dan Exploring, pet tambahan.
 
 ## 11. Urutan membangun
@@ -238,7 +237,7 @@ Nilai 0 sampai 10, pendapat kami, bukan pengukuran. Baru terbukti kalau dimainka
 | **a. Terlihat** | Alat dan kartu barang ([BACKBONE.md](BACKBONE.md), 12) | Pemain baru tahu guna kapaknya |
 | **b. Putaran 1** | Batang raksasa, bangkai perahu, tembaga, **museum dengan 12 benda pertama** | Ardy ingin kembali ke Shell Islet tanpa disuruh |
 | **c. Tumbuh** | Tiga keahlian, stoples berikutnya dan pemeras, panen berbintang | Pemain ragu sejenak sebelum menjual panennya |
-| **d. Putaran 2** | Rakit kedua, **geladak kerja, enam cara hidup** | Dua penguji membangun rakit yang berbeda |
+| **d. Putaran 2** | Rakit kedua, **geladak kerja, empat cara hidup** | Dua penguji membangun rakit yang berbeda |
 | **e. Impian** | Dua belas impian, masakan dan ikan baru, sisa museum | Pemain bisa menyebut impiannya |
 | **f. Orang** | Dua belas kisah, Flower Festival | Ada kalimat yang diingat sesudah permainan ditutup |
 | **g. Cinta** | Dua calon sampai menikah (2c) | Jawaban Ardy sudah ada |
@@ -249,7 +248,7 @@ Nilai 0 sampai 10, pendapat kami, bukan pengukuran. Baru terbukti kalau dimainka
 
 ## 12. Menunggu keputusan Ardy ❓
 
-1. Enam cara hidup ini sudah pas, atau ada yang mau diganti?
+1. ~~Enam cara hidup ini sudah pas, atau ada yang mau diganti?~~ Dijawab 25 Desember 2026: menjadi empat.
 2. Calon pasangan: jawaban 2c di [PEOPLE.md](PEOPLE.md).
 3. Tiga harga di [BACKBONE.md](BACKBONE.md), 13.
 

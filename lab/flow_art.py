@@ -434,17 +434,46 @@ def _(L):
     L.shade(rect(-3, -86, 100, 5), 1.6, 0.35)
 
 
-@pic('pen', 0, -30, 172, 2, 41)
+def _straw(L, x0, x1, n=60):
+    for _ in range(n):
+        x = R(L, x0, x1)
+        L.stroke(f'M{x} 0Q{x + R(L, -3, 3)} -2 {x + R(L, -7, 7)} {R(L, -5, -1)}', 'yellow', R(L, 0.45, 0.9), 0.9, 0.95)
+
+
+@pic('goat_home', -40, -78, 40, 3, 41)
 def _(L):
-    """the fence of the animals, with straw and a trough"""
-    for _ in range(90):
-        x = R(L, 4, 166)
-        L.stroke(f'M{x} 0Q{x + R(L, -3, 3)} -2 {x + R(L, -7, 7)} {R(L, -5, -1)}', 'yellow', R(L, 0.4, 0.9), 0.9, 0.95)
-    for y in (-21, -12):
-        plank(L, 2, y, 168, 4, 'oak_light', 0.6, line=0.65)
-    for x in (0, 41, 82, 123, 165):
-        plank(L, x, -27, 6, 28, 'oak', 0.54, line=0.75)
-        L.shape(oval(x + 3, -27.400, 4, 2.4), 'oak_light', 0.7, form='dome', line=0.55)
+    """the goat's own: a thatched lean-to, and a rack full of hay"""
+    L.shade(oval(0, 0, 34, 2.2), 1.6, 0.4)
+    L.shape(rect(-29, -52, 58, 52), 'walnut', 0.34, line=0, a=0.9)
+    for i, x in enumerate(range(-29, 29, 9)):
+        plank(L, x, -52, 9, 52, 'oak', 0.5 + 0.04 * (i % 2), line=0.6)
+    L.shade(rect(-29, -54, 58, 16), 5, 0.5)
+    for x in (-31, 26):
+        plank(L, x, -56, 5.4, 57, 'oak', 0.6, line=0.8)
+    # hay
+    for _ in range(110):
+        x = R(L, -17, 17)
+        y = -26 - (1 - (x / 19) ** 2) * R(L, 0, 13)
+        L.stroke(f'M{x} {y}Q{x + R(L, -4, 4)} {y + 5} {x + R(L, -5, 5)} {y + R(L, 7, 13)}', 'yellow', R(L, 0.42, 0.92), 1.1, 1)
+    for x in range(-18, 20, 6):
+        plank(L, x - 1, -30, 2.2, 15, 'oak', 0.5, line=0.5)
+    for y in (-31, -16):
+        plank(L, -20, y, 40, 3, 'oak_light', 0.66, line=0.6)
+    # thatch
+    d = 'M-38 -51Q-34 -60 -28 -72Q0 -77 28 -72Q34 -60 38 -51Q20 -47 0 -48.500Q-20 -47 -38 -51Z'
+    L.shape(d, 'yellow', 0.5, form='roll', line=0.95)
+    k = L.mask(d)
+    for i in range(120):
+        x, y = R(L, -34, 34), R(L, -74, -50)
+        L.stroke(f'M{x} {y}L{x * 1.05 + R(L, -1, 1)} {y + R(L, 4, 9)}', 'yellow', R(L, 0.28, 0.85), 0.9, 0.9)
+    _straw(L, -32, 32, 46)
+
+
+@pic('gate', -4, -34, 4, 2, 40)
+def _(L):
+    """a low post between two homes"""
+    plank(L, -2.6, -29, 5.2, 30, 'oak', 0.58, line=0.75)
+    L.shape(oval(0, -30, 3.6, 2.6), 'oak_light', 0.74, form='dome', line=0.6)
 
 
 # ---------- animals, in parts ----------
@@ -758,20 +787,30 @@ def _(L):
     L.shape(rect(3, -14.800, 7, 2.2), 'cloud', 0.9, line=0.35)
 
 
-@pic('moss', -28, -30, 28, 3, 82)
+@pic('moss', -30, -58, 30, 3, 82)
 def _(L):
-    """the moss garden: a wet stone trough where a sea snail likes to live"""
-    L.shade(oval(0, 0, 26, 2.2), 1.4, 0.4)
-    d = hewn('M-26 -13H26L23 0Q0 3 -23 0Z', 0.08, 0.3)
-    L.shape(d, 'stone', 0.5, line=0.85)
-    L.shape(oval(0, -13, 25, 4), 'sea', 0.56, line=0.5)
-    for x, y, rx, ry in ((-14, -16, 11, 6), (4, -18, 12, 8), (17, -15, 8, 5)):
-        L.shape(oval(x, y, rx, ry), 'leaf_green', 0.5, form='dome', line=0.7)
-    for i in range(46):
-        a, r = R(L, 0, 6.28), R(L, 0, 1)
-        L.shape(oval(1 + math.cos(a) * 22 * r, -16 + math.sin(a) * 5 * r, 1.5, 1.2), 'leaf_green', R(L, 0.55, 0.9), line=0)
-    for x, h, b in ((-20, 12, -4), (-16, 14, 3), (12, 11, 4), (20, 9, 5)):
-        L.stroke(f'M{x} -15Q{x} {-15 - h * 0.7} {x + b} {-15 - h}', 'leaf_green', 0.42, 1.8, 1)
+    """the moss garden: a wet stone basin under ferns, where a sea snail likes to live"""
+    L.shade(oval(0, 0, 27, 2.2), 1.4, 0.4)
+    for x, h, b, v in ((-19, 34, -9, 0.36), (-12, 41, -3, 0.46), (-4, 36, 4, 0.4), (9, 40, 6, 0.46), (17, 33, 10, 0.38)):
+        L.stroke(f'M{x} -14Q{x} {-14 - h * 0.7} {x + b} {-14 - h}', 'leaf_green', v, 1.5, 1)
+        for i in range(9):
+            t = 0.2 + i * 0.09
+            px, py = x + b * t * t, -14 - h * t
+            for e in (-1, 1):
+                w = 8 - i * 0.7
+                L.shape(f'M{px} {py}Q{px + e * w * 0.5} {py - 4.5} {px + e * w} {py - 1.5}Q{px + e * w * 0.5} {py + 1} {px} {py}Z', 'leaf_green', v + 0.12 + 0.05 * (i % 2), line=0.35)
+    d = hewn('M-27 -15H27L23 0Q0 3 -23 0Z', 0.08, 0.3)
+    L.shape(d, 'stone', 0.58, line=0.9)
+    k = L.mask(d)
+    for x in (-13, 1, 14):
+        L.stroke(f'M{x} -14Q{x + 2} -7 {x - 1} 1', 'stone', 0.3, 0.7, 0.8)
+    L.shape(oval(0, -15, 26, 4.2), 'sea', 0.6, line=0.55)
+    L.stroke('M-15 -15.500H-4M4 -14.300H12', 'cloud', 1, 0.9, 0.7)
+    for x, y, rx, ry in ((-20, -16, 8, 5), (20, -16, 8, 5)):
+        L.shape(oval(x, y, rx, ry), 'leaf_green', 0.56, form='dome', line=0.7)
+        for i in range(16):
+            a, r = R(L, 0, 6.28), R(L, 0, 1)
+            L.shape(oval(x + math.cos(a) * rx * r, y - 1 + math.sin(a) * ry * r, 1.3, 1), 'leaf_green', R(L, 0.6, 0.92), line=0)
 
 
 @pic('hutch', -26, -84, 26, 2, 83)
@@ -833,41 +872,76 @@ def _(L):
     L.stroke('M-7 -7.500H1', 'cloud', 1, 1.3, 0.9)
 
 
-# ---------- the hold of the boat, cut open; the two round windows are holes, the page paints the sea behind them ----------
+# ---------- the hold of the boat, cut open: the round hole where the goods come in, a rail under the deck, a window, the ladder down, and the shelf ----------
+def _hatch_ladder(L, x):
+    """the ladder from the deck, with daylight falling through the hatch"""
+    L.glow(f'M{x - 13} 8H{x + 13}L{x + 25} 76H{x - 25}Z', 5, 0.5, '#fff3c4', L.a)
+    for q in (-9, 7):
+        plank(L, x + q, 4, 3.4, 73, 'oak_light', 0.7, line=0.75)
+    for y in range(15, 74, 10):
+        plank(L, x - 7, y, 15, 3, 'oak_light', 0.78, line=0.6)
+
+
 @pic('hold', -4, -2, 344, 104, 70)
 def _(L):
     hull = 'M0 0H344V104H46Q12 96 0 0Z'
     L.shape(hull, 'oak_light', 0.62, line=1, grain=0, reach=40)
     k = L.mask(hull)
-    L.shape('M0 78H344V104H0Z', 'red_cloth', 0.5, line=0.7, clip=k, grain=0, reach=40)
-    L.shape('M0 97H344V104H0Z', 'teal', 0.4, line=0.6, clip=k)
-    room = 'M20 10H344V80H36Q26 60 20 10Z'
-    L.shape(room, 'walnut', 0.24, line=1.4)
+    L.shape('M0 82H344V104H0Z', 'red_cloth', 0.5, line=0.7, clip=k, grain=0, reach=40)
+    L.shape('M0 99H344V104H0Z', 'teal', 0.4, line=0.6, clip=k)
+    room = 'M22 9H344V80H38Q28 60 22 9Z'
+    L.shape(room, 'walnut', 0.3, line=1.4)
     q = L.mask(room)
     for i in range(8):
-        L.shape(rect(10, 10 + i * 9, 340, 9), 'walnut', 0.34 + R(L, -0.05, 0.05), line=0.4, clip=q, grain=0, reach=30)
-    for x in (62, 170, 278):
-        plank(L, x, 8, 7, 74, 'oak', 0.44, line=0.7)
-    plank(L, 14, 5, 330, 7, 'oak', 0.52, line=0.85)
-    plank(L, 30, 76, 314, 6, 'oak', 0.54, line=0.8)
-    L.shade(rect(20, 12, 324, 8), 4, 0.5, clip=q)
-    for x in (116, 224):
-        c = oval(x, 42, 25, 25)
-        L.shade(oval(x - 3, 46, 26, 26), 3, 0.5)
-        L.shape(c, 'brass', 0.54, form='dome', line=1)
-        for i in range(12):
-            a = i * math.pi / 6
-            nail(L, x + math.cos(a) * 22.400, 42 + math.sin(a) * 22.400, 1.1)
-        L.stroke(oval(x, 42, 19.700, 19.700), 'walnut', 0.1, 1.2, 1, False)
-        L.cut(oval(x, 42, 19.4, 19.4))
-        L.veil(f'M{x - 14} 50L{x + 4} 24H{x + 12}L{x - 8} 58Z', '#ffffff', 0.22, 1.5, L.mask(oval(x, 42, 19.4, 19.4)))
-    lantern_hanging(L, 170, 34)
-    lantern_hanging(L, 44, 34)
-    L.glow(oval(170, 38, 30, 28), 14, 0.35, '#ffb35e', q * L.a)
-    L.glow(oval(44, 38, 26, 26), 14, 0.35, '#ffb35e', q * L.a)
-    plank(L, 292, 40, 50, 4, 'oak_light', 0.6, line=0.7)
-    for i, m in enumerate(('radish', 'yellow', 'leaf_green', 'plum')):
-        jar(L, 294 + i * 12, 40, 10, 15 - i % 2 * 2, m, 'linen' if i % 2 else None)
+        L.shape(rect(10, 9 + i * 9, 340, 9), 'walnut', 0.42 + R(L, -0.04, 0.04), line=0.35, clip=q, grain=0, reach=30)
+    for x in (92, 141, 190, 238):
+        plank(L, x, 8, 5, 70, 'oak', 0.5, line=0.65)
+    L.shade(rect(22, 9, 322, 6), 4, 0.5, clip=q)
+    x = 118
+    L.shape(oval(x, 45, 20, 20), 'brass', 0.56, form='dome', line=1)
+    for i in range(10):
+        a = i * math.pi / 5
+        nail(L, x + math.cos(a) * 17.600, 45 + math.sin(a) * 17.600, 1)
+    L.stroke(oval(x, 45, 15.300, 15.300), 'walnut', 0.1, 1.2, 1, False)
+    L.cut(oval(x, 45, 15, 15))
+    L.veil(f'M{x - 11} 51L{x + 3} 31H{x + 9}L{x - 6} 57Z', '#ffffff', 0.22, 1.5, L.mask(oval(x, 45, 15, 15)))
+    # the deck above, with the hatch open over the ladder
+    plank(L, 14, 3, 190, 7, 'oak', 0.56, line=0.85)
+    plank(L, 232, 3, 112, 7, 'oak', 0.56, line=0.85)
+    _hatch_ladder(L, 217)
+    # the shelf
+    for y in (42, 60):
+        plank(L, 246, y, 96, 4.4, 'oak_light', 0.68, line=0.75)
+    for x in (246, 338):
+        plank(L, x, 24, 4.4, 54, 'oak', 0.6, line=0.75)
+    plank(L, 34, 76, 310, 6, 'oak', 0.6, line=0.8)
+    lantern_hanging(L, 190, 30)
+    L.glow(oval(190, 34, 44, 34), 16, 0.4, '#ffbe6a', q * L.a)
+    L.glow(oval(60, 40, 40, 34), 18, 0.26, '#ffbe6a', q * L.a)
+    # the round hole: a brass ring in the wall
+    L.shape(oval(15, 27, 9.6, 13), 'brass', 0.62, form='dome', line=1)
+    L.shape(oval(15.6, 27, 6.6, 9.8), 'walnut', 0.1, line=0.9)
+    # the rail, a wooden gutter hung from the deck
+    for x in (44, 96, 145):
+        plank(L, x, 8, 2.6, 16, 'oak', 0.44, line=0.5)
+    plank(L, 19, 24, 220, 5.4, 'oak_light', 0.66, line=0.8)
+    L.shape('M20 24.6H238V26.4H20Z', 'walnut', 0.2, line=0)
+
+
+@pic('chute', -14, -6, 30, 104, 72)
+def _(L):
+    """from the end of the gutter down to the round hole of the hull; its front is open, so that one sees what falls"""
+    d = 'M-11 0H11V84Q11 90 17 90H26V102H8Q-11 102 -11 88Z'
+    L.shape(d, 'walnut', 0.34, line=0.9, grain=90)
+    k = L.mask(d)
+    L.shade('M-11 0H-4V104H-11Z', 2, 0.4, clip=k)
+    plank(L, -13, -4, 4.6, 92, 'oak_light', 0.66, line=0.8)
+    plank(L, 8.600, -4, 4.6, 88, 'oak_light', 0.6, line=0.8)
+    L.shape('M-13 87Q-13 104 7 104H27V99.500H8Q-8.400 99.500 -8.400 87Z', 'oak_light', 0.66, line=0.8)
+    for y in (12, 44, 74):
+        L.shape(rect(-13.6, y, 27.6, 3.4), 'brass', 0.56, form='roll', line=0.6)
+        for x in (-11, 11):
+            nail(L, x, y + 1.7, 0.8)
 
 
 @pic('float', -3, -1, 89, 58, 71)

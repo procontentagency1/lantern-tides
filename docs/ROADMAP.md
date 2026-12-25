@@ -180,7 +180,7 @@ Dikerjakan sesudah tahap F, kapan saja sebelum tahap K. **Tidak dimulai sebelum 
 | Rilis | Isinya | Dokumen | Lulus kalau |
 |---|---|---|---|
 | I0 | Kalender musim gugur | [BACKBONE.md](BACKBONE.md) 2 | – |
-| I1 | **Saltmarrow**: lima orang, kuburan kapal saat surut, barang rusak dan Mender | [REGIONS.md](REGIONS.md) 3 | Ia menunggu air surut |
+| I1 | **Saltmarrow**: lima orang, kuburan kapal saat surut, barang rusak untuk diperbaiki dan dikembalikan | [REGIONS.md](REGIONS.md) 3 | Ia menunggu air surut |
 | I2 | **Teacup** dan titik selam dalam (sekitar hari 65 bagi pemain biasa) | [SEA.md](SEA.md) 3 | Ia turun lebih dalam lagi |
 | I3 | Gua lantai 11–20, The Singing Stone, besi | [CAVE.md](CAVE.md) 10.4 | – |
 | I4 | **The Deep** dengan Teacup, perak, **torpedo** | [CAVE.md](CAVE.md) 10.5 | "Sekali lagi, tadi hampir sampai" |
