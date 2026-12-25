@@ -117,6 +117,8 @@ Mengikuti kalender di [BACKBONE.md](BACKBONE.md) 2, hari demi hari.
 
 **C0 dikerjakan paling dulu di tahap ini.** **Ditunjukkan ke Ardy sebelum E4:** contoh dapur di C8. Harga bagian yang dibeli di Tobi kita putuskan lalu laporkan.
 
+**Dihitung lagi di tahap ini:** gaya Petani tertinggal sekitar 23% dari yang tertinggi (`node tests/play.js 28` sesudah Tahap A, 25 Desember 2026: masak 551, dagang 528, mancing 549, tani 420 koin sehari). Batas kita 20%. Diperiksa sesudah bintang mutu (C0) dan stoples pertama (C4) ada, karena keduanya menambah hasil kebun; harga baru diubah kalau masih di atas 20%.
+
 ### Tahap D. Gua Dalam · M
 
 | Rilis | Isinya | Dokumen | Lulus kalau |
