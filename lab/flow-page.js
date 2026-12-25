@@ -2152,11 +2152,12 @@
     past.push([u.undo]);
     if (past.length > 30) past.shift();
     if (he.upstairs() && !W.boards(Math.floor(he.me.x / CW))) he.home();
-    const lost = Object.values(u.missing).reduce((a, q) => a + q, 0);
+    const lost = Object.values(u.missing).reduce((a, q) => a + q, 0),
+      kinds = Object.keys(u.missing).map(k => K[k].n.toLowerCase()); // three by name, the dashed places tell the rest
     note(
-      lost
-        ? `Everything is in place, but ${lost} piece${lost > 1 ? 's are' : ' is'} missing: ${Object.keys(u.missing).map(k => K[k].n.toLowerCase()).join(', ')}.`
-        : `“${n}” is in place.${u.stored ? ` ${u.stored} piece${u.stored > 1 ? 's wait' : ' waits'} in the shed.` : ''}`,
+      (lost
+        ? `${lost} piece${lost > 1 ? 's are' : ' is'} missing: ${kinds.slice(0, 3).join(', ')}${kinds.length > 3 ? `, and ${kinds.length - 3} more` : ''}.`
+        : `“${n}” is in place.${u.stored ? ` ${u.stored} piece${u.stored > 1 ? 's wait' : ' waits'} in the shed.` : ''}`) + ' Undo is in Build.',
     );
     tone(pitch(7), 0.25, 0.06, 'triangle');
     tone(pitch(9), 0.3, 0.05, 'triangle', 0.12);
@@ -3366,7 +3367,7 @@
       const was = W.keepLayout(+arg);
       past.push([() => (W.layouts[+arg] = was)]);
       if (past.length > 30) past.shift();
-      note(was ? `Saved over “${was.n}”. Undo brings the old one back.` : `Kept as “${W.layouts[+arg].n}”.`);
+      note(was ? `Saved over “${was.n}”. Undo is in Build.` : `Kept as “${W.layouts[+arg].n}”.`);
     } else if (what === 'nameplan') {
       W.nameLayout(+arg, $('plan' + arg).value);
       note(`Its name is “${W.layouts[+arg].n}”.`);
