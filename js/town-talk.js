@@ -42,7 +42,7 @@ const LINES = {
     aside: ['Evening, old girl.', 'Easy. Easy. Let it run.', 'One hundred and nine. One hundred and ten.'],
   },
   marisol: {
-    first: 'You stand like Wren, as if the floor might move. I sell seeds, and I buy your harvest.',
+    first: 'You stand like Wren, as if the floor might move. Seeds? I buy whatever you grow, too.',
     say: [
       ['Wood at my door, tied the way Wren tied it. I was cutting onions, that is all.', { did: 'wood' }],
       ['A market at night! I closed early and walked ten steps to shop somewhere else.', { fair: 1 }],
@@ -278,7 +278,7 @@ const LINES = {
     aside: ['…forty-one, forty-two, forty-two…', 'Where is my pencil? Ah. Ear.', 'Chin up, lamp. Any day now.'],
   },
   rosa: {
-    first: 'You are new, so the first cup is mint. I’m Rosa. Tea is my work.',
+    first: 'New here? Then the first cup is mint. Sit. I’m Rosa, and tea takes its time.',
     say: [
       ['Nobody drinks tea tonight. They all hold a bowl. I hold one, too.', { fair: 1 }],
       ['Tea takes its time here. So does Percy.'],
@@ -344,7 +344,7 @@ const LINES = {
     aside: ['Hot. I said hot.', 'Who has not eaten?', 'Mind the pot.'],
   },
   mira: {
-    first: 'Stand very still. No, stiller. ...There, she likes you. I’m Mira. Animals are my work.',
+    first: 'Stand still. No, stiller. ...There, she likes you. I’m Mira. I find Puffhens a home.',
     say: [
       ['He found a log to sleep on. Ours has your knot in it. I did not tell.', { did: 'wood' }],
       ['It is loud. I stand here at the edge, where it is only bright.', { fair: 1 }],

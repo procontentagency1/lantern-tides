@@ -166,6 +166,7 @@ Prompts Ardy can paste into any AI:
 
 ## Known limits
 
+- Body movement, found by `node tests/bench.js` and not repaired yet (for the stronger model): the left elbow bends the wrong way when he lands from a jump; joints jump when he lands running and when a hook throw starts; the feet slide when he starts to stop.
 - No weather yet: no rain, storm, or lightning, only a thin mist at dawn. Paint for furniture and walls is planned for stage 3, not built.
 - Tested in Chromium that imitates phones. On Ardy's phone and laptop it runs very smoothly, by eye. **Not measured on a real phone:** frame rate in numbers, heat, battery. The graphics card was imitated too, by the processor.
 - iPhone Safari has not been tried. The interface leans on newer CSS (parent selectors, dynamic screen height), so it needs Safari 16.4 or newer, or Chrome 111. The stage needs the same (`OffscreenCanvas`, `bitmaprenderer`, `plus-lighter`, or WebGL 2); a much older phone does not show the game at all.
