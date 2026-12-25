@@ -1478,7 +1478,7 @@ Tes lama "from day 8 Tobi offers a coop", "and not before", dan "no path before 
 
 **Lulus kalau:** M1 sampai M10 lolos; gambarnya di HP, HP kecil, tegak, dan PC sama dengan `tests/ui.js`; dan pemain menemukan surat lama Kakek dalam tiga ketukan. **Belum terbukti sampai orang mencobanya:** apakah pemain Stardew menduga ada daftar tugas di dalam kotak surat.
 
-### A8. Memancing tanpa menunggu bayangan 🔨 dibangun, menunggu pemeriksaan
+### A8. Memancing tanpa menunggu bayangan ✅ lulus pemeriksaan, live
 
 *(Ardy, 25 Desember 2026: "Kayaknya kalau mancing gausah nunggu ada bayangan ikan. Cukup berdiri dekat air aja nanti ada opsi mancing aja bro". Rilis kecil sesudah A6. Logika, kalimat, dan tes oleh Sonnet; tandanya memakai gambar yang sudah ada. Diperiksa sebelum `main`.)*
 
@@ -1543,6 +1543,8 @@ Tes lama "from day 8 Tobi offers a coop", "and not before", dan "no path before 
 **Sebelum naik:** `node tests/run.js changed`, lalu seluruh tes, dan `node tests/play.js 28 angler cook --runs 4` sebelum dan sesudah. Koin di hari 28 tidak boleh berubah lebih dari sekitar 10%. Kalau lebih, kirim angkanya, jangan ubah harga.
 
 **Untuk pemeriksa:** gambar di HP kecil dan HP: tanda di geladak, di rakit, dan di dermaga, siang dan malam; pelampung tanpa bayangan; dan satu gambar sesudah tandanya memudar. **Lulus kalau** orang yang baru membuka adegan sandbox-nya menangkap ikan tanpa membaca apa pun.
+
+**Yang berbeda dari lembar ini, disetujui pemeriksa (25 Desember 2026):** di darat air menjawab ketukan sejak garis pantai; di layar sempit kalimat pelajaran berada di kaki layar; di hari 1 dan saat berlayar kalimatnya muncul tetapi ketukannya diteruskan; adegan sandbox mulai di geladak.
 
 ### Mainan rakit, tiga rilis kecil: M1 satu panci, M2 simpan susunan, M3 rekor tarikan 🔨 siap dibangun
 
