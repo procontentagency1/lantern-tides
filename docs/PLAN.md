@@ -926,9 +926,9 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 #### Empat hal yang belum terbukti, dan jawabannya
 
 **1. Jari dan bak kecil.** Hitungan untuk HP 800 × 360: kalau seluruh rakit terlihat, satu kolom hanya sekitar 27 piksel, padahal jari butuh sekitar 44. Memperbesar sampai 44 membuat lantai atas keluar dari layar. Jadi bukan gambarnya yang dibesarkan, melainkan **cara memegangnya yang memaafkan:**
-- Kamera Build memperlihatkan sekitar 20 kolom (satu kolom kira-kira 35 piksel), dan bergeser sendiri kalau jari mendekati tepi. Geser di tempat kosong menggerakkan pandangan.
+- Kamera Build memperlihatkan sekitar 20 kolom (satu kolom kira-kira 35 piksel), dan bergeser sendiri kalau jari mendekati tepi. Geser **di mana saja**, juga di atas bak, menggerakkan pandangan.
 - Yang terpegang adalah bak **terdekat** dalam 30 piksel, setinggi tanaman dan baknya, bukan yang tepat di bawah jari.
-- Begitu disentuh, bak itu menyala tepinya **sebelum** terangkat. Salah pegang: geser jari sedikit tanpa mengangkat, dan pilihannya pindah. Bak baru terangkat sesudah ditahan 0,15 detik atau jari bergerak ke atas.
+- Begitu disentuh, bak itu menyala tepinya **sebelum** terangkat. Salah pegang: ketuk bak yang benar, dan pilihannya pindah. Bak baru terangkat sesudah **diketuk lebih dulu** atau **ditahan sekitar 0,35 detik**, tidak pernah karena jari bergeser (lihat P5).
 - Bak yang terangkat melayang **di atas** jari, dan garis tipis turun ke kolom tujuannya, jadi jari tidak menutupi apa pun.
 - Laci turun selama ada yang diseret, supaya kedua lantai terlihat.
 - Ukurannya: dalam sepuluh percobaan di HP, paling banyak satu bak salah kolom.
@@ -956,8 +956,12 @@ Isinya dari [ECONOMY.md](ECONOMY.md) 3 dan 4.
 | P2 | Yang ditunjukkan hanya tempat yang **salah** (bayangan merah), dan baru sesudah dicoba | Begitu benda dipegang, **semua tempat yang boleh menyala hijau**, dengan tanda isi, bukan warnanya saja. Talang, bak, papan, dan tali punya tempat berbeda, dan itu langsung terlihat |
 | P3 | Kincir 1, Kincir 2, dan gubuk hanya dibeli lewat Tobi. Di rakit tidak ada yang memberi tahu bahwa kincir bisa ditingkatkan | Tombol **Upgrade** selalu terlihat di laci Build: gambar sekarang dan sesudahnya, satu kalimat apa yang didapat, harga, dan yang masih kurang. Tobi tetap yang mengerjakannya dan tetap boleh didatangi |
 | P4 | Memasang sebaris dengan menahan lalu menggeser "di kartu bak" tidak jelas dan tidak akan ditemukan sendiri | Sesudah satu benda ditaruh, benda yang sama tetap terpegang selama persediaan ada, dan tempat hijaunya tetap menyala. **Done** atau ketuk kartunya lagi untuk melepas |
+| P5 | Bak terangkat sesudah 0,15 detik atau kalau jari bergerak ke atas. Ardy menemukan akibatnya di mainan (25 Desember 2026): menggeser pandangan ikut menggeser barang | **Menggeser atau mencubit tidak pernah mengubah apa pun.** Barang hanya pindah sesudah diketuk (terpilih, bertepi terang) atau ditahan sekitar 0,35 detik. Jari kedua membatalkan yang baru terangkat |
+| P6 | Tidak disebut bahwa tanda di layar bisa menutupi tempat menaruh. Di mainan, satu tempat hijau tertutup daerah sentuh kotak petunjuk | **Tiap tempat hijau yang terlihat harus bisa diketuk.** Selama ada benda di tangan, tanda di atas rakit tidak menangkap ketukan |
 
 **Cermin Stardew:** di sana benda yang dipegang langsung memperlihatkan kotak hijau atau merah di tanah, dan bangunan ditingkatkan dari satu menu tukang kayu. Di P1 dan P2 kita harus setara dulu. Yang bisa melebihi: semua tempat yang boleh terlihat sekaligus, dan ke mana air akan mengalir terlihat sebelum dilepas.
+
+**Tes wajib untuk P5 dan P6:** geser dan cubit yang dimulai tepat di atas tiap benda tidak mengubah rakit; ketukan di tengah tiap tempat hijau yang terlihat memasang benda. Di 800 × 360 dan 640 × 320.
 
 **Syarat lulus tambahan untuk B1a, B2a, dan B4b:** orang yang belum pernah melihatnya menaruh satu benda, memindahkannya, dan menemukan cara meningkatkan kincir, tanpa satu kata pun dari kita.
 

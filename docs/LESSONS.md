@@ -179,6 +179,7 @@ Yang bertentangan dengan nilai game ini, seperti alkohol dan judi, tidak pernah 
 | K21 | Mesin termahal hanya menambah 19% dan balik modal sesudah 375 hari | Batas untuk menjaga awal game dipakai juga di akhir game. Angkanya lolos hitungan, tetapi rasanya mengecewakan | Untuk tiap benda mahal tanyakan dulu: besok pagi, apakah pemain merasa lebih kaya? |
 | K22 | Mainan percobaan dibangun ulang: aturannya benar, 62 tes lolos, tetapi jauh lebih jelek dari yang lama. Pemeriksa kita pun tidak membandingkannya | Yang diperiksa hanya aturan dan tombolnya | Gambar lama dan baru dijejerkan dulu, sebelum tes dibaca. Kalau lebih jelek, tidak lulus |
 | K23 | Ardy bingung cara menaruh, menata, dan meningkatkan di mainan rakit, padahal pemeriksanya sudah meluluskannya | Pemeriksa sudah hafal caranya. Yang diuji "apakah bisa", bukan "apakah ditemukan sendiri" | Untuk tiap hal yang bisa dilakukan, tanyakan: apa di layar yang mengatakannya **sebelum** disentuh? Tempat yang boleh harus menyala, dan peningkatan punya tombol yang selalu terlihat |
+| K24 | Menggeser pandangan di mainan rakit ikut memindahkan barang (Ardy, 25 Desember 2026) | Satu gerakan jari punya dua arti, dan pemeriksa hanya mencoba menggeser barang dengan sengaja | Melihat-lihat tidak boleh mengubah apa pun. Uji juga gerakan yang **tidak** dimaksudkan: geser dan cubit yang dimulai di atas barang |
 
 ## 4. Sebelum mengusulkan ide baru
 
