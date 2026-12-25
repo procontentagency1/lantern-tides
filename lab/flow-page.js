@@ -2857,7 +2857,7 @@
       el.innerHTML = `<h2>${K.pot.n}</h2><p>${w ? `It has ${a(w.has)}. Now it waits for ${w.lacks.map(a).join(' or ')}.` : 'Two things that go together become a dish.'}</p>
         ${w ? `<div class="inpot">${Object.entries(t.has).filter(q => q[1]).map(([k, n]) => `<span>${img(k)}× ${n}</span>`).join('')}</div>` : ''}
         ${w || fits.length ? `<div class="row">${w ? btn('takeout:' + t.id, 'Take it out') : ''}${fits.length ? btn('putin:' + t.id, `Put in from the bag: ${fits.map(k => called(k).toLowerCase()).join(', ')}`, 'class="go"') : ''}</div>` : ''}
-        <ul class="book">${[...FLOW.DISHES].reverse().map(d => (W.dishes[d.k] ? `<li>${img(d.k)}<span><b>${d.n}</b><small>${d.of.map(k => called(k)).join(' + ')}</small></span></li>` : `<li class="dim"><i>?</i><span><b>Something with ${called(d.hint).toLowerCase()}</b><small>Not cooked yet</small></span></li>`)).join('')}</ul>
+        <ul class="book">${[...FLOW.DISHES].reverse().map(d => (W.dishes[d.k] || (W.guest && W.stats[d.k]) ? `<li>${img(d.k)}<span><b>${d.n}</b><small>${d.of.map(k => called(k)).join(' + ')}</small></span></li>` : `<li class="dim"><i>?</i><span><b>Something with ${called(d.hint).toLowerCase()}</b><small>Not cooked yet</small></span></li>`)).join('')}</ul>
         <div class="row">${btn('close', 'Back')}</div>`; // prettier-ignore
     } else if (name === 'day')
       el.innerHTML = `<h2>Day ${W.day}${pace === 'fast' ? '' : ', ' + clockText()}</h2><p>${pace === 'fast' ? 'Days pass by themselves, to watch the raft at work. Beds are sown by themselves too.' : 'The day ends at two in the night. Better be in bed before that.'}</p>
