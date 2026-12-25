@@ -790,6 +790,8 @@ Lulus kalau dua orang dengan kebiasaan berbeda menceritakan minggu yang berbeda,
 4. Mengetuknya membuka halaman "Shipping crate" yang sama seperti sekarang ✅.
 5. Turun ke darat: kota kembali berwarna penuh dalam sekitar setengah detik. Naik lagi: memucat lagi.
 
+**Siapa mengerjakan apa** *(25 Desember 2026)*: semua gambar dan animasinya oleh Opus, logika dan tesnya oleh Sonnet. Sudah jadi dari contoh keempat: kotak surat dan kotak jual dalam satu keadaan, serambi, bunga, dan atap. **Belum dilukis:** bendera terpisah (naik, turun, bergoyang), kotak jual kosong, berisi, dan tutupnya terbuka, dan pohon yang memucat bersama kota.
+
 **Aturan gambar:** warna paling kuat hanya untuk yang bisa dipakai. **Kedua kotak setinggi dada tokohnya atau lebih** (kotak jual sekitar 68 x 71, kotak surat 40 x 92 termasuk tiang dan bendera, dalam ukuran dunia). **Bunga tetap ada** di atap dan sepanjang genteng, dalam rumpun merah dan kuning. Rambatan tidak menutupi pintu, jendela, lampu, atau kotak. Kota memucat sekitar seperlima ke biru langit; **orangnya tidak**, karena mereka bisa disapa. Lampu buritan menerangi kedua kotak di malam hari.
 
 **Tidak boleh berubah:** harga, isi kotak jual, simpanan lama, jam Penny, dan surat pertama Kakek di kemudi (itu pembuka cerita). Surat yang menunggu saat simpanan lama dibuka masuk ke kotak surat. Tidak ada surat yang bisa terlewat, dan ★ menunjuk kotak surat kalau suratnya memulai cerita.
@@ -1319,7 +1321,7 @@ Setelah 2a++, sebelum 2b. Pemain hampir tidak melihat bedanya.
 | T5 | Berjalan dengan tombol sampai ujung titian | Turun, seperti sekarang |
 | T6 | Simpanan lama dibuka saat kapal merapat | Tidak ada yang bergeser atau tersangkut |
 
-Bahan contohnya ada di patch yang sama dengan A4. Di contoh, titian baru sudah dicoba dengan satu ketukan dan bekerja; pembagian dengan kemudi **belum** dibuat.
+**Gambar titiannya sudah jadi dan dipakai apa adanya**, tidak dilukis ulang; yang dibangun hanya ketukannya. Bahan contohnya ada di patch yang sama dengan A4. Di contoh, titian baru sudah dicoba dengan satu ketukan dan bekerja; pembagian dengan kemudi **belum** dibuat.
 
 ## Turun ke darat: layar sendiri
 
