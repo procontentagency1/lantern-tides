@@ -543,5 +543,162 @@ for (const { id, steps } of F.RAFTS) {
     check(`P9 ${id} adds nothing to his book`, !Object.keys(w.dishes).length);
   }
 }
+/* ---------- M2: arrangements ---------- */
+{
+  const spots = w => w.things.map(t => [t.k, t.c, t.s].join()).sort().join(' '),
+    goods = w => {
+      const L = {},
+        add = (k, n) => n && (L[k] = (L[k] || 0) + n);
+      for (const q of [w.bag, w.chest, w.pantry.mix]) for (const [k, p] of Object.entries(q || {})) add(k, p.n);
+      for (const p of Object.values(w.piles)) for (const [k, q] of Object.entries(p.mix)) add(k, q.n);
+      for (const t of [...w.things, ...w.shed]) {
+        add('piece ' + t.k, 1);
+        if (t.age) add('age', t.age);
+        for (const g of t.inside || []) add(g.k, 1);
+        for (const [k, n] of Object.entries(t.has || {})) add(k, n);
+        for (const [k, q] of Object.entries(t.mix || {})) add(k, q.n);
+      }
+      return JSON.stringify(Object.entries(L).sort());
+    },
+    /* no two things in one place, and nothing upstairs without boards */
+    sound = w =>
+      w.things.every(t => {
+        const wide = F.KINDS[t.k].w || 1,
+          l = F.KINDS[t.k].layer;
+        for (let c = t.c; c < t.c + wide; c++) {
+          if (w.things.some(o => o !== t && F.KINDS[o.k].layer === l && (l === 'under' || l === 'boards' || o.s === t.s) && c >= o.c && c < o.c + (F.KINDS[o.k].w || 1))) return false;
+          if (t.s === 1 && l !== 'boards' && !w.boards(c)) return false;
+        }
+        return true;
+      }),
+    start = () => {
+      const w = raft(3, [['tank', 1, 8], ['gutter', 1, 10, 11, 12], beds(1, 10, 11, 12), ['gutter', 0, 9, 10, 11, 12], ['potato', 0, 10, 11, 12], ['pot', 0, 13], ['jar', 0, 14], ['crate', 0, 15], ['kelp', 0, 10]]); // prettier-ignore
+      w.free = false;
+      w.coins = 777;
+      w.bag = {};
+      w.house = 1;
+      w.things.filter(t => F.KINDS[t.k].nights).forEach((t, i) => (t.age = i % 3));
+      const by = k => w.things.find(t => t.k === k);
+      by('pot').has = { radish: 1 };
+      by('pot').came = ['radish'];
+      by('jar').inside = [{ k: 'potato', v: 45 }];
+      Object.assign(by('crate'), { n: 2, v: 60, last: 'radish', mix: { radish: { n: 2, v: 60 } } });
+      return w;
+    },
+    at = (w, k, c, s = 0) => w.things.find(t => t.k === k && t.c === c && t.s === s),
+    shuffle = w => {
+      const M = [['crate', 15, 0, 22, 0], ['jar', 14, 0, 20, 0], ['pot', 13, 0, 18, 0], ['radish', 12, 1, 4, 0], ['kelp', 10, 0, 16, 0]]; // prettier-ignore
+      return M.map(([k, c, s, to, f]) => w.move(at(w, k, c, s), to, f).no).filter(Boolean);
+    };
+
+  let w = start();
+  w.keepLayout(0);
+  const A = spots(w),
+    G = goods(w);
+  check('S1 the five moves went', !shuffle(w).length);
+  w.keepLayout(1);
+  const B = spots(w);
+  check('S1 A', !w.useLayout(0).no && spots(w) === A && A !== B);
+  check('S1 B', !w.useLayout(1).no && spots(w) === B);
+  check('S2 nothing gained or lost', goods(w) === G && w.coins === 777, goods(w));
+  check('S2 the pot moved with what is in it', at(w, 'pot', 18).has.radish === 1 && at(w, 'jar', 20).inside.length === 1);
+
+  w = start();
+  w.keepLayout(0);
+  for (const [c, age] of [[4, 2], [5, 1], [6, 0]]) w.place('radish', c, 0).t.age = age; // prettier-ignore
+  const g3 = goods(w),
+    c3 = w.coins,
+    u3 = w.useLayout(0);
+  check('S3 three beds in the shed, with their age', u3.stored === 3 && w.shed.map(t => t.age).sort().join() === '0,1,2' && goods(w) === g3);
+  w.dawn();
+  check('S3 there they do not grow', w.shed.map(t => t.age).sort().join() === '0,1,2');
+  const c3b = w.coins,
+    first = w.shed[0].age,
+    out = w.place('radish', 4, 0);
+  check('S3 set again for nothing', out.shed && out.t.age === first && w.coins === c3b && w.shed.length === 2 && c3 === 777 - 3 * F.KINDS.radish.price);
+  check('S3 and back, for Undo', w.shelve(out.t) && w.shed.length === 3 && w.shed[0].age === first && w.coins === c3b);
+
+  w = start();
+  w.keepLayout(0);
+  w.remove(at(w, 'gutter', 12, 1));
+  w.remove(at(w, 'gutter', 9, 0));
+  const c4 = w.coins,
+    u4 = w.useLayout(0);
+  check('S4 two places stay empty', u4.missing.gutter === 2 && Object.keys(u4.missing).length === 1 && u4.places.length === 2 && w.coins === c4, JSON.stringify(u4));
+
+  w = start();
+  for (const c of [2, 3, 4, 5]) w.place('radish', c, 0);
+  w.keepLayout(0);
+  for (const c of [2, 3, 4, 5]) w.remove(at(w, 'radish', c));
+  w.free = true;
+  const coop = w.place('coop', 1, 0);
+  w.free = false;
+  w.animals = { 1: true };
+  for (const c of [24, 25, 26, 27]) w.place('radish', c, 0);
+  const u5 = w.useLayout(0);
+  check('S5 the coop stays, and what would stand in it waits in the shed', !coop.no && at(w, 'coop', 1) && w.animals[1] && sound(w) && w.shed.length === 4 && !w.shed.some(t => t.k === 'coop') && !u5.missing.radish, JSON.stringify([coop.no, u5]));
+
+  w = start();
+  w.keepLayout(0);
+  shuffle(w);
+  w.place('radish', 5, 0);
+  w.piles = { 15: { n: 2, v: 80, k: 'potato', last: 'potato', mix: { potato: { n: 2, v: 80 } } } };
+  w.egg = 14;
+  w.water();
+  const s6 = JSON.stringify(w.save()),
+    g6 = goods(w),
+    u6 = w.useLayout(0);
+  check('S6 what lay where the crate stands now is in the bag', w.bag.potato?.n === 2 && !w.piles[15] && goods(w) === g6 && w.egg === 14);
+  u6.undo();
+  check('S6 one Undo, and all is as it was', JSON.stringify(w.save()) === s6);
+
+  w = start();
+  w.keepLayout(0);
+  for (const t of w.things.filter(t => t.s === 1 && t.k !== 'boards')) w.remove(t);
+  for (const t of w.things.filter(t => t.k === 'boards')) w.remove(t);
+  w.keepLayout(1);
+  w.place('boards', 20, 1);
+  w.place('radish', 21, 1);
+  w.keepLayout(2);
+  check('S7 nothing upstairs without boards', [0, 1, 2, 0, 2, 1].every(i => (w.useLayout(i), sound(w))));
+
+  w = start();
+  w.keepLayout(0);
+  w.nameLayout(0, ' <b>Summer</b> and all of its beds');
+  w.place('radish', 5, 0);
+  w.useLayout(0);
+  const v = F.make();
+  v.load(w.save());
+  check('S8 kept', v.layouts[0].n === w.layouts[0].n && v.layouts[0].n.length <= 18 && !/[<>]/.test(v.layouts[0].n) && v.shed.length === 1 && v.layouts[1] === null, v.layouts[0].n);
+  const old = w.save();
+  delete old.layouts;
+  delete old.shed;
+  v.load(old);
+  check('S9 a save from before', v.layouts.length === 3 && !v.layouts.some(Boolean) && !v.shed.length && v.useLayout(0).no);
+
+  w = start();
+  w.keepLayout(0);
+  shuffle(w);
+  w.keepLayout(1);
+  for (const t of w.things.filter(t => t.s === 1 && t.k !== 'boards')) w.remove(t);
+  w.remove(at(w, 'boards', 12, 1));
+  w.keepLayout(2);
+  const g10 = goods(w),
+    c10 = w.coins;
+  let seed = 7,
+    fine = true;
+  for (let i = 0; i < 200; i++) {
+    seed = (seed * 48271) % 2147483647;
+    const u = w.useLayout(seed % 3);
+    fine &&= !u.no && sound(w) && goods(w) === g10 && w.coins === c10;
+    if (seed % 5 === 0) (u.undo(), (fine &&= sound(w) && goods(w) === g10));
+  }
+  check('S10 two hundred changes', fine);
+  w.order = { k: 'wheel', to: 4 };
+  check('S11 not while Tobi works', /Tobi/.test(w.useLayout(0).no));
+  w.order = null;
+  w.guest = true;
+  check('S11 not on a ready raft', !!w.useLayout(0).no);
+}
 console.log(`${all - bad} of ${all} checks passed`);
 process.exit(bad ? 1 : 0);

@@ -1293,7 +1293,8 @@
     else if (k === 'mill') art('mill_stone', 23, 25, { z: 1.25 });
     else small(1, 23, 40, () => (art('press_plate', 0, -10), art('press_frame', 0, 0)));
   }
-  const price = k => (W.free || W.gift[k] > 0 ? 0 : K[k].price);
+  const stored = k => W.shed.filter(t => t.k === k).length;
+  const price = k => (W.free || W.gift[k] > 0 || stored(k) ? 0 : K[k].price);
   const afford = k => W.coins >= price(k);
   /* the small word under a card: the price, what is left of a gift, or what became of a building */
   function tag(k) {
@@ -1302,6 +1303,7 @@
     if (b && W.order?.kind === k) return W.order.done ? 'tarp' : 'tonight';
     if (b && standing(b)) return b === 'hut' ? 'yours' : 'level ' + { house: W.house, stall: W.shop }[b];
     if (W.stage) return W.gift[k] > 0 ? `${W.gift[k]} left` : 'none left';
+    if (stored(k)) return `${stored(k)} in shed`;
     if (W.gift[k] > 0) return `free × ${W.gift[k]}`;
     return b ? 'by Tobi' : W.free || !K[k].price ? '' : K[k].price;
   }
@@ -1420,7 +1422,7 @@
         const no = lay(k, q, done);
         if (no) note(no);
         else again(k);
-        if (done.length) (past.push(done), W.water(), changed());
+        if (done.length) (past.push(done), W.water(), (lacking_ = []), changed());
       }
       tray();
       hud();
@@ -1515,7 +1517,7 @@
       for (const k of list) {
         card(k, K[k].n, tag(k), () => sample(k));
         if (locked(k)) el.lastChild.className = 'locked';
-        else if (W.gift[k] > 0) el.lastChild.className = 'gift';
+        else if (W.gift[k] > 0 || stored(k)) el.lastChild.className = 'gift';
         if (reveal === k) seen = el.lastChild;
       }
     }
@@ -2123,7 +2125,100 @@
     c.fill();
   }
   const ghostOf = (k, col, s) => ({ id: -1, k, c: col, s, age: K[k].nights || 0, wet: true, has: {}, n: 0, inside: [] });
+  /* ---------- arrangements: things slide to their new places, and what is missing is only an outline ---------- */
+  const slides = new Map(), // number of the thing: { x, y, at }: how far from its place it began, and when
+    SLIDE = 0.9;
+  let lacking_ = []; // places of an arrangement nobody stands in: [kind, column, floor]
+  const high = (k, c, s) => (K[k].layer === 'lane' ? GUT[s] : K[k].layer === 'under' ? Y.under : K[k].layer === 'boards' ? Y.boards : foot({ k, c, s }));
+  function arrange(i) {
+    const was = new Map(W.things.map(t => [t.id, [t.k, t.c, t.s]])),
+      n = W.layouts[i].n,
+      u = W.useLayout(i);
+    if (u.no) return note(u.no);
+    hand = sel = last = null;
+    offer(null);
+    traced = null;
+    slides.clear();
+    if (!calm)
+      for (const t of W.things) {
+        const q = was.get(t.id);
+        if (!q) slides.set(t.id, { x: 0, y: -46, at: now });
+        else if (q[1] !== t.c || q[2] !== t.s) slides.set(t.id, { x: (q[1] - t.c) * CW, y: high(...q) - high(t.k, t.c, t.s), at: now });
+      }
+    lacking_ = u.places;
+    /* the view shows all that moved, and goes back to where it was */
+    const seen = [...W.things.filter(t => slides.has(t.id)).map(t => t.c), ...u.places.map(q => q[1])];
+    if (seen.length) ((show_ = { back: cam.zoom, l: Math.min(...seen) * CW, r: (Math.max(...seen) + 2) * CW, end: 0 }), (zooming = glide = null));
+    past.push([u.undo]);
+    if (past.length > 30) past.shift();
+    if (he.upstairs() && !W.boards(Math.floor(he.me.x / CW))) he.home();
+    const lost = Object.values(u.missing).reduce((a, q) => a + q, 0);
+    note(
+      lost
+        ? `Everything is in place, but ${lost} piece${lost > 1 ? 's are' : ' is'} missing: ${Object.keys(u.missing).map(k => K[k].n.toLowerCase()).join(', ')}.`
+        : `“${n}” is in place.${u.stored ? ` ${u.stored} piece${u.stored > 1 ? 's wait' : ' waits'} in the shed.` : ''}`,
+    );
+    tone(pitch(7), 0.25, 0.06, 'triangle');
+    tone(pitch(9), 0.3, 0.05, 'triangle', 0.12);
+  }
+  function outlines() {
+    if (!lacking_.length) return;
+    c.save();
+    c.setLineDash([5, 4]);
+    c.lineWidth = 2;
+    c.strokeStyle = '#fff6dc';
+    for (const [k, col, s] of lacking_) {
+      const w = (K[k].w || 1) * CW,
+        l = K[k].layer,
+        y = high(k, col, s),
+        [a, b] = l === 'lane' ? [y - 8, 20] : l === 'under' ? [y + 2, 60] : l === 'boards' ? [y - 6, 16] : [y - 44, 44];
+      c.beginPath();
+      c.roundRect(col * CW + 3, a, w - 6, b, 6);
+      c.fillStyle = '#3a241555';
+      c.fill();
+      c.stroke();
+    }
+    c.restore();
+  }
+  /* an arrangement, small: only the part where something stands */
+  function mini(L, w, h) {
+    const all = [W.things, W.shed, over, lights, dusk],
+      ends = L.length ? L : [['crate', 14, 0]],
+      left = Math.min(...ends.map(q => q[1])),
+      right = Math.max(...ends.map(q => q[1] + (K[q[0]]?.w || 1))),
+      z = Math.min(w / ((Math.max(right - left, 12) + 1) * CW), h / (Y.end - Y.boards + 100)),
+      wide = w / z,
+      x0 = ((left + right) / 2) * CW - wide / 2;
+    c.save();
+    c.fillStyle = '#a9dbe6';
+    c.fillRect(0, 0, w, h);
+    c.scale(z, z);
+    c.translate(-x0, h / z - Y.end + 6);
+    c.fillStyle = '#4fa6b4';
+    c.fillRect(x0, Y.water, wide, 400);
+    c.fillStyle = '#a8703c';
+    c.fillRect(Math.max(x0, 0), Y.deck, Math.min(WORLD, x0 + wide) - Math.max(x0, 0), 14);
+    W.things = L.filter(q => K[q[0]]).map(q => ({ ...ghostOf(...q), v: 0 }));
+    W.shed = [];
+    over = null;
+    lights = [];
+    const F = W.solve();
+    for (const t of [...W.things].sort((a, b) => rank(a) - rank(b))) drawThing(t, F, 0, 0);
+    [W.things, W.shed, over, lights] = all;
+    c.restore();
+  }
   function drawThing(t, F, power, ready) {
+    const g = slides.get(t.id);
+    if (!g) return drawAt(t, F, power, ready);
+    const q = 1 - Math.min(1, (now - g.at) / SLIDE),
+      e = q * q * (3 - 2 * q);
+    if (!q) slides.delete(t.id);
+    c.save();
+    c.translate(g.x * e, g.y * e);
+    drawAt(t, F, power, ready);
+    c.restore();
+  }
+  function drawAt(t, F, power, ready) {
     const x = t.c * CW,
       y = foot(t);
     if (K[t.k].bed) {
@@ -2184,6 +2279,7 @@
       drawThing(t, F, power, ready);
     }
     c.globalAlpha = 1;
+    outlines();
     falls(F);
     if (home()) art('chute', CHUTE, GUT[0] - 1, { z: 0.8, tall: 1.26 });
     bells();
@@ -2932,6 +3028,7 @@
     W.stage = null;
     past.length = 0;
     flights = [];
+    lacking_ = [];
     tobi = fallen = site = asking = visitor = null;
   }
   function goHome() {
@@ -3032,6 +3129,7 @@
     offer(null);
     if (on !== building) {
       building = on;
+      if (!on) lacking_ = [];
       traced = null;
       document.body.classList.toggle('building', on);
       document.body.classList.toggle('play', !on);
@@ -3190,12 +3288,21 @@
       el.innerHTML = `<h2>Ready-made rafts</h2><small>Look how they work, and change them as you like. Your own raft is kept: the menu brings it back.</small>${['Free', 'Early', 'Middle', 'Late'].map(w => `<h3>${{ Free: 'To try things', Early: 'Early game', Middle: 'Middle of the game', Late: 'Late game' }[w]}</h3><div class="rafts">${FLOW.RAFTS.filter(q => q.when === w).map(q => btn('raft:' + q.id, `<b>${q.n}</b><span>${q.line}</span><small>About day ${q.day}</small>`)).join('')}</div>`).join('')}<div class="row">${btn('close', 'Back')}</div>`;
     else if (name === 'menu')
       el.innerHTML = `<h2>The works</h2>
-        <div class="row">${btn('lessons', 'Learn by building: seven small puzzles', 'class="go"')}${btn('rafts', 'Ready-made rafts', 'class="go"')}${mine ? btn('mine', 'Back to my own raft', 'class="go"') : ''}</div>
+        <div class="row">${btn('lessons', 'Learn by building: seven small puzzles', 'class="go"')}${btn('rafts', 'Ready-made rafts', 'class="go"')}${mine ? btn('mine', 'Back to my own raft', 'class="go"') : btn('layouts', 'My layouts', W.raft === 'whole' ? 'class="go"' : 'disabled')}</div>
         <div class="row">A day takes ${[['fast', '16 seconds, to watch'], ['short', '3 minutes'], ['game', '12 minutes, as in the game']].map(([k, n]) => btn('pace:' + k, n, `aria-pressed="${pace === k}"`)).join('')}</div>
         <div class="row">${W.raft !== 'whole' ? btn('jump', 'Skip the wreck') : ''}${btn('mute', 'Sound: ' + (muted ? 'off' : 'on'))}${btn('hold', W.hold ? 'Days: stopped' : 'Days: running', `aria-pressed="${!!W.hold}"`)}${btn('sail', W.sail ? 'Under way' : 'At anchor', `aria-pressed="${!!W.sail}"`)}</div>
         <div class="row">${btn('reset', 'Start over')}${btn('close', 'Back')}</div>
         <small>Start over empties the raft and forgets everything here.</small>`;
-    else page(name, el, btn);
+    else if (name === 'layouts') {
+      const no = W.layoutNo() || (flights.length ? 'First let everything land.' : '');
+      el.innerHTML = `<h2>My layouts</h2><small>${no || 'Three ways to arrange your raft. Everything moves as it is; nothing is lost.'}</small><div class="plans">${W.layouts
+        .map((p, i) =>
+          p
+            ? `<div><canvas width="396" height="150" data-plan="${i}"></canvas><span><input maxlength="18" value="${p.n}" id="plan${i}" aria-label="Name of layout ${i + 1}" />${btn('nameplan:' + i, 'Name it')}</span><span>${btn('useplan:' + i, 'Use this', `class="go" ${no ? 'disabled' : ''}`)}${btn('keepplan:' + i, 'Save over it', no ? 'disabled' : '')}</span></div>`
+            : btn('keepplan:' + i, 'Keep the raft as it stands now', no ? 'class="bare" disabled' : 'class="bare"'),
+        )
+        .join('')}</div><div class="row">${btn('close', 'Back')}</div>`;
+    } else page(name, el, btn);
     el.scrollTop = 0;
     /* the pictures on the page */
     for (const cv of el.querySelectorAll('canvas')) {
@@ -3203,6 +3310,7 @@
       c = cv.getContext('2d');
       c.scale(3, 3);
       if (cv.dataset.kind) (c.scale(0.72, 0.72), sample(cv.dataset.kind));
+      else if (cv.dataset.plan) mini(W.layouts[+cv.dataset.plan].L, 132, 50);
       else if (cv.dataset.icon) icon(cv.dataset.icon, 11, 11, 22);
       else {
         const [k, l, part] = cv.dataset.build.split(':');
@@ -3216,7 +3324,7 @@
   function act(id, b) {
     const [what, arg] = id.split(':');
     if (what === 'close') return panel(null);
-    if (['rafts', 'lessons', 'bag', 'chest', 'menu'].includes(what)) return panel(what);
+    if (['rafts', 'lessons', 'bag', 'chest', 'menu', 'layouts'].includes(what)) return panel(what);
     if (what === 'get') return (panel(null), build(true), pick(arg));
     if (does(what, arg)) return;
     if (what === 'set') {
@@ -3251,6 +3359,17 @@
     } else if (what === 'name') {
       W.hutName = $('hutname').value.replace(/[<>&"]/g, '').trim().slice(0, 18) || 'The hut';
       panel(null);
+    } else if (what === 'useplan') {
+      panel(null);
+      arrange(+arg);
+    } else if (what === 'keepplan') {
+      const was = W.keepLayout(+arg);
+      past.push([() => (W.layouts[+arg] = was)]);
+      if (past.length > 30) past.shift();
+      note(was ? `Saved over “${was.n}”. Undo brings the old one back.` : `Kept as “${W.layouts[+arg].n}”.`);
+    } else if (what === 'nameplan') {
+      W.nameLayout(+arg, $('plan' + arg).value);
+      note(`Its name is “${W.layouts[+arg].n}”.`);
     } else if (what === 'jump') {
       if (W.raft !== 'whole') W.makeWhole();
       tipAt = Math.max(tipAt, 2);
@@ -3357,7 +3476,7 @@
     }
     const r = W.place(k, q.c, q.s);
     if (r.no) return W.stage && /coins/.test(r.no) ? 'That was the last one. Tap one that stands to move it.' : r.no;
-    done.push(() => W.remove(r.t));
+    done.push(() => (r.shed ? W.shelve(r.t) : W.remove(r.t)));
     last = r.t;
     bump[r.t.id] = now;
     tone(300 + Math.random() * 60, 0.09, 0.1, 'triangle');
@@ -3372,7 +3491,7 @@
   }
   /* what was done with one finger is one step of Undo */
   function did(done) {
-    if (done.length) (past.push(done), past.length > 30 && past.shift(), W.water());
+    if (done.length) (past.push(done), past.length > 30 && past.shift(), W.water(), (lacking_ = []));
     tray();
     hud();
     keep();
@@ -3684,6 +3803,8 @@
     if (trial) return;
     const steps = past.pop();
     if (!steps) return note('Nothing to undo.');
+    lacking_ = [];
+    slides.clear();
     for (const f of steps.reverse()) f();
     flights = [];
     sel = last = null;
