@@ -1424,6 +1424,170 @@ Tes lama "from day 8 Tobi offers a coop", "and not before", dan "no path before 
 
 **Untuk pemeriksa:** cabang dan commit, hasil tes apa adanya, tabel `node tests/play.js 28` sebelum dan sesudah, dan dua gambar di HP dan HP kecil: halaman Tobi di pagi pertama rakit utuh dengan uang kurang, dan halaman Guild dengan 1/3.
 
+### Mainan rakit, tiga rilis kecil: M1 satu panci, M2 simpan susunan, M3 rekor tarikan 🔨 siap dibangun
+
+*(Ardy, 25 Desember 2026: "setuju dengan simpan susunan dan rekor tarikan saja", satu panci disetujui di pesan sebelumnya, lalu "Itu tolong dibangun dan nanti segera ditest". Hanya `lab/`, tidak menyentuh game. Dimulai dari 01a9c17, yang sudah lulus.)*
+
+**Tiga rilis, tiga pemeriksaan, urutannya tetap.** Tiap rilis dikirim ke pemeriksa sebelum yang berikutnya dimulai. M1 dulu, sebab ia mengubah isi simpanan, dan susunan yang disimpan di M2 harus memakai bentuk yang baru.
+
+**Siapa membuat apa:** gambar, gerakan, dan tampilan halaman oleh Opus. Logika di `lab/flow.js` dan tes boleh Sonnet.
+
+**Tidak termasuk:** mesin khas tiap cara hidup (menunggu jawaban Ardy soal jumlahnya), rupa kapal tiap cara hidup, permintaan warga, bunyi seperti musik, sayur raksasa, mesin yang digabung, bintang, dan peringkat.
+
+#### Cermin Stardew
+
+| Rilis | Di Stardew | Di sini | Yang harus melebihi | Yang bisa jatuh di bawah |
+|---|---|---|---|---|
+| **M1** | Resep dibeli atau diberi dulu, lalu dipilih dari daftar. Tong dan stoples menerima apa saja, dan isinya menentukan hasilnya | Isi panci menentukan masakannya | Resep **ditemukan dengan mencoba**, dan panci menunjukkan apa yang masih kurang | Pilihan masakannya jauh lebih sedikit |
+| **M2** | Menata ulang ladang berarti mencabut dan menaruh satu per satu | Satu ketukan, semua benda pindah | Berani mencoba, karena susunan lama selalu bisa kembali | Tiga gambar kecil harus terbedakan di HP |
+| **M3** | Layar akhir hari menjumlahkan jualan | Satu baris sesudah tuas | Langsung terasa hasil **susunannya**, bukan hanya hasil harinya | Bisa menjadi pesan yang mengganggu |
+
+#### M1. Satu panci
+
+**Yang dilihat pemain:** di baris Build hanya ada satu panci, *Cooking pot*. Panci sup dan panci chowder hilang dari baris. Apa pun yang bisa dimasak dan jatuh ke dalamnya masuk. Begitu ada dua yang cocok, masakannya jadi dan melompat ke tempat yang sama seperti sekarang.
+
+**Empat masakan.** Dua yang lama tetap, dua yang baru menghubungkan mesin yang sudah ada:
+
+| Masakan | Isinya | Nilai isinya | Laku | Tambahannya |
+|---|---|---|---|---|
+| Radish soup | radish + kelp | 35 | 90 | 55 |
+| Clam chowder | potato + clam | 90 | 150 | 60 |
+| Golden potatoes | potato + oil | 130 | 185 | 55 |
+| Egg pancakes | flour + egg | 68 | 125 | 57 |
+
+Memasak selalu menambah sekitar 55 sampai 60 koin, jadi tidak ada satu masakan yang selalu terbaik. Yang membedakan adalah apa yang tumbuh di rakitmu. Dua masakan baru dan angkanya hanya untuk mainan. *Golden potatoes* dan *Egg pancakes* bisa dimakan: 40 dan 36 energi. Keduanya terhitung dapur (*kitchen*) di peti pos.
+
+**Aturan panci:**
+1. Panci menerima semua bahan di tabel, **paling banyak tiga dari tiap jenis**. Yang keempat berjalan terus ke tempat berikutnya, seperti sekarang.
+2. Masakan jadi saat pasangannya datang. Kalau dua masakan bisa jadi sekaligus, yang lebih mahal dulu.
+3. Karena batas itu per jenis, **bahan yang tidak punya pasangan tidak pernah menyumbat panci.** Ini yang paling mudah salah: panci yang "memilih" satu masakan dan menolak yang lain akan macet di *The long river*.
+4. Mengetuk panci membuka kartunya. Isinya bisa diambil kembali ke tas dengan satu tombol, `Take it out`, tanpa kehilangan apa pun. Tombolnya hanya ada kalau ada isinya.
+
+**Yang masih kurang, tanpa membaca:** di atas panci yang menunggu muncul satu gelembung: gambar bahan yang ada, tanda tambah, lalu gambar bahan yang kurang dengan garis putus-putus. Potato punya dua pasangan: tunjukkan clam dan oil dengan garis miring di antaranya. Kalau beberapa bahan menunggu, hanya yang datang terakhir yang ditampilkan. Panci kosong tidak punya gelembung. Gelembungnya tidak bisa disentuh dan tidak menutupi tanda tambah hijau.
+
+**Resep yang ditemukan:** saat sebuah masakan jadi untuk pertama kali di rakit sendiri, satu catatan muncul, `New dish: Egg pancakes`, dengan bunyi `goal` yang pelan. Kartu panci berisi empat baris resep. Yang sudah ditemukan: gambar, nama, dan isinya. Yang belum: tanda tanya, dengan **satu** bahan yang terlihat. Teka-teki dan rakit jadi tidak menambah buku resep, seperti hal lain di sana.
+
+**Kalimat:**
+
+| Di mana | Kalimat |
+|---|---|
+| Nama | `Cooking pot` |
+| Saat memegangnya | `Set it where a gutter ends. What falls in decides the dish.` |
+| Kartu, kosong | `Two things that go together become a dish.` |
+| Kartu, menunggu | `It has a radish. Now it waits for kelp.` |
+| Resep yang belum | `Something with flour` |
+
+**Harga:** 200 koin. Tetap datang sekitar hari 20 sebagai ajakan, tidak mengunci. Bekerja di rakit dan di lambung.
+
+**Simpanan lama dan rakit jadi, jangan sampai salah:**
+- `soup` dan `chowder` sekarang nama **benda** sekaligus nama **masakan**. Yang diganti hanya benda: di `things`, `gift`, daftar rakit jadi, `give` di teka-teki, dan daftar yang menyebut keduanya di `lab/flow.js` dan `lab/flow-page.js`. Masakan di tas, peti, rak, kedai, dan hitungan statistik tetap bernama `soup` dan `chowder`.
+- Pengubahan terjadi di `load` **sebelum** baris yang membuang jenis tak dikenal. Kalau sesudahnya, semua panci lama lenyap diam-diam.
+- Isi panci, letak, dan uang yang dibayar (`paid`) ikut. Panci chowder yang dulu dibeli 300 tetap menyimpan 300, jadi tetap kembali penuh kalau dicabut.
+- Resep yang pernah dimasak (dilihat dari hitungan statistik) langsung tercatat di buku.
+- Kalimat di rakit jadi dan teka-teki yang menyebut "a soup pot" atau "chowder pot" dibaca ulang.
+
+**Gambar (Opus):** satu panci baru yang tidak condong ke salah satu masakan, uap berwarna menurut masakan yang baru jadi, dan ikon dua masakan baru. Dibandingkan bersebelahan dengan dua panci lama: kurang indah berarti belum lulus.
+
+**Kasus tes, dibuat gagal dulu:**
+
+| Kode | Keadaan | Yang harus terjadi |
+|---|---|---|
+| P1 | Tiap pasangan, dalam dua urutan | Masakan yang benar, satu buah, kedua bahan habis |
+| P2 | Radish, potato, flour jatuh ke satu panci | Tidak ada yang jadi, ketiganya menunggu |
+| P3 | Sesudah P2, kelp datang | Soup jadi; potato dan flour tetap ada |
+| P4 | Radish keempat | Lewat, mendarat di tempat berikutnya |
+| P5 | Potato menunggu, lalu clam dan oil dari tas sekaligus | Yang jadi Golden potatoes; clam menunggu |
+| P6 | Simpanan lama dengan panci soup di dek dan chowder di lambung, masing-masing berisi satu bahan | Dua Cooking pot di tempat yang sama, isinya utuh, `paid` tetap |
+| P7 | Simpanan lama dengan `gift` panci, dan soup di tas, rak, serta kedai | Hadiahnya menjadi panci; masakannya tidak berubah |
+| P8 | `Take it out` | Semua isi masuk tas; jumlah barang di seluruh rakit sama |
+| P9 | Semua rakit jadi, satu tarikan, sebelum dan sesudah | Soup dan chowder yang jadi paling sedikit sebanyak dulu; tidak ada yang jatuh ke dek yang dulu tidak jatuh |
+| P10 | Ketujuh teka-teki | Tetap bisa diselesaikan |
+
+**Lulus kalau** semua kasus di atas lulus, dan dari gambar saja di 640x320 terlihat apa yang ditunggu panci.
+
+#### M2. Simpan susunan
+
+**Yang dilihat pemain:** di Menu ada tombol `My layouts`. Halamannya berisi tiga kartu. Kartu kosong: `Keep the raft as it stands now`. Kartu terisi: gambar kecil rakitnya, namanya, tombol `Use this`, dan tombol kecil `Save over it`. Nama awalnya `Layout 1`, `Layout 2`, `Layout 3`, dan bisa diganti dengan cara yang sama seperti nama gubuk, paling panjang 18 huruf.
+
+**Urutan ketukan:** Menu, `My layouts`, `Use this`. Tiga ketukan, lalu halamannya tertutup dan benda-bendanya meluncur ke tempat barunya selama sekitar satu detik. Dengan gerak dikurangi: langsung berpindah.
+
+**Yang disimpan hanya letak:** jenis, kolom, dan lantai tiap benda. Bukan isi, umur tanaman, uang, hewan, atau tingkat. Yang berpindah adalah **benda yang memang dimiliki pemain sekarang**.
+
+**Aturan berpindah:**
+1. Tiap benda di rencana diisi oleh benda sejenis yang dimiliki, yang terdekat dulu. **Benda itu pindah utuh:** umur tanaman, basah atau kering, isi peti, panci, dan stoples ikut bersamanya.
+2. **Yang berlebih masuk gudang, juga utuh.** Gudang adalah daftar benda di simpanan (`shed`), bukan hitungan seperti `gift`, sebab hitungan akan menghapus umur dan isinya. Di baris Build, benda di gudang tampil dengan `2 in the shed` dan ditaruh tanpa bayar. Tanaman di gudang berhenti tumbuh, tidak layu. Mesin yang bekerja semalam di gudang juga berhenti.
+3. **Yang kurang dibiarkan kosong**, dengan garis putus-putus samar di tempatnya, sampai pemain menaruh sesuatu atau menutup Build. Satu catatan: `Everything is in place, but 2 pieces are missing: gutter, crate.` Tidak ada yang dibeli sendiri.
+4. Bangunan dari Tobi (kandang, kedai, gubuk) boleh pindah tetapi tidak pernah masuk gudang. Kalau rencananya dibuat sebelum bangunan itu ada: tetap di tempatnya, atau di tempat kosong terdekat, dan benda-benda rencana yang bertabrakan dengannya yang masuk gudang.
+5. Barang yang tergeletak di dek tetap di kolomnya. Kalau sesuatu sekarang berdiri di sana, barangnya masuk tas. Telur yang disembunyikan dan yang ditinggalkan hewan tetap bisa diambil.
+6. **Satu Undo mengembalikan semuanya,** termasuk isi gudang. `Save over it` juga bisa di-Undo, dan catatannya mengatakannya: `Saved over “Summer”.`
+7. Tidak bisa selama Tobi membangun, selama barang masih menggelinding, atau di atas puing. Tombolnya pucat dengan sebabnya: `Tobi is at work. Tomorrow.`, `First let everything land.`
+8. Hanya untuk rakit sendiri. Di teka-teki dan rakit jadi, `My layouts` tidak ada.
+
+**Yang tidak boleh terjadi:** satu ketukan mengubah susunan tanpa sengaja. Menggeser daftar kartu tidak menekan apa pun, dengan aturan sentuh yang sama seperti rakitnya (P5 dan P6 di tahap B).
+
+**Kasus tes, dibuat gagal dulu:**
+
+| Kode | Keadaan | Yang harus terjadi |
+|---|---|---|
+| S1 | Simpan A, geser lima benda, simpan B, pakai A, pakai B | Letaknya persis A, lalu persis B |
+| S2 | Seperti S1, dengan tanaman berumur beda, panci dan stoples berisi | **Jumlah tiap barang, jumlah umur tanaman, dan koin sama** sebelum dan sesudah |
+| S3 | A punya tiga bak lebih sedikit dari sekarang | Tiga bak di gudang dengan umurnya; ditaruh lagi, umurnya tetap, tanpa bayar |
+| S4 | Sesudah menyimpan A, dua talang dijual, lalu pakai A | Dua tempat kosong, catatan menyebut talang, koin tidak berubah |
+| S5 | A disimpan sebelum ada kandang | Kandang tetap ada, hewannya tetap, tidak ada dua benda di satu tempat |
+| S6 | Pakai A, lalu Undo | Simpanan sama persis dengan sebelum pakai |
+| S7 | Papan lantai atas berbeda di A dan B | Tidak ada benda di lantai atas tanpa papan |
+| S8 | Tutup halaman, buka lagi | Tiga susunan, namanya, dan gudang tetap |
+| S9 | Simpanan tanpa susunan | Terbuka biasa, tiga kartu kosong |
+| S10 | Dua ratus kali berganti acak antara tiga susunan | Tidak ada barang bertambah atau hilang, tidak ada benda bertumpuk |
+
+**Lulus kalau** S2 dan S10 bersih, dan ketiga gambar kecil bisa dibedakan di 640x320.
+
+#### M3. Rekor tarikan
+
+**Yang dilihat pemain:** sesudah tuas ditarik dan **barang terakhir mendarat**, satu baris kecil muncul di tempat catatan biasa, empat detik, tanpa tombol dan tanpa menutupi rakit:
+
+| Keadaan | Kalimat |
+|---|---|
+| Tarikan pertama | `First pull: 9 things, worth 310 coins.` |
+| Biasa | `12 things, worth 420 coins.` |
+| Melewati yang terbaik | `Your best pull yet: 14 things, worth 530 coins.`, dengan satu bunyi `goal` pelan |
+
+Kalau tidak melewati, **tidak ditulis berapa kurangnya.** Rekornya sendiri hanya ada di kartu tong, di samping tuas: `Best pull: 530 coins, on day 34.`
+
+**Yang dihitung:** nilai tiap barang di tempat ia berakhir. Radish yang menjadi soup dihitung sebagai soup, gandum yang lewat gilingan sebagai flour. Yang masuk stoples atau mesin semalam dihitung sebagai bahannya. **Yang jatuh ke dek ikut dihitung**, sebab tidak hilang. Bahan yang sudah menunggu di panci sebelum tarikan ini tidak ditambahkan sendiri; kalau ia menjadi masakan karena tarikan ini, masakannya dihitung penuh. Jumlah barang adalah banyaknya benda di akhir, jadi radish dan kelp yang menjadi soup terhitung satu.
+
+**Kapan tidak muncul:** `Try it`, teka-teki, tarikan yang tidak menjatuhkan apa pun, dan rakit dengan Great Wheel yang pengaitnya menyala, karena di sana tidak ada satu tarikan. Di rakit jadi dan di koin tanpa batas barisnya muncul, tetapi tidak mencatat rekor.
+
+**Bukan ukuran bagus atau jelek.** Tidak ada bintang, peringkat, target, atau hadiah. Rakit kecil yang tenang tidak pernah diberi tahu bahwa ia kurang.
+
+**Kasus tes, dibuat gagal dulu:**
+
+| Kode | Keadaan | Yang harus terjadi |
+|---|---|---|
+| R1 | Empat radish dan dua kelp ke panci dan peti | Jumlah dan nilai sama dengan yang benar-benar mendarat |
+| R2 | Tarikan kedua lebih kecil | Rekor tetap, kalimat biasa |
+| R3 | Tarikan yang lebih besar | Rekor dan harinya berganti, satu kali |
+| R4 | Nilai yang sama persis | Bukan rekor baru |
+| R5 | `Try it` dan teka-teki | Rekor tidak berubah, tidak ada baris |
+| R6 | Tutup di tengah tarikan, buka lagi | Barang dan rekornya benar, tidak dihitung dua kali |
+| R7 | Berganti susunan sesudah M2 | Rekornya tetap milik rakit itu, bukan milik susunan |
+| R8 | Tarik dua kali cepat | Satu baris per tarikan yang menjatuhkan sesuatu, tidak bertumpuk |
+
+**Lulus kalau** barisnya tidak menutupi apa pun yang bisa disentuh di 640x320, dan muncul paling lambat setengah detik sesudah barang terakhir mendarat.
+
+#### Yang tidak boleh berubah di ketiganya
+
+1. Satu aturan: yang dilepas akan turun.
+2. Geseran, cubitan, tahan, `Undo`, dan `Try it` seperti di 01a9c17.
+3. Harga lain, pertumbuhan, hewan, air, dan jumlah tenaga kincir.
+4. Rakit sendiri yang disimpan sebelum rilis ini terbuka utuh.
+5. Tidak ada tombol di bawah 44 piksel. Tidak ada tanda baru yang menetap di layar.
+6. Kecepatan: tidak lebih lambat dari 01a9c17 di ukuran yang sama.
+
+#### Yang diserahkan ke pemeriksa di tiap rilis
+
+Cabang dan commit, hasil `node lab/flow.test.js` apa adanya, gambar di 860x360, 640x320, dan PC (siang dan malam, sebelum dan sesudah), apa yang berbeda dari lembar ini, dan apa yang belum diperiksa. Kecil dan menyusul di rilis mana pun: di HP, tombol tuas menutupi sebagian lambung sebelum ditarik; geser kalau mudah.
+
 ## Turun ke darat: layar sendiri
 
 **Permintaan Ardy, 22 Desember 2026:** turun ke kota atau pulau lewat langkah keluar kapal yang terpisah, supaya tempatnya memenuhi layar. Usulan awalnya di bawah ini. Yang berlaku adalah lembar 1b di atas.

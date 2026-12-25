@@ -57,6 +57,11 @@ Keputusan model saat membangun ulang mainan atas permintaan Ardy. Hanya berlaku 
 | Mulai dari rakit berisi puing, hari mengikuti kalender, tetapi bisa dilompati atau dibuka semua dari Menu | Ardy ingin merasakan alurnya dari kosong, tanpa harus menunggu 110 hari |
 | Satu hari 16 detik, tanaman tumbuh lagi sendiri, koin bisa diatur | Supaya serunya terasa dalam hitungan menit |
 | Harga kambing, siput, kelinci, barangnya, panci, dan tanaman gandum serta bunga matahari adalah angka mainan | Belum ada di rencana |
+| **Satu panci untuk semua masakan, tiga susunan yang bisa disimpan, dan satu baris rekor sesudah tuas** ([PLAN.md](PLAN.md), "Mainan rakit, tiga rilis kecil") | Ardy, 25 Desember 2026: "setuju dengan simpan susunan dan rekor tarikan saja", lalu "Itu tolong dibangun" |
+| Dua masakan baru di mainan: Golden potatoes (185) dan Egg pancakes (125) | Diputuskan sendiri. Tanpa itu tidak ada resep untuk ditemukan. Tiap masakan menambah 55 sampai 60 koin, jadi tidak ada yang selalu terbaik |
+| Panci menerima tiga dari tiap jenis, tidak memilih satu masakan | Diputuskan sendiri. Panci yang memilih akan macet kalau bahan tanpa pasangan datang lebih dulu |
+| Benda yang tidak terpakai di sebuah susunan masuk gudang bersama umur dan isinya | Diputuskan sendiri. Berganti susunan tidak boleh menghilangkan tanaman atau barang |
+| Rekor hanya satu baris, tanpa bintang, peringkat, atau selisih | Rakit yang tenang tidak boleh terasa gagal |
 
 ## 23 Desember 2026
 
