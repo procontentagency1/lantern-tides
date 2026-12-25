@@ -359,16 +359,17 @@ const DAY = (() => {
       });
     show();
   }
-  /* L: rows of { k, n: how many, dim: not possible now, dot: new, art: another picture }; card(k) is the card; least: empty places are drawn up to here */
-  function shelf(name, L, card, least = 0) {
+  /* L: rows of { k, n: how many, dim: not possible now, dot: new, art: another picture }; card(k) is the card; least: empty places are drawn up to here;
+     under(k): what is told of it below the pictures, where there is room */
+  function shelf(name, L, card, least = 0, under) {
     const k = L.some(q => q.k === chosen[name]) ? chosen[name] : (L.find(q => !q.dim) || L[0])?.k;
-    return `<div class="shelf"><div class="slots">${L.map(
+    return `<div class="shelf${under ? ' pack' : ''}"><div class="slots">${L.map(
       q =>
         `<button data-a="pick ${q.k}" class="slot${q.k === k ? ' on' : ''}${q.dim ? ' dim' : ''}${q.belt ? ' belt' : ''}${q.held ? ' held' : ''}" aria-label="${q.name || ITEMS[q.k].n}">${q.art || icon(q.k, 36)}${q.n > 1 ? `<small>${q.n}</small>` : ''}${q.dot ? '<em></em>' : ''}</button>`,
-    ).join('')}${'<span class="slot"></span>'.repeat(Math.max(0, least - L.length))}</div>${k ? card(k) : ''}</div>`;
+    ).join('')}${'<span class="slot"></span>'.repeat(Math.max(0, least - L.length))}</div>${k ? card(k) : ''}${k && under ? `<div class="under">${under(k)}</div>` : ''}</div>`;
   }
-  const about = (k, line, buttons = '', more = '', name, art, tail = '') =>
-    `<div class="about">${art || icon(k, 46)}<div><h3>${name || ITEMS[k].n}</h3><small>${line}</small></div>${more ? `<div class="needs">${more}</div>` : ''}${buttons ? `<div class="do">${buttons}</div>` : ''}${tail}</div>`;
+  const about = (k, line, buttons = '', more = '', name, art) =>
+    `<div class="about">${art || icon(k, 46)}<div><h3>${name || ITEMS[k].n}</h3><small>${line}</small></div>${more ? `<div class="needs">${more}</div>` : ''}${buttons ? `<div class="do">${buttons}</div>` : ''}</div>`;
   const tabs = (name, L) => {
     const on = tab(name, L);
     return `<div class="tabs">${L.map(([k, s]) => `<button data-a="tab ${k}"${k === on ? ' class="on"' : ''}>${s}</button>`).join('')}</div>`;
@@ -383,6 +384,12 @@ const DAY = (() => {
       .replace(/^./, c => c.toUpperCase());
   };
 
+  /* where it is found and what it is good for (js/guide.js), without what the card beside it says already */
+  const known = k =>
+    GUIDE.card(k)
+      .replace(/<span>(Eating|Planting|Selling): [^<]*<\/span>/g, (_, w) => (w === 'Planting' ? `<span>${sowing(k)}</span>` : ''))
+      .replace('<p class="know"><b>Good for</b></p>', '');
+
   /* sixteen squares: the first eight are the belt (js/bag.js) */
   function bag() {
     const B = host.bag;
@@ -392,23 +399,20 @@ const DAY = (() => {
         const h = B.held(),
           front = B.belt(),
           L = B.squares();
-        return `<h2>Bag ${energyBar()}${coins(state.coins)}</h2><div class="toolrow">${toolRow(34)}</div>${shelf(
+        return `<h2>Bag ${L.length >= B.SQUARES ? '<small>full</small>' : ''}<div class="toolrow">${toolRow(32)}</div>${energyBar()}${coins(state.coins)}</h2>${shelf(
           'bag',
           L.map(q => ({ ...q, held: q.k === h, belt: front.includes(q.k) })),
           k =>
             about(
               k,
-              facts(k).split(' · ')[0],
+              ITEMS[k].seed ? 'For an empty bed' : facts(k),
               btn('hold ' + k, k === h ? 'Put back' : 'Hold', false, !ITEMS[k].eat || state.energy >= ENERGY) +
                 (ITEMS[k].eat && state.energy < ENERGY ? btn('eat ' + k, 'Eat', false, true) : '') +
                 (front[0] === k ? '' : btn('front ' + k, 'To the front')),
-              '',
-              undefined,
-              undefined,
-              GUIDE.card(k),
             ),
           B.SQUARES,
-        )}${L.length >= B.SQUARES ? '<p>Every square is taken. What you leave lying waits for you.</p>' : ''}`;
+          known,
+        )}`;
       },
       (v, k) => {
         if (v === 'tool') return (toolCard(k), true);
@@ -424,7 +428,7 @@ const DAY = (() => {
       },
     );
   }
-  /* the tools are not carried in squares: they stand in a row of their own, and each has a card (js/guide.js) */
+  /* the tools are not carried in squares: they stand left of the belt and in the title of the bag page, and each has a card (js/guide.js) */
   const toolRow = z =>
     GUIDE.tools()
       .map(
