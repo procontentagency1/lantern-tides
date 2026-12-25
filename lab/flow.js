@@ -1692,7 +1692,7 @@ const FLOW = (() => {
       line: 'What swims in decides what is on the table.',
       steps: ['Pull the lever by day: the fish meet the potatoes, and the left pot makes a stew.', 'Stew, soup, and golden potatoes: three guests, three dishes, and each pays half as much again.', 'Pull once more after dark. That fish waits in the pot for the next potatoes.'],
       list: [
-        ...row('boards', 4, 1, 6), ['tank', 4, 1], ...row('gutter', 6, 1, 5), ...row('radish', 6, 1, 2), ...row('potato', 8, 1, 3), ['tank', 25, 1], ...row('gutter', 18, 1, 5), ...row('potato', 18, 1, 3), ...row('sunflower', 21, 1, 2),
+        ...row('boards', 4, 1, 6), ['tank', 4, 1], ...row('gutter', 6, 1, 4), ...row('radish', 6, 1, 2), ...row('potato', 8, 1, 2), ['tank', 25, 1], ...row('gutter', 18, 1, 7), ...row('potato', 18, 1, 3), ...row('sunflower', 21, 1, 2),
         ...row('gutter', 5, 0, 8), ['pot', 13, 0], ['table', 14, 0], ['pot', 17, 0], ['mill', 18, 0], ...row('gutter', 19, 0, 7),
         ...row('potato', 6, 0, 6), ['crate', 12, 0], ['crate', 18, 0], ...row('potato', 19, 0, 6), ['kelp', 7, 0], ['chain', 8, 0], ['net', 9, 0],
       ],
@@ -1711,7 +1711,7 @@ const FLOW = (() => {
     {
       id: 'grower-angler', when: 'Ways', n: 'Grower and Angler', day: 50, level: 3, house: 2, shop: 3, x: 4,
       line: 'The garden feeds the animals on one side, and meets the fish on the other.',
-      steps: ['One barrel in the middle. To the left the wheat rolls into the trough, to the right the potatoes roll into the pot.', 'The net gives fish to the potatoes. Pull the lever once by day and once after dark.', 'Pet the animals before you sleep. What they leave feeds the beds on the left; carry the rest wherever you like.'],
+      steps: ['One barrel in the middle. To the left the wheat rolls into the trough, to the right the potatoes roll into the pot.', 'The net gives fish to the potatoes. Pull the lever once by day and once after dark.', 'Pet the animals before you sleep. What they leave feeds the beds on the left. The three beds beside the boat want your watering can.'],
       list: [
         ['coop', 0, 0], ...row('boards', 9, 1, 3), ['tank', 14, 1], ...row('gutter', 9, 1, 5), ...row('wheat', 11, 1, 3), ...row('gutter', 16, 1, 5), ...row('potato', 16, 1, 5),
         ...row('gutter', 11, 0, 10), ['trough', 9, 0], ...row('gutter', 6, 0, 3), ...row('potato', 6, 0, 3), ['pot', 21, 0], ['crate', 22, 0], ['net', 16, 0],

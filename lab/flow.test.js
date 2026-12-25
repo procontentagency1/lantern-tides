@@ -1132,6 +1132,19 @@ for (const { id, steps } of F.RAFTS) {
     w.dawn();
     check('N3 the circle closes ' + id, w.things.filter(t => t.rich).length >= 3 && !Object.keys(w.piles).length);
   }
+  /* on the rafts of the ways to live the water reaches everything, except what a step gives to the can */
+  const CAN = { 'grower-angler': '23,24,25' };
+  for (const { id, steps } of F.RAFTS.filter(r => r.when === 'Ways')) {
+    const w = F.make();
+    F.example(w, id);
+    const fed = w.solve().fed,
+      idle = w.things.filter(t => F.KINDS[t.k].layer === 'lane' && fed.get(t.s + ',' + t.c)?.by !== 'water');
+    check('every gutter carries water ' + id, !idle.length, idle.map(t => t.c + '.' + t.s).join());
+    w.dawn();
+    const dry = w.things.filter(t => F.KINDS[t.k].bed && !t.wet).map(t => t.c).sort((a, b) => a - b).join();
+    check('every bed is wet at dawn ' + id, dry === (CAN[id] || ''), dry);
+    check('the can is named ' + id, !CAN[id] || steps.join().includes('watering can'));
+  }
   const pure = ['grower', 'angler', 'cook'].map(id => F.income(id)),
     mixed = ['grower-angler', 'cook-angler', 'cook-grower'].map(id => F.income(id));
   check('Na the pure ones', Math.max(...pure) / Math.min(...pure) <= 1.2, pure.join());
