@@ -1,7 +1,7 @@
 /* STORY: the small questions of the first seven days, and the talks. A chapter is one row of CHAPTERS: when its time has come it happens once, and it leaves
    a question behind that stands in the logbook until something answers it. Nothing has a date: whoever is slow gets the same chapters later.
    A talk is a list of beats: [who, words], [{ pick: [[answer, beats that follow], …] }], or a function. Who '' tells what happens. While they talk the clock
-   and the feet stand still. Kept: DAY.state.story = { did: { chapter: day }, told: { person: day } } */
+   and the feet stand still. Kept: DAY.state.story = { did: { chapter: day }, told: { person: day }, mail: the chapter that waits in the mailbox } */
 'use strict';
 const STORY = (() => {
   const S = () => (DAY.state.story ??= { did: {}, told: {} }),
@@ -186,6 +186,7 @@ const STORY = (() => {
       ask: 'What swam under the boat?',
     },
     penny: {
+      post: true, // it waits in the mailbox until he opens it
       when: () => early() && DAY.state.n >= 2 && world.hour < 14 && !player.room && DAY.state.seen.harvest,
       go: () =>
         DAY.open(
@@ -393,18 +394,35 @@ const STORY = (() => {
     }
     if (HERO.busy()) return;
     for (const [k, q] of Object.entries(CHAPTERS))
-      if (!did(k) && (/shadow|hut|light/.test(k) || last !== DAY.state.n) && q.when()) {
+      if (!did(k) && S().mail !== k && (/shadow|hut|light/.test(k) || last !== DAY.state.n) && q.when()) {
         if (k !== 'shadow' && k !== 'hut') last = DAY.state.n;
-        done(k);
-        q.go();
+        if (q.post) {
+          S().mail = k;
+          saveGame();
+        } else {
+          done(k);
+          q.go();
+        }
         updateHud();
         return;
       }
+  }
+  /* the mailbox at the stern */
+  const mail = () => !!DAY.state.story?.mail;
+  function post() {
+    const k = S().mail;
+    if (!k) return toast('Nothing today. Penny waves from the quay.', 3);
+    delete S().mail;
+    done(k);
+    CHAPTERS[k].go();
+    updateHud();
   }
   el().onclick = tap;
   return {
     play,
     tell,
+    mail,
+    post,
     stove,
     wood,
     tap,

@@ -566,6 +566,11 @@ async function live({ days, style, seed, slips }) {
     await sail(2); // home, so that the morning begins in town
     await fair();
     await supper();
+    if (STORY.mail()) {
+      await to(DAY.MAIL);
+      if (!(await here(/mailbox/))) wrong('the letter cannot be opened');
+      shut();
+    }
     await raft();
     if (BAG.squares().length > 11 || world.hour > 17) {
       await to(DAY.CRATE);

@@ -28,7 +28,10 @@ const DAY = (() => {
     NODES,
   } = TABLES;
   const fullPrice = () => (host.beacon.whole('sea') ? FRESHER : FRESH);
-  const CRATE = 380; // ship-local x of the shipping crate
+  /* ship-local x of the two boxes at the stern, and the line a finger is split at */
+  const MAIL = 351,
+    CRATE = 424,
+    SPLIT = (MAIL + CRATE) / 2;
 
   /* ---------- state: everything here is saved ---------- */
   const fresh = () => ({
@@ -878,6 +881,7 @@ const DAY = (() => {
         ? `You have it all. See Tobi, ${host.where('tobi')}`
         : `Kitchen · driftwood ${Math.min(4, has('wood'))}/4 · scrap ${Math.min(2, has('scrap'))}/2 · coins ${Math.min(40, state.coins)}/40`;
     if (state.kitchen === 2) return 'Pull the tarp off the kitchen';
+    if (host.story.mail()) return 'There is post in your mailbox';
     /* learning to fish fills the day of waiting; later it never stands before the story */
     if (state.kitchen === 1 && host.fishing()) return host.fishing();
     if (state.kitchen === 1) return 'The kitchen is ready tomorrow. Sleep when you like';
@@ -1432,6 +1436,8 @@ const DAY = (() => {
     PLENTY,
     worthOf,
     CRATE,
+    MAIL,
+    SPLIT,
     STALL,
     stallOpen,
     NODES,

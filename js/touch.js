@@ -195,13 +195,19 @@ function tapAt(cx, cy) {
         }
       },
     });
+  /* the two boxes at the stern stand close: each takes at least a finger's width, outward from the line between them */
+  if (y > DECK - 92 && y < DECK + 10) {
+    const w = (44 * screenW) / innerWidth / scale;
+    if (x <= DAY.SPLIT && x > Math.max(318, Math.min(DAY.MAIL - 34, DAY.SPLIT - w)))
+      return travel({ x: DAY.MAIL + 16, s: 0, y: DECK, f: STORY.post });
+    if (x > DAY.SPLIT && x < Math.max(DAY.CRATE + 38, DAY.SPLIT + w))
+      return travel({ x: DAY.CRATE - 14, s: 0, y: DECK, f: DAY.crate });
+  }
   if (x < sternX - 8 || x > bowX() + 12) {
     /* the town is a place of its own: first over the gangplank */
     return quayAt(wx) && y > 330 && y < SHORE + 40 ? ASHORE.hint() : walkDeck();
   }
   if (FISH.tapRod(x, y)) return FISH.walkToRod();
-  if (Math.abs(x - DAY.CRATE) < 34 && y > DECK - 60 && y < DECK + 10)
-    return travel({ x: DAY.CRATE + 14, s: 0, y: DECK, f: DAY.crate });
   {
     const o = y > DECK - 125 && DECOR.find('deck', x, y, clamp((7 * screenW) / innerWidth / scale, 5, 14)),
       dr = ship.rooms.some(r => ROOMS[r.t].door && !r.s && onDoor(r, x, y));
