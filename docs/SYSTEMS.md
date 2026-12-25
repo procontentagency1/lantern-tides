@@ -392,7 +392,7 @@ Menggantikan tiga belas mesin. Disetujui Ardy, dengan syarat seimbang.
 
 1. **Sekali buka paling lama dua menit, dan boleh dilewati.** Barang yang tidak laku kembali ke peti.
 2. **Satu halaman, tiga pilihan.** Tidak ada tabel stok atau laporan keuangan.
-3. Penghasilan yang datang sendiri paling banyak seperempat, jadi bermain selalu lebih menguntungkan. **Pegawai, cabang, everfig, dan Kincir Raya dihitung bersama** di batas ini ([ECONOMY.md](ECONOMY.md) 5b).
+3. Penghasilan yang datang sendiri paling banyak seperempat, jadi bermain selalu lebih menguntungkan. **Pegawai, cabang, dan everfig dihitung bersama** di batas ini; peti berangkat Kincir Raya tidak, karena isinya dirangkai pemain ([ECONOMY.md](ECONOMY.md) 5b).
 4. Tidak ada bangkrut, utang berbunga, atau judi.
 
 **Lulus kalau** Ardy membuka kedai karena ingin bertemu tamunya, bukan karena merasa harus.

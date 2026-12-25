@@ -118,6 +118,7 @@ Seperti Stardew: tiap toko adalah pekerjaan yang sudah dikenal (Ardy, 24 Desembe
 7. **Tidak ada bonus bertetangga.** Yang menyambungkan adalah talang dan rantai yang dipasang sendiri ([BUILD.md](BUILD.md) 3b).
 8. **Memindah selalu gratis dan bisa diurungkan.** Kesalahan menghasilkan pemandangan lucu, bukan kerugian.
 9. **Yang seru dari otomatisasi menunggu pemain melihatnya,** tetapi hasilnya tidak pernah bergantung pada ditonton atau tidak. Tayangannya beberapa detik saja, dan boleh ditinggal jalan ([BUILD.md](BUILD.md) 3b).
+10. **Investasi besar harus terasa.** Di akhir game pemain boleh kaya raya, dan kayanya datang dari menyambungkan, bukan dari satu tanaman. Bagian mesin besar balik modal dalam satu sampai satu setengah musim ([ECONOMY.md](ECONOMY.md) 5b).
 
 ## E. Keahlian dan tujuan
 

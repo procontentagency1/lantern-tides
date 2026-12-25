@@ -205,6 +205,7 @@ Isi The Deep kita putuskan lalu laporkan.
 | K5 | Kalimat tahun kedua untuk semua orang | [PEOPLE.md](PEOPLE.md) 8 | – |
 | K6 | **Pohon everfig:** tiga ranting, mencangkok bersama Nell, buah yang jatuh sepanjang hari | [BUILD.md](BUILD.md) 3c | Ia berhenti sejenak untuk melihat buahnya lewat |
 | K7 | **Kincir Raya**, empat bagian yang dibeli satu per satu. Diukur di HP Ardy | [BUILD.md](BUILD.md) 3c, [ECONOMY.md](ECONOMY.md) 5b | Kebun tangan tetap dipakai minggu berikutnya, dan HP tidak melambat |
+| K8 | **Kemewahan:** pesta seluruh pelabuhan, rumah singgah, kapal termegah, suar emas. Satu per satu; yang belum sempat menyusul sesudah versi 1 | [ECONOMY.md](ECONOMY.md) 5b | Ia memamerkannya kepada orang lain |
 
 ### Tahap L. Poles dan versi 1 · M
 
