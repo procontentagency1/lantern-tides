@@ -1503,7 +1503,7 @@
     clampCam = () => {
       const wide = WORLD + 360;
       cam.x = cam.w >= wide ? -30 - (cam.w - wide) / 2 : Math.max(-30, Math.min(WORLD + 330 - cam.w, cam.x));
-      cam.top = cam.h > cam.high ? Y.end - cam.h + (cam.h - cam.high) * 0.45 : Math.max(Y.end - cam.high, Math.min(Y.end - cam.h, cam.top));
+      cam.top = cam.h > cam.high ? Y.end - cam.h + (cam.h - cam.high) * 0.45 : Math.max(Y.end - cam.high - (building ? 26 : 0), Math.min(Y.end - cam.h, cam.top));
     };
   function size() {
     const b = $('sea').getBoundingClientRect(),
@@ -2560,7 +2560,7 @@
       size();
       zoom(Math.max(cam.low, Math.min(1, cam.w / cam.zoom ? (cam.w * cam.zoom) / (13 * CW) : 1)));
       cam.x = (l.x - 1) * CW;
-      cam.top = Y.end;
+      cam.top = l.give.chain ? Y.end : -999; // room above the upper floor, or below for the ropes
       clampCam();
     });
     hint = 0;
@@ -2979,6 +2979,7 @@
   function offer(text, cards = [], buttons = []) {
     const el = $('pick');
     el.replaceChildren();
+    el.classList.remove('high');
     document.body.classList.toggle('picking', !!text);
     if (!text) return;
     const s = document.createElement('span');
@@ -3063,6 +3064,7 @@
     list.push(['✕', () => ((sel = null), offer(null))]);
     tone(420, 0.07, 0.06, 'triangle');
     offer(t.fixed ? `${K[t.k].n}. It belongs to the puzzle and stays.` : `${K[t.k].n}. ${about} Drag it, or tap a green place.`, [], list);
+    $('pick').classList.toggle('high', K[t.k].layer === 'under'); // the green places are down there
     if (t.fixed) sel = null;
     tray();
   }
@@ -3157,6 +3159,7 @@
       if (grab) {
         for (const f of grab.done.reverse()) f();
         if (grab.done.length) W.water();
+        if (grab.mode === 'move') ((noted = now), ($('note').style.opacity = 0)); // it was not lifted after all
       }
       grab = null;
       glide = zooming = null;
@@ -3503,6 +3506,8 @@
     words = words.filter(w => w.t > 0);
     if (dark > 0) dark = Math.max(0, dark - dt);
     else flash = Math.max(0, flash - dt * 1.4);
+    /* with a piece in the hand nothing on the screen may stand before a green place */
+    document.body.classList.toggle('holding', building && !!(hand || sel || drag || grab?.mode === 'move'));
     if (now > noted) $('note').style.opacity = 0;
     paint(dt);
     requestAnimationFrame(frame);
@@ -3522,6 +3527,13 @@
     night,
     build,
     zoom,
+    /* the middle of every green place, on the screen */
+    greens: () =>
+      spots(hand || sel?.k, sel).map(q => {
+        const k = hand || sel.k,
+          l = K[k].layer;
+        return [...window.works.screen((q.c + (K[k].w || 1) / 2) * CW, l === 'under' ? Y.under + 35 : l === 'boards' ? Y.boards + 1 : l === 'lane' ? GUT[q.s] + 4 : BASE[q.s] - 26), q.c, q.s];
+      }),
     at: h => (clock = ((h - 6) / 20) * long()),
     play: (x, y) => playTap({ x, y }),
     get busy() {
