@@ -24,6 +24,7 @@ test(
       DAY.people.trade('tobi');
     });
     await wait(300);
+    await shot('tobi-short');
     ok(await E(() => { const b = document.querySelector('[data-a="job coop"]'); return b?.disabled && /250/.test($('mBody').textContent) && /6/.test($('mBody').textContent); }), 'without the coins and wood it is seen, cannot be pressed, and says what it needs'); // prettier-ignore
     await E(() => {
       closeModal();
