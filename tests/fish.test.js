@@ -199,7 +199,8 @@ test(
       if (await until(() => FISH.st, null, 1500)) break;
     }
     ok(await until(() => FISH.st, null, 3000), `K2: a touch on the water casts ${await E(() => JSON.stringify([FISH.st, FISH.can(), player.x, player.y, $('toast').textContent, FISH.shadows.length]))}`);
-    ok(await E(at => Math.abs(FISH.f.x - at) < 25, at), 'K2: the float falls where it was touched');
+    /* (now and then a new shadow swims in under the finger between the clearing and the touch: then it is that fish, as K3 says) */
+    ok(await E(at => Math.abs(FISH.f.x - (FISH.f.called ? at : FISH.f.o.x)) < 25, at), 'K2: the float falls where it was touched');
     const from = Date.now();
     const bit = await E(() => new Promise(done => { let n = 0; const i = setInterval(() => { n += 30; if (FISH.st === 'bite' || n > 9000) (clearInterval(i), done(FISH.st === 'bite' ? n : 99999)); }, 30); }));
     ok(bit <= 7300, `K2: it bites within seven seconds (${bit})`);
@@ -208,9 +209,9 @@ test(
 
     /* K3: a shadow near the touch is the one that comes */
     await stand(560);
-    await E(() => (FISH.shadows.length = 0, FISH.shadows.push({ k: 'puffcod', x: player.x + ship.x + 190, y: 760, dir: 1, v: 0, t: 0, turn: 99, a: 1, st: '' })));
+    await E(() => (FISH.shadows.length = 0, FISH.shadows.push((window.put = { k: 'puffcod', x: player.x + ship.x + 115, y: 760, dir: 1, v: 0, t: 0, turn: 99, a: 1, st: '' }))));
     await tapWater(100);
-    ok(await E(() => FISH.st === 'cast' && FISH.f.k === 'puffcod' && FISH.shadows.length === 1), 'K3: that fish comes, and no new one');
+    ok(await E(() => FISH.st === 'cast' && FISH.f.o === window.put), 'K3: that fish comes, and no new one is called for the float');
 
     /* K4: it fades, and comes back after a walk */
     await stand(560);

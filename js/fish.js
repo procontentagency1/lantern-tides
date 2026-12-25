@@ -98,6 +98,7 @@ const FISH = (() => {
     player.vx = 0;
     from = heroX();
     f = { o, x, y: at ? at.y : o.y, t: 0, k: o.k, called: !!at };
+    hasMoved = true; // a first touch on the water brings the camera in too (js/camera.js)
     o.rush = at ? Math.max(34, Math.abs(o.x - x) / 3.3) : 0; // never more than a few seconds away
     st = 'cast';
     down = false;
@@ -353,11 +354,12 @@ const FISH = (() => {
       toast(s, 4);
       return true;
     };
-    if (!rod())
-      return why(DAY.state.n < 2 ? 'Something moves down there. A rod would be nice.' : 'Grandpa’s old rod leans beside the crate, at the stern. Take it, and fish from here.'); // prettier-ignore
+    /* on the first day and under way he is only told: the touch goes on to do what it did before, walk him and bring the camera in */
+    if (!rod() && DAY.state.n < 2) return why('Something moves down there. A rod would be nice.') && false;
+    if (!rod()) return why('Grandpa’s old rod leans beside the crate, at the stern. Take it, and fish from here.');
     if (!can()) {
       if (land()) return false;
-      if (Math.abs(ship.v) >= 40) return why('Too fast for a line. Stop the boat first.');
+      if (Math.abs(ship.v) >= 40) return why('Too fast for a line. Stop the boat first.') && false;
       return player.st === 'walk' && player.y < DECK - 60 && why('Too high up. Fish from the lower deck, the raft, or a quay.'); // prettier-ignore
     }
     if (!DAY.tired(PULL)) castAt(x, y);
