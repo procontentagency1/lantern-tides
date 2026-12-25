@@ -86,10 +86,16 @@ const PLAY = host => {
 
   /* ---------- work along a row (js/day.js, work): the bed that was touched says what is done, and then the whole floor ---------- */
   const need = t => (W.ripe(t) ? 'pull' : t.bare ? 'sow' : t.wet ? null : 'water');
+  const may = t => !need(t) && !t.rich && W.bag?.compost?.n > 0; // a sack goes into the bed that was touched, and into no other
   function row(t) {
     const d = t.s ? deckAt((t.c + 0.5) * CW) : null,
       all = W.things.filter(q => K[q.k].bed && q.s === t.s && (!d || (q.c >= d.a && q.c < d.b))).sort((a, b) => a.c - b.c),
       k = need(t) || ['pull', 'sow', 'water'].find(n => all.some(q => need(q) === n));
+    if (may(t)) {
+      const x = (t.c + 0.5) * CW;
+      HERO.s.show = (g, z) => host.show(g, 'compost', z * 1.5);
+      return reach(x, t.s, () => may(t) && host.tend(t, 'spread'), { move: 'offer', y: FOOT[t.s] - 16 });
+    }
     if (!k) return note('Everything is watered. The plants grow overnight.');
     const L = all.filter(q => need(q) === k),
       mid = q => (q.c + 0.5) * CW;
