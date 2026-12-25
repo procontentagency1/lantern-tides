@@ -119,7 +119,7 @@
 - **Lantern Harbor:** rumah, toko, dan semua orang.
 - **Breakwater:** gua tidak pernah habis, dan ikan besar.
 - **Fernwick:** teh, pewarna, dan kaca berwarna dibutuhkan bangunan tingkat 4 dan 5.
-- **Saltmarrow:** barang rusak untuk Mender, dan suku cadang untuk Kincir dan Teacup.
+- **Saltmarrow:** barang rusak untuk diperbaiki siapa pun, dan suku cadang untuk Kincir dan Teacup.
 - **Kelp Cathedral:** barter dan laut dalam.
 - **Uang tidak bertambah dari wilayah baru.** Wilayah baru memberi **jenis** barang baru, bukan koin yang lebih banyak. Hitungan setahun di [BUILDINGS.md](BUILDINGS.md) 6 tetap berlaku.
 

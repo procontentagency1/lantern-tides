@@ -18,6 +18,7 @@ Permintaan Ardy, 24 Desember 2026: satu daftar supaya jelas mana yang sudah lewa
 | **Hari-hari musim semi pertama yang tersebar** di banyak dokumen | Tiap sistem memilih harinya sendiri: kabut 16, angin 12, rumah hewan 14, lambung 19, kedai 22 | **Diganti** oleh satu kalender ([BACKBONE.md](BACKBONE.md) 2) | Empat belas hal baru dalam lima belas hari |
 | **Bonus bertetangga** ([HOUSE.md](HOUSE.md), [DESIGN.md](DESIGN.md) 7.4) | Ruangan atau bagian rakit yang bersebelahan saling memberi bonus, misalnya dapur di sebelah gudang | **Ditolak.** Yang menyambungkan adalah talang dan rantai yang dipasang sendiri ([BUILD.md](BUILD.md) 3b) | Ardy: terasa seperti template, selalu ada satu susunan terbaik |
 | **Jenis tempat dan pasangan di ladang** ([FIELD.md](FIELD.md)) | Rakit dibagi kotak-kotak berjenis, tanaman tertentu akur dengan tetangganya | **Diganti** oleh rakit sebagai lantai kosong ([BUILD.md](BUILD.md) 3) | Sejenis dengan bonus bertetangga |
+| **Kartu Keeper dan Mender** ([VARIETY.md](VARIETY.md) 2) | Enam cara hidup, dua di antaranya kartu baru | **Dilebur** menjadi empat, 25 Desember 2026 | Terlalu banyak pilihan sekaligus |
 | **Enam tempat cara hidup di rakit** ([VARIETY.md](VARIETY.md) 2) | Dua rakit punya enam kotak, tiap kotak diisi satu cara hidup | **Diganti** oleh lantai kosong; cara hidup muncul dari apa yang kamu taruh | Terlalu template |
 | **Tiga level tiap ruangan** ([DESIGN.md](DESIGN.md) 7.5) | Ruangan naik tiga level lewat Tobi | **Diganti** oleh lima tingkat tiap bangunan ([BUILDINGS.md](BUILDINGS.md)) | Kurang dalam |
 | **Daftar ruangan lama** ([DESIGN.md](DESIGN.md) 7.5) | Tiga belas ruangan, termasuk perpustakaan, gudang, dan akuarium | **Diganti** oleh sepuluh bangunan dan ruangan custom | Lima ruangan tidak punya kegiatan sendiri |
@@ -62,11 +63,17 @@ Keputusan model saat membangun ulang mainan atas permintaan Ardy. Hanya berlaku 
 | Panci menerima tiga dari tiap jenis, tidak memilih satu masakan | Diputuskan sendiri. Panci yang memilih akan macet kalau bahan tanpa pasangan datang lebih dulu |
 | Benda yang tidak terpakai di sebuah susunan masuk gudang bersama umur dan isinya | Diputuskan sendiri. Berganti susunan tidak boleh menghilangkan tanaman atau barang |
 | Rekor hanya satu baris, tanpa bintang, peringkat, atau selisih | Rakit yang tenang tidak boleh terasa gagal |
+| **Mesin khas: jaring, palung, meja panjang, derek muatan, dan rakit menahan paling banyak dua** ([PLAN.md](PLAN.md), "Empat mesin khas") | Mesinnya diminta Ardy; jenis dan batas duanya diputuskan sendiri. Tanpa batas, memasang keempatnya selalu menang (`docs/calc/signature.js`) |
+| **Tangan dulu, mesin kemudian** ([RULES.md](RULES.md) D13): memberi makan hewan, menyerok ikan, menjamu tamu, dan mengantar pesanan dilakukan sendiri dulu; mesinnya terbuka sesudah tiga hari, lalu tumbuh tiga tingkat, dan baru tingkat terakhir yang otomatis | Ardy, 25 Desember 2026: "Jangan langsung dari awal terbuka otomatisasinya" dan "Dibuat progresnya tetap seru dan ga instan". Jumlah hari, tingkat, dan harganya diputuskan sendiri |
+| **Empat cara hidup, bukan enam** ([VARIETY.md](VARIETY.md) 2): beternak masuk Grower, dan kartunya juga berlaku untuk hewan; memperbaiki barang menjadi kegiatan semua orang. Berlaku untuk game, bukan hanya mainan | Ardy, 25 Desember 2026: "Menurut saya aga terlalu banyak", lalu "Iya digabung aja bro". Empat itu kartu yang sudah ada di game |
 
 ## 23 Desember 2026
 
 | Keputusan | Alasan |
 |---|---|
+| **Kotak surat berisi dua tab, "To do" dan "Letters"; jurnal tetap** ([PLAN.md](PLAN.md), "A7"). Surat baru tetap terbuka sendirian lebih dulu | Ardy, 25 Desember 2026, meminta surat yang bisa dibaca, disaring, dan "mungkin to do list". Bentuknya diputuskan sendiri: memindahkan jurnal ke kotak surat membuatnya tidak bisa dibuka di darat |
+| **Pesanan di "To do" menyebut di mana orangnya, dan hanya muncul sesudah dibaca di papan** | 25 Desember 2026, diputuskan sendiri. Berguna sebelum turun ke kota, dan papan di alun-alun tetap punya alasan dikunjungi |
+| **Tiap pengirim punya prangko: Kakek bulu pena, Penny layar kapal pos, botol dari laut, orang kota wajahnya sendiri** (`js/post.js`) | 25 Desember 2026, diputuskan sendiri. Pengirim dikenali tanpa membaca, dan surat baru nanti tidak butuh gambar baru |
 | **Kotak jual tertutup kalau kosong, terbuka terus selama ada isinya** (`js/porch.js`), dan yang terlihat adalah gambar barang yang benar-benar ada di dalamnya, paling banyak delapan | 25 Desember 2026, diputuskan sendiri. Dari ujung mana pun di kapal pemain tahu ada yang menunggu Penny; di Stardew isinya tidak terlihat |
 | **Bendera yang turun menggantung di samping tiang**, bukan hilang; kotak surat punya pintu kecil yang jatuh terbuka | 25 Desember 2026, diputuskan sendiri. Naik dan turun harus terbedakan di HP, dan membuka surat terasa di tangan |
 | **Titik tengah kotak jual pindah dari 380 ke 424**, joran Kakek bersandar di sisi kanannya, tiang pendek di buritan dihapus, dan pagar rumah kaca di sudut buritan mulai sesudah kotak | 25 Desember 2026. Di tempat lama semuanya menutupi kotak surat atau kotak jual |

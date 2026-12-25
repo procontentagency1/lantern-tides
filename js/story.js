@@ -188,12 +188,7 @@ const STORY = (() => {
     penny: {
       post: true, // it waits in the mailbox until he opens it
       when: () => early() && DAY.state.n >= 2 && world.hour < 14 && !player.room && DAY.state.seen.harvest,
-      go: () =>
-        DAY.open(
-          `<h2>${DAY.icon('bottle')} Post, on the railing</h2><p>“I carry the mail and the crates. You sleep late, so I leave this here. The harbor used to pin its wishes on the board by the pump. It has been empty since Wren left, and I am tired of looking at one mitten. I pinned up two. Go and read them.”</p><p>“P.S. Tobi mends your kitchen but will not set foot on your boat. Otto has to carry everything. Do not ask me why. Ask him, some day.”</p><p class="sig">Penny, mail boat</p>`, // prettier-ignore
-          null,
-          'I will have a look',
-        ),
+      go: () => POSTBAG.read('penny', 'I will have a look'),
       ask: 'Why does Tobi never come aboard?',
       by: 'why_tobi',
       with: 'He was three days adrift the night the lamps went out. It is not the boat.',
@@ -358,6 +353,11 @@ const STORY = (() => {
     return false;
   }
 
+  /* what still waits for an answer, for the mailbox */
+  const asks = () =>
+    Object.entries(CHAPTERS)
+      .filter(([k, q]) => did(k) && q.ask && !(q.by && did(q.by)))
+      .map(([, q]) => ({ ask: PIP.named(q.ask), hint: q.hint ? PIP.named(q.hint) : '' }));
   /* the logbook's page of questions */
   function page() {
     const L = Object.entries(CHAPTERS).filter(([k, q]) => did(k) && q.ask);
@@ -415,7 +415,7 @@ const STORY = (() => {
     const k = S().mail;
     PORCH.open = true; // its little door; update() shuts it
     shut = time + 1.2;
-    if (!k) return toast('Nothing today. Penny waves from the quay.', 3);
+    if (!k) return POSTBAG.show(); // nothing new: what waits to be done, and every letter so far
     delete S().mail;
     done(k);
     CHAPTERS[k].go();
@@ -427,6 +427,7 @@ const STORY = (() => {
     tell,
     mail,
     post,
+    asks,
     stove,
     wood,
     tap,

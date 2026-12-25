@@ -78,6 +78,7 @@ Semua yang sudah ada menjadi mudah dipahami, sebelum ada yang baru.
 | A4 | **Kapal yang terbaca:** kotak surat dengan bendera, kotak jual yang jelas, bunga lebih sedikit, dan kota di belakang lebih pucat saat kamu di kapal. Naik terpisah, supaya A1 sampai A3 tidak menunggu | [PLAN.md](PLAN.md), "A4" | Orang baru menunjuk kotak jual dan kotak surat dalam lima detik |
 | A5 | **Turun ke darat yang gampang:** titian lebih besar, dan tidak berebut tempat dengan kemudi | [PLAN.md](PLAN.md), "A5" | Sekali ketuk langsung turun, dan memegang kemudi tidak pernah membuat turun |
 | A6 | **Upgrade tanpa menunggu hari:** kandang, penyiram lebar, dan kartu jalan terbuka karena yang kamu lakukan. Siap dibangun | [PLAN.md](PLAN.md), "A6" | Pemain yang uangnya cukup tidak pernah disuruh menunggu nomor hari |
+| A7 | **Kotak surat yang berguna:** surat lama bisa dibaca lagi dan disaring per pengirim, dan daftar yang bisa dikerjakan hari ini. Permintaan Ardy sesudah tahap A live | [PLAN.md](PLAN.md), "A7" | Surat lama Kakek ditemukan dalam tiga ketukan |
 
 **Sudah diputuskan untuk A3** ([ECONOMY.md](ECONOMY.md) 3.2, 3.4, 3.6): Puffhen dan kandang 350, harga sea pea tetap dengan pasar kenyang untuk hasil kebun, Cook dan Grower digeser ke tengah. Diperiksa dengan `node tests/play.js` sebelum naik.
 
@@ -179,7 +180,7 @@ Dikerjakan sesudah tahap F, kapan saja sebelum tahap K. **Tidak dimulai sebelum 
 | Rilis | Isinya | Dokumen | Lulus kalau |
 |---|---|---|---|
 | I0 | Kalender musim gugur | [BACKBONE.md](BACKBONE.md) 2 | – |
-| I1 | **Saltmarrow**: lima orang, kuburan kapal saat surut, barang rusak dan Mender | [REGIONS.md](REGIONS.md) 3 | Ia menunggu air surut |
+| I1 | **Saltmarrow**: lima orang, kuburan kapal saat surut, barang rusak untuk diperbaiki dan dikembalikan | [REGIONS.md](REGIONS.md) 3 | Ia menunggu air surut |
 | I2 | **Teacup** dan titik selam dalam (sekitar hari 65 bagi pemain biasa) | [SEA.md](SEA.md) 3 | Ia turun lebih dalam lagi |
 | I3 | Gua lantai 11–20, The Singing Stone, besi | [CAVE.md](CAVE.md) 10.4 | – |
 | I4 | **The Deep** dengan Teacup, perak, **torpedo** | [CAVE.md](CAVE.md) 10.5 | "Sekali lagi, tadi hampir sampai" |

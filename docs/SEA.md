@@ -49,7 +49,7 @@
 |---|---|---|---|
 | Oyster | 25% | 30 | Sama dengan di atas |
 | Scrap metal ✅ | 25% | 12 | Empat menjadi satu tembaga di Tobi |
-| Old thing to mend | 20% | 60 | Diperbaiki di bengkel, lalu dijual, dipajang, atau dikembalikan ke pemiliknya ([VARIETY.md](VARIETY.md) 2, Mender) |
+| Old thing to mend | 20% | 60 | Diperbaiki di bengkel, lalu dijual, dipajang, atau dikembalikan ke pemiliknya ([VARIETY.md](VARIETY.md) 2) |
 | Coral cutting | 20% | 15 | Sama dengan di atas |
 | Sea glass ✅ | 10% | 30 | Sama dengan di atas |
 

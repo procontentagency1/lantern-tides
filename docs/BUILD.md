@@ -499,7 +499,7 @@ Dihitung dengan orang yang serakah, yang membelanjakan semua uangnya untuk bak (
 - **Uang yang menumpuk sesudah hari 14 ikut teratasi**, karena selalu ada papan, talang, atau bak berikutnya.
 - **Belum dibuktikan:** hitungannya menganggap lima kayu sehari dan setengah hari untuk kegiatan lain. Pemain sungguhan pasti berbeda.
 - Rakit penuh sayur berarti tidak ada halaman, tamu, pohon, atau tempat duduk. Itu boleh, dan itu pilihan.
-- Enam cara hidup di [VARIETY.md](VARIETY.md) tetap ada, tetapi muncul dari apa yang kamu bangun, bukan dari kotak yang dipilih.
+- Empat cara hidup di [VARIETY.md](VARIETY.md) tetap ada, tetapi muncul dari apa yang kamu bangun, bukan dari kotak yang dipilih.
 - Diuji dengan `node tests/play.js` sebelum naik.
 
 ## 11. Dibanding Stardew

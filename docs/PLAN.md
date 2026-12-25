@@ -596,7 +596,7 @@ Permintaan Ardy, 23 Desember 2026: sistem ala Community Center masih lemah, dan 
 | **b. Putaran 1** | Batang raksasa, bangkai perahu, tembaga, kapal lebih panjang, 12 benda museum. Di sandbox dulu | Ardy ingin kembali ke Shell Islet tanpa disuruh |
 | **Kebun bebas** | Di sandbox: (mainan percobaannya sudah ada: `lab/flow.html`) bak satuan, lantai atas dengan tangga, tong dan talang, kandang yang bisa digeser, tombol Build, kincir 1 dan 2. Sesudahnya bangunan satu per satu ([BUILDINGS.md](BUILDINGS.md), 8) | Ardy betah menggeser-geser tanpa disuruh |
 | **c. Tumbuh** | Tiga keahlian, stoples dan pemeras, panen berbintang, kompos, rak dan mesin yang ditaruh bebas | Pemain ragu sejenak sebelum menjual panennya |
-| **d. Putaran 2** | Rakit kedua, kapal lebih panjang, ruangan kosong, enam cara hidup | Dua penguji membangun rakit yang berbeda |
+| **d. Putaran 2** | Rakit kedua, kapal lebih panjang, ruangan kosong, empat cara hidup | Dua penguji membangun rakit yang berbeda |
 | **e. Impian** | Dua belas impian, masakan dan ikan baru, sisa museum | Pemain bisa menyebut impiannya |
 | **f. Orang** | Dua belas kisah, Flower Festival | Ada kalimat yang diingat |
 | **g. Cinta** | 2c, dua calon | Menunggu jawaban Ardy |
@@ -1424,6 +1424,60 @@ Tes lama "from day 8 Tobi offers a coop", "and not before", dan "no path before 
 
 **Untuk pemeriksa:** cabang dan commit, hasil tes apa adanya, tabel `node tests/play.js 28` sebelum dan sesudah, dan dua gambar di HP dan HP kecil: halaman Tobi di pagi pertama rakit utuh dengan uang kurang, dan halaman Guild dengan 1/3.
 
+### A7. Kotak surat yang berguna ✅ live (lolos periksa 25 Desember 2026)
+
+*(Ardy, 25 Desember 2026: "mailboxnya harusnya kalau diklik isonya bisa baca filter dan menu lebih useful termasuk yang udah ada dan mungkin to do list". Rilis kecil sendiri sesudah tahap A, diperiksa sendiri. Bentuknya, dua tab dengan jurnal yang tetap, dipilih oleh kita, bukan jawaban Ardy; mudah diubah.)*
+
+**Yang salah sekarang:** kotak surat hanya berguna saat ada surat. Surat yang sudah ditutup tidak bisa dibaca lagi. Diketuk saat kosong, jawabannya hanya satu kalimat. Pesanan dari papan hanya terbaca kalau berdiri di depan papannya.
+
+**Cermin Stardew** ([wiki, Letters](https://stardewvalleywiki.com/Letters)): surat datang pagi hari ke kotak surat. Sejak versi 1.4 surat lama bisa dibaca lagi, tetapi di tab Collections di menu, bukan di kotak suratnya. Tugas ada di jurnal yang terpisah.
+
+| Kaca | Di Stardew | Di sini | Nilai (baru di atas kertas) |
+|---|---|---|---|
+| Mudah dipahami | Kotak surat berarti surat baru | Sama: surat baru tetap terbuka lebih dulu, tanpa tab | Setara, belum terbukti |
+| Enak dipakai | Surat lama: buka menu, cari tab, cari suratnya | Ketuk kotaknya, ketuk "Letters", ketuk surat; disaring per pengirim dengan satu ketukan | Melebihi |
+| Dalam | Jurnal memuat tugas dan sisa harinya | Tiap pesanan juga memuat sudah punya berapa dan **orangnya sedang di mana**; yang barangnya sudah lengkap naik ke atas dan hijau | Melebihi |
+| Indah | Tiap surat selembar kertas | Tiap pengirim punya prangko, cap hari, dan kertasnya sendiri; orang kota memakai wajahnya | Melebihi |
+| Bisa jatuh di bawah | Jurnalnya bisa dibuka di mana saja | "To do" hanya di kapal. Diterima: ★ dan jurnal tetap bisa dibuka di mana saja | |
+
+**Satu kalimat untuk pemain:** di Stardew kotak surat kosong tidak berguna; di sini ia menunjukkan apa yang bisa diantar hari ini, kepada siapa, dan di mana orangnya.
+
+**Yang dilihat dan disentuh, berurutan:**
+1. **Ada surat:** seperti sekarang. Ia berjalan ke kotak, pintu kecilnya jatuh, dan **surat itu saja** yang terbuka (`POST.read`), judul "A letter from Penny", papan "I will have a look". Bendera turun. Tidak ada tab.
+2. **Tidak ada surat:** halaman "Mailbox" terbuka di tab **To do**. Kalimat "Nothing today. Penny waves from the quay." diganti halaman ini.
+3. **To do:** "Now" (kalimat ★), "Aboard today" (siram, panen, tanam, terpal), "From the board" (pesanan yang sudah ia baca di papan), "Still wondering" (pertanyaan cerita yang belum terjawab). Ini daftar untuk dibaca, tidak ada yang perlu dicentang.
+4. **Letters:** pengirim di atas (All, Grandpa, Penny, Bottles, lalu orang kota), amplop di kiri, suratnya di kanan. Terbaru di atas dan langsung terbuka. Tegak di HP: suratnya di bawah daftar.
+5. Ketuk pengirim: hanya suratnya. Ketuk amplop: suratnya terbuka. X: kembali ke kapal. Tiap kunjungan mulai lagi dari To do dan All.
+
+**Kalimat di layar:** Mailbox · To do · Letters · Now · Aboard today · From the board · Still wondering · For Marisol · Ready · New notes, "On the board, on the square" · "Nobody asks for anything today." · All, Grandpa, Penny, Bottles, "From the sea" · "Day 2" · "No letters yet. When the yellow flag is up, one is waiting."
+
+**Yang disimpan sebagai surat:** surat Kakek di kemudi, catatannya di laci (`js/decor.js`) dan di peti berlumut (`js/raft.js`), surat Penny, dan surat botol. Halaman buku jurnal tetap di jurnal. Surat lain nanti, misalnya resep dari teman ([PEOPLE.md](PEOPLE.md)), cukup satu baris; prangkonya wajah pengirimnya.
+
+**Siapa mengerjakan apa:** tampilannya sudah jadi (Opus): `js/post.js`, gayanya di `style.css`, dan contoh isinya di `tests/ui.js` (`node tests/ui.js flat small tall pc mail`). Tidak digambar ulang. **Yang tinggal dipasang pembangun:**
+- `letters()` dan `todo()` dengan isi yang sebenarnya; bentuk datanya di awal `js/post.js`. Teks tiap surat ditulis **sekali**, dipakai saat dibuka pertama kali dan di sini.
+- `STORY.post`: ada surat, `POST.read`; tidak ada, `POST.show`. Surat botol, laci, dan peti juga memakai `POST.read` dengan papan yang sama seperti sekarang; kalimat di luar tanda kutip (kancing, lilin, benih) tetap tampil di atas suratnya, tetapi tidak ikut disimpan.
+- Harinya dicatat di `DAY.state.post = { nama surat: hari }`. **Simpanan lama:** isinya diturunkan dari yang sudah ada (`seen.letter`, `story.did.penny`, `seen.drawer`, `raft.off`, dan `sur.read`: surat botol terakhir bernomor `read % 4`, paling banyak empat). Yang harinya tidak diketahui tampil tanpa hari, di bawah yang berhari; surat di kemudi selalu hari 1.
+- Pesanan papan: hanya yang sudah terbaca, `board.read >= to - 2`. Yang belum terbaca tidak dibocorkan; `BOARD.fresh()` menjadi baris "New notes". Papan belum dibuka: `notes: null`.
+- "Aboard today" memakai `DAY.today()` tanpa baris papan, kios Salma, dan barang hanyut.
+- Adegan sandbox "A full mailbox", `CHANGELOG.md`, dan tes di bawah.
+
+**Tidak boleh berubah:** jurnal, layar utama (tidak ada tanda baru), surat pertama Kakek di kemudi, hadiah koin (membaca ulang tidak memberi koin lagi), bendera dan panahnya, dan simpanan lama.
+
+| | Kasus tes | Hasilnya |
+|---|---|---|
+| M1 | Ada surat, ketuk kotak | Hanya surat itu terbuka; sesudah ditutup bendera turun dan babnya tercatat |
+| M2 | Ketuk lagi | "Mailbox", tab To do; di Letters surat tadi paling atas dengan harinya |
+| M3 | Saring "Grandpa" | Hanya surat Kakek; jumlah di tombol sama dengan jumlah amplop |
+| M4 | Baca ulang surat botol | Koin tidak bertambah |
+| M5 | Pesanan 2 kerang, punya 1, lalu 2 | "1/2", lalu "Ready" dan di urutan pertama; sesudah diantar hilang |
+| M6 | Catatan baru yang belum dibaca di papan | Hanya baris "New notes"; isinya muncul sesudah papan dibaca |
+| M7 | Pertanyaan cerita terjawab | Hilang dari "Still wondering", tetap di jurnal |
+| M8 | Simpanan lama, hari 9, sudah membaca 2 botol | Surat Kakek, Penny, dan dua botol ada; tidak ada galat |
+| M9 | Hari pertama, belum ada papan | "Now" dan surat Kakek; tidak ada judul yang kosong |
+| M10 | 12 surat, HP 640 x 300 dan tegak 360 x 670: ketuk yang terakhir | Suratnya terlihat tanpa menggulung halaman, daftar tetap di tempatnya, dan semuanya bisa dibaca sampai tanda tangan |
+
+**Lulus kalau:** M1 sampai M10 lolos; gambarnya di HP, HP kecil, tegak, dan PC sama dengan `tests/ui.js`; dan pemain menemukan surat lama Kakek dalam tiga ketukan. **Belum terbukti sampai orang mencobanya:** apakah pemain Stardew menduga ada daftar tugas di dalam kotak surat.
+
 ### Mainan rakit, tiga rilis kecil: M1 satu panci, M2 simpan susunan, M3 rekor tarikan 🔨 siap dibangun
 
 *(Ardy, 25 Desember 2026: "setuju dengan simpan susunan dan rekor tarikan saja", satu panci disetujui di pesan sebelumnya, lalu "Itu tolong dibangun dan nanti segera ditest". Hanya `lab/`, tidak menyentuh game. Dimulai dari 01a9c17, yang sudah lulus.)*
@@ -1432,7 +1486,7 @@ Tes lama "from day 8 Tobi offers a coop", "and not before", dan "no path before 
 
 **Siapa membuat apa:** gambar, gerakan, dan tampilan halaman oleh Opus. Logika di `lab/flow.js` dan tes boleh Sonnet.
 
-**Tidak termasuk:** mesin khas tiap cara hidup (menunggu jawaban Ardy soal jumlahnya), rupa kapal tiap cara hidup, permintaan warga, bunyi seperti musik, sayur raksasa, mesin yang digabung, bintang, dan peringkat.
+**Tidak termasuk:** mesin khas dan rupa kapal tiap cara hidup (N1 sampai N6, di bawah), permintaan warga, bunyi seperti musik, sayur raksasa, mesin yang digabung, bintang, dan peringkat.
 
 #### Cermin Stardew
 
@@ -1587,6 +1641,149 @@ Kalau tidak melewati, **tidak ditulis berapa kurangnya.** Rekornya sendiri hanya
 #### Yang diserahkan ke pemeriksa di tiap rilis
 
 Cabang dan commit, hasil `node lab/flow.test.js` apa adanya, gambar di 860x360, 640x320, dan PC (siang dan malam, sebelum dan sesudah), apa yang berbeda dari lembar ini, dan apa yang belum diperiksa. Kecil dan menyusul di rilis mana pun: di HP, tombol tuas menutupi sebagian lambung sebelum ditarik; geser kalau mudah.
+
+### Empat mesin khas dan campurannya, di mainan: N1 sampai N6 🔨 sesudah M3
+
+*(Ardy, 25 Desember 2026: "setiap profesi punya susunan khas dan kapal yang agak berbeda, namun juga bisa digabung hybrid", lalu "Itu tolong dibangun dan nanti segera ditest", dan "Iya digabung aja bro" untuk empat cara hidup. Hanya `lab/`. Memakai gudang dari M2, jadi tidak bisa dimulai sebelum M2 lulus.)*
+
+**Gagasannya dalam satu kalimat:** tiap cara hidup punya satu mesin yang membuat hal baru di rakit, dan rakit hanya kuat menahan dua, jadi pasangan yang kamu pilih adalah ciri rumahmu.
+
+**Kenapa paling banyak dua.** Dihitung di `docs/calc/signature.js`: tanpa batas, memasang keempatnya memberi hampir dua kali lipat dibanding dua mesin sejenis. Semua rakit akhirnya akan sama. Dengan dua, ada empat rakit murni (dua mesin sejenis) dan enam campuran. Selisih yang murni 7 sampai 10%, campuran terbaik paling banyak 6% di atasnya, dan balik modal 6 sampai 11 hari untuk semuanya, dihitung dari saat keduanya tersambung penuh.
+
+**Bukan kotak tempat.** Mesinnya boleh berdiri di mana saja. Yang dibatasi hanya jumlahnya, dan alasannya terlihat: mesin ini berat, dan dengan dua, garis air di pelampung naik sedikit. Yang ketiga menunggu di gudang, gratis ditukar kapan saja.
+
+#### Cermin Stardew
+
+| | Di Stardew | Di sini | Yang harus melebihi | Yang bisa jatuh di bawah |
+|---|---|---|---|---|
+| Profesi | Pilihan di tingkat 5 dan 10, isinya persen. Mengubahnya 10.000 koin di patung | Sebuah mesin yang bergerak, ditukar gratis | Orang lain bisa **menebak cara hidupmu dari gambar rakitmu** | Stardew punya jauh lebih banyak profesi |
+| Ladang yang jadi | Banyak pemain berakhir dengan susunan yang sama: gudang penuh tong | Dua mesin dari empat, tumbuh dari kerja tangan, dan empat-empatnya sepadan | Sepuluh rakit yang berbeda rupa dan hasilnya hampir sama | Terasa dibatasi, kalau alasannya tidak terlihat |
+
+#### Empat mesin
+
+| | **Net** (Angler) | **Trough** (Grower) | **Long table** (Cook) | **Cargo boom** (Trader) |
+|---|---|---|---|---|
+| Berdiri di | Bawah rakit, tiga kolom | Lantai bawah, dua kolom | Lantai mana pun, tiga kolom | Lantai bawah, dua kolom |
+| Yang masuk | Yang berenang lewat | Hasil kebun, tiga | Masakan, tiga | Yang diminta pesanan, enam |
+| Yang keluar | Ikan, terangkat oleh tuas | Karung kompos, pagi berikutnya | Koin, dan warga di mejamu | Koin dan satu bahan bangunan |
+| Yang baru di rakit | **Waktu:** kapan tuas ditarik mengubah hasilnya | **Lingkaran:** kebun memberi makan hewan, hewan menyuburkan kebun | **Keragaman:** masakan yang berbeda dibayar lebih | **Penyaring dan pelayaran:** hanya mengambil yang dipesan, dan harus diantar |
+| Kerja tangannya | Menunggu saat yang tepat | Mengelus hewan | Mengganti masakan | Memilih pesanan dan berlayar |
+
+**Tangan dulu, mesin kemudian** *(Ardy, 25 Desember 2026: "Jangan langsung dari awal terbuka otomatisasinya")*. Tiap mesin mengerjakan sesuatu yang sudah pernah dilakukan pemain dengan tangannya. **Yang membukanya adalah melakukannya di tiga hari yang berbeda**, bukan nomor hari. Sebelum itu baris Build tidak menampilkannya; sesudah itu Tobi menawarkannya dengan satu kalimat, dan pemain tetap harus membelinya.
+
+| | Dengan tangan, sejak awal | Terbuka sesudah | Yang diambil alih mesin |
+|---|---|---|---|
+| **Trough** | Pegang satu hasil kebun, ketuk hewan yang sudah dielus. Ia makan dari tanganmu, dan paginya ada satu karung kompos. Bawa karungnya ke satu bak. Satu kali sehari tiap hewan | Memberi makan di tiga hari | Memberi makan dan membagi kompos ke bak bawah. **Mengelus tetap dengan tangan** |
+| **Net** | Ketuk bayangan ikan di tepi rakit: serok kecil mengambil satu ikan. Paling banyak dua sehari | Menyerok di tiga hari | Menunggu dan mengumpulkan. Memilih jamnya tetap pemain |
+| **Long table** | Sore hari seorang warga mampir. Beri satu masakan dari tas, dan ia membayar setengah lagi | Menjamu di tiga sore | Mengantar masakan, dan ada tiga kursi. Memilih menunya tetap pemain |
+| **Cargo boom** | Seorang warga meminta dua barang. Bawa sendiri dari tas, lalu berlayar mengantarnya | Tiga pesanan kecil diantar | Mengumpulkan dan mengangkat, enam sekaligus. Berlayar tetap pemain |
+
+1. **Cara tangan tidak pernah hilang.** Sesudah mesinnya berdiri, hewan tetap boleh diberi makan dari tangan; jatah dua kali makan tiap hewan dihitung bersama.
+2. **Tidak ada hukuman.** Hewan yang tidak diberi makan tetap sehat, tetap memberi hadiahnya kalau dielus, dan tidak sedih. Pakan hanya menambah.
+3. **Tidak ada halaman baru untuk belajar.** Gelembung kecil di atas hewan yang sudah dielus menunjukkan gambar radish, sampai pemain pernah memberi makan sekali.
+4. Rakit jadi dan mode tanpa batas menampilkan semua mesin. Yang sudah terbuka tersimpan; mesin yang sudah terbuka tidak pernah tertutup lagi.
+5. Kalimat Tobi: `You feed them by hand every day. I could build you a trough.`, `You keep reaching over the rail. A net would do it.`, `People keep coming to eat. They could use a table.`, `Two in a bag, four trips. I could build you a boom.`
+
+**Mesinnya sendiri juga tumbuh, dan otomatisnya datang terakhir** *(Ardy, 25 Desember 2026: "Dibuat progresnya tetap seru dan ga instan semuanya langsung terlalu mudah")*. Tiga tingkat, dan tiap tingkat menghapus satu kerepotan yang baru saja dirasakan:
+
+| | Tingkat 1: kecil, diisi tangan | Tingkat 2: penuh, masih diisi tangan | Tingkat 3: tersambung |
+|---|---|---|---|
+| **Trough** | Muat satu | Muat tiga | Menerima dari talang, dan karungnya menggelinding sendiri |
+| **Net** | Muat satu ikan, diangkat dengan mengetuk | Muat tiga, dan bayangannya terlihat jenisnya | Terangkat oleh tuas, ikannya jatuh ke talang |
+| **Long table** | Satu kursi, masakan dari tas | Tiga kursi, dan masakan berbeda dibayar lebih | Menerima dari talang dan dari panci di sampingnya |
+| **Cargo boom** | Muat dua, dari tas | Muat enam, pesanannya lebih besar | Mengambil sendiri dari aliran, hanya yang dipesan |
+| **Harga** | 300 koin, 4 driftwood | 500 koin, 1 good log | 700 koin, 1 good log, 1 copper |
+| **Terbuka sesudah** | Tiga hari dengan tangan | Dipakai di tiga hari | Dipakai di tiga hari, dan Kincir 2 |
+
+Jadi satu mesin paling cepat tersambung penuh sekitar hari kesepuluh sejak pertama kali dicoba, dan sepanjang jalan itu pemain sudah memakainya. **Penjelasan tiap mesin di bawah adalah keadaannya di tingkat 3.** Tobi menawarkan paling banyak satu mesin baru pada satu waktu, dan tetap mengerjakan satu pekerjaan semalam. Tiap tingkat terlihat dari jauh.
+
+**Mesin kedua dari jenis yang sama** boleh dibeli sejak tingkat 2, 900 koin, dan tingkatnya selalu sama dengan yang pertama. Di baris Build keempatnya satu kelompok, `Ways to live`, yang baru muncul saat mesin pertama terbuka.
+
+**Aturan yang berlaku untuk semua:**
+1. Menaruh yang ketiga bukan galat. Kalimatnya: `The raft carries two of these. Which one rests in the shed?` dengan dua gambar untuk diketuk, dan `Neither`.
+2. Yang masuk gudang membawa isinya, seperti di M2.
+3. Tidak ada bonus karena bersebelahan. Barang harus benar-benar sampai: lewat talang, dari panci di sampingnya, atau dari tas.
+4. Satu gelembung kecil menunjukkan apa yang ditunggu, seperti panci di M1.
+
+**N1. Net.** Ditaruh di bawah rakit; tali kelp dan jaring tidak boleh di kolom yang sama. Tiap seperempat hari satu ikan masuk, paling banyak tiga. **Ikannya menurut saat ia masuk:** *bream* (40) saat terang, *eel* (60) sesudah gelap, *ribbon* (55) selama kapal berlayar. Bayangannya terlihat di dalam jaring, jadi pemain tahu isinya sebelum menarik. Tuas mengangkat jaring bersama rantai; ikannya jatuh ke talang di atasnya dan menggelinding seperti barang lain. Tanpa talang di atasnya, ikannya diambil dengan mengetuk jaring. Sekali tarik sehari mendapat tiga; dua kali mendapat empat. Ikan yang kepenuhan lewat begitu saja, tidak ada yang mati atau busuk. **Masakan kelima di panci:** *Fish stew*, potato dan ikan apa pun, laku 170. Kartu: `Something swims in every few hours. What it is depends on the hour.`
+
+**N2. Trough.** Ditaruh di ujung talang, seperti peti. Hasil kebun apa pun masuk, paling banyak tiga: radish, potato, wheat, sunflower, fig. Malamnya hewan yang **dielus hari itu** berjalan ke sana dan makan, paling banyak dua tiap hewan. Paginya tiap yang dimakan menjadi satu karung kompos di samping palung. **Karung itu ikut aturan yang sama:** kalau di sisi lain palung ada talang yang berair, ia menggelinding dan jatuh ke bak lantai bawah pertama yang belum dipupuk; kalau tidak, ia menunggu dan bisa dibawa tangan ke bak mana pun, juga di atas. Bak yang dipupuk tanahnya lebih gelap dengan jerami emas, dan panen berikutnya **dua**. Satu bak satu karung. Tanpa hewan, palungnya diam dan gelembungnya menunjukkan gambar Puffhen. Hadiah hewan yang biasa tidak berkurang. Karung bisa dijual 20. Kartu: `What rolls in feeds the animals you petted. In the morning they leave compost: one more harvest.`
+
+**N3. Long table.** Muat tiga masakan: dari talang, dari panci di sampingnya, atau dari tas. Yang diterima hanya masakan: semua isi buku resep dan custard. Menjelang malam, sesudah lampu menyala, satu warga datang untuk tiap masakan, duduk, makan, dan membayar. **Masakan yang belum ada di meja sore itu dibayar setengah lagi; yang sama dibayar sepersepuluh lagi.** Dengan dua meja, sore itu dihitung bersama. Yang tidak habis tetap di sana sampai besok. Kalau tiga yang duduk makan tiga masakan berbeda, mereka tinggal sebentar dan lampion meja menyala lebih hangat; tidak ada hadiah tersembunyi. Warganya memakai yang sudah ada di mainan (`lab/flow_folk.js`); tidak ada tokoh atau kalimat baru. Hanya teh, sari buah, dan air di mejanya. Kartu: `Every dish seats one guest. A dish nobody else is having pays half as much again.`
+
+**N4. Cargo boom.** Tiang derek dengan jaring muatan. Kartunya menawarkan tiga pesanan; pemain memilih satu, dan gambarnya berkibar di bendera kecil di tiang. Tiap pesanan: enam barang dari satu atau dua jenis, tempatnya, dan bayarannya, **tiga perlima di atas harga biasa** ditambah satu bahan bangunan (kaca, tembaga, atau batu). Paling sedikit dua dari tiga pesanan bisa dibuat rakit ini sekarang; yang ketiga boleh menggoda. Derek hanya mengambil yang dipesan; yang lain berjalan terus. **Jadi ia bisa berdiri di tengah aliran sebagai penyaring.** Kalau penuh, muncul `Sail it to Fernwick`. Kapal berlayar seperempat hari (kincir lebih cepat, seperti `Under way` sekarang), lalu bayarannya datang dan tiga pesanan baru muncul. Pesanan tidak punya batas waktu, dan boleh diganti gratis; isinya kembali ke tas. Dengan dua derek, satu pelayaran mengantar keduanya. Kartu: `Pick an order. The boom takes only what they asked for, and you sail it over.`
+
+#### Rupa kapal
+
+**Tiga tempat di kapal berubah mengikuti dua mesin yang berdiri:** panji di tiang, tenda di atas pintu buritan, dan satu benda di atap. Mesin yang lebih kiri memberi tenda, yang lebih kanan memberi benda di atap, dan panjinya memakai warna keduanya. Dua mesin sejenis: ketiganya dari satu cara hidup. Tanpa mesin khas: kapal seperti sekarang.
+
+| | Panji | Tenda di atas pintu | Di atap |
+|---|---|---|---|
+| **Angler** | Biru laut | Jaring biru dengan pelampung kaca | Rak dayung dan pelampung |
+| **Grower** | Hijau daun | Anyaman jerami | Penunjuk angin berbentuk Puffhen |
+| **Cook** | Merah bata | Kotak-kotak merah dan putih | Cerobong tembaga yang berasap |
+| **Trader** | Kuning rempah | Garis-garis kain layar | Lampu derek dan peti yang diikat |
+
+**Batas dari catatan Ardy:** kapal yang sudah ramai tidak boleh bertambah ramai. Benda di atap **menggantikan** sesuatu di tempat itu, tidak ditumpuk; tidak ada bunga baru; kotak surat, kotak jual, dan pintu tetap terbaca.
+
+#### Urutannya: enam rilis kecil
+
+| Rilis | Isinya | Lulus kalau |
+|---|---|---|
+| **N1** | Serok tangan, lalu Net, tiga ikan, Fish stew, dan batas dua. Rakit jadi: *Angler* | Pemain menarik tuas dua kali sehari tanpa disuruh, sebab bayangan di jaring |
+| **N2** | Rupa kapal **untuk Angler saja**, sebagai satu contoh. Ardy melihat gambarnya dulu | Dari jauh terbaca "nelayan", dan tidak lebih ramai dari sebelumnya |
+| **N3** | Memberi makan dari tangan dan kompos, lalu Trough. Rakit jadi: *Grower*, *Grower and Angler* | Lingkarannya terlihat dalam satu malam, tanpa membaca |
+| **N4** | Menjamu satu tamu, lalu Long table. Rakit jadi: *Cook*, *Cook and Angler*, *Cook and Grower* | Pemain mengganti tanaman supaya masakannya berbeda |
+| **N5** | Pesanan kecil dari tas, lalu Cargo boom. Rakit jadi: *Trader*, dan tiga campurannya | Pemain memilih pesanan menurut rakitnya, atau mengubah rakitnya demi pesanan |
+| **N6** | Rupa kapal untuk tiga lainnya dan semua campuran | Sepuluh gambar kecil, dan orang bisa mencocokkan delapan dengan namanya |
+
+Tiap rilis diperiksa sebelum yang berikutnya. N3 boleh dimulai sambil menunggu Ardy melihat N2.
+
+**Di Menu:** halaman `Ready-made rafts` mendapat kelompok baru di atas, `Ways to live`: empat murni dan enam campuran, tumbuh seiring rilisnya. Tiap kartu: gambar kecil, nama, satu baris. Contoh: `Grower and Cook. The garden feeds the animals and the table.` Sebanyak-banyaknya sepuluh, dan yang belum dibangun tidak ditampilkan.
+
+**Siapa membuat apa:** semua gambar, gerakan, dan halaman oleh Opus. Aliran barang, pesanan, hitungan, dan tes boleh Sonnet. Gerakan hewan makan dan warga duduk: Opus.
+
+#### Yang tidak boleh berubah
+
+1. Yang dilepas akan turun. Tidak ada mesin yang melempar barang ke atas atau ke samping, selain rantai dan jaring yang diangkat tuas.
+2. Rakit tanpa mesin khas tetap lengkap dan tetap menghasilkan sama seperti sekarang.
+3. Tidak ada cara hidup yang mengunci yang lain, dan tidak ada halaman untuk memilih profesi di mainan. Cara hidupmu adalah apa yang berdiri di rakitmu.
+4. Harga jual yang sudah ada, termasuk kedai dan peti pos.
+
+#### Kasus tes, dibuat gagal dulu
+
+| Kode | Keadaan | Yang harus terjadi |
+|---|---|---|
+| N1a | Satu hari penuh, tuas ditarik sekali sesudah gelap | Tiga ikan: dua bream, satu eel; yang keempat tidak dihitung |
+| N1b | Ditarik siang dan malam | Empat ikan, jenisnya menurut saat masuknya |
+| N1c | Berlayar sepanjang hari | Ribbon |
+| N1d | Jaring tanpa talang di atasnya | Ikan tetap di jaring, bisa diketuk; tidak hilang |
+| N1e | Mesin khas ketiga | Pertanyaan muncul; `Neither` tidak mengubah apa pun, koin tetap |
+| N3a | Tiga gandum di palung, dua hewan dielus | Tiga karung paginya |
+| N3b | Sama, satu hewan dielus | Dua karung, satu gandum tersisa |
+| N3c | Karung dengan talang berair di sampingnya, dua bak kosong pupuk | Dua bak pertama dipupuk, karung ketiga ke tempat akhirnya |
+| N3d | Panen dari bak berpupuk, dengan tangan dan dengan tuas | Dua buah, pupuknya habis |
+| N3e | Rakit baru, belum pernah memberi makan | Trough tidak ada di baris; hari ke-100 pun tidak |
+| N3f | Memberi makan dari tangan di tiga hari berbeda, lalu tutup dan buka lagi (tiga kali di satu hari: belum terbuka) | Trough terbuka dan tetap terbuka; koin belum berkurang |
+| N3g | Hewan diberi makan sekali dari tangan, lalu ada tiga gandum di palung | Ia hanya makan satu lagi malam itu |
+| N3h | Tidak pernah diberi makan, dielus tiap hari | Hadiahnya sama seperti sekarang |
+| Nd | Tingkat 1 dan 2 di ujung talang | Barang lewat; tidak ada yang masuk sendiri. Dari tas: masuk |
+| Ne | Naik ke tingkat 2 dan 3 dengan isi di dalamnya | Isinya tetap; ada dua mesin sejenis: keduanya naik |
+| Nf | Tingkat 1 baru dipakai dua hari | Tingkat 2 terlihat dengan `Use it on 1 more day`, tidak bisa dibeli |
+| Nc | N3e dan N3f untuk Net, Long table, dan Cargo boom | Sama |
+| N4a | Tiga masakan berbeda | Tiga tamu, masing-masing 1,5 kali |
+| N4b | Tiga yang sama | 1,5 sekali, 1,1 dua kali |
+| N4c | Radish mentah menggelinding ke meja | Lewat, tidak diterima |
+| N5a | Pesanan potato, yang datang radish dan potato | Hanya potato yang diambil; radish berjalan terus |
+| N5b | Ganti pesanan dengan isi empat | Empat barang di tas, tidak ada yang hilang |
+| N5c | Dua derek penuh, satu pelayaran | Keduanya dibayar, sekali |
+| N5d | Tutup halaman di tengah pelayaran | Dibayar tepat sekali sesudah dibuka |
+| Na | Sepuluh rakit jadi, delapan hari dengan cara `income` | Selisih yang murni paling banyak 20%, campuran terbaik paling banyak 10% di atas yang murni terbaik |
+| Nb | Berganti susunan (M2) dengan semua mesin berisi | Tidak ada yang hilang atau bertambah |
+
+**Na adalah yang paling penting.** `docs/calc/signature.js` baru perkiraan di atas kertas. Kalau rakit sungguhannya berbeda, pembuatnya mengirim angkanya ke pemeriksa, dan pemeriksa yang mengubah harga.
+
+**Tidak termasuk:** rak asap, kapal lain, warga dengan nama dan pesanan pribadi, meja bengkel (kegiatan untuk semua orang, dan menunggu barang rusak ada), tingkat keempat dan seterusnya, dan apa pun di game sungguhan. **Ke game baru dibicarakan sesudah Ardy mencoba mainannya.**
 
 ## Turun ke darat: layar sendiri
 

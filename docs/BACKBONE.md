@@ -2,7 +2,7 @@
 
 Satu rencana utuh, 24 Desember 2026, ditulis atas permintaan Ardy dan dibandingkan langsung dengan Stardew. **Belum ada yang dibangun, dan harga di game belum berubah.** Tidak ada yang dibangun sebelum Ardy bilang mulai.
 
-Tandanya: ✅ sudah ada di game · 🔨 rencana · ❓ menunggu keputusan Ardy. Lembar rilisnya di [PLAN.md](PLAN.md), "2b2". Hitungannya: `node docs/calc/backbone.js`. Isi musim pertama, enam cara hidup, dan impian pemain ada di [VARIETY.md](VARIETY.md).
+Tandanya: ✅ sudah ada di game · 🔨 rencana · ❓ menunggu keputusan Ardy. Lembar rilisnya di [PLAN.md](PLAN.md), "2b2". Hitungannya: `node docs/calc/backbone.js`. Isi musim pertama, empat cara hidup, dan impian pemain ada di [VARIETY.md](VARIETY.md).
 
 ## 1. Intinya dalam satu menit
 

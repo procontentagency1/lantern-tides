@@ -264,10 +264,37 @@
         left: 74px;
         right: auto;
       }
+      /* over the sea, where they cover nothing of the raft; while a line is read they make way */
+      .play #zoom {
+        top: auto;
+        right: auto;
+        left: 138px;
+        bottom: 18px;
+        display: flex;
+        flex-direction: row-reverse;
+      }
+      .play #zoom button {
+        width: 42px;
+        height: 42px;
+      }
+      .play.noting #zoom {
+        visibility: hidden;
+      }
       .play #note {
         left: 136px;
         right: 200px;
         bottom: 14px;
+      }
+      .inhold #note {
+        bottom: 70px;
+      }
+      /* there the lever stands where they were; two fingers still zoom */
+      .inhold #zoom {
+        display: none;
+      }
+      .inhold #lever {
+        padding: 0 9px;
+        font-size: 14px;
       }
       .play .pan {
         opacity: 0.85;
@@ -389,6 +416,15 @@
         }
         .play #cup .bar {
           width: 28px;
+        }
+        .play .pan {
+          width: 46px;
+        }
+        .play #right {
+          left: 62px;
+        }
+        .play #zoom {
+          left: 116px;
         }
         .play .disc {
           width: 46px;

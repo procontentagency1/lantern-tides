@@ -17,7 +17,7 @@ Each subject has one home. If two documents disagree, the owner below wins and y
 | Sheets of finished releases, 1a to 1c, as they were | `docs/ARCHIVE.md` (Indonesian) | Never, except when another finished sheet moves there |
 | How the game should be: systems, people, story, numbers | `docs/DESIGN.md` (Indonesian, long: read only your section) | Ardy decides something |
 | The backbone: materials, tools, places, hints, what opens what, beside Stardew | `docs/BACKBONE.md` (Indonesian), numbers from `docs/calc/backbone.js` | Ardy decides something, or a loop is built |
-| A full first season, the six ways to live, the player's own goals, a second voyage | `docs/VARIETY.md` (Indonesian), numbers from `docs/calc/styles.js` | Ardy decides something, or a step is built |
+| A full first season, the four ways to live, the player's own goals, a second voyage | `docs/VARIETY.md` (Indonesian), numbers from `docs/calc/styles.js` | Ardy decides something, or a step is built |
 | The floating field: neighbours, levels, places on the raft, arranging and decorating it | `docs/FIELD.md` (Indonesian), numbers from `docs/calc/field.js` | Ardy decides something, or a part is built |
 | Building freely: garden, animals, machines, home, boat, the Build screen | `docs/BUILD.md` (Indonesian), numbers from `docs/calc/build.js` and `docs/calc/flow.js` | Ardy decides something, or a part is built |
 | The ten buildings, their five levels, rooms of one's own, how large home can grow | `docs/BUILDINGS.md` (Indonesian), numbers from `docs/calc/buildings.js` and `docs/calc/economy.js` | Ardy decides something, or a level is built |
@@ -95,6 +95,8 @@ A static page: plain JavaScript on a canvas, no build step, no dependencies in t
 | `fish.js` | `FISH`: the nine fish, shadows, one cast from throw to catch, the fish book |
 | `deep-art.js`, `deep.js` | `DEEP`: a trial, only in the sandbox: fishing with the water below in sight (2a+f) |
 | `porch.js` | `PORCH`: how the mailbox and the chest at the stern look and move: flag, little door, lid, goods |
+| `post.js` | `POST`: the page of the mailbox, how it looks: what is to do, and every letter by its sender |
+| `postbag.js` | `POSTBAG`: the words of every letter, which of them have been opened, and what “To do” says |
 | `raft.js` | `RAFT`: Wren's raft behind the stern, the wreck, its field; `tail()`, `deckAt(x)` |
 | `hen.js` | `HEN`: the coop, the Puffhen, her hidden egg, the churn |
 | `shell.js` | `SHELLS`: Shell Islet, its tide, the pool, the castle |

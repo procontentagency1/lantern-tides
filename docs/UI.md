@@ -142,6 +142,10 @@ node tests/ui.js flat bag shop   only some screens
 
 The sheets are `tests/out/ui_<device>.png`. Look at all three after any change here.
 
+## The mailbox
+
+`js/post.js`. Two leaves: "To do" says what can be done now, "Letters" keeps every opened letter. A letter that waits opens alone, before any leaf. A sender is known by the stamp, not by reading: a picture on a colour, or the face of somebody in town. The round buttons over the list choose one sender; with a single sender they are not there. On a phone on its side the list and the letter scroll each by itself, so a touch far down the list shows its letter at once. In "To do" nothing is ticked off by hand; green and "Ready" mean that it is in the bag. Sheet: `docs/PLAN.md`, "A7".
+
 ## Not decided yet
 
 - The belt with eight places (release 1b) has to fit these rules: small, at the bottom, and away when nothing in it can be used.
