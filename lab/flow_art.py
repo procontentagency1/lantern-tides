@@ -29,6 +29,7 @@ def pic(n, x0, y0, x1, y1, seed=1, colour=1.2):
 
 
 ring = lambda r, q: oval(0, 0, r, r) + oval(0, 0, q, q)
+ring_ = lambda x, y, r, h: oval(x, y, r, h) + oval(x, y, r * 0.42, h * 0.5)
 nail = lambda L, x, y, r=1.1: L.shape(oval(x, y, r, r), 'iron', 0.6, form='dome', line=0.25)
 
 
@@ -348,6 +349,7 @@ for n, m, v, bits in (
     ('soup', 'orange', 0.6, ((13, -34.4, 'radish'), (20, -33, 'leaf_green'), (27, -34.6, 'radish'), (33, -33.6, 'leaf_green'))),
     ('chowder', 'cream', 0.74, ((13, -34, 'potato'), (20, -33, 'linen'), (26, -34.6, 'potato'), (33, -33.6, 'leaf_green'))),
     ('golden', 'yellow', 0.6, ((12, -34.2, 'potato'), (18, -33.4, 'yellow'), (24, -34.8, 'potato'), (29.6, -33.4, 'yellow'), (35, -34, 'leaf_green'))),
+    ('stew', 'gold', 0.6, ((14, -34, 'yellow'), (20, -33.4, 'leaf_green'), (26, -34, 'steel'), (32, -33.6, 'yellow'))),
     ('pancakes', 'linen', 0.72, ((15, -34, 'oak_light'), (24, -33.4, 'oak_light'), (32, -34.2, 'oak_light'))),
 ):
 
@@ -359,6 +361,103 @@ for n, m, v, bits in (
             w = 4 if n == 'pancakes' else 2.8
             L.shape(oval(x, y, w, 1.5), q, 0.64, form='dome', line=0.35, clip=k)
             L.shape(oval(x - 0.6, y - 0.6, w * 0.4, 0.4), 'cloud', 0.96, line=0, a=0.7, clip=k)
+
+
+# ---------- the net (N1): a rope rim and a bag of meshes. Its back lies behind the fish, its front before them ----------
+def meshes(L, w, h, v, a, n, width=0.85, rim=0):
+    """knotted cord crossing on the slant. The lattice is drawn on the bag itself, so it narrows and sags as the bag does"""
+
+    def at(u, t):
+        return u * w * (1 - 0.46 * t**2.4), t * h * (0.99 - 0.1 * u * u)
+
+    lines = []
+    for s in (1, -1):
+        for i in range(-2 * n, 2 * n + 1):
+            P = [at(u, t) for t in np.linspace(0, 1, 40) for u in [(i + 0.5) / n + s * t * h / w * 0.8] if abs(u) <= 0.99 and t * h > rim * (1 - u * u)]
+            if len(P) > 1:
+                lines.append('M' + 'L'.join(f'{x:.2f} {y:.2f}' for x, y in P))
+    for q in lines:
+        L.stroke(q, 'walnut', 0.16, width + 0.9, a * 0.5, False)
+    for q in lines:
+        L.stroke(q, 'rope', v, width, a, False)
+
+
+def cord(L, d, v, width):
+    L.stroke(d, 'walnut', 0.12, width + 1.5, 1, False)
+    L.stroke(d, 'rope', v, width, 1, False)
+
+
+def bag(w, h):
+    """the outline of the bag: the rim at y = 0, its deepest point in the middle"""
+    return f'M{-w} 0Q{-w * 0.98:.1f} {h * 0.62:.1f} {-w * 0.56:.1f} {h * 0.9:.1f}Q0 {h * 1.1:.1f} {w * 0.56:.1f} {h * 0.9:.1f}Q{w * 0.98:.1f} {h * 0.62:.1f} {w} 0Z'
+
+
+def net_back(L, w, h):
+    d = bag(w, h)
+    L.shape(d, 'blue', 0.2, line=0, a=0.34, grain=0, texture=0)
+    meshes(L, w, h, 0.3, 0.55, round(w / 12))
+    cord(L, f'M{-w} 0Q0 -7 {w} 0', 0.4, 2.2)
+
+
+def net_front(L, w, h, lines):
+    d = bag(w, h)
+    meshes(L, w, h, 0.8, 0.95, round(w / 12), 1.1, 4.5)
+    cord(L, d[:-1], 0.62, 1.7)
+    for x in lines:
+        cord(L, f'M{x} 4L{x * 0.94:.1f} -20', 0.56, 1.8)
+    cord(L, f'M{-w} 0Q0 9 {w} 0', 0.72, 3)
+    for i in range(int(w / 6)):
+        x = -w + 5 + i * 12
+        if x < w - 2:
+            y = 4.4 * (1 - (x / w) ** 2)
+            L.stroke(f'M{x - 1.6:.1f} {y - 2:.1f}L{x + 1.6:.1f} {y + 2:.1f}', 'walnut', 0.36, 1, 0.9, False)
+
+
+def glass_float(L, x, y, r=5.4):
+    b = oval(x, y, r, r)
+    L.shape(b, 'gem', 0.62, form='dome', line=0.7)
+    L.stroke(f'M{x - r} {y}Q{x} {y + 3} {x + r} {y}M{x} {y - r}Q{x + 2.6} {y} {x} {y + r}', 'rope', 0.6, 0.9, 1, False)
+    plump(L, b, x, y, r)
+
+
+@pic('net1_back', -28, -24, 28, 50, 91)
+def _(L):
+    net_back(L, 23, 40)
+
+
+@pic('net1_front', -28, -24, 28, 50, 92)
+def _(L):
+    net_front(L, 23, 40, (-20, 20))
+    L.shape(oval(0, 42.4, 3.4, 3), 'iron', 0.5, form='dome', line=0.6)
+
+
+@pic('net2_back', -70, -24, 70, 62, 93)
+def _(L):
+    net_back(L, 63, 52)
+
+
+@pic('net2_front', -70, -24, 70, 62, 94)
+def _(L):
+    net_front(L, 63, 52, (-58, 0, 58))
+    for x, y in ((-30, 50.6), (0, 54), (30, 50.6)):
+        L.shape(oval(x, y, 3.4, 3), 'iron', 0.5, form='dome', line=0.6)
+    for x in (-58, 58):
+        glass_float(L, x * 0.97, -9)
+
+
+@pic('net3_front', -70, -24, 70, 62, 95)
+def _(L):
+    """the third level hangs in an iron hoop from two chains, so that the lever can lift it"""
+    net_front(L, 63, 52, ())
+    L.shape('M-66 -2Q0 10 66 -2L66 2Q0 15 -66 2Z', 'brass', 0.6, form='roll', line=0.75)
+    for x in (-30, 0, 30):
+        L.shape(rect(x - 3.4, 3 - abs(x) / 30, 6.8, 7), 'iron', 0.5, form='roll', line=0.5)
+        L.shape(oval(x, 54 - abs(x) * 0.11, 3.4, 3), 'iron', 0.5, form='dome', line=0.6)
+    for x in (-58, 58):
+        for i in range(5):
+            L.shape(ring_(x * 0.98, -21 + i * 4.8, 2.5, 3.2), 'iron', 0.5 + 0.12 * (i % 2), form='dome', line=0.5)
+    for x in (-34, 34):
+        glass_float(L, x, -7, 5)
 
 
 # ---------- the two dishes that only the toy has ----------
@@ -1001,6 +1100,21 @@ def _(L):
         plank(L, x, 8, 2.6, 16, 'oak', 0.44, line=0.5)
     plank(L, 19, 24, 220, 5.4, 'oak_light', 0.66, line=0.8)
     L.shape('M20 24.6H238V26.4H20Z', 'walnut', 0.2, line=0)
+
+
+@dish('stew')
+def _(L):
+    """a deep blue bowl: broth, potato, and a tail of fish over the rim"""
+    L.shade(oval(0, 13.6, 12, 1.5), 1, 0.4)
+    L.shape('M3 -4Q4 -11 9 -15L14.600 -14.600L12.600 -10.600L14.600 -6.600L9.600 -7Q8 -4 8 -1Z', 'steel', 0.66, form='dome', line=0.6)
+    L.stroke('M10 -12L12.800 -13M9.600 -9.600L12.600 -8.600', 'blue', 0.34, 0.7, 0.8, False)
+    L.shape(hewn('M-14.600 0L-12 7L-6.600 13.200H6.600L12 7L14.600 0Z', 0.1, 0.27), 'blue', 0.46, form='roll', line=0.5)
+    L.shape(oval(0, 0, 14.6, 5), 'blue', 0.62, line=0.5, form='dome')
+    L.shape(oval(0, 0.2, 12, 3.8), 'gold', 0.66, line=0.4)
+    for x, y in ((-6.6, -0.6), (-0.8, 1), (4.6, -0.4)):
+        L.shape(oval(x, y, 3.2, 1.9), 'yellow', 0.86, form='dome', line=0.4)
+    for x, y in ((-3.6, -1.8), (2, -1.6), (7.8, 1), (-9, 1)):
+        L.shape(oval(x, y, 1.4, 0.7), 'leaf_green', 0.5, line=0.25)
 
 
 @pic('chute', -14, -6, 30, 104, 72)

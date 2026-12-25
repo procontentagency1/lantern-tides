@@ -244,7 +244,7 @@ const FLOW = (() => {
       const K = KINDS[k];
       if (K.house && W.house < K.house && !W.open) return K.house === 1 ? 'It comes with the coop.' : `First the ${HOUSE[K.house].who.toLowerCase()}: upgrade the animal house.`;
       if (K.level && W.level < K.level) return K.level === 1 ? 'Build the water wheel first: tap Upgrade.' : `This needs the water wheel at level ${K.level}.`;
-      if (K.craft && !W.open && craft(k).lvl < 2) return craft(k).lvl ? 'A second one comes with level 2.' : 'Tobi builds the first one.';
+      if (K.craft && !W.open && !W.guest && craft(k).lvl < 2) return craft(k).lvl ? 'A second one comes with level 2.' : 'Tobi builds the first one.';
       if (K.part && !W.parts[K.part]) return 'Buy this part of the Great Wheel first: tap Upgrade.';
       return '';
     }
@@ -619,13 +619,14 @@ const FLOW = (() => {
     function cook(p) {
       const part = q => (q === 'fish' ? FISH : [q]).find(f => p.has[f] > 0); // of the fish the cheapest first
       for (let dish; (dish = DISHES.find(d => d.of.every(part))); ) {
-        const k = dish.k;
-        dish.of.forEach(q => p.has[part(q)]--);
+        const k = dish.k,
+          used = dish.of.map(part);
+        used.forEach(q => p.has[q]--);
         W.stats[k] = (W.stats[k] || 0) + 1;
         const beside = besidePot(p, k),
           low = inHold(p.c),
           row = low ? 'h0' : 'f0',
-          flight = { e: 'fly', k, path: [{ c: p.c, row }, { c: beside ? beside.c : low ? SHELF : p.c, row }], cooked: true, pot: p.id };
+          flight = { e: 'fly', k, path: [{ c: p.c, row }, { c: beside ? beside.c : low ? SHELF : p.c, row }], cooked: true, pot: p.id, used };
         p.dish = k;
         count1(VALUE[k]);
         if (!W.dishes[k] && !W.guest && !W.stage) ((W.dishes[k] = true), (flight.fresh = true));
@@ -851,7 +852,7 @@ const FLOW = (() => {
         for (const g of t.inside.splice(0)) {
           n++;
           const res = roll(g.k, g.v, c, F);
-          deliver(res, { e: 'fly', k: g.k, path: [{ c: t.c + 1, row: 'u' }, { c, row: 'g0' }, ...res.path] });
+          deliver(res, { e: 'fly', k: g.k, net: t.id, path: [{ c: t.c + 1, row: 'u' }, { c, row: 'g0' }, ...res.path] });
         }
         practice('net', 'used');
       }
@@ -1136,7 +1137,7 @@ const FLOW = (() => {
       if (!CRAFT[k]) return early(k, l);
       const q = craft(k),
         left = PRACTICE - q.used.length;
-      if (W.open) return '';
+      if (W.open || W.guest) return '';
       if (l.to === 1) return q.open ? '' : 'First by hand, on three different days.';
       if (left > 0) return `Use it on ${left} more day${left > 1 ? 's' : ''}.`;
       return l.wheel > W.level ? `This needs the water wheel at level ${l.wheel}.` : '';
@@ -1433,7 +1434,7 @@ const FLOW = (() => {
   // prettier-ignore
   const RAFTS = [
     {
-      id: 'angler', when: 'Ways', n: 'Angler', day: 50, level: 3, house: 0,
+      id: 'angler', when: 'Ways', n: 'Angler', day: 50, level: 3, house: 0, x: 7,
       line: 'Two nets under the raft. The hour decides what swims in.',
       steps: ['Look into the nets: bream by day, eel after dark, ribbon fish while you sail. A full net lets the next one swim by.', 'Pull the lever at noon and once more after dark. The fish drop into the gutter and roll to the pot.', 'A potato and any fish become a stew. What the pot does not want ends in the crate.'],
       list: [
