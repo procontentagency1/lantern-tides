@@ -467,6 +467,45 @@
     });
     c.restore();
   }
+  /* a pot that has one half of a dish: what is there, a plus, and what may join it, in broken lines */
+  function lacking(x, y, has, lacks, z = 1) {
+    if (over) return over.push(() => lacking(x, y, has, lacks, z));
+    const w = 32 + lacks.length * 21 + (lacks.length - 1) * 5;
+    c.save();
+    c.translate(x, y + hover_(x));
+    c.scale(z, z);
+    disc(3, 13.4, 2.6, '#fffaf0', 1);
+    disc(5.6, 18, 1.5, '#fffaf0', 0.9);
+    c.beginPath();
+    c.roundRect(-w / 2, -11, w, 22, 11);
+    c.fillStyle = '#fffaf0';
+    c.fill();
+    c.strokeStyle = INK;
+    c.lineWidth = 1.4;
+    c.stroke();
+    let q = -w / 2 + 11;
+    icon(has, q, 0, 16);
+    c.lineCap = 'round';
+    line(q + 10, 0, q + 16, 0, INK, 1.8);
+    line(q + 13, -3, q + 13, 3, INK, 1.8);
+    q += 27;
+    lacks.forEach((k, i) => {
+      if (i) (line(q - 11.4, 5, q - 7.6, -5, INK, 1.5), (q += 3));
+      c.setLineDash([3, 2.6]);
+      c.beginPath();
+      c.arc(q, 0, 8.6, 0, TAU);
+      c.strokeStyle = '#b5662c';
+      c.lineWidth = 1.5;
+      c.stroke();
+      c.setLineDash([]);
+      c.globalAlpha = 0.72;
+      icon(k, q, 0, 13);
+      c.globalAlpha = 1;
+      q += 23;
+    });
+    c.lineCap = 'butt';
+    c.restore();
+  }
   /* part: how far it is, 0 to 1; without it nobody knows, and the ring only runs */
   function works_(x, y, k, part, z = 1) {
     if (over) return over.push(() => works_(x, y, k, part, z));
@@ -523,34 +562,48 @@
     if (ok(pictures.crate)) c.drawImage(pictures.crate, x + 1 - b * 1.5, y - 34 + b * 3, CW - 2 + b * 3, 34.5 - b * 3);
     badge(n, x + CW - 6, y - 34);
   }
-  function steam(x, y, n = 3) {
+  function steam(x, y, n = 3, col = '255,255,255') {
     if (calm) return;
     for (let i = 0; i < n; i++) {
       const t = (now * 0.42 + i / n) % 1;
-      disc(x + Math.sin(now * 1.4 + i * 2 + t * 3) * 4 + (i - 1) * 5, y - t * 26, 2 + t * 5, `rgba(255,255,255,${0.42 * Math.sin(t * Math.PI)})`);
+      disc(x + Math.sin(now * 1.4 + i * 2 + t * 3) * 4 + (i - 1) * 5, y - t * 26, 2 + t * 5, `rgba(${col},${0.46 * Math.sin(t * Math.PI)})`);
     }
   }
+  const DISH = Object.fromEntries(FLOW.DISHES.map(d => [d.k, d]));
   const COOKS = 0.8; // seconds a pot is seen cooking
+  const STEAM = { soup: '255,226,196', chowder: '255,250,232', golden: '255,238,170', pancakes: '246,226,196' };
   function pot(t, x, y, n) {
     const b = jolt(t),
-      hot = n > 0 || Object.values(t.has || {}).some(Boolean);
+      /* what is on its way does not count yet; what cooks right now shows its ring */
+      pan = flights.filter(f => f.pot === t.id && f.wait > 0),
+      fire = pan.find(f => f.after.every(q => q.done)),
+      has = {},
+      up = below(t) ? RAIL - 8 : y - 50,
+      z = below(t) ? 0.82 : 1;
+    for (const q of K.pot.of) has[q] = (t.has?.[q] || 0) + pan.filter(f => DISH[f.k].of.includes(q)).length - flights.filter(f => f.into === t.id && f.last === q).length;
+    const inIt = (t.came || Object.keys(has)).filter(q => has[q] > 0).slice(-3),
+      dish = fire?.k || (n || !inIt.length ? t.dish : null);
     glow(x + 22, y - 5, 17 + (calm ? 0 : Math.sin(now * 11) * 2 + Math.sin(now * 17) * 1.4), '255,150,50', 0.55);
     c.save();
     c.translate(x + 23, y);
     c.scale(1 + b * 0.05, 1 - b * 0.08);
-    art('pot_' + t.k, -23, 0);
+    art('pot', -23, 0);
+    if (dish) art('in_' + dish, -23, 0);
+    else if (inIt.length) {
+      /* what waits looks out over the rim */
+      c.beginPath();
+      c.rect(-18, -60, 36, 27.4);
+      c.clip();
+      inIt.forEach((q, i) => icon(q, (i - (inIt.length - 1) / 2) * 11, -35 + (i % 2) + (calm ? 0 : Math.sin(now * 2 + i * 2) * 0.7), 14, [-0.2, 0.25, 0.1][i]));
+    }
     c.restore();
-    icon(t.k, x + CW / 2, y - 23, 14);
-    if (hot) steam(x + 23, y - 38);
-    /* what is on its way does not count yet; what cooks right now shows its ring */
-    const pan = flights.filter(f => f.pot === t.id && f.wait > 0),
-      fire = pan.find(f => f.after.every(q => q.done)),
-      has = q => (t.has?.[q] || 0) + pan.length - flights.filter(f => f.into === t.id && f.last === q).length > 0,
-      up = below(t) ? RAIL - 8 : y - 50,
-      z = below(t) ? 0.82 : 1;
-    if (fire) works_(x + 23, up, t.k, 1 - fire.wait / COOKS, z * 1.1);
-    else wants(x + (n ? 14 : 23), up, K[t.k].of.map(q => [q, has(q)]), z);
-    if (n) ready_(x + 42, y - 36, t.k, n, 0.86);
+    if (dish || inIt.length) steam(x + 23, y - 38, 3, STEAM[dish]);
+    if (fire) works_(x + 23, up, fire.k, 1 - fire.wait / COOKS, z * 1.1);
+    else {
+      const w = W.waits({ has, came: t.came });
+      if (w) lacking(x + (n ? 12 : 23), up, w.has, w.lacks, z);
+    }
+    if (n) ready_(x + 42, y - 36, t.last || t.dish, n, 0.86);
   }
   const SIGN = { garden: 'radish', animals: 'egg', sea: 'kelp', kitchen: 'soup' };
   /* the post crates grow a tier with every part of the Great Wheel; the signs light up for what is inside */
@@ -1207,7 +1260,7 @@
     ['Farm', ['coop', 'churn', 'jar', 'soap', 'loom']],
     ['Water', ['boards', 'tank', 'gutter']],
     ['Below', ['kelp', 'clam', 'chain']],
-    ['Town', ['stall', 'hut', 'soup', 'chowder']],
+    ['Town', ['stall', 'hut', 'pot']],
     ['Machines', ['mill', 'presser', 'post']],
   ];
   /* a piece for a card or for a shadow, its left top near 0, 0 in a square of CW */
@@ -1223,7 +1276,7 @@
     else if (k === 'tank') small(0.52, -1, 49, () => barrel(t, 0, 0, 0));
     else if (k === 'gutter') small(1, 0, 24, () => (span('gut_back', 0, 0, false, false), (c.fillStyle = '#58bdea'), c.fillRect(2, -3.4, 42, 5), span('gut_front', 0, 0, false, false)));
     else if (k === 'crate') crateBox(t, 0, 42, 0);
-    else if (k === 'soup' || k === 'chowder') small(0.82, 4, 47, () => (art('pot_' + k, 0, 0), icon(k, 23, -23, 14)));
+    else if (k === 'pot') small(0.82, 4, 47, () => art('pot', 0, 0));
     else if (k === 'kelp' || k === 'clam') small(k === 'kelp' ? 0.62 : 0.74, k === 'kelp' ? 9 : 6, 2, () => rope(t, 0, 2));
     else if (k === 'chain') for (const q of [6, 24, 42]) (line(23, q - 18, 23, q - 6, '#5a5563', 2.4), art('bucket', 23, q, { z: 1.1 }));
     else if (k === 'tree') small(0.32, 23, 49, () => (art('tree', 0, -20, { z: 0.86 }), art('tub', 0, 0)));
@@ -1263,8 +1316,7 @@
     kelp: 'It hangs under the raft.',
     clam: 'It hangs under the raft.',
     crate: 'Set it where a gutter ends. What rolls off lands inside.',
-    soup: 'Set it where a gutter ends. It wants radish and kelp.',
-    chowder: 'Set it where a gutter ends. It wants potato and clam.',
+    pot: 'Set it where a gutter ends. What falls in decides the dish.',
     jar: 'Set it where a gutter ends. Radish, potato, and fig become jam overnight.',
     stall: 'Set it where a gutter ends. People come by and buy.',
     post: 'Set it where a gutter ends. The boat takes full crates in the morning.',
@@ -1495,7 +1547,7 @@
     for (const e of list) {
       if (e.e === 'fly') {
         const pts = track(e.path);
-        flights.push({ pts, k: e.cooked ? e.k : e.path.find(p => p.k)?.k === e.k ? e.k : e.k, i: 0, wait: e.cooked ? COOKS : n++ * Math.min(0.14, 5 / many), pot: e.pot, last: e.path.findLast(p => p.k)?.k || e.k, after: e.cooked ? flights.filter(f => f.into === e.pot || f.pot === e.pot) : [], x: pts[0].at[0], y: pts[0].at[1], v: 0, into: e.into, sold: e.sold, from: e.cooked ? '' : e.path[0].row + e.path[0].c });
+        flights.push({ pts, k: e.cooked ? e.k : e.path.find(p => p.k)?.k === e.k ? e.k : e.k, i: 0, fresh: e.fresh, wait: e.cooked ? COOKS : n++ * Math.min(0.14, 5 / many), pot: e.pot, last: e.path.findLast(p => p.k)?.k || e.k, after: e.cooked ? flights.filter(f => f.into === e.pot || f.pot === e.pot) : [], x: pts[0].at[0], y: pts[0].at[1], v: 0, into: e.into, sold: e.sold, from: e.cooked ? '' : e.path[0].row + e.path[0].c });
       } else if (e.e === 'customer') {
         visitor = { at: now, who: 1 + (guest++ % 4), x: (e.c + 1) * CW, k: e.k };
         setTimeout(() => (words.push({ s: '+' + e.v + (e.liked ? ' ♥' : ''), k: e.k, x: (e.c + 1) * CW, y: BASE[0] - 84, t: 1.4 }), coin()), 1300);
@@ -1560,7 +1612,10 @@
     for (const f of flights) {
       if (f.wait > 0) {
         if (!f.after.every(q => q.done)) continue; // a pot waits for what is still rolling
-        if ((f.wait -= dt) <= 0 && f.pot) tone(pitch(9), 0.3, 0.05);
+        if ((f.wait -= dt) <= 0 && f.pot) {
+          tone(pitch(9), 0.3, 0.05);
+          if (f.fresh && !trial) (note(`New dish: ${called(f.k)}`), SOUND.play('goal', { vol: 0.5 }));
+        }
         continue;
       }
       const to = f.pts[f.i + 1];
@@ -2074,7 +2129,7 @@
     else if (t.k === 'tank') barrel(t, x, y, ready);
     else if (t.k === 'gutter') trough(x, GUT[t.s], F.fed.get(t.s + ',' + t.c), t.s, !!W.at('lane', t.c - 1, t.s), !!W.at('lane', t.c + 1, t.s), t.c);
     else if (t.k === 'crate') crateBox(t, x, y, Math.max(0, t.n - flying(t.id)), t.last);
-    else if (t.k === 'soup' || t.k === 'chowder') pot(t, x, y, Math.max(0, t.n - flying(t.id)));
+    else if (t.k === 'pot') pot(t, x, y, Math.max(0, t.n - flying(t.id)));
     else if (t.k === 'post') postBox(t, x, y);
     else if (t.k === 'tree') tree(t, x, y);
     else if (t.k === 'coop') coopBox(t, x, y);
@@ -2088,7 +2143,7 @@
       machine(t, x, GUT[0]);
     }
   }
-  const ORDER = ['tree', 'boards', 'hut', 'coop', 'post', 'stall', 'churn', 'jar', 'soap', 'loom', 'bed', 'tank', 'crate', 'soup', 'chowder', 'gutter', 'mill', 'presser', 'kelp', 'clam', 'chain'];
+  const ORDER = ['tree', 'boards', 'hut', 'coop', 'post', 'stall', 'churn', 'jar', 'soap', 'loom', 'bed', 'tank', 'crate', 'pot', 'gutter', 'mill', 'presser', 'kelp', 'clam', 'chain'];
   const rank = t => ORDER.indexOf(K[t.k].bed ? 'bed' : t.k);
   const signs = () => {
     const L = over || [];
@@ -2364,7 +2419,7 @@
   }
 
   /* ---------- the hero (flow-play.js), and what happens when his hand has met a thing ---------- */
-  const NAMES = { egg: 'Egg', milk: 'Milk', slime: 'Slime', wool: 'Wool', custard: 'Custard', butter: 'Butter', soap: 'Soap', cloth: 'Cloth', jam: 'Jam', flour: 'Flour', oil: 'Oil', juice: 'Juice', fig: 'Fig', kelp: 'Kelp', clam: 'Clam', soup: 'Soup' },
+  const NAMES = { egg: 'Egg', milk: 'Milk', slime: 'Slime', wool: 'Wool', custard: 'Custard', butter: 'Butter', soap: 'Soap', cloth: 'Cloth', jam: 'Jam', flour: 'Flour', oil: 'Oil', juice: 'Juice', fig: 'Fig', kelp: 'Kelp', clam: 'Clam', ...Object.fromEntries(FLOW.DISHES.map(d => [d.k, d.n])) },
     called = k => NAMES[k] || K[k]?.n || k;
   const he = PLAY({
     W,
@@ -2572,6 +2627,7 @@
           if (r?.posted) (SOUND.play('wood'), note(r.posted === 'post' ? 'Into the post crates.' : 'Onto the stall.'));
           if (t.n !== was) return tray();
         }
+        if (t.k === 'pot') return panel('pot:' + t.id);
         const n = W.give(t);
         hear();
         if (n) {
@@ -2591,7 +2647,7 @@
                 soap: 'Slime from the snail goes in.',
                 loom: 'Wool from the rabbit goes in.',
                 post: `${t.inside?.length || 0} inside. Full crates of four leave in the morning; a lit sign pays more.`,
-              }[t.k] || `Waiting for ${(K[t.k].of || []).filter(q => !t.has[q]).join(' and ')}. A gutter brings it, or your bag.`,
+              }[t.k],
         );
       },
       below(t) ? { move: 'heave', y: BASE[0] + 2, gap: 17 } : { y: BASE[s] - 30 },
@@ -2742,6 +2798,17 @@
         <h3>In your bag: tap to put in</h3>${any ? goods(W.bag, 'put', (k, q) => fmt(q.v) + ' coins') : '<p>Your bag is empty.</p>'}
         ${v ? `<h3>In the chest: tap to take out</h3>${goods(W.chest, 'back', (k, q) => fmt(q.v) + ' coins')}` : ''}
         <div class="row">${any ? btn('all', 'Put everything in', 'class="go"') : ''}${btn('close', 'Back')}</div>`;
+    } else if (name.startsWith('pot:')) {
+      const t = byId(+name.slice(4)),
+        w = W.waits(t),
+        fits = Object.keys(W.bag).filter(k => K.pot.of.includes(k) && (t.has[k] || 0) < 3),
+        a = k => ({ radish: 'a radish', potato: 'a potato', clam: 'a clam', egg: 'an egg' })[k] || k,
+        img = k => `<canvas width="66" height="66" data-icon="${k}"></canvas>`;
+      el.innerHTML = `<h2>${K.pot.n}</h2><p>${w ? `It has ${a(w.has)}. Now it waits for ${w.lacks.map(a).join(' or ')}.` : 'Two things that go together become a dish.'}</p>
+        ${w ? `<div class="inpot">${Object.entries(t.has).filter(q => q[1]).map(([k, n]) => `<span>${img(k)}× ${n}</span>`).join('')}</div>` : ''}
+        ${w || fits.length ? `<div class="row">${w ? btn('takeout:' + t.id, 'Take it out') : ''}${fits.length ? btn('putin:' + t.id, `Put in from the bag: ${fits.map(k => called(k).toLowerCase()).join(', ')}`, 'class="go"') : ''}</div>` : ''}
+        <ul class="book">${[...FLOW.DISHES].reverse().map(d => (W.dishes[d.k] ? `<li>${img(d.k)}<span><b>${d.n}</b><small>${d.of.map(k => called(k)).join(' + ')}</small></span></li>` : `<li class="dim"><i>?</i><span><b>Something with ${called(d.hint).toLowerCase()}</b><small>Not cooked yet</small></span></li>`)).join('')}</ul>
+        <div class="row">${btn('close', 'Back')}</div>`; // prettier-ignore
     } else if (name === 'day')
       el.innerHTML = `<h2>Day ${W.day}${pace === 'fast' ? '' : ', ' + clockText()}</h2><p>${pace === 'fast' ? 'Days pass by themselves, to watch the raft at work. Beds are sown by themselves too.' : 'The day ends at two in the night. Better be in bed before that.'}</p>
         <div class="row">${btn('sleep', 'Go to bed now', 'class="go"')}${btn('close', 'Back')}</div>
@@ -2776,6 +2843,14 @@
       const n = W.eat(arg);
       if (n) ((SOUND.play('pot'), 0), words.push({ s: '+' + n, x: he.me.x, y: he.me.y - 84, t: 1.2, size: 16 }));
       else note('Not hungry now.');
+    } else if (what === 'takeout') {
+      const n = W.takeOut(byId(+arg));
+      if (n) (SOUND.play('pick'), note(`${n} back in your bag.`));
+    } else if (what === 'putin') {
+      if (W.give(byId(+arg))) SOUND.play('wood');
+      hear();
+      bump[arg] = now;
+      panel(null); // to see it cook
     } else if (what === 'put') (W.stow(arg), sale());
     else if (what === 'back') W.unstow(arg);
     else if (what === 'all') (Object.keys(W.bag).forEach(W.stow), sale());
@@ -3382,7 +3457,7 @@
     if (t) return;
     if (p.x > WORLD && p.y > Y.deck && FLOW.HOLD_IS_OPEN && !W.stage) {
       const q = clamp(Math.floor(p.x / CW), ...FLOW.HOLD),
-        may = ['soup', 'chowder', 'jar'].filter(k => !W.why(k, q, 0));
+        may = ['pot', 'jar'].filter(k => !W.why(k, q, 0));
       return may.length ? offerHere(q, 0, 'The hold: what cooks here?', may) : null;
     }
     if (p.x > WORLD || p.x < 0) return;

@@ -690,6 +690,39 @@
         width: 22px;
         height: 22px;
       }
+      #card .inpot {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        font-weight: 700;
+      }
+      #card .inpot span {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      #card .book {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 6px 12px;
+      }
+      #card .book b,
+      #card .book small {
+        display: block;
+      }
+      #card .book i {
+        flex: none;
+        width: 28px;
+        height: 28px;
+        margin: 2px;
+        border: 2px dashed #b5662c;
+        border-radius: 50%;
+        text-align: center;
+        font: 700 17px/27px Georgia, serif;
+      }
+      #card .book .dim {
+        opacity: 0.78;
+      }
       .rafts {
         display: grid;
         grid-template-columns: 1fr 1fr;

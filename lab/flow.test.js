@@ -352,9 +352,10 @@ for (const { id, steps } of F.RAFTS) {
   w.bag = {};
   w.unshelve();
   check('V3 into the bag', w.bag.kelp.n === 2 && !w.pantry.n);
-  check('V4 what fits there', !w.place('soup', 29, 0).no && !w.place('jar', 31, 0).no && [['crate', 30], ['radish', 30], ['churn', 30], ['soup', 28], ['soup', 32], ['soup', 29]].every(([k, c]) => w.place(k, c, 0).no));
+  check('V4 what fits there', !w.place('pot', 29, 0).no && !w.place('jar', 31, 0).no && [['crate', 30], ['radish', 30], ['churn', 30], ['pot', 28], ['pot', 32], ['pot', 29]].every(([k, c]) => w.place(k, c, 0).no));
   ripen(w);
   w.things.forEach(t => delete t.bare);
+  w.things.find(t => t.k === 'pot').has.potato = 3; // full of them: the next one goes on
   w.lever();
   check('V5 soup on the shelf, the potato in the jar', w.pantry.mix.soup.n === 2 && w.pantry.n === 2 && w.things.find(t => t.k === 'jar').inside.length === 1, JSON.stringify(w.pantry));
   w.dawn();
@@ -367,9 +368,9 @@ for (const { id, steps } of F.RAFTS) {
   F.example(w, 'first');
   const one = (k, s) => w.things.find(t => t.k === k && (s === undefined || t.s === s)),
     kinds = L => [...new Set(L.map(i => (i === 'shelf' ? i : w.things.find(t => t.id === i).k)))].sort().join();
-  let q = w.links(one('soup'));
+  let q = w.links(one('pot'));
   check('K1 the pot', kinds(q.from) === 'kelp,radish' && kinds(q.to) === 'shelf', JSON.stringify(q));
-  check('K2 a bed upstairs', kinds(w.links(one('radish', 1)).to) === 'soup');
+  check('K2 a bed upstairs', kinds(w.links(one('radish', 1)).to) === 'pot');
   check('K3 the chain', kinds(w.links(one('chain')).from) === 'kelp');
   check('K4 the barrel', w.links(one('tank')).water.length === 12);
   check('K5 a bed below', kinds(w.links(one('potato', 0)).from) === 'tank');
@@ -443,10 +444,10 @@ for (const { id, steps } of F.RAFTS) {
     water: [['gutter', 16, 0], ['gutter', 17, 0], ['gutter', 18, 0]],
     floors: [['tank', 14, 1], ...[16, 17, 18].flatMap(q => [['gutter', q, 1], ['gutter', q, 0]]), ['gutter', 14, 0], ['gutter', 15, 0]],
     fall: [['crate', 20, 0]],
-    soup: [['soup', 20, 0], ['kelp', 14, 0], ['chain', 15, 0]],
+    soup: [['pot', 20, 0], ['kelp', 14, 0], ['chain', 15, 0]],
     flour: [['mill', 19, 0], ['crate', 21, 0]],
-    home: [['gutter', 25, 0], ['gutter', 26, 0], ['gutter', 27, 0], ['soup', 30, 0]],
-    both: [['chowder', 11, 0], ['crate', 10, 0], ['soup', 21, 0], ['crate', 22, 0], ['chain', 14, 0], ['chain', 17, 0]],
+    home: [['gutter', 25, 0], ['gutter', 26, 0], ['gutter', 27, 0], ['pot', 30, 0]],
+    both: [['pot', 11, 0], ['crate', 10, 0], ['pot', 21, 0], ['crate', 22, 0], ['chain', 14, 0], ['chain', 17, 0]],
   }; // prettier-ignore
   for (const l of F.LESSONS) {
     const w = F.make(),
@@ -467,6 +468,80 @@ for (const { id, steps } of F.RAFTS) {
   w.bag = { radish: { n: 5, v: 75 } };
   const jar = w.things.find(t => t.k === 'jar');
   check('L three radishes by hand into the jar', w.give(jar) === 3 && w.bag.radish.n === 2 && jar.inside.length === 3);
+}
+/* one pot: what falls in decides the dish (docs/PLAN.md, M1) */
+{
+  const fresh = () => {
+      const w = F.make();
+      w.makeWhole();
+      w.free = true;
+      w.bag = {};
+      const { t } = w.place('pot', 10, 0);
+      return { w, t };
+    },
+    into = (w, t, ...ks) => ks.forEach(k => ((w.bag = { [k]: { n: 1, v: F.VALUE[k] } }), w.give(t))),
+    left = t => Object.entries(t.has).filter(q => q[1]).map(q => q.join('')).sort().join(); // prettier-ignore
+  for (const d of F.DISHES)
+    for (const pair of [d.of, [...d.of].reverse()]) {
+      const { w, t } = fresh();
+      into(w, t, ...pair);
+      check(`P1 ${pair.join(' and ')}`, t.n === 1 && t.mix[d.k].n === 1 && t.v === d.v && !left(t) && w.dishes[d.k]);
+      const adds = d.v - d.of.reduce((a, k) => a + F.VALUE[k], 0);
+      check(`P1 ${d.k} adds about as much as the others`, adds >= 55 && adds <= 60, adds);
+    }
+  const { w, t } = fresh();
+  into(w, t, 'radish', 'potato', 'flour');
+  check('P2 three without a partner wait', !t.n && left(t) === 'flour1,potato1,radish1');
+  check('P2 the sign: the last that came', w.waits(t).has === 'flour' && w.waits(t).lacks.join() === 'egg');
+  into(w, t, 'kelp');
+  check('P3 soup, and the others stay', t.mix.soup.n === 1 && left(t) === 'flour1,potato1');
+  into(w, t, 'potato');
+  check('P3 a potato has two partners', w.waits(t).lacks.join() === 'clam,oil');
+  {
+    const w = raft(2, [['tank', 1, 8], ['radish', 1, 10, 11, 12, 13], ['gutter', 0, ...span(9, 14)], ['pot', 0, 15], ['crate', 0, 16]]);
+    ripen(w);
+    w.lever();
+    check('P4 the fourth goes on', w.things.find(t => t.k === 'pot').has.radish === 3 && w.things.find(t => t.k === 'crate').n === 1, JSON.stringify(w.things.filter(t => t.k === 'pot' || t.k === 'crate')));
+  }
+  {
+    const { w, t } = fresh();
+    into(w, t, 'potato');
+    w.bag = { clam: { n: 1, v: 20 }, oil: { n: 1, v: 60 } };
+    w.give(t);
+    check('P5 the dearer dish first', t.mix.golden.n === 1 && !t.mix.chowder && left(t) === 'clam1');
+  }
+  /* what was kept while there were two pots */
+  const old = { ...F.make().save(), raft: 'whole', level: 2, coins: 77, stats: { soup: 4 }, gift: { soup: 1, chowder: 2, chain: 1 }, bag: { soup: { n: 2, v: 180 } }, shop: 2, pantry: { n: 1, v: 150, last: 'chowder', mix: { chowder: { n: 1, v: 150 } } }, things: [
+    { id: 1, k: 'soup', c: 10, s: 0, paid: 200, n: 1, v: 90, has: { radish: 1 }, inside: [], last: 'soup', mix: { soup: { n: 1, v: 90 } } },
+    { id: 2, k: 'chowder', c: 30, s: 0, paid: 300, n: 0, v: 0, has: { clam: 1 }, inside: [] },
+    { id: 3, k: 'stall', c: 12, s: 0, paid: 0, n: 0, v: 0, has: {}, inside: [{ k: 'soup', v: 90 }] },
+  ] }; // prettier-ignore
+  delete old.dishes;
+  delete old.guest;
+  const v = F.make();
+  v.load(old);
+  const [a, b] = v.things;
+  check('P6 two pots where they stood', v.things.length === 3 && a.k === 'pot' && b.k === 'pot' && a.c === 10 && b.c === 30 && a.paid === 200 && b.paid === 300 && left(a) === 'radish1' && left(b) === 'clam1' && v.waits(b).has === 'clam');
+  check('P7 the gifts are pots, the dishes stay dishes', v.gift.pot === 3 && !('soup' in v.gift) && v.gift.chain === 1 && v.bag.soup.n === 2 && v.pantry.mix.chowder.n === 1 && v.things[2].inside[0].k === 'soup' && a.mix.soup.n === 1);
+  check('P7 what he has cooked is in his book', v.dishes.soup && !v.dishes.chowder);
+  v.load(v.save());
+  check('P7 and a second time', v.things.length === 3 && v.gift.pot === 3);
+  const [c1, c2] = v.things,
+    sum = w => Object.values(w.bag).reduce((a, q) => a + q.n, 0) + w.things.reduce((a, t) => a + (t.n || 0) + (t.inside?.length || 0) + Object.values(t.has || {}).reduce((x, y) => x + y, 0), 0),
+    was = sum(v);
+  check('P8 take it out', v.takeOut(c1) === 1 && v.bag.radish.n === 1 && v.bag.radish.v === 30 && !left(c1) && !v.waits(c1) && sum(v) === was);
+  v.remove(c2);
+  check('P8 a pot taken away loses nothing', v.bag.clam.n === 1 && v.coins === 377 && sum(v) === was);
+  /* what one pull brought while there were two pots: soup, chowder, on the bare deck */
+  const WAS = { first: [3, 0, 0], kitchens: [3, 3, 0], sea: [0, 0, 0], mill: [0, 3, 0], river: [3, 0, 0], signs: [3, 2, 0], biggest: [3, 0, 0] };
+  for (const [id, [soup, chowder, lost]] of Object.entries(WAS)) {
+    const w = F.make();
+    F.example(w, id);
+    const q = F.rehearse(w);
+    check(`P9 ${id} cooks as much as before`, (q.got.soup || 0) >= soup && (q.got.chowder || 0) >= chowder && q.lost <= lost, JSON.stringify(q.got));
+    w.lever();
+    check(`P9 ${id} adds nothing to his book`, !Object.keys(w.dishes).length);
+  }
 }
 console.log(`${all - bad} of ${all} checks passed`);
 process.exit(bad ? 1 : 0);
